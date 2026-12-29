@@ -4,13 +4,13 @@ import {overlaps,roadSegments} from '../../../assets/architecture/sites.js'
 import {passage} from '../villageWalk.js'
 import {scene,hill} from '../setup.mjs'
 import {castle} from '../fortress.js'
-import {settlement,estates} from '../valley.js'
+import {settlement,estates,historicCover} from '../valley.js'
 import {buildWorld} from '../collision.js'
 import {player,support} from '../walker.js'
 import {bridges,villageStep} from '../ford.js'
 import {at,grid} from '../atlas.js'
 import channel from '../../../places/sk/localities/zborov/geo/channel.json' with {type:'json'}
-import {H,surveySurface} from '../land.js'
+import {H,surveySurface,surveyGround,shoreline,channelRadius} from '../land.js'
 import {visit,destinations} from '../villageStops.js'
 import * as T from 'three'
 castle({});scene.updateMatrixWorld(true)
@@ -36,13 +36,33 @@ for(let n of [1955,2026]){
    for(const p of accepted)if(footways.some(w=>overlaps(p,w)))fail(n,'footway crosses property',p.id)
    // Road contact alone does not detect walking on the river bed.
    // Match the full water strip used by the visitor and the lot exclusions.
-   const water=roadSegments([[15/.85,channel]])
+   const water=roadSegments([[2*channelRadius/.85,channel]])
    const spans=layout.crossings.map(([x,z,u,v,w])=>roadSegments([[w,[[x,z],[u,v]]]])[0])
    const sameSpan=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)<.01&&Math.abs(a.w-b.w)<.01&&Math.abs(Math.sin(a.a-b.a))<.001
    const overWater=[...roads,...footways].filter(s=>water.some(w=>overlaps(s,w)))
    for(const s of overWater)if(!spans.some(b=>sameSpan(s,b)))fail(n,'unbridged water',s)
    for(const b of spans)if(!overWater.some(s=>sameSpan(s,b)))fail(n,'unconnected bridge',b)
    console.log(n,'channel crossings',overWater.length,'decks',spans.length)
+   const cover=historicCover(estates[n])
+   let probes=0,exposed=0,reeds=0
+   for(let i=1;i<channel.length;i++){
+     const [x,z]=channel[i],dx=x-channel[i-1][0],dz=z-channel[i-1][1],len=Math.hypot(dx,dz)
+     if(!len)continue
+     for(let d=-channelRadius;d<=channelRadius;d+=.25){
+       const u=x+dz*d/len,v=z-dx*d/len,pos=at(u,v),y=surveyGround(...pos)
+       if(!Number.isFinite(y))continue
+       const {edge,rise}=shoreline(u,v,y)
+       if(edge>0)continue
+       probes++
+       if(rise>.045)exposed++
+       const plant=cover(...pos)
+       if(!plant?.cover)continue
+       if(rise<=.045||yards.groundBlocked({x:u,z:v,w:.48,d:.48,a:0}))fail(n,'wet or obstructed root',u,v)
+       if(plant.cover==='bank')reeds++
+     }
+   }
+   if(!reeds)fail(n,'missing bank cover')
+   console.log(n,'water samples',probes,'exposed',exposed,'eligible for reeds',reeds)
    const drives=yards.access.filter(e=>e.drive)
    console.log(n,'modelled openings by width',Object.fromEntries(
      [...Map.groupBy(yards.access,e=>e.width)].map(([w,arr])=>[w,arr.length])),'wagon',drives.length)

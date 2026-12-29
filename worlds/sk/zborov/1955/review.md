@@ -89,6 +89,14 @@ At `9150fba0`, the closed timber gates have scribed lower edges and a level head
 
 The same check found H11 seated and the revised low mound closer to the A80 silhouette. In the public view, the shrubs show thin stems and little contact shadow. From the print position their crowns merge into a dark shape.
 
+### Channel and ground cover
+
+The 15 m channel strip is wider than the exposed water at both bridges. The ground sampler now uses the interpolated water height and distance from the strip edge to distinguish exposed ground from submerged terrain. Yard structures still respect the full reservation. The road surface uses variation in soil tone and wear. Shrubs and rails contribute to the [shared ground visibility field](../../../../assets/materials/ground-visibility.js).
+
+The walk check samples normal sections at the channel vertices every 25 cm across the strip. Of 36,684 samples over survey terrain inside the strip, 6,785 cleared the water by more than 45 mm and 6,668 qualified for the reed mixture. No submerged or obstructed sample received cover. These are placement opportunities before density sampling. They do not count individual plants or establish historical vegetation.
+
+The returning reviewer compared the main crossing, the outward path at 217 m and the eastern landing. The brown waterline helped separate grass from water but was too continuous. The first height cutoff left little foreground cover in the main view. A subsequent pass varies the exposed silt and the transition to dry verge grass. In the final comparison the reviewer found scattered reeds restored at the main crossing, less continuous sediment in the other two views and no loss of legibility. The cross section still looks smooth and the shrub groups repeat. The unsurfaced junction has more variation in colour than in relief. Both the bank and road finish remain inferred.
+
 ## Reproduction
 
 Run `node checks/village-walk.mjs` in packages/world for both guided approaches, crossing traversal and contact sampling. The door checks begin 45 cm from the outer tread and follow the centre of each approach. They do not test vehicle turning circles, opening doors or the appearance of every threshold.
