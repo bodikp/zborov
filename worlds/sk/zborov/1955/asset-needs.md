@@ -12,6 +12,14 @@ Compare [PH-01 and PH-05](../../../../research/interiors/1900-1960.md#dated-phot
 
 Recheck `pale-north`, `south-range`, `new-turn` and `new-lane` along both walls. Look for convincing joints and eave thickness in profile, a shadow beneath the apron and enough variation that cladding alone does not predict the arrangement of windows. Keep both wagon and pedestrian approaches clear.
 
+## Room groups on long village houses
+
+At H170 and H245, the [Podhradie porch house](../../../../assets/building/traditional/house/podhradie-porch/review.md) now keeps the centred door and adds openings along extended walls. The red tile retains its colour in direct light. Repeated identical windows still give the longest frontages a uniform rhythm that falls short of R3 at walking distance.
+
+[MP-079 at the bends](../../../../places/sk/localities/zborov/discovery-1955.md#three-groups-at-road-bends) supports long roof forms. It cannot distinguish the rooms or determine whether two buildings share a roof. [YR-10](../../../../research/interiors/1900-1960.md#zborov-and-podhradie) describes rooms in the local rebuilding programme. The closely spaced windows in [PH-05](../../../../research/interiors/1900-1960.md#dated-photographs) are a regional comparison. None establishes a façade at these coordinates.
+
+Compare `fork-front` and `field-fork` with a shorter example at `new-turn`. Check whether the grouping and size of windows distinguish living rooms from service spaces and whether the porch and gate still connect. Check the roof from both sides in motion for glare and loss of tile detail.
+
 ## Timber wagon doors
 
 At [H44](https://zborov-lab.bodikp.chatgpt.site/production.html?building=H44#regional-1955), inspect the [cart barn](../../../../assets/building/traditional/barn/cart/review.md). The earlier flat diagonal braces now have thickness. In `cart` at 9482f12c, straps and hinges can be read separately. The relationship between the brace ends, rails and fixings is still difficult to see.

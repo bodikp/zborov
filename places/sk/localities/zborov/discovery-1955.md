@@ -24,10 +24,10 @@ The [GKÚ sheet indexes, MP-129](https://www.gku.sk/geoportal/archiv/na-stiahnut
 
 | First-edition sheet | EPSG 5514 northing limits | Later ŠMO5 years | Mark centres | Fitted | Unresolved |
 | --- | --- | --- | ---: | ---: | ---: |
-| Bardejov 2-3 · BARDEJOV_2-3 | −1168000 to −1166000 | 1973 | 191 | 176 | 15 |
-| Bardejov 2-4 · BARDEJOV_2-4 | −1170000 to −1168000 | 1973 and 1985 | 54 | 51 | 3 |
+| Bardejov 2-3 · BARDEJOV_2-3 | −1168000 to −1166000 | 1973 | 191 | 178 | 13 |
+| Bardejov 2-4 · BARDEJOV_2-4 | −1170000 to −1168000 | 1973 and 1985 | 54 | 53 | 1 |
 
-Both sheets extend from −257500 to −255000 east. I transformed all 245 registered centres and their rectangle corners from EPSG 8353 into the index frame using the correction grid below. H183 and H197 straddle the join. H222, H224 and H232 are the unresolved centres on 2-4. All other unresolved centres fall on 2-3, including the eastern fork. Prioritise 2-3 for the parish, both crossings and the estate. Check the collar of each first-edition raster before reading individual marks. The later editions are separate evidence. The index supplies neither a building outline nor the exposure year of the aerial.
+Both sheets extend from −257500 to −255000 east. I transformed all 245 registered centres and their rectangle corners from EPSG 8353 into the index frame using the correction grid below. H183 and H197 straddle the join. H224 is the remaining unresolved centre on 2-4. All other unresolved centres fall on 2-3, including the eastern fork. Prioritise 2-3 for the parish, both crossings and the estate. Check the collar of each first-edition raster before reading individual marks. The later editions are separate evidence. The index supplies neither a building outline nor the exposure year of the aerial.
 
 ### Locating the plates
 
@@ -69,12 +69,24 @@ At level 19 of MP-079 (about 0.50 m per display pixel), I compared the unmarked 
 - On Duklianska the road passes northwest of a long diagonal roof at H166. H162 lies southeast of its old centre between H163 and H164. A probable roof at H174 lies south of the lane opposite H156. The watermark obscures part of it. Keep this fit tentative. H170 falls across the fork with no convincing separate ridge.
 - In the south H213 lies west of the road almost parallel to H214. H231 appears to run along the west side of the lane. H245 follows the bright diagonal near the bend. There are two possible roof planes farther east, but the overlapping H222 and H232 marks do not establish their identities.
 
+### Three groups at road bends
+
+Two readers compared the unmarked MP-079 mosaic with the earlier rectangles at b00b0c08, then inspected the new outlines on the same image. The aerial and the old register share a source. Agreement between readers helps distinguish roofs from roads but gives no independent test of the date or registration. The four IDs below label replacement hypotheses within each group. The centres moved roughly 18–26 m. None is a historical property identifier.
+
+| Group | Observed in the mosaic | Inferred in the [1955 register](../../../../worlds/sk/zborov/1955/placements.json) |
+| --- | --- | --- |
+| West bend | A pale transverse roof lies south of the long range at H98. The road turns east of that range. The old H106 rectangle crossed a diagonal shortcut in the model. | Route the lane around the outside of the group. Use H106 for a 20 × 9 m range centred at (−12, −162). The eastern limit and any link to H98 remain uncertain. |
+| East fork | The old H170 rectangle follows the fork. A long dark and light strip extends east-northeast on the south side, between the H174 and H179 groups. | Represent the strip with one 30 × 10 m roof at (229, 144). It may combine adjoining roofs. The smaller diagonal shape north of the road is too indistinct to add. |
+| Southern bend | The old H222 and H232 rectangles overlap at the verge. A dark oblong follows the east side of the road and a shorter dark and pale pair lies farther back at a different angle. | Use H222 at (7, 575) and H232 at (17, 599) for the front and rear forms. The second is modelled as a cart barn because of its size and setback. Neither use nor common ownership is established. |
+
+At H109 a third parallel roof would likely duplicate the row at H110–H111. The pale strip at H122 and H123 reads as one continuous route. Retain these three marks for future comparison without adding buildings there. The 231 placements measure coverage of this working register. Other possible roofs outside these marks still need a wider inventory.
+
 For the other conflicts, check the [sheet index](#which-1955-sheets-cover-the-marks) before adding buildings.
 
 | Marks | What remains ambiguous |
 | --- | --- |
 | H38, H39, H124, H129 | Canopy at the parish edge and a possible estate wall. H39 and H129 may count the chapel and manor twice. |
-| H105, H106, H109 | One ridge shared with H97 and two patches of open ground near tracks. |
+| H105, H109 | One ridge shared with H97 and a patch of open ground near the track. |
 | H122, H123 | Both marks follow a continuous pale strip. A wall, track or long range is possible. |
 | H54, H55, H108, H224 | Bank vegetation or a track occupies the marks. No clear separate roof. |
 | H58, H131 | Pale rectangular patches warrant a second look. The modern channel reservation cuts through them. Check historical bank position before rejecting either. |
@@ -83,7 +95,7 @@ For the other conflicts, check the [sheet index](#which-1955-sheets-cover-the-ma
 
 The [dated register](../../../../worlds/sk/zborov/1955/placements.json) has 245 candidate rectangles, 23 road lines and four timber crossings. At 9482f12c the [settlement builder](../../../../packages/world/valley.js) resolves 214 ordinary placements through regional templates. It reduces 26 and omits 31. The [register review](../../../../worlds/sk/zborov/1955/review.md#register-and-unresolved-fits) identifies each affected mark and the checks still needed. The main uncertainty is whether clearance failures indicate misregistration, a displaced road or an ambiguous mark. The historical survey may predate the modelled year.
 
-The first reviewed layout had 185 inferred homes and 29 service buildings. The [revised lanes](../../../../worlds/sk/zborov/1955/review.md#current-placement-pass) first admitted four more marks. The northern and eastern changes brought the count to 222. The individual roof review brings it to 227 with 18 unresolved. The repeated Richvald and Frička forms reflect template selection. The fitted yards connect pedestrian and wagon entrances to streets. The [asset needs](../../../../worlds/sk/zborov/1955/asset-needs.md) cover how those thresholds and openings look at walking distance. The open estate grounds, grouped bank planting and long strips beyond the eastern roofs are hypotheses about landscape structure. Verify individual boundaries and crops separately.
+The first reviewed layout had 185 inferred homes and 29 service buildings. The [revised lanes](../../../../worlds/sk/zborov/1955/review.md#current-placement-pass) first admitted four more marks. The northern and eastern changes brought the count to 222. The individual roof review brought it to 227. The [three group comparisons](#three-groups-at-road-bends) bring it to 231 with 14 unresolved. The repeated Richvald and Frička forms reflect template selection. The fitted yards connect pedestrian and wagon entrances to streets. The [asset needs](../../../../worlds/sk/zborov/1955/asset-needs.md) cover how those thresholds and openings look at walking distance. The open estate grounds, grouped bank planting and long strips beyond the eastern roofs are hypotheses about landscape structure. Verify individual boundaries and crops separately.
 
 Run `node checks/village-walk.mjs` from packages/world. The 1955 checks exercise the 266 m manor walk and 219 m Duklianska approach in both directions. The [parish camera](../../../../packages/world/waypoints.js) looks back from a different angle because of canopy. Check the original approach on foot, including the first view of the chapel. A clear camera and a collision pass do not establish continuous wayfinding.
 

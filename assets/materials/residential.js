@@ -140,10 +140,14 @@ function worn({n,cover,rgb}){
 }
 
 // Additional finishLibrary defaults. Only a submitted batch requests maps.
+// Dry residential roof tiles. Use the same roughness and relief when the
+// surface is streamed separately or built into a complete house.
+export const dryRoofTiles=Object.freeze({roughnessFloor:.82,bump:.53,roughness:1});
+
 export const residentialProfiles={
   aged:{id:'cracks',wear:.73,contrast:.57,bump:.54,roughness:.97},
   brick:{id:'firedbrick',wear:.32,contrast:1.04,bump:.93,roughness:.98,refine:brick},
-  concreteTile:{id:'pantile',wear:.38,contrast:.87,bump:.96,roughness:.97,roughnessFloor:.64},
+  concreteTile:{id:'pantile',wear:.38,contrast:.87,...dryRoofTiles},
   mosaic:{id:'stucco',wear:.12,contrast:.54,bump:.49,roughness:.93,refine:mosaic},
   pvc:{id:'enamel',wear:.02,contrast:.36,bump:.11,metalness:0,roughness:.82},
   zinc:{id:'enamel',wear:.21,contrast:.66,bump:.23,metalness:.64,roughness:.93,refine:spangle},

@@ -102,6 +102,18 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
       fixed.add(field);p[field]=v;origin[field]=source;
     }
   }
+  // When a centre-entry range stretches far beyond the precedent, add
+  // matching bays either side of the door. Allow up to half a bay of
+  // extra spacing. This is an inference for undivided residential fronts.
+  if(year===1955&&model.kind==='house'&&p.entry==='centre'&&p.bays%2===1&&
+      !p.garage&&!p.passage&&!p.infill&&!fixed.has('bays')){
+    const maxSpacing=1.5*model.width/model.parts.bays;
+    const pairs=Math.ceil((width/maxSpacing-p.bays)/2);
+    if(pairs>0){
+      p.bays+=2*pairs;
+      origin.bays='inferred/frontage';
+    }
+  }
   // Both end-room arrangements occur on coated houses. Allow room for
   // the second opening without making the finish determine its count.
   if(p.endWindows==='auto'){

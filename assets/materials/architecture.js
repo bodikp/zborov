@@ -1,4 +1,4 @@
-import {residentialProfiles} from './residential.js';
+import {dryRoofTiles,residentialProfiles} from './residential.js';
 import {mineralWall} from './mineral.js';
 // Metric finishes for colour-tinted architectural meshes. The base pigment is
 // supplied by the building. Only the measured-scale variation belongs to the
@@ -30,7 +30,7 @@ export const architecture={
   render:   {id:'render',wear:.16,contrast:.33,bump:.31},
   limewash: {id:'limewash',wear:.05,contrast:.15,bump:.11},
   skim:     {id:'smooth',wear:.05,contrast:.19,bump:.12},
-  clay:     {id:'beaver',wear:.21,contrast:1.18,bump:1.17},
+  clay:     {id:'beaver',wear:.21,contrast:1.18,...dryRoofTiles},
   shake:    {id:'shake',wear:.37,contrast:.94,bump:.92},
   ribbed:   {id:'corrugated',wear:.29,contrast:.76,bump:.87,metalness:.28},
   roughcast:{id:'stucco',wear:.21,contrast:.44,bump:.51},
@@ -57,7 +57,7 @@ function parameters(name,options){
       throw RangeError('Invalid finish parameter '+k);
   }
   return {seed:117,wet:0,roughnessFloor:0,metalness:name==='standing'?.36:0,gain:1.19,ao:name==='flags'?.07:.54,
-    roughness:{clay:.52,standing:.85,joinery:.76,flags:.74}[name]??1,...architecture[name],...options};
+    roughness:{standing:.85,joinery:.76,flags:.74}[name]??1,...architecture[name],...options};
 }
 
 export function finishMaps(name,n=256,options={}){
@@ -153,7 +153,7 @@ export function applyLandmarkFinish(library,mesh,i,year=2026){
   if(year!==2026)return;
   const recipe={tile:'clay',metal:'standing',
     stone:'ashlar',wood:'joinery',oak:'joinery',marble:i===0?'flags':null}[key];
-  const options=key==='tile'?{roughness:.81}:
+  const options=key==='tile'?{roughness:.81,roughnessFloor:0,bump:1.17}:
     key==='metal'&&i>=2&&year===2026?{roughness:.95,roughnessFloor:.66,metalness:.24,wear:.36,
       contrast:i===3?.26:.84,bump:i===3?.06:.44}:
     key==='metal'&&i>=2?{roughness:.98,roughnessFloor:.66,metalness:.24,wear:.36}:{};

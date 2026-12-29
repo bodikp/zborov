@@ -368,6 +368,12 @@ test('survey cuts and dated template overrides share the metric roof finish',()=
   const library=finishLibrary(true);
   function shader(group,cover){
     const mesh=group.getObjectByName('Regional · '+cover);
+    if(cover==='clay'){
+      assert.equal(mesh.material.roughness,1);
+      assert.equal(mesh.material.normalScale.x,.53);
+      const texels=mesh.material.roughnessMap.image.data;
+      for(let i=1;i<texels.length;i+=4)assert(texels[i]>=209);
+    }
     if(cover==='standing'||cover==='ribbed'){
       assert.equal(mesh.material.metalness,0);
       assert.equal(mesh.material.roughness,1);
@@ -759,5 +765,26 @@ test('hewn walls keep level alternating ends on a slope without changing door or
         assert.equal(across,i%2===1);
       });
     }
+  }
+});
+
+test('long historic ranges add pairs of bays without moving the centre entrance',()=>{
+  for(const template of ['podhradie','dlha']){
+    const model=familyById.get(template);
+    for(const width of [model.width,model.width*1.5,24,30]){
+      const h=resolveHouse({template,width,depth:model.depth});
+      assert.equal(h.parts.bays%2,1);
+      assert.equal(h.parts.bays,width<=model.width*1.5?5:width===24?7:9);
+      assert.equal(h.origin.bays,width<=model.width*1.5?'template/'+template:'inferred/frontage');
+      const doors=[],baseline=[];
+      buildHouse(construction(),h,{onEntrance:o=>doors.push(o)});
+      buildHouse(construction(),{...h,parts:{...h.parts,bays:5}},{onEntrance:o=>baseline.push(o)});
+      assert.equal(doors.length,1);
+      assert.deepEqual(doors,baseline);
+    }
+  }
+  for(const template of ['richvald','cart-barn','stebnik','fricka']){
+    const h=resolveHouse({template,width:30,depth:8});
+    assert.equal(h.parts.bays,familyById.get(template).parts.bays);
   }
 });
