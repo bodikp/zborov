@@ -60,3 +60,38 @@ export function fountainSpray(batch,finish='spray'){
   }
   return {drop,attach};
 }
+
+// Keep the surveyed water levels and the raycast surface flat. The arcs
+// and splash geometry share this batch but lie above the two planes.
+export function poolRipples(group,levels){
+  const mesh=group.children.find(o=>o.name.endsWith(' · glass'));
+  const time={value:0},animate=group.userData.animate;
+  group.userData.animate=(camera,seconds)=>{
+    const active=animate(camera,seconds);
+    if(active)time.value=seconds;
+    return active;
+  };
+  mesh.material.onBeforeCompile=shader=>{
+    shader.uniforms.poolTime=time;
+    shader.uniforms.poolLevels={value:levels};
+    shader.vertexShader='varying vec3 poolPoint;\n'+shader.vertexShader.replace(
+      '#include <begin_vertex>','#include <begin_vertex>\n poolPoint=position;');
+    shader.fragmentShader='varying vec3 poolPoint; uniform float poolTime; uniform vec2 poolLevels;\n'+
+      shader.fragmentShader.replace('#include <normal_fragment_maps>',`
+      #include <normal_fragment_maps>
+      vec2 offset=abs(poolPoint.y-poolLevels);
+      if(min(offset.x,offset.y)<.001){
+        vec2 p=poolPoint.xz;
+        float t=poolTime;
+        vec2 swell=sin(p*vec2(3.2,5.1)+p.yx*1.7+t*vec2(.8,-1.3));
+        vec2 waves=sin(p*vec2(25.,17.)+p.yx*13.+3.*swell+t*vec2(3.,-4.));
+        vec2 chop=sin(p.yx*47.-p*19.+waves*2.+t*6.);
+        vec2 slope=.045*swell+.097*waves+.078*chop;
+        normal=normalize(normal+mat3(viewMatrix)*vec3(slope.x,0.,slope.y));
+        float glint=smoothstep(.11,.23,dot(slope,vec2(.62,.78)));
+        diffuseColor.rgb*=.54+.19*swell.y+.13*waves.x;
+        diffuseColor.rgb+=vec3(.33,.36,.37)*glint;
+        roughnessFactor=.16;
+      }`);
+  };
+}

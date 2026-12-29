@@ -310,3 +310,14 @@ test('the broad offset display at 87 and the carriage entry at 7 retain their re
     }finally{g.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
   }
 });
+
+test('planted ground follows each sloping triangle and leaves the curb and paths bare',async()=>{
+  const {formalBed}=await import('../assets/vegetation/formal-bed.js');
+  const {streetLawn}=await import('../assets/scenes/kosice-hlavna.js');
+  const bed=formalBed({outline:[[0,0],[4,0],[4,2],[2,2],[2,6],[0,6]],way:1},z=>.12*z);
+  assert.ok(Math.abs(bed.height(1,5,.17)-.715)<1e-6);
+  assert.equal(bed.height(3,4),undefined);
+  assert.equal(bed.height(.1,1,.17),undefined);
+  assert.equal(streetLawn(-65.12,-275.88).cover,'lawn');
+  assert.equal(streetLawn(-55,-279).cover,undefined);
+});

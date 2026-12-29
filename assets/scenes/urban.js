@@ -9,8 +9,8 @@ export function frontage(b,spec,id=spec.id,facade) {
   b.placed?.({id,builder:'buildFront',key:a.type,front:a});
   return a;
 }
-export function bed(b,point,id,form) {
-  shrub(b,point,id,form);
+export function bed(b,point,id,form,options) {
+  shrub(b,point,id,form,options);
   b.placed?.({id,builder:'gardenShrub',key:form,transform:{position:point(0,0,0)}});
 }
 export function plantTrees(park,trees,base,heightAt,placed) {

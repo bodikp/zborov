@@ -1,3 +1,4 @@
+import {floweringStandard} from './kosice-park.js';
 import {figure,relief,curl} from '../architecture/carved-figure.js';
 // Travertine memorial, OSM node 600209139. The figures are silhouette
 // studies from KE-WM-198024957, not identifications of individual saints.
@@ -56,6 +57,7 @@ function gate(f,mid){
 export function immaculata(b,level){
   const x=-58.67,z=-289.64,ground=level(z)+.035;
   b.part('sk.kosice.hlavna.immaculata');
+  for(const [u,v] of [[-65.12,-275.88],[-44.41,-282.19]])floweringStandard(b,u,level(v)+.07,v);
   const lathe=(X,Z,profile,n=16)=>turn(b,X,Z,profile.map(([h,r,c=stone])=>[ground+h,r,c,'bandStone']),n);
   lathe(x,z,[[0,3.09],[.14,3.09],[.16,2.82,light],[.32,2.82],[.34,2.55,light],[.51,2.55],
     [.56,2.18],[.81,2.18,dark],[.9,1.97],[1.12,1.97],[1.24,1.77,light],

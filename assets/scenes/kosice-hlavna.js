@@ -1,10 +1,12 @@
+import {fountainGarden,slattedBench} from './kosice-park.js';
 // 2026 extension. The comparison scene keeps its original extent and camera set.
+import {formalBed} from '../vegetation/formal-bed.js';
 import {observed,mappedLevels} from '../../places/sk/localities/kosice/hlavna-fronts.js';
 import {streetBays,churchFront} from './kosice-bays.js';
 import {gatePaving,lowerGate} from './kosice-gate.js';
 import {zodiacFountain} from './kosice-zodiac.js';
 import {immaculata} from './kosice-immaculata.js';
-import {fountainSpray} from '../architecture/fountain-spray.js';
+import {fountainSpray,poolRipples} from '../architecture/fountain-spray.js';
 import {seats,canopy} from '../architecture/cafe.js';
 import {shopWindows} from './hlavna.js';
 import {weathered} from '../architecture/wall-weathering.js';
@@ -28,6 +30,16 @@ export function streetLevel(z){
   const f=clamp((z-plan.profile[0][0])/10,0,profile.length-1),i=Math.floor(f);
   const v=T.MathUtils.lerp(profile[i],profile[Math.min(i+1,profile.length-1)],f-i);
   return (v-207.75)*clamp(Math.max(-109-z,z-91)/35,0,1);
+}
+
+const plots=plan.beds.map(b=>formalBed(b,streetLevel));
+export function streetLawn(x,z){
+  for(const plot of plots){
+    if(plot.flowers)continue;
+    const height=plot.height(x,z,.17);
+    if(height!==undefined)return {height,cover:'lawn',cut:.83};
+  }
+  return {height:streetLevel(z)};
 }
 
 // Only turn the wall at an exposed mapped end. A short gap may be
@@ -103,10 +115,10 @@ function streets(b,spray,zodiac){
       }
     }
   }
-  for(const {way,flowers,outline} of plan.beds){
-    b.part('sk.kosice.hlavna.bed.'+way);
-    surface(b,outline,'turf',flowers?0x797e39:0x819346,flowers?.21:.115);
-  }
+  plots.forEach((plot,i)=>{
+    b.part('sk.kosice.hlavna.bed.'+plan.beds[i].way);
+    plot.draw(b);
+  });
   // Thin dressing at the stone and lawn boundary; break up the
   // unmodulated grass at kerb height with small irregular clumps.
   for(const {way,outline,flowers} of plan.beds){
@@ -145,7 +157,7 @@ function streets(b,spray,zodiac){
     const f=elevation(b,wall(x,z,Math.atan2(Z-z,X-x)));
     f.box('bandStone',0xc9bca7,w/2,.245,0,w+.1,.565,.36);
   });
-  zodiacFountain(b,round,streetLevel,zodiac);
+  const water=zodiacFountain(b,round,streetLevel,zodiac);
   singingFountain(b,spray);
   gardens(b);
   terraces(b);
@@ -176,6 +188,7 @@ function streets(b,spray,zodiac){
       }
     }
   }
+  return [.394,water];
 }
 
 // Dated terrace photographs constrain the presence of seating only.
@@ -274,42 +287,33 @@ function gardens(b){
   const axis=wall(-12,-149,-.322);
   for(const s of [-1,1]){
     for(const [x,z,count,form] of [[16,27,5,'hedge'],[10,22,3,'bank'],[4,-52,2,'bank'],
-      [5,-72,9,'hedge'],[4,-90,2,'bank'],[4,-109,3,'bank']]){
+      [5,-72,6,'hedge']]){
       for(let i=0;i<count;i++){
         const [X,,Z]=axis(s*x,0,z+i*2.1*Math.sign(z));
         const p=wall(X,Z,1.249),id='ke-garden-'+s+'-'+z+'-'+i;
         b.part('sk.kosice.hlavna.garden.'+id);
-        bed(b,(u,h,v)=>p(u,streetLevel(Z)+.135+h,v),id,form);
+        bed(b,(u,h,v)=>p(u,streetLevel(Z)+.135+h,v),id,form,{shoots:154});
       }
     }
-    for(const z of [20,24,29,34,39,-72,-78,-84]){
-      const [x,,v]=axis(s*(z>0?9.5:3.35),0,z);
-      const p=wall(x,v,-.322-s*Math.PI/2);
-      b.part('sk.kosice.hlavna.garden.benches');
-      const f=elevation(b,(u,y,d)=>p(u,streetLevel(v)+y,d));
-      for(let k=0;k<4;k++){
-        f.box('boards',0xe2e0d4,0,.47,.12*k-.18,2.12,.065,.105);
-        f.box('boards',0xe2e0d4,0,.61+.117*k,.24+.024*k,2.12,.094,.057);
-      }
-      for(const u of [-.79,.79]){
-        for(const d of [-.2,.2])f.box('metal',0x383d3b,u,.215,d,.064,.55,.07);
-        f.box('metal',0x383d3b,u,.44,0,.077,.08,.53);
-        f.box('metal',0x383d3b,u,.69,.273,.05,.57,.064);
-        f.box('metal',0x383d3b,u,.71,.03,.056,.055,.52);
-      }
+    b.part('sk.kosice.hlavna.garden.benches');
+    for(const z of [20,24,29,34,39]){
+      const [x,,v]=axis(s*9.5,0,z);
+      slattedBench(b,x,streetLevel(v),v,-.322-s*Math.PI/2);
     }
   }
+  fountainGarden(b,streetLevel);
 }
 
 export function extendHlavna({layer,park,placed}){
-  let spray,zodiac;
+  let spray,zodiac,levels;
   const garden=layer('Hlavná · park',b=>{
     spray=fountainSpray(b);
     zodiac=fountainSpray(b,'zodiacSpray');
-    streets(b,spray,zodiac);
+    levels=streets(b,spray,zodiac);
   });
   spray.attach(garden);
   zodiac.attach(garden);
+  poolRipples(garden,levels);
   layer('Divadlo',buildTheatre).userData.assetId=theatreId;
   layer('Námestia',b=>{
     for(const {way,line,levels} of plan.context){
@@ -345,7 +349,10 @@ export function extendHlavna({layer,park,placed}){
     });
   }
   const offset=park.children.length;
-  plantTrees(park,plan.trees,0,i=>5.2+(i*7%13)*.29,placed);
+  plantTrees(park,plan.trees,0,i=>{
+    const z=plan.trees[i][1];
+    return (z<-110&&z>-303?8.4:5.2)+(i*7%13)*.29;
+  },placed);
   for(const tree of park.children.slice(offset))tree.position.y=streetLevel(tree.position.z);
 }
 

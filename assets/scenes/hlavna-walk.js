@@ -2,7 +2,7 @@ import {streetTrees,streetSprays} from '../vegetation/street-tree.js';
 import {groundShade} from './kosice-ambient.js';
 import {CatmullRomCurve3,Vector3} from 'three';
 import {portalLeaves} from './presov-leaves.js';
-import {streetLevel} from './kosice-hlavna.js';
+import {streetLevel,streetLawn} from './kosice-hlavna.js';
 
 // West row northbound, east row southbound. Stations use the square frame.
 // The return runs along the opposite pavement, with a continuous turn at the north end.
@@ -42,6 +42,8 @@ export function streetShadow(eye){
 // Keep the full study for the matched views. Along the kilometre-long axis,
 // use the shared crown reduction and skip remote tree clusters and fine masonry.
 export function streetDetail(model){
+  const squareLawn=model.groundCover.sample;
+  model.groundCover.sample=(x,z)=>z< -109||z>91?streetLawn(x,z):squareLawn(x,z);
   const park=model.parts.Trees,shade=groundShade(model);
   const releaseTrees=streetTrees(park);
   const crowns=portalLeaves(park,{detail:false,stride:12,sprays:streetSprays});
@@ -76,7 +78,7 @@ const arrivals={
   'Hlavná 10':[[110,185],[89,6.29,191]],
   'Dolná brána':[[94,132.55],[96,-.45,138]],
   'Hlavná 28':[[36,29],[12,6,36]],
-  'Fontána znamení':[[-47,-235],[-43.61,.5,-242.62]],
+  'Fontána znamení':[[-45.24,-251.01],[-43.61,1.98,-242.62]],
   'Immaculata':[[-52,-270],[-58.67,6.32,-289.64]],
   'Hlavná 88':[[-104,-446],[-124,6,-439]],
   'Hlavná 108':[[-146,-573],[-165,7,-581]],
