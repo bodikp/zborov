@@ -7,7 +7,7 @@ import {fitYards} from './workingYards.js'
 import {inferService} from '../../assets/architecture/resolve.js'
 import {partyGables} from './geo/terraces.js'
 import {simpleBuilding} from '../../assets/architecture/simple-building.js'
-import {roofPatch} from '../../assets/architecture/components.js'
+import {roofPatch,timberDeck} from '../../assets/architecture/components.js'
 import {fronts} from './geo/fronts.js'
 import {wayside} from '../../assets/architecture/wayside.js'
 import {site as memorial} from './geo/gardens.js'
@@ -30,6 +30,7 @@ import canopy from '../../places/sk/localities/zborov/geo/tree25.json' with {typ
 import {propertyPose} from './streetRoute.js'
 import {properties,construct,lotPoint,streetBuildings,coveredBy} from './duklianska2026.js'
 import {byId,renderHouse} from './duklianska.js'
+import {wagonTrack} from '../../assets/vehicles/types.js'
 import {roadField} from './roads.js'
 import {obstructs} from './streetAccess.js'
 import {detailStreet} from './streetCraft.js'
@@ -125,7 +126,8 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     const item=(x,y,z,l,h,b,m,col)=>timber
       ?timber.member('weatherboard',col,x,y,z,l,h,b)
       :deck(m,col,x,y,z,l,h,b,0,false)
-    for(let i=0;i<n;i++)item(s.len*((i+.5)/n-.5),-.088,0,s.len/n-.005,.177,s.w,concrete?'stone':'oak',concrete?0x8a8982:i%3?0xb79a72:0x93724d)
+    if(timber)timberDeck(timber,s,w>3?wagonTrack:0)
+    else for(let i=0;i<n;i++)item(s.len*((i+.5)/n-.5),-.088,0,s.len/n-.005,.177,s.w,concrete?'stone':'oak',concrete?0x8a8982:i%3?0xb79a72:0x93724d)
     if(concrete){
       const lane=crossings[j][6]/1.028085
       item(0,.009,0,s.len,.018,lane,'plain',0x66696a)
@@ -180,6 +182,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   })}
   const exclusion=now?noBuild:[...noBuild,...roadSegments([[2*channelRadius/.85,channel]])]
   const {lots,collides,free,reduced}=settleSites(layout.b,{
+    overhang:.37,margins:now?[]:roads.map(r=>({...r,d:r.d/.85})),
     reserved:[...exclusion,...roads],omitted:layout.omitted,surveyed:now,fitEdges:!now,include:now&&maps.study?.include
   })
   const orient=now?null:entrySide(lots,exclusion)
@@ -370,12 +373,12 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   const buildingFinishes=now&&typeof window!=='undefined'&&!maps.surveyOnly?finishLibrary():null
   building.finish({library:buildingFinishes,timber:'upright'})
   fine.finish({library:buildingFinishes,timber:'joinery'})
-  const regionalMeshes=layer.flatMap(group=>group.children.filter(mesh=>mesh.material?.userData.windowPane))
+  const regionalMeshes=now?layer.flatMap(group=>group.children.filter(mesh=>mesh.material?.userData.windowPane)):[]
   if(architecture.length){
     const live=typeof window!=='undefined'&&!maps.surveyOnly
     const parts=assembly.layer(undefined,null,{parent:local,batch:regionalBatch,finish:historicFinishes??(live?finishLibrary(true):null)})
     for(const mesh of parts.children){
-      regionalMeshes.push(mesh)
+      if(now)regionalMeshes.push(mesh)
       if(coverings.includes(mesh.name.split(' · ')[1]))roofs.push(mesh)
       if(live)sectors(mesh,false,175)
     }
@@ -498,6 +501,12 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     applyLandmarkFinish(finishes,mesh,i,year)
    }))
   }
+  // Historical buildings and crossings are created after the renderer
+  // first traverses the scene. Include nested parts in live lighting,
+  // keeping the modern baked receiver order independent of this list.
+  if(!now)for(const group of [local,...layer])group.traverse(mesh=>{
+    if(mesh.isMesh&&mesh.material?.isMeshStandardMaterial)regionalMeshes.push(mesh)
+  })
   if(now&&typeof window!=='undefined'&&!maps.surveyOnly){
    const meshes=[local,...layer].flatMap(g=>g.children.filter(o=>o.isMesh))
    const finishes=buildingFinishes,details=[]

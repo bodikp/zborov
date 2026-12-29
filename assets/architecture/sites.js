@@ -33,11 +33,12 @@ export function spatial(items=[]){
 }
 
 const axes=o=>[[cos(o.a),-sin(o.a)],[sin(o.a),cos(o.a)]]
-export function overlaps(p,q){
+export function overlaps(p,q){return intersects(p,q,.37)}
+function intersects(p,q,clearance){
   let x=q.x-p.x,z=q.z-p.z
   if(abs(x)+abs(z)>p.w+p.d+q.w+q.d)return false
   const ext=(t,u,v)=>(t.w*abs(u*cos(t.a)-v*sin(t.a))+t.d*abs(u*sin(t.a)+v*cos(t.a)))/2
-  for(let [u,v] of [...axes(p),...axes(q)])if(abs(u*x+v*z)>ext(p,u,v)+ext(q,u,v)+.37)return false
+  for(let [u,v] of [...axes(p),...axes(q)])if(abs(u*x+v*z)>ext(p,u,v)+ext(q,u,v)+clearance)return false
   return true
 }
 export function roadSegments(lines){
@@ -66,7 +67,7 @@ export function entranceBearing(p,roads){
 // Surveyed outlines stay fixed. For inferred settlements test each parcel
 // against previously accepted buildings and protected corridors. The
 // unmodified plan remains the clearance limit for porches and garden rails.
-export function settleSites(rows,{reserved=[],surveyed=true,include,omitted,shrink=[.76,.78],fitEdges=false}={}){
+export function settleSites(rows,{reserved=[],surveyed=true,include,omitted,shrink=[.76,.78],fitEdges=false,overhang=0,margins=[]}={}){
  const index=spatial(reserved)
  const original=rows.map(([id,x,z,w,d,a,peak])=>({id,x,z,w,d,a,peak}))
  const collides=p=>index.hit(p,overlaps)
@@ -103,6 +104,33 @@ export function settleSites(rows,{reserved=[],surveyed=true,include,omitted,shri
      const [x,z]=lotPoint(p,u,v),lot={...p,x,z,w,d}
      if(collides(lot))continue
      lots.push(lot);index.add(lot);reduced++;break
+   }
+ }
+ // Once every accepted site has a place, restore each unconstrained
+ // dimension from its source. A restored box contains the previous fit
+ // and stays within the original, even when that fit was off-centre.
+ if(fitEdges&&reduced){
+   const roof=q=>({...q,w:q.w+2*overhang,d:q.d+2*overhang})
+   const marks=new Map(original.map(p=>[p.id,p]))
+   for(const lot of lots){
+     const mark=marks.get(lot.id)
+     if(mark===lot)continue
+     const [u,v]=lotPoint({x:0,z:0,a:-mark.a},lot.x-mark.x,lot.z-mark.z)
+     const box=(w,d)=>{
+       const [x,z]=lotPoint(mark,w===mark.w?0:u,d===mark.d?0:v)
+       return {...lot,x,z,w,d}
+     }
+     const choices=[box(mark.w,lot.d),box(lot.w,mark.d)].sort((a,b)=>b.w*b.d-a.w*a.d)
+     for(const p of choices){
+       if(index.hit(p,(q,o)=>o!==lot&&overlaps(q,o)))continue
+       // Two roof projections can meet above otherwise clear walls.
+       const outline=roof(p)
+       if(margins.some(m=>intersects(outline,m,0)))continue
+       if(overhang&&lots.some(o=>o!==lot&&intersects(outline,roof(o),0)))continue
+       Object.assign(lot,p)
+       index.add(lot) // The wider box can enter additional spatial cells.
+       break
+     }
    }
  }
  return {lots,collides,free,reduced}

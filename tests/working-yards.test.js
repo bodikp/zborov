@@ -28,6 +28,31 @@ test('an inferred fit remains inside its original mark and behind prior accepted
   assert(!overlaps(...lots)&&!overlaps(lots[1],reserved[0]))
 })
 
+test('a blocked end preserves the full clear span even on a rotated site',()=>{
+  for(const a of [0,.62,Math.PI/2]){
+    const source={x:5,z:-8,a}
+    const [x,z]=lotPoint(source,6,0)
+    const reserved=[{x,z,w:3,d:8,a}]
+    const rows=[['lot',5,-8,12,6,a]]
+    const {lots:[p],collides}=settleSites(rows,{reserved,surveyed:false,fitEdges:true})
+    assert.equal(p.d,6)
+    assert.equal(p.w,12*.76)
+    assert(!overlaps(p,reserved[0]))
+    const [u,v]=lotPoint(p,0,2.99)
+    assert(collides({x:u,z:v,w:.05,d:.05,a}))
+  }
+})
+
+test('restoring a source dimension cannot displace a later neighbour',()=>{
+  const rows=[['first',0,0,12,6,0],['later',0,5,8,4,0]]
+  const reserved=[{x:6.8,z:0,w:2,d:8,a:0}]
+  const {lots}=settleSites(rows,{reserved,surveyed:false,fitEdges:true})
+  assert.equal(lots.length,2)
+  assert.equal(lots[0].d,6*.78)
+  assert.equal(lots[1].d,4)
+  assert(!overlaps(...lots))
+})
+
 test('openings drive paths, boundary gaps and planting exclusions together',()=>{
   const lots=[{x:0,z:0,w:15,d:7,a:0,id:'range'}]
   const roads=roadSegments([[4,[[-25,12],[25,12]]]])
@@ -137,4 +162,44 @@ test('boundary fragments need a matching run across the gap and share exact post
   for(let i=1;i<whole.length;i++)assert.deepEqual(whole[i].l,whole[i-1].r)
   assert.deepEqual(boundary(2.3,14),[])
   assert.deepEqual(boundary(0,9).map(q=>q.j),[0,1,7,8])
+})
+
+test('timber decks end at both landings and carry wear across the graded upper face',async()=>{
+  const {timberDeck}=await import('../assets/architecture/components.js')
+  const {toolsFor}=await import('../assets/architecture/batch.js')
+  const {wagonTrack}=await import('../assets/vehicles/types.js')
+  for(const [w,track] of [[2.45,0],[6.1,wagonTrack]]){
+    const tops=[]
+    const tools=toolsFor({quad(m,c,A,B,C,D,shade,grain){
+      if(Array.isArray(shade))tops.push({A,B,C,D,shade,grain})
+    }},(x,y,z)=>[x,y+.04*x,z])
+    timberDeck(tools,{id:'test',len:29,w},track)
+    assert(tops.length)
+    let edge=-14.5
+    const widths=new Set()
+    for(const {A,B,C,D,shade,grain} of tops){
+      assert(A[2]>D[2]&&B[0]>A[0])
+      assert(grain[0]===0&&grain[2]<0)
+      for(const [x,y] of [A,B,C,D])assert(Math.abs(y-.04*x-.0005)<1e-8)
+      if(A[2]===w/2){
+        assert(Math.abs(A[0]-edge-.0025)<1e-8)
+        edge=B[0]+.0025
+        widths.add((B[0]-A[0]).toFixed(3))
+      }
+      if(shade[0]<1)assert(Math.abs(Math.abs(A[2])-track/2)<.071)
+    }
+    assert.equal(tops.filter(q=>q.shade[0]<1).length,Math.ceil(29/.36)*(track?2:1))
+    assert(widths.size>10)
+    assert(Math.abs(edge-14.5)<1e-8)
+  }
+})
+
+test('a recovered span must also clear both eaves and the whole painted road',()=>{
+  const rows=[['first',0,0,12,6,0],['later',0,5.6,8,4,0]]
+  const reserved=[{x:6.8,z:0,w:2,d:8,a:0}]
+  const options={surveyed:false,fitEdges:true,reserved}
+  assert.equal(settleSites(rows,options).lots[0].d,6)
+  assert.equal(settleSites(rows,{...options,overhang:.37}).lots[0].d,6*.78)
+  const margins=[{x:0,z:5.2,w:8,d:4,a:0}]
+  assert.equal(settleSites(rows.slice(0,1),{...options,overhang:.37,margins}).lots[0].d,6*.78)
 })

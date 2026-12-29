@@ -6,6 +6,7 @@ import {applyDaylight,illuminate,receiverLayout} from '../packages/renderer/dayl
 import {panelDraw,panelSource} from '../packages/renderer/streetPanels.js';
 import {profiles,displaySize,selectedProfile} from '../packages/renderer/display.js';
 import {outdoorLighting} from '../packages/renderer/lighting.js';
+import {nearShadowRange} from '../packages/world/radiance.js';
 import {closeShadowFilter} from '../packages/renderer/radiance.js';
 import {profileCases,equivalentProfiles} from '../apps/asset-lab/measurements.js';
 
@@ -167,4 +168,14 @@ test('the close cascade tracks PCF footprint across shadow resolutions',()=>{
     assert(s.normalBias<2*pitch);
     assert(s.bias<0);
   }
+});
+
+test('the active street supplies the close shadow range independently of the castle',()=>{
+  const village=new T.Vector3(775,-146,-1680);
+  assert.equal(nearShadowRange(village,53),53);
+  assert.equal(nearShadowRange(village,0),0);
+  assert.equal(nearShadowRange(village),0);
+  assert.equal(nearShadowRange(new T.Vector3(2,8,5)),25);
+  assert.equal(nearShadowRange(new T.Vector3(104,8,5)),4);
+  assert.equal(nearShadowRange(new T.Vector3(0,40,0)),0);
 });

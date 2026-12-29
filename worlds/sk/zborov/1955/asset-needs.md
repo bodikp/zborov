@@ -34,6 +34,12 @@ At [H11](https://zborov-lab.bodikp.chatgpt.site/production.html?building=H11#reg
 
 The corrected `farm` view shows both steps reaching the yard, with the same clean stone finish and sharp trim seen on other frontages. Check whether the [furnished Frička study](../../../../assets/building/traditional/farmhouse/fricka-timber-furnished/review.md) can supply the entrance detail. From the side approach, the pedestrian opening should remain distinct from the adjacent gate and meet the actual yard level.
 
+## Estate edges and working plots
+
+At `crossing` and `return`, the western pasture reads as a single lawn. Across `west-landing`, the gable ahead dominates two hard-to-follow turns. The [1944 and 1960 photographs](../../../../places/sk/localities/zborov/discovery-1955.md#ordinary-properties-near-st-sophia) show stronger overlaps among fences, saplings, bank and roofs. Use the dark edges on MP-079 rows 135483–135484 to constrain the direction and extent of divisions. A dark line alone cannot identify a fence type or establish a property owner.
+
+Check how far the [existing rails and planting](../../../../packages/world/workingYards.js) can carry a continuous field edge with grass, shrubs, short lengths of weathered timber and useful breaks. Where the evidence supports an edge but its use is unclear, keep the profile low. Avoid a stock rail on every plot. Compare `crossings-plan` with both footbridge approaches, the carriage crossing and the walk toward St Sophia. Look for legible turns and deep plots while keeping the central estate open, gate widths usable and the landmark silhouettes clear.
+
 ## Cultivated ground at walking height
 
 In `east-fields` the [worked strips](review.md#cultivated-strips-at-walking-height) now continue into the terrain tone. The [rough grass and meadow](../../../../assets/ground/settlement.js) still look like separate clumps and stop abruptly in the middle distance. Look for continuous low cover between taller stems and a gradual transition to distant ground. Compare the height, spacing and direction of plants with the uncultivated turning ground at `south-bank-turn`. Test the same [strip boundaries](../../../../assets/ground/strips.js) from `north-crops` and `west-crops`. The [aerial](../../../../places/sk/localities/zborov/discovery-1955.md#south-along-the-east-bank) supports open ground. Crop species and cultivation dates are unknown.

@@ -7,6 +7,27 @@ const {PI,sin,cos,min,max}=Math;
 export const turn=PI/2;
 export const sequence=(n,f)=>Array.from({length:n},(_,i)=>f(i));
 
+// Continuous top datum and surveyed ends. Wear is an inference about
+// traffic, independent of the timber joints and the collision surface.
+export function timberDeck(tools,{id,len,w},track=0){
+  const n=Math.ceil(len/.36),pitch=len/n;
+  const tones=[0xab9074,0x967960,0xa28568,0xb79d80,0xad9072,0x927863];
+  let start=-len/2;
+  for(let i=0;i<n;i++){
+    const pick=part=>sample(id,'plank/'+i+'/'+part);
+    const end=i===n-1?len/2:pitch*(i+1+.22*(pick('joint')-.5))-len/2;
+    const x=(start+end)/2,t=(x+len/2)/len;
+    const fade=.57+.19*pick('wear')+.12*Math.sin(Math.PI*t);
+    const drift=.07*Math.sin(2*Math.PI*t);
+    const profile=track>0&&w>track+1
+      ?[track/2,-track/2].flatMap(z=>[[z+drift+.32,1],[z+drift,fade],[z+drift-.32,1]])
+      :[[w*.4,1],[drift,fade],[w*-.4,1]];
+    tools.plank('weatherboard',tones[Math.floor(pick('tone')*tones.length)],x,-.088,
+      end-start-.005,.177,w,profile);
+    start=end;
+  }
+}
+
 // All dimensions are in metres. +Z is outside a wall. Nested coordinate
 // systems let the same detail attach to either end or to a separate wing.
 export function frame(batch,point=(...p)=>p){

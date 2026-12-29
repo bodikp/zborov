@@ -81,6 +81,12 @@ for(let n of [1955,2026]){
    const margins=footways.map(s=>({...s,d:s.d/.85}))
    for(const bed of yards.beds.filter(b=>b.id.startsWith('estate/')))
      if(margins.some(w=>overlaps(bed,w)))fail(n,'shrub over footway',bed.id)
+   const receivers=new Set(town.regionalMeshes)
+   if(receivers.size!==town.regionalMeshes.length)fail(n,'duplicate lighting receiver')
+   for(const group of ['Šerédy manor','St Sophia','St Margaret','Crossings','Regional']){
+     if(!town.regionalMeshes.some(m=>m.name.startsWith(group+' · ')&&!m.material.userData.windowPane))
+       fail(n,'missing opaque lighting receivers',group)
+   }
    const panes=town.regionalMeshes.filter(m=>m.material.userData.windowPane)
    if(!panes.some(m=>m.name==='Šerédy manor · glazing'))fail(n,'manor absent from window reflections')
    // Road contact alone does not detect walking on the river bed.

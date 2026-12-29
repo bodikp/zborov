@@ -132,7 +132,7 @@ export function toolsFor(batch,point){
   const quad=(m,c,A,B,C,D,s,metric,coat,interfaces)=>batch.quad(m,c,point(...A),point(...B),point(...C),point(...D),s,null,metric,coat,interfaces);
   const pane=(m,c,x,y,z,w,h,s,interfaces)=>quad(m,c,[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],
     [x+w/2,y+h/2,z],[x-w/2,y+h/2,z],s,null,undefined,interfaces);
-  function block(m,c,x,y,z,w,h,d,longGrain){
+  function block(m,c,x,y,z,w,h,d,longGrain,profile){
     const row=t=>[[-1,1],[1,1],[1,-1],[-1,-1]].map(([i,j])=>point(x+i*w/2,t,z+j*d/2));
     const lo=row(y-h/2),hi=row(y+h/2);
     // Project along the member after applying its placement and slope.
@@ -143,10 +143,20 @@ export function toolsFor(batch,point){
       const j=(k+1)%4;
       batch.quad(m,c,lo[k],lo[j],hi[j],hi[k],.77,axis===(k%2?0:2)?null:along);
     }
-    batch.quad(m,c,...hi,1,axis===1?null:along);
+    // A transverse plank can carry a wear profile along its grain.
+    // Split only the upper face, sharing the same UV projection throughout.
+    if(profile){
+      let [A,B]=hi,shade=1;
+      for(const [offset,f] of [...profile,[-d/2,1]]){
+        const C=point(x+w/2,y+h/2,z+offset),D=point(x-w/2,y+h/2,z+offset);
+        batch.quad(m,c,A,B,C,D,[shade,shade,f,f],along);
+        A=D;B=C;shade=f;
+      }
+    }else batch.quad(m,c,...hi,1,axis===1?null:along);
     batch.quad(m,c,...lo.reverse(),1,axis===1?null:along);
   }
   const box=(m,c,x,y,z,w,h,d)=>block(m,c,x,y,z,w,h,d,false);
   const member=(m,c,x,y,z,w,h,d)=>block(m,c,x,y,z,w,h,d,true);
-  return {quad,pane,box,member};
+  const plank=(m,c,x,y,w,h,d,profile)=>block(m,c,x,y,0,w,h,d,true,profile);
+  return {quad,pane,box,member,plank};
 }

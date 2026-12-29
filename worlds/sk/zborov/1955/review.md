@@ -1,5 +1,5 @@
 ---
-revision: "f6ae07e0"
+revision: "0bd78347"
 achieved:
   accuracy: 1
   realism: 1
@@ -7,6 +7,61 @@ achieved:
 ---
 
 # Zborov · 1955 · Review
+
+## Street review · 0bd78347
+
+[Target](target.md) · [Evidence](evidence.json) · [Dated placements](placements.json) · [Camera set](views.json) · [Open asset needs](asset-needs.md)
+
+Independent reviewer `review1955` used [Visit judge v2](../../../../.agents/skills/world-building/review.md) without previous reviews or scores. The 24 unmarked 640 × 400 [visitor stills](../../../../tools/render-street-live.mjs) used headless Chromium on Linux with SwiftShader, full surfaces, live shadows, detail and reflections, with no daylight atlas. The target remains A2/R3/C3.
+
+**A1 overall.** The river sequence and broad arrangement of the estate have stronger support locally. In `a80`, `estate-side` and `manor`, A80 and pre-fire S01/S02 support the roof, tower openings and arches. The tower foot needs more screening and the right canopy is thin. The A80 camera was fitted to the print. The placement register also draws on the [historical mosaic](../../../../places/sk/localities/zborov/discovery-1955.md). Neither comparison independently verifies dimensions.
+
+In `residence`, `sophia`, `crossing` and `return`, R13 and R14 show tighter boundaries, fences and poles. The 1944 span and 1960 building works leave the rail design and state of clearance in 1955 uncertain. The five wall fragments remain one plausible interpretation. In `plan`, MP-079 shows longer plot divisions, a stronger rectangular edge near the bend and layered banks. The camera clips the footbridge and misses the main crossing and manor. Flight year, registration and the first-edition sheet contents remain open.
+
+**R1 at street level.** At the crossing the regular plank bands, smooth banks and repeated shrubs give way to an expanse of turf. The two landmarks look isolated. The `main` bridge is wider but repeats the rails and decking. `return` looks south along the bank. In `first-chapel`, St Anne appears beside a gable and the parish spire is clipped. In `parish`, shallow dark openings and bare ground stand out.
+
+The reviewer could read the door bracing, steps and approaches in `gate-north`, `east-bend` and `field-fork`. In `side-yard` the window pair, projecting corners and unusually tall block base fill the frame. Across `duklianska`, `west-bend`, `east-plot`, `south-bank-pair`, `bend-yard` and `south`, the roof and wall families vary but short rail runs, empty yards and weak field divisions recur. The stills show little sign of occupation.
+
+At Makovica, `skyline` shows a recognisable ruin. The faceted right cliff, stretched surface and abrupt foliage contact in `old-gate` weaken the approach. The irregular wall crowns and depth in `upper-ward` are stronger, though the lawn and woodland silhouettes repeat. A82 supports local vegetation in the masonry. It cannot verify the entire path or skyline.
+
+**C2.** The reviewer traced the [settlement](../../../../packages/world/valley.js) through the [regional builder](../../../../packages/world/regional.js) to shared templates, including H2 and H166 Richvald, H111 Frička, H248 and H245 Podhradie, H232 cart barn, H246 Frička and H247 Dlhá Lúka. Of 251 candidates, 234 resolve through eight templates, six are accounted for elsewhere and eleven remain pending. These are H38, H54, H55, H58, H108, H109, H124, H130, H131, H192 and H194. The six landmark treatments include a shared timber span with local anchors for the footbridge. No L2 property is identified. The supplied walks covered the river and Duklianska in both directions. The reviewer did not inspect every plot, gate or threshold, navigate in real time or assess transitions. The approach contact check excludes the first 45 cm beside the step.
+
+## Follow-up checks after 0bd78347
+
+These comparisons and automated checks are outside the score above.
+
+### Clearance and source dimensions
+
+After 0bd78347 the [site fitter](../../../../assets/architecture/sites.js) tests each reduced box again after all accepted sites are in place. It can recover a whole source dimension within the original rectangle, subject to the same clearance against roads, river, landmarks and neighbours. The initial reduction retained 59.28% of each rectangle. Recovering one axis on 11 sites raises their shares to 76% or 78%, adding approximately 255 square survey metres across the register. This compares two model footprints. The actual roof edges, overhangs and living areas are uncertain.
+
+| Remaining constraint on original rectangle | Full width restored | Full depth restored | Both dimensions still reduced |
+| --- | --- | --- | --- |
+| Road | — | H50, H66, H69, H155, H199, H204, H218 | H70, H119, H161, H227 |
+| Neighbour | H212 | H136, H150, H196 | H79, H81, H169, H171 |
+| Channel | — | — | H44, H107 |
+| Road and neighbour | — | — | H221 |
+
+H70 and H227 both began as 21 × 7 m marks. Their fitted centres each moved 2.52 m along the long axis in the original fit. Both retain 15.96 × 5.46 m. The first trial widened H227, but its eaves would have entered the full road width. Both remain L1. Neither the shift nor the dimensions establish a historical setback.
+
+Independent reviewer `visit_frozen` found that the trial's wall clearances missed roof projections and the margins of painted roads. The second pass tests the two 0.37 m eaves together and uses the full road width for expansion. This cancels six proposed expansions and changes the free axis on H66 and H218. The check only governs expansion. Existing tight pairs H78/H79 and H80/H81 still need a check in three dimensions. A changed span can also change the inferred entrance, an adjoining yard or a template, even if the centre stays fixed.
+
+The [walk check](../../../../packages/world/checks/village-walk.mjs) found all 234 template placements, 305 approaches, 681 full-width sections, 27,404 unblocked approach samples and 13,966 road samples without conflicts. All 156 strips retained cultivated ground and the 29,638 lane probes stayed clear of cultivation. The two-era run completed 12,656 steps with zero failures. These checks cover navigation and ground masks. Roof contacts and the appearance of the thresholds still require visual checks.
+
+### Close light in the dated visitor
+
+The street already requested a close shadow map. The [lighting adapter](../../../../packages/world/radiance.js) previously ignored that request outside 2026. The [settlement](../../../../packages/world/valley.js) now registers opaque landmark and crossing materials as well as window panes and regional buildings after loading. The modern daylight receiver order stays separate.
+
+Independent reviewer `visit55` compared the change alone against 0bd78347 at 640 × 400. The two sills at `side-yard` gained the clearest contact shadows. Branches at `estate-side` and rails at `crossing` cast finer shadows. The `gate-north` façade barely changed. The gallery remained legible in `a80`. Stones at `residence-wall` had darker contacts, though the control JPEG used stronger compression. No visible seams or detached shadows in the six stills. Motion stability remains untested.
+
+### Timber decks and landings
+
+In `main` and `crossing` the original repeating third board produced regular stripes across the entire deck. The [shared timber deck](../../../../assets/architecture/components.js) now varies joint positions and board tones. The surface darkens in one broad band on the footbridge and two narrower bands 1.63 m apart on the three wide crossings, using the wagon model's track. Wear, timber colour and the 5 mm joints are inferred. The [component checks](../../../../tests/working-yards.test.js) cover grade, grain, both ends and the distribution of wear. They do not demonstrate a wagon can navigate the approaches.
+
+Matched `crossing` views with the lighting update show less regular banding. The wider span in `main` reads as two tracks on timber, though the aprons remain smooth. Reviewer `review1955` checked the supplementary `west-landing` frame. The rails terminate cleanly and the apron is continuous. It is difficult to see where to turn in front of the repeated gables opposite. The wider `yard-approach` frame also confirms that H111 has a tall, very regular masonry base across the sloping site. These trials used the first footprint expansion pass.
+
+### Southern working ground
+
+The [southern fork comparison](../../../../places/sk/localities/zborov/discovery-1955.md#southern-fork-and-field-margins) led to 12 blocks with 156 strips across the settlement, up from eight blocks with 128 strips. The new view `southern-fields-plan` shows the fan west of the street, the diagonal tree line and the change in direction beyond the fork. Independent reviewer `review1955` compared the four MP-079 tiles and the visitor output. The photographed boundaries are denser, with more irregular margins closer to the yards. In the matched `bend-yard` view a row of trees now appears left of H232. At `field-fork` the change is peripheral. In `south` it is difficult to see any difference. In the new `southern-end` view the road stays clear, but roofs hide most of the cultivated land. The new `crossings-plan` shows St Sophia, the manor and both central bridges together. Sparse west-bank divisions remain conspicuous. Neither new angle has a matched control. The review supports a better overhead layout with limited gains at walking height.
 
 ## Street review · f6ae07e0
 
