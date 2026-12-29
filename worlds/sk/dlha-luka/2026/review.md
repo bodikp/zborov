@@ -29,3 +29,11 @@ Open `dlha-luka.html#panska`. Run `node --test tests/dlha-luka.test.js tests/vis
 The survey supplies 13,459 filtered canopy candidates. Six inferred pavilion birches and eight bank trees bring the total to 13,473. Each uses a stable library specimen rooted on the emitted terrain. Species, size and position are estimates. Far crowns still appear flatter.
 
 Follow-up after the scored review moved the sign clear of the awning, removed the conflicting driveway and verge at 70825887 and added shared bank plants near the bridge. These changes have no independent rescore. Keep the A2/R2/C2 goal and through-walk acceptance open pending continuous inspection, current crossing and church access evidence, dated side and reverse views and wider parcel checks.
+
+## Focused builder recheck · b845571
+
+In the Chromium software WebGL visit, compare afternoon views at 870 × 500 and a 55° vertical field. From (157.5, −3.5, 18.1) look towards (158, −6, 4) and (157, −6, 33). Compared with 8478e72, the former flat strip now has a varying gravel edge and a visible downstream drop. The pale band across the drop remains abrupt. The water surface uses the shared ripple material and has no flow simulation. Bank planting still looks sparse beyond the span.
+
+From (169, −3.55, 18.5) look at (135, −3.8, 17). Both rails lead to the paved path. From (−30, 4, −68) look towards (−43, 6, −91). Previously the right fence ran across the pavement into Hlavná. The boundary now turns behind the pavement and the opening frames the path between two planted edges. Compare the local [survey observations](../../../../places/sk/localities/dlha-luka/README.md#pánska-and-the-churchyard). The diagnostic cameras were for inspection only.
+
+Run `node --test tests/dlha-luka.test.js tests/visitor-flight.test.js`. Rays check the deck and paving joins at the centre and 60 cm either side. The gate test checks the boundary against road, pavement and approach. The keyboard test enters once and uses forward and turn inputs at a simulated 20 Hz to reach the gate and return. The largest observed vertical step was 4.9 cm. It follows known directions and cannot establish unaided orientation, actual frame rates or current passage. The scores above remain attached to the earlier independent review.
