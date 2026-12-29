@@ -118,6 +118,14 @@ Compared with 96872587, the same thirteen extended houses now group existing fro
 
 The returning independent reviewer preferred the breaks between rooms at `field-fork` and `west-bend`. At `fork-front` there is plaster between the surrounds and the porch still lines up with the path. The reviewer saw no new contact issue in `fork`, `new-turn` or `bend-yard`. Identical joinery and uniformly clean walls still give the houses away. This was a focused comparison. [R13](../../../../research/village/images.md#1944-to-1960) shows pairs around porches in 1944. The 1957 Bogliarka [PH-05](../../../../research/interiors/1900-1960.md#dated-photographs) shows a close pair at the gable with wider spacing along the side. Neither determines the layout of an individual 1955 property.
 
+### Partial yard fences
+
+At f6ae07e0 the reviewer spotted a freestanding four-bay fence in `bend-yard` beside H232. It stopped halfway along the side of the plot, with nothing across the opening. The [yard builder](../../../../assets/architecture/yards.js) now keeps a lone run if it spans more than half that side. Shorter runs can still frame openings together. This threshold is a visual inference. The aerial mosaic cannot establish which individual yards were fenced.
+
+Across 231 properties this removed 54 short runs (199 bays) on 46 properties. Reusing the same end points for adjacent bays also corrected 93 duplicate post positions caused by floating-point differences. The remaining 2,225 bays share 2,513 distinct post locations. All 302 approach paths and the list of 2,908 planting identifiers matched the previous build. The walk passed 12,656 steps with no blocked approach sample.
+
+The returning independent reviewer preferred the open approach in `bend-yard`, though the yard edge is less distinct. The gaps at `fork-front` and `field-fork` still read clearly. They saw no regression in `west-bend` or `new-turn`. In `range` the rail runs in front of H116’s double doors. The access line goes west behind the rail via (−122.7, 57.6) toward (−146, 60). The opening is outside the frame. The approach check establishes clearance along that path, leaving the wagon turn untested.
+
 ## What was built at 9482f12c
 
 The model uses L1 for **214 ordinary buildings** out of 245 candidate marks. All 214 resolve through the shared regional house builder. The six dedicated L3 states remain in the [target](target.md). No ordinary property meets the threshold for L2. See the [search area near St Sophia](../../../../places/sk/localities/zborov/discovery-1955.md#ordinary-properties-near-st-sophia).

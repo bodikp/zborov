@@ -95,3 +95,13 @@ test('intersecting dirt roads keep a packed bed without interpolating across unr
   }
   field.tex.dispose()
 })
+
+test('boundary fragments need a matching run across the gap and share exact posts',()=>{
+  const lot={x:0,z:0,w:15,d:7,a:0,id:'range'}
+  const boundary=(x,w)=>workingYards([lot],[],[],w?[{x,z:-8.7,w,d:1,a:0}]:[]).rails
+  const whole=boundary()
+  assert.equal(whole.length,9)
+  for(let i=1;i<whole.length;i++)assert.deepEqual(whole[i].l,whole[i-1].r)
+  assert.deepEqual(boundary(2.3,14),[])
+  assert.deepEqual(boundary(0,9).map(q=>q.j),[0,1,7,8])
+})

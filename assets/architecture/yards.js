@@ -101,16 +101,21 @@ export function workingYards(lots,doors,roads,reserved=[],walks=[]){
       const key=id+'/'+sign,offset=side+2.7+3.4*sample(key,'boundary')
       const n=Math.ceil((span+4)/2.2),step=(span+4)/n
       const fence=sample(key,'rail')<.68
+      // Reuse exact end points. Recomputing u + step can produce two
+      // different floating-point keys for one shared post.
+      const posts=Array.from({length:n+1},(_,j)=>point(j*step-span/2-2,sign*offset))
       const run=[]
       for(let j=0;j<n;j++){
-        const u=j*step-span/2-2
-        const l=point(u,sign*offset),r=point(u+step,sign*offset)
+        const l=posts[j],r=posts[j+1]
         const box=segment(l,r,.19)
         if(!fence||blocked(box))continue
         run.push({...box,id,l,r,j})
       }
-      for(const [i,q] of run.entries()){
-        if(run[i-1]?.j!==q.j-1&&run[i+1]?.j!==q.j+1)continue
+      // A short piece can frame an opening opposite another run. Alone
+      // it should describe most of the boundary or leave the yard open.
+      const bays=run.filter(({j},i)=>run[i-1]?.j===j-1||run[i+1]?.j===j+1)
+      const divided=bays.some(({j},i)=>i>0&&bays[i-1].j!==j-1)
+      if(divided||bays.length>n/2)for(const q of bays){
         occupied.add(q);rails.push(q)
       }
       for(let j=0;j<n;j++){
