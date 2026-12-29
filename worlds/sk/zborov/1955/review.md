@@ -40,11 +40,19 @@ A separate reviewer inspected nine local visitor stills. At `new-turn` H174 clos
 
 ### Porch houses across the settlement
 
-At b68ac84d the three comparison houses looked nearly identical. The [Podhradie porch house](../../../../assets/building/traditional/house/podhradie-porch/brief.md) now accepts a pantry at either end. The [1917 account, YR-10](../../../../research/interiors/1900-1960.md#zborov-and-podhradie) lists a pantry, best room and flowered porch. Its description does not locate them. One high light on each of three adjacent faces and a close pair at the opposite end are design choices. [BG-10](../../../../research/interiors/skanzen.md) records shingles at a Richvald farm. R13 suggests little projecting gables. Neither identifies a specific 1955 roof here.
+At b68ac84d the three comparison houses looked nearly identical. The [Podhradie porch house](../../../../assets/building/traditional/house/podhradie-porch/brief.md) now accepts a pantry at either end. The [1917 account, YR-10](../../../../research/interiors/1900-1960.md#zborov-and-podhradie) lists a pantry, best room and flowered porch. Its description does not locate them. The first revision put a high window on three adjacent faces and a close pair at the opposite end. [BG-10](../../../../research/interiors/skanzen.md) records shingles at a Richvald farm. R13 suggests little projecting gables. Neither identifies a specific 1955 roof here.
 
 The dated assembly chooses room orientation, porch form and roof covering independently after fitting entrances. Of 32 houses on this plan, 18 have the pantry on the left and 13 on the right when facing the entrance. H113 keeps its explicit group assignment. There are 17 gabled porch selections and 14 shingle roofs. These are illustrative choices. A porch still needs physical clearance to appear. Comparing both assemblies found identical accepted sites, approach geometry, rails and beds across the village.
 
-The independent review of seven local visitor stills found less repetition at `bend-row` and `lane-end`. All three compared houses still repeat the same high window. H174 has a clear pedestrian opening at `gate-oblique`. At `gate-passage` a tree screens part of the wagon gate but the trunk stands outside the drive. No visible gaps or buried steps. The `east-bend` control was pixel-identical. The `new-turn` street remained legible.
+At 26d53a56 the independent review of seven local visitor stills found less repetition at `bend-row` and `lane-end`. All three compared houses still repeated the same high window. H174 has a clear pedestrian opening at `gate-oblique`. At `gate-passage` a tree screens part of the wagon gate but the trunk stands outside the drive. No visible gaps or buried steps. The `east-bend` control was pixel-identical. The `new-turn` street remained legible.
+
+### Pantry light and clay roofs
+
+The revised pantry gets an end window and one smaller opening on the front (20) or rear (11). Dimensions and orientation are inferred. The shared [gable roof](../../../../assets/architecture/components.js) supplies verge boards and ridge caps on 18 Podhradie and nine Stebník houses. Their eave and peak positions follow the existing template. The roof covering remains a hypothesis.
+
+Testing projecting tile edges gave clearer rows at `lane-end`, but the independent reviewer and build owner both saw curved moiré bands at `field-fork`. In the revised version the [filtered material](../../../../assets/materials/roof-weather.js) supplies fine courses. Broader colour changes meet at shared vertices. The ridge and verge remain physical.
+
+The reviewer compared all three local visitor stills again. The curved bands disappeared at `field-fork` and the ridge stayed distinct. Individual courses are softer at `lane-end`. The darker shingle covering at `bend-row` remained convincing. No visible new contact or lighting defects. Shimmer in motion remains untested. The full walk check found no blocked approaches or road contacts.
 
 ## What was built at 9482f12c
 
