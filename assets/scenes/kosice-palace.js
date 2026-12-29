@@ -1,5 +1,6 @@
 // KE-WM-48773863 (main elevation) and KE-WM-131443838 (shop wing).
 // Distances along each plane are estimates within the mapped parcel.
+import {consoleBlock} from '../architecture/stucco.js';
 import {wall,elevation} from '../architecture/stonework.js';
 import {reveals,curtains} from '../architecture/reveals.js';
 import {figure,relief,curl} from '../architecture/carved-figure.js';
@@ -43,7 +44,18 @@ function opening(f,inside,hole,i,upper,wing,centre,paint){
     f.box('skim',cream,x,t+.068,.033,w+.24,.136,.143);
     for(const s of [-1,1])f.strip('skim',cream,[x,t+.181],[x+s*(r+.12),t+.092],.12,.082);
   }
+  if(upper){
+    for(const s of [-1,1]){
+      const u=x+s*(r+.139);
+      f.box('skim',0xd9ae98,u,y,.056,.049,h+.108,.087);
+      f.strip('skim',cream,[u,t+.062],[u+s*.142,t+.211],.156,.076);
+      f.box('skim',cream,u,t+.053,.094,.187,.121,.234);
+    }
+    f.box('skim',cream,x,t+.239,.161,.143,.21,.146);
+  }
   if(upper&&!centre){
+    f.pane('render',paint,x,b-.343,.014,w+.29,.414,[.82,.83,.24,.24]);
+    for(const s of [-1,1])consoleBlock(f,x+s*r*.899,b-.12,.105,.131,.166,cream);
     f.box('skim',cream,x,b-.134,.061,w+.28,.095,.234);
     for(const s of [-1,1]){
       f.box('skim',cream,x+s*r*.91,b-.497,.045,.049,.487,.076);
@@ -162,6 +174,7 @@ function elevationBays(b,f,a){
   }
   reveals(f,paint,w,0,g,.428,lower);
   reveals(f,paint,w,g,h,.428,upper);
+  f.pane('render',paint,w/2,h-.653,.009,w-.012,.83,[.91,.91,.29,.29]);
   for(const [y,t,d] of [[g-.178,.093,.213],[g,.197,.342],[g+.148,.063,.239],
     [h-1.012,.069,.26],[h-.91,.093,.356],[h-.193,.133,.439],[h-.068,.124,.543]])
     f.box('skim',cream,w/2,y,d*.39,w+.031,t,d);

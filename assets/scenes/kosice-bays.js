@@ -1,3 +1,4 @@
+import {merchantTrim,turretReturn} from './kosice-stucco.js';
 // Local exceptions to the shared merchant, palace and tenement frames.
 // Projections and moulding depths remain estimates from the street.
 import {elevation,wall,turn,hip} from '../architecture/stonework.js';
@@ -7,6 +8,8 @@ export function streetBays(b,a){
   const {angle,address,width:w,ground:g,storey,eave:h,trim,paint,base}=a;
   const origin=wall(a.x,a.z,a.angle);
   const f=elevation(b,(u,y,d)=>origin(w/2+u,y+base,d));
+  merchantTrim(f,a);
+  if(a.turret)turretReturn(f,elevation(b,(u,y,d)=>origin(-d,base+y,u-a.depth/2)),a);
   // A filled roundel needs a fan. Wide moulding strips leave radial gaps.
   const disk=(material,tint,u,y,d,r)=>{
     const edge=i=>[u+r*Math.cos(i*Math.PI/16),y+r*Math.sin(i*Math.PI/16),d];

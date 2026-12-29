@@ -21,7 +21,7 @@ export function resolveFront(spec){
   return {...a,x,z,width,angle,eave,rise:Math.min(a.depth*.5,7)*Math.tan(a.pitch*Math.PI/180)};
 }
 const shadow=0x4f4840,iron=0x343632;
-function sash(d,x,y,w,h,trim,style,seed,wood=seed%4?0xe0d9c9:0x735e49,face=d){
+function sash(d,x,y,w,h,trim,style,seed,wood=seed%4?0xe0d9c9:0x735e49,face=d,lights=2){
   const {pane,box}=d;
   const {strip}=face;
   const inset=face!==d,offset=inset?.098:0;
@@ -50,12 +50,12 @@ function sash(d,x,y,w,h,trim,style,seed,wood=seed%4?0xe0d9c9:0x735e49,face=d){
   if(inset){
     curtains(d,x,y,w,h,seed);
     for(const k of [-1,1]){
-      pane('joinery',wood,x+k*w*.223,y,.062+offset,.025,h);
+      if(lights===2)pane('joinery',wood,x+k*w*.223,y,.062+offset,.025,h);
       face.pane('skim',trim,x+k*(w*.5+.04),y,.036,.06,h+.16);
     }
     face.box('standing',0x998b79,x,y-h*.5-.026,.013,w+.49,.037,.49);
   }
-  box('joinery',wood,x,y,.066+offset,.055,h,.05);
+  for(let i=1;i<lights;i++)box('joinery',wood,x+w*(i/lights-.5),y,.066+offset,.055,h,.05);
   box('joinery',wood,x,y+.18*h,.07+offset,w,.067,.05);
   face.box('bandStone',trim,x,y-.5*h-.11,.14,w+.57,.16,.31);
   face.box('skim',trim,x,y+.5*h+.12,.11,w+.44,.16,.23);
@@ -205,6 +205,21 @@ function cornerTower(batch,f,a){
   }
 }
 
+// The opening, its plaster surround and the joinery use the same axes.
+// Where a balcony serves a group of arches, keep the spring line level.
+export function upperOpening(a,i,j){
+  const n=a.bays,step=a.width/n;
+  const x=(a.centres?.[i]??(i+.5)/n)*a.width;
+  const round=!j&&a.roundBays?.includes(i);
+  const balcony=a.balcony&&!j&&Math.abs(i-(n-1)/2)<1;
+  const landing=round&&a.balcony&&a.balconyWidth&&Math.abs(x-a.width/2)<a.balconyWidth/2;
+  const y=a.ground+a.storey*(j+.48);
+  const width=Math.min(a.sashWidth??1.49,step*.55);
+  const height=a.storey*(landing?.68:balcony?.69:.5);
+  const centre=y-(landing?.09*a.storey:balcony&&!round?.39:0);
+  return {x,y:centre,width,height,balcony,round};
+}
+
 export function buildFront(batch,spec,facade){
   const a=resolveFront(spec),{width:w,depth:d,eave:h,ground:g,trim,paint,bays:n,levels:l}=a;
   const local=wall(a.x,a.z,a.angle);
@@ -262,36 +277,30 @@ export function buildFront(batch,spec,facade){
   if(a.gable)gable(f,w,h,trim);
   for(let j=0;j<l-1;j++){
     const holes=[];
-    const y=g+a.storey*(j+.48);
     if(j)box('skim',trim,w/2,g+a.storey*j,.065,w,.14,.12);
     for(let i=0;i<n;i++){
-      const x=(a.centres?.[i]??(i+.5)/n)*w;
+      const {x,y:centre,width,height,balcony:onBalcony,round}=upperOpening(a,i,j);
       if(a.turret&&x<2.75)continue;
       const style=inset&&a.hoods===null?0:a.hoods==='flat'?1:a.type==='plain'?0:j===0?2:1;
-      const onBalcony=a.balcony&&j===0&&Math.abs(i-(n-1)/2)<1;
-      const height=a.storey*(onBalcony?.69:.5);
-      const width=Math.min(a.sashWidth??1.49,step*.55);
-      const round=a.roundBays?.includes(i)&&!j;
       if(round){
         const r=width*.5;
-        f.arch('glass',0x38454b,x,y-height*.5,.056,width,height+r,r,.16,accent,false);
-        box('joinery',trim,x,y,.12,.076,height,.09);
-        box('joinery',trim,x,y+height/2,.12,width,.08,.09);
-        for(const k of [-1,1])f.strip('joinery',trim,[x,y+height/2],[x+k*r*.707,y+height/2+r*.707],.13,.045);
-        box('skim',accent,x,y-height*.5,.13,width+.44,.15,.29);
+        f.arch('glass',0x38454b,x,centre-height*.5,.056,width,height+r,r,.16,accent,false);
+        box('joinery',trim,x,centre,.12,.076,height,.09);
+        box('joinery',trim,x,centre+height/2,.12,width,.08,.09);
+        for(const k of [-1,1])f.strip('joinery',trim,[x,centre+height/2],[x+k*r*.707,centre+height/2+r*.707],.13,.045);
+        box('skim',accent,x,centre-height*.5,.13,width+.44,.15,.29);
       }else{
-        const centre=y-(onBalcony?.39:0);
         if(inset)holes.push({x,y:centre,w:width,h:height});
         sash(lining,x,centre,width,height,trim,style,seed+i+(inset?7:1)*j,
-          a.sashColour??(inset?(seed%4?0xe0d9c9:0x735e49):undefined),f);
+          (Array.isArray(a.sashColour)?a.sashColour[j]:a.sashColour)??(inset?(seed%4?0xe0d9c9:0x735e49):undefined),f,width>2?4:2);
       }
       if(a.accent){
-        for(const s of [-1,1])box('skim',accent,x+s*(width/2+.24),y,.12,.09,height+.38,.18);
-        box('skim',accent,x,y-height/2-.21,.14,width+.61,.072,.31);
+        for(const s of [-1,1])box('skim',accent,x+s*(width/2+.24),centre,.12,.09,height+.38,.18);
+        box('skim',accent,x,centre-height/2-.21,.14,width+.61,.072,.31);
       }
       if(a.hoods&&j===0&&!round){
         // Project a hood on console blocks above the window surround.
-        const span=Math.min(2.06,step*.84),top=y+height*.5+.29-(onBalcony?.39:0);
+        const span=Math.min(2.06,step*.84),top=centre+height*.5+.29;
         for(const side of [-1,1]){
           box('skim',trim,x+side*(span/2-.16),top-.12,.21,.14,.26,.22);
           if(a.hoods==='pediment')f.strip('skim',trim,[x+side*span*.51,top+.025],[x,top+.36],.28,.094);
@@ -305,7 +314,7 @@ export function buildFront(batch,spec,facade){
   }
   if(a.balcony){
     const rail=a.balconyDepth?elevation(batch,(x,y,z)=>point(x,y,z*a.balconyDepth)):f;
-    balcony(rail,w/2,g+.11,Math.min(.75*w,step*(n%2?1.44:2.13)),trim);
+    balcony(rail,w/2,g+.11,a.balconyWidth??Math.min(.75*w,step*(n%2?1.44:2.13)),trim);
   }
   const openings=a.shops??(a.shop?Math.max(2,Math.round(w/3.6)):n);
   const run=a.passage?.shopEnd??w;
@@ -475,7 +484,7 @@ export function buildFront(batch,spec,facade){
   if(a.returnWall){
     const s=a.returnWall,pt=(u,y,z)=>point(s>0?w+z:-z,y,-d/2-s*u);
     const side=elevation(batch,pt);
-    for(let i=0;i<Math.floor(d/3);i++)for(let j=0;j<l;j++)
+    for(let i=0;i<Math.floor(d/3);i++)for(let j=a.turret?1:0;j<l;j++)
       sash(side,-d/2+1.65+i*3,j?g+a.storey*(j-.52):2.1,1.22,1.9,trim,j?1:0,i+seed);
     for(const y of [g,h-.25])side.box('skim',trim,0,y,.1,d,.21,.35);
   }

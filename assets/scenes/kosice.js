@@ -1,3 +1,4 @@
+import {squareTrim} from './kosice-stucco.js';
 import {weathered} from '../architecture/wall-weathering.js';
 import {palaceFront} from './kosice-palace.js';
 // Hlavné námestie. 200 × 200 m in the MP-180 study frame, Y up, north -Z.
@@ -353,6 +354,7 @@ function streetFront(b,house){
   if(a.archedShops)archedShops(b,a);
   if(a.id==='ke-30'||a.id==='ke-32')streetEnd(b,a);
   const f=elevation(b,wall(a.x,a.z,a.angle)),u=w/2;
+  if(['ke-30','ke-32','ke-34','ke-36','ke-38','ke-41'].includes(a.id))squareTrim(f,a);
   if(a.id==='ke-41'){
     // OSM 48911073. Two small projecting balconies on the diagonal,
     // between the broad Hlavná windows and the narrow return.

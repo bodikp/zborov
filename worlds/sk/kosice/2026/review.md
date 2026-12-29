@@ -59,3 +59,9 @@ At 28, compare KE-WM-48773863 at full resolution. Counting the fanlights from th
 ## Summer gardens · builder inspection
 
 Compare the light visitor at `#fontana-znameni` with KE-WM-198205014. The stop now faces the theatre from the north. The benches, taller crowns and narrow central plume are visible together. The water breaks up the sky reflection, though the ripple pattern repeats and the spray lacks the photographed mist. The bronze plates still share one relief. At `#immaculata` inspect the low planting and the path between the lawns. At `#singing-fountain` check the level water against the sloping margins. The grass sampler follows the same triangles as the beds. These are visual checks without fitted cameras.
+
+## Upper frontages · builder inspection
+
+Compared ten positions in the light visitor against 9457824d, including temporary walkable views at 30, 32, 34, 36, 41, 22, 85 and 90. They share the same positions across revisions, without a photographic fit. The close view at 36 exposed crowded paired sills. The spacing test also checks 38. At 34 the brackets and rails now span both balcony levels. At 41 compare the broad four-light frames with KE-WM-48788481. At 22 check the paired openings against KE-WM-20756879.
+
+Use the visitor stops `#ke-108` and `#ke-115` for the corner display and the three arches over one balcony. The turret, reliefs and frame profiles are still approximate. The far street beyond the turret has an open background. The shops still repeat, particularly near the southern end.

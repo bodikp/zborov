@@ -321,3 +321,42 @@ test('planted ground follows each sloping triangle and leaves the curb and paths
   assert.equal(streetLawn(-65.12,-275.88).cover,'lawn');
   assert.equal(streetLawn(-55,-279).cover,undefined);
 });
+
+test('the balcony at 115 spans three arches with a common sill and spring line',async()=>{
+  const {resolveFront,upperOpening}=await import('../assets/architecture/townhouse.js');
+  const a=resolveFront(streetSpec(plan.fronts.find(r=>r.address==='115')));
+  const arches=a.roundBays.map(i=>upperOpening(a,i,0));
+  assert.equal(arches.length,3);
+  for(const opening of arches){
+    assert.ok(opening.round);
+    assert.ok(Math.abs(opening.x-a.width/2)+opening.width/2<a.balconyWidth/2);
+    assert.equal(opening.y,arches[0].y);
+    assert.equal(opening.height,arches[0].height);
+    assert.ok(opening.y-opening.height/2-a.ground<.32);
+  }
+});
+
+test('adjacent upper sills on the uneven bays at 36 and 38 leave clear plaster',async()=>{
+  const {houses}=await import('../places/sk/localities/kosice/fronts.js');
+  const {resolveFront,upperOpening}=await import('../assets/architecture/townhouse.js');
+  for(const id of ['ke-36','ke-38']){
+    const a=resolveFront(houses.find(h=>h.id===id));
+    for(let i=1;i<a.bays;i++){
+      const left=upperOpening(a,i-1,0),right=upperOpening(a,i,0);
+      assert.ok(right.x-left.x>(right.width+left.width)/2+.61,id);
+    }
+  }
+});
+
+test('Hlavná 22 has four pairs of windows on both upper storeys',async()=>{
+  const {resolveFront,upperOpening}=await import('../assets/architecture/townhouse.js');
+  const a=resolveFront(streetSpec(plan.fronts.find(r=>r.address==='22')));
+  assert.equal(a.bays,8);
+  for(const j of [0,1]){
+    const row=Array.from({length:a.bays},(_,i)=>upperOpening(a,i,j));
+    for(let i=1;i<row.length;i++){
+      const gap=row[i].x-row[i-1].x-row[i].width;
+      assert.ok(i%2?gap>.4&&gap<.6:gap>1.2);
+    }
+  }
+});

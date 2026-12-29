@@ -74,3 +74,9 @@ Two unnumbered properties are churches. KE-WM-180895364 places Holy Trinity (483
 ### Summer gardens
 
 KE-WM-198205014 shows white slatted benches turning around the Zodiac basin, low dark planting, tree crowns overlapping the theatre, a broken stone centre and a high central jet. KE-WM-198255029 shows similar seating beside the Singing Fountain. KE-WM-198024957 shows pink summer baskets and short grass around the Immaculata fence. Use the mapped beds and trees for position. Bench counts, topiary, tree heights, flower colours and the operating pattern of the jets are interpretations for a leaf-on visit.
+
+### Upper storeys
+
+KE-WM-43767683 shows three arches aligned over a single long balcony at 115. KE-WM-43764084 shows the diagonal display below the turret at 108, dark horizontal bands that turn the corner, and two levels of ironwork further along the front. The shop depth on the side street and exact balcony spans remain estimates. In the square, compare the paired balconies and the brackets below them at 34 (KE-WM-44141739) with the broader four-light windows at 41 (KE-WM-48788481). The surrounds at 28 use KE-WM-131443838 for the raised sides, shallow arch and panel below the sill. Moulding depths, vents and the repeated ornament between windows are interpretations.
+
+KE-WM-20756879 resolves four paired axes at 22, with pale frames below, dark frames above, red vertical borders and paired foliate reliefs. Keep the four shop divisions separate from the eight upper openings per floor. The small wreaths and scrolls stand in for the carving.
