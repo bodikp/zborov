@@ -220,8 +220,8 @@ export function sow(
         tau * low(),
         0.85 + 0.55 * low(),
         (0.57 + 0.86 * patch) * (1 - 0.37 * mow + 0.27 * rough) * (garden ? heightScale : 1),
-        green * (1 - 0.22 * mow + .6 * stress),
-        green * (1 - .26 * stress),
+        green * (1 - 0.22 * mow + .4 * stress),
+        green * (1 - .13 * stress),
         green * (1 + 0.13 * wet + 0.15 * mow - .34 * stress),
       );
     }
@@ -254,8 +254,8 @@ export function sow(
     rng() * tau,
     span,
     stage * heightScale,
-    light * (0.92 + dry * 0.29 - 0.16 * mow + .64 * stress),
-    light * (1 - .28 * stress),
+    light * (0.92 + dry * 0.29 - 0.16 * mow + .43 * stress),
+    light * (1 - .14 * stress),
     light * (1.05 - dry * 0.26 - .32 * stress),
   );
   // Short flowers survive mowing in small colonies. Their own random
