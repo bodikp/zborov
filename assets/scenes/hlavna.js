@@ -146,7 +146,9 @@ export function shopWindows(b,a){
   const run=a.passage?.shopEnd??a.width,hh=a.ground-.96;
   const shades=[0x948774,0x788882,0xb8a788,0x637479];
   for(let i=0;i<n;i++){
-    const x=run*(i+.5)/n,ww=Math.min(run/n*.76,3.45);
+    if(a.arcade||a.archBays?.includes(i)||(a.portal&&i===Math.floor(n/2)))continue;
+    const l=a.shopEdges?.[i]??i/n,r=a.shopEdges?.[i+1]??(i+1)/n;
+    const x=run*(l+r)/2,ww=Math.min(run*(r-l)*.76,3.45);
     const door=i===Math.floor(n/2),style=(a.seed+i)%4;
     for(const s of [-1,1]){
       const u=x+s*ww*.24,w=ww*.435,low=hh*.145,high=hh*.746;

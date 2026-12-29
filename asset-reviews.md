@@ -2,7 +2,7 @@
 
 [Explore in the Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)
 
-**291 assets** · **58 meet all goals** · **100 of 100 matched cameras scored** (100 WebGL, 73 Cycles)
+**292 assets** · **58 meet all goals** · **100 of 100 matched cameras scored** (100 WebGL, 73 Cycles)
 
 [Activities](#activities) · [Animals](#animals) · [Buildings](#buildings) · [Components](#components) · [Infrastructure](#infrastructure) · [Landmarks](#landmarks) · [Materials](#materials) · [Objects](#objects) · [People](#people) · [Vegetation](#vegetation) · [Camera scores](#camera-scores)
 
@@ -109,6 +109,7 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 | Location | Asset | Era | Photos | Accuracy | A target | Realism | R target | Coverage | C target |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Dlhá Lúka | [St Anne’s Church](places/sk/localities/dlha-luka/landmarks/anna/2026/review.md)<br>[`landmark.sk.dlha-luka.anna.2026`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.dlha-luka.anna.2026) | [2026](places/sk/localities/dlha-luka/landmarks/anna/2026/brief.md) | [1 · 0 · 0](places/sk/localities/dlha-luka/landmarks/anna/2026/evidence.json) | ⚪ — | 2 | 🟠 1 | 2 | 🟠 1 | 2 |
+| Košice | [National Theatre Košice](places/sk/localities/kosice/landmarks/ke-theatre/2026/review.md)<br>[`landmark.sk.kosice.ke-theatre`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-theatre) | [2026](places/sk/localities/kosice/landmarks/ke-theatre/2026/brief.md) | [3 · 0 · 0](places/sk/localities/kosice/landmarks/ke-theatre/2026/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Košice | [St Elisabeth](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/review.md)<br>[`landmark.sk.kosice.ke-elisabeth`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth) | [2026](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/brief.md) | [118 · 41 · 41](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
 | Košice | [St Michael’s Chapel](places/sk/localities/kosice/landmarks/ke-michael/2026/review.md)<br>[`landmark.sk.kosice.ke-michael`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-michael) | [2026](places/sk/localities/kosice/landmarks/ke-michael/2026/brief.md) | [7 · 0 · 0](places/sk/localities/kosice/landmarks/ke-michael/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
 | Prešov | [Holy Trinity Lutheran Church](places/sk/localities/presov/landmarks/trojica/2026/review.md)<br>[`landmark.sk.presov.trojica`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.presov.trojica) | [2026](places/sk/localities/presov/landmarks/trojica/2026/brief.md) | [8 · 2 · 2](places/sk/localities/presov/landmarks/trojica/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |

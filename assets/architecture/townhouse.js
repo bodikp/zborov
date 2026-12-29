@@ -1,4 +1,4 @@
-import {wall,elevation,hip} from './stonework.js';
+import {wall,elevation,hip,turn} from './stonework.js';
 
 // Street frontage in metres. The two ends are ordered left to right when
 // viewed from outside. Width and address-specific overrides belong to the site.
@@ -18,9 +18,14 @@ export function resolveFront(spec){
   return {...a,x,z,width,angle,eave,rise:Math.min(a.depth*.5,7)*Math.tan(a.pitch*Math.PI/180)};
 }
 const shadow=0x4f4840,iron=0x343632;
-function sash(d,x,y,w,h,trim,style,seed){
+function sash(d,x,y,w,h,trim,style,seed,wood=seed%4?0xe0d9c9:0x735e49){
   const {pane,box,strip}=d;
-  const wood=seed%4?0xe0d9c9:0x735e49;
+  // Deep lining behind the stucco surround, with a separate inner bead.
+  for(const side of [-1,1]){
+    box('joinery',wood,x+side*(w/2+.021),y,.098,.048,h+.05,.132);
+    box('joinery',wood,x,y+side*h*.485,.085,w,.054,.092);
+    pane('metal',0x908778,x+side*w*.453,y-.12,.091,.013,h*.53);
+  }
   pane('render',shadow,x,y,.022,w+.25,h+.19);
   pane('glass',[0x445057,0x4b5356,0x374245,0x5b6261][seed%4],x,y,.042,w,h);
   pane('glass',0x86918c,x,y+h*.32,.046,w,.31*h);
@@ -156,13 +161,42 @@ function carriageway(batch,f,a){
   if(a.part)batch.part(a.part);
 }
 
+// Canted oriel with a stepped sheet-metal crown. The projecting faces use
+// the same sash builder as the street and return walls.
+function cornerTower(batch,f,a){
+  const {ground:g,storey,levels,eave:h,trim,accent,roof}=a;
+  const [x,y,z]=f.point(.57,0,-.57),r=1.84;
+  const profile=[[g-.52,.74],[g-.17,r,trim],[g,r+.16,accent],[g+.18,r,trim],
+    [h-.35,r,a.paint],[h-.23,r+.2,trim],[h,r+.24,accent],[h+.33,r,trim],
+    [h+.8,1.59,roof],[h+1.19,1.34,accent],[h+1.34,1.51,trim],[h+1.5,1.41,accent],
+    [h+3.46,.87,accent],[h+3.61,1.03,accent],[h+3.76,.7,trim],[h+4.46,.64,accent],
+    [h+4.61,.8,accent],[h+5,.21,accent],[h+5.47,.16,0xb98a44],[h+5.53,.29,0xb98a44],[h+6.31,.015,0x484541]];
+  turn(batch,x,z,profile.map(([v,w,c])=>[y+v,w,c,v>h?'standing':'skim']),8,a.angle+Math.PI/8);
+  for(let i=0;i<=2;i++){
+    const side=wall(x,z,a.angle+i*Math.PI/4);
+    const face=elevation(batch,(u,v,d)=>side(u,y+v,d+r*Math.cos(Math.PI/8)));
+    for(let j=0;j<levels-1;j++){
+      sash(face,0,g+storey*(j+.48),.93,storey*.53,trim,j?1:2,j,0xeee6ce);
+      face.box('skim',accent,0,g+storey*j+.08,.05,1.48,.17,.21);
+    }
+    for(const sign of [-1,1])for(let k=0;k<(h-g-.33)/.43;k++)
+      face.box('skim',accent,.65*sign,g+.26+k*.43,.08,.18,.37,.19);
+  }
+}
+
 export function buildFront(batch,spec){
   const a=resolveFront(spec),{width:w,depth:d,eave:h,ground:g,trim,paint,bays:n,levels:l}=a;
   const local=wall(a.x,a.z,a.angle);
   const point=a.base?(u,y,v)=>local(u,y+a.base,v):local;
   const f=elevation(batch,point),{pane,box}=f;
   if(a.plinth)box('bandStone',0x938879,w/2,-a.plinth/2,-d/2,w,a.plinth,d);
-  const step=w/n,seed=a.seed??7;
+  const step=w/n,seed=a.seed??7,accent=a.accent??trim;
+  if(a.turret)cornerTower(batch,f,a);
+  if(a.frieze)for(let i=0;i<Math.floor(w/.65);i++){
+    const x=(i+.5)*w/Math.floor(w/.65);
+    box('skim',accent,x,h-.83,.07,.53,.27,.11);
+    pane('bandStone',trim,x,h-.83,.132,.41,.17);
+  }
   if(a.passage)carriageway(batch,f,a);
   else{
     box('render',paint,w/2,h/2,-d/2,w,h,d);
@@ -184,12 +218,26 @@ export function buildFront(batch,spec){
     const y=g+a.storey*(j+.48);
     if(j)box('skim',trim,w/2,g+a.storey*j,.065,w,.14,.12);
     for(let i=0;i<n;i++){
-      const x=(i+.5)*step;
-      const style=a.type==='plain'?0:j===0?2:1;
+      const x=(a.centres?.[i]??(i+.5)/n)*w;
+      if(a.turret&&x<2.75)continue;
+      const style=a.hoods==='flat'?1:a.type==='plain'?0:j===0?2:1;
       const onBalcony=a.balcony&&j===0&&Math.abs(i-(n-1)/2)<1;
       const height=a.storey*(onBalcony?.69:.5);
-      sash(f,x,y-(onBalcony?.39:0),Math.min(1.49,step*.51),height,trim,style,seed+i+j);
-      if(a.hoods&&j===0){
+      const width=Math.min(a.sashWidth??1.49,step*.55);
+      const round=a.roundBays?.includes(i)&&!j;
+      if(round){
+        const r=width*.5;
+        f.arch('glass',0x38454b,x,y-height*.5,.056,width,height+r,r,.16,accent,false);
+        box('joinery',trim,x,y,.12,.076,height,.09);
+        box('joinery',trim,x,y+height/2,.12,width,.08,.09);
+        for(const k of [-1,1])f.strip('joinery',trim,[x,y+height/2],[x+k*r*.707,y+height/2+r*.707],.13,.045);
+        box('skim',accent,x,y-height*.5,.13,width+.44,.15,.29);
+      }else sash(f,x,y-(onBalcony?.39:0),width,height,trim,style,seed+i+j,a.sashColour);
+      if(a.accent){
+        for(const s of [-1,1])box('skim',accent,x+s*(width/2+.24),y,.12,.09,height+.38,.18);
+        box('skim',accent,x,y-height/2-.21,.14,width+.61,.072,.31);
+      }
+      if(a.hoods&&j===0&&!round){
         // Project a hood on console blocks above the window surround.
         const span=Math.min(2.06,step*.84),top=y+height*.5+.29-(onBalcony?.39:0);
         for(const side of [-1,1]){
@@ -202,7 +250,10 @@ export function buildFront(batch,spec){
       if(i===0&&onBalcony===false&&a.type==='palace')box('skim',trim,w/2,g+.52,.05,w,.13,.14);
     }
   }
-  if(a.balcony)balcony(f,w/2,g+.11,Math.min(.75*w,step*(n%2?1.44:2.13)),trim);
+  if(a.balcony){
+    const rail=a.balconyDepth?elevation(batch,(x,y,z)=>point(x,y,z*a.balconyDepth)):f;
+    balcony(rail,w/2,g+.11,Math.min(.75*w,step*(n%2?1.44:2.13)),trim);
+  }
   const openings=a.shops??(a.shop?Math.max(2,Math.round(w/3.6)):n);
   const run=a.passage?.shopEnd??w;
   const ends=a.shopEdges??Array.from({length:openings+1},(_,i)=>i/openings);
@@ -211,7 +262,7 @@ export function buildFront(batch,spec){
   for(let i=0;i<openings;i++){
     const stride=(ends[i+1]-ends[i])*run,x=(ends[i+1]+ends[i])*run/2;
     const door=i===Math.floor(openings/2),ww=Math.min(stride*.76,3.45);
-    if(a.arcade){
+    if(a.arcade||a.archBays?.includes(i)){
       const hh=g-.46,rise=Math.min(ww*.47,hh*.34),c=a.joinery??iron;
       f.arch(door?'boards':'glass',door?0x513429:0x415157,x,.045,.085,ww,hh,rise,.195,trim,false);
       box('joinery',c,x,hh-rise,.16,ww,.111,.148);
@@ -219,7 +270,11 @@ export function buildFront(batch,spec){
         box('bandStone',trim,x+side*(ww/2+.085),hh-rise,.16,.32,.14,.36);
         box('joinery',c,x+side*ww*.49,(hh-rise)/2,.14,.095,hh-rise,.156);
         if(door){
-          box('boards',0x70442a,x+side*ww*.24,1.23,.118,ww*.377,1.99,.054);
+          for(let row=0;row<4;row++)for(let col=0;col<2;col++){
+            const u=x+side*ww*(.146+.204*col),v=(row+.5)*(hh-rise)/4;
+            box('boards',0x895638,u,v,.125,ww*.179,(hh-rise)*.222,.064);
+            box('boards',0x5f3a25,u,v,.165,ww*.135,(hh-rise)*.169,.038);
+          }
           box('metal',0xb69860,x+side*.12,1.21,.21,.046,.51,.062);
         }
       }
@@ -243,6 +298,13 @@ export function buildFront(batch,spec){
         pane('glass',0x6c7877,x+k*ww*.24,hh*.83,.22,ww*.45,hh*.15);
       }
       const frame=(door?a.doorFrame:null)??a.joinery??(seed%2?0x38433c:0x623f2f);
+      // Recess the glazing behind the shop piers and fascia.
+      for(const k of [-1,1]){
+        box('bandStone',trim,x+k*(ww*.5+.14),hh*.5,.18,.16,hh,.39);
+        box('joinery',frame,x+k*ww*.476,hh*.5,.262,.075,hh,.146);
+      }
+      box('bandStone',0x827669,x,.06,.25,ww+.27,.12,.52);
+      box('metal',0x645c52,x,hh+.55,.21,ww+.4,.055,.48);
       if(a.joinery!=null)for(const s of [-1,1]){
         box('joinery',frame,x+s*ww*.513,hh*.5,.21,.187,hh,.328);
         box('joinery',frame,x+s*ww*.513,hh-.082,.284,.269,.172,.31);
@@ -284,6 +346,14 @@ export function buildFront(batch,spec){
   }
   // Party walls share a roof edge. Only end buildings turn the ridge back.
   hip(f,a.sheet?'standing':'clay',a.roof,w/2,-d/2,w+.1,d+.53,h,a.rise,a.returnWall?w*.65:w);
+  for(let i=0;i<(a.roofLights??0);i++){
+    const x=w*(i+.5)/a.roofLights;
+    const z=t=>.265-t*(d+.53)/2;
+    for(const [mat,c,span,lo,hi,lift] of [['standing',0x453e37,.56,.22,.49,.04],['glass',0x83939b,.48,.24,.47,.065]]){
+      const at=(u,t)=>[x+u,h+a.rise*t+lift,z(t)];
+      f.quad(mat,c,at(-span,lo),at(span,lo),at(span,hi),at(-span,hi));
+    }
+  }
   for(let i=1;i<=Math.ceil(w/10);i++){
     const x=i*w/(Math.ceil(w/10)+1),y=h+a.rise;
     box('render',0xbca489,x,y-.2,-d*.62,.83,2.9,.77);

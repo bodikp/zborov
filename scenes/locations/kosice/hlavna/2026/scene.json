@@ -5,7 +5,7 @@
   "entry": "assets/scenes/kosice-hlavna.js#extensionScene",
   "frame": "sk.kosice.cathedral-square@2026",
   "placements": "worlds/sk/kosice/2026/placements.json",
-  "instances": [],
+  "instances": [{"id":"theatre","asset":"landmark.sk.kosice.ke-theatre","transform":"identity"}],
   "lab": {
     "title": {"en":"Hlavná · full street walk","sk":"Hlavná · prechádzka celou ulicou"},
     "href": "square.html?walk=hlavna"

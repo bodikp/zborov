@@ -4,10 +4,12 @@ import {weathered} from '../architecture/wall-weathering.js';
 import {urbanLayers} from './kosice.js';
 import * as T from 'three';
 import plan from '../../worlds/sk/kosice/2026/placements.json' with {type:'json'};
-import {frontage,plantTrees} from './urban.js';
+import {buildTheatre,theatreId} from '../architecture/ke-theatre.js';
+import {bed,frontage,plantTrees} from './urban.js';
+import {streetUrn} from '../architecture/street-urn.js';
 import {streetLamp} from '../architecture/street-lamp.js';
 import {tramTrack} from '../architecture/tram-track.js';
-import {wall,elevation,turn,hip} from '../architecture/stonework.js';
+import {wall,elevation,turn} from '../architecture/stonework.js';
 
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
 const profile=plan.profile.map(([z],i,all)=>{
@@ -26,11 +28,16 @@ const observed={
   7:{levels:2,bays:7,paint:0xeee9e1,portal:true,balcony:true,shop:false,hoods:'flat'},
   85:{levels:2,bays:5,paint:0xe2a47a,hoods:'pediment',joinery:0x79462e},
   87:{levels:3,bays:2,paint:0xe5c679,trim:0x9e5141,hoods:null},
-  101:{levels:2,bays:6,paint:0xe4ce94,balcony:true},
-  105:{levels:2,bays:3,shops:2,arcade:true,paint:0xd6ded9,trim:0xe9e9e5},
-  106:{levels:2,bays:3,paint:0xe9dcbd,roof:0x858275},
-  108:{levels:3,bays:10,paint:0xe9b286,trim:0xf5e2bf,returnWall:-1,hoods:'pediment'},
-  115:{levels:2,bays:11,paint:0xeee4ce,balcony:true}
+  101:{levels:2,balcony:true,
+    bays:5,paint:0xcbbe83,accent:0xe0cf94,balconyDepth:.67,roofLights:3,hoods:null,roundBays:[2],sashColour:0xeee9da},
+  105:{levels:2,bays:3,shops:2,paint:0xd6ded9,trim:0xe9e9e5,
+    arcade:false,archBays:[1],centres:[.18,.39,.76],frieze:true,hoods:"flat",sheet:false,roof:0x924834,joinery:0x583f31},
+  106:{levels:2,paint:0xe9dcbd,
+    bays:4,shops:2,centres:[.15,.34,.66,.85],sashWidth:1.01,sashColour:0x815536,returnWall:1,hoods:null,arcade:false,roof:0x939a9e},
+  108:{levels:3,bays:10,paint:0xe9b286,trim:0xf5e2bf,returnWall:-1,
+    turret:true,accent:0xc07650,portal:false,hoods:"flat",arcade:false,roof:0x514c50,joinery:0x784838},
+  115:{levels:2,bays:11,balcony:true,
+    roundBays:[4,5,6],roofLights:9,portal:false,arcade:false,shops:7,hoods:"flat",paint:0xebe3d6,trim:0xd4c5ad}
 };
 const washes=[0xe8d7ae,0xd9b599,0xd9c8aa,0xebd8c5,0xe9e1ca,0xb9bba6,0xdebb85,0xd3bfac];
 export function streetSpec(row){
@@ -46,8 +53,8 @@ export function streetSpec(row){
     hoods:way%4?'flat':'pediment',arcade:way%7===0,shop:true,balcony:type==='tenement'&&way%3===0,
     awning:way%5?null:0x875544,joinery:way%2?0x4e3931:0x374945,...local};
 }
-function surface(b,line,mat,tint,lift){
-  const p=line.map(([x,z])=>[x,streetLevel(z)+lift,z]);
+function surface(b,line,mat,tint,lift,level=false){
+  const p=line.map(([x,z])=>[x,(level?0:streetLevel(z))+lift,z]);
   const loop=line.map(([x,z])=>new T.Vector2(x,z));
   for(const [i,j,k] of T.ShapeUtils.triangulateShape(loop,[]))b.quad(mat,tint,p[i],p[k],p[j],p[j]);
   for(let i=0;i<p.length;i++){
@@ -92,19 +99,28 @@ function streets(b){
     b.part('sk.kosice.hlavna.bed.'+way);
     surface(b,outline,'turf',flowers?0x797e39:0x819346,flowers?.21:.115);
   }
+  // Potted evergreens flank the stage door, away from the open centre.
+  b.part('sk.kosice.hlavna.garden.urns');
+  for(const x of [-6.7,-4.8,4.8,6.7]){
+    const [u,,v]=wall(-12.3,-149,-.322)(x,0,-51.55);
+    streetUrn(lifted(()=>streetLevel(v)),u,v,.94,true);
+  }
   for(const [i,path] of plan.water.entries()){
     b.part('sk.kosice.hlavna.fountain.'+i);
-    surface(b,path,'glass',0x578987,.32);
+    surface(b,path,'glass',0x578987,i?.32:.394,!i);
     path.forEach(([x,z],j)=>{
       const [X,Z]=path[(j+1)%path.length],w=Math.hypot(X-x,Z-z);
       const f=elevation(b,wall(x,z,Math.atan2(Z-z,X-x)));
-      f.box('bandStone',0xc9bca7,w/2,streetLevel((z+Z)/2)+.23,0,w+.1,.46,.36);
+      f.box('bandStone',0xc9bca7,w/2,i?streetLevel((z+Z)/2)+.23:.245,0,w+.1,i?.46:.565,.36);
     });
   }
+  singingFountain(b);
+  gardens(b);
   // Narrow dressed borders on the two continuous walks.
   for(const {line:[[x,z],[X,Z]]} of plan.fronts){
     const f=wall(x,z,Math.atan2(Z-z,X-x)),width=Math.hypot(X-x,Z-z);
-    for(const [offset,w,y,material,color] of [[0,2.65,.025,'paving',0xcac0ad],[2.65,.18,.029,'bandStone',0x857968]]){
+    for(const [offset,w,y,material,color] of [[0,2.65,.025,'paving',0xcac0ad],[2.65,.18,.029,'bandStone',0x857968],
+      [2.83,.22,.013,'graniteSetts',0x655e5a],[3.05,.09,.018,'bandStone',0xc0b199]]){
       const point=(u,d)=>{const p=f(u,0,d);p[1]=streetLevel(p[2])+y;return p};
       for(let u=0;u<width;u+=1.25){
         const v=Math.min(width,u+1.25);
@@ -114,48 +130,79 @@ function streets(b){
   }
 }
 
-// Temporary shell on the mapped theatre plan. The south front looks towards the fountain.
-function theatre(b){
-  b.part('sk.kosice.hlavna.theatre');
-  const colour=0xe4dbc6,stone=0xc5b89d,bronze=0x52605c;
-  const origin=wall(-12,-149,-Math.PI*.115);
-  const pt=(u,h,d)=>origin(u,h+streetLevel(-170),d);
-  const f=elevation(b,pt);
-  f.box('render',colour,0,9,-24,30,19,48);
-  hip(f,'standing',bronze,0,-24,31,49,18.5,5,11);
-  for(const side of [-1,1]){
-    const g=elevation(b,(u,y,v)=>pt(side*(15+v),y,-24-side*u));
-    for(let j=-5;j<=5;j++){
-      const x=j*4.18;
-      g.arch('glass',0x374146,x,1,.1,2.45,4.4,1.15,.21,stone,false);
-      g.arch('glass',0x3b4240,x,8,.11,2.1,5.1,1,.23,stone,false);
-      g.box('skim',colour,x+1.8,10,.21,.59,15,.64);
+// A still summer display (KE-WM-198028129…141). The nozzle plate is level
+// even though the paving rises at the north end of the pool.
+function singingFountain(b){
+  const point=wall(1.15,-108.66,-.32);
+  const f=elevation(b,point);
+  const water=.394;
+  b.part('sk.kosice.hlavna.fountain.0.grilles');
+  for(let i=-10;i<=10;i++){
+    f.box('metal',0x555e5e,0,water+.007,i,9.79,.045,.112);
+    for(const s of [-1,1])f.box('metal',0x99acac,4.82*s,water+.024,i,.3,.06,.25);
+  }
+  for(let i=-4;i<=4;i++)f.box('metal',0x87918d,i,water+.034,0,.057,.045,20.24);
+  function jet(x,z,h,dx,dz,r){
+    const [X,,Z]=point(x,0,z);
+    turn(b,X,Z,[[water,.123],[water+.152,.09,0x465354,'metal'],[water+.18,.065,0x97ccd4,'glass']],8);
+    // A thin, tapering parabolic stream, faceted so it catches side light.
+    const p=(t,k)=>{
+      const a=k*Math.PI/2,w=r*(1-.48*t);
+      return [x+t*dx+w*Math.cos(a),water+.18+4*t*(1-t)*h,z+t*dz+w*Math.sin(a)];
+    };
+    for(let i=0;i<16;i++)for(let k=0;k<4;k++){
+      const a=i/16,c=(i+1)/16;
+      f.quad('glass',k%2?0xc2dbda:0x87b8c4,p(a,k),p(a,k+1),p(c,k+1),p(c,k));
     }
-    for(const y of [6,7,14,17.8])g.box('bandStone',stone,0,y,.18,48,.45,.79);
+    f.box('glass',0xd2ebe8,x+dx,water+.06,z+dz,.19,.07,.19);
   }
-  for(let j=-2;j<=2;j++){
-    const x=j*4.4;
-    f.arch('boards',0x45362f,x,.08,.14,3.23,5.6,1.59,.28,stone,false);
-    f.arch('glass',0x364345,x,7.55,.18,3,7,1.48,.22,stone,false);
+  b.part('sk.kosice.hlavna.fountain.0.spray');
+  for(const s of [-1,1])for(let j=-9;j<=9;j++){
+    jet(s*4.53,j,1.4+.88*Math.cos(j*.71),-s*2.2,.14,.036);
+    if(j%2===0)jet(s*2.9,j,2.8+.87*Math.cos(j*.59),-s*.79,.45,.043);
   }
-  for(let j=-3;j<=3;j++){
-    const x=j*4.4;
-    f.box('bandStone',stone,x,3,1.9,1.21,6,1.5);
-    f.box('skim',colour,x,11.7,1.9,.94,9.7,1.02);
-    for(const y of [6.5,7,16,16.6])f.box('skim',colour,x,y,1.9,1.68,.36,1.8);
+  for(let i=-4;i<=4;i++){
+    jet(.05,i*2,6.65-Math.abs(i)*1.14,.25,.34,.079);
+    for(const s of [-1,1])jet(s*.91,i*2,4.3-Math.abs(i)*.7,s*.38,-.35,.047);
   }
-  for(const y of [6.1,16.7,18])f.box('bandStone',stone,0,y,1.2,31,.55,4.25);
-  for(const side of [-1,1]){
-    f.box('render',colour,side*12.1,18,-3,6,6,7);
-    hip(f,'standing',bronze,side*12.1,-3,6.5,7.5,21,3,1);
-  }
-  const [x,y,z]=pt(0,0,-10);
-  turn(b,x,z,[[18,8],[22,8,bronze],[23,8.4,bronze],[26,7,bronze],[29,4,bronze],[30,1,bronze],[34,.1,bronze]]
-    .map(([h,r,c])=>[y+h,r,c,'standing']),24);
 }
+
+// Use the shared flowering bank and clipped hedge along the inside of the
+// garden edges. Leave the paved centre and both approaches to the pool open.
+function gardens(b){
+  const axis=wall(-12,-149,-.322);
+  for(const s of [-1,1]){
+    for(const [x,z,count,form] of [[16,27,5,'hedge'],[10,22,3,'bank'],[4,-52,2,'bank'],
+      [5,-72,9,'hedge'],[4,-90,2,'bank'],[4,-109,3,'bank']]){
+      for(let i=0;i<count;i++){
+        const [X,,Z]=axis(s*x,0,z+i*2.1*Math.sign(z));
+        const p=wall(X,Z,1.249),id='ke-garden-'+s+'-'+z+'-'+i;
+        b.part('sk.kosice.hlavna.garden.'+id);
+        bed(b,(u,h,v)=>p(u,streetLevel(Z)+.135+h,v),id,form);
+      }
+    }
+    for(const z of [20,24,29,34,39,-72,-78,-84]){
+      const [x,,v]=axis(s*(z>0?9.5:3.35),0,z);
+      const p=wall(x,v,-.322-s*Math.PI/2);
+      b.part('sk.kosice.hlavna.garden.benches');
+      const f=elevation(b,(u,y,d)=>p(u,streetLevel(v)+y,d));
+      for(let k=0;k<4;k++){
+        f.box('boards',0xe2e0d4,0,.47,.12*k-.18,2.12,.065,.105);
+        f.box('boards',0xe2e0d4,0,.61+.117*k,.24+.024*k,2.12,.094,.057);
+      }
+      for(const u of [-.79,.79]){
+        for(const d of [-.2,.2])f.box('metal',0x383d3b,u,.215,d,.064,.55,.07);
+        f.box('metal',0x383d3b,u,.44,0,.077,.08,.53);
+        f.box('metal',0x383d3b,u,.69,.273,.05,.57,.064);
+        f.box('metal',0x383d3b,u,.71,.03,.056,.055,.52);
+      }
+    }
+  }
+}
+
 export function extendHlavna({layer,park,placed}){
   layer('Hlavná · park',streets);
-  layer('Divadlo',theatre);
+  layer('Divadlo',buildTheatre).userData.assetId=theatreId;
   layer('Námestia',b=>{
     for(const {way,line,levels} of plan.context){
       const w=Math.hypot(line[0][0]-line[1][0],line[0][1]-line[1][1]);
@@ -177,7 +224,13 @@ export function extendHlavna({layer,park,placed}){
         // Weathering and shop fittings use a local ground datum, including
         // on the uphill northern block. Share both with the Prešov street.
         const front=frontage(weathered(b,{base:spec.base,spacing:.8}),spec);
-        if(front.shop&&!front.arcade&&!front.portal)shopWindows(b,front);
+        if(front.shop&&!front.arcade)shopWindows(b,front);
+        if(row.address==='101'){
+          const axis=wall(front.x,front.z,front.angle);
+          const p=(u,h,v)=>axis(front.width/2+u,spec.base+front.ground+1.09+h,.85+v);
+          elevation(b,p).box('boards',0x693e2f,0,0,0,2.45,.25,.27);
+          bed(b,(u,h,v)=>p(u,.12+.63*h,v*.52),'ke-101-balcony','bank');
+        }
       }
     });
   }

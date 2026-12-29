@@ -53,3 +53,16 @@ export function streetDetail(model){
   }};
   model.dispose=()=>{crowns.dispose();dispose()};
 }
+
+// Fixed eye-level studies off the route. Both visitors start at the same
+// ground coordinates. They do not change the distance on the walking spline.
+export const streetViews=[
+  ['singing-fountain','Singing Fountain','Spievajúca fontána',7,-91,-12.3,10,-149],
+  ['theatre-south','Theatre · south','Divadlo · juh',14,-133,-12,10,-152],
+  ['theatre-north','Theatre · north','Divadlo · sever',-37,-224,-28,10,-195],
+  ['ke-101','Hlavná 101 · balcony','Hlavná 101 · balkón',-125.62,-515.69,-115.28,6,-519.46],
+  ['ke-105','Hlavná 105 · gateway','Hlavná 105 · brána',-131.6,-543.3,-124.04,5.1,-541.29],
+  ['ke-106','Hlavná 106 · shops','Hlavná 106 · obchody',-147.8,-551.5,-157.9,5.5,-553.43],
+  ['ke-108','Hlavná 108 · corner','Hlavná 108 · nárožie',-144.5,-557.9,-160.3,10.4,-568.4],
+  ['ke-115','Hlavná 115 · arches','Hlavná 115 · oblúky',-190.15,-664.3,-172.26,8.54,-674.52]
+].map(([id,en,sk,x,z,a,h,c])=>({id,en,sk,eye:[x,streetLevel(z)+1.66,z],target:[a,h,c],fov:65}));

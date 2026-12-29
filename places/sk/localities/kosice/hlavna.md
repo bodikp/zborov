@@ -28,5 +28,21 @@ The [Commons inventory](../../../../evidence/collections/kosice/images/commons.j
 | Subject | Local observations and limits |
 | --- | --- |
 | 7, 85 and 87 | KE-WM-131222388 shows a white two-storey building with a central balcony and carriage entrance. KE-WM-131332617 shows five decorated upper openings on a peach front. KE-WM-131332896 shows two broad upper openings on the narrow yellow neighbour. The storey estimates from roofs alone were high at all three. |
-| 101, 105, 106, 108 and 115 | KE-WM-43665168, KE-WM-43665618, KE-WM-43763532, KE-WM-43764084 and KE-WM-43767683 show a shallow balcony, round shop openings, a small corner shop, a three-storey corner with a turret and a long white frontage respectively. Use the photos for rhythm and finish. The turret, carved surrounds and shop fittings remain incomplete. |
-| Theatre and column | KE-WM-198024775 shows the pale arcades and dark cupola. KE-WM-198254298 shows the distinct rear, KE-WM-198255029 the approach through trees. KE-WM-198024957 shows the Immaculata on a fenced lawn. The theatre is a temporary shell. The column needs a dedicated model. |
+| 101, 105, 106, 108 and 115 | KE-WM-43665168, KE-WM-43665618, KE-WM-43763532, KE-WM-43764084 and KE-WM-43767683 show a shallow balcony, round shop openings, a small corner shop, a three-storey corner with a turret and a long white frontage respectively. Use the photos for rhythm and finish. Treat the retail signs as dated, not permanent. |
+| Theatre and column | KE-WM-198024775 shows the pale arcades and dark cupola. KE-WM-198254298 shows the distinct rear, KE-WM-198255029 the approach through trees. KE-WM-198024957 shows the Immaculata on a fenced lawn. The [theatre](landmarks/ke-theatre/2026/brief.md) has separate south and north elevations. The column needs a dedicated model. |
+
+## Northern shops and the theatre gardens
+
+The five northern photographs above guide the following choices. These are visual estimates from the street, without a fitted lens. Keep the mapped chords and roof samples separate from estimates of opening count.
+
+| House | Observed form | Interpretation to check |
+| --- | --- | --- |
+| 101 | Two pairs of windows around a recessed balcony door, shallow iron rail, planted box and roof lights | A round head stands in for the wider balcony recess. The terrace is absent. |
+| 105 | Paired upper windows left of a single sash, rectangular shop beside a round double gate, dentil frieze | The timber panels and fanlight divisions are inferred. |
+| 106 | Small shop on a pale corner, paired upper glazing and grey hipped roof | The return and hidden pair are inferred. |
+| 108 | Warm corner building with a canted turret, metal crown and contrasting bands | An octagonal projection approximates the corner. The attic silhouette and division into equal shop bays need oblique checks. |
+| 115 | Four rectangular openings each side of three arches, central rail and tiled roof | Roof lights and broad shop bays approximate the rhythm. |
+
+OSM way 22895888 sets the historic theatre axis. In the local frame the north corners near (−42.3, −189.6) and (−13.0, −199.5) give a 30.9 m span. The south loggia projects about 2.3 m beyond the main wall. The landings, ceiling heights and copper profiles are inferred. Compare [theatre evidence](landmarks/ke-theatre/2026/evidence.json).
+
+KE-WM-198028129, 198028131, 198028132, 198028134, 198028135, 198028138 and 198028141 show successive fountain displays on 22 August 2026. Dark transverse grilles and small bright nozzles sit inside the stone lip. Outer arcs frame a varying central plume, with the south pediment visible behind it. The model freezes one interpretation of the spray. Heights, nozzle spacing and the water level are estimates. KE-WM-198255029 supports white slatted seats and clipped borders. Bench intervals, hedge lengths and bloom colours are provisional.

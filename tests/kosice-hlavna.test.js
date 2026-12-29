@@ -6,7 +6,7 @@ import {Vector3,Triangle} from 'three';
 import {resolveWorld} from '../tools/reconstruction.mjs';
 import {compose} from '../assets/scenes/kosice.js';
 import {extendHlavna,streetLevel,streetSpec} from '../assets/scenes/kosice-hlavna.js';
-import {streetPose,stops,walkLength} from '../assets/scenes/hlavna-walk.js';
+import {streetPose,stops,streetViews,walkLength} from '../assets/scenes/hlavna-walk.js';
 import plan from '../worlds/sk/kosice/2026/placements.json' with {type:'json'};
 
 test('one 2026 world adopts the square and both frontage rows',()=>{
@@ -48,6 +48,9 @@ test('a sampled body clears built façades, church fittings and street furniture
   const hits=new Map();
   try{
     assert.equal(uses.filter(u=>u.id.startsWith('ke-hlavna-')).length,94);
+    assert.equal(scene.parts.Divadlo.userData.assetId,'landmark.sk.kosice.ke-theatre');
+    const gardens=uses.filter(u=>u.id.startsWith('ke-garden-'));
+    assert.deepEqual(new Set(gardens.map(u=>u.key)),new Set(['bank','hedge']));
     for(const [label,part] of Object.entries(scene.parts)){
       if(label==='Trees')continue;
       for(const mesh of part.children){
@@ -79,6 +82,8 @@ test('a walking body follows the entire street from either end',()=>{
   const scene=compose({materials:false,extend:extendHlavna});
   try{
     const support=kosiceGround(scene,buildStreetGround);
+    assert.equal(new Set(streetViews.map(v=>v.id)).size,8);
+    for(const {id,eye:[x,,z]} of streetViews)assert.notEqual(support(x,z),null,id);
     for(const sign of [1,-1]){
       const start=sign===1?0:walkLength;
       const [x,,z]=streetPose(start).eye;
