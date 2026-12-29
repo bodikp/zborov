@@ -245,3 +245,10 @@ weathering from local sill and plinth positions. Vertical cladding reads
 more clearly across the long wall at Školská 17. A close shadow artifact
 is reduced, but the balcony shadow edge remains uneven. No change to
 the aerial assessment or realism rating.
+
+## G55 · Verified daylight and shaded timber
+
+The [daylight review](../../../../research/rendering/g55.md) separates
+the timber correction from the Cycles contribution in three matched pairs.
+Boards now read in shadow at Krátky rad 74. The transfer exposes bands
+around openings at Zborov 695. The aerial assessment and rating remain open.
