@@ -227,3 +227,12 @@ uses three addresses and five approach positions at Osloboditeľov 15.
 Glazing picks up the sky above the balcony. The door backing, underside of
 the balcony and shadow pattern still give away the model at close range.
 The aerial fit and realism rating are unchanged.
+
+## G53 · Entrances and balconies
+
+The [building review](../../../../research/rendering/g53.md) covers the
+approach at Osloboditeľov 15 and three service-building views. The
+single-leaf correction reaches 510 timber service entrances. The
+underside panel joints and ribbed lights read clearly near the door.
+Shadow patterning and thin edges remain visible. The aerial results
+and realism rating are unchanged.
