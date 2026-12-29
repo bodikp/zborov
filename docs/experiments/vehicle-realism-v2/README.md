@@ -1,6 +1,6 @@
 # Vehicle realism v2
 
-**Planning · First vehicle — five-door Volkswagen Golf VI 77TSI.** Build a new exterior from scratch. Keep the old Golf available as a control and reuse the parts of the pipeline that earn their place. No v2 reconstruction has been scored yet.
+**In progress · First vehicle — five-door Volkswagen Golf VI 77TSI.** Build a new exterior from scratch. Keep the old Golf available as a control and reuse the parts of the pipeline that earn their place. E03 has a measured construction shell. The production model remains V1.
 
 [Plan](plan.md) · [Working log](log.md) · [Decisions](decisions.md) · [Results](results.md) · [Comparison boards](comparisons/README.md) · [Tool inventory](tooling.md) · [V1 retrospective](../../retrospectives/vehicle-retrospective.md)
 

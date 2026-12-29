@@ -12,7 +12,7 @@ These are saved Lab measurements, not new v2 runs. Lower RGB is better, in mean 
 
 The [v1 log](../../../assets/object/vehicle/golf/experiments.md) records the original front near lamp at 20.37, far corner at 53.68 and grille at 27.28. At 4272 × 2856 use rectangles `x y width height` of `2156 1488 890 463`, `3754 1307 251 503` and `3046 1550 705 380` respectively. The AI-cleaned front scored 17.642 overall. Keep it separate.
 
-## V2 · No candidate measured
+## V2 · Construction trials
 
 For each trial, append one row per view and split. Link the board, commands and machine-readable metrics. Compare control and candidate rerendered with identical inputs.
 
@@ -20,3 +20,14 @@ For each trial, append one row per view and split. Link the board, commands and 
 | --- | --- | --- | --- | --- | --- | --- |
 
 Record scale and wheel errors in mm, panel and glass offsets, surface continuity, moving highlights, motion and clearance failures, export size and runtime cost alongside the table. Report elapsed time per accepted change. Establish repeatability with repeated renders and a second trace before deciding what difference matters.
+
+### E03 · Lab-size silhouette screening
+
+Values give missing / extra pixels and IoU. Different grid from the native control. The [working log](log.md) records the cameras and commands. Opaque placeholder materials preclude a finish judgment.
+
+| Trial | Front | Rear | Profile |
+| --- | --- | --- | --- |
+| B | 3944 / 7697 · 95.43% | 5850 / 13153 · 93.17% | 1963 / 7249 · 92.69% |
+| C | 2098 / 4755 · 97.28% | 9366 / 3224 · 95.31% | 2214 / 2149 · 96.39% |
+| D, camera trial | 2694 / 3308 · 97.60% | 7211 / 3221 · 96.11% | 2384 / 1666 · 96.64% |
+| E | 2392 / 4424 · 97.29% | 5226 / 4168 · 96.51% | 2090 / 2363 · 96.32% |

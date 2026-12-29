@@ -60,3 +60,11 @@ blender -b -t 4 --python-exit-code 1 -P tools/render-vehicle-match.py -- /tmp/b/
 Repeat B commands under /tmp/c with wheel liners, a raised sill, tapered lower bumpers, a spoiler return and narrower bonnet corners. C improves Lab IoU to 97.28 / 95.31 / 96.39%. Observed overcorrection at the rear lower lip and slight forward bulge in front. Check projected bounds in millimetres with `node tools/vehicle-v2/check.mjs /tmp/c/golf.glb`.
 
 D reruns E02a to save landmarks and then `OPENBLAS_NUM_THREADS=1 python tools/vehicle-v2/contour.py /tmp/cameras.json /tmp/c /tmp/d.json`. Rerasterize C with /tmp/d.json. Overlap rose to 97.60 / 96.11 / 96.64%, but the rear eye moved 26 cm and large local errors remain on the same panels. Reject camera change and retain E02a.
+
+## E03e · Restore rear lip and check corners
+
+Parent 643978d3. Repeat C under /tmp/e, inspect mirrors and roof edge. Bounds of actual export 4199 × 1778 × 1479 mm excluding mirrors. Rear overlap improved to 96.51%, front 97.29%, profile 96.32%. The near headlamp now follows the brow, but its outer end remains pointed, the far mirror is too high, the hatch glass stands too far out, and the doors lack seams. Lamps, glass and wheels are still construction blanks.
+
+## E03f · Fit bounded section corrections
+
+Hypothesis before testing. A few smooth corrections per body section should reduce hatch, screen and lower nose errors in at least two views. Keep the axle positions, paired lamp corners, dimensional extrema and E02a cameras fixed. Reject new kinks or a worse profile even if front improves.
