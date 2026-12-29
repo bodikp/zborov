@@ -25,9 +25,9 @@ The [GKÚ sheet indexes, MP-129](https://www.gku.sk/geoportal/archiv/na-stiahnut
 | First-edition sheet | EPSG 5514 northing limits | Later ŠMO5 years | Mark centres | Fitted | Counted elsewhere | Open |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | Bardejov 2-3 · BARDEJOV_2-3 | −1168000 to −1166000 | 1973 | 191 | 178 | 5 | 8 |
-| Bardejov 2-4 · BARDEJOV_2-4 | −1170000 to −1168000 | 1973 and 1985 | 54 | 53 | 1 | 0 |
+| Bardejov 2-4 · BARDEJOV_2-4 | −1170000 to −1168000 | 1973 and 1985 | 56 | 54 | 1 | 1 |
 
-Both sheets extend from −257500 to −255000 east. I transformed all 245 registered centres and their rectangle corners from EPSG 8353 into the index frame using the correction grid below. H183 and H197 straddle the join. H224 lies on 2-4. All eight open marks are on 2-3. Prioritise 2-3 for the parish, both crossings and the estate. Check the collar of each first-edition raster before reading individual marks. The later editions are separate evidence. The index supplies neither a building outline nor the exposure year of the aerial.
+Both sheets extend from −257500 to −255000 east. I transformed all 247 registered centres and their rectangle corners from EPSG 8353 into the index frame using the correction grid below. H183 and H197 straddle the join. H192 and H224 lie on 2-4. H192 is open. The other eight open marks lie on 2-3. Prioritise 2-3 for the parish, both crossings and the estate. Check the collar of each first-edition raster before reading individual marks. The later editions are separate evidence. The index supplies neither a building outline nor the exposure year of the aerial.
 
 The [GKÚ series description, MP-128](https://www.gku.sk/geoportal/archiv/statne-mapy/statne-mapy-odvodene/) distinguishes the latest raster available through [MAPKA](https://zbgis.skgeodesy.sk/mapka/sk/archiv) from older holdings listed in the sheet details. The raster names alone are ambiguous. Both GeoPackages use `BARDEJOV_2-3` and `BARDEJOV_2-4`. In `smo5_1_vydanie`, records 767 and 863 have `STAV_ROK=1955`. In `smo5_dalsie_vydania`, records 774 and 872 instead have `STAV_ROK=1973` and `1985` respectively, with 1955 under `VYD_I`. The 1983 entry for 2-3 belongs to the separate THM series.
 
@@ -104,6 +104,19 @@ To check the model overlaps I sampled cell centres on 10 cm and 5 cm grids withi
 | H54, H55, H108 | Check for roofs under bank vegetation or beside the track. |
 | H58, H131 | Check historical bank position against the two pale patches before moving either mark. |
 
+### South along the east bank
+
+Following the pale strip through H224 brought two additional roof marks into view south of H190. Two readers checked the wider MP-079 view, including level 19 column 260155 in rows 270969 and 270970. Compare [the register](../../../../worlds/sk/zborov/1955/placements.json) with 94799b18. The positions below use local grid coordinates. They are estimates from the same mosaic, subject to the registration and dating limits above.
+
+| Group | Reading | Assembly decision |
+| --- | --- | --- |
+| H189 and H191 | The pale slope east of H189 continues toward (221,315). The former H191 lies in the open strip below it. | Fit the two ends at a common angle with a narrow gap. The dark break may separate roof planes on a single range. |
+| H190, H246 and H247 | The next bright band runs obliquely toward the lane. Two more bands lie farther south at about (196,351) and (209,359). Lettering crosses part of the last group. | Shorten H190 and add two L1 roofs. H247 is the less certain of the two. Their use and entrances are inferred. |
+| H192 | No distinct ridge or closed shadow marks the rectangle at (262,312). | Withhold pending a second source. This adds a ninth open mark. |
+| H224 to H226 | The lane continues through H224 beside the river. Both roofs in the field rise toward the right in the north-up view. | Follow the strip south to (213,460). Reverse the earlier roof angles. H225 has a possible short return at the west end that the rectangular footprint leaves out. |
+
+The revised lane stays at least 10.09 survey units from the model channel axis. That leaves about 1.39 units between the 7.5-unit channel radius and the 1.2-unit half-width of the lane. This checks internal clearance only. The earlier 83-unit eastward spur from (180,330) crossed open ground without a convincing continuous road in the image. The reconstructed yard approaches now connect to the lane without this spur.
+
 ### Channel conflicts at the original scale
 
 I rechecked MP-079 at level 19 around H58 and H131. At the northeast bend, the pale mark near H58 sits among irregular dark patches. Its edges do not resolve the bend independently of trees and shadows. South of the main crossing at H131 a longer pale patch follows the direction of the dark bands on both sides. The image alone cannot separate a roof from the exposed strip along the bank.
@@ -123,9 +136,9 @@ The 10 cm and 5 cm grids agreed to within 0.1 percentage point. H58 requires a f
 
 ## What the current visit actually contains
 
-The [dated register](../../../../worlds/sk/zborov/1955/placements.json) has 245 candidate rectangles, 23 road lines and four timber crossings. At 9482f12c the [settlement builder](../../../../packages/world/valley.js) resolves 214 ordinary placements through regional templates. It reduces 26 and omits 31. The [register review](../../../../worlds/sk/zborov/1955/review.md#register-and-unresolved-fits) identifies each affected mark and the checks still needed. The main uncertainty is whether clearance failures indicate misregistration, a displaced road or an ambiguous mark. The historical survey may predate the modelled year.
+The [dated register](../../../../worlds/sk/zborov/1955/placements.json) has 247 candidate rectangles, 22 road lines and four timber crossings. At 9482f12c the [settlement builder](../../../../packages/world/valley.js) resolves 214 ordinary placements through regional templates. It reduces 26 and omits 31. The [register review](../../../../worlds/sk/zborov/1955/review.md#register-and-unresolved-fits) identifies each affected mark and the checks still needed. The main uncertainty is whether clearance failures indicate misregistration, a displaced road or an ambiguous mark. The historical survey may predate the modelled year.
 
-The first reviewed layout had 185 inferred homes and 29 service buildings. The [revised lanes](../../../../worlds/sk/zborov/1955/review.md#current-placement-pass) first admitted four more marks. The northern and eastern changes brought the count to 222. The individual roof review brought it to 227. The [three group comparisons](#three-groups-at-road-bends) bring it to 231 with 14 unresolved. The repeated Richvald and Frička forms reflect template selection. The fitted yards connect pedestrian and wagon entrances to streets. The [asset needs](../../../../worlds/sk/zborov/1955/asset-needs.md) cover how those thresholds and openings look at walking distance. The open estate grounds, grouped bank planting and long strips beyond the eastern roofs are hypotheses about landscape structure. Verify individual boundaries and crops separately.
+The first reviewed layout had 185 inferred homes and 29 service buildings. The [revised lanes](../../../../worlds/sk/zborov/1955/review.md#current-placement-pass) first admitted four more marks. The northern and eastern changes brought the count to 222. The individual roof review brought it to 227. The [three group comparisons](#three-groups-at-road-bends) brought it to 231. The [east bank revision](#south-along-the-east-bank) brings it to 232, with six marks accounted for elsewhere and nine still open. The repeated Richvald and Frička forms reflect template selection. The fitted yards connect pedestrian and wagon entrances to streets. The [asset needs](../../../../worlds/sk/zborov/1955/asset-needs.md) cover how those thresholds and openings look at walking distance. The open estate grounds, grouped bank planting and long strips beyond the eastern roofs are hypotheses about landscape structure. Verify individual boundaries and crops separately.
 
 Run `node checks/village-walk.mjs` from packages/world. The 1955 checks exercise the 266 m manor walk and 219 m Duklianska approach in both directions. The [parish camera](../../../../packages/world/waypoints.js) looks back from a different angle because of canopy. Check the original approach on foot, including the first view of the chapel. A clear camera and a collision pass do not establish continuous wayfinding.
 

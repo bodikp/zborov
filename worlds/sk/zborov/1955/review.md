@@ -14,6 +14,16 @@ achieved:
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
 
+### East bank south of the crossing
+
+After the [omission review](#omitted-building-candidates) at 94799b18, a wider [MP-079 comparison](../../../../places/sk/localities/zborov/discovery-1955.md#south-along-the-east-bank) added two provisional roofs and put H192 on hold. The register now has 247 marks. The assembly places 232 L1 buildings, including 203 inferred houses and 29 service buildings. Six marks are represented elsewhere. Nine remain open. All six L3 states remain in scope. No new house has enough evidence for L2.
+
+At `south-bank-plan` compare the two sections of the long range, the offset roofs farther south and the field pair beyond the bend. H189–191, H225–226 and H246–247 all fit at full size. The eastward spur is gone. The lane passes through H224 and continues south. The separate reviewer preferred this arrangement to the earlier overlay. The open fields and yard boundaries remain hypotheses.
+
+The reviewer also checked the four 640 × 400 Three.js visitor stills. The range and field pair in `south-bank-range` and `south-bank-turn` showed no obvious overlap. In `south-bank-pair` the fence partly hides the shared approach. The crop edge beside H225–226 looks sharply rectangular from above. These were stills and automated access checks. The reviewer did not walk the route.
+
+Of the 301 approaches, 293 match the previous paths point for point. All eight new or changed approaches serve the seven revised buildings. H191 shares the H189 pedestrian approach and H247 joins the H246 path. These are inferred connections. The walk recorded 212 pedestrian and 89 wagon openings, 27,642 unblocked approach samples, 13,968 road probes without conflicts and four decks. The full check passed 12,656 steps and 34 routes. This local review leaves the scored village visit below unchanged.
+
 ### Independent village visit
 
 The returning independent reviewer `visit55` used [Visit judge v2](../../../../.agents/skills/world-building/review.md#visit-judge-v2). They previously assessed d6980645. They inspected 26 unmarked 640 × 400 stills from the Three.js visitor fixture described under Reproduction. They then checked A80, R13, R14, the historical mosaic and the placement records before comparing d6980645. The village build was frozen at f6ae07e0. The subsequent fence changes at ee8ad4cc have a separate focused check below.

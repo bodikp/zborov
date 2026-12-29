@@ -34,6 +34,10 @@ At [H11](https://zborov-lab.bodikp.chatgpt.site/production.html?building=H11#reg
 
 The corrected `farm` view shows both steps reaching the yard, with the same clean stone finish and sharp trim seen on other frontages. Check whether the [furnished Frička study](../../../../assets/building/traditional/farmhouse/fricka-timber-furnished/review.md) can supply the entrance detail. From the side approach, the pedestrian opening should remain distinct from the adjacent gate and meet the actual yard level.
 
+## Field margins by the east bank
+
+At `south-bank-plan` the [field strips](../../../../assets/ground/strips.js) form a sharp rectangle beside H225 and H226. Compare the transition to the two long access paths from `south-bank-turn`. [MP-079 at the bend](../../../../places/sk/localities/zborov/discovery-1955.md#south-along-the-east-bank) supports the open ground and roof group. The crop type and exact limits of cultivation are inferred. Check how the shared field edges meet a path and a garden, both from above and at walking height, before adjusting individual plots.
+
 ## Water margins and unsurfaced lanes
 
 The `crossing`, `main` and `duklianska` views expose smooth banks, evenly worn lanes and a clean line between water and terrain. At street level with reflections enabled, the [shared reflection pass](../../../../assets/materials/stream-reflection.js) picks up nearby buildings, trees and bridge supports. At `out-217`, dark reflections merge into the bank to the right of the bridge. The reflection uses one local water level. Check for drifting reflections along the sloping channel and a visible transition to the [simpler surface](../../../../assets/materials/stream.js) farther away. The [road material](../../../../packages/world/roads.js) and [ground sampler](../../../../assets/ground/settlement.js) supply tracks, grass and marginal plants. The surface changes still lack the irregular edge relief visible in the local [R13 photograph](../../../../research/village/images.md#1944-to-1960). The 1944 photograph does not establish the 1955 bank line or surfacing.
