@@ -186,7 +186,7 @@ test('a current template has an open reveal, glazing and an enclosed lining in f
     if(Math.abs(side.getX(i)-(5.5-.135))>.001)continue;
     const hits=ray(5.8,side.getY(i)+.31,side.getZ(i)-.29,-1,0);
     assert.equal(hits[0].object,glass);
-    assert(hits.some(h=>h.object.name==='Regional · glass'&&Math.abs(h.point.x-5.33)<.001));
+    assert(hits.some(h=>h.object.name==='Regional · plain'&&Math.abs(h.point.x-5.15)<.001));
     count++;
   }
   assert(count>0);
@@ -328,4 +328,31 @@ test('window dressing has identical geometry and tint across tiny coordinate dif
   assert.deepEqual(dress(.1+.2,.4+.2),dress(.3,.6));
   // A named bay survives redimensioning the surrounding elevation.
   assert.deepEqual(dress(-2.04,1.51,'1/0/0'),dress(-1.95,1.54,'1/0/0'));
+});
+
+test('lined side windows have a closed pocket, gathered fabric and a single clear pane',()=>{
+  const batch=construction(),seed='side-test';
+  const bayKey=['a','b','c','d'].find(id=>sample(seed,'sash/'+id)>=.17);
+  assert(bayKey);
+  opening(frame(batch),{w:1.4,h:1.3,depth:.135,lined:true,detail:false,seed,bayKey,pleat:.032});
+  const group=batch.finish(new T.Group());
+  group.updateMatrixWorld();
+  const glass=group.getObjectByName('Regional · glazing');
+  assert.equal(glass.geometry.attributes.position.count,4);
+  const ray=(x,y,dx,dy)=>new T.Raycaster(new T.Vector3(x,y,-.133),
+    new T.Vector3(dx,dy,-1).normalize()).intersectObject(group);
+  const middle=ray(.01,.01,0,0);
+  assert.equal(middle[0].object,glass);
+  assert(Math.abs(middle[1].point.z+.35)<1e-5);
+  for(const sign of [-1,1]){
+    // An oblique ray from inside the pane must stop at a return or fabric.
+    for(const hits of [ray(.54*sign,.01,1.8*sign,0),ray(.01,.5*sign,0,1.8*sign)]){
+      assert.equal(hits[0].object,glass);
+      assert(hits[1].point.z>-.35 && !hits[1].object.material.transparent);
+    }
+    const depths=Array.from({length:45},(_,i)=>ray(sign*(.585-.01*i),.02,0,0)[1].point.z)
+      .filter(z=>z>-.34);
+    assert(Math.max(...depths)-Math.min(...depths)>.025);
+  }
+  group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
 });

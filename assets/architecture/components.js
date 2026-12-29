@@ -98,23 +98,38 @@ export function opening(t,o){
     }
     return;
   }
-  if(o.detail){
+  if(o.detail||o.lined){
     const seed=sample(o.seed,'sash/'+key);
     // Recess a dark lining behind the clear pane. Short waves in the side
     // curtains remain visible from the street and in a grazing view.
-    t.box('plain',seed<.17?0x49494b:0x232730,0,0,-depth-.226,w+.01,h+.01,.025);
+    if(o.lined){
+      // Close the pocket on all four sides. An oblique view should see
+      // a jamb or the sill before it can see through to the next house.
+      const at=-depth,back=at-.215;
+      const rim=[[-x,-y],[x,-y],[x,y],[-x,y]];
+      t.pane('plain',seed<.17?0x484341:0x232730,0,0,back,w,h,[.84,.84,.34,.34]);
+      for(let i=0;i<4;i++){
+        const a=rim[i],b=rim[(i+1)%4];
+        t.quad('plain',i===0?0xc6bbab:0x958877,[...a,at],[...b,at],[...b,back],[...a,back],
+          [.82,.82,.27,.27]);
+      }
+    }else t.box('plain',seed<.17?0x49494b:0x232730,0,0,-depth-.226,w+.01,h+.01,.025);
     for(const sign of [-1,1]){
-      t.box('plain',0x4c4840,sign*x,0,-depth-.11,.012,h,.23);
-      t.box('plain',0x4c4840,0,sign*y,-depth-.11,w,.012,.23);
+      if(!o.lined){
+        t.box('plain',0x4c4840,sign*x,0,-depth-.11,.012,h,.23);
+        t.box('plain',0x4c4840,0,sign*y,-depth-.11,w,.012,.23);
+      }
       if(seed<.17)continue;
       if(!((o.pleat??.018)>0))throw RangeError("Invalid curtain spacing");
       const gather=o.lined?sample(o.seed,'gather/'+key+'/'+sign):seed;
       const width=w*(.12+.26*gather),n=Math.ceil(width/(o.pleat??.018));
-      const at=i=>[sign*(x-i*width/n),-depth-.123+.024*Math.cos(i*1.21)];
+      const phase=o.lined?2*PI*sample(o.seed,'fold/'+key+'/'+sign):0;
+      const wave=i=>cos(phase+i*1.21);
+      const at=(i,top)=>[sign*(x-i*width/n*(top||!o.lined?1:1.12)),top?y:-y,
+        -depth-.123+.024*wave(i)];
+      const fold=i=>.72+.27*wave(i);
       for(let i=0;i<n;i++){
-        const [l,a]=at(i),[r,b]=at(i+1);
-        const fold=k=>.77+.21*Math.cos(k*1.21);
-        t.quad('plain',seed>.63?0xc8bda7:0x979590,[l,-y,a],[r,-y,b],[r,y,b],[l,y,a],
+        t.quad('plain',seed>.63?0xc8bda7:0x979590,at(i,false),at(i+1,false),at(i+1,true),at(i,true),
           o.lined?[fold(i),fold(i+1),fold(i+1)*.67,fold(i)*.67]:.75);
       }
     }
@@ -127,15 +142,6 @@ export function opening(t,o){
     }
     if(o.transom&&frame!=='six-light')t.box(m,c,0,h*.19,-depth+.04,w-.12,.063,.056);
     t.box('enamel',0x695c50,0,-y-.087,.125,w+.232,.023,.012);
-  }else if(o.lined){
-    // Close the reveal with a lining even on secondary elevations. A
-    // gathered sheer sits behind the reflective surface, inside the jambs.
-    t.pane('glass',o.glass,0,0,-depth-.035,w,h,[.82,.82,.39,.39]);
-    for(const sign of [-1,1]){
-      const span=w*(.075+.26*sample(o.seed,'sheer/'+key+'/'+sign));
-      t.pane('plain',0xbab4a4,sign*(x-span/2),0,-depth-.016,span,h,[.9,.9,.49,.49]);
-    }
-    t.pane('glazing',0x78919e,0,0,-depth,w,h);
   }else t.pane('glass',o.glass??0x35434a,0,0,-depth,w,h,.46);
   const split=o.divisions??(frame==='six-light'?[.5]:w>1?[.48]:[]);
   for(const part of split)t.box(m,c,w*part-x,0,-depth+.026,.056,h,.055);

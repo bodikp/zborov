@@ -143,8 +143,14 @@ try{
    [['entry'],[27],[180,-1],[236,-1],[449,-1],[517,1],[617,1],[654,1],[626,1],[171,-1],[440,-1]]
  for(const [i,view] of samples.entries())for(const edition of i%2?[...editions].reverse():editions){
    if(!timed&&!centre)await capture(edition,view)
-   const {jpeg,...row}=await capture(edition,view,!timed)
-   assert(row.ready)
+   let shot=await capture(edition,view,!timed)
+   // A jump into the street study can start a second set of texture
+   // requests after the initial camera has settled. Never save a partial
+   // frame. Keep the timing path strict so slow samples stay observable.
+   for(let retry=0;!timed&&(!shot.ready||shot.pending)&&retry<12;retry++)
+     shot=await capture(edition,view,true)
+   const {jpeg,...row}=shot
+   assert(row.ready&& (timed||!row.pending),'Unsettled street '+view)
    if(jpeg)writeFileSync(dir+'/'+edition+'-'+view.join('_')+'.jpg',Buffer.from(jpeg,'base64'))
    if(compareDaylight){
      assert.equal(row.chartMode,1)
