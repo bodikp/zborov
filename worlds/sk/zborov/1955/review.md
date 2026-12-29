@@ -14,9 +14,19 @@ achieved:
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
 
+### West lane and outlying roofs
+
+Compared with 95bd1969, the [wider aerial check](../../../../places/sk/localities/zborov/discovery-1955.md#beyond-the-unresolved-marks) adds H248 and H249 and reopens H130. Of 249 marks, 233 have L1 buildings (204 modelled as houses and 29 as service buildings), six are accounted for elsewhere and ten remain unresolved. These are template assignments. The aerial cannot identify the occupants or establish whether the transverse roof behind H186 was a house.
+
+At `west-lane-plan`, H110 now runs 21 m along the bright and dark roof pair. The lane follows the pale track east of the row. H111 fits at 22 × 7 m, up from 16.72 × 5.46 m. At `west-lane`, the long pale return has five regularly spaced windows. The house looks taller and more uniform than the low group in R13. The photograph gives no secure one-to-one match. The water still reads as a straight blue strip from above.
+
+The independent reviewer checked all five new 640 × 400 Three.js visitor stills. In `east-plot` H248 has a clear approach but the high dark base and angular leaves stand out. In `south-court` H249 runs across the range. H185 and H186 nearly touch and the path to H194 needs a second look. At `manor-plan` the short path west of the junction stops abruptly. The pale line east of the estate remains unexplained.
+
+The walk checked 27,722 points across 302 approaches without a blockage. Of the paths, 295 were unchanged. The revised or new paths serve H110–113, H194, H248 and H249. All 13,966 road probes cleared. Across eras, all 34 full routes and 12,656 steps passed.
+
 ### East bank south of the crossing
 
-After the [omission review](#omitted-building-candidates) at 94799b18, a wider [MP-079 comparison](../../../../places/sk/localities/zborov/discovery-1955.md#south-along-the-east-bank) added two provisional roofs and put H192 on hold. The register now has 247 marks. The assembly places 232 L1 buildings, including 203 inferred houses and 29 service buildings. Six marks are represented elsewhere. Nine remain open. All six L3 states remain in scope. No new house has enough evidence for L2.
+After the [omission review](#omitted-building-candidates) at 94799b18, a wider [MP-079 comparison](../../../../places/sk/localities/zborov/discovery-1955.md#south-along-the-east-bank) added two provisional roofs and put H192 on hold. At e0fd8cbe the register had 247 marks. The assembly placed 232 L1 buildings, including 203 inferred houses and 29 service buildings. Six marks are represented elsewhere. Nine remain open. All six L3 states remain in scope. No new house has enough evidence for L2.
 
 At `south-bank-plan` compare the two sections of the long range, the offset roofs farther south and the field pair beyond the bend. H189–191, H225–226 and H246–247 all fit at full size. The eastward spur is gone. The lane passes through H224 and continues south. The separate reviewer preferred this arrangement to the earlier overlay. The open fields and yard boundaries remain hypotheses.
 
