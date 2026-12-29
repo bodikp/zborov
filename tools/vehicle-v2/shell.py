@@ -28,11 +28,11 @@ def finish(name, rgb, rough=.32, metal=0):
     return mat
 
 
-white = finish('enamel',(.57,.561,.546))
+white = finish('enamel',(.441,.438,.423))
 glass = finish('glazing',(.014,.022,.026),.085,.28)
 black = finish('seal',(.002,.0025,.003),.35)
 rubber = finish('tyre',(.012,.012,.012),.65)
-alloy = finish('alloy',(.45,.45,.44),.32,.66)
+alloy = finish('alloy',(.331,.33,.325),.35,.61)
 smoke = finish('headlight blank',(.082,.089,.1),.15,.45)
 red = finish('tail blank',(.35,.004,.007),.19,.32)
 
@@ -79,14 +79,42 @@ def interp(x, controls):
     return np.interp(x,*zip(*controls))
 
 
+def hub(x,depth):
+    centre = (x,.315,depth)
+    axis = math.pi/2
+    revolve('Wheel barrel',centre,axis,[(.0001,-.027),(.17,-.027),(.19,-.025),(.193,-.011),(.2,-.01),(.2,-.112)],graphite)
+    revolve('Wheel rim',centre,axis,[(.197,-.013),(.201,0),(.204,.001),(.207,-.002),(.208,-.01)],alloy)
+    revolve('Wheel dish',centre,axis,[(.0001,-.002),(.042,-.002),(.054,-.012),(.057,-.012),(.064,-.005)],alloy)
+    revolve('Wheel centre',centre,axis,[(.0001,.003),(.031,.003),(.034,0),(.034,-.008)],black)
+    revolve('Wheel chrome',centre,axis,[(.031,.001),(.032,.005),(.035,.004),(.037,-.001)],chrome)
+    for s in [-1,1]:
+        for line in [[(0,.001),(.014,.027)],[(0,-.004),(.012,-.023),(.025,.014)]]:
+            patch('Hub symbol',[[(x+s*(a+t),.315+b,depth+.005) for t in [-.0025,.0025]]
+                                for a,b in line],[0,0,1],alloy,level=0)
+    for j in range(9):
+        phase = j*math.tau/9+(-.031 if x>0 else -.201)
+        for s in [-1,1]:
+            rows = []
+            for r,inner,outer,z in [(.055,0,.348,-.012),(.065,0,.348,-.004),(.086,0,.348,0),
+                                    (.099,.019,.348,.002),(.113,.04,.291,.004),(.125,.052,.222,.005),
+                                    (.153,.057,.211,.006),(.18,.044,.204,.004),(.195,.017,.202,.002),
+                                    (.202,0,.202,0)]:
+                row = []
+                for t,offset in [(0,-.012),(0,-.004),(.12,0),(.5,.001),(.88,0),(1,-.004),(1,-.013)]:
+                    a = phase+s*(inner+t*(outer-inner))
+                    row.append((x+r*math.cos(a),.315+r*math.sin(a),depth+z+offset))
+                rows.append(row)
+            patch('Wheel spoke',rows,[0,0,1],alloy,level=1)
+
+
 def wheels():
     for x in [-1.3485,1.2295]:
         for name,mat,section in [
-            ('Tyre',rubber,[(.20,.684),(.257,.665),(.299,.677),(.315,.699),(.316,.79),(.315,.847),(.299,.872),(.266,.882),(.216,.875),(.194,.866)]),
-            ('Rim blank',alloy,[(.001,.868),(.155,.868),(.195,.879),(.211,.879),(.21,.862),(.193,.79),(.001,.79)])]:
+            ('Tyre',rubber,[(.20,.684),(.257,.665),(.299,.677),(.315,.699),(.316,.79),(.315,.847),(.299,.872),(.266,.882),(.216,.875),(.194,.866)])]:
             patch(name,[[(x+r*math.cos(a),.315+r*math.sin(a),z)
                          for a in np.arange(48)*math.pi/24] for r,z in section],
                   [0,0,1],mat,loop=True,level=1)
+        hub(x,.878 if x>0 else .886)
 
 
 def shoulder(x):
@@ -242,10 +270,11 @@ def lamp(net):
         patch('Lens surface',cover+inward*side*.023,[1-2*side,0,1-2*side],lens)
     for centre,r,angle in [((1.749,.707,.67),.069,.29),((1.911,.67,.508),.048,.19),
                            ((1.811,.738,.594),.029,.54)]:
+        revolve('Reflector sleeve',centre,angle,[(r+.002,.001),(r+.003,-.004),(r+.004,-.049),(r-.004,-.059)],chrome)
         revolve('Reflector',centre,angle,[(r*t,r*(t*t-1)*.56) for t in [.01,.18,.34,.52,.69,.84,.94,1]],
                 reflector,segments=20,level=0)
         revolve('Chrome bezel',centre,angle,[(r*.95,-.004),(r,.002),(r+.003,.002),(r+.006,-.006),(r+.006,-.02)],chrome)
-        revolve('Bulb shield',centre,angle,[(.0001,-r*.11),(.011,-r*.13),(.013,-r*.18),(.009,-r*.7)],alloy)
+        revolve('Bulb shield',centre,angle,[(.0001,-r*.11),(.007,-r*.13),(.009,-r*.18),(.007,-r*.7)],alloy)
 
 
 def louvres(name,upper,lower,count):
@@ -280,6 +309,14 @@ def nose():
         r[-1] = (r[-1,0],shoulder(r[-1,0]),width(r[-1,0]))
         rows.append(r)
     patch('Bonnet and shoulder',rows+[brow],[0,1,0])
+    # Follow the outer crown with a narrow folded edge.
+    gap = []
+    for t,r in zip([0,.1,.37,.61,.84,.96,1],rows+[brow]):
+        p = np.array(r[3])*(1-t)+np.array(r[6])*t
+        gap.append([p+[0,y,z] for z,y in [(-.003,-.003),(-.002,.004),(.002,.004),(.003,-.003)]])
+    patch('Bonnet reveal',gap,[0,1,0],black)
+    patch('Bonnet leading edge',[[np.array(v)+[dx,dy,0] for v in brow[:8]]
+                                  for dx,dy in [(-.008,.001),(.002,.001),(.004,-.005),(-.009,-.008)]],[1,0,0],black)
     mid = [(2.083,.65,0),(2.076,.65,.18),(2.05,.65,.355),(2.037,.647,.417),
            (1.957,.671,.536),(1.876,.691,.641),(1.761,.711,.73),
            (1.627,.76,.769),(1.665,.733,.832),(1.63,.73,.86)]
@@ -287,8 +324,12 @@ def nose():
         curves = [brow,mid,heel]
         if name != 'Upper grille':
             top = np.array(brow)*.62+np.array(mid)*.38
-            top[7] = (1.622,.789,.757)
-            curves = [brow,top,mid,heel]
+            top[7] = (1.607,.789,.751)
+            mid2 = np.array(mid)*.87+np.array(heel)*.13
+            mid2[3] = (2.039,.642,.417)
+            middle = np.array(mid)*.77+np.array(heel)*.23
+            middle[7] = (1.648,.715,.778)
+            curves = [brow,top,mid,mid2,middle,heel]
         net = [row[a:b] for row in curves]
         if name == 'Lamp':
             lamp(net)
@@ -297,7 +338,7 @@ def nose():
             patch('Grille backing',np.array(net)-[.042,0,0],[1,0,0],black)
         else:
             patch(name,net,[1,0,.5],mat)
-    emblem(2.088,.665,.075)
+    emblem(2.083,.665,.075)
     rim = [(2.0995,.411,0),(2.092,.414,.18),(2.07,.407,.37),(2.041,.406,.445),
            (1.984,.409,.54),(1.905,.41,.648),(1.842,.411,.708),
            (1.779,.411,.79),(1.697,.411,.85),(1.63,.411,.864)]

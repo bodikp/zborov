@@ -94,3 +94,9 @@ B values 25.142 / 30.904 / 28.354 / 33.091. Slats now clear and faceted reflecto
 ## E04c · Front joins and wheel geometry
 
 Add bonnet reveal, support the grille point, extend reflector housings and strengthen lens perimeter. Check near lamp and grille errors separately. In parallel replace flat caps with a revolved dish and nine split spokes on each hub. The wheel design adapts the public-photo geometry method in workshop.js. Check that hub depth and spoke shadows survive the glTF round trip.
+
+C gives 22.797 / 30.284 / 27.967 / 30.490. The improvement depends partly on changing paint. The new wheels read in the oblique, but the manually interpolated bonnet reveal cuts through the shell and disappears. Keep the hubs. Replace the reveal.
+
+## E04d · Surface-conforming joints
+
+Trace reveals against the evaluated subdivision surface. Test whether this closes the nose seam without introducing floaters on either side. Constrain lateral section corrections to vanish smoothly at the centreline after the GLB bounds check found shrinkage of the rear badge.
