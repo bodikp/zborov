@@ -1,3 +1,4 @@
+import {roofPatch} from '../../assets/architecture/components.js'
 import {fronts} from './geo/fronts.js'
 import {wayside} from '../../assets/architecture/wayside.js'
 import {construction} from '../../assets/architecture/batch.js'
@@ -144,6 +145,17 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
         rise=limit
       }
     }
+    if(currentStreet&&surveyHeights.has(id)){
+      const peak=surveyHeights.get(id)
+      // A storey count fixes the eave, not the inclination. On deep
+      // plans solve the pitch independently of the wall and entry geometry.
+      const storeys=F?.s?.[0]&&F.s[3]!==0&&peak-e>=.3
+      const capped=!F?.s?.[0]&&peak>e+rise&&rise===ht*.42
+      if(storeys||capped){
+        if(record)maps.recordPitch?.(id,e,rise,peak-e,storeys?'frontage':'deep')
+        rise=peak-e
+      }
+    }
     if(currentStreet&&fronts[id]){
       // Fit the gutter independently of the registered peak.
       rise+=e-fronts[id].eave
@@ -198,7 +210,12 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     }
     let base=Math.min(...corners,floor)-floor-.46
     if(now&&sarisById.has(id)){
-      const q=sarisById.get(id)
+      const form=sarisById.get(id)
+      const pitch=surveyHeights.get(id)-form[7]
+      // Retain the surveyed gutter and flat roofs, including custom shells.
+      const q=currentStreet&&form[0]!==9&&form[8]>=.5&&pitch>=.5
+        ?form.with(8,pitch):form
+      if(q!==form)maps.recordPitch?.(id,q[7],form[8],q[8],'saris')
       const skin=network?.includes(id)&&q[0]!==9?fitted(building,fine,{...p,id},q[7],q[8],face,tone,'metal',false,false,true,seed,
         r=>!collides(r),null,regional,roofTones[samples[id]?.[0]],true):null
       sarHouse(building,q,base,maps.study?.variant(id),fine,skin)
@@ -317,7 +334,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   // The main finish can be resolved after its neighbours in layout.b.
   for(const {faces,house,wings} of joinedRoofs.values()){
     if(!wings)continue
-    for(const [tint,...args] of faces)regionalBatch.quad(house.parts.material,tint??house.tone,...args)
+    for(const [tint,...args] of faces)roofPatch(regionalBatch,house.parts.material,tint??house.tone,...args)
     for(const finish of wings)finish(house)
   }
   if(now&&!network)sidewalks(fine,(x,z,h)=>{let [X,Z]=at(x,z);return [X,H(X,Z)+h,Z]},p=>!collides(p))

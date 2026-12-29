@@ -1,4 +1,5 @@
 import {centreLots,villageLots} from '../propertyNetwork.js'
+import {sarisById} from '../sariska.js'
 import {surveyHeights} from '../rooftops.js'
 import {scene} from '../setup.mjs'
 import {settlement,estates} from '../valley.js'
@@ -10,7 +11,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const out=process.argv[2],poses={}, round=a=>a.map(q=>+q.toFixed(4))
 const pitch={}
-const town=settlement(scene,{recordPitch(id,eave,before,after){pitch[id]={eave,before,after}},atlasReference:process.argv.includes('--atlas-reference'),recordFace(id,m,...v){
+const town=settlement(scene,{recordPitch(id,eave,before,after,basis){pitch[id]={eave,before,after,basis}},atlasReference:process.argv.includes('--atlas-reference'),recordFace(id,m,...v){
  const ring=v.map(([x,y,z])=>round(grid(x,z)))
  const height=v.map(p=>p[1])
  assert(height.every(Number.isFinite)&&ring.flat().every(Number.isFinite))
@@ -51,7 +52,17 @@ if(process.argv.includes('--village')){
  const assignments=new Map(e.architecture.map(h=>[h.id,h]))
  const rows=e.accepted.map(({id,x,z,coveredBy,attachedTo})=>{
    const ground=H(...at(x,z)),observed=surveyHeights.get(id)??null
-   const faces=poses[id]?.faces?.filter(([m])=>roofs.has(m))??[]
+   // Šarišská's legacy shell records the metal chimney cap as roof
+   // material too. Filter small fittings only on that shell, never on
+   // clipped slopes of triangulated footprints.
+   const faces=poses[id]?.faces?.filter(([m,,,ring])=>{
+     if(!roofs.has(m))return false
+     if(!sarisById.has(id))return true
+     return Math.abs(ring.reduce((a,[x,y],i)=>{
+       const [u,v]=ring[(i+1)%ring.length]
+       return a+x*v-y*u
+     },0))/2>1
+   })??[]
    const height=faces.length?Math.max(...faces.map(f=>f[2]))-ground:null
    const h=assignments.get(id)
    return {id,template:h?.template??null,material:h?.parts?.material??null,

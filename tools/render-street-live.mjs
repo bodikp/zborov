@@ -11,13 +11,15 @@ const highlights=process.argv.includes('--highlights')
 const sampleFile=process.argv.find(x=>x.startsWith('--buildings='))?.slice(12)
 const sampleIds=sampleFile&&JSON.parse(readFileSync(sampleFile))
 if(sampleFile)assert(Array.isArray(sampleIds)&&sampleIds.length&&sampleIds.every(id=>typeof id==='string'&&/^\d+$/.test(id)))
+const approach=process.argv.includes('--approach')
+if(approach)assert(sampleIds?.length,'Choose building IDs with --buildings')
 const village=sampleFile||process.argv.includes('--village')
 const centre=village||process.argv.includes('--centre')
-const dir=sampleFile?sampleFile+'.live':village?'exports/village-live':centre?'exports/centre-live':shadows?'exports/street-sun':'exports/street-live'
+const dir=sampleFile?sampleFile+(approach?'.approach':'.live'):village?'exports/village-live':centre?'exports/centre-live':shadows?'exports/street-sun':'exports/street-live'
 mkdirSync(dir,{recursive:true})
 const timed=process.argv.includes('--measure')
 assert(!(timed&&(highlights||shadows)),'Use default software effects and all stations for measurement')
-const viewport=centre?{width:448,height:280}:timed?{width:640,height:400}:{width:960,height:600}
+const viewport=approach?{width:768,height:480}:sampleFile&&process.argv.includes('--review')?{width:1152,height:720}:centre?{width:448,height:280}:timed?{width:640,height:400}:{width:960,height:600}
 const maps={}
 for(const path of readdirSync('dist/street')){
   const type={webp:'webp',jpg:'jpeg',png:'png'}[path.split('.').at(-1)]
@@ -27,6 +29,8 @@ const data=readFileSync('dist/production.js','utf8').split('\n',1)[0]
 assert(data.startsWith('const assets='))
 const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
  import {DefaultLoadingManager as manager} from 'three'
+ import {at} from './packages/world/atlas.js'
+ import {pavedHeight} from './packages/world/land.js'
  import {centrePose} from './packages/world/propertyNetwork.js'
  import {estates} from './packages/world/valley.js'
  import {init} from './packages/world/engine.js'
@@ -46,6 +50,25 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
    globalThis.capture=async ({edition,view,still})=>{
      E.street.options.edition=edition
      const p=pose(view)
+     if(view[2]!=null){
+       // Travel the mapped foot approach from the street end toward the
+       // steps at constant arc length. Do not extrapolate through a door.
+       const entry=estates[2026].network.access.find(a=>a.id===view[0]&&!a.drive&&a.line)
+       if(!entry)throw Error('No foot approach for '+view[0])
+       const path=entry.line.map(q=>at(...q))
+       const lengths=path.slice(1).map(([x,z],i)=>Math.hypot(x-path[i][0],z-path[i][1]))
+       const length=lengths.reduce((a,b)=>a+b,0)
+       if(!(length>1))throw Error('Short approach '+view[0])
+       let remaining=length-(length-1)*view[2]/23
+       for(const [i,d] of lengths.entries()){
+         if(remaining>d+1e-6){remaining-=d;continue}
+         const [x,z]=path[i].map((v,k)=>v+(path[i+1][k]-v)*remaining/d)
+         p.eye=[x,pavedHeight(x,z)+1.62,z]
+         const [u,v]=at(...entry.door)
+         p.target=[u,entry.sill+1.35,v]
+         break
+       }
+     }
      aimStreet(E,p)
      const start=performance.now()
      E.draw()
@@ -92,7 +115,7 @@ try{
  const picks=[...streets.values()].flatMap(rows=>[...new Set(
    (highlights?[.5]:[0,.5,1]).map(t=>rows[Math.floor(t*(rows.length-1))]))])
  if(sampleIds)assert(sampleIds.every(id=>villageLots.some(l=>l.id===id)),'Unknown building in review list')
- const samples=sampleIds?sampleIds.map(id=>[id,'centre']):centre?(village?picks:centreLots).map(({id})=>[id,'centre']):
+ const samples=approach?sampleIds.flatMap(id=>Array.from({length:24},(_,i)=>[id,'centre',i])):sampleIds?sampleIds.map(id=>[id,'centre']):centre?(village?picks:centreLots).map(({id})=>[id,'centre']):
    highlights?[['entry'],[236,-1],[180,-1],[449,-1],[517,1],[617,1],[654,1]]:timed?Array.from({length:12},(_,i)=>[7+61*i,-1]).flatMap(([s])=>[[s,-1],[s,1]]):
    [['entry'],[27],[180,-1],[236,-1],[449,-1],[517,1],[617,1],[654,1],[626,1],[171,-1],[440,-1]]
  for(const [i,view] of samples.entries())for(const edition of i%2?[...editions].reverse():editions){

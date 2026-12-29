@@ -11,10 +11,14 @@ const {poses}=JSON.parse(readFileSync(dir+'/emitted.json'))
 const green=existsSync(dir+'/planting.json')?JSON.parse(readFileSync(dir+'/planting.json')):null
 const restored=new Set(green?.restored.map(q=>q.join()))
 const N=360,cache=new Map()
-const templates=process.argv.includes('--templates')
-const picks=templates?JSON.parse(readFileSync(dir+'/template-review.json')):null
+const selection=process.argv.find(a=>a.startsWith('--selection='))?.slice(12)
+const templates=!!selection||process.argv.includes('--templates')
+const picks=templates?JSON.parse(readFileSync(selection||dir+'/template-review.json')):null
 const byId=new Map(rows.map(row=>[row.id,row]))
-const review=picks?picks.map(id=>byId.get(id)):rows
+const review=picks?picks.map(id=>{
+ if(!byId.has(id))throw Error('Unknown review address '+id)
+ return byId.get(id)
+}):rows
 const roofs=new Map()
 for(const [id,pose] of Object.entries(poses)){
  const rings=(pose.faces??[]).filter(([m])=>['metal','ceramic','slate','tile','standing','clay','ribbed'].includes(m)).map(f=>f[3])
@@ -85,7 +89,7 @@ for(const {id,street,ring,num,tag,access,template} of review){
  const note=h?.delta!=null?' · Survey '+h.observed.toFixed(2)+' m · Model '+h.height.toFixed(2)+' m':''
  html+=`<article><h2><a href="https://zborov-lab.bodikp.chatgpt.site/production.html?building=${id}#centre">${street} ${num||tag} ↗</a></h2>
  <p>${label} · ${id} · ${extent.toFixed(0)} m · ${tones[id]?.[0]??'no'} roof sample${note}</p>
- <section class="${earlier?'pair':view?'triple':''}"><img loading="lazy" alt="2025 orthophoto" src="${photo}"><img loading="lazy" alt="Registered roof outline" src="${c.toDataURL('image/jpeg',.93)}">${view}</section></article>`
+ <section class="${earlier?selection?'detail':'pair':view?'triple':''}"><img loading="lazy" alt="2025 orthophoto" src="${photo}"><img loading="lazy" alt="Registered roof outline" src="${c.toDataURL('image/jpeg',.93)}">${view}</section></article>`
 }
 writeFileSync(out,`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Zborov · 2026</title>
@@ -93,9 +97,10 @@ writeFileSync(out,`<!doctype html><meta charset="utf-8"><meta name="viewport" co
 a{color:inherit}h1,h2{font:normal 2.1rem Georgia}h2{font-size:1.45rem;margin-bottom:0}
 article{padding:0 0 1.4rem;border-top:1px solid #ced4c8;break-inside:avoid}
 section{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:center;max-width:750px}section.triple{grid-template-columns:1fr 1fr 1.6fr;max-width:none}
-figure{margin:0}figcaption{font-weight:600;margin-bottom:.35rem}section.pair{max-width:none;grid-template-columns:1fr 1fr 1.6fr 1.6fr}img{width:100%}p{max-width:78ch} @media(max-width:690px){section,section.triple,section.pair{grid-template-columns:1fr 1fr}img:nth-child(3){grid-column:span 2}}</style>
+section.detail{max-width:none}section.detail>img{max-width:360px;justify-self:center}
+figure{margin:0;min-width:0}figcaption{font-weight:600;margin-bottom:.35rem}section.pair{max-width:none;grid-template-columns:1fr 1fr 1.6fr 1.6fr}img{width:100%}p{max-width:78ch} @media(max-width:690px){section,section.triple,section.pair{grid-template-columns:1fr 1fr}section.triple img:nth-child(3){grid-column:span 2}section.detail figure{grid-column:span 2}}</style>
 <h1>Zborov · Street survey in 2026</h1>
-<p>${review.length} records. ${templates?'Lowest edge contrast per numbered template. White outlines show neighboring roofs.':''} North up, with no manual shifts. Cyan marks the roof projection in the survey export. Amber lines are inferred paths. Compare visible edges, allowing for tree cover, overhang and image displacement. Roof samples describe colour only.</p>
+<p>${review.length} records. ${selection?'Selected addresses. White outlines show neighboring roofs.':templates?'Lowest edge contrast per numbered template. White outlines show neighboring roofs.':''} North up, with no manual shifts. Cyan marks the roof projection in the survey export. Amber lines are inferred paths. Compare visible edges, allowing for tree cover, overhang and image displacement. Roof samples describe colour only.</p>
 ${green?'<p>White dots mark existing trees. Lime dots mark restored canopy positions. Pink dots mark low planting inferred from textured vegetation near this building. Dots show model centres, not measured trunk positions.</p>':''}
 <p>Address links open the deployed Lab, which may differ from these captures. Heights are fit checks against survey inputs. Ground views show inferred façades and gardens. The orthophoto cannot verify them.</p>
 <p>Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · cropped and registered with model overlays. Footprints © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Height estimates derived from DMR 5.0 and DMP 1.0 © ÚGKK SR (CC BY 4.0).</p>
