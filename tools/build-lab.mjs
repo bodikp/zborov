@@ -72,6 +72,7 @@ await (await import('./build-g8.mjs')).buildG8();
 const places = placeInventories(villagePhotos);
 buildPlaces(places,'dist',JSON.parse(await readFile('dist/catalogue.json','utf8')).index.assets);
 (await import('./asset-evidence.mjs')).publishEvidence(places);
+await (await import('./world-cameras.mjs')).publishWorldCameras();
 await (await import('./build-study-index.mjs')).buildStudyIndex(localStudies(places));
 if (revision) {
   const html = await readFile('dist/index.html', 'utf8');

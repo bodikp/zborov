@@ -60,6 +60,13 @@ function subdivide(g){
   g.setIndex(faces);
 }
 
+// The landmark datum stays level above the graded plinth. Reuse it for
+// both the masonry and the eye/controls transferred from the flat study.
+export function landmarkDatum(asset){
+  const station=asset?.endsWith('mikulas')?[0,0]:asset?.endsWith('palac')?[48,-12]:[0,-50];
+  return grade(...station);
+}
+
 export function drape(model){
   // Keep roof lines and tracery of individual landmarks horizontal. Ease
   // their plinths into the paving. Original photo studies stay unchanged.
@@ -84,8 +91,7 @@ export function drape(model){
       continue;
     }
     const fixed=part.userData.assetId;
-    const station=fixed?.endsWith('mikulas')?[0,0]:fixed?.endsWith('palac')?[48,-12]:[0,-50];
-    const base=grade(...station);
+    const base=landmarkDatum(fixed);
     for(const mesh of part.children){
       const g=mesh.geometry;
       if(!g?.index)continue;

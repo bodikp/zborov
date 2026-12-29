@@ -51,7 +51,8 @@ export function picker(places,current,active){
 export async function streetPage(out,row,version,controls){
   const {file,entry,year}=version;
   await mkdir(out,{recursive:true});
-  const {metafile}=await build({metafile:true,entryPoints:[entry],bundle:true,minify:true,format:'iife',target:'es2020',outfile:join(out,file+'.js')});
+  const {metafile}=await build({metafile:true,stdin:{contents:`import {streetVisit} from './apps/visitor/street-visit.js';
+    import {visit} from './${entry}'; streetVisit(visit);`,resolveDir:process.cwd()},bundle:true,minify:true,format:'iife',target:'es2020',outfile:join(out,file+'.js')});
   if(metafile.inputs['packages/renderer/tree-layer.js']){
     // The village build already supplies the original small crowns and leaf maps.
     // A standalone street build needs those maps too.

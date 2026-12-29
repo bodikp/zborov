@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>World photos · Zborov Lab</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="study-nav.css">
+  <link rel="stylesheet" href="asset.css">
+  <link rel="stylesheet" href="world-photos.css">
+</head>
+<body>
+  <header class="studyNav" data-section="places">
+    <a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Zborov Lab</a>
+    <button id="lang" type="button">SK</button>
+  </header>
+  <script type="module" src="study-nav.js"></script>
+  <div class="survey" role="main">
+    <div class="picker">
+      <h1 id="heading">World photos</h1>
+      <select id="world"></select>
+      <div id="cameras"><button id="prev">‹</button><select id="camera"></select><button id="next">›</button></div>
+    </div>
+    <div id="viewer">
+      <div id="stage"></div>
+      <div id="status" role="status"></div>
+    </div>
+    <div id="details">
+      <div id="plan"></div>
+      <div id="facts"></div>
+      <div id="scope"></div>
+    </div>
+  </div>
+  <script type="module" src="world-photos.js"></script>
+</body>
+</html>

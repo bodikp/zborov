@@ -139,9 +139,10 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     # HTML or external build-time source may enter the public Lab target.
     if lab:
         subprocess.run(['node','tools/build-presov.mjs',root/'dist'],cwd=root,check=True)
-        copy(root/'apps/asset-lab/production.js',src/'production.js')
-        js=subprocess.check_output([root/'node_modules/.bin/esbuild','production.js','--bundle','--minify','--format=iife','--target=es2020','--legal-comments=none'])
-        (root/'dist/production.js').write_bytes(b'const assets='+json.dumps(assets).encode()+b';\n'+js)
+        for entry,mode in [('production.js','iife'),('compare-zborov.js','esm')]:
+            copy(root/'apps/asset-lab'/entry,src/entry)
+            js=subprocess.check_output([root/'node_modules/.bin/esbuild',entry,'--bundle','--minify','--format='+mode,'--target=es2020','--legal-comments=none'])
+            (root/'dist'/entry).write_bytes(b'const assets='+json.dumps(assets).encode()+b';\n'+js)
         sys.exit(0)
     sys.path.insert(0,str(src))
     from language.build_locale import localized

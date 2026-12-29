@@ -133,6 +133,12 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    request()
  }
  function direct(p,t,f){following=false;walking=false;move=null;locked=false;aim(new V(...p),new V(...t),f);rig.reset();request()}
+ // A registered frame keeps its lens when the comparison pane resizes.
+ let registered
+ function register(shot){
+   rest();following=walking=false;move=null;locked=true;registered=shot
+   view.pose(shot);request()
+ }
  function village(i){
    rest();current=0;flightMoved=false
    const [p,t,f]=visit(i,camera.aspect,mode);direct(p,t,f)
@@ -177,7 +183,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
  function request(){dirty=true;if(!capture&&!raf)raf=requestAnimationFrame(loop)}
  function resize(){
  let w=root.clientWidth,h=root.clientHeight;if(!w||!h)return
- view.resize(w,h);request()
+ view.resize(w,h,locked&&registered?.shift||0,locked&&registered?.shiftX||0);request()
  }
  function aim(p,t,f,roll=0){
   target.copy(t)
@@ -481,7 +487,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
  }
  // Offline captures advance the real renderer explicitly at fixed poses.
  capture?.({scene,camera,pipeline,ctx})
- return {get street(){return ctx.street},inspectLayer,studyFrame,beginRiver,village,R,draw,stats,walkRoom,stopInput:rest,toPath,travelTo,backtrack,get canBacktrack(){return body.canRestore},settings,quality,benchmark,stopTest:()=>finish(true),era,get manualStops(){return manualStops},stopCount:stations.length,bridge,direct,lookAtItem,setOption,dates:ctx.dates,cloud:on=>{sparse=on;refresh()},survey:on=>{laser=on;refresh()},foliage:n=>{vegetation=n;refresh()},look:aimView,walk,resize,setLight:n=>{lighting=n;refresh()},cross:on=>{
+ return {get street(){return ctx.street},inspectLayer,studyFrame,beginRiver,village,R,draw,stats,walkRoom,stopInput:rest,toPath,travelTo,backtrack,get canBacktrack(){return body.canRestore},settings,quality,benchmark,stopTest:()=>finish(true),era,get manualStops(){return manualStops},stopCount:stations.length,bridge,direct,register,lookAtItem,setOption,dates:ctx.dates,cloud:on=>{sparse=on;refresh()},survey:on=>{laser=on;refresh()},foliage:n=>{vegetation=n;refresh()},look:aimView,walk,resize,setLight:n=>{lighting=n;refresh()},cross:on=>{
     river=null
     if(on&&mode===1680)return travelTo('hall')
     if(on&&mode===2026){const [u,v]=local(camera.position.x,camera.position.z);if(!walking||Math.abs(u)>1.12||v< -10.8||v>17.6)return false}

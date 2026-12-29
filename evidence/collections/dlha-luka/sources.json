@@ -34,7 +34,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
     },
     {
       "id": "DL-FM-511732",
@@ -52,7 +52,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
     },
     {
       "id": "DL-FM-511733",
@@ -70,7 +70,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
     },
     {
       "id": "DL-FM-511734",
@@ -88,7 +88,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
     },
     {
       "id": "DL-FM-511738",
@@ -98,6 +98,7 @@
       "date": "2023-07-23",
       "credit": "1ondrej chopper",
       "license": "CC-BY-SA-4.0",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/511738/image?width=600"},
       "places": [
         "dlha-luka"
       ],
@@ -106,7 +107,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
     },
     {
       "id": "DL-FM-511739",
@@ -124,7 +125,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
     },
     {
       "id": "DL-FM-511745",
@@ -142,7 +143,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
     },
     {
       "id": "DL-FM-511746",
@@ -160,7 +161,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
     },
     {
       "id": "DL-FM-511747",
@@ -178,7 +179,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
     },
     {
       "id": "DL-FM-522368",
@@ -196,7 +197,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
     }
   ]
 }

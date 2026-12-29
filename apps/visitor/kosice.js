@@ -1,4 +1,4 @@
-import {streetVisit,drawMap} from './street-visit.js';
+import {drawMap} from './street-visit.js';
 import {extendHlavna} from '../../assets/scenes/kosice-hlavna.js';
 import {kosiceGround} from '../../assets/scenes/kosice-ground.js';
 import {stops,streetViews,arrivalPose,streetPose,streetDetail,streetShadow,walkLength} from '../../assets/scenes/hlavna-walk.js';
@@ -14,7 +14,7 @@ for(const {id,en,sk,eye:[x,,z],target} of streetViews)
   destinations.push({id,en,sk,at:[x,z],look:target});
 const study=kosiceStudy({extend:extendHlavna,detail:streetDetail,shadow:streetShadow});
 let ground;
-streetVisit({
+export const visit={
   routes:[{stops:destinations}],...study,fov:65,
   routeMap(canvas,points){
     const path=[];
@@ -30,4 +30,4 @@ streetVisit({
     return model;
   },
   walker:start=>pedestrian(ground,start)
-});
+};

@@ -1,3 +1,4 @@
+import {el,link,button} from './element.js';
 import {catalogue} from './packages/catalogue/usage.js';
 import {explorer} from './explorer.js';
 import {slovak} from './asset-labels.js';
@@ -13,22 +14,6 @@ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const form=$('filters'),list=$('list'),stage=$('stage'),panel=$('panel');
 const url=id=>'asset.html?id='+encodeURIComponent(id)+tr('','&lang=sk');
 const clear=node=>{node.replaceChildren();return node};
-const el=(parent,tag,text,cls)=>{
-  const n=document.createElement(tag);
-  if(text!=null)n.textContent=text;
-  if(cls)n.className=cls;
-  parent.append(n);
-  return n;
-};
-const link=(parent,text,href)=>{
-  const a=el(parent,'a',text);
-  a.href=href;
-  return a;
-};
-const button=(parent,text,onclick)=>{
-  const b=el(parent,'button',text);b.type='button';b.onclick=onclick;
-  return b;
-};
 const fetchJSON=async path=>{
   const res=await fetch('./'+path+'.json');
   if(!res.ok)throw Error(path+' '+res.status);

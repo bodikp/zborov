@@ -44,7 +44,7 @@ export function validateLocal(v){
      v.pose[5]<=0||v.pose[5]>=180||!Number.isFinite(v.shiftX??0))
     throw Error('Expected registered dimensions and an eight-value camera pose');
   if((v.aspect!=null&&Math.abs(v.aspect-v.width/v.height)>1e-6)||(v.scale!=null&&v.scale!==1))
-    throw Error('Asset coordinates require the registered aspect ratio and local metres');
+    throw Error('Camera coordinates require the registered aspect ratio and local metres');
   if(v.original&&(!vector(v.original,2)||!v.original.every(positive)))throw Error('Invalid original size');
   if(v.crop&&(!v.original||!vector(v.crop,4)||v.crop.some(n=>n<0)||
      v.crop[2]<=0||v.crop[3]<=0||v.crop[0]+v.crop[2]>v.original[0]||v.crop[1]+v.crop[3]>v.original[1]))
@@ -58,7 +58,7 @@ export function validateLocal(v){
 }
 
 export function measurements(v){
-  if(v.frame==='asset')validateLocal(v);
+  if(['asset','world'].includes(v.frame))validateLocal(v);
   function stats(points){
     if(!points?.length)return null;
     const {count,mean,percent,max}=measure(v,points);
@@ -71,9 +71,9 @@ if(import.meta.main){
   const args=process.argv.slice(2);
   const [subject,key]=args.filter(s=>!s.startsWith('--'));
   const fit=args.includes('--fit');
-  const folder=records('asset').get(subject)?.folder;
+  const folder=(records('asset').get(subject)??records('world').get(subject))?.folder;
   const path=folder?join(folder,'cameras.json'):subject;
-  if(!path||!existsSync(path))throw Error('Usage: node tools/photo-match.mjs <asset ID or cameras.json path> [camera ID] [--fit]');
+  if(!path||!existsSync(path))throw Error('Usage: node tools/photo-match.mjs <asset ID, world ID@era or cameras.json path> [camera ID] [--fit]');
   const file=read(path);
   const rows={};
   for(const id of key?[key]:file.ids??Object.keys(file)){
@@ -81,9 +81,9 @@ if(import.meta.main){
     const v=cameraView(resolve(path,'..'),file,id);
     if(!v)throw Error('Unknown camera '+id);
     if(fit){
-      if(v.frame!=='asset')throw Error('Refit a survey in its owning register');
+      if(!['asset','world'].includes(v.frame))throw Error('Refit a survey in its owning register');
       validateLocal(v);
-      const pose=fitPose(v);
+      const pose=fitPose(v.frame==='world'&&v.start?{...v,pose:v.start}:v);
       if(!pose)throw Error('Check starting pose and supply at least six well-spread pairs');
       // Return a candidate only. The agent checks the pose before accepting it.
       rows[id]={...v,pose,status:'estimated'};

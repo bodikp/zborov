@@ -1,5 +1,4 @@
 import {mixComparison} from './renderer/comparison.js';
-import {prepare} from './asset-preview.js';
 import {projectPoint} from './photo-fit.js';
 
 // Crosses mark the photograph. The line ends at the model projection.
@@ -25,7 +24,7 @@ function marks(frame,v,observed=false){
   return svg;
 }
 
-export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message}){
+export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,mountWorld}){
   const v=row.view;
   const box=el(stage,'div',null,'photoMatch');
   const area=el(box,'div',null,'matchArea');
@@ -58,6 +57,7 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message}){
     report();
   });
   toggle.setAttribute('aria-pressed',false);
+  toggle.hidden=!v.points?.length;
   const viewer=stage.closest('#viewer');
   function expand(on){
     viewer.classList.toggle('expanded',on);
@@ -78,7 +78,7 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message}){
     source.target='_blank';source.rel='noreferrer';
   }else el(caption,'span',row.id);
   if(row.credit)el(caption,'span',row.credit);
-  if(row.license==='CC BY-SA 4.0'){
+  if(['CC BY-SA 4.0','CC-BY-SA-4.0'].includes(row.license)){
     const license=link(caption,row.license,'https://creativecommons.org/licenses/by-sa/4.0/');
     license.target='_blank';license.rel='noreferrer';
   }else if(row.license)el(caption,'span',row.license);
@@ -88,6 +88,7 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message}){
     if(failed)message.textContent=tr('Model unavailable · Check WebGL','Model nie je dostupný · Skontrolujte WebGL');
     else if(loading)message.textContent=tr('Loading photo…','Načítava sa fotografia…');
     else if(!loaded)message.textContent=tr('Load a local photo to compare','Na porovnanie načítajte miestnu snímku');
+    else if(!c.fit)message.textContent=tr('Approximate position','Približná poloha');
     else if(dots.style.display!=='none')message.textContent=c.check?
       tr('Gold · fit   Blue · held out','Zlatá · kalibrácia   Modrá · kontrola'):
       tr('Gold · fit controls only','Zlatá · iba kalibrácia');
@@ -157,9 +158,13 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message}){
   let preview;
   const failure=error=>{if(!closed){console.error(error);failed=true;report()}};
   try{
-    if(c.local){
-      preview=prepare(render,v);
-      preview.show(api,{asset,preset:v.preset,parameters:v.parameters??{}}).catch(failure);
+    if(mountWorld)mountWorld(render,row).catch(failure);
+    else if(c.local){
+      import('./asset-preview.js').then(({prepare})=>{
+        if(closed)return;
+        preview=prepare(render,v);
+        return preview.show(api,{asset,preset:v.preset,parameters:v.parameters??{}});
+      }).catch(failure);
     }else{
       const target=new URL(c.url,location.href);
       target.searchParams.set('embedded','registered');

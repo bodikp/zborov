@@ -1,10 +1,9 @@
 import {mkdir,writeFile} from 'node:fs/promises'
 import {Vector3} from 'three'
-import {views} from './g8-street.mjs'
+import {views,streetIds as ids} from './g8-street.mjs'
 import {materials} from './g8-materials.mjs'
 const dir=process.argv[2]||'dist/street'
 await mkdir(dir,{recursive:true})
-const ids=Array.from({length:35},(_,i)=>i+1).filter(id=>id!==24)
 const route=views((...p)=>new Vector3(...p),ids).map(({id,eye:[x,z],pitch,heading,horizontal,house,url})=>
  ({id,x,z,pitch,heading,horizontal,house,url}))
 if(!route.every(c=>[c.x,c.z,c.pitch,c.heading,c.horizontal].every(Number.isFinite)))throw Error('Missing 2026 camera')
