@@ -20,7 +20,7 @@ The [bend and bank review](../../../../places/sk/localities/zborov/discovery-195
 
 **218 of 245 ordinary marks now have L1 placements.** H50, H51, H67 and H107 join the earlier 214. The fit yields 189 inferred houses (65 Richvald, 64 Frička, 31 Podhradie, 19 Dlhá Lúka, 9 Stebník and one Mokroluh) and 29 service buildings (19 cart barns and 10 byres). Changes to orientation and available yard sides can change the template. These are model counts.
 
-The channel check finds four road spans on four registered decks. The revised layout has 199 foot approaches, 83 wagon approaches at 2.4 m and one at 2 m. The checks found no blocked points in 25,817 approach samples and 14,172 road samples. All 10,332 gate samples lie within the stone thickness, with 9–55 mm exposed. The previously scored visit and the follow-up stills below predate these lane adjustments.
+The channel check finds four road spans on four registered decks. The revised layout has 199 foot approaches, 83 wagon approaches at 2.4 m and one at 2 m. The checks found no blocked points in 25,817 approach samples and 14,168 road samples. All 10,332 gate samples lie within the stone thickness, with 9–55 mm exposed. The previously scored visit and the follow-up stills below predate these lane adjustments.
 
 ## What was built at 9482f12c
 

@@ -49,7 +49,7 @@ The [dated register](../../../../worlds/sk/zborov/1955/placements.json) has 245 
 
 The first reviewed layout had 185 inferred homes and 29 service buildings. The [revised lanes](../../../../worlds/sk/zborov/1955/review.md#current-placement-pass) admit four more marks and leave 27 unresolved. The repeated Richvald and Frička forms reflect template selection. The fitted yards connect pedestrian and wagon entrances to streets. The [asset needs](../../../../worlds/sk/zborov/1955/asset-needs.md) cover how those thresholds and openings look at walking distance. The open estate grounds, grouped bank planting and long strips beyond the eastern roofs are hypotheses about landscape structure. Verify individual boundaries and crops separately.
 
-Run `node checks/village-walk.mjs` from packages/world. The 1955 checks exercise the 279 m manor walk and 218 m Duklianska approach in both directions. The [parish camera](../../../../packages/world/waypoints.js) looks back from a different angle because of canopy. Check the original approach on foot, including the first view of the chapel. A clear camera and a collision pass do not establish continuous wayfinding.
+Run `node checks/village-walk.mjs` from packages/world. The 1955 checks exercise the 266 m manor walk and 218 m Duklianska approach in both directions. The [parish camera](../../../../packages/world/waypoints.js) looks back from a different angle because of canopy. Check the original approach on foot, including the first view of the chapel. A clear camera and a collision pass do not establish continuous wayfinding.
 
 ## Extent and checks
 
