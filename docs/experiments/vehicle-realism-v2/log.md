@@ -139,3 +139,9 @@ Rear MAE at Lab resolution improved from 35.841 (G) through 34.320 (H) to 34.156
 ## E04j · Rear panel and trim continuity
 
 Align the geometric tailgate joint with the vertical division in the lamps. Add the rear wiper and make the apron taper towards the corner. Keep the same cameras, then run a separate lighting comparison on the same model.
+
+J rear MAE 34.097. Wiper is visible. The hatch line now meets the lens but the lower skirt tip and lettering float in the oblique. Reject those attachments pending correction. At E02a front the V1 control rendered with six samples and the original lighting has 42.753 / 51.584 / 70.774 / 61.199 in the E04a assay. Reprojection moves V1 out of its fitted frame. Keep its own camera score alongside this ablation.
+
+## E04k · Coherent illumination
+
+Hold model, material, two viewpoints and HDR constant. Search street 01 rotation once for both cameras and vary camera exposure separately. Compare candidate and original lighting side by side and on each region. Use half Lab size to screen, then rerender for actual measurement. Reject lighting that wins by washing out the lamp.

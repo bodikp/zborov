@@ -338,8 +338,8 @@ def on_skin(name, source, paths, radius, material, axis=2):
 
 def seams():
     on_skin('Tailgate reveal',['Tailgate'],[
-        [(0,.684),(.31,.683),(.513,.682),(.571,.689),(.596,.711),(.607,.74),(.615,.808)],
-        [(.648,.987),(.683,1.02),(.708,1.043)]],.003,black,axis=0)
+        [(0,.684),(.31,.683),(.478,.665),(.529,.674),(.562,.694),(.569,.74),(.581,.828)],
+        [(.578,.977),(.591,1.02),(.602,1.043)]],.003,black,axis=0)
     side = ['Wing and side skin']
     on_skin('Door cut',side,[
         [(.748,.915),(.774,.858),(.793,.751),(.799,.606),(.799,.407),(.792,.257)],
@@ -490,9 +490,16 @@ def stern(edge):
     patch('Rear bumper',bumper,[-1,0,.5])
     base = np.array(bumper[-4:])[:,:7]
     base[:,:,0] -= .008
-    base[:,-1,2] -= [.101,.135,.193,.207]
-    base[:,-1,0] += [.021,.04,.061,.084]
+    base[:,-1,2] -= [.091,.005,-.026,-.028]
+    base[:,-1,0] -= [.001,.014,.03,.057]
     patch('Rear apron',base,[-1,0,0],graphite)
+    patch('Wiper arm',[[(-1.926,1.126,0),(-1.931,1.146,0),(-1.932,1.154,0)],
+                        [(-1.926,1.129,.037),(-1.929,1.151,.037),(-1.927,1.158,.037)],
+                        [(-1.907,1.132,.192),(-1.91,1.146,.192),(-1.909,1.15,.192)],
+                        [(-1.883,1.13,.289),(-1.89,1.148,.289),(-1.885,1.151,.289)]],[-1,0,0],black,False)
+    patch('Wiper blade',[[(-1.914+.08*z,1.116,z),(-1.915+.08*z,1.128,z),(-1.899+.08*z,1.131,z)]
+                          for z in [.088,.167,.28,.44,.498]],[-1,0,0],black,False)
+    revolve('Wiper pivot',(-1.904,1.138,0),math.pi,[(.001,.027),(.032,.026),(.035,.006),(.034,-.054)],graphite,False)
     patch('Bumper reflector',[[(-2.013,.398,.6),(-1.98,.399,.71),(-1.922,.398,.797),(-1.866,.393,.844)],
                                [(-2.005,.379,.625),(-1.982,.378,.72),(-1.92,.375,.802),(-1.868,.376,.844)],
                                [(-1.997,.361,.651),(-1.967,.358,.72),(-1.922,.358,.796),(-1.887,.362,.826)]],normal,ruby)
@@ -511,7 +518,21 @@ def fittings():
             patch(name,rows,[0,0,1],mat,loop=True)
     ink = finish('plate lettering',(.005,.016,.071),.4)
     ivory = finish('plate enamel',(.71,.655,.543),.4)
-    for direction,x,y in [(1,2.099,.464),(-1,-2.054,.508)]:
+    for mark,x,y,z in [('GOLF',-1.973,.759,-.496),('TSI',-1.985,.763,.51)]:
+        bpy.ops.object.text_add(location=(x,-z,y),rotation=(math.pi/2,0,-math.pi/2))
+        ob = bpy.context.object
+        ob.data.body = mark
+        ob.data.align_x = ob.data.align_y = 'CENTER'
+        ob.data.size = .045
+        ob.data.offset = .001
+        ob.data.extrude = .004
+        ob.data.bevel_depth = .0007
+        ob.data.bevel_resolution = 1
+        ob.data.resolution_u = 4
+        ob.data.materials.append(chrome)
+        bpy.ops.object.convert(target='MESH')
+        ob.name = 'Model lettering'
+    for direction,x,y in [(1,2.102,.469),(-1,-2.055,.508)]:
         for name,offset,w,h,mat in [('Plate carrier',-.01,.397,.143,black),('Registration plate',.003,.367,.104,ivory)]:
             bpy.ops.mesh.primitive_cube_add(size=1,location=(x+offset*direction,0,y))
             ob = bpy.context.object
