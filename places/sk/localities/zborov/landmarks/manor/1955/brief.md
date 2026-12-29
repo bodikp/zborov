@@ -13,7 +13,7 @@ target:
 
 [Inventory](../evidence.md) · [How to update](../../../../../landmarks.md) · Intact pre-fire exterior · village model
 
-Check the non-modern branch of [heritage.js](../../../../../../../packages/world/heritage.js) at `start(0)` through [valley.js](../../../../../../../packages/world/valley.js). This is the forestry-era manor before the 1969 fire. The 1955 plate is the first retrieval priority.
+Check the non-modern branch of [heritage.js](../../../../../../../packages/world/heritage.js) at `start(0)` through [valley.js](../../../../../../../packages/world/valley.js). This is the forestry-era manor before the 1969 fire. Fit the [recovered 1955 plate](../../../discovery-1955.md#what-can-be-checked-from-the-ground) before refining the roof.
 
 ## Source selection
 
