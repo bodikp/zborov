@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {resolveWorld} from '../tools/reconstruction.mjs';
 import {visitorPlan} from '../tools/visitor-plan.mjs';
 import {walker,route,grade,support,deckHeight} from '../packages/world/dlha-luka.js';
-import {compose,property} from '../assets/scenes/dlha-luka.js';
+import {compose,property,properties,plotPlans} from '../assets/scenes/dlha-luka.js';
 import survey from '../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
-import {Raycaster,Vector3} from 'three';
+import {Raycaster,Vector3,PerspectiveCamera} from 'three';
 
 const world=resolveWorld('sk.dlha-luka@2026');
 test('Dlhá Lúka keeps one independent walk and one dedicated church',()=>{
@@ -23,6 +23,15 @@ test('Dlhá Lúka keeps one independent walk and one dedicated church',()=>{
 
 test('Both directions stay on the public path. Each stop stands on its rendered support.',()=>{
   const body=walker(),model=compose({textured:false});
+  const camera=new PerspectiveCamera();
+  const ids=()=>new Set(model.group.children.filter(o=>o.isGroup).flatMap(g=>
+    g.children.flatMap(o=>o.geometry.userData.parts?.map(p=>p.id)??[])));
+  const outer=[...properties()].find(p=>p.house&&Math.abs(p.lot.at[1])>850).lot;
+  for(const [x,z] of [outer.at,[0,0],outer.at,[0,0]]){
+    camera.position.set(x,grade(x,z)+2,z);
+    assert(model.detail.update(camera,400));
+    assert.equal(ids().has(outer.id),x===outer.at[0]);
+  }
   model.group.updateMatrixWorld();
   for(const {at:[x,z],id} of world.routes[0].stops){
     assert(body.place(x,z),id);
@@ -33,7 +42,8 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
   }
   // Check each sight line independently of the movement corridor. A visitor
   // must never walk through a wall, gate post or rail on the centreline.
-  const solids=model.group.children.filter(o=>o.name.startsWith('Dlhá Lúka ·'));
+  const solids=[];
+  model.group.traverse(o=>{if(o.name.startsWith('Dlhá Lúka ·'))solids.push(o)});
   assert(solids.length);
   for(let i=1;i<route.length;i++)for(const height of [.4,1.55]){
     const point=([x,z])=>new Vector3(x,support(x,z)+height,z);
@@ -83,5 +93,25 @@ test('survey canopies keep their library identity from the bridge to the outer t
         assert.ok(tree.layers.some(l=>l.used));
       }
     }
+  }
+});
+
+test('Property selection and access follow the survey independently of camera or route',()=>{
+  const all=[...properties()];
+  assert.equal(all.length,1029);
+  assert.equal(all.filter(p=>p.pavilion).length,1);
+  for(const {lot,house,pavilion} of all){
+    if(pavilion){assert.equal(lot.id,'70825895');continue}
+    assert.equal(house?.template,property(lot).house?.template,lot.id);
+  }
+  const plots=plotPlans();
+  assert.equal(new Set(plots.map(p=>p.id)).size,plots.length);
+  assert(plots.length>120);
+  for(const {plan,point,planted} of plots){
+    for(const r of plan.roads){
+      assert(!plan.clear(r.x,plan.gateZ));
+      assert(r.path.every(p=>point(...p).every(Number.isFinite)));
+    }
+    for(const plant of planted)assert(plan.clear(plant.p,-.96,plant.width/2));
   }
 });

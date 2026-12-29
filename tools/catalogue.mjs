@@ -19,7 +19,7 @@ import {buildFront} from '../assets/architecture/townhouse.js';
 import {studies,buildStudy} from '../assets/scenes/heritage.js';
 import {compose} from '../assets/scenes/kosice.js';
 import {extensionScene} from '../assets/scenes/kosice-hlavna.js';
-import {properties as dlhaLukaProperties} from '../assets/scenes/dlha-luka.js';
+import {properties as dlhaLukaProperties,plotPlans as dlhaLukaPlots} from '../assets/scenes/dlha-luka.js';
 import {compose as presovScene} from '../assets/scenes/presov.js';
 import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {examples,assemble} from '../assets/scenes/property-studies.js';
@@ -80,6 +80,14 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     const {id,at,yaw}=lot;
     uses.push({parent:parentScene('sk.dlha-luka.kostolna@2026'),asset:select('buildHouse',house.template),
       role:'scene',id,transform:{at,yaw}});
+  }
+
+  for(const {id,pattern,plan,planted} of dlhaLukaPlots()){
+    const parent=parentScene('sk.dlha-luka.kostolna@2026');
+    uses.push({parent,id:id+'.edge',asset:'infrastructure.gate.driveway',role:'scene',
+      parameters:{pattern,mechanism:plan.mechanism}});
+    for(const {id,form,width,depth,height} of planted)
+      uses.push({parent,id,asset:select('gardenShrub',form),role:'garden',parameters:{width,depth,height}});
   }
 
   // Read actual batch names after the builders have culled empty faces.

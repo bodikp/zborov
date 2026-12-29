@@ -34,7 +34,7 @@ function localReflection(material,eye,radius){
 
 // All cameras share this one set of meshes. Update the static shadow map
 // only when a layer changes. An idle study has no animation loop.
-export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[156,184,144],afternoonVector=[-154,125,103],sky=true,shadowSize=matchMedia('(pointer: coarse)').matches?2048:4096,postprocess,environmentIntensity=.28,fill=sky?1.32:1.84,haze=0,polar=.63}){
+export function streetView(canvas,onLoss,{compose,centre,lights=[],staticShadows=false,sunVector=[156,184,144],afternoonVector=[-154,125,103],sky=true,shadowSize=matchMedia('(pointer: coarse)').matches?2048:4096,postprocess,environmentIntensity=.28,fill=sky?1.32:1.84,haze=0,polar=.63}){
   const camera=new T.PerspectiveCamera(48,4/3,.075,800);
   const view=worldView({canvas,camera,exposure:sky?1.06:1.16});
   const {renderer,scene,settings}=view;
@@ -52,8 +52,9 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
   const daylight=outdoorLighting(renderer,scene,view.small,settings,{
     light:{sky:0xf7f7ff,ground:0xcab8a2,fill,color:0xfff0db,strength:3.55},
     centre,direction:sunVector,resolution:sky?shadowSize:2048,radius:145,far:520,
-    bias:sky?-.000066:-.00018,normalBias:sky?.048:.11,
+    bias:staticShadows&&settings.software?-.00085:sky?-.000066:-.00018,normalBias:sky?.048:.11,
   });
+  if(staticShadows)renderer.shadowMap.enabled=true;
   const model=compose();
   const cover=model.groundCover?.create(model.groundCover);
   if(cover) model.groundCover.parent.add(cover.root);
@@ -143,6 +144,7 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
         gl.deleteSync(fence);
         fence=null;
       }
+      if(model.detail?.update(camera,canvas.height*camera.projectionMatrix.elements[5]/2))renderer.shadowMap.needsUpdate=true;
       if(trees){
         camera.updateMatrixWorld();
         trees.draw(camera,canvas.height*camera.projectionMatrix.elements[5]/2,{},settings.software);
