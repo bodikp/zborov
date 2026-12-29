@@ -27,8 +27,8 @@ for(const file of files){
   let count=0,total=0,modelOnly=0,photoOnly=0;
   for(let i=0;i<mask.length;i+=4){
     if(!mask[i+3]){b[i+3]=0;continue}
-    if(mask[i]===0){photoOnly++;b[i+3]=0;continue}
-    if(mask[i]===255){modelOnly++;continue}
+    if(mask[i]===0){photoOnly++;mask[i+3]=0;b[i+3]=0;continue}
+    if(mask[i]===255){modelOnly++;mask[i+3]=0;continue}
     const error=(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]))/3;
     total+=error;count++;
     // One-byte mean absolute channel error. Brighter pixels differ more.

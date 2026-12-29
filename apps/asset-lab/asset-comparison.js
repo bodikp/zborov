@@ -122,7 +122,10 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,na
   let url,closed=false,loaded=false,failed=false,loading=!!row.previewUrl;
   const report=()=>{
     if(closed)return;
-    if(stats&&['outline','rgb'].includes(mode.value)){
+    if(stats&&mode.value==='rgb'){
+      message.textContent=tr('Black = match · White = maximum error · Overlap only','Čierna = zhoda · Biela = najväčšia chyba · Iba prekrytie');
+    }
+    else if(stats&&mode.value==='outline'){
       const count=n=>n.toLocaleString();
       message.textContent=tr('Cyan · missing','Tyrkysová · chýba')+' '+count(stats.missing)+'   '+
         tr('Orange · extra','Oranžová · navyše')+' '+count(stats.excess);
@@ -263,7 +266,7 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,na
         stats=data;
         engine.add(new Option('Cycles','cycles'));engine.value='cycles';
         mode.add(new Option(tr('Silhouette error','Chyba obrysu'),'outline'));
-        mode.add(new Option(tr('RGB difference','Rozdiel RGB'),'rgb'));
+        mode.add(new Option(tr('Colour difference (B&W)','Rozdiel farieb (čiernobielo)'),'rgb'));
         if(['outline','rgb'].includes(requested))mode.value=requested;
       }catch(e){if(!closed)console.warn(e)}
     }
