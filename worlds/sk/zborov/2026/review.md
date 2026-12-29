@@ -259,3 +259,11 @@ around openings at Zborov 695. The aerial assessment and rating remain open.
 continuous plaster across the window cuts at Zborov 695. The bake covers
 more wall sections and adds about 10 MB compressed. Glazing and repetition
 remain visible issues. No change to the aerial assessment or realism rating.
+
+## G57 · Window depth
+
+The [secondary window review](../../../../research/rendering/g57.md)
+checks the template at oblique angles and compares the Zborov 695
+passage with G56. Both near windows now show the sash and depth behind
+the glass. Reflected detail remains weak on the right-hand side.
+The placement and aerial checks are unchanged.
