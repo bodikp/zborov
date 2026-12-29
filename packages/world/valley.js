@@ -71,26 +71,38 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
  // The shore is cut into the survey. This strip intersects the banks below the bridges.
  root.world(0,0,0,0)
  let last
- const arc=[0]
+ const arc=[0],cuts=10
  for(let i=0;i<channel.length;i++){
    let [a,b]=channel[max(i-1,0)],[c,d]=channel[min(i+1,channel.length-1)],[x,z,y]=channel[i]
    let w=channelRadius/hypot(d-b,c-a)
-   let sides=[-1,1].map(s=>{let [u,v]=at(x+s*(d-b)*w,z-s*(c-a)*w);return [u,y-475,v]})
-   if(last)root.quad('metal',0x487572,last[0],last[1],sides[1],sides[0],.95)
+   // Sample the submerged terrain across each existing section. Keep the
+   // original bank limits and water level at every station.
+   const sides=Array.from({length:cuts+1},(_,j)=>{
+     const offset=(2*j/cuts-1)*w
+     const [u,v]=at(x+offset*(d-b),z-offset*(c-a))
+     return [u,y-475,v]
+   })
+   if(last)for(let j=0;j<cuts;j++)root.quad('metal',0x487572,last[j],last[j+1],sides[j+1],sides[j],1)
    if(i)arc.push(arc[i-1]+hypot(x-a,z-b))
    last=sides
  }
  root.finish()
  for(const item of bank.children){
-   const uv=item.geometry.attributes.uv
-   for(let i=1;i<arc.length;i++){
-     const j=(i-1)*4
-     uv.setXY(j,0,arc[i-1]);uv.setXY(j+1,1,arc[i-1])
-     uv.setXY(j+2,1,arc[i]);uv.setXY(j+3,0,arc[i])
+   const {uv,position}=item.geometry.attributes
+   const bed=new T.BufferAttribute(new Float32Array(2*uv.count),2)
+   for(let i=1;i<arc.length;i++)for(let k=0;k<cuts;k++){
+     const j=((i-1)*cuts+k)*4
+     for(let m=0;m<4;m++){
+       const f=(k+(m===1||m===2?1:0))/cuts
+       uv.setXY(j+m,f,arc[m<2?i-1:i])
+       const depth=position.getY(j+m)-surveySurface(position.getX(j+m),position.getZ(j+m))
+       bed.setXY(j+m,2*channelRadius*f,depth)
+     }
    }
+   item.geometry.setAttribute('streamBed',bed)
    item.material.map=null
    item.material.roughness=.28;item.castShadow=false
-   streamSurface(item.material)
+   streamSurface(item.material,item.geometry)
  }
  function make(year){
   let now=year===2026,layout=now?modern:old,parent=group(scene),local=group(parent),gardens=group(parent),layer=[group(parent),group(parent),group(parent)]

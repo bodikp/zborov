@@ -104,6 +104,18 @@ for(let n of [1955,2026]){
    }
    if(posts!==4*spans.length)fail(n,'incomplete bridge footings')
    console.log(n,'timber bridge posts',posts,'bed samples',25*posts)
+   // Signed depth follows the same terrain triangles as the approaches.
+   const {position,streamBed,uv}=town.water.geometry.attributes
+   let shallows=0,deep=0
+   for(let i=0;i<position.count;i++){
+     const h=position.getY(i)-surveySurface(position.getX(i),position.getZ(i))
+     if(!(Math.abs(streamBed.getY(i)-h)<1e-4&&Math.abs(streamBed.getX(i)-2*channelRadius*uv.getX(i))<1e-4))
+       fail(n,'stream bed mismatch',i)
+     if(h>0&&h<.25)shallows++
+     if(h>1)deep++
+   }
+   if(!shallows||!deep)fail(n,'missing river depth range')
+   console.log(n,'river vertices',position.count,'shallows',shallows,'deep',deep)
    const cover=historicCover(estates[n])
    let probes=0,exposed=0,reeds=0
    for(let i=1;i<channel.length;i++){

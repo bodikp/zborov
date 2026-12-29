@@ -51,6 +51,28 @@ test('rendered surfaces span every road, with clear paved walks and complete ver
   for(const def of streetStudies){
     const root=new T.Group(),layout=landscape(def);
     await streetSurface(root,layout,true);
+    if(def.id==='bend'){
+      const water=root.getObjectByName('Street · water');
+      const {position,uv,streamBed}=water.geometry.attributes;
+      assert.equal(streamBed.count,position.count);
+      let shallow=0,deep=0;
+      for(let i=0;i<position.count;i++){
+        const z=position.getZ(i),x=layout.route(z)-position.getX(i);
+        const depth=position.getY(i)-layout.cross(0,z).y(x);
+        assert(Math.abs(streamBed.getY(i)-depth)<.0001);
+        assert(Math.abs(streamBed.getX(i)-uv.getX(i)*5.54)<.0001);
+        if(depth>0&&depth<.1)shallow++;
+        if(depth>.3)deep++;
+      }
+      assert(shallow&&deep);
+      const mirror=streamReflection(root,0);
+      const shader={...T.ShaderLib.phong,uniforms:{}};
+      water.material.onBeforeCompile(shader);
+      assert.match(shader.vertexShader,/vBed=streamBed/);
+      assert.match(shader.fragmentShader,/mix\(streamBody,reflected,reflection\)/);
+      mirror.dispose();
+      assert.equal(water.material.customProgramCacheKey(),'stream-surface-bed');
+    }
     const ray=new T.Raycaster(),hits=[];
     // Sample actual triangles, including drive thresholds and the curb lip.
     for(const z of [12.55, 1.31, -26.22, ...layout.stops.filter(z=>Math.abs(z)<21).map(z=>z+.0001)]){

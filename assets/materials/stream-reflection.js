@@ -11,7 +11,7 @@ export function streamReflection(mesh,level=0,width=5.54){
   const frame=new T.WebGLRenderTarget(640,400,{depthBuffer:true,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
   let prev,valid=false;
   const m=mesh.material;
-  const base=streamSurface(m).onBeforeCompile;
+  const base=streamSurface(m,mesh.geometry).onBeforeCompile;
   const strength={value:0},surface={value:level};
   m.onBeforeCompile=shader=>{
     base(shader);
@@ -32,17 +32,6 @@ export function streamReflection(mesh,level=0,width=5.54){
       varying float waterY;
       varying vec4 vReflection;
       uniform sampler2D mirrorColor;
-      float waveHash(vec2 p){
-        vec3 a=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
-        a+=dot(a,a.yzx+33.33);
-        return fract((a.x+a.y)*a.z);
-      }
-      float wave(vec2 p){
-        vec2 i=floor(p),r=fract(p);
-        r=r*r*(3.-2.*r);
-        return mix(mix(waveHash(i),waveHash(i+vec2(1,0)),r.x),
-          mix(waveHash(i+vec2(0,1)),waveHash(i+vec2(1)),r.x),r.y)-.5;
-      }
     `+shader.fragmentShader.replace('#include <opaque_fragment>',`
       // A long river can change grade within a single view. Keep the
       // fallback shading outside the reflected reach and at the crop edge.
@@ -50,24 +39,24 @@ export function streamReflection(mesh,level=0,width=5.54){
         *(1.-smoothstep(32.,65.,length(vViewPosition)));
       if(weight>0. && vReflection.w>.001){
         vec2 p=vec2(channelWidth*vBank.x,vBank.y);
-        float a=wave(p*vec2(2.,5.)),b=wave(p*vec2(5.,10.)+a),c=wave(p*vec2(11.,18.)-a);
+        float a=wave(p*vec2(2.,5.),bedPixel*vec2(2.,5.));
+        float b=wave(p*vec2(5.,10.)+a,bedPixel*vec2(5.,10.));
+        float c=wave(p*vec2(11.,18.)-a,bedPixel*vec2(11.,18.));
         vec2 r=vec2(.004*a+.002*c,.019*a+.009*b+.004*c);
-        float edge=smoothstep(.0,.22,min(vBank.x,1.-vBank.x));
+        float edge=smoothstep(.0,.36,streamDepth);
         vec2 uv=vReflection.xy/vReflection.w*.5+.5+r*(.6+.4*edge);
         float f=1.-abs(dot(normalize(vViewPosition),normal));
         float reflection=.065+.81*pow(clamp(f+a*.05+b*.035,0.,1.),2.65);
         vec3 reflected=textureLod(mirrorColor,clamp(uv,.001,.999),1.15).rgb;
-        vec3 gravel=mix(vec3(.105,.096,.06),vec3(.036,.065,.053),edge);
-        gravel*=.83+.24*wave(3.*p)+.45*b;
         vec2 border=min(uv,1.-uv);
         weight*=smoothstep(.0,.035,min(border.x,border.y));
-        vec3 water=mix(gravel,reflected,reflection);
+        vec3 water=mix(streamBody,reflected,reflection);
         water+=vec3(.047,.055,.06)*smoothstep(.46,.90,a+b)*edge;
         outgoingLight=mix(outgoingLight,water,weight);
       }
       #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey=()=>'stream-reflection-v2';
+  m.customProgramCacheKey=()=>mesh.geometry.hasAttribute('streamBed')?'stream-reflection-bed':'stream-reflection-v2';
   m.needsUpdate=true;
   return {
     disable(){strength.value=0;},
@@ -115,6 +104,6 @@ export function streamReflection(mesh,level=0,width=5.54){
         mesh.visible=true;
       }
     },
-    dispose(){strength.value=0;frame.dispose();streamSurface(m);m.needsUpdate=true;},
+    dispose(){strength.value=0;frame.dispose();streamSurface(m,mesh.geometry);m.needsUpdate=true;},
   };
 }

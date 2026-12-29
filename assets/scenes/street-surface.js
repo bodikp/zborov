@@ -90,7 +90,9 @@ export async function streetSurface(root, layout, cpu, signal) {
       strip('water',a,b,14,(buf,z,f)=>{
         const u=(z===a?A:B).bands[3][0]-.49+5.54*f;
         const m=.53+.38*Math.sin(f*Math.PI);
-        vert(buf,-u,edge(z)-1.99,z,f,-z,rgb(m,m,m));
+        const level=edge(z)-1.99;
+        vert(buf,-u,level,z,f,-z,rgb(m,m,m));
+        (buf.bed??=[]).push(5.54*f,level-(z===a?A:B).sec.y(u));
       },-1);
     }
   }
@@ -140,7 +142,8 @@ export async function streetSurface(root, layout, cpu, signal) {
     const params={vertexColors:true,roughness:1,side:T.DoubleSide};
     if(id==='water'){
       mat=new T.MeshPhongMaterial({color:0x596050,vertexColors:true,specular:0x656854,shininess:68});
-      streamSurface(mat);
+      g.setAttribute('streamBed',new T.Float32BufferAttribute(buf.bed,2));
+      streamSurface(mat,g);
     }else if(id==='seal'){
       mat=new T.MeshStandardMaterial({...params,color:0x6c6764,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-1});
     }else{

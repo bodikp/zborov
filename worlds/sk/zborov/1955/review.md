@@ -14,6 +14,16 @@ achieved:
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
 
+### Water depth across the Kamenec
+
+At 3cc536fa the water in `west-lane-plan` looks like pale blue paint. Distance across a strip controlled its colour. At walking height the reflected view substituted a different bed. Both views now share the [same submerged material](../../../../assets/materials/stream.js) with the Lab bend. The [local reflection](../../../../assets/materials/stream-reflection.js) still uses one representative plane. The visitor samples the triangulated terrain across ten intervals at every channel station. The bend scene uses its own ground section.
+
+The median depth in the model is about 1.39 m at the centre, 0.68 m at 4.5 m from the centre and 0.01 m at 6 m. These are model measurements. The varying gravel deposits and attenuation are appearance inferences. Neither the channel nor its depth has been verified for 1955. [R13](../../../../research/village/images.md#1944-to-1960) helps check the bank silhouette and crossing.
+
+The [walk](../../../../packages/world/checks/village-walk.mjs) checked all 24,280 water vertices against the survey surface. It found 3,398 with positive depth under 25 cm and 11,464 deeper than a metre. Adjacent faces share positions, so the counts include repeats. All 304 approaches, 13,966 road samples and four bridge crossings cleared. Across eras all 34 routes and 12,656 steps passed.
+
+An independent reviewer compared matched 640 × 400 Three.js visitor stills with shadows and reflections at `west-lane-plan`, `middle-span`, `bank-detail` and `crossing`. The aerial gained darker central water and warm margins. The change is smaller under the sky reflection at the crossings. After filtering subpixel detail, we repeated the aerial and `bank-detail`. The speckle subsided and the bridge posts still meet their reflections in shadow. The surface looks calmer. Straight banks and regular shrub spacing remain conspicuous. Motion shimmer and the change of reflection plane along the walk remain unverified.
+
 ### Windows around the living room
 
 At 8c555f9a H110 has evenly spaced lights across the long wall facing the viewer in `west-lane`. The [regional plans and photographs](../../../../research/interiors/1900-1960.md) support distinct room uses (YR-10, YR-12) and close pairs on timber and pale walls (PH-05). They leave the location of individual rooms and window spacings in Zborov uncertain. Treat these as L1 inferences.
