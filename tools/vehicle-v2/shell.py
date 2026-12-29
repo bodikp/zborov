@@ -185,6 +185,77 @@ def cabin():
 
 
 
+chrome = finish('bright chrome',(.77,.78,.79),.14,1)
+reflector = finish('vacuum aluminium',(.86,.87,.88),.18,.96)
+graphite = finish('louvre',(.014,.015,.017),.28,.25)
+lens = finish('polycarbonate',(.995,.997,1),.055)
+shader = lens.node_tree.nodes['Principled BSDF']
+shader.inputs['Transmission Weight'].default_value = 1
+shader.inputs['IOR'].default_value = 1.5
+
+
+def revolve(name,centre,yaw,profile,mat,mirror=True,segments=32,level=1):
+    # The positive longitudinal axis is the optical axis.
+    c,s = math.cos(yaw),math.sin(yaw)
+    rows = []
+    for r,x in profile:
+        rows.append([np.array(centre)+[x*c-r*s*math.cos(a),r*math.sin(a),x*s+r*c*math.cos(a)]
+                     for a in np.arange(segments)*math.tau/segments])
+    patch(name,rows,[c,0,s],mat,mirror,level,loop=True)
+
+
+def emblem(x,y,r,rev=False):
+    centre = (x,y,0)
+    angle = math.pi if rev else 0
+    direction = -1 if rev else 1
+    revolve('Badge recess',centre,angle,[(.0001,.007),(.84*r,.006),(r,.003),(1.05*r,-.004),(1.04*r,-.026)],black,False)
+    revolve('Badge rim',centre,angle,[(.86*r,.006),(.89*r,.013),(.96*r,.014),(r,.009),(r,.001)],chrome,False)
+    for points in [[(0,.04),(.08,.04),(.445,.78)],[(0,-.145),(.035,-.145),(.33,-.73),(.36,-.73),(.79,.37)]]:
+        rows = []
+        for i,(z,h) in enumerate(points):
+            a,b = np.subtract(points[min(i+1,len(points)-1)],points[max(0,i-1)])
+            n = np.hypot(a,b)
+            rows.append([(x+direction*d,y+r*(h+a*t/n),r*(z-b*t/n))
+                         for t,d in [(-.074,.004),(-.074,.011),(-.059,.014),(.059,.014),(.074,.011),(.074,.004)]])
+        patch('Badge letter',rows,[direction,0,0],chrome,level=1)
+
+
+def lamp(net):
+    a = np.asarray(net)
+    # Moulded edge, forward face, then the return on the inside of the cover.
+    outer = np.concatenate([a[0],a[1:,-1],a[-1,-2::-1],a[-2:0:-1,0]])
+    centre = np.array([1.857,.696,.62])
+    inward = np.array([-.083,-.003,-.056])
+    patch('Lamp surround',[outer*1.04-centre*.04+inward*.12,outer*1.025-centre*.025,
+                           outer,outer*.966+centre*.034,outer*.95+centre*.05+inward*.34],
+          [1,0,1],black,loop=True)
+    patch('Lamp case',[outer+inward*.12,outer+inward*.91,outer*.9+centre*.1+inward,
+                       outer*.1+centre*.9+inward,outer*.001+centre*.999+inward],
+          [1,0,1],graphite,loop=True)
+    for side in [0,1]:
+        cover = a.copy()
+        cover[1:-1,1:-1] += [.006,0,.004]
+        patch('Lens surface',cover+inward*side*.023,[1-2*side,0,1-2*side],lens)
+    for centre,r,angle in [((1.753,.712,.673),.067,.58),((1.911,.67,.508),.048,.38),
+                           ((1.811,.738,.594),.029,.54)]:
+        revolve('Reflector',centre,angle,[(r*t,r*(t*t-1)*.78) for t in [.01,.18,.34,.52,.69,.84,.94,1]],
+                reflector,segments=28,level=0)
+        revolve('Chrome bezel',centre,angle,[(r*.95,-.004),(r,.002),(r+.003,.002),(r+.006,-.006),(r+.006,-.02)],chrome)
+        revolve('Bulb shield',centre,angle,[(.0001,-r*.11),(.011,-r*.13),(.013,-r*.18),(.009,-r*.7)],alloy)
+
+
+def louvres(name,upper,lower,count):
+    a,b = np.array(upper),np.array(lower)
+    patch(name+' recess',[a-[.015,0,0],b-[.015,0,0]],[1,0,0],black)
+    for f in np.linspace(.19,.84,count):
+        line = a*(1-f)+b*f
+        patch(name+' blade',[line+[x,y,0] for x,y in [(-.016,.005),(.003,.004),(.005,.003),(.005,-.003),(-.012,-.006)]],
+              [1,0,0],graphite,level=1)
+    for rail,sign in [(a,1),(b,-1)]:
+        patch(name+' trim',[np.array(rail)+[x,sign*y,0] for x,y in [(-.019,-.005),(.003,-.006),(.004,.001),(-.008,.003)]],
+              [1,0,0],black)
+
+
 def nose():
     # Stations run from the centreline out to the right wing. The same rails
     # bound neighbouring panels so edits propagate through each junction.
@@ -214,7 +285,15 @@ def nose():
             top = np.array(brow)*.62+np.array(mid)*.38
             top[7] = (1.622,.789,.757)
             curves = [brow,top,mid,heel]
-        patch(name,[row[a:b] for row in curves],[1,0,.5],mat)
+        net = [row[a:b] for row in curves]
+        if name == 'Lamp':
+            lamp(net)
+        elif name == 'Upper grille':
+            louvres(name,brow[:4],heel[:4],3)
+            patch('Grille backing',net,[1,0,0],black)
+        else:
+            patch(name,net,[1,0,.5],mat)
+    emblem(2.088,.665,.075)
     rim = [(2.0995,.411,0),(2.092,.414,.18),(2.07,.407,.37),(2.041,.406,.445),
            (1.984,.409,.54),(1.905,.41,.648),(1.842,.411,.708),
            (1.779,.411,.79),(1.697,.411,.85),(1.63,.411,.864)]
@@ -230,7 +309,10 @@ def nose():
             curve[i]=(x+dist,y,z+dist*.39)
     patch('Bumper', [heel,crown,rim],[1,0,.5])
     for name,a,b,mat in [('Intake',0,7,black),('Bumper ends',6,10,white)]:
-        patch(name,[row[a:b] for row in [rim,lower]],[1,0,.5],mat)
+        if name == 'Intake':
+            louvres(name,rim[:7],lower[:7],4)
+        else:
+            patch(name,[row[a:b] for row in [rim,lower]],[1,0,.5],mat)
     edge = np.array(lower)
     edge[:,1] = [.189,.189,.201,.207,.204,.205,.212,.219,.226,.237]
     edge[:,0] -= [.018,.018,.015,.015,.015,.01,.008,.007,.005,0]
@@ -241,6 +323,7 @@ def nose():
 
 
 def stern(edge):
+    emblem(-2.011,.888,.058,True)
     glass_base = [(-1.916,1.055,0),(-1.906,1.053,.36),(-1.871,1.038,.647),(-1.796,1.049,.735)]
     hatch = [glass_base]
     for point in edge[:4:-1]:

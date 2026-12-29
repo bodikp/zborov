@@ -80,3 +80,11 @@ H closed the roof hole, but the quarter skin poked through the tail lamp. I shar
 ## E04a · Front assembly
 
 Build both lamps around the existing rail constraints using recessed reflector bowls and a clear outer skin. Check near bowl placement against the photo and the mirrored unit for housing leaks and apparent width. Check whether slats remain visible at Lab size. Do not bake reflections.
+
+E04a first render improved the far lamp but the upper grille backing hid the blades. The lens looks cloudy, with smooth reflector bowls and a squared outer corner. Scores on the original mask in the 1950 × 720 front crop, expressed as crop / near / grille / far, are 32.574 / 37.364 / 37.525 / 43.540. Stored V1 under its original camera scores 23.521 / 20.371 / 27.278 / 53.601 with the same mask and scorer. Different poses and sample budgets preclude attributing the difference to geometry alone.
+
+Render as in B with `--native --region 2070 1260 1950 720 --samples 6` in place of `--cutout --samples 4`. Use `python tools/vehicle-v2/corners.py /path/to/golf1.jpg /path/to/native/front-mask.png /tmp/j/lamp.png`. Native mask from vehicle-pixels without scale. This scores the same traced pixels even where the candidate misses the body.
+
+## E04b · Resolve material occlusion
+
+Recess the backing, facet the bowls, reduce haze on the lens and adjust chrome. Require a visible blade gap and improved near and grille error while monitoring the far housing.
