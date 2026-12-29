@@ -16,14 +16,25 @@ export function bed(b,point,id,form,options) {
 }
 export function plantTrees(park,trees,base,heightAt,placed) {
   const crowns=['lime','oak','lime'].map((key,i)=>({key,tree:gardenTree(key,i,0,0,1)}));
-  trees.forEach(([x,z],i)=>{
+  trees.forEach(([x,z,observed],i)=>{
     const variant=i%crowns.length,{key,tree}=crowns[variant],copy=tree.clone();
-    const height=heightAt(i),yaw=i*2.39996;
+    const height=observed?.height??heightAt(i),yaw=i*2.39996;
     copy.position.set(x,base,z);
     copy.rotation.y=yaw;
     copy.scale.multiplyScalar(height);
+    const transform={x,z,height,yaw};
+    // The plan can constrain the crown span independently of tree height.
+    // Scale the branches with the leaves so attachments survive LOD swaps.
+    if(observed?.crownWidth!=null){
+      const g=tree.getObjectByName('Leaves').geometry;
+      if(!g.boundingBox)g.computeBoundingBox();
+      const {min,max}=g.boundingBox;
+      const span=Math.max(max.x-min.x,max.z-min.z);
+      copy.scale.x=copy.scale.z=observed.crownWidth/span;
+      transform.crownWidth=observed.crownWidth;
+    }
     park.add(copy);
-    placed?.({id:'tree-'+x+'-'+z,builder:'buildTree',key,variant,transform:{x,z,height,yaw}});
+    placed?.({id:'tree-'+x+'-'+z,builder:'buildTree',key,variant,transform});
   });
 }
 

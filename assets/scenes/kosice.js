@@ -487,19 +487,7 @@ export function compose({materials=true,placed,extend}={}){
   }
   cathedralStone(parts['St Elisabeth']);
   const park=scene.section('Trees');
-  // Reuse three crowns across the mapped positions. Sizes and species are illustrative.
-  plantTrees(park,trees,.1,i=>(i>=26?3.5:6.4)+sample(i,'street')*3.3,placed);
-  // Dark foliage in the small island beside the chapel (KE-WM-192132).
-  // These clones share the original branch and leaf buffers.
-  park.children.forEach((tree,i)=>{
-    const [x,z]=trees[i];
-    if(x<39||x>43||z<30||z>33)return;
-    tree.traverse(o=>{
-      if(o.name!=='Leaves')return;
-      o.material=o.material.clone();
-      o.material.color.set(0x75414a);
-    });
-  });
+  plantTrees(park,trees,.1,i=>6.4+sample(i,'street')*3.3,placed);
   extend?.({layer,park,placed});
   return scene;
 }

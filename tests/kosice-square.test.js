@@ -137,6 +137,15 @@ test('one 200 m scene has clear inspection cameras for the cathedral and all fro
     const [x,,z]=square.centre;
     assert.equal(square.size,200);
     assert.equal(parts.Trees.children.length,trees.length);
+    for(const [i,[x,z,observed]] of trees.entries()){
+      if(!observed?.crownWidth)continue;
+      const tree=parts.Trees.children[i],g=tree.getObjectByName('Leaves').geometry;
+      assert.equal(tree.position.x,x);
+      assert.equal(tree.position.z,z);
+      const size=g.boundingBox.getSize(new Vector3());
+      assert(Math.abs(Math.max(size.x,size.z)*tree.scale.x-observed.crownWidth)<1e-6);
+      assert.equal(tree.scale.z,tree.scale.x);
+    }
     assert.equal(group.children.length,Object.keys(parts).length);
     const bounds=new Box3().setFromObject(parts['St Elisabeth']);
     assert(Math.abs(bounds.max.y-elisabeth.anchors.tower[1])<.5);

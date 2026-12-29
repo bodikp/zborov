@@ -1,3 +1,4 @@
+import ground from '../../../worlds/sk/zborov/2026/ground.json' with {type:'json'}
 import walls from '../../../places/sk/localities/zborov/geo/buildings.json' with {type:'json'}
 import {fronts} from '../geo/fronts.js'
 import assert from 'node:assert/strict'
@@ -188,6 +189,17 @@ console.log('Cameras',villageLots.length,'approached buildings',new Set(access.m
 // Every restored root must retain its observed coordinates and height.
 const observations=new Set(canopy.map(q=>q.join()))
 const activeRoots=new Set(town.groves.map(q=>q.join()))
+// BEL-01. Inspect the assembled public planting, including its exclusion
+// zones on the tilted survey grid. A high crown is not itself a trunk fix.
+const entrance=ground.belfry
+const coverAt=town.network.groundCover(()=>false,town.groves,[],entrance)
+for(const [u,v,h] of entrance.trees){
+ assert(activeRoots.has([u,v,h].join()))
+ assert(!coverAt(...at(u,v)).cover)
+}
+for(const shrub of entrance.shrubs)assert(town.network.beds3D.some(b=>b.id===shrub.id))
+for(const point of [[507,-67],[516,-67]])assert.equal(coverAt(...at(...point)).cover,'lawn')
+for(const point of [[515.44,-70.15],[512.076,-72.08]])assert(!coverAt(...at(...point)).cover)
 assert(town.recovered.length>2000)
 for(const root of town.recovered){
  assert(observations.delete(root.join())&&activeRoots.has(root.join()))

@@ -1,6 +1,16 @@
 {
   "sources": [
     {
+      "id": "KE-WM-198025178",
+      "use": "support",
+      "limits": "St Michael’s south side, 22 August 2026. Confirms the low, green mass west of the entrance. Individual stems and dimensions are uncertain."
+    },
+    {
+      "id": "KE-WM-198025179",
+      "use": "support",
+      "limits": "St Michael’s west entrance, August 2026. Crown shape, shade and ground cover only. The inspection camera faces the chapel from a different angle."
+    },
+    {
       "id": "OSM-KOSICE-HLAVNA",
       "use": "support",
       "limits": "See the street survey for scope and dates."
