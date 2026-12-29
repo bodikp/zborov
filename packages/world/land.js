@@ -101,6 +101,37 @@ export function surveySurface(x,z,elevation=H){
  return elevation(a,b)*(1-Math.max(u,v))+elevation(a+spacing,b+spacing)*Math.min(u,v)+
    (u>v?elevation(a+spacing,b):elevation(a,b+spacing))*Math.abs(u-v)
 }
+// Both surfaces are affine inside each triangle. The maximum intrusion
+// occurs at a paving corner, a terrain corner or an edge intersection.
+// Paving corners already have clearance. Include the NW–SE diagonals.
+export function surveyIntrusion(a,b,c,elevation=H){
+ let need=0
+ const sample=(x,y,z)=>{need=Math.max(need,surveySurface(x,z,elevation)-y)}
+ const edge=(p,q)=>{
+   const dx=q[0]-p[0],dz=q[2]-p[2]
+   function cuts(x,d){
+     if(!d)return
+     const end=x+d
+     for(let k=(Math.floor(Math.min(x,end)/spacing)+1)*spacing;k<Math.max(x,end);k+=spacing){
+       const t=(k-x)/d
+       sample(p[0]+t*dx,p[1]+t*(q[1]-p[1]),p[2]+t*dz)
+     }
+   }
+   cuts(p[0],dx);cuts(p[2],dz);cuts(p[0]-p[2],dx-dz)
+ }
+ edge(a,b);edge(b,c);edge(c,a)
+ const dx=b[0]-a[0],dz=b[2]-a[2],ux=c[0]-a[0],uz=c[2]-a[2],det=dx*uz-dz*ux
+ if(Math.abs(det)<1e-12)return need
+ const start=i=>Math.ceil(Math.min(a[i],b[i],c[i])/spacing)*spacing
+ for(let x=start(0);x<Math.max(a[0],b[0],c[0]);x+=spacing){
+   for(let z=start(2);z<Math.max(a[2],b[2],c[2]);z+=spacing){
+     const s=((x-a[0])*uz-(z-a[2])*ux)/det,t=(dx*(z-a[2])-dz*(x-a[0]))/det
+     if(s>=0&&t>=0&&s+t<=1)sample(x,a[1]+s*(b[1]-a[1])+t*(c[1]-a[1]),z)
+   }
+ }
+ return need
+}
+
 export function landMesh(T,mat){
  const axis=[0];let v=0
  for(let [end,step]of [[112,1],[230,4.4],[500,15],[1000,24],[2300,55],[6900,120]])while(v<end)axis.push(v+=step)

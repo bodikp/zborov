@@ -11,7 +11,7 @@ import water from '../../places/sk/localities/zborov/geo/water.json' with {type:
 import {at,grid} from './atlas.js'
 import {station} from './roads.js'
 import {obstructs} from './streetAccess.js'
-import {H,pavedHeight,surveySurface,noise} from './land.js'
+import {H,pavedHeight,surveySurface,surveyIntrusion,noise} from './land.js'
 import {sample} from '../../assets/architecture/resolve.js'
 import {toolsFor} from '../../assets/architecture/batch.js'
 import {gardenShrub,gardenMix,kitchenRow} from '../../assets/vegetation/garden.js'
@@ -410,10 +410,46 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        const [left,right]=cuts[i].map((v,j)=>mix(cuts[i-1][j],v,k/n))
        const row=Array.from({length:columns+1},(_,j)=>{
          const [x,z]=at(...mix(left,right,j/columns))
-         return [x,pavedHeight(x,z)+(i===cuts.length-1&&k===n?.038:pavingLift),z]
+         return [x,pavedHeight(x,z)+(e.sidewalk&&i===cuts.length-1&&k===n?.038:pavingLift),z]
        })
        rows.push(row)
      }
+   }
+   // The road is painted on the triangulated survey surface. The sampled
+   // height used for a threshold can be higher. Run that extra clearance
+   // out before the asphalt, retaining a small separation for depth precision.
+   if(!e.sidewalk){
+     const separation=.009
+     for(let j=0;j<=columns;j++){
+       // Keep the landing across the actual stair or garage opening.
+       // Its datum may include a bank sampled beyond this first row.
+       const start=rows[0][j]
+       const beyond=max(0,abs(j/columns-.5)*w-e.width/2)
+       start[1]=max(start[1],e.ground-grade*beyond)
+       let length=0
+       const stations=rows.map((row,i)=>{
+         if(i)length+=hypot(row[j][0]-rows[i-1][j][0],row[j][2]-rows[i-1][j][2])
+         return length
+       })
+       const end=rows.at(-1)[j]
+       const target=surveySurface(end[0],end[2])+separation
+       for(let i=1;i<rows.length;i++){
+         const p=rows[i][j],road=surveySurface(p[0],p[2])+separation
+         const remaining=length-stations[i]
+         const t=length?min(1,remaining/min(length,3)):1
+         p[1]=max(road,min(road+(p[1]-road)*t,target+grade*remaining))
+       }
+     }
+   }
+   // A terrain crease can cross a strip between two sampled rows.
+   // Raise only intersecting triangles before enforcing the grade.
+   function clear(p,q,r){
+     const lift=surveyIntrusion(p,q,r)
+     if(lift>0)for(const v of [p,q,r])v[1]+=lift+.004
+   }
+   for(let i=1;i<rows.length;i++)for(let j=0;j<columns;j++){
+     const a=rows[i-1][j],b=rows[i-1][j+1],c=rows[i][j+1],d=rows[i][j]
+     clear(a,b,c);clear(a,c,d)
    }
    // Ease local grade breaks across the survey mesh without pushing any
    // vertex below the ground. Work in both directions along the path.

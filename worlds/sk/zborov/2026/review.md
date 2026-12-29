@@ -282,3 +282,11 @@ cover Podhradie 27 and 90 and Na Stebníčku 36. All 78 registered profiles
 now have an underside following the pitch and gable infill over the wall
 ring. The stepped overhang at Podhradie 90 remains uncertain. No change
 to aerial triage or realism rating.
+
+## G60 · Road connections
+
+The [road approach review](../../../../research/rendering/g60.md) measures
+678 direct connections against the visible terrain. Three still have a
+corner more than 50 mm above the road, down from 156. All 765 threshold
+checks pass. Roadside height agreement alone does not change the realism
+rating or the aerial evidence.
