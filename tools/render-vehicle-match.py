@@ -15,6 +15,8 @@ parser.add_argument("output", type=Path)
 choice = parser.add_mutually_exclusive_group(required=True)
 choice.add_argument("--camera", help="Asset-local camera ID from cameras.json")
 choice.add_argument("--frame", choices=["ro", "victoria", "side", "rear", "front", "rejha"], help="Legacy single-pose file")
+parser.add_argument("--inspection", nargs="*", metavar="ID",
+                    help="Render synthetic orbit cameras in one session, beginning with --camera")
 parser.add_argument("--native",action="store_true",help="Use the original image pixel grid")
 parser.add_argument("--region", type=int, nargs=4, metavar=("LEFT", "TOP", "WIDTH", "HEIGHT"),
                     help="Render just this rectangle on the selected pixel grid without moving the camera")
@@ -29,10 +31,13 @@ parser.add_argument("--light", type=Path,
 parser.add_argument("--asphalt", type=Path)
 args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
 data = json.loads(args.pose.read_text())
-if args.camera:
-    v = data[args.camera]
-    if v["frame"] != "asset" or v["status"] != "fitted":
-        parser.error("Expected a fitted asset-local camera")
+if args.inspection is not None and (not args.camera or args.native or args.region or args.reflector_probes):
+    parser.error("Inspection requires a full synthetic camera frame")
+
+def camera_parameters(v):
+    status = "inspection" if args.inspection is not None else "fitted"
+    if v["frame"] != "asset" or v["status"] != status:
+        parser.error(f"Expected asset-local camera with status {status}")
     width, height = v["width"], v["height"]
     x, y, z, yaw, pitch, fov, shift, roll = v["pose"]
     origin = (x, -z, y)  # glTF to Blender
@@ -42,6 +47,11 @@ if args.camera:
     rows = Matrix.Rotation(-r, 3, "Z") @ axes
     focal = height / (2 * math.tan(math.radians(fov)/2))
     cx, cy = width*(.5+v.get("shiftX", 0)), height*(.5+shift)
+    return width, height, origin, rows, focal, cx, cy
+
+if args.camera:
+    v = data[args.camera]
+    width, height, origin, rows, focal, cx, cy = camera_parameters(v)
 else:
     width, height = {"rejha": (1032, 580), "front": (778, 432), "ro": (980, 406), "victoria": (968, 648),
                      "side": (920, 518), "rear": (1300, 635)}[args.frame]
@@ -233,9 +243,11 @@ if args.reflector_probes:
             socket.default_value = (power, power, power, 1.)
         scene.render.filepath = str(args.output.resolve().with_name(f"{args.output.stem}{i}.png"))
         bpy.ops.render.render(write_still=True)
-elif not args.oidn:
-    bpy.ops.render.render(write_still=True)
-else:
+
+def render_view():
+    if not args.oidn:
+        bpy.ops.render.render(write_still=True)
+        return
     # Keep the lighting linear through denoising. Blender distributions
     # without built-in OIDN can still export the normal and albedo guides.
     import subprocess
@@ -264,6 +276,8 @@ else:
             with (folder / (name + ".pfm")).open("wb") as f:
                 f.write(f"PF\n{w} {h}\n-1.0\n".encode())
                 rgba[:, :, :3].astype("<f4").tofile(f)
+            if name != "color":
+                bpy.data.images.remove(image)
         subprocess.run([args.oidn.resolve(), "--hdr", "color.pfm", "--alb", "albedo.pfm",
                         "--nrm", "normal.pfm", "-q", "high", "--threads", "3",
                         "-o", "result.pfm"], cwd=folder, check=True)
@@ -274,3 +288,23 @@ else:
             rgba[:, :, :3] = np.fromfile(f, "<f4" if scale < 0 else ">f4").reshape(h, w, 3)
         image.pixels.foreach_set(rgba.ravel())
         image.save_render(scene.render.filepath, scene=scene)
+
+        bpy.data.images.remove(image)
+        nodes.remove(files)
+
+if not args.reflector_probes:
+    if args.inspection:
+        scene.render.use_persistent_data = True
+    render_view()
+    for key in args.inspection or []:
+        other = data[key]
+        if any(other.get(k) != v.get(k) for k in ("width","height","environmentYaw","exposure","backdrop")):
+            parser.error("Inspection sequence requires identical size and lighting")
+        width,height,origin,rows,focal,cx,cy = camera_parameters(other)
+        cam.location = origin
+        cam.rotation_euler = Matrix([rows[0],rows[1],[-v for v in rows[2]]]).transposed().to_euler()
+        cam.data.lens = 36*focal/width
+        cam.data.shift_x = (width/2-cx)/width
+        cam.data.shift_y = (cy-height/2)/width
+        scene.render.filepath = str(args.output.resolve().with_name(key+".png"))
+        render_view()

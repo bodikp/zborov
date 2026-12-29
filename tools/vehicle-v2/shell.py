@@ -216,6 +216,16 @@ def cabin():
         top = np.array([b,h,w])
         rows.append([foot,foot*.6+top*.4+[0,0,.021],foot*.28+top*.72+[0,0,.018],top])
     patch('Side glass',rows,[0,0,1],glass)
+    # Rolled returns follow the glass edge, including the curved forward corner.
+    for path,dx,dy in [([row[-1] for row in rows],0,-.017),(rows[0],.019,0)]:
+        patch('Window return',[[np.asarray(point)+[dx*f,dy*f,z]
+                               for f,z in [(0,.002),(.9,.002),(1,-.004),(1,-.024),(.8,-.03),(0,-.03)]]
+                              for point in path],[0,0,1],black,loop=True)
+    patch('Upper B post',[[(x+u,y,z+v) for u,v in
+                           [(-.042,0),(.042,0),(.046,-.008),(.043,-.047),(-.043,-.047),(-.046,-.008)]]
+                          for x,y,z in [(-.31,.946,.799),(-.321,1.014,.794),
+                                       (-.354,1.18,.751),(-.39,1.36,.663),(-.402,1.427,.631)]],
+          [0,0,1],black,loop=True)
     patch('Cant rail',[[r[-1],r[-1]+[0,.018,-.002],
                         (min(.174,b),np.interp(b,[p[0] for p in roof],[p[2] for p in roof]),np.interp(b,[p[0] for p in roof],[p[3] for p in roof]))]
                        for r,(_,b,h,w) in zip(rows[:8],stations)],[0,0,1])
@@ -293,8 +303,20 @@ def lamp(net):
         cover = a.copy()
         cover[1:-1,1:-1] += [.006,0,.004]
         patch('Lens surface',cover+inward*side*.023,[1-2*side,0,1-2*side],lens)
+    # Stamped carrier behind the indicator, bridging the two reflector cups.
+    satin = finish('silver carrier',(.65,.66,.68),.32,.79)
+    patch('Indicator cradle',[[(x+d,y+h,z+d*.5) for d,h in
+                               [(-.017,.023),(.002,.022),(.004,.012),(-.002,-.015),
+                                (.005,-.026),(.005,-.029),(-.019,-.034)]]
+                              for x,y,z in [(1.746,.748,.667),(1.77,.746,.642),
+                                            (1.799,.735,.592),(1.851,.714,.537),(1.897,.699,.493)]],
+          [1,0,1],satin)
+    turn = (1.822,.724,.584)
+    for i in range(7):
+        r = .0047*(i+1)
+        revolve('Indicator rib',turn,.52,[(r-.002,.004),(r,.007),(r+.002,.004)],lens,segments=24)
     for centre,r,angle in [((1.748,.707,.67),.068,.116),((1.916,.671,.509),.047,.095),
-                           ((1.811,.744,.594),.032,.51)]:
+                           (turn,.034,.52)]:
         revolve('Reflector sleeve',centre,angle,[(r+.002,.001),(r+.003,-.004),(r+.004,-.049),(r-.004,-.059)],chrome)
         revolve('Reflector',centre,angle,[(r*t,r*(t*t-1)*.414) for t in [.01,.18,.34,.52,.69,.84,.94,1]],
                 reflector,segments=17,level=0)
@@ -361,6 +383,8 @@ def seams():
         [(-1.522+.081*math.cos(t),.904+.082*math.sin(t)) for t in np.linspace(0,math.tau,33)]],.0018,black)
 
 
+    on_skin('Fender joint',['Bumper','Wing and side skin'],[
+        [(1.46,.593),(1.552,.593),(1.626,.593),(1.669,.596),(1.707,.643),(1.72,.653)]],.0016,graphite)
     on_skin('Bonnet seam',['Bonnet and shoulder'],[
         [(.92,.733),(1.01,.731),(1.106,.721),(1.42,.696),(1.722,.675)]],.002,black,axis=1)
 
@@ -385,7 +409,7 @@ def nose():
         r[-1] = (r[-1,0],shoulder(r[-1,0]),width(r[-1,0]))
         rows.append(r)
     patch('Bonnet and shoulder',rows+[brow],[0,1,0])
-    patch('Bonnet leading edge',[[np.array(v)+[dx,dy,0] for v in brow[:8]]
+    patch('Bonnet leading edge',[[np.array(v)+[dx,dy,0] for v in brow[:7]]
                                   for dx,dy in [(-.008,.001),(.002,.001),(.004,-.005),(-.009,-.008)]],[1,0,0],black)
     mid = [(2.083,.65,0),(2.076,.65,.18),(2.05,.65,.355),(2.037,.647,.417),
            (1.957,.671,.536),(1.876,.691,.641),(1.761,.711,.73),
@@ -423,6 +447,10 @@ def nose():
             x,y,z=curve[i]
             curve[i]=(x+dist,y,z+dist*.39)
     patch('Bumper', [heel,crown,rim],[1,0,.5])
+    patch('Bumper return',[heel[5:9],np.array(heel[5:9])+[-.008,.006,-.002],
+                            np.array(heel[5:9])+[-.022,.021,-.008]],[1,1,1])
+    patch('Wing return',[[row[7],np.array(row[7])+[.009,0,-.008],
+                          np.array(row[7])+[.018,-.006,-.022]] for row in curves],[1,0,1])
     # Rounded side termination with a rolled paint return into the intake.
     upper_end,lower_end = np.array(rim[6:]),np.array(lower[6:])
     end_rows = []
@@ -634,7 +662,6 @@ def bay():
         block('Wing rail',(1.27,.739,side*.61),(.69,.04,.099),white,.018,.145)
         block('Floor edge',(-.067,.269,side*.782),(1.85,.089,.139),white,.026)
         block('B post',(-.306,.676,side*.761),(.077,.776,.043),black)
-        block('Upper B post',(-.343,1.177,side*.731),(.078,.457,.038),black)
         block('Rear wheel tub',(-1.316,.473,side*.57),(.734,.47,.038),graphite)
     block('Luggage floor',(-1.484,.407,0),(.75,.095,1.187),graphite,.027)
     block('Rear cross member',(-1.827,.514,0),(.087,.259,1.457),black)
@@ -667,6 +694,12 @@ def interior():
     block('Mirror mount',(.211,1.349,0),(.042,.113,.038),black)
     for side in (-1,1):
         block('Door lining',(-.071,.636,.765*side),(1.81,.555,.081),vinyl,.034)
+        for x in [.18,-.621]:
+            block('Armrest',(x,.651,side*.711),(.46,.064,.095),vinyl,.028)
+            block('Door pull',(x+.058,.724,side*.701),(.038,.156,.042),vinyl,.016,.47)
+            block('Release recess',(x+.11,.817,side*.724),(.142,.059,.026),black,.012)
+            block('Release lever',(x+.105,.82,side*.708),(.092,.02,.015),alloy,.006)
+            block('Door bin',(x,.424,side*.705),(.477,.11,.024),vinyl,.011)
         for row,x in enumerate([-.23,-1.076]):
             z = side*(.414 if row==0 else .437)
             block('Cushion',(x+.168,.52,z),(.489,.171,.497),cloth,.072)

@@ -20,7 +20,7 @@ for angle,elevation in [(a,10) for a in range(0,360,45)]+[(315,44),(135,44),(0,8
     if angle in (0,180) and elevation==10 and not open_panels:
         height = 2.64
     fov = math.degrees(2*math.atan(height/(2*distance)))
-    views[f'az{angle:03}-el{elevation:02}'] = dict(frame='asset',status='fitted',purpose='synthetic inspection only',width=800,height=500,
+    views[f'az{angle:03}-el{elevation:02}'] = dict(frame='asset',status='inspection',purpose='synthetic inspection only',width=800,height=500,
         pose=[r*math.cos(a),centre+distance*math.sin(e),r*math.sin(a),angle-90,-elevation,fov,0,0],
         exposure=1.5,environmentYaw=100)
 out.write_text(json.dumps(views,indent=2))

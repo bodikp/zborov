@@ -199,3 +199,15 @@ E06d W revealed vertical B posts outside the roof in the head-on render, floatin
 ## E06e · Window frames and open doors
 
 Follow the tapered roof at the B post. Add window returns and trim, move mirror glass with the front door, attach seams to their panel and check both closed and opened poses.
+
+E04o native rear shared 28.1405, fixed 28.84. Shared front/rear enamel MAE 21.51/21.13, glazing 44.37/36.50. Enamel contributes the largest total absolute error in both. Both overall scores remain behind the V1 control.
+
+## E04p · Optical cluster
+
+From the native comparison, lower and move inboard the indicator, construct its ribbed cover and silver carrier. Return the bumper and bonnet under the housing to avoid triangular openings from different spline boundaries. Compare on the original 1950 × 720 crop under unchanged E04o lighting.
+
+E06e X head-on check clears the two roof protrusions. Open rear oblique shows attached cards and frames. Independent inspection found raised rear discs, disconnected lamp brows, square intake ends, thin open panels and a wavy hatch edge. The new inspection mode batches synthetic cameras with a separate status. Run bash tools/vehicle-v2/inspect.sh model.glb urban_street_01.hdr /path/to/oidnDenoise with optional --open and any orbit IDs.
+
+## E04q · Rear light seating
+
+Try fitting the lamp footprint to the evaluated hatch and side skin. Map reflector detail to the curved lens surface and inspect from the side, low rear and registered rear. The old reflector cylinders break through the skin. Check for sharp steps at the split and at the outer corner.
