@@ -13,6 +13,8 @@ comparisons: []
 
 A80 now supports the paired tower lights and pale blind arch. Its [1955 world camera](../../../../../../../worlds/sk/zborov/1955/review.md#a80-projection) is an estimated projection for the settlement. It contributes no independent match to the landmark score below.
 
+The [gallery check](../../../../../../../worlds/sk/zborov/1955/review.md#gallery-glazing) tests a closed reflective surface behind the two grilles. In the village approach, the bars remain legible above the transom. The similar brightness of the two openings differs from S01 and S02. This check leaves the landmark score unchanged.
+
 ## Reinspection · 1561af3
 
 Landmark judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the software visitor output at 540 × 477 and compared the visible forms by eye. At stop 0 the chimney, turret and paired upper arches place the manor close to S01 and S02, A2. The turret rises nearly to the main ridge in projection. Dark grilles flatten the recesses and the entrance hood looks paper-thin, R1. C1 for one corner. The angle leaves the gallery depth unresolved.

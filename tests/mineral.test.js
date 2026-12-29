@@ -132,15 +132,18 @@ test('the 1955 manor casements admit reflections and close against an opaque bac
   manor.updateMatrixWorld();
   const panes=manor.children.find(m=>m.material.userData.windowPane);
   const {position,glassInterfaces}=panes.geometry.attributes;
-  assert.equal(position.count,22*4);
+  assert.equal(position.count,(22+2+2*16)*4);
   assert.deepEqual(new Set(glassInterfaces.array),new Set([2]));
   const vertex=i=>new Vector3().fromBufferAttribute(position,i);
-  let pale=0;
+  let pale=0,arched=0;
   for(let i=0;i<position.count;i+=4){
     const corner=vertex(i),u=vertex(i+1).sub(corner),v=vertex(i+3).sub(corner);
     const normal=u.clone().cross(v).normalize();
-    // Shoot through a light between the glazing bars on each elevation.
-    const eye=corner.addScaledVector(u,.324).addScaledVector(v,.386).addScaledVector(normal,.35);
+    // The fan above each transom has sixteen sectors. Start inside the
+    // grille for those rays so that a vertical bar cannot hide a sector.
+    const sector=vertex(i+2).equals(vertex(i+3));
+    if(sector)arched++;
+    const eye=corner.addScaledVector(u,.324).addScaledVector(v,.386).addScaledVector(normal,sector ? .003 : .35);
     const [sheet,back]=new Raycaster(eye,normal.negate(),0,.48).intersectObject(manor);
     assert(sheet?.object===panes);
     assert.equal(back?.object.material.transparent,false);
@@ -149,6 +152,7 @@ test('the 1955 manor casements admit reflections and close against an opaque bac
     assert(gap>.015&&gap<.05);
   }
   assert.equal(pale,1);
+  assert.equal(arched,32);
 });
 
 test('the 1955 parish batch preserves two datums and omits modern marks and light charts',()=>{

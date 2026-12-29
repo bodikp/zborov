@@ -50,7 +50,7 @@ The [depth comparison](review.md#water-depth-across-the-kamenec) shows warm shal
 
 The [manor](../../../../places/sk/localities/zborov/landmarks/manor/1955/brief.md) needs to hold up from the footpath as well as in the fitted `a80` view. In [A80](../../../../research/village/images.md#1944-to-1960) the right crown hides much of the outer wing. The current tree lets more wall show through. The [garden shrubs](../../../../assets/vegetation/garden.js) need convincing leaf cover over the entire mound in `estate-entry`. Keep the public `manor` sightline to the secondary portal and the approach to the door clear. The print establishes the broad foliage groups. Individual species remain unknown.
 
-The [revised glazing](review.md#manor-windows-and-estate-planting) covers the rectangular openings. The paired dark arches still use grilles over a flat dark surface. Check depth and changes in reflected light while approaching from `archive` and turning toward `estate-side`. Compare [S01](../../../../places/sk/localities/zborov/landmarks/manor/evidence.md#pre-fire-fire-and-surviving-fabric) for arch profiles and contrast. The photographs leave the construction behind the grilles uncertain. Keep the historical shell closed.
+The [gallery glazing](review.md#gallery-glazing) now extends behind both grilles. The two arches still read at similar brightness. Check depth and changes in reflected light while approaching from `archive` and turning toward `estate-side`. Compare [S01](../../../../places/sk/localities/zborov/landmarks/manor/evidence.md#pre-fire-fire-and-surviving-fabric) for arch profiles and contrast. The photographs leave the construction behind the grilles uncertain. Keep the historical shell closed.
 
 ## Yard fence rails
 

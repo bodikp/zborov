@@ -61,13 +61,15 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
    // A80 and S01 show a blind arch above paired tower lights. The
    // gallery arches beside it retain their separate full-height grilles.
    const tower=light==='paired',pale=light==='pale'
-   const glazed=panes&&!door&&(!arch||tower)
+   const gallery=light==='gallery'
+   const glazed=panes&&!door&&(!arch||tower||gallery)
+   const glass=glazed?toolsFor(panes,B.point):null
    if(glazed){
     // A closed shadow box behind a single sheet, inside the stone surround.
     // The shell is solid. No view of an undocumented room or modern fit-out.
     const mid=(foot+top)/2,height=top-foot
     rect('plain',0x292522,0,mid,.013,w,height,.018)
-    toolsFor(panes,B.point).pane('glazing',0x78919e,0,mid,.062,w-.10,height-.08,1,2)
+    glass.pane('glazing',0x78919e,0,mid,.062,w-.10,height-.08,1,2)
     for(const sign of [-1,1])rect('oak',dark,0,mid+sign*(height/2-.036),.087,w,.072,.078)
     if(pale){
      // Only the pale lower field and dark head are legible in A80.
@@ -109,7 +111,14 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
     for(let j=0;j<16;j++){
       const p=(j/16-.5)*PI,q=((j+1)/16-.5)*PI
       let circ=(t,r,v)=>[r*sin(t),top+r*cos(t),v]
-      Q(tower?'wall':'plain',tower?lime:inset,[-.0001,top,.064],[.0001,top,.064],circ(q,rad,.064),circ(p,rad,.064))
+      if(gallery){
+       // S01 and S02 show dark arched gallery openings with a visible
+       // division at the spring line. Continue the closed glazing above it.
+       Q('plain',0x292522,[0,top,.022],circ(q,rad,.022),circ(p,rad,.022),circ(p,rad,.022))
+       const r=rad-.05
+       glass.quad('glazing',0x78919e,[0,top,.062],circ(q,r,.062),circ(p,r,.062),circ(p,r,.062),1,null,undefined,2)
+       Q('oak',dark,circ(p,r,.099),circ(q,r,.099),circ(q,rad,.099),circ(p,rad,.099))
+      }else Q(tower?'wall':'plain',tower?lime:inset,[-.0001,top,.064],[.0001,top,.064],circ(q,rad,.064),circ(p,rad,.064))
       Q('wall',stone,circ(p,rad,.16),circ(q,rad,.16),circ(q,rad+.16,.16),circ(p,rad+.16,.16))
       Q('wall',tint(stone,.57),circ(p,rad,.04),circ(q,rad,.04),circ(q,rad,.16),circ(p,rad,.16))
     }
@@ -200,7 +209,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
    }
   }
  }
- for(let x of [-2.8,.2])bay(x,modern?6.61:6.9,12.4,1.94,2.69,0,true,false,false,true)
+ for(let x of [-2.8,.2])bay(x,modern?6.61:6.9,12.4,1.94,2.69,0,true,false,false,true,modern?'':'gallery')
  bay(-6.5,7.1,12.4,1.58,2.67,0,true,false,false,true,modern?'':'paired')
  B('wall',stone,-6.5,6.97,12.554,.31,2.64,.15)
  bay(-.8,1.67,12.4,1.29,3.34,0,false,false,true)

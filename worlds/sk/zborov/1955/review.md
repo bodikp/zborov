@@ -14,6 +14,12 @@ achieved:
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
 
+### Gallery glazing
+
+A80 (1955) shows two dark arches beside the pale blind arch. The clearer [S01 and S02 photographs](../../../../places/sk/localities/zborov/landmarks/manor/evidence.md#pre-fire-fire-and-surviving-fabric) likely predate the 1969 fire. Their exact dates and the construction behind the grilles remain uncertain. Both show a brighter right opening. The 1955 manor uses the same glass in both bays, with a closed back 40 mm behind each sheet. Reflections can vary with the approach. The adjacent tower keeps its pale arch.
+
+At the same 640 × 400 visitor viewpoint in `estate-side` before and after the change from 7947ff51, the upper bars now read against reflected sky. Independent reviewer `visit55` found no edge leaks or visible fan seams. The two openings still look more alike than in the photographs. Rays checked the backing behind all 24 rectangular sheets and 32 curved head sectors. The reviewer also saw clean edges from `estate-entry` and estimated a 2–3 pixel difference at the arches in the fitted A80 crop at print scan scale. This focused check adds no independent camera match. Movement remains unchecked.
+
 ### Branching along the river
 
 At 7a319549 the [loose shrubs](../../../../assets/vegetation/shrub/loose/brief.md) looked like rounded mounds in `bank-detail`. The shared plant now forks where space allows, with a taller leader and two shorter stems spreading from the original root. This is an inference about growth. No local evidence fixes the species, historic spacing or size of individual shrubs.
