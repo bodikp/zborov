@@ -213,3 +213,9 @@ Repeat the six stills after each shared change and walk past the same features i
 ## Building review · G50
 
 The [building pass](../../../../research/rendering/g50.md) compares the exported roofs with aerial and height evidence and samples 22 street views. The façades remain inferred. No change to the world rating.
+
+## G51 · Roof fit and façade finishes
+
+[Height checks and matched views](../../../../research/rendering/g51.md) cover 898 comparable roof heights and 22 numbered template examples. No comparable roof now differs from the register by more than one metre. This measures fit to an input. The aerial outline screen still flags 584 records. The street renders test plausibility and do not verify inferred openings, curtains or weathering.
+
+In the Three.js visitor at 873e141f the first visible failure on approach to Osloboditeľov 15 is the dark pane behind the balcony. The threshold and stair edges read clearly in the 24-frame path. The soffit and door glazing lack convincing reflected light. The [comparison settings](../../../../research/rendering/g51.md#repeat-the-review) include six matched shadow-enabled views, a default-effects sweep and the separate Lab studies. No new world rating.
