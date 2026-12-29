@@ -1,5 +1,5 @@
 import {frame,facade,opening,downpipe,balustrade} from './components.js';
-import {sample,doubleGlazed} from './resolve.js';
+import {sample,doubleGlazed,entryStyle} from './resolve.js';
 
 const {min,max,floor,ceil}=Math;
 const iron=0x45403b,stone=0xb7aa97,trim=0xefebd9;
@@ -50,7 +50,7 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
     const enamel=finish<.32?0xb2ad9e:finish<.7?0x875c40:0x62666a;
     const timber=p.service&&p.wall==='joinery';
     opening(leaf,{kind:timber?'timber':garage?'garage':'door',w,h,depth:.09,trim:p.surround==='plain'?p.returnTone:trim,surround:p.surround,
-      frame:timber?0x6b4730:garage?enamel:wood,boards:garage||timber,folded:garage&&!timber,seed:p.id,x});
+      entryStyle:!garage&&!timber?entryStyle(p.id,p):undefined,frame:timber?0x6b4730:garage?enamel:wood,boards:garage||timber,folded:garage&&!timber,seed:p.id,x});
     if(timber){
       // The rising compression brace bears against the lower hinge rail.
       const height=h/2-.23,half=w/2-.07;
@@ -79,44 +79,6 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
         for(const y of [-.33,.33])leaf.box('metal',iron,sign*(w/2-.135),y*h,-.04,.16,.041,.027);
         leaf.box('enamel',iron,sign*.084,-.16,-.004,.025,.178,.038);
       }
-    }
-    if(!garage&&!timber){
-      const narrow=sample(p.id,'door-light')<.38;
-      const width=w*(narrow?.27:.61),height=h*(narrow?.57:.34);
-      const glazing=leaf.at(narrow?-w*.19:0,narrow?-h*.085:0,0);
-      glazing.box('casement',wood,0,h*.205,-.036,width+.082,height+.085,.038);
-      // A pressed privacy light has a smooth exterior. The vertical
-      // ribs on the inside scatter the view into a dark hallway.
-      const light=glazing.at(0,h*.205,0);
-      const ribs=ceil(width/.019),pitch=width/ribs;
-      const tint=sample(p.id,'privacy')<.36?0x786449:0x425055;
-      for(let i=0;i<ribs;i++){
-        const l=i*pitch-width/2,r=l+pitch;
-        const tone=.64+.19*sample(p.id,'rib/'+i);
-        const edge=(a,b,d,e,k)=>light.quad('glass',tint,
-          [a,-height/2,d],[b,-height/2,e],[b,height/2,e],[a,height/2,d],
-          [.42*k,.42*k,k,k]);
-        edge(l,l+pitch*.46,-.016,-.012,tone);
-        edge(l+pitch*.46,r,-.012,-.016,tone*.67);
-      }
-      light.pane('glazing',0x8ea6b1,0,0,-.003,width,height);
-      for(const sign of [-1,1]){
-        light.box('plain',0x25211f,sign*(width/2-.007),0,0,.012,height,.011);
-        light.box('plain',0x25211f,0,sign*(height/2-.007),0,width,.012,.011);
-      }
-      for(const sign of [-1,1]){
-        glazing.box('joinery',wood,sign*(width/2+.012),h*.205,.002,.03,height+.058,.027);
-        glazing.box('joinery',wood,0,h*.205+sign*(height/2+.012),.002,width,.03,.027);
-        leaf.box('joinery',wood,sign*(w/2-.102),0,-.042,.054,h-.15,.031);
-      }
-      if(narrow)for(const k of [-1,1])glazing.box('joinery',wood,0,h*.205+k*height/6,.001,width,.037,.026);
-      else glazing.box('joinery',wood,0,h*.205,.001,.037,height,.026);
-      const latch=w/2-.14;
-      leaf.box('enamel',0x927d5a,latch,-.107,-.026,.052,.223,.06);
-      leaf.pipe('metal',0x302821,[latch,-.15,.005],[latch,-.15,.013],.012,8);
-      leaf.box('enamel',0x8b8274,0,-h/2+.1,-.034,w-.145,.079,.017);
-      leaf.box('casement',0x5c5551,-w/2-.084,-.015,.05,.067,.123,.045);
-      leaf.pipe('enamel',0xe5d4b3,[-w/2-.084,-.015,.071],[-w/2-.084,-.015,.082],.018,8);
     }
     box('ashlar',stone,x,sill-.029,z+.105,w+.17,.058,.22);
   }else{

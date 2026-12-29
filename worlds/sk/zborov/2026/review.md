@@ -311,3 +311,11 @@ matched visitor views. 709 house recipes and 98 fitted apartment entries
 now use a shared choice of plain, painted or raised surrounds. These are
 inferred finishes. The row at Krátky rad 98 still has repetitive door
 designs and visibly abrupt roof junctions.
+
+## G64 · Residential joinery
+
+The [entry review](../../../../research/rendering/g64.md) covers 958 glazed
+leaves on 861 building IDs, including upper doors. The matched controls
+show the new panels and privacy lights. Some low roofs still result in
+implausibly short openings. A passing threshold check is insufficient to
+verify headroom.

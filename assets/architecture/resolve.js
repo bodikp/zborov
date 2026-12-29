@@ -14,6 +14,13 @@ export function doubleGlazed({year,parts}){
   return year===2026&&(parts.doubleGlazed??(parts.frame!=='six-light'));
 }
 
+const entries=['narrow','split','toplight'];
+export function entryStyle(id,parts){
+  if(parts.entryStyle)return parts.entryStyle;
+  const u=sample(id,'door-light');
+  return entries[u<.38?0:u<.7?1:2];
+}
+
 // Keep the finish consistent around a house and its attached wings.
 // Equal sampling exercises the alternatives, it isn't a population estimate.
 const surrounds=['plain','painted','raised'];
@@ -31,6 +38,7 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
   const origin=Object.fromEntries(Object.keys(p).map(key=>[key,'template/'+template]));
   const fixed=new Set();
   const option=(key,v)=>{
+    if(key==='entryStyle')return entries.includes(v);
     if(key==='surround')return surrounds.includes(v);
     if(key==='doubleGlazed')return typeof v==='boolean';
     if(!p.study)return false;

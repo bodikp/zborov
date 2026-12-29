@@ -443,3 +443,31 @@ test('a house finish follows identity, with a dated override',()=>{
   assert.throws(()=>refit('invalid'),RangeError);
   assert.equal(resolveHouse(study,{year:1955}).parts.surround,undefined);
 });
+
+test('dated entry leaves retain the threshold, lever and one outer privacy pane',()=>{
+  const profiles=[];
+  for(const [entryStyle,v] of [['narrow',.12],['split',.205],['toplight',.31]]){
+    const plan={template:'veranda',width:11,depth:9};
+    const house=resolveHouse(plan,{id:'leaf',changes:[{from:2020,source:'fixture',values:{entryStyle}}]});
+    assert.equal(house.origin.entryStyle,'fixture');
+    const batch=construction();
+    const {entrance}=buildHouse(batch,house);
+    profiles.push(entrance);
+    const group=batch.finish(new T.Group());
+    const probe=construction(),h=2.12,w=1.02;
+    opening(frame(probe),{kind:'door',seed:house.id,w,h,depth:.09,entryStyle:house.parts.entryStyle});
+    const door=probe.finish(new T.Group());
+    const ray=(x,y)=>new T.Raycaster(new T.Vector3(x,y,1),new T.Vector3(0,0,-1)).intersectObject(door);
+    const pane=ray(entryStyle==='narrow'?-.17:.093,v*h+.044);
+    assert.equal(pane[0].object.name,'Regional · glazing');
+    assert.equal(pane[1].object.name,'Regional · glass');
+    assert.equal(door.getObjectByName('Regional · glazing').geometry.attributes.position.count,4);
+    const lever=ray(w/2-.176,Math.min(1,h*.47)-h/2);
+    assert.equal(lever[0].object.name,'Regional · enamel');
+    assert(Math.abs(lever[0].point.z-.0545)<1e-6);
+    for(const mesh of [...door.children,...group.children]){mesh.geometry.dispose();mesh.material.dispose()}
+  }
+  assert(profiles[0]);
+  assert.deepEqual(profiles[0],profiles[1]);
+  assert.deepEqual(profiles[0],profiles[2]);
+});
