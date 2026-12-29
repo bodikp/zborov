@@ -98,6 +98,16 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
      const {calls,triangles}=E.R.info.render
      const {stats:s,data}=E.street
      if(view[1]!=='centre'&&(!s.active||s.edition!==edition)||!calls||gl.isContextLost()||failures.length)throw Error('Incomplete draw '+failures)
+     // A context can fail during readback even after reporting draw calls.
+     // Reject empty review frames before they enter a comparison sheet.
+     if(still){
+       const thumb=document.createElement('canvas')
+       thumb.width=thumb.height=16
+       const ctx=thumb.getContext('2d')
+       ctx.drawImage(E.R.domElement,0,0,16,16)
+       if(!ctx.getImageData(0,0,16,16).data.some((v,i)=>i%4!==3&&v>0))
+         throw Error('Black street capture '+view)
+     }
      const bytes=(s.allocated??0)+(s.reserved??0)+(s.textures??0)+(s.detail?.detailBytes||0)
      return {edition,view,ms,calls,triangles,bytes,windowProbe:E.settings.windowProbe,
        daylight:daylight.status,charts:daylight.charts,chartMode:daylight.mode.value,ready:!s.active||data.materials.ready,pending:s.pending,

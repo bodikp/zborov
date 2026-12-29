@@ -499,3 +499,32 @@ test('an inferred eave clears the uphill landing without moving its bay',()=>{
   for(const changes of [{levels:2},{service:true},{entry:'side'},{garage:true},{passage:true}])
     assert.equal(fitEntry({...p,...changes},inputs),undefined);
 });
+
+test('a raking verge omits the horizontal gutter without moving the door',()=>{
+  const h=resolveHouse({template:'veranda',width:11,depth:9},{id:'rake'});
+  function draw(gutter){
+    const batch=construction();
+    const door=houseElevation(batch,h,{length:11,eave:3.9,role:'front',gutter,
+      wallBottom:-.6,point:(...args)=>args});
+    const group=batch.finish(new T.Group());
+    const positions=group.getObjectByName('Regional · enamel').geometry.attributes.position;
+    const wall=group.getObjectByName('Regional · '+h.parts.wall).geometry.attributes;
+    const shades=[];
+    for(let i=0;i<wall.position.count;i++){
+      if(Math.abs(wall.position.getY(i)-(3.9-.122))<.0001)shades.push(wall.color.getX(i));
+    }
+    let spans=0;
+    for(let i=0;i<positions.count;i+=4){
+      const xs=Array.from({length:4},(_,j)=>positions.getX(i+j));
+      if(Math.max(...xs)-Math.min(...xs)>10.99)spans++;
+    }
+    group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+    return {door,spans,shades};
+  }
+  const eave=draw(true),verge=draw(false);
+  assert(eave.spans>0);
+  assert.equal(verge.spans,0);
+  assert.deepEqual(verge.door,eave.door);
+  assert(verge.shades.length>0);
+  assert(verge.shades.every((shade,i)=>shade>eave.shades[i]));
+});

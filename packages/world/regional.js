@@ -198,6 +198,9 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     // The fitted roof always wins over the rectangular study's roof.
     const ridge=options.ridge;
     const hipped=ridge?ridge[1]||ridge[2]:hip<.95;
+    // The actual roof generator uses the transverse axis for both
+    // pitches. A wall along that axis carries a verge, not a gutter.
+    const pitchedSoffit=!!network&&options.wallBottom!=null&&!ridge&&!options.group&&options.rise>=.25;
     const gableEnd=ridge&&ridge[0]==='z'?!end:end;
     const form=options.rise<.25?'flat':hipped?'hip':gableEnd?'end':'gable';
     h.parts.form=form;
@@ -232,7 +235,8 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       const onEntrance=selected?opening=>network.opening(record,opening,publicFront):undefined;
       if(options.wallBottom!=null&&!(design&&role==='front'))walls.add(i);
       const door=design&&role==='front'?buildFront(batch,network,id,point,q.l,publicFront):
-        elevation(batch,h,{point,role,length:q.l,eave,onEntrance,wallBottom:options.wallBottom,
+        elevation(batch,h,{point,role,length:q.l,eave,onEntrance,
+        gutter:!pitchedSoffit||hipped||abs(options.cross?cos(q.t):sin(q.t))<.94,wallBottom:options.wallBottom,
         fitThreshold:selected?args=>entry&&role==='front'?entry.fit:network.threshold(id,publicFront,point,args):undefined,
         terrain:[terrain[i],terrain[(i+1)%terrain.length]],clear});
       if(door)record.entrance=door.point;
@@ -274,7 +278,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       box('plain',0xcfc1a9,0,level+.04,depth+.12,1.24,.09,.26);
     }
     const flash=(x,z,level)=>stackFlashing(plantFrame(batch,P.xyz),x,z,level);
-    return {surface,walls,flash,loftDoor,entry,house:h,chimney:h.parts.chimney,garden:selected};
+    return {surface,pitchedSoffit,walls,flash,loftDoor,entry,house:h,chimney:h.parts.chimney,garden:selected};
   }
 
   function historical(p,id,eave,base){

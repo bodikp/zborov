@@ -53,8 +53,10 @@ def surface(name, points, faces, tint):
 def charts(lengths):
     # Two unused pixels between rectangles. Sample only within the inset
     # rectangle in the visitor. Use the same texel density across the site.
-    size = 2048
-    for density in (3., 2., 1.5, 1., .75, .5):
+    # Preserve one sky sample per metre as the village gains pitched
+    # soffits. Grow the page in bounded steps before reducing all walls.
+    for size, density in [(2048, d) for d in (3., 2., 1.5, 1.)] + [
+            (2176, 1.), (2304, 1.), (2048, .75), (2048, .5)]:
         dims = np.ceil(lengths * density).clip(2, 80).astype('i')
         xy = np.empty_like(dims)
         x = y = row = 0
@@ -66,6 +68,7 @@ def charts(lengths):
             x += w+2
             row = max(row, h+2)
         if y + row <= size:
+            print('Daylight texels per metre', density, flush=True)
             return size, xy, dims
     raise ValueError('Daylight atlas is full')
 

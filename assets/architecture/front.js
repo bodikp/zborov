@@ -184,7 +184,7 @@ export function fitEntry(p,{length,eave,terrain,clear,fitThreshold}){
   if(required>eave+1e-6)return {fit,required};
 }
 
-export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true,onEntrance,fitThreshold,wallBottom}){
+export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true,onEntrance,fitThreshold,wallBottom,gutter=true}){
   const p=house.parts,front=role==='front',side=role==='entry',detailed=front||side;
   const modern=house.year===2026;
   const tool=frame(batch,point),{box,pane}=tool;
@@ -200,7 +200,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   function finishWall(){
     if(recessed)facade(tool,length,wallBottom,eave-.122,holes,{
       wall:p.wall,color:house.wallTone,base,skirt:finish<.28?'courses':'ashlar',foot,
-      exterior:true,grade:ground,overhangs,
+      exterior:true,grade:ground,overhangs,rake:!gutter,
       seed:house.id+'/'+role,detail:detailed,weatherSpacing:.58
     });
   }
@@ -210,7 +210,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   if(detailed){
     if(p.levels===2)box('plain',0xdfd2ba,0,level-.115,.035,length,.116,.1);
     if(!modern)box('metal',0x645951,0,top-.085,.057,length,.11,.13);
-    if(modern){
+    if(modern&&gutter){
       const x=length*.5-.147,g=ground(x);
       // Folded fascia, gutter lip and straps terminate at the outlet.
       box('enamel',metal,0,top-.017,.066,length,.096,.15);
@@ -219,7 +219,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
       const n=ceil(length/.88);
       for(let i=0;i<n;i++)box('enamel',metal,((i+.5)/n-.5)*length,top-.097,.154,.024,.096,.126);
       if(top-g>1.4)downpipe(tool.at(0,g,0),x,top-g,.158,metal);
-    }else box('metal',0x74695c,length*.5-.122,(top+bottom)/2,.086,.092,top-bottom,.102);
+    }else if(!modern)box('metal',0x74695c,length*.5-.122,(top+bottom)/2,.086,.092,top-bottom,.102);
   }
   if(modern&&front&&p.balcony&&canProject){
     for(const off of p.twin?[-.264,.264]:[0])
