@@ -1,0 +1,162 @@
+{
+  "earlier": [
+    {
+      "fit": true,
+      "original_mean": 4.162,
+      "without_plate": 3.536,
+      "outward_plate": [
+        4.562,
+        6.584,
+        7.499,
+        8.432
+      ],
+      "mean_with_outward_plate": 4.217,
+      "worst_nonplate": 8.23
+    },
+    {
+      "fit": true,
+      "original_mean": 4.217,
+      "without_plate": 2.899,
+      "outward_plate": [
+        11.86,
+        2.069,
+        8.959,
+        8.855
+      ],
+      "mean_with_outward_plate": 4.242,
+      "worst_nonplate": 8.31
+    },
+    {
+      "fit": false,
+      "original_mean": 7.271,
+      "without_plate": 7.071,
+      "outward_plate": [
+        3.974,
+        7.787,
+        11.36,
+        9.219
+      ],
+      "mean_with_outward_plate": 7.285,
+      "worst_nonplate": 13.15
+    },
+    {
+      "fit": false,
+      "original_mean": 10.757,
+      "without_plate": 8.775,
+      "outward_plate": [
+        5.763,
+        12.638,
+        19.482,
+        26.627
+      ],
+      "mean_with_outward_plate": 10.736,
+      "worst_nonplate": 16.13
+    },
+    {
+      "fit": false,
+      "original_mean": 11.906,
+      "without_plate": 11.901,
+      "outward_plate": [
+        14.614,
+        10.56,
+        15.591,
+        13.465
+      ],
+      "mean_with_outward_plate": 12.249,
+      "worst_nonplate": 25.87
+    },
+    {
+      "fit": false,
+      "original_mean": 15.647,
+      "without_plate": 14.161,
+      "outward_plate": [
+        11.998,
+        15.371,
+        23.195,
+        29.653
+      ],
+      "mean_with_outward_plate": 15.732,
+      "worst_nonplate": 27.53
+    }
+  ],
+  "revised": [
+    {
+      "fit": true,
+      "original_mean": 2.97,
+      "without_plate": 2.965,
+      "outward_plate": [
+        2.538,
+        1.261,
+        3.333,
+        4.908
+      ],
+      "mean_with_outward_plate": 2.975,
+      "worst_nonplate": 8.04
+    },
+    {
+      "fit": true,
+      "original_mean": 2.897,
+      "without_plate": 2.437,
+      "outward_plate": [
+        4.268,
+        2.901,
+        3.223,
+        3.973
+      ],
+      "mean_with_outward_plate": 2.745,
+      "worst_nonplate": 7.91
+    },
+    {
+      "fit": false,
+      "original_mean": 6.61,
+      "without_plate": 6.575,
+      "outward_plate": [
+        9.764,
+        6.597,
+        5.42,
+        7.186
+      ],
+      "mean_with_outward_plate": 6.716,
+      "worst_nonplate": 12.23
+    },
+    {
+      "fit": false,
+      "original_mean": 11.107,
+      "without_plate": 8.183,
+      "outward_plate": [
+        11.805,
+        13.059,
+        22.572,
+        24.574
+      ],
+      "mean_with_outward_plate": 10.801,
+      "worst_nonplate": 13.64
+    },
+    {
+      "fit": false,
+      "original_mean": 12.005,
+      "without_plate": 11.616,
+      "outward_plate": [
+        17.316,
+        16.437,
+        9.449,
+        13.365
+      ],
+      "mean_with_outward_plate": 12.148,
+      "worst_nonplate": 24.67
+    },
+    {
+      "fit": false,
+      "original_mean": 16.805,
+      "without_plate": 14.735,
+      "outward_plate": [
+        16.394,
+        17.626,
+        26.422,
+        28.822
+      ],
+      "mean_with_outward_plate": 16.756,
+      "worst_nonplate": 27.53
+    }
+  ]
+}

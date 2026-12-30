@@ -129,7 +129,10 @@ def run(name, folder):
         err = np.linalg.norm(pix - row["marks"], axis=1)
         scores.append(err.round(2).tolist())
         print(i + 1, round(err.mean(), 2), err.round(1))
-        buf = render(P, row["h"], geo)
+        actual = P.copy()
+        if name == "fabia" and i in (1, 5) and (folder / "dealer.json").exists():
+            actual[:, 1] *= -1
+        buf = render(actual, row["h"], geo)
         im = shade(buf, "parts")
         im.save(folder / f"{name}-{i}.png")
         # Report the native screen distance. Never magnify vector lengths.

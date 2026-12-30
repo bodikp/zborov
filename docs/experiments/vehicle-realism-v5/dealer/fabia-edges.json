@@ -1,0 +1,690 @@
+{
+  "1": {
+    "Radiator": {
+      "earlier": {
+        "centre": [
+          -1.9,
+          2.65
+        ],
+        "size": [
+          12.2,
+          -5.7
+        ],
+        "mae": 4.475,
+        "worst": 8.0
+      },
+      "revised": {
+        "centre": [
+          -2.9,
+          2.6
+        ],
+        "size": [
+          9.6,
+          -6.0
+        ],
+        "mae": 3.9,
+        "worst": 7.7
+      }
+    },
+    "Clear shell": {
+      "earlier": {
+        "centre": [
+          0.45,
+          0.35
+        ],
+        "size": [
+          -0.1,
+          -2.3
+        ],
+        "mae": 0.8,
+        "worst": 1.5
+      },
+      "revised": {
+        "centre": [
+          0.45,
+          0.35
+        ],
+        "size": [
+          -0.1,
+          -2.3
+        ],
+        "mae": 0.8,
+        "worst": 1.5
+      }
+    },
+    "Mirror housing": {
+      "earlier": {
+        "centre": [
+          -1.3,
+          -3.3
+        ],
+        "size": [
+          -5.4,
+          -5.6
+        ],
+        "mae": 3.0,
+        "worst": 6.1
+      },
+      "revised": {
+        "centre": [
+          -2.75,
+          -1.75
+        ],
+        "size": [
+          -5.7,
+          -5.7
+        ],
+        "mae": 2.85,
+        "worst": 5.6
+      }
+    },
+    "Display plate": {
+      "earlier": {
+        "centre": [
+          -1.0,
+          0.85
+        ],
+        "size": [
+          14.8,
+          -0.3
+        ],
+        "mae": 4.125,
+        "worst": 8.4
+      },
+      "revised": {
+        "centre": [
+          -1.4,
+          0.85
+        ],
+        "size": [
+          5.2,
+          2.1
+        ],
+        "mae": 1.825,
+        "worst": 4.0
+      }
+    },
+    "Lower radiator": {
+      "earlier": {
+        "centre": [
+          -0.65,
+          -5.1
+        ],
+        "size": [
+          -11.5,
+          -3.4
+        ],
+        "mae": 5.425,
+        "worst": 6.8
+      },
+      "revised": {
+        "centre": [
+          -0.65,
+          -5.1
+        ],
+        "size": [
+          -11.5,
+          -3.4
+        ],
+        "mae": 5.425,
+        "worst": 6.8
+      }
+    }
+  },
+  "2": {
+    "Tail housing": {
+      "earlier": {
+        "centre": [
+          -1.65,
+          -1.65
+        ],
+        "size": [
+          -1.7,
+          -2.5
+        ],
+        "mae": 1.65,
+        "worst": 2.9
+      },
+      "revised": {
+        "centre": [
+          -1.65,
+          -1.65
+        ],
+        "size": [
+          -1.7,
+          -2.5
+        ],
+        "mae": 1.65,
+        "worst": 2.9
+      }
+    },
+    "Mirror housing": {
+      "earlier": {
+        "centre": [
+          4.25,
+          -6.6
+        ],
+        "size": [
+          15.1,
+          -5.8
+        ],
+        "mae": 7.075,
+        "worst": 11.8
+      },
+      "revised": {
+        "centre": [
+          1.0,
+          -4.9
+        ],
+        "size": [
+          15.0,
+          -5.8
+        ],
+        "mae": 6.2,
+        "worst": 8.5
+      }
+    },
+    "Display plate": {
+      "earlier": {
+        "centre": [
+          -0.35,
+          5.7
+        ],
+        "size": [
+          -3.5,
+          -2.4
+        ],
+        "mae": 3.725,
+        "worst": 6.9
+      },
+      "revised": {
+        "centre": [
+          0.4,
+          1.85
+        ],
+        "size": [
+          -0.6,
+          1.3
+        ],
+        "mae": 1.125,
+        "worst": 2.5
+      }
+    },
+    "Hatch blade": {
+      "earlier": {
+        "centre": [
+          0.5,
+          0.35
+        ],
+        "size": [
+          0.6,
+          -10.1
+        ],
+        "mae": 2.775,
+        "worst": 5.4
+      },
+      "revised": {
+        "centre": [
+          0.5,
+          0.35
+        ],
+        "size": [
+          0.6,
+          -10.1
+        ],
+        "mae": 2.775,
+        "worst": 5.4
+      }
+    }
+  },
+  "3": {
+    "Radiator": {
+      "earlier": {
+        "centre": [
+          -7.25,
+          3.1
+        ],
+        "size": [
+          12.1,
+          -8.4
+        ],
+        "mae": 5.725,
+        "worst": 13.3
+      },
+      "revised": {
+        "centre": [
+          -8.3,
+          3.1
+        ],
+        "size": [
+          9.6,
+          -8.6
+        ],
+        "mae": 6.3,
+        "worst": 13.1
+      }
+    },
+    "Clear shell": {
+      "earlier": {
+        "centre": [
+          -5.75,
+          0.2
+        ],
+        "size": [
+          -5.7,
+          -0.6
+        ],
+        "mae": 3.025,
+        "worst": 8.6
+      },
+      "revised": {
+        "centre": [
+          -5.75,
+          0.2
+        ],
+        "size": [
+          -5.7,
+          -0.6
+        ],
+        "mae": 3.025,
+        "worst": 8.6
+      }
+    },
+    "Mirror housing": {
+      "earlier": {
+        "centre": [
+          -2.8,
+          -5.95
+        ],
+        "size": [
+          -0.8,
+          -5.5
+        ],
+        "mae": 4.375,
+        "worst": 8.7
+      },
+      "revised": {
+        "centre": [
+          -4.8,
+          -4.25
+        ],
+        "size": [
+          -1.0,
+          -5.5
+        ],
+        "mae": 4.525,
+        "worst": 7.0
+      }
+    },
+    "Display plate": {
+      "earlier": {
+        "centre": [
+          -3.4,
+          -4.1
+        ],
+        "size": [
+          13.4,
+          -14.8
+        ],
+        "mae": 7.05,
+        "worst": 11.5
+      },
+      "revised": {
+        "centre": [
+          -3.9,
+          -4.05
+        ],
+        "size": [
+          0.4,
+          -11.5
+        ],
+        "mae": 4.825,
+        "worst": 9.8
+      }
+    },
+    "Lower radiator": {
+      "earlier": {
+        "centre": [
+          -5.55,
+          -0.15
+        ],
+        "size": [
+          -15.7,
+          -11.3
+        ],
+        "mae": 6.75,
+        "worst": 13.4
+      },
+      "revised": {
+        "centre": [
+          -5.55,
+          -0.15
+        ],
+        "size": [
+          -15.7,
+          -11.3
+        ],
+        "mae": 6.75,
+        "worst": 13.4
+      }
+    }
+  },
+  "4": {
+    "Tail housing": {
+      "earlier": {
+        "centre": [
+          2.95,
+          1.3
+        ],
+        "size": [
+          1.1,
+          -4.6
+        ],
+        "mae": 2.625,
+        "worst": 3.6
+      },
+      "revised": {
+        "centre": [
+          2.95,
+          1.3
+        ],
+        "size": [
+          1.1,
+          -4.6
+        ],
+        "mae": 2.625,
+        "worst": 3.6
+      }
+    },
+    "Mirror housing": {
+      "earlier": {
+        "centre": [
+          13.1,
+          3.7
+        ],
+        "size": [
+          16.0,
+          -3.2
+        ],
+        "mae": 8.4,
+        "worst": 21.1
+      },
+      "revised": {
+        "centre": [
+          9.7,
+          5.3
+        ],
+        "size": [
+          15.8,
+          -3.2
+        ],
+        "mae": 7.5,
+        "worst": 17.6
+      }
+    },
+    "Display plate": {
+      "earlier": {
+        "centre": [
+          15.7,
+          -3.25
+        ],
+        "size": [
+          -11.6,
+          6.9
+        ],
+        "mae": 9.575,
+        "worst": 21.5
+      },
+      "revised": {
+        "centre": [
+          16.65,
+          -7.05
+        ],
+        "size": [
+          -9.5,
+          10.9
+        ],
+        "mae": 11.85,
+        "worst": 21.4
+      }
+    }
+  },
+  "5": {
+    "Radiator": {
+      "earlier": {
+        "centre": [
+          -12.6,
+          8.9
+        ],
+        "size": [
+          -7.6,
+          -2.6
+        ],
+        "mae": 10.75,
+        "worst": 16.4
+      },
+      "revised": {
+        "centre": [
+          -13.6,
+          8.85
+        ],
+        "size": [
+          -10.0,
+          -2.9
+        ],
+        "mae": 11.225,
+        "worst": 18.6
+      }
+    },
+    "Clear shell": {
+      "earlier": {
+        "centre": [
+          -17.55,
+          9.8
+        ],
+        "size": [
+          -2.3,
+          -1.8
+        ],
+        "mae": 13.675,
+        "worst": 18.7
+      },
+      "revised": {
+        "centre": [
+          -17.55,
+          9.8
+        ],
+        "size": [
+          -2.3,
+          -1.8
+        ],
+        "mae": 13.675,
+        "worst": 18.7
+      }
+    },
+    "Mirror housing": {
+      "earlier": {
+        "centre": [
+          -0.15,
+          -3.3
+        ],
+        "size": [
+          2.5,
+          -5.2
+        ],
+        "mae": 2.275,
+        "worst": 5.9
+      },
+      "revised": {
+        "centre": [
+          -2.3,
+          -1.6
+        ],
+        "size": [
+          2.2,
+          -5.4
+        ],
+        "mae": 2.5,
+        "worst": 4.3
+      }
+    },
+    "Display plate": {
+      "earlier": {
+        "centre": [
+          -11.65,
+          5.6
+        ],
+        "size": [
+          1.9,
+          1.6
+        ],
+        "mae": 8.625,
+        "worst": 12.6
+      },
+      "revised": {
+        "centre": [
+          -12.1,
+          5.7
+        ],
+        "size": [
+          -11.0,
+          4.8
+        ],
+        "mae": 8.9,
+        "worst": 17.6
+      }
+    },
+    "Lower radiator": {
+      "earlier": {
+        "centre": [
+          -12.25,
+          7.95
+        ],
+        "size": [
+          -31.1,
+          -7.7
+        ],
+        "mae": 11.75,
+        "worst": 27.8
+      },
+      "revised": {
+        "centre": [
+          -12.25,
+          7.95
+        ],
+        "size": [
+          -31.1,
+          -7.7
+        ],
+        "mae": 11.75,
+        "worst": 27.8
+      }
+    }
+  },
+  "6": {
+    "Tail housing": {
+      "earlier": {
+        "centre": [
+          -10.1,
+          -15.05
+        ],
+        "size": [
+          1.0,
+          -14.9
+        ],
+        "mae": 12.575,
+        "worst": 22.5
+      },
+      "revised": {
+        "centre": [
+          -10.1,
+          -15.05
+        ],
+        "size": [
+          1.0,
+          -14.9
+        ],
+        "mae": 12.575,
+        "worst": 22.5
+      }
+    },
+    "Mirror housing": {
+      "earlier": {
+        "centre": [
+          -0.55,
+          7.4
+        ],
+        "size": [
+          13.9,
+          -6.2
+        ],
+        "mae": 7.175,
+        "worst": 10.5
+      },
+      "revised": {
+        "centre": [
+          -3.55,
+          8.85
+        ],
+        "size": [
+          13.7,
+          -6.1
+        ],
+        "mae": 7.85,
+        "worst": 11.9
+      }
+    },
+    "Display plate": {
+      "earlier": {
+        "centre": [
+          8.85,
+          -12.6
+        ],
+        "size": [
+          -26.1,
+          -0.2
+        ],
+        "mae": 12.825,
+        "worst": 21.9
+      },
+      "revised": {
+        "centre": [
+          10.0,
+          -16.55
+        ],
+        "size": [
+          -18.2,
+          3.3
+        ],
+        "mae": 13.275,
+        "worst": 19.1
+      }
+    },
+    "Hatch blade": {
+      "earlier": {
+        "centre": [
+          7.15,
+          -6.5
+        ],
+        "size": [
+          -16.7,
+          -7.8
+        ],
+        "mae": 7.425,
+        "worst": 15.5
+      },
+      "revised": {
+        "centre": [
+          7.15,
+          -6.5
+        ],
+        "size": [
+          -16.7,
+          -7.8
+        ],
+        "mae": 7.425,
+        "worst": 15.5
+      }
+    }
+  }
+}

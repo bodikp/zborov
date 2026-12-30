@@ -19,6 +19,11 @@ t[12:16] += delta[4:]
 from compact import setup, revise, relief_with_lamps, screen_blades
 
 setup(t)
+if "--dealer" in sys.argv:
+    import dealer, json
+
+    q = np.array(json.loads((folder.parent / "dealer.json").read_text()))
+    dealer.prepare(t, q)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for i, (x, z) in enumerate(panels.handles):
     panels.handles[i] = (x + t[i], z + t[i + 6])
@@ -105,6 +110,8 @@ from structure import bracket
 for key in [panels.hatch, panels.bonnet]:
     bracket(cars["fabia"], master_tree, pivot(key, cars["fabia"]))
 trim.box("Plate backing", "seals", (1.977, 0, 0.488 + delta[1]), (0.035, 0.526, 0.116), 0.008)
+if "--dealer" in sys.argv:
+    dealer.transfer(o, q, delta)
 for part in bpy.context.scene.objects:
     part.select_set(not part.hide_render)
 bpy.context.view_layer.objects.active = o

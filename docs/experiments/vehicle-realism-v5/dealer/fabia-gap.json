@@ -1,0 +1,44 @@
+{
+ "fabia": [
+  {
+   "x": 1.18,
+   "z": 0.718,
+   "lock": 30,
+   "at": 9,
+   "part": "seals",
+   "courseLimit": 17,
+   "courseGapMm": 22.37,
+   "radialGapMm": 22.37
+  },
+  {
+   "x": 1.18,
+   "z": -0.718,
+   "lock": 30,
+   "at": -9,
+   "part": "seals",
+   "courseLimit": 17,
+   "courseGapMm": 22.37,
+   "radialGapMm": 22.37
+  },
+  {
+   "x": -1.28,
+   "z": 0.713,
+   "lock": 0,
+   "at": 0,
+   "part": "upholstery",
+   "courseLimit": 0,
+   "courseGapMm": 44.5,
+   "radialGapMm": 44.5
+  },
+  {
+   "x": -1.28,
+   "z": -0.713,
+   "lock": 0,
+   "at": 0,
+   "part": "upholstery",
+   "courseLimit": 0,
+   "courseGapMm": 44.5,
+   "radialGapMm": 44.5
+  }
+ ]
+}

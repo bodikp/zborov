@@ -93,3 +93,9 @@ python tools/vehicle-v5/detail_review.py /tmp/winter-old /tmp/winter
 ```
 
 The mirror solver prints the unrounded estimate and projections for the frozen construction parameters. Check exported contact pairs again after changing those parameters. contours.split refines an edge with a sign change. It cannot discover a complete narrow feature inside one face. The rear door divider uses two sequential cuts to preserve both edges.
+
+### Fabia showroom fittings
+
+Run `bash tools/vehicle-v5/dealer.sh /tmp/vehicle-v5 /tmp/dealer` with a standard V5 build and a fresh destination. Training uses only the first two frozen poses. The script copies optional fabia1.jpg through fabia6.jpg for local photo comparisons. It saves the editable Blender model at fabia/review.blend. The standard generator remains unchanged unless --dealer is supplied to fabia.py. Keep experimental and fleet output directories separate.
+
+dealer_fit.py estimates local displacements on the baseline landmarks. The actual mesh rebuild adds curvature, cuts, rotation and bevels. Use fabia-errors.json for the same Blender landmark convention as checkpoint 5 and plate-check.json for a second calculation with the outward-facing GLB plate corners. The solver predictions in stdout are not acceptance scores. The two right-side rear renders use the opposite lateral sign to show the fuel lid. Symmetric landmark coordinates still use the original near-flank convention.
