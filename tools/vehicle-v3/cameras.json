@@ -1,0 +1,164 @@
+{
+  "fabia-aft": {
+    "width": 560,
+    "height": 360,
+    "frame": "asset",
+    "status": "inspection",
+    "environmentYaw": 100,
+    "exposure": 1.15,
+    "pose": [
+      -6.56,
+      1.63896,
+      8.033683002406637e-16,
+      90,
+      -7.45,
+      29.538397060583275,
+      0,
+      0
+    ]
+  },
+  "fabia-nose": {
+    "width": 560,
+    "height": 360,
+    "frame": "asset",
+    "status": "inspection",
+    "environmentYaw": 100,
+    "exposure": 1.15,
+    "pose": [
+      6.56,
+      1.63896,
+      0.0,
+      -90,
+      -7.45,
+      29.538397060583275,
+      0,
+      0
+    ]
+  },
+  "fabia-angle": {
+    "width": 560,
+    "height": 360,
+    "frame": "asset",
+    "status": "inspection",
+    "environmentYaw": 100,
+    "exposure": 1.15,
+    "pose": [
+      5.23904894591024,
+      1.63896,
+      3.9479065518774363,
+      -53,
+      -7.45,
+      29.538397060583275,
+      0,
+      0
+    ]
+  },
+  "fabia-back": {
+    "width": 560,
+    "height": 360,
+    "frame": "asset",
+    "status": "inspection",
+    "environmentYaw": 100,
+    "exposure": 1.15,
+    "pose": [
+      -5.373637410535786,
+      1.63896,
+      3.762661422462861,
+      55,
+      -7.45,
+      29.538397060583275,
+      0,
+      0
+    ]
+  },
+  "fabia-side": {
+    "width": 560,
+    "height": 360,
+    "frame": "asset",
+    "status": "inspection",
+    "environmentYaw": 100,
+    "exposure": 1.15,
+    "pose": [
+      0,
+      0.8388800000000001,
+      6.56,
+      0,
+      -0.67,
+      25,
+      0,
+      0
+    ]
+  },
+  "fabia-high": {
+    "frame": "asset",
+    "status": "inspection",
+    "width": 640,
+    "height": 400,
+    "pose": [
+      2.8009595598476227,
+      3.577244125122771,
+      6.006677160160634,
+      -25,
+      -23,
+      24.75410699581702,
+      0,
+      0
+    ],
+    "environmentYaw": 100,
+    "exposure": 1.15
+  },
+  "fabia-low": {
+    "frame": "asset",
+    "status": "inspection",
+    "width": 640,
+    "height": 400,
+    "pose": [
+      -5.91097993839562,
+      1.766026326912471,
+      3.987006311332569,
+      56,
+      -8,
+      24.75410699581702,
+      0,
+      0
+    ],
+    "environmentYaw": 100,
+    "exposure": 1.15
+  },
+  "fabia1": {
+    "frame": "asset",
+    "status": "fitted",
+    "width": 480,
+    "height": 307,
+    "pose": [
+      4.068559344486559,
+      1.6899380205787988,
+      -3.1010286668514846,
+      -130.17830518414172,
+      -12.826440336453151,
+      25.131353663782974,
+      0.0,
+      -1.0474245272119354
+    ],
+    "exposure": 1.15,
+    "environmentYaw": 100
+  },
+  "fabia2": {
+    "frame": "asset",
+    "status": "fitted",
+    "width": 480,
+    "height": 319,
+    "pose": [
+      -3.524413015376384,
+      1.3921579063639142,
+      2.490173096912778,
+      49.47392932931948,
+      -12.022032902143033,
+      31.171657015080132,
+      0.0,
+      -0.7046744091429491
+    ],
+    "exposure": 1.15,
+    "environmentYaw": 100
+  }
+}
