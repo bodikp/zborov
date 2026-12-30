@@ -53,3 +53,17 @@ vehicle.drive(0);
 Run `python tools/vehicle-v3/validation.py` for the [2009 front](https://commons.wikimedia.org/wiki/File:Skoda_Fabia_II_20090426_front.JPG) and [rear](https://commons.wikimedia.org/wiki/File:Skoda_Fabia_II_20090426_rear.JPG) cameras. Mirror only the front photo horizontally. Both use the whole frame at 920 px wide. Render alloy.glb with validation.json, cameras test1 and test2 and --paint 989690. The different trim has fog lights and a projector lens. Do not score those as equivalent parts. Wheel centres, rim bounds and estimated glass corners inform the camera fit. The second pair became development references after the first inspection.
 
 To repeat the colour check, use the shared tools/render-vehicle-match.py with fitted.json, six samples, the urban_street_01 HDRI from Poly Haven, --cutout and Intel OIDN 2.3.3. Render the previous V2 E23 fabia-finish.glb twice as v21.png and v22.png and the new car.glb and alloy.glb as photo1.png and photo2.png. Use --paint f7d569 on both rear renders. Supply the original photos resized to 480 × 307 and 480 × 319 as fabia1.jpg and fabia2.jpg in a separate directory. Run `python tools/vehicle-v3/compare.py RENDER_DIR PHOTO_DIR` with Pillow and NumPy installed. Error images ending in -0 refer to E23 and -1 to V3. RGB channel errors are absolute, averaged in encoded image values. No registration or exposure adjustment is made in this step. The common render coverage mask excludes unmatched outlines, but it cannot reject every background pixel inside both renders. Use a separate visual check for shape.
+
+## Paired render
+
+Use the two current GLBs together for a parked inspection. The script reads these specific untextured GLBs, applies rigid transforms and writes a temporary scene and camera. Load the single vehicles individually for driving.
+
+```sh
+python tools/vehicle-v3/pair.py "$d"
+blender -b -t 4 --python-exit-code 1 -P tools/render-vehicle-match.py -- \
+  "$d/pair.glb" "$d/pair.json" "$d/pair.png" --camera pair --inspection \
+  --samples 20 --light "$HDR_DIR/tiergarten.hdr" \
+  --asphalt assets/lighting/asphalt-02.jpg --oidn "$OIDN"
+```
+
+Set HDR_DIR to the directory with the [Tiergarten](https://polyhaven.com/a/tiergarten) lighting environment and OIDN to the oidnDenoise executable. The colour comparisons use [Urban Street 01](https://polyhaven.com/a/urban_street_01). Both environments are CC0.
