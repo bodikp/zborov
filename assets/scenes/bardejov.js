@@ -301,7 +301,7 @@ function verge(batch,t){
   cabinet.box('enamel',0x606962,0,.86,.213,.018,.84,.01);
   cabinet.box('metal',0x444d46,.055,.86,.221,.036,.092,.02);
   const west=[-1.5,376],east=[19.35,413.5],mid=mix(west,east,.5),height=9.6;
-  utilityLine(batch,[[22.5,348],[21.8,374],east,[16,444],[13,480]],ground,height);
+  utilityLine(batch,[[22.5,348],[21.8,374],east,[15.5,450],[13,480]],ground,height);
   const span=t.at(mid[0],0,mid[1],-Math.atan2(east[1]-west[1],east[0]-west[0]));
   const length=hypot(...sub(east,west));
   span.pipe('masonryBase',0x98968c,[-length/2,0,0],[-length/2,height,0],.15,10,.095);
@@ -404,7 +404,7 @@ function streets(batch){
   strip(bays,2.2,parkingHeight,'asphalt',0x74716e);
   for(let i=1;i<bays.length;i++)walks.push(segment(bays[i-1],bays[i],1.1,'parking'));
   // Setts along the outer lip. Leave flush gaps at the perpendicular bays.
-  for(const [from,to] of [[352,378.35],[381.65,397.35],[403.65,434.35],[440.65,474.95],[481.25,499]]){
+  for(const [from,to] of [[352,378.35],[381.65,397.35],[403.65,433.35],[448.45,474.95],[481.25,499]]){
     const curb=[];
     for(let i=1;i<bays.length;i++){
       const a=bays[i-1],b=bays[i];
@@ -438,10 +438,29 @@ function streets(batch){
   // Breaks between tree crowns on the east verge in MP-167.
   // These are paved parking pockets, not inferred vehicle entrances.
   batch.part('Nálepku parking');
-  for(const [x,z] of [[20,380],[18.9,399],[18.6,402],[16.7,436],[16.5,439],[12.65,476.6],[12.48,479.6]]){
+  for(const [x,z] of [[20,380],[18.9,399],[18.6,402],[12.65,476.6],[12.48,479.6]]){
     const line=[[x-5,z-.34],[x+2.4,z+.16]];
     strip(line,2.87,.063,'gravel',0xb1aba0);
     walks.push(segment(...line,1.44,'parking'));
+  }
+  // MP-167 3-8 shows one continuous hard surface south of No. 24.
+  // Follow the kerb on one side and the narrowing pavement on the other.
+  // The transverse seams are visible, but the bay markings are uncertain.
+  const bayEdge=z=>{
+    const [[x,a],[u,b]]=nalepku.slice(-2);
+    const kerb=x+(u-x)*(z-a)/(b-a)+5.46;
+    const i=eastWalk.findIndex(p=>p[1]>=z);
+    const [p,q]=eastWalk[i-1],[r,s]=eastWalk[i];
+    const walk=p+(r-p)*(z-q)/(s-q)-.94;
+    return [[kerb,.063,z],[walk,.063,z]];
+  };
+  const joints=[433.35,436.35,439.4,442.4,445.4,448.45];
+  for(let i=1;i<joints.length;i++){
+    const a=joints[i-1],b=joints[i];
+    const [l,r]=bayEdge(a),[u,v]=bayEdge(b);
+    t.quad('court',i===1?0x969696:0xb6ac96,l,r,v,u);
+    const centre=([x,,z],[p])=>[(x+p)/2,z];
+    walks.push(segment(centre(l,r),centre(u,v),max(r[0]-l[0],v[0]-u[0])/2,'parking'));
   }
   // MP-167 3-8. Keep the shared forecourt of 1528/31 and 1528/32
   // separate from both public footways and the road at the dogleg.
@@ -574,7 +593,7 @@ function streets(batch){
 
 function gardens(batch,detail,lanes,walks,entries){
   const walls=plots.flatMap(l=>l.ring.map((a,i)=>segment(a,l.ring[(i+1)%l.ring.length],.06,l.id)));
-  const network={batch,pavedHeight:grade,walls,lots:survey.lots.filter(l=>!fits[l.id])};
+  const network={batch,identifyFronts:true,pavedHeight:grade,walls,lots:survey.lots.filter(l=>!fits[l.id])};
   const pavements=walks.filter(l=>['eastWalk','1271163190','1271163191','1271163192'].includes(l.id));
   const fronts=residentialFronts({...network,roads:pavements});
   const yard=residentialFronts({...network,roads:walks.filter(l=>l.id==='yard')});

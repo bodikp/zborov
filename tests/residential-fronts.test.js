@@ -12,6 +12,28 @@ const plot=streetPlot(['one',-6.5,11.65,11.5,11.65,1,'wire','hedge',-2.5],
 const lane=segment([-30,15],[30,15],2,'street');
 const network=options=>residentialFronts({batch:construction(),pavedHeight:height,roads:[lane],...options});
 
+test('inferred paths and garden boundaries retain their owner without changing the geometry',()=>{
+  function build(identifyFronts){
+    const batch=construction(),fronts=network({batch,identifyFronts});
+    batch.part('previous');
+    fronts.opening({id:'one'},door,false);
+    fronts.assemble();
+    const meshes=[];
+    batch.finish({add:mesh=>meshes.push(mesh)});
+    return meshes.map(({geometry})=>geometry);
+  }
+  const before=build(false),after=build(true);
+  assert.equal(before.length,after.length);
+  const parts=geometries=>new Set(geometries.flatMap(g=>g.userData.parts.map(p=>p.id)));
+  assert.deepEqual(parts(before),new Set(['previous']));
+  assert.deepEqual(parts(after),new Set(['one.path','one.garden']));
+  for(const [i,g] of after.entries()){
+    assert.deepEqual(g.index.array,before[i].index.array);
+    for(const name of Object.keys(g.attributes))
+      assert.deepEqual(g.attributes[name].array,before[i].attributes[name].array);
+  }
+});
+
 test('the same street facing a house can be inferred or constrained to an actual gate',()=>{
   const free=network({});
   free.opening({id:'one'},door,false);

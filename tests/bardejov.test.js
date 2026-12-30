@@ -263,6 +263,19 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     assert.ok(tread(4.2)>tread(6.5)+1,'stair should climb north');
     // The lane is banked relative to the parked vehicles' local axes.
     // Check all twelve tyre heights and ray-check the strip under each car.
+    // No turf seam across the parking apron, kerb in the opening
+    // or utility pole in a bay. The adjoining pavement stays distinct.
+    const nearGround=(x,z)=>new Raycaster(new Vector3(x,grade(x,z)+1,z),new Vector3(0,-1,0),0,1.1)
+      .intersectObject(model.group)[0];
+    for(const z of [434,437,439,441,444,447]){
+      for(const x of [13,15,16,17.5]){
+        const hit=nearGround(x,z);
+        assert.equal(partAt(hit),'Nálepku parking',[x,z].join(','));
+        assert.match(hit.object.name,/court$/);
+      }
+      const x=z<438?19.9+.17*(438-z):19.9-2.8*(z-438)/22;
+      assert.equal(partAt(nearGround(x,z)),'Nálepku east pavement');
+    }
     const parked=model.parts['Kpt. Nálepku · parking'].children;
     assert.deepEqual(parked.map(c=>c.userData.assetId),['object.vehicle.fabia','object.vehicle.t5']);
     const road=model.group.children.filter(m=>m.isMesh&&m.name.endsWith(' · asphalt'));
@@ -342,6 +355,12 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       assert.ok(distance(door,ring[edge],ring[(edge+1)%ring.length])<.01,no);
       assert.ok(normal[0]*at[0]<0,no+' faces away from the street');
       assert.ok(line.length>=2&&line.flat().every(Number.isFinite),no);
+      // A short apron may meet the higher public pavement before
+      // its midpoint. The paving below must still identify this plot.
+      const [x,z]=mix(line[0],line[1],.5);
+      const hits=new Raycaster(new Vector3(x,grade(x,z)+.7,z),new Vector3(0,-1,0),0,1)
+        .intersectObject(model.group);
+      assert.ok(hits.some(hit=>partAt(hit)===id+'.path'),no+' lost path identity');
       const walk=at[0]>0?east:west;
       const radius=at[0]>0?.98:.9;
       assert.ok(walk.slice(1).some((b,i)=>distance(line.at(-1),walk[i],b)<=radius+.01),no+' misses pavement');

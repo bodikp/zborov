@@ -15,7 +15,7 @@ const none=()=>false
 // of any observed apron or low vegetation. Take private paths into a walker
 // only when its town supplies a walking surface callback.
 export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fences=[],lots=[],
-  at=identity,grid=identity,pavedHeight,surveySurface=pavedHeight,surveyIntrusion=()=>0,
+  at=identity,grid=identity,identifyFronts=false,pavedHeight,surveySurface=pavedHeight,surveyIntrusion=()=>0,
   driveEnds={},beds={},bedSource='survey',onCourt=none,obstructs=none,top=()=>{},recordPaving}){
  const paths=[],access=[],borders=[],walls=outlines.slice()
  const point=([x,,z])=>grid(x,z)
@@ -434,11 +434,16 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
    publicWays?.()
    for(const e of [...access].sort((a,b)=>b.w-a.w)){
      if(!e.line)continue
-     if(e.gate)batch.part(e.id+(e.drive?'.drive':'.path'))
+     // Assembly order differs from the order of the buildings. Select
+     // the owner again when writing triangles into the shared batch.
+     if(e.gate||identifyFronts)batch.part(e.id+(e.drive?'.drive':'.path'))
      pave(e)
    }
    finish()
-   for(const e of access)if(!e.gate)garden(e)
+   for(const e of access)if(!e.gate){
+     if(identifyFronts)batch.part(e.id+'.garden')
+     garden(e)
+   }
    occupied=undefined
  }
  function shadeGround(shade){

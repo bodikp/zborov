@@ -71,3 +71,7 @@ Reuse the [street surfaces and crossing markings](../../../../assets/scenes/bard
 ## Upper terrace entrance
 
 The terrace and southern lane use the [granite setts](../../../../assets/materials/civic.js) shared with Košice and Prešov. The pale strip uses the common flagstone finish. Check the sign orientation, removable posts and bin against a later summer street view. The 2023 photo leaves the back of the sign unseen. The position of the poles alone cannot establish a through route.
+
+## Residential paths and parking south of No. 24
+
+[MP-167](../../../../places/sk/localities/bardejov/README.md#parking-south-of-no-24) supports a continuous apron reaching the pavement. The shared court blocks approximate its surface. Check its joints, permit markings and pole location from street level. Reuse the [residential frontage assembly](../../../../assets/scenes/residential.js) for individual paths and boundary returns. Their picking IDs identify the associated model property. Coverage of the actual gates, pipes, paving and hedge ends still needs dated views from both sides.
