@@ -1,0 +1,88 @@
+"""Discrete intersection audit of exported GLB parts in the runtime's frame."""
+
+import sys, json
+from pathlib import Path
+from collections import defaultdict, Counter
+import numpy as np
+from mathutils.bvhtree import BVHTree
+from mathutils import Matrix
+
+
+def audit(path):
+    b = path.read_bytes()
+    end = 20 + int.from_bytes(b[12:16], "little")
+    data = json.loads(b[20:end])
+
+    def get(j):
+        d = data["accessors"][j]
+        v = data["bufferViews"][d["bufferView"]]
+        n = 3 if d["type"] == "VEC3" else 1
+        assert "byteStride" not in v
+        return np.frombuffer(
+            b,
+            dtype={5126: "f", 5123: "H", 5125: "I"}[d["componentType"]],
+            offset=end + 8 + v.get("byteOffset", 0) + d.get("byteOffset", 0),
+            count=n * d["count"],
+        ).reshape(-1, n)
+
+    parts = defaultdict(list)
+    for node in data["nodes"]:
+        if "mesh" not in node:
+            continue
+        assert not {"translation", "matrix", "rotation", "scale"}.intersection(node)
+        key = node.get("extras", {}).get("joint", "")
+        if key.startswith("wheel:"):
+            key = ""
+        for p in data["meshes"][node["mesh"]]["primitives"]:
+            vs = get(p["attributes"]["POSITION"])
+            fs = get(p["indices"]).reshape(-1, 3)
+            parts[key].append((node["name"].split(".")[0], vs, fs))
+
+    def combine(groups, t=0):
+        V = []
+        F = []
+        names = []
+        n = 0
+        for key in groups:
+            for obj, vs, fs in parts[key]:
+                if key and t:
+                    name, axis, theta, *pos = key.split(":")
+                    pivot = np.array(pos[:3], float)
+                    rot = np.array(Matrix.Rotation(t * float(theta), 3, axis.upper()))
+                    vs = (vs - pivot) @ rot.T + pivot
+                V.append(vs)
+                F.append(fs.astype(int) + n)
+                n += len(vs)
+                names.extend([obj] * len(fs))
+        return (
+            BVHTree.FromPolygons(np.vstack(V).tolist(), np.vstack(F).tolist(), all_triangles=True),
+            names,
+        )
+
+    report = {}
+    groups = defaultdict(list)
+    for key in parts:
+        if key:
+            groups[key.split(":")[0]].append(key)
+    for label, joints in groups.items():
+        if label == "Wipers":
+            continue
+        still, n = combine(set(parts) - set(joints))
+        steps = {}
+        for t in [0.05, 0.25, 0.5, 0.75, 1]:
+            obj, m = combine(joints, t)
+            counts = Counter(m[i] + " / " + n[j] for i, j in obj.overlap(still))
+            steps[t] = dict(counts.most_common())
+        report[label] = steps
+        print(
+            path.stem,
+            label,
+            [sum(q.values()) for q in steps.values()],
+            sum([Counter(q) for q in steps.values()], Counter()).most_common(4),
+            flush=True,
+        )
+    path.with_suffix(".motion.json").write_text(json.dumps(report, indent=1))
+
+
+for p in sys.argv[sys.argv.index("--") + 1 :]:
+    audit(Path(p))

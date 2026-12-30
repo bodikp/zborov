@@ -46,4 +46,4 @@ def build():
     bpy.context.view_layer.update()
     bpy.ops.wm.save_as_mainfile(filepath=str(folder/'review.blend'))
     bpy.ops.export_scene.gltf(filepath=str(folder/'review.glb'),use_selection=True,export_apply=True,export_extras=True)
-build()
+if __name__=="__main__":build()

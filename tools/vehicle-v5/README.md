@@ -1,0 +1,18 @@
+# Vehicle geometry transfer experiment
+
+Run from the repository root with Blender 4.3.2, Python 3.12, SciPy, NumPy, Pillow, g++, Node and the repository Three.js dependencies. Use a fresh output folder.
+
+```sh
+bash tools/vehicle-v5/reproduce.sh /tmp/vehicle-v5
+```
+
+The generator runs offline. For side-by-side comparisons, place the optional 920 px reference JPEGs in the output folder as golf1.jpg, golf2.jpg and so on. See the [evidence and working log](../../docs/experiments/vehicle-realism-v5/). The local filename octavia refers only to the 1Z in this experiment. Use octavia2 in the scene adapter. Never replace the fleet's Octavia III Combi.
+
+1. The V4 build provides the Fabia starting points and constraints. An existing v4/revision.npz and v4/controls.npy in the output folder allow a cached rebuild.
+2. fit.py reads manually selected landmarks, calibrates cameras and shares handle positions and plate constraints across views. The first two views are training views. The remaining photos are reserved for evaluation. See the work log for changes made after evaluation.
+3. surface.py creates a mirrored connected cage with subdivision and four live arch cutters. assembly.py splits the evaluated skin into leaves, glazing and reveals. details.py back-projects optical curves onto the cage. The Fabia keeps its more detailed V4 source in fabia.py. Rebuild after changing the master to regenerate the panel edges.
+4. Open fabia/review.blend or the other three named Blender files. The scene exports end in -finish.glb for compatibility with the existing clearance tool. This suffix does not indicate approval.
+5. review.py uses raster.cpp for a CPU depth buffer of the actual exported triangles, untextured normals, diagnostic part labels and reflection stripes. It writes 12-angle sheets, fitted and test views, and projected distances in pixels. In the vector plots, orange rings are observed points and cyan dots come from the model.
+6. check.mjs exercises the batch loader, joints, lamps and course. clearance.mjs sweeps the wheel envelopes. motion.py separately reports triangle intersections of each moving group against the rest of the parked vehicle at five fractions of travel. Wipers deform on the screen and only receive a rig test. The discrete report does not certify continuous or simultaneous motion.
+
+A successful run means that the experiment executed. Read the scores, collision reports, and images before selecting any model.

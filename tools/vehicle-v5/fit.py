@@ -1,0 +1,327 @@
+"""Manually observed pixels at half scale. Never adjust model from test rows."""
+
+import json, sys
+from pathlib import Path
+import numpy as np
+from scipy.optimize import least_squares
+from specs import cars
+
+sys.path.append(str(Path(__file__).resolve().parent.parent / "vehicle-v4"))
+from evidence import camera, project, poses, cams, H, observations
+
+# near & far wheels (front then back), top & bottom corners of windscreen or backlight,
+# front & rear handles, near lamp (inner top, outer top, inner base, outer base), plate centre
+data = {
+    "golf": [
+        (
+            615,
+            1,
+            [(278, 233, 199, 267), (430, 159, 135, 182)],
+            [(323, 54), (208, 53), (285, 115), (130, 105)],
+            [(377, 124), (421, 107), (145, 185), (224, 165), (135, 206), (211, 197), (73, 219)],
+        ),
+        (
+            615,
+            -1,
+            [(425, 165, 143, 188), (269, 237, 201, 272)],
+            [(212, 55), (81, 48), (207, 114), (36, 96)],
+            [(368, 126), (302, 134), (143, 131), (227, 126), (134, 155), (235, 156), (76, 201)],
+        ),
+        (
+            484,
+            -1,
+            [(429, 181, 155, 208), (251, 187, 154, 219)],
+            [(197, 30), (65, 33), (199, 73), (29, 76)],
+            [(344, 108), (277, 102), (144, 89), (211, 83), (142, 106), (222, 108), (85, 154)],
+        ),
+    ],
+    "octavia": [
+        (
+            555,
+            1,
+            [(257, 218, 185, 251), (419, 154, 129, 178)],
+            [(297, 50), (178, 55), (262, 112), (122, 104)],
+            [(352, 113), (405, 96), (137, 165), (196, 167), (117, 191), (206, 183), (60, 208)],
+        ),
+        (
+            530,
+            -1,
+            [(428, 172, 149, 196), (259, 211, 179, 241)],
+            [(238, 55), (122, 51), (180, 99), (62, 85)],
+            [(358, 126), (284, 127), (146, 106), (177, 118), (129, 151), (181, 154), (73, 127)],
+        ),
+        (
+            690,
+            1,
+            [(281, 254, 214, 294), (431, 136, 109, 161)],
+            [(346, 38), (225, 31), (299, 120), (152, 89)],
+            [(391, 110), (431, 84), (122, 205), (205, 216), (99, 237), (218, 235), (42, 240)],
+        ),
+        (
+            690,
+            -1,
+            [(432, 143, 123, 164), (316, 248, 207, 288)],
+            [(280, 58), (149, 49), (212, 131), (67, 105)],
+            [(399, 92), (344, 139), (155, 156), (207, 176), (138, 225), (217, 227), (67, 181)],
+        ),
+    ],
+    "kodiaq": [
+        (
+            516,
+            1,
+            [(246, 198, 162, 235), (413, 169, 141, 197)],
+            [(299, 36), (169, 30), (272, 91), (121, 77)],
+            [(341, 109), (401, 102), (151, 121), (220, 115), (141, 139), (207, 130), (71, 162)],
+        ),
+        (
+            519,
+            -1,
+            [(420, 166, 137, 192), (261, 200, 164, 235)],
+            [(185, 38), (74, 34), (169, 81), (36, 78)],
+            [(356, 109), (289, 109), (130, 106), (222, 99), (157, 118), (214, 125), (81, 118)],
+        ),
+    ],
+}
+
+
+def solve(c, row):
+    h, s, w, g, _ = row
+    X = np.array([[c.A, c.T + 0.08, c.R], [c.D, c.U + 0.08, c.R]])
+    G = np.array([(x, k * y, z) for x, y, z in (c.front if s > 0 else c.back) for k in [1, -1]])
+    p0 = np.array([5 * s, 1.5, -4 * s, -129 if s > 0 else 51, -7, 23, 0, 0])
+    # 35 mm equivalent from EXIF. Panasonic 4:3 frames use diagonal equivalence.
+    if h == 690:
+        p0[5] = np.degrees(2 * np.arctan(690 * 43.267 / (2 * 1150 * 28)))
+    if h == 484:
+        p0[5] = np.degrees(2 * np.arctan(484 * 43.267 / (2 * 1150 * 158)))
+    t = np.linspace(0, 2 * np.pi, 128)
+    ring = np.stack([np.cos(t), 0 * t, np.sin(t)], 1) * c.rim
+
+    def loss(p):
+        P = camera(p, h, s < 0)
+        rim = project(P, X[:, None, :] + ring)[:, :, 1]
+        return np.r_[
+            (p - p0)
+            / [
+                4,
+                1,
+                4,
+                22,
+                14,
+                (0.6 if h in (484, 690) else 20),
+                (0.002 if h == 690 else 0.035),
+                2.5,
+            ],
+            ((project(P, X) - np.array(w)[:, :2] * 2) / 3).ravel(),
+            ((np.c_[rim.min(1), rim.max(1)] - np.array(w)[:, 2:] * 2) / 6).ravel(),
+            ((project(P, G) - np.array(g) * 2) / 13).ravel(),
+        ]
+
+    p = least_squares(
+        loss,
+        p0,
+        bounds=([-30, -2, -30, -180, -50, 3, -0.15, -10], [30, 8, 30, 100, 30, 65, 0.15, 10]),
+    ).x
+    return p, camera(p, h, s < 0)
+
+
+def pair(c, rows):
+    ps = [solve(c, row)[0] for row in rows]
+    h0 = c.front[1][2] - 0.109
+    start = np.r_[
+        *ps,
+        c.handle[0],
+        h0,
+        c.handle[1],
+        h0 + 0.035,
+        c.lip - 0.26,
+        (0.49 if c.key == "golf" else c.back[1][2] - 0.18),
+    ]
+
+    def model(t, i):
+        return np.array(
+            [
+                (t[16], c.w + 0.016, t[17]),
+                (t[18], c.w + 0.016, t[19]),
+                (
+                    (c.F - 0.006) if not i else (-c.F + (0.009 if c.key == "golf" else 0.086)),
+                    0,
+                    t[20 + i],
+                ),
+            ]
+        )
+
+    def loss(t):
+        out = [(t[16:] - start[16:]) / [0.08, 0.045, 0.08, 0.045, 0.06, 0.06]]
+        for i, (h, s, w, g, marks) in enumerate(rows):
+            p = t[8 * i : 8 * i + 8]
+            P = camera(p, h, s < 0)
+            X = np.array([[c.A, c.T + 0.083, c.R], [c.D, c.U + 0.083, c.R]])
+            G = np.array(
+                [(x, k * y, z) for x, y, z in (c.front if s > 0 else c.back) for k in [1, -1]]
+            )
+            out.extend(
+                [
+                    (p - ps[i]) / [2, 0.5, 2, 9, 6, 9, 0.04, 1.8],
+                    ((project(P, X) - np.array(w)[:, :2] * 2) / 4).ravel(),
+                    ((project(P, G) - np.array(g) * 2) / 18).ravel(),
+                    ((project(P, model(t, i)) - np.array(marks)[[0, 1, -1]] * 2) / 3).ravel(),
+                ]
+            )
+        return np.concatenate(out)
+
+    t = least_squares(loss, start).x
+    return [(t[i * 8 : i * 8 + 8], model(t, i)) for i in range(2)]
+
+
+def fabia(folder):
+    # Preserve the original registration of head and tail apertures.
+    # Fit poses and the two rigid plate mounts subject to measured bounds.
+    from evidence import ids
+
+    src = np.load(folder / "initial.npz")
+    X = np.vstack([src[k] for k in ("side", "front", "rear")])
+    limits = np.array([0.015, 0.015, 0.024, 0.017, 0.02, 0.018, 0.018, 0.021])
+
+    def move(t):
+        q = X.copy()
+        for j, i in enumerate((15, 23)):
+            q[i : i + 4, 0] += t[2 * j]
+            q[i : i + 4, 2] += t[2 * j + 1]
+        for i, sg in [(11, 1), (12, 1), (13, -1), (14, -1)]:
+            j = int(i in [12, 13])
+            q[i, 1] += sg * t[4 + j]
+            q[i, 2] += t[6 + j]
+        return q
+
+    priors = np.array([0.23, 0.12, 0.24, 2, 2, 2, 0.013, 1.4])
+
+    def loss(t):
+        q = move(t)
+        out = [t[:8] / limits]
+        for i in range(2):
+            dt = t[8 + i * 8 : 16 + i * 8]
+            P = camera(poses[i] + dt, H[i], i)
+            hubs = np.array([[1.18, 0.798, 0.293], [-1.28, 0.793, 0.293]])
+            out.extend(
+                [
+                    dt / priors,
+                    ((project(P, hubs) - project(cams[i], hubs)) / 5).ravel(),
+                    ((project(P, q[ids[i]]) - observations[i]) / 3).ravel(),
+                ]
+            )
+        return np.concatenate(out)
+
+    lim = np.r_[limits, priors * 2, priors * 2]
+    t = least_squares(loss, np.zeros(24), bounds=(-lim, lim)).x
+    # Rear mount trial hurt cross-view accuracy. Keep the original mount.
+    t[2:4] = 0
+    print("Fabia adjustments mm", np.round(1000 * t[:8], 1))
+    np.save(folder / "fabia-delta.npy", t[:8])
+    for i in range(2):
+        poses[i] = (np.asarray(poses[i]) + t[8 + i * 8 : 16 + i * 8]).tolist()
+        cams[i] = camera(poses[i], H[i], i)
+        print(
+            "Fabia train",
+            np.linalg.norm(project(cams[i], move(t)[ids[i]]) - observations[i], axis=1).round(1),
+        )
+
+
+def studio(c, s):
+    # Studio photos are cropped. Fit the perspective to tyre centres at
+    # contact, extremities of the shoulder, glass, and roof. Exclude all lamps.
+    cx = 476 if s > 0 else 471
+    f = c.A if s > 0 else c.D
+    T = c.T if s > 0 else c.U
+    anchors = [(f, T, 0), (0, 0, c.H - 0.031)]
+    pixels = [(828, 756), (cx, 44)] if s > 0 else [(826, 764), (cx, 42)]
+    for xyz, uv in zip(
+        c.front if s > 0 else c.back,
+        ([(741, 80), (806, 252)] if s > 0 else [(733, 82), (794, 221)]),
+    ):
+        anchors.append(xyz)
+        pixels.append(uv)
+
+    def projection(t):
+        L, height, focal = t
+        return np.array(
+            [
+                [-s * cx, focal, 0, cx * L],
+                [-s * 425, 0, -focal, 425 * L + height * focal],
+                [-s, 0, 0, L],
+            ]
+        )
+
+    def residual(t):
+        a = (project(projection(t), np.array(anchors)) - pixels) / np.array(
+            [[8, 5], [8, 7], [20, 16], [21, 18]]
+        )
+        return np.r_[a.ravel(), (t[0] - 13) / 6, (t[1] - 0.8) / 0.27]
+
+    t = least_squares(residual, [13, 0.8, 5200], bounds=([6, 0.2, 1000], [45, 1.6, 22000])).x
+    print("studio", s, t)
+    return projection(t)
+
+
+def main(folder):
+    for name, rows in data.items():
+        c = cars[name]
+        views = []
+        duo = pair(c, rows[:2])
+        for i, row in enumerate(rows):
+            h, s, w, g, marks = row
+            p, P = solve(c, row)
+            if i < 2:
+                p, points = duo[i]
+                P = camera(p, h, s < 0)
+                print("hardpoints", points.round(3))
+            print(
+                name,
+                i + 1,
+                np.round(p, 2),
+                "wheel errors",
+                np.round(
+                    project(P, np.array([[c.A, c.T + 0.08, c.R], [c.D, c.U + 0.08, c.R]]))
+                    - np.array(w)[:, :2] * 2,
+                    1,
+                ).flatten(),
+            )
+            views.append(
+                dict(
+                    h=h,
+                    s=s,
+                    P=P.tolist(),
+                    pose=p.tolist(),
+                    marks=(np.array(marks) * 2).tolist(),
+                    fit=i < 2,
+                )
+            )
+            if i < 2:
+                views[-1]["parts"] = points.tolist()
+        if name == "kodiaq":
+            for s in (1, -1):
+                # Studio image. Fix pose from wheel contact line, roof and centreline.
+                P = studio(c, s)
+                marks = (
+                    [(361, 177), (428, 162), (355, 205), (433, 188), (238, 256)]
+                    if s == 1
+                    else [(334, 154), (420, 139), (358, 161), (431, 182), (236, 176)]
+                )
+                views.append(
+                    dict(h=850, s=s, P=P.tolist(), marks=(np.array(marks) * 2).tolist(), fit=False)
+                )
+        (folder / (name + ".json")).write_text(json.dumps(views, indent=1))
+    fabia(folder)
+    (folder / "fabia.json").write_text(
+        json.dumps(
+            [
+                dict(h=h, s=(-1) ** i, P=P.tolist(), pose=poses[i], marks=obs.tolist(), fit=i < 2)
+                for i, (h, P, obs) in enumerate(zip(H, cams, observations))
+            ],
+            indent=1,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

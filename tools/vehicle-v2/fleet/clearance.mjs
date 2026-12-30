@@ -41,7 +41,7 @@ assert.equal(clip([[0,0,1],[0,1,1],[1,0,1]],1,.1).length,0);
 const report={};
 for(const key of (process.env.ONLY?[process.env.ONLY]:['fabia','kodiaq','sprinter','t5'])){
   const car=parked(process.argv[2],key);
-  const {B}=types[key];
+  const B=Number(process.env.TEST_WHEELBASE ?? types[key].B);
   // Sidewall rings may be separate meshes. Use every tyre vertex,
   // and check the swept envelope once per physical hub.
   const wheels=new Map();
