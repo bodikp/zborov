@@ -278,6 +278,7 @@
     },
     {
       "id": "BJ-FM-674877",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/674877/image?width=600"},
       "type": "image",
       "title": "Bardejov 674877",
       "source": "https://www.freemap.sk/#map=18/49.288513/21.275148&layers=X~I&show=gallery-viewer/674877",

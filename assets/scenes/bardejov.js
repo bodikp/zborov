@@ -2,6 +2,9 @@ import * as T from 'three';
 import {townAssembly,residentialFronts} from './town.js';
 import {seats,canopy} from '../architecture/cafe.js';
 import {frontageRow,bed} from './urban.js';
+import {vehicle} from '../vehicles/transport.js';
+import {finishes} from '../vehicles/options.js';
+import {utility} from './exterior.js';
 import {streetPlot,utilityLine} from './neighbourhood.js';
 import {construction} from '../architecture/batch.js';
 import {streetLamp} from '../architecture/street-lamp.js';
@@ -132,6 +135,56 @@ function junction(batch,t,strip){
   return paved;
 }
 
+// MP-167 3-8 and BJ-FM-674877. The kerb and markings locate the bays.
+// Stationary examples only. No assignment of a vehicle to an address.
+const nalepku=[[13.36,350],[11.39,372.03],[7.6,428.43],[6.49,448]];
+const parkingHeight=.049;
+function parking(town){
+  const group=town.section('Kpt. Nálepku · parking');
+  const [a,b]=nalepku.slice(1);
+  const up=new T.Vector3(0,1,-(grade(...b)-grade(...a))/(b[1]-a[1])).normalize();
+  const nose=new T.Vector3(a[0]-b[0],grade(...a)-grade(...b),a[1]-b[1]).normalize();
+  const axes=new T.Matrix4().makeBasis(nose,up,nose.clone().cross(up));
+  for(const [model,station,paint] of [['fabia',393,3],['t5',374.9,0]]){
+    const car=vehicle(model,false);
+    const x=mix(a,b,(station-a[1])/(b[1]-a[1]))[0]+4.36,z=station+.30;
+    car.userData.assetId='object.vehicle.'+model;
+    car.userData.placement='374850897/'+station;
+    car.position.set(x,grade(x,z)+parkingHeight,z);
+    car.setRotationFromMatrix(axes);
+    if(paint)for(const mesh of car.children){
+      if(mesh.material.name==='enamel')mesh.material.color.setHex(finishes(model)[paint].hex);
+    }
+    group.add(car);
+  }
+}
+
+function verge(batch,t){
+  // Box, hedge ends and crossing wires are visible in BJ-FM-674877.
+  // Approximate stations between the parking pockets, off the footway.
+  batch.part('Nálepku utilities');
+  const cabinet=t.at(15.65,0,405.6,-Math.PI/2+.067);
+  cabinet.box('masonryBase',0x97968b,0,.2,0,.77,.47,.45);
+  cabinet.box('enamel',0xb7b9ad,0,.86,0,.74,.89,.42);
+  cabinet.box('enamel',0x848b80,0,1.32,0,.79,.05,.46);
+  cabinet.box('enamel',0x606962,0,.86,.213,.018,.84,.01);
+  cabinet.box('metal',0x444d46,.055,.86,.221,.036,.092,.02);
+  const west=[-1.5,376],east=[19.35,413.5],mid=mix(west,east,.5),height=9.6;
+  utilityLine(batch,[[22.5,348],[21.8,374],east,[16,444],[13,480]],ground,height);
+  const span=t.at(mid[0],0,mid[1],-Math.atan2(east[1]-west[1],east[0]-west[0]));
+  const length=hypot(...sub(east,west));
+  span.pipe('masonryBase',0x98968c,[-length/2,0,0],[-length/2,height,0],.15,10,.095);
+  span.box('enamel',0x454d48,-length/2,height-.28,0,.075,.085,1.66);
+  utility(span,length,height,false);
+  for(const [i,[x,z,count]] of [[18,383,4],[17.7,390,6],[16.9,406.8,4],
+    [16.45,412,6],[15.25,422.3,7],[14.5,431,5]].entries()){
+    const id='Nálepku verge/'+i;
+    batch.part(id);
+    const hedge=t.at(x,0,z,Math.PI/2-.067);
+    bed(batch,(u,y,v)=>hedge.point(u,y*.78,v),id,'hedge',{count,shoots:62});
+  }
+}
+
 function streets(batch){
   const t=frame(batch,ground),flat=frame(batch,(x,y,z)=>[x,level(z)+y,z]);
   const lanes=[],walks=[];
@@ -167,9 +220,24 @@ function streets(batch){
   // Pale centre dashes and the east parking edge in MP-167 and
   // BJ-FM-674877. Stop short of the roundabout and southern crossing.
   batch.part('374850897');
-  const centre=[[13.36,350],[11.39,372.03],[7.6,428.43],[6.49,448]];
+  const centre=nalepku;
   const east=centre.map(([x,z])=>[x+3.36,z+.23]);
-  strip(east.map(([x,z])=>[x+1,z+.07]),2.1,.049,'asphalt',0x74716e);
+  const bays=east.map(([x,z])=>[x+1,z+.07]);
+  strip(bays,2.2,parkingHeight,'asphalt',0x74716e);
+  for(let i=1;i<bays.length;i++)walks.push(segment(bays[i-1],bays[i],1.1,'parking'));
+  // Setts along the outer lip. Leave flush gaps at the perpendicular bays.
+  for(const [from,to] of [[352,378.35],[381.65,397.35],[403.65,434.35],[440.65,448]]){
+    const curb=[];
+    for(let i=1;i<bays.length;i++){
+      const a=bays[i-1],b=bays[i];
+      if(b[1]<from||a[1]>to)continue;
+      for(const z of [max(from,a[1]),min(to,b[1])]){
+        if(curb.at(-1)?.[1]===z)continue;
+        curb.push([mix(a,b,(z-a[1])/(b[1]-a[1]))[0]+1.1,z]);
+      }
+    }
+    strip(curb,.16,.079,'bandStone',0xbab4a6);
+  }
   strip(east,.115,.065,'stripe',0xd4cdbb);
   let next=0;
   for(let i=1;i<centre.length;i++){
@@ -235,8 +303,7 @@ function streets(batch){
     const lift=([a,y,b])=>[a,y+level(z)+.08,b];
     streetLamp({quad:(m,c,a,b,d,e,...args)=>batch.quad(m,c,lift(a),lift(b),lift(d),lift(e),...args)},x,z,4.6);
   }
-  batch.part('utilities');
-  utilityLine(batch,[[22.5,348],[19,392],[16,436],[13,480]],ground,8.45);
+  verge(batch,t);
   return {lanes,walks,apron};
 }
 
@@ -277,6 +344,7 @@ export function compose({textured=true}={}){
   const finish=(b,g)=>b.finish(g,library,{label:'Bardejov'});
   const detail=architecturalDetail(group,construction,finish);
   terrain(town);
+  parking(town);
   const {lanes,walks,apron}=streets(batch);
   for(const [id,build] of Object.entries(civic)){
     batch.part(id);build(batch);
@@ -319,8 +387,8 @@ export function compose({textured=true}={}){
   }
   // MP-167 crown centres adjusted clear of paths. BJ-FM-674877
   // shows broad crowns on both sides. Species and height are inferred.
-  for(const [x,z,h] of [[18.5,369,11],[18,388,10.5],[16,407,10],[15,418,8],[15,428,12],
-    [2.65,398,9.7],[2.2,403,11],[.78,427,10.5],[-.75,444,11]])tree(x,z,h,'lime');
+  for(const [x,z,h] of [[18.5,369,11],[18,388,11.8],[17.3,394,10.4],[16,407,8.3],[15.65,412,6.8],[15.4,426.5,12],
+    [2.65,396.8,9.7],[2.2,403,11],[.78,427,10.5],[-.75,444,11]])tree(x,z,h,'lime');
   detail.seal();finish(batch,group);
   const cover=settlementCover({height:grade,trees,roads:[...lanes,...apron,...walks,...fronts.paths],lots:survey.lots});
   const groundCover={parent:group,sample(x,z){

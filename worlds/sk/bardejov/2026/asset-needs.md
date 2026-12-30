@@ -31,3 +31,7 @@ All 13 surveyed Nálepku houses pass their measured outlines through [buildPrope
 ## Ground contact
 
 Use the [MP-182 profile and gate section](../../../../places/sk/localities/bardejov/ground.csv) to check the sloping square, the bridge abutments and the rising street west of Nálepku. The eastern bank, retaining faces, individual thresholds and distant hills remain approximations. Verify the wall returns from the ditch, the western path at the bend and the first street trees south of the refuge against dated street imagery. The 2025 orthophoto establishes the crowns beside the southern arm but leaves the species and trunk positions uncertain.
+
+## Nálepku parking strip
+
+Compare [Nalepku-01](review.md#northbound-residential-comparison) with MP-167 sheet 3-8. The [Fabia](../../../../assets/object/vehicle/fabia/brief.md) and [T5](../../../../assets/object/vehicle/t5/brief.md) represent stationary vehicles in the longitudinal strip. Colour, model and occupancy are illustrative. Check contact and shade across the slope from the west pavement. Leave the perpendicular bays open. The crossing wire, low hedge and cabinet use the visible relationships in the street view. Confirm service routes, hedge ends, canopy density and the curb beside each entrance from newer street evidence.

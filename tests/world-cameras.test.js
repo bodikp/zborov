@@ -44,6 +44,12 @@ test('assemblies keep their own photos, asset transfers and estimated positions 
     assert.match(match.previewUrl,/^https:\/\/upload\.wikimedia\.org\//);
     assert.deepEqual(fitPose({...local,pose:local.start,checks:[]}),local.pose);
   }
+  const north=town.rows.find(r=>r.camera==='Nalepku-01');
+  assert.equal(north.id,'BJ-FM-674877');
+  assert.equal(north.check.count,4);
+  assert.match(north.previewUrl,/674877\/image/);
+  const avenue=bardejov[north.camera];
+  assert.deepEqual(fitPose({...avenue,pose:avenue.start,checks:[]}),avenue.pose);
   const ke=worlds.get('sk.kosice@2026');
   assert(ke.rows.some(r=>r.placement==='cathedral'));
   assert(!ke.rows.some(r=>r.interior));

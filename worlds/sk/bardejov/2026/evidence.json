@@ -91,7 +91,8 @@
     },
     {
       "id": "BJ-FM-674877",
-      "use": "support",
+      "use": "compare",
+      "camera": "Nalepku-01",
       "notes": "Street trees, parked cars, wire and filtered views north. No gate-by-gate detail. Freemap 600 px preview."
     },
     {

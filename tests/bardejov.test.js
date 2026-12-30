@@ -86,6 +86,28 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       const ray=new Raycaster(eye,mouth.clone().sub(eye).normalize(),0,eye.distanceTo(mouth)+.2);
       assert.equal(ray.intersectObject(model.group).length,0,'Blocked arch '+i);
     }
+    // The lane is banked relative to the parked vehicles' local axes.
+    // Check all eight tyre heights and ray-check the strip under each car.
+    const parked=model.parts['Kpt. Nálepku · parking'].children;
+    assert.deepEqual(parked.map(c=>c.userData.assetId),['object.vehicle.fabia','object.vehicle.t5']);
+    const road=model.group.children.filter(m=>m.isMesh&&m.name.endsWith(' · asphalt'));
+    for(const car of parked){
+      const gaps=[Infinity,Infinity,Infinity,Infinity],p=new Vector3();
+      for(const mesh of car.children.filter(m=>m.material.name==='tyres')){
+        const vertices=mesh.geometry.attributes.position;
+        for(let i=0;i<vertices.count;i++){
+          p.fromBufferAttribute(vertices,i);
+          const wheel=(p.x<0?2:0)+(p.z<0?1:0);
+          p.applyMatrix4(mesh.matrixWorld);
+          const gap=p.y-grade(p.x,p.z);
+          if(gap<gaps[wheel])gaps[wheel]=gap;
+        }
+      }
+      assert.ok(gaps.every(g=>Math.abs(g-.049)<.002),car.name+' tyre contact');
+      const {x,y,z}=car.position;
+      const lane=new Raycaster(new Vector3(x,y+.1,z),new Vector3(0,-1,0)).intersectObjects(road)[0];
+      assert.ok(lane&&Math.abs(lane.point.y-y)<.002,car.name+' outside parking strip');
+    }
     const west=survey.ways.find(w=>w.id==='1271163190').points;
     // A path clearance filter once removed the entire western canopy.
     const verge=model.trees.filter(t=>t.z>365&&t.z<447&&t.x>-2&&t.x<24);
