@@ -270,6 +270,8 @@ def revise(o):
     # Ray-cast the blade against the same curved master as the hatch.
     # Glazing is recessed 6 mm. Offset the spring bow along the local normal.
     def seated(y, z, offset):
+        # The yellow and grey rear frames show the right-hand flank.
+        y = -y
         pt, n, *_ = back.bvh.ray_cast(Vector((-3, y, z)), Vector((1, 0, 0)))
         return pt + n * offset
 

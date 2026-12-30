@@ -117,3 +117,5 @@ The --mounts option of motion.py expects one arm, door pressing and housing on e
 Run `python tools/vehicle-v5/pair_bounds.py /tmp/vehicle-v5` after fit.py on the standard four registers. This read-only diagnostic writes pair-bounds.json with the lower bounds explained in checkpoint 11. Keep the isolated winter and dealer registers separate. Run `python tools/vehicle-v5/test_pair_bounds.py` for rectified, perspective and budget tests.
 
 Run `blender -b --python-exit-code 1 -P tools/vehicle-v5/motion.py -- --plates /tmp/vehicle-v5/golf-finish.glb` to distinguish the Golf front and rear plate assemblies. Counts include touching faces.
+
+Run `python tools/vehicle-v5/rear_registration.py /tmp/vehicle-v5` after a standard build. Optionally supply a separate Octavia build as the second argument. The script keeps the original Fabia and Octavia registers intact, writes rear-registration.json and renders the grey Fabia rear under three camera hypotheses. The orange clicks in all three PNGs include the corrected lamp corner. The JSON includes both sets of scores. The camera solve uses only the wheels, body bounds, hatch window surround, spoiler and priors.

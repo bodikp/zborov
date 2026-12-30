@@ -183,7 +183,12 @@ def check(root, key="kodiaq", observations=regions, *, save=True):
                     if np.mean(x[:, 0]) * end > 0 and (not side or np.mean(x[:, 1]) * side > 0)
                 ]
             )
-            xy = project(np.array(row["P"]), points)
+            P = np.array(row["P"])
+            # The single moving blade needs the actual flank. Paired boxes
+            # already select a canonical side via the observations above.
+            if key == "fabia" and label == "Hatch blade" and i in (2, 6):
+                P[:, 1] *= -1
+            xy = project(P, points)
             box = np.r_[xy.min(axis=0), xy.max(axis=0)]
             delta = box - observed
             out[i][label] = dict(

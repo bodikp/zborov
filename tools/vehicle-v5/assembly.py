@@ -248,22 +248,21 @@ def build(name, folder, winter=False):
 
     if golf:
         hatch_width = mk6.hatch_width
+    if sedan:
+        # Support rows keep the seal from spanning the inside corners.
+        from contours import split as subdivide
+
+        surround, skin = subdivide(skin, lambda x, y, z: min(-x - 1.95, 0.746 - z, z - 0.625))
+        for level in (0.667, 0.671, 0.674, 0.678, 0.683, 0.69, 0.7, 0.715):
+            surround, lower = subdivide(surround, lambda x, y, z: z - level)
+            skin.extend(lower)
+        skin.extend(surround)
     lid, skin = cut(
         skin,
         lambda x, y, z: min(
             d + 0.06 - x,
-            z - (0.67 if golf else 0.64 if not suv else 0.694),
-            (
-                hatch_width(z) - abs(y)
-                if suv or golf
-                else (
-                    0.507
-                    + 0.059 * smooth((z - 0.739) / 0.282)
-                    + 0.062 * smooth((z - 1.035) / 0.06)
-                    - abs(y)
-                    - 0.060 * smooth((z - ez) / 0.31)
-                )
-            ),
+            z - (0.67 if golf else 0.672 if sedan else 0.694),
+            (hatch_width(z) - abs(y) if suv or golf else liftback.gate(z, ez) - abs(y)),
         ),
         relief_cut=mk6.hinge_slots if golf else None,
     )
@@ -334,6 +333,11 @@ def build(name, folder, winter=False):
     if golf:
         skin = mk6.duct(skin)
         skin = mk6.pressing(skin, part)
+    if sedan:
+        from contours import fuel_door
+
+        skin = liftback.bumper(skin, part)
+        skin = fuel_door(skin, part, (-1.435, 0.888), (0.091, 0.064), power=4)
     part("Fixed panels", skin, "enamel")
     from details import faces
 

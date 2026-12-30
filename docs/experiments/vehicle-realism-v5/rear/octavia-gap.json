@@ -1,0 +1,44 @@
+{
+ "octavia": [
+  {
+   "x": 1.3695,
+   "z": 0.7695,
+   "lock": 30,
+   "at": -16,
+   "part": "seals",
+   "courseLimit": 18,
+   "courseGapMm": 43.68,
+   "radialGapMm": 43.68
+  },
+  {
+   "x": 1.3695,
+   "z": -0.7695,
+   "lock": 30,
+   "at": -16,
+   "part": "seals",
+   "courseLimit": 18,
+   "courseGapMm": 43.68,
+   "radialGapMm": 43.68
+  },
+  {
+   "x": -1.2085,
+   "z": 0.764,
+   "lock": 0,
+   "at": 0,
+   "part": "seals",
+   "courseLimit": 0,
+   "courseGapMm": 54.33,
+   "radialGapMm": 54.33
+  },
+  {
+   "x": -1.2085,
+   "z": -0.764,
+   "lock": 0,
+   "at": 0,
+   "part": "seals",
+   "courseLimit": 0,
+   "courseGapMm": 54.33,
+   "radialGapMm": 54.33
+  }
+ ]
+}

@@ -230,38 +230,54 @@ def hardware(c, tree):
     oval("Aerial base", "seals", seat, (0.051, 0.028, 0.019))
     tube("Aerial", "seals", seat, seat + Vector((-0.159, 0, 0.226)), 0.0037)
 
-    # Fuel door is on the vehicle's right. Some reference frames are mirrored.
-    def flap(u, v):
-        t = 2 * pi * u
-
-        def soft(a):
-            return (1 if a > 0 else -1) * abs(a) ** 0.41
-
-        x = -1.458 + (0.087 + 0.004 * v) * soft(cos(t))
-        z = 0.845 + (0.063 + 0.004 * v) * soft(sin(t))
-        p, n, *_ = tree.ray_cast(Vector((x, -1.3, z)), Vector((0, 1, 0)))
-        return p + n * (0.001 + 0.001 * sin(pi * v))
-
-    patch("Filler seam", "seals", 64, 4, flap)
-    box("Silencer", "steel", (-1.799, 0.429, 0.246), (0.269, 0.295, 0.128), 0.047)
-    for x in (-1.86, -1.735):
+    # Transverse can below the rising rear floor. Leave the hangers as the
+    # only contact with the underbody. End both tubes inside the rear valance.
+    box("Silencer", "steel", (-1.865, 0.390, 0.235), (0.166, 0.334, 0.084), 0.028)
+    for x in (-1.898, -1.817):
         p = tree.ray_cast(Vector((x, 0.398, 0)), Vector((0, 0, 1)))[0]
-        tube("Exhaust hanger", "steel", (x, 0.398, 0.281), p, 0.012)
-    for y in [0.444, 0.517]:
+        tube("Exhaust hanger", "steel", (x, 0.398, 0.268), p, 0.009)
+    for y in (0.429, 0.492):
 
-        def outlet(u, v):
+        def outlet(u, v, r=0.024):
+            a = 2 * pi * u
             return (
-                -1.885 - 0.272 * v,
-                y + 0.031 * cos(2 * pi * u),
-                0.269 + 0.03 * sin(2 * pi * u) - 0.015 * v,
+                -1.937 - 0.158 * v,
+                y + r * cos(a),
+                0.244 + 0.044 * sin(v * pi * 0.64) + r * sin(a) - 0.019 * v**5,
             )
 
-        patch("Tailpipe", "steel", 32, 5, outlet)
+        patch("Tailpipe", "steel", 36, 24, outlet)
+        patch("Exhaust bore", "duct", 36, 24, lambda u, v: outlet(1 - u, v, 0.021))
         patch(
             "Exhaust lip",
             "chrome",
-            32,
-            5,
-            lambda u, v: Vector(outlet(u, 0.979 + 0.021 * v))
-            + Vector((0, 0.002 * cos(2 * pi * u), 0.002 * sin(2 * pi * u))),
+            36,
+            6,
+            lambda u, v: outlet(u, 1 + 0.009 * sin(pi * v), 0.024 - 0.003 * v),
         )
+
+
+def gate(z, ez):
+    from panels import smooth
+
+    # Follow the inner wall of the tail housing, with room for the return.
+    t = max(0, min(1, (z - 0.75) / 0.27))
+    return (
+        0.532
+        + 0.121 * t
+        - 0.047 * t * t
+        - 0.037 * (1 - smooth((z - 0.672) / 0.079))
+        + 0.022 * smooth((z - 1.043) / 0.052)
+        - 0.06 * smooth((z - ez) / 0.31)
+    )
+
+
+def bumper(skin, part):
+    from contours import split
+
+    # Continue the liftgate sill as a horizontal break to each wheel arch.
+    below, rest = split(skin, lambda x, y, z: min(-x - 1.23, 0.672 - z))
+    base, edge = split(below, lambda x, y, z: max(0.668 - z, 0.494 - abs(y), x + 1.26))
+    part("Bumper split", edge, "seals")
+    part("Rear valance", base, "enamel")
+    return rest

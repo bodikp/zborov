@@ -130,8 +130,8 @@ def run(name, folder):
         scores.append(err.round(2).tolist())
         print(i + 1, round(err.mean(), 2), err.round(1))
         actual = P.copy()
-        if (name == "fabia" and i in (1, 5) and (folder / "dealer.json").exists()) or (
-            name == "golf" and row["s"] < 0
+        if (name == "fabia" and i in (1, 5)) or (
+            (name == "golf" and row["s"] < 0) or (name == "octavia" and i == 3)
         ):
             actual[:, 1] *= -1
         buf = render(actual, row["h"], geo)

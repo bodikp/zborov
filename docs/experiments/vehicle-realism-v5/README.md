@@ -288,3 +288,30 @@ Cut the right quarter into a separate flush fuel lid and seal. Shaped the bumper
 [Before and after](registration/golf-progress.jpg) · [Edges](registration/golf-edges.png) · [Clay](registration/golf-clay.jpg) · [Reflections](registration/golf-stripe.jpg) · [Interfaces](registration/golf-finish.interfaces.json) · [Combined motion](registration/golf-finish.combined.json)
 
 The Golf still scores 1.62 and 1.39 px fitted and **14.16 px withheld**. The course ran and sampled motion was clear with a minimum steering gap of 16.46 mm. Dimensions remain within 0.5%. Twelve views show an abrupt rear shoulder below the lamp, a stiff spoiler tip and a thin lower valance with exposed underside. Lamp internals and door handles are simplified. No overall acceptance.
+
+## Checkpoint 12 · Rear registrations and 1Z panel construction
+
+[Independent camera trial and offsets](rear/rear-registration.json) · [Original pose](rear/grey-original.png) · [Re-estimated pose with previous focal prior](rear/grey-legacy_prior.png) · [EXIF hypothesis](rear/grey-exif_prior.png)
+
+The grey Fabia rear and red Octavia rear each have a landmark identity problem. The frozen scores remain in the main register. The diagnostic columns below isolate click changes from camera changes. Orange marks the rechecked photo points, cyan marks the mesh. All means and bounds are in pixels at 920 wide.
+
+| Rear frame | Original clicks | Rechecked clicks | Lower bound after recheck if fitted mean ≤ 3 |
+|---|---:|---:|---:|
+| Fabia grey, old pose | 15.647 | 15.166 | 8.725 |
+| Fabia grey, wheel and body solve with previous focal prior | 8.971 | 8.105 | 1.996 |
+| Fabia grey, same solve with 46 mm equivalent prior | 9.960 | 8.633 | 0.753 |
+| Octavia red, unchanged pose | 20.397 | 13.960 | 0.000 |
+
+**Fabia.** On the original 3376 × 2428 Casio photograph, the diagonal rear quarter joint meets the outer lower lamp corner at approximately (1959,1314), or (534,358) at review size. The previous (518,370) lies on the curved rim. Measured hub centres are approximately (846,357) and (608,517). The old pose misses the rear centre by 19.7 px. The new fits constrain hubs, tyre extents, body bounds, glass surround and spoiler. They exclude all 15 scored clicks. The 46 mm equivalent metadata trial assumes an uncropped 3648 × 2736 sensor image. It brings the hub residual below 1.2 px at the rear. The legacy focal prior gives the smaller mean across scored landmarks. Neither proves a unique camera or qualifies as a fresh validation frame.
+
+Mirrored the parked blade geometry to the right and now render the correct flank on both right rear frames. This restores the filler lid and keeps the arm pointing in the observed direction. The [blade boxes](rear/fabia-regions.json) still miss by 5.4 and 15.5 px in the frozen views. The twelve [clay](rear/fabia-clay.jpg) and [reflection](rear/fabia-stripe.jpg) views show weak lower bumper definition and simplified lights. The round wheel covers also differ from the grey car’s alloys. [Interfaces](rear/fabia-finish.interfaces.json) · [Combined](rear/fabia-finish.combined.json).
+
+**Octavia.** The red rear front handle was marked at (798,184) on the window. Reused the existing profile diagnostic at (797,232). This one correction removes the previous mathematical obstruction for that pair. A zero bound cannot establish that a good solution exists. Other offsets remain substantial.
+
+The rear cut now follows the lamp wall. The first bumper seam kinked at the corner. Raised the deck split by 32 mm and added support rows through the transition. The tailpipe exits are shorter and narrower, with inner bores and lip returns. Relocated and resized the silencer and shortened the hangers. The 82 silencer-to-body pairs are gone. Hanger contacts remain, and the can is still too visible from low angles. The new right-hand fuel lid replaces an applied outline. Its location derives from the development side frame near (372,467). Rendered the red rear on the correct flank. The change reveals the lid and hides the far-side tubes. The liftgate plate surround still looks shallow and the rear lenses need a more continuous return.
+
+[Before and after](rear/octavia-progress.jpg) · [Edges](rear/octavia-edges.png) · [Clay](rear/octavia-clay.jpg) · [Reflections](rear/octavia-stripe.jpg) · [Interfaces](rear/octavia-finish.interfaces.json) · [Combined](rear/octavia-finish.combined.json)
+
+**Golf.** Reused the same quarter-panel cutter for elliptical and rounded rectangular lids. Rebuilt the Golf and compared all three registered renders byte for byte with checkpoint 11. All three matched. The Kodiaq was unchanged.
+
+Both revised vehicles ran the course and stayed within 0.5% of nominal dimensions. Minimum sampled wheel gaps were [22.37 mm](rear/fabia-gap.json) and [43.68 mm](rear/octavia-gap.json). The [Fabia](rear/fabia-finish.motion.json) and [Octavia](rear/octavia-finish.motion.json) opening sweeps and 22 combined samples reported no contacts. Closed interfaces and visual defects remain unresolved. No acceptance change.

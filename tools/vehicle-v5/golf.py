@@ -305,15 +305,9 @@ def pressing(skin, part):
         )
 
     skin = [[landing(q) for q in f] for f in skin]
-    # Split in the quarter panel, leaving the adjacent lens and arch unaltered.
-    port, skin = split(
-        skin, lambda x, y, z: min(-y - 0.64, 0.083 - hypot((x + 1.637) * 0.907, z - 0.942))
-    )
-    lid, seam = split(port, lambda x, y, z: 0.0795 - hypot((x + 1.637) * 0.907, z - 0.942))
-    if not lid:
-        raise ValueError("Missing fuel door")
-    part("Fuel door", lid, "enamel")
-    part("Fuel seal", seam, "seals")
+    from contours import fuel_door
+
+    skin = fuel_door(skin, part, (-1.637, 0.942), (0.083 / 0.907, 0.083))
     # Only the rear face. Resample the local triangles before shaping the
     # continuous pressing so that each rolled edge has its own support rows.
     zone, fixed = split(skin, lambda x, y, z: min(-x - 1.925, 0.53 - abs(y), z - 0.357, 0.661 - z))
