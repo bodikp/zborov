@@ -96,7 +96,7 @@ def hood(x,y,z):
     return min(x-.975+.144*(y/.66)**2,1.943-x-.34*(abs(y)/.64)**5,
                .644-.085*(x-.84)-abs(y),z-.766)
 
-def separate(o):
+def separate(o,relief=None):
     dg=bpy.context.evaluated_depsgraph_get()
     g=o.evaluated_get(dg).data
     g.calc_loop_triangles()
@@ -114,11 +114,13 @@ def separate(o):
         a,paint=split(parts,field)
         b,border=split(a,lambda *p:field(*p)-gap)
         out['seals',joint].extend(border)
+        if relief:b=relief(b,.012 if joint and 'doors' in joint else .006,joint)
         out['safety glass',joint].extend(b)
         return paint
     def cut(parts,field):
         a,b=split(parts,field)
         part,line=split(a,lambda *p:field(*p)-.004)
+        if relief:line=relief(line,.006,'')
         out['seals',''].extend(line)
         return part,b
     doors,body=cut(body,envelope)
@@ -162,7 +164,7 @@ def separate(o):
     out['enamel',hatch].extend(glass(lid,hatch,rear_window,.017))
     cover,body=cut(body,hood)
     out['enamel',bonnet].extend(cover)
-    sidepost,body=split(body,lambda x,y,z:min(x-.08,abs(y)-.519,z-.985,1.417-z,x-ahead(z)+.055,.983-.156*(abs(y)/.66)**2-x))
+    sidepost,body=split(body,lambda x,y,z:min(x-.08,abs(y)-(.541+.126*(x-.134) if relief else .519),z-.985,1.417-z,x-ahead(z)+.055,.983-.156*(abs(y)/.66)**2-x))
     material('A pillar',(.007,.009,.011),.29,.14)
     out['A pillar',''].extend(sidepost)
     valance,body=split(body,lambda x,y,z:min(x-1.538,.271-z-.023*(abs(y)/.778)**2))

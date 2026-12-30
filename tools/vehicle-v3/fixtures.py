@@ -122,14 +122,22 @@ def lamps(pair,s):
     for h in [.32,.62]:
         patch('Louvre','seals',36,4,lambda u,v:duct(.04+.92*u,h+.077*v,-.006+.003*sin(v*pi)))
 
-def grille(cam):
+def grille(cam,controls=None):
     def front(y,z,d):
         p,n,_,_=cam.bvh.ray_cast(Vector((2.25,y,z)),Vector((-1,0,0)))
         return p+n*d
     def outline(u,v,h=0):
         t=2*u-1
         width=.324-.068*(1-v)**1.64-.014*v**9
-        return front(width*t,.559+.023*t*t+v*(.227-.037*t*t),h)
+        p=front(width*t,.559+.023*t*t+v*(.227-.037*t*t),h)
+        if controls is not None:
+            dy,dz,dx=[controls[j]*v+controls[j+1]*(1-v) for j in (12,14,16)]
+            p+=Vector((dx*t*t,dy*t,dz*t*t))
+        return p
+    if controls is not None:
+        for edge in (0,1):
+            patch('Grille side wall','seals',6,36,lambda u,v:outline(edge,v,.005)-Vector((.048*u,0,0)))
+            patch('Grille return','seals',80,5,lambda u,v:outline(u,edge,.005)-Vector((.048*v,0,0)))
     patch('Radiator','duct',80,28,lambda u,v:outline(u,v,.002))
     rim(outline,'chrome',.035,.005)
     for k in range(19):
@@ -141,11 +149,11 @@ def grille(cam):
     for k in range(22):
         patch('Airfoil','seals',5,16,lambda u,v:lower(.034+.0435*k+.014*u,.048+.901*v,.005+.004*sin(pi*u)))
 
-def fittings(o):
+def fittings(o,controls=None):
     finishes()
     a,b=cameras(o)
     for s in [-1,1]:lamps((a,b),s)
-    grille(a)
+    grille(a,controls)
 
 def punch(parts,cam):
     # A physical opening behind each bowl. Use the boundary only to cut
