@@ -41,14 +41,38 @@ export function utilityLine(batch,poles,ground,height){
   }
 }
 
-export function streetPlot(row,ground,inside){
+export function streetPlot(row,ground,inside,{streetEdge,entrance}={}){
   const [id,x,z,u,v,side,pattern,form,walk]=row;
   const width=Math.hypot(u-x,v-z),a=(u-x)/width,b=(v-z)/width;
-  const point=(p,y,q)=>ground((x+u)/2+side*(a*p-b*q),y,(z+v)/2+side*(b*p+a*q));
+  // Keep the measured fence, interior and opening widths fixed. Fit the
+  // shared verge, drain, dropped kerb and both crossings in one frame.
+  const edge=streetEdge?.([(x+u)/2,(z+v)/2],[side*a,side*b],width);
+  const depth=p=>edge?edge.mid+edge.slope*p:2;
+  const roadZ=Math.max(2,depth(0));
+  const point=(p,y,q)=>{
+    const d=q>0?q*depth(p)/roadZ:q;
+    return ground((x+u)/2+side*(a*p-b*d),y,(z+v)/2+side*(b*p+a*d));
+  };
   const drive=(width/2-2.4)*(.45+.5*sample(id,'drive'));
   const start=walk??-Math.min(width/2-1.55,1.94+sample(id,'walk')*3);
-  const plan=accessPlan({width,gateZ:0,roadZ:2,start:[start,0,-3.8],drive:[drive,0,-4.6],
-    drainage:pattern==='wire'?'grass':'channel',tracks:pattern==='timber'});
+  const defaults={width,gateZ:0,roadZ,drainage:pattern==='wire'?'grass':'channel',tracks:pattern==='timber'};
+  // Where both openings face the street, put the wide gate opposite the
+  // garage. Never move a measured walk or force a second gate onto a corner.
+  function projected({toe:[X,,Z],out:[U,,V]}){
+    const dx=X-(x+u)/2,dz=Z-(z+v)/2;
+    const setback=side*(b*dx-a*dz);
+    if(setback<2.2||setback>19||side*((V-Z)*a-(U-X)*b)<.96*Math.hypot(U-X,V-Z))return;
+    return [side*(a*dx+b*dz),0,-1.65];
+  }
+  let paired;
+  if(walk==null&&entrance?.garage&&!entrance.drive){
+    const foot=projected(entrance),car=projected(entrance.garage);
+    if(foot&&car){
+      try{paired=accessPlan({...defaults,start:foot,drive:car})}
+      catch(error){if(!(error instanceof RangeError))throw error} // Insufficient fence returns.
+    }
+  }
+  const plan=paired??accessPlan({...defaults,start:[start,0,-1.65],drive:[drive,0,-4.6]});
   const palette={metal:residentialFinish('metal','enamel',{color:pattern==='wire'?0x7b8851:0x394944}),
     paving:residentialFinish('paving',pattern==='wire'?'concrete':'pavers')};
   const planted=[];
@@ -62,17 +86,26 @@ export function streetPlot(row,ground,inside){
     const key=id+'.garden.'+j;
     planted.push({id:key,form,x:X,z:Z,p,width:w,height:h,depth:1.03});
   }
+  // Expose the exact inside edge of the built walk for a path from the
+  // house. Its position, width and grade also drive the gate mesh.
+  const edgePoint=(p,y,q)=>point(p,y+.046+.092*Math.max(0,q)/roadZ,q);
+  function corners(role){
+    const [px,py,pz,pw]=plan.roads.find(r=>r.role===role).path[0];
+    return [-1,1].map(s=>edgePoint(px+s*pw/2,py,pz));
+  }
+  const landing=corners('walk'),driveLanding=paired&&corners('drive');
   function build(batch){
     batch.part(id+'.edge');
-    buildEdge(frame(batch,(p,y,q)=>point(p,y+.046+.092*Math.max(0,q)/2,q)),plan,{id,pattern,palette});
+    buildEdge(frame(batch,edgePoint),plan,{id,pattern,palette});
     for(const plant of planted){
       batch.part(plant.id);
       gardenShrub(frame(batch,(i,y,k)=>point(plant.p+i,y-.08,k-.96)),plant.id,plant.form,plant);
     }
   }
-  return {id,plan,point,pattern,planted,build,cover(X,Z){
+  return {id,plan,point,landing,driveLanding,edge,pattern,planted,build,cover(X,Z){
     const i=(X-x)*a+(Z-z)*b,q=side*((Z-z)*a-(X-x)*b);
-    return i>.2&&i<width-.2&&q>.22&&q<2.12&&plan.clear(side*(i-width/2),q,.27);
+    const p=side*(i-width/2);
+    return i>.2&&i<width-.2&&q>.22&&q<depth(p)+.12&&plan.clear(p,q*roadZ/depth(p),.27);
   }};
 }
 

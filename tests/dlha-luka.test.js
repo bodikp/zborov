@@ -4,6 +4,7 @@ import {resolveWorld} from '../tools/reconstruction.mjs';
 import {visitorPlan} from '../tools/visitor-plan.mjs';
 import {walker,route,grade,support,deckHeight,bridge,distance} from '../packages/world/dlha-luka.js';
 import {compose,property,properties,plotPlans} from '../assets/scenes/dlha-luka.js';
+import {spatial} from '../assets/architecture/sites.js';
 import frontage from '../places/sk/localities/dlha-luka/frontage.json' with {type:'json'};
 import survey from '../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
 import {MeshBVH} from 'three-mesh-bvh';
@@ -48,6 +49,40 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
   const tree=o=>new MeshBVH(o.geometry,{indirect:true});
   const ground=tree(model.group.children[0]);
   assert.equal(model.margins.length,135);
+  // Check the final triangles, independently of the routing algorithm.
+  // A straight connection to a side door used to go through the house.
+  const lots=spatial(survey.lots.map(({at:[x,z],width:w,depth:d,yaw})=>
+    ({x,z,w,d,c:Math.cos(yaw),s:Math.sin(yaw)})));
+  const built=new Set();
+  for(const {geometry:g} of model.group.children){
+    const parts=g?.userData.parts;
+    if(!parts)continue;
+    const p=g.attributes.position;
+    for(const [j,{first,id}] of parts.entries()){
+      if(!id.endsWith('.path')&&!id.endsWith('.drive'))continue;
+      const end=parts[j+1]?.first??g.index.count/3;
+      for(let i=3*first;i<3*end;i+=3){
+        const a=g.index.getX(i),b=g.index.getX(i+1),c=g.index.getX(i+2);
+        const area=(p.getZ(b)-p.getZ(a))*(p.getX(c)-p.getX(a))-(p.getX(b)-p.getX(a))*(p.getZ(c)-p.getZ(a));
+        if(Math.abs(area)<1e-5)continue; // Vertical bedding
+        assert(area>0,id+' faces down');
+        const x=(p.getX(a)+p.getX(b)+p.getX(c))/3,z=(p.getZ(a)+p.getZ(b)+p.getZ(c))/3;
+        assert(!lots.hit({x,z,w:0,d:0},(_,l)=>{
+          const u=x-l.x,v=z-l.z;
+          return Math.abs(u*l.c-v*l.s)<l.w/2-.03&&Math.abs(v*l.c+u*l.s)<l.d/2-.03;
+        }),id+' inside a building');
+        built.add(id);
+      }
+    }
+  }
+  assert.deepEqual(model.access.filter(e=>!e.drive).map(e=>e.id),model.margins.map(p=>p.id));
+  assert(model.access.some(e=>e.drive&&e.line));
+  assert(built.size>100);
+  for(const e of model.access){
+    assert.equal(built.has(e.id+(e.drive?'.drive':'.path')),!!e.line,e.id);
+    if(e.line)assert.deepEqual(e.line.at(-1),e.gate.end);
+    else assert(e.reason,e.id);
+  }
   for(const {id,point} of model.margins){
     const [x,y,z]=point(0,0,0);
     down.origin.set(x,y+2,z);

@@ -339,14 +339,15 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         if(limit-sill<1.55)continue;
         entrance(tool,{...p,id:house.id,returnTone:projected?p.accent??house.wallTone:house.wallTone,spanWidth:min(dx*(p.span??1),length-2*Math.abs(x)-.1),canopy:canProject&&p.canopy},
           x,z,width,groundLevel,sill,limit,drive,steps,modern,bed,flight?.extra);
-        if(!landing&&onEntrance){
+        if(!landing){
           // Report the outer edge of the emitted tread. An apron at grade
           // starts beneath the door frame rather than inside the building.
           const run=treadEnd(steps);
-          onEntrance({drive:!!drive,width,bed,point:point(x,sill,z),
-            steps,stairWidth:width+(flight?.extra??.34),toe:point(x,groundLevel,z+run),out:point(x,groundLevel,z+run+1)});
+          const opening={drive:!!drive,width,bed,point:point(x,sill,z),
+            steps,stairWidth:width+(flight?.extra??.34),toe:point(x,groundLevel,z+run),out:point(x,groundLevel,z+run+1)};
+          onEntrance?.(opening);
+          if(entry||drive&&!door)door={x,z,sill,...opening};
         }
-        if(entry||drive&&!door)door={x,z,sill,width,point:point(x,sill,z)};
         continue;
       }
       const h=store?highLight.height:endRoom?min(level*.46,sash*1.22):p.high?.81:min(modern?1.45:1.16+.2*sample(house.id,"sash-height"),level*.46);

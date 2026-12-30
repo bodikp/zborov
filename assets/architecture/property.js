@@ -85,9 +85,13 @@ export function buildProperties(rows,{terrain,detail,secondary,custom,decorate})
     detail.add(x,y,z,b=>{
       b.part(lot.id);
       if(!house)return secondary(b,point,lot,eave);
-      const {entrance}=placeHouse(b,house,{point,height:eave,terrain});
+      // A side entrance can face away from the street. Route from the
+      // outermost tread of the selected door, never its wall centre.
+      let garage;
+      const {entrance}=placeHouse(b,house,{point,height:eave,terrain,
+        onEntrance:opening=>{if(opening.drive)garage??=opening}});
       if(entrance){
-        entrances.set(lot.id,entrance.point);
+        if(!entrances.has(lot.id))entrances.set(lot.id,{...entrance,garage});
         decorate?.(b,point,lot,entrance);
       }
     });

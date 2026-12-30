@@ -10,11 +10,13 @@ import {softwareRenderer} from '../apps/asset-lab/software.js';
 import {applyView} from '../packages/renderer/shot.js';
 
 const {positionals:[folder,place,match],values}=parseArgs({allowPositionals:true,options:{
-  webgl:{type:'boolean'},full:{type:'boolean'},pose:{type:'string'},width:{type:'string'},height:{type:'string'},dist:{type:'string'}
+  webgl:{type:'boolean'},full:{type:'boolean'},pose:{type:'string'},width:{type:'string'},height:{type:'string'},dist:{type:'string'},
+  frontages:{type:'boolean'}
 }});
-if(!folder||!place)throw Error('Usage: node tools/compare-assembly.mjs exports/before <place> [camera] [--webgl] [--full]');
+if(!folder||!place)throw Error('Usage: node tools/compare-assembly.mjs exports/before <place> [camera] [--webgl] [--full] [--frontages]');
 if(!/^[a-z0-9-]+(@[0-9]+)?$/.test(place))throw Error('Expected a place slug or place@era');
-if(!values.webgl&&(Object.keys(values).length||place.includes('@')))throw Error('Use --webgl for visitor options');
+if(values.webgl&&values.frontages)throw Error('Use --frontages with the assembled model, before capturing WebGL poses');
+if(!values.webgl&&(Object.keys(values).some(k=>k!=='frontages')||place.includes('@')))throw Error('Use --webgl for visitor options');
 const out=resolve(folder,place);
 mkdirSync(out,{recursive:true});
 if(values.webgl){
@@ -24,6 +26,28 @@ if(values.webgl){
 }
 globalThis.OffscreenCanvas=class{constructor(w,h){return createCanvas(w,h)}};
 globalThis.document={createElement:()=>createCanvas(16,16)};
+// Derived from the actual assembled openings. These proposed inspection
+// poses are not fitted cameras and never enter the evidence register.
+function report(access,at=(x,z)=>[x,z]){
+  if(!access)throw Error(place+' does not expose residential access');
+  const counts={},rows=[];
+  for(const {id,reason,gate,line,drive,door,normal,ground,forecourt} of access){
+    const status=reason??(forecourt?'forecourt':'connected');
+    counts[status]=(counts[status]??0)+1;
+    const points=line?.map(p=>at(...p));
+    const length=points?.slice(1).reduce((d,[x,z],i)=>d+Math.hypot(x-points[i][0],z-points[i][1]),0);
+    const [x,z]=door??gate.end,[u,v]=gate?.outward??normal;
+    const [a,b]=gate?.centre??line?.at(-1)??[x+u*6,z+v*6];
+    const y=ground??gate.landing[0][1],run=Math.hypot(x-a,z-b);
+    const eye=at(a+u*3-v*4,b+v*3+u*4),target=at((a+x)/2,(b+z)/2);
+    const pose=[eye[0],y+Math.max(6,run*.73),eye[1],target[0],y+.4,target[1],59].map(x=>+x.toFixed(2));
+    rows.push([status,id,drive?'drive':'walk',gate?(gate.road??'unfitted'):'',length?.toFixed(1)??'',line?line.length-2:'',JSON.stringify(pose)]);
+  }
+  const priority=([status,,,edge])=>!['connected','forecourt'].includes(status)?0:edge==='unfitted'?1:2;
+  rows.sort((a,b)=>priority(a)-priority(b)||b[5]-a[5]||String(a[1]).localeCompare(String(b[1])));
+  writeFileSync(out+'/frontages.tsv',['status\tid\taccess\tverge road\tmetres\tbends\t--pose',...rows.map(r=>r.join('\t'))].join('\n')+'\n');
+  console.log(place,'frontages',counts);
+}
 let width=640,height=400,reference;
 if(match){
   const {worldCameras}=await import('./world-cameras.mjs');
@@ -81,6 +105,11 @@ if(place==='zborov'){
   const world=createScene(['ground','valley','relief'].map(key=>Uint8Array.from(elevation(key)).buffer));
   for(const key of reference?['square']:['castle-1680','village-1955','square','margaret']){
     const view=world.select(lookup(key),width/height);
+    if(values.frontages&&key==='square'){
+      const {estates}=await import('../packages/world/valley.js');
+      const {at}=await import('../packages/world/atlas.js');
+      report(estates[2026]?.network?.access,at);
+    }
     capture(reference?.camera??key,world.scene,reference?.shot??view);
   }
 }else{
@@ -100,5 +129,6 @@ if(place==='zborov'){
     model=compose({textured:false});
     view={eye:[40,56,76],target:[0,4,-26],fov:65};
   }else throw Error('Unknown place '+place);
+  if(values.frontages)report(model.access);
   capture(reference?.camera??'2026',model.group,reference?.shot??view,model.trees,model.detail);
 }

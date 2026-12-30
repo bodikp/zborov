@@ -2,6 +2,7 @@
 // Keep insertion order: the painters and light maps use that same order.
 import {Group} from 'three';
 import {construction} from '../architecture/batch.js';
+export {residentialFronts} from './residential.js';
 
 export function townAssembly({group=new Group(),library,placed}={}){
   const parts={};

@@ -611,8 +611,7 @@ export function groundPaint(){
    for(const {l,r} of yards?.rails??[])shade(l,r,1.12,.48)
    // The same indirect contact belongs beneath modern boundary walls
    // and low plants. Distance to the axis avoids seams between sections.
-   for(const {a,b,r} of network?.borders??[])shade(a,b,.86+1.42*r,r<.25?.55:.88)
-   for(const {a,b,r} of network?.paths??[])shade(a,b,.72+r,.38)
+   network?.shadeGround(shade)
    const plan=g.getImageData(0,0,width,height),light=visibility.image.data
    for(let i=0;i<light.length;i++)plan.data[i*4+1]=Math.max(plan.data[i*4+1],255-light[i])
    g.putImageData(plan,0,0);visibility.dispose()

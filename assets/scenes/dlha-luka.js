@@ -13,7 +13,8 @@ import {groundVisibility,applyVisibility} from '../materials/ground-visibility.j
 import * as T from 'three';
 import {construction,toolsFor} from '../architecture/batch.js';
 import {finishLibrary} from '../materials/architecture.js';
-import {townAssembly} from './town.js';
+import {townAssembly,residentialFronts} from './town.js';
+import {segment,streetEdges} from '../architecture/site-plan.js';
 import {lotFrame as frame,rectangularProperty,properties as resolveLots,buildProperties} from '../architecture/property.js';
 import {buildAnna} from '../architecture/dlha-luka.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
@@ -65,16 +66,25 @@ function terrain(group,library){
   return {height:sample,grass};
 }
 
-export function plotPlans(height=grade){
+const wayWidth=kind=>({stream:9.6,primary:7.2,service:3.3,footway:1.7,track:2.6,cycleway:2.3}[kind]??5.3);
+
+export function plotPlans(height=grade,entrances){
   const ground=drape(height);
+  const roads=[],barriers=[];
+  for(const {id,kind,points} of survey.ways){
+    const list=['footway','cycleway','stream'].includes(kind)?barriers:roads;
+    for(let i=1;i<points.length;i++)list.push(segment(points[i-1],points[i],wayWidth(kind)/2,id));
+  }
+  const streetEdge=streetEdges(roads,barriers);
+  const options=([id])=>({streetEdge,entrance:entrances?.get(id)});
   const nearby=survey.lots.filter(({at:[x,z]})=>x>-80&&x<205&&z>-140&&z<76);
   const inside=(x,z,r)=>nearby.some(({at:[u,v],width,depth,yaw})=>{
     const a=Math.cos(yaw),b=Math.sin(yaw);
     return Math.abs((x-u)*a-(z-v)*b)<width/2+r&&Math.abs((x-u)*b+(z-v)*a)<depth/2+r;
   });
   // Survey-derived additions already exclude occupied footprints.
-  return [...frontage.plots.map(row=>streetPlot(row,ground,inside)),
-    ...inferred.map(row=>streetPlot(row,ground,()=>false))];
+  return [...frontage.plots.map(row=>streetPlot(row,ground,inside,options(row))),
+    ...inferred.map(row=>streetPlot(row,ground,()=>false,options(row)))];
 }
 
 function streets(batch,plots,detail,height){
@@ -119,7 +129,7 @@ function streets(batch,plots,detail,height){
   }
   for(const {kind,id,points} of survey.ways){
     batch.part(id);
-    const width={stream:9.6,primary:7.2,service:3.3,footway:1.7,track:2.6,cycleway:2.3}[kind]??5.3;
+    const width=wayWidth(kind);
     if(id==='1447721673')continue;
     if(kind==='stream'){
       const {way,sections}=frontage.kamenec;
@@ -292,7 +302,6 @@ export function compose({textured=true}={}){
   const {height,grass}=terrain(group,library),ground=drape(height);
   const finish=(b,g)=>b.finish(g,library,{label:'Dlhá Lúka'});
   const detail=architecturalDetail(group,construction,finish);
-  const {paved,water,margins,bankHeight}=streets(batch,plotPlans(height),detail,height);
   const {x,z,yaw}=scene.instances[0].transform;
   batch.part('anna');buildAnna(batch,frame(x,z,yaw,height(x,z)));
   const entrances=buildProperties(properties(),{
@@ -307,23 +316,11 @@ export function compose({textured=true}={}){
       if(sign)shopBlade(local(b,point).at(entrance.x-1.74,2.55,lot.depth/2+.42),sign);
     }
   });
-  for(const plot of margins){
-    const entry=entrances.get(plot.id);
-    if(!entry)continue;
-    const [a,,b]=plot.point(...plot.plan.roads[0].path[0]);
-    const [u,,v]=entry;
-    const len=Math.hypot(u-a,v-b);
-    if(len<.35||len>19)continue;
-    // Never extend an inferred connection back into the road.
-    const [x,,z]=plot.point(0,0,0),[X,,Z]=plot.point(0,0,1);
-    if((u-x)*(X-x)+(v-z)*(Z-z)>-3.8)continue;
-    const {quad}=toolsFor(batch,ground);
-    const n=Math.ceil(len);
-    const pt=(j,k)=>[a+(u-a)*j/n+(v-b)*k/len,.058,b+(v-b)*j/n-(u-a)*k/len];
-    paved.push({a:[a,b],b:[u,v],r:.56});
-    batch.part(plot.id+'.path');
-    for(let i=0;i<n;i++)quad('crossing',0xc4b9a6,pt(i,-.56),pt(i,.56),pt(i+1,.56),pt(i+1,-.56));
-  }
+  const {paved,water,margins,bankHeight}=streets(batch,plotPlans(height,entrances),detail,height);
+  const fronts=residentialFronts({batch,pavedHeight:height,lots:survey.lots});
+  fronts.connectPlots(margins,entrances);
+  fronts.assemble();
+  paved.push(...fronts.paths);
   detail.seal();
   const streetStart=group.children.length;
   finish(batch,group);
@@ -364,7 +361,8 @@ export function compose({textured=true}={}){
       shade([x,z],[x,z],h*.52,.55);
       shade([x,z],[x,z],1.35,.84);
     }
+    fronts.shadeGround(shade);
     applyVisibility(grass,town.retain(map),grid);
   }
-  return {group,detail,walkingHeight,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:town.parts,dispose:town.dispose};
+  return {group,detail,walkingHeight,access:fronts.access,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:town.parts,dispose:town.dispose};
 }

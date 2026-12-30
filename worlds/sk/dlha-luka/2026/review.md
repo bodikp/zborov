@@ -65,3 +65,15 @@ In the assembled geometry view, the shop roof cuts across the lower tower and th
 [Camera Mineralna-01](cameras.json) uses [DL-FM-409444](https://www.freemap.sk/#map=17/49.336243/21.294964&layers=X~I&show=gallery-viewer/409444), photographed on 9 July 2022. Seven roof and post controls average 4.5 px error in a 600 × 400 frame. Two approximate birch bases and two eaves on the possible counterpart at way 70825794 average 26.7 px. Their identities are uncertain.
 
 The geometry render puts the blue eaves above the approach, but the hedge turns too far left. The broad opening and rectangular glazing miss the cream frame and clipped upper corners. The low pitched house to the right fails to reproduce the taller flat roof in the photograph. Confirm the parcel and number of storeys before changing a template. The software view omits the visitor tree layer, so the birch checks use positions only. People, playground equipment and weather are outside this placement check.
+
+## Shared frontage check · 2026
+
+Compared with `51a60c33` in full WebGL at 520 px. At way 70825350 the old walk ran beside the garage and both strips ended over three metres short of the road. The wide opening now leads to the garage. The narrower one lines up with the steps. The fence line and building stayed fixed. The change in paving colour across the gate is still conspicuous.
+
+Reproduce the overview and inside view with `node tools/compare-assembly.mjs exports/check dlha-luka house --webgl --full --width=520 --pose='[-29,11,-79,-10,1,-68,50]'` and a separate label with `[-15.8,2.42,-74.9,-11.6,1.4,-68,63]`. The side entrance check uses `[10,9.9,15,22,0.3,24,51]`. These are inspection poses. [Kostolna-01](cameras.json) and [the 2023 photo](https://www.freemap.sk/#map=17/49.331394/21.292793&layers=X~I&show=gallery-viewer/511738) show the wider street. They cannot resolve individual garage gates.
+
+Run `node tools/compare-assembly.mjs exports/check dlha-luka --frontages` for the current exceptions. The 135 fence lines include 114 with fitted road edges. Of the 228 crossing endpoints on these lines, 16 previously missed or overshot the modeled road edge by more than 25 cm. All now fall within 8 cm of that edge. This measures the internal fit to the road centreline and assigned width.
+
+Of 123 previous walks, 67 had paving triangle centres more than 3 cm inside a modeled footprint. The shared builder retained the other 56, rerouted 55 and added one. The same sample found no intrusions on the 112 current walks or 17 connected garage drives. Of 23 unresolved walks, 12 are obstructed, three exceed the reach limit, three have insufficient setback, four have no modeled door and one has only a vehicle entrance. One garage approach is obstructed. Gate positions inferred from templates still need street evidence. The public route and scores remain unchanged.
+
+Independent focused review of both 70825350 views recommended keeping the change. No new obstruction or floating edge was apparent. The broad, uniform verge still looks sparse beside the more enclosed and planted frontage visible in 2023.
