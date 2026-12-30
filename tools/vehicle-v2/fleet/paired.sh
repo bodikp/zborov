@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Use a fresh output directory. Test the E11 and E12 models in both sets
+# of poses to expose improvements attributable only to camera movement.
+set -eu
+t=tools/vehicle-v2/fleet
+root=$1
+export OPENBLAS_NUM_THREADS=1
+for stage in baseline refit geometry paired; do mkdir -p "$root/$stage"; done
+cp docs/experiments/vehicle-realism-v2/comparisons/E10/poses.json "$root/baseline/poses.json"
+node "$t/raster.mjs" "$root/baseline" final --e11 --finish --export
+python "$t/joint.py" "$root/baseline" "$root/paired"
+cmp "$root/paired/control.js" "$t/control.js"
+cp "$root/paired/poses.json" "$root/refit"
+cp "$root/baseline/poses.json" "$root/geometry"
+cp "$root/paired/nodes.json" "$root/geometry"
+for stage in refit geometry; do
+  PARKED="$root/baseline/final" node "$t/raster.mjs" "$root/$stage" final
+done
+node "$t/raster.mjs" "$root/paired" final --check --finish --export
+for stage in baseline refit geometry paired; do
+  d="$root/$stage"
+  python "$t/fit.py" "$d" final
+  python "$t/refine.py" "$d" final tmp --measure
+  python "$t/grille.py" "$d" final
+done

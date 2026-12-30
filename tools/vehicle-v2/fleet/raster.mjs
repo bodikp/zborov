@@ -1,3 +1,5 @@
+import {parked} from './parked.mjs';
+import {localFit} from './local.js';
 import {refine} from './field.js';
 import {fleetStudy,shell} from './model.js';
 import {finish} from './finish.js';
@@ -33,10 +35,17 @@ for(const key of Object.keys(views)){
    'press-wrap':{...study,wrap:true,shape:study.sections},
    'press-roll':study
  }[trial]??{profiles:study.profiles,ends:study.ends};
- const car=trial==='final'?fleetStudy(key,{textured:false,coach:!process.argv.includes('--e10')}):
+ const e10=process.argv.includes("--e10");
+ const paired=!e10&&!process.argv.includes("--e11");
+ const car=process.env.PARKED?parked(process.env.PARKED,key):
+   trial==="final"?fleetStudy(key,{textured:false,coach:!e10,paired}):
    trial.startsWith('refine')?shell(key,{bare:process.argv.includes('--bare')}):
    vehicle(key,true,trial.startsWith('press')?{study:experiment}:{});
  for(const step of process.argv.slice(4).filter(x=>x.endsWith('.json')))refine(car,json(step)[key]);
+ if(process.env.PARKED){
+   assert.ok(!process.argv.some(a=>['--finish','--check','--export'].includes(a)));
+   if(existsSync(root+'/nodes.json'))localFit(car,json(root+'/nodes.json')[key]);
+ }
  car.updateMatrixWorld(true);
  if(process.argv.includes("--bare")){
    const {L,W}=types[key];

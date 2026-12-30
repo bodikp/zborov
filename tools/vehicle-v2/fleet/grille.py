@@ -5,13 +5,7 @@ from PIL import Image,ImageDraw
 from scipy.spatial import ConvexHull
 import numpy as np
 
-# Exclude the chrome lip, plate and lower intake.
-traces={
-    'fabia':[23,163,41,169,49,177,89,184,76,211,55,210,32,201,23,193],
-    'kodiaq':[26,79,53,85,102,88,92,103,86,106,31,101,24,97],
-    'sprinter':[25,191,64,201,116,209,102,230,62,224,29,214],
-    't5':[336,173,394,170,433,163,439,185,398,194,335,201,343,192],
-}
+from targets import traces
 root=Path(sys.argv[1])
 folder=root/sys.argv[2]
 report={}

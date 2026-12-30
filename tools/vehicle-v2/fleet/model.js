@@ -1,3 +1,5 @@
+import {control} from './control.js';
+import {localFit} from './local.js';
 import {crown,wheel} from './coach.js';
 // Opt in from a scene. All meshes retain their normal equipment and wheel joints.
 import {vehicle} from '../../../assets/vehicles/transport.js';
@@ -20,13 +22,14 @@ export function shell(key,{bare=false,panels=false,coach=false}={}){
   return vehicle(key,true,{study});
 }
 
-export function fleetStudy(key,{textured=true,coach=true}={}){
+export function fleetStudy(key,{textured=true,coach=true,paired=coach}={}){
   const car=shell(key,{bare:true,panels:true,coach});
   for(const stage of fields)refine(car,stage[key],true);
   optics(car);
   plates(car,coach);
   envelope(car);
   if(coach)crown(car);
+  if(paired)localFit(car,control[key]);
   if(textured)finish(car);
   return car;
 }

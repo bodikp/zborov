@@ -80,17 +80,30 @@ bash "$t/render.sh" /tmp/vehicle-e10/registered "$HDRI" colour final
 
 ## E11 · Local geometry
 
-The default fleetStudy now includes the [E11](../../../docs/experiments/vehicle-realism-v2/comparisons/E11/README.md) changes. To compare with E10 at the same poses, add --e10 to the raster command in a separate directory.
+Use --e11 to reproduce the [E11](../../../docs/experiments/vehicle-realism-v2/comparisons/E11/README.md) changes. To compare with E10 at the same poses, add --e10 to the raster command in a separate directory.
 
 ```sh
 t=tools/vehicle-v2/fleet
 d=/tmp/geometry-e11
 mkdir -p "$d"
 cp docs/experiments/vehicle-realism-v2/comparisons/E10/poses.json "$d"
-node "$t/raster.mjs" "$d" final --finish --export --check
+node "$t/raster.mjs" "$d" final --finish --export --check --e11
 python "$t/grille.py" "$d" final
 python "$t/fit.py" "$d" final
 python "$t/refine.py" "$d" final tmp --measure
 SAMPLES=4 bash "$t/render.sh" "$d" "$HDRI" axes final
 SAMPLES=4 bash "$t/render.sh" "$d" "$HDRI" colour final
 ```
+
+## E12 · Paired fit
+
+The opt-in fleetStudy uses E12 by default. Pass paired:false for E11. Run the [four comparisons](../../../docs/experiments/vehicle-realism-v2/comparisons/E12/README.md) in a fresh directory from the repository root.
+
+```sh
+t=tools/vehicle-v2/fleet
+d=$(mktemp -d)
+bash "$t/paired.sh" "$d"
+SAMPLES=4 bash "$t/render.sh" "$d/paired" "$HDRI" colour final
+```
+
+The two crossed trials reuse parked GLBs for depth and mask measurements only. The paired trial rebuilds the full moving vehicle. The script checks the fitted controls against control.js before testing that factory.

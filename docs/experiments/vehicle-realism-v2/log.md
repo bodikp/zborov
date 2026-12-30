@@ -327,3 +327,7 @@ Straight rear inspections caught a failure hidden by the silhouette scores. The 
 ## E11 · Local grille measurements and four wheel designs
 
 Followed the E10 review with a sloped upper Sprinter cab, wheels specific to the four front references, Kodiaq rails, revised air intakes and independent grille masks. Held the E10 registered cameras fixed. The wheel faces and T5 grille improve visually. The older Kodiaq camera still exposes an error along the roof and the Fabia central grille is displaced. [Comparisons](comparisons/E11/README.md).
+
+## E12 · Paired body and camera fit
+
+Crossed both generations of cameras and bodies to isolate registration effects. Grilles improved with either camera set. The Kodiaq holdout worsened and the Fabia front still needs work. [Results and inspection renders](comparisons/E12/README.md).
