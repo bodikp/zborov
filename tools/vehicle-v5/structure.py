@@ -87,7 +87,13 @@ def structure(c, tree, hatch, hood):
             (c.F - 0.212, s * 0.365, c.lower + 0.18),
             0.048,
         )
-    box("Radiator carrier", "seals", (c.F - 0.24, 0, Z - 0.118), (0.081, 0.956, 0.32), 0.018)
+    box(
+        "Radiator carrier",
+        "seals",
+        (c.F - (0.327 if c.key == "kodiaq" else 0.24), 0, Z - 0.118),
+        (0.081, 0.956, 0.32),
+        0.018,
+    )
     box("Air cleaner", "seals", (c.A + 0.15, -0.306, Z + 0.017), (0.284, 0.223, 0.101), 0.021)
     box("Battery", "steel", (c.A - 0.144, -0.295, Z + 0.021), (0.21, 0.213, 0.142), 0.01)
     tube(

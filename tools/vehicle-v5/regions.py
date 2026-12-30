@@ -165,10 +165,10 @@ fabia = {
 }
 
 
-def check(root, key="kodiaq", observations=regions):
+def check(root, key="kodiaq", observations=regions, *, save=True):
     views = json.loads((root / f"{key}.json").read_text())
     parts = {}
-    review.load(root / f"{key}-finish.glb", parts=parts)
+    review.load(root / f"{key}-finish.glb", parts=parts, dimensions=save)
     out = {}
     for i, items in observations.items():
         row = views[i - 1]
@@ -191,7 +191,10 @@ def check(root, key="kodiaq", observations=regions):
             )
             ink.rectangle(observed, outline="#ffb43e", width=2)
             ink.rectangle(tuple(box), outline="#39daff", width=1)
-        image.save(root / f"{key}-regions-{i}.png")
+        if save:
+            image.save(root / f"{key}-regions-{i}.png")
+    if not save:
+        return out
     (root / ("regions.json" if key == "kodiaq" else f"{key}-regions.json")).write_text(
         json.dumps(out, indent=2) + "\n"
     )

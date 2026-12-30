@@ -98,12 +98,12 @@ def opening(x, y, z):
     return min(x - 1.68, z - sill(y), sill(y) + 0.122 - z, radius(min(1, max(0, v))) - abs(y))
 
 
-def duct(skin):
+def duct(skin, field=opening, depth=0.036, name="Intake"):
     """Split the bumper and extrude the *actual* perimeter into the recess."""
     from panels import split, tag
     from body import mesh
 
-    inset, skin = split(skin, opening)
+    inset, skin = split(skin, field)
     ids = {}
     polygons = []
     edges = set()
@@ -116,10 +116,10 @@ def duct(skin):
             else:
                 edges.add((a, b))
     n = len(ids)
-    verts = [(x - 0.036, y, z) for x, y, z in ids] + list(ids)
+    verts = [(x - depth, y, z) for x, y, z in ids] + list(ids)
     # The outer row is shared spatially with the fixed panel.
     polygons.extend((b, a, a + n, b + n) for a, b in sorted(edges))
-    tag(mesh("Intake", verts, polygons), "duct", "")
+    tag(mesh(name, verts, polygons), "duct", "")
     return skin
 
 
@@ -218,19 +218,21 @@ def rear(surface):
         )
 
 
-def visor(tree, hatch):
+def visor(tree, hatch, scout=False):
     """Loft a swept spoiler directly from the top skin to a rolled trailing lip."""
     from mathutils import Vector
 
     def span(u, v, under=False):
         a = 2 * u - 1
-        y = 0.602 * a
-        x = -1.627 + 0.006 * a * a
+        y = (0.638 if scout else 0.602) * a
+        x = (-1.911 + 0.037 * a * a) if scout else -1.627 + 0.006 * a * a
         root = tree.ray_cast(Vector((x, y, 2)), Vector((0, 0, -1)))[0]
-        length = 0.211 - 0.121 * a**6
+        length = 0.211 - 0.121 * a**6 if not scout else 0.168 - 0.112 * a**4
         z = root.z + 0.001 + 0.019 * sin(pi * v) - 0.016 * v * v
         if under:
             z -= (0.061 - 0.033 * a**6) * (0.41 + 0.59 * sin(0.42 * pi * v))
+            if scout:
+                z += (0.021 - 0.012 * a**6) * (1 - v) ** 2
         return Vector((x - length * v, y, z))
 
     patch("Spoiler", "enamel", 76, 20, span, hatch)

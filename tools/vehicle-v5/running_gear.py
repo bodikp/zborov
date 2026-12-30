@@ -139,6 +139,10 @@ def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
                             half = 0.159 - 0.073 * u + 0.069 * u**6
                         elif spokes:
                             half = 0.265 - 0.154 * u + 0.123 * u**6
+                        if not spokes:
+                            # Each Scout pair fans outward from one narrow fork.
+                            bend = 0.155 + 0.231 * u**1.65
+                            half = 0.146 - 0.064 * sin(pi * u) + 0.011 * u**6
                         a = phi + hand * bend + (2 * v - 1) * half
                         h = (
                             0.073
@@ -146,6 +150,9 @@ def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
                             + 0.012 * sin(pi * u)
                             - 0.006 * abs(2 * v - 1) ** 3
                         )
+                        if not spokes:
+                            h -= 0.012 * sin(pi * v) ** 2 * (0.42 + 0.58 * u)
+                            h += 0.003 * hand * (2 * v - 1)
                         return r, a, h
 
                     patch(

@@ -281,6 +281,11 @@ def master(c):
             # with a smaller departure angle than the hatch above.
             x -= b * min(1, t / 0.61) * 0.092 * v**5
             x += b * min(1, max(0, (t - 0.36) / 0.52)) * (0.012 + 0.16 * v**3)
+        if suv:
+            # Tuck both lower corners behind the wheel arch trim.
+            turn = max(0, min(1, (t - 0.73) / 0.27)) ** 1.35
+            side -= (a + b) * 0.022 * turn
+            x += (0.026 * b - 0.017 * a) * turn * v**3
         if suv and t > 0.61:
             side = 0.5 * side - 0.021 * (t - 0.61)
         return add(x + (front * a - tail * b) * blend, y + side * v, z * (1 - t) + low * t)

@@ -145,3 +145,28 @@ These means measure sparse landmark distances in pixels. All six cameras and obs
 [Front projection](fabia/fabia-regions-1.png) · [All measured parts](fabia/fabia-regions.json) · [Scout fifth projection](fabia/kodiaq-regions-5.png) · [Scout measurements](fabia/regions.json). Added the missing Scout view and integrated named component extents into the scorecard. The worst measured edge across the six Fabia views is 27.8 px on the grey lower intake. No car passes the box checks.
 
 [Independent motion](fabia/fabia-finish.motion.json) · [Simultaneous motion](fabia/fabia-finish.combined.json) · [Open poses](fabia/access.jpg) · [Steering](fabia/fabia-gap.json) · [Closed interfaces](fabia/fabia-finish.interfaces.json). No moving contact detected at the sampled opening positions. The Fabia steering envelope retains 22.37 mm clearance. Wheel cover and rim, lamp bucket and sheet, and hatch and spoiler remain among the closed pairs requiring inspection. Wiper articulation has no certified sweep.
+
+## Checkpoint 6 · Scout camera sensitivity and bumper construction
+
+[Previous and revised projections](scout-revision/kodiaq-progress.jpg) · [Worst edge per component](scout-revision/kodiaq-edges.png) · [Position and size errors](scout-revision/kodiaq-edges.json) · [Raw observations and projections](scout-revision/regions.json) · [Camera trial](scout-revision/axle.json)
+
+| Scout frame | Previous edge MAE | Revised edge MAE | Original landmark mean | Alternative camera mean |
+| --- | ---: | ---: | ---: | ---: |
+| Silver front, fit | 4.84 | 3.54 | 1.08 | 13.05 |
+| Silver rear, fit | 3.95 | 2.64 | 1.71 | 8.39 |
+| Blue studio front | 19.85 | 18.07 | 26.47 | 25.81 |
+| Blue studio rear | 7.38 | 9.54 | 28.64 | 30.68 |
+| Blue low angle | 9.50 | 8.99 | 10.82 | 15.39 |
+
+All values are pixels at 920 wide. Edge MAE averages the absolute errors of four sides per measured box. The same objects, observations and camera matrices are used on both exports. The upper grille and intake now include their recessed walls. The landmark means are unchanged. The separate camera experiment computes unrounded distances before averaging, giving a 0.01 px rounding difference on the studio rear. The check frames have been inspected during development.
+
+### Interventions
+
+1. The original silver front pose puts both lower rim edges about 12 px high. Tested an alternative registration using the wheel centres, lips, tyre contacts and a lens prior. On the two head-on photos allowed pitch and used roof, glass, wheel and ground anchors. Retained the original cameras and all five original scores. The straight-on front plate is still about 38 px too high even with the alternative pose. The rear mark on the tapered lamp remains ambiguous as described in checkpoint 2.
+2. Adapted the Golf's bumper cut to two apertures with separate depths, 47 mm for the upper grille and 52 mm below. Added folded vanes, a sensor cover and staggered open cells behind the fascia. The first upper recess hit the radiator carrier. Moved the carrier 87 mm inboard. Split the optical relief into three modules and a curved guide. They are approximations on the lens surface. They do not reproduce the internal lamp assembly.
+3. Reshaped the lower bumper turns, wheel spokes, shield and reflector ends. Mounted the medallions on their respective moving surfaces. The fitted front shield's worst edge improved from 12.0 to 3.7 px and the fitted rear reflector from 11.1 to 3.9 px. The straight-on rear badge worsened from 7.3 to 18.3 px. The low-angle mirror worsened from 11.1 to 19.1 px. The front grille's fitted left edge remains over 13 px out.
+4. Revised the window rake and sill, tapered the rear quarter, seated the rack on the roof and adapted the Golf spoiler loft to the hatch. Replaced a straight rear wiper tube with an arm and blade on the backlight. The first C-pillar trial had five moving triangle pairs at 1% rear door opening. Reduced the sweep and moved the window return away from the fixed sheet.
+
+[Cycles](scout-revision/kodiaq-cycle.png) · [Twelve views](scout-revision/kodiaq-clay.jpg) · [Stripes](scout-revision/kodiaq-stripe.jpg) · [Openings](scout-revision/access.jpg) · [Scorecard](scout-revision/scorecard.json)
+
+The second build from cached V4 input reproduced all 19 sets of landmark scores. The three other vehicles reproduced every measured box. All four completed the course and the discrete independent and simultaneous motion checks. The [Scout sweep](scout-revision/kodiaq-finish.combined.json) has no moving pairs at 22 samples. [Closed candidates](scout-revision/kodiaq-finish.interfaces.json) still include eight vane and grille triangle pairs, bonnet and fixed panels, and spoiler underside and liftgate. Review remains open. The 12 views show a boxy lower rear, raised hinge ends, a weak break between the bonnet and lamp and an uneven shoulder by the rear wheel. The side and rear pane transitions still need work. The front plate error and the inconsistent rear lamp correspondence are unresolved.

@@ -7,7 +7,7 @@ from specs import cars
 from fit import project, camera
 
 
-def load(path, opened=False, parts=None):
+def load(path, opened=False, parts=None, *, dimensions=True):
     b = path.read_bytes()
     off = 20 + int.from_bytes(b[12:16], "little")
     data = json.loads(b[20:off])
@@ -63,7 +63,7 @@ def load(path, opened=False, parts=None):
             fs.append(get(p["indices"]).astype("i") + k)
             vs.append(np.c_[X, N, np.full(len(X), code)])
             k += len(X)
-    if not opened:
+    if not opened and dimensions:
         size = np.ptp(bounds, axis=0)
         print(path.stem, "body envelope", size.round(4))
         path.with_suffix(".dimensions.json").write_text(json.dumps(size.tolist()))

@@ -1,0 +1,44 @@
+{
+ "kodiaq": [
+  {
+   "x": 1.4485000000000001,
+   "z": 0.793,
+   "lock": 30,
+   "at": -16,
+   "part": "seals",
+   "courseLimit": 19,
+   "courseGapMm": 41.35,
+   "radialGapMm": 41.35
+  },
+  {
+   "x": 1.4485000000000001,
+   "z": -0.793,
+   "lock": 30,
+   "at": 16,
+   "part": "seals",
+   "courseLimit": 19,
+   "courseGapMm": 41.35,
+   "radialGapMm": 41.35
+  },
+  {
+   "x": -1.3424999999999998,
+   "z": 0.788,
+   "lock": 0,
+   "at": 0,
+   "part": "seals",
+   "courseLimit": 0,
+   "courseGapMm": 58,
+   "radialGapMm": 58
+  },
+  {
+   "x": -1.3424999999999998,
+   "z": -0.788,
+   "lock": 0,
+   "at": 0,
+   "part": "seals",
+   "courseLimit": 0,
+   "courseGapMm": 58,
+   "radialGapMm": 58
+  }
+ ]
+}

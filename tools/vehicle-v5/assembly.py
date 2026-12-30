@@ -103,6 +103,15 @@ def build(name, folder):
         - 0.035 * max(0, (x - a + 0.33) / 0.44) ** 2
     )
 
+    if suv:
+        # Fixed rear quarter, a swept C-post and rising daylight opening.
+        belt = lambda x: 1.141 - 0.019 * x
+        end = (
+            lambda z: c.end
+            + 0.50 * (1 - smooth((z - 0.35) / (ez - 0.39)))
+            + 0.031 * smooth((z - ez) / 0.4)
+        )
+        centre = lambda z: c.mid - 0.053 * max(0, z - 1.05) / 0.55
     if sedan:
         import liftback
 
@@ -143,13 +152,13 @@ def build(name, folder):
                     return mk6.side_window(x, y, z, centre, start)
                 if sedan:
                     return liftback.side_window(x, y, z, centre, start)
-                back = end(max(ez, z)) + 0.044
-                r = 0.09
+                back = end(max(ez, z)) + 0.048
+                r = 0.058
                 return min(
                     z - belt(x) - 0.012,
                     top(x) - z - 0.016,
                     start(z) - 0.063 - x,
-                    abs(x - centre(z)) - 0.038,
+                    abs(x - centre(z)) - 0.027,
                     x - back,
                     r - hypot(max(0, r - x + back), max(0, r - z + belt(x))),
                 )
@@ -191,8 +200,8 @@ def build(name, folder):
             skin,
             lambda x, y, z: min(
                 abs(y) - 0.611,
-                c.end - 0.018 - x,
-                x - e - 0.156 - 0.52 * (z - ez),
+                end(max(ez, z)) - 0.018 - x,
+                x - e - 0.283 - 0.68 * (z - ez),
                 z - belt(x) - 0.012,
                 top(x) - z - 0.017,
             ),
@@ -227,9 +236,9 @@ def build(name, folder):
         lid,
         lambda x, y, z: min(
             d - x,
-            z - ez - (0.029 if golf else 0),
+            z - ez - (0.029 if golf else 0.036 if suv else 0),
             x - e + 0.096 - 0.1 * (y / ey) ** 2 if sedan else 1,
-            dz - z + (0.012 if golf else 0),
+            dz - z + (0.012 if golf else 0.023 if suv else 0),
             ey + (dy - ey) * (z - ez) / (dz - ez) - abs(y) + (0.014 if golf else 0),
         ),
         hatch,
@@ -240,8 +249,11 @@ def build(name, folder):
         skin,
         lambda x, y, z: min(
             x - scuttle(y),
-            by - 0.097 * (x - b) - abs(y),
-            z - c.lip - 0.013,
+            by - (0.025 if suv else 0.097) * (x - b) - abs(y),
+            z
+            - c.lip
+            - (0.003 if suv else 0.013)
+            + (0.061 * (1 - smooth((abs(y) - 0.055) / 0.063)) if suv else 0),
             c.F - 0.066 - 0.30 * (y / by) ** 4 - x,
         ),
     )
@@ -255,7 +267,7 @@ def build(name, folder):
                 scuttle(y) - x,
                 x - a - 0.09 + 0.102 * (y / ay) ** 2,
                 ay + (by - ay) * (x - a) / (b - a) - abs(y),
-                z - bz,
+                z - bz + 0.049,
             )
         ),
         "",
@@ -272,27 +284,25 @@ def build(name, folder):
         wiper = f"Wipers:screen:1.01:{pin.x}:{pin.z}:{-pin.y}"
         patch("Wiper blade", "seals", 44, 4, blade, wiper)
         tube("Wiper arm", "seals", pin, blade(0.55, 0.5), 0.005, wiper)
+    if suv:
+        from golf import duct
+        from scout import opening, upper_cut
+
+        skin = duct(skin, opening, 0.052)
+        skin = duct(skin, upper_cut, 0.047, "Grille")
     if golf:
         skin = mk6.duct(skin)
     part("Fixed panels", skin, "enamel")
     from details import faces
 
     for i, view in enumerate(views[:2]):
-        landmarks.extend(faces(c, view, tree, hatch))
+        landmarks.extend(faces(c, view, tree, hatch, hood))
     np.save(folder / (name + "-points.npy"), landmarks)
     if suv:
         for s in (1, -1):
-            patch(
-                "Longitudinal rail",
-                "chrome",
-                60,
-                16,
-                lambda u, v: (
-                    d + 0.15 + (a - d - 0.32) * u,
-                    s * (0.533 + 0.022 * cos(2 * pi * v)),
-                    c.H - 0.068 + 0.05 * sin(pi * u) ** 0.33 + 0.018 * sin(2 * pi * v),
-                ),
-            )
+            from scout import rail
+
+            rail(tree, s, c)
     for s in (1, -1):
 
         def flank(x, z, offset):
@@ -358,33 +368,17 @@ def build(name, folder):
         if golf:
             mk6.visor(tree, hatch)
         else:
-            patch(
-                "Spoiler",
-                "enamel",
-                52,
-                20,
-                lambda u, v: (
-                    d - 0.068 - 0.062 * cos(2 * pi * v) * sin(pi * u) ** 0.26,
-                    dy * (2 * u - 1),
-                    dz + 0.051 - 0.033 * (2 * u - 1) ** 2 + 0.028 * sin(2 * pi * v),
-                ),
-                hatch,
-            )
+            from golf import visor
+            from scout import parked
 
-            # Loft the underside into the actual hatch above the glass.
-            def web(u, v):
-                y = dy * (2 * u - 1) * 0.966
-                z = dz + 0.053 - 0.031 * (y / dy) ** 2
-                skin = tree.ray_cast(Vector((d + 0.008, y, 2)), Vector((0, 0, -1)))[0]
-                edge = Vector((d - 0.068, y, z - 0.01))
-                return edge.lerp(skin, v)
-
-            patch("Spoiler web", "enamel", 52, 8, web, hatch)
-        arm = tree.ray_cast(Vector((-3, 0, ez + 0.053)), Vector((1, 0, 0)))[0]
-        if arm:
-            arm.x -= 0.023
-            oval("Rear spindle", "seals", arm, (0.033, 0.021, 0.021), hatch)
-            tube("Rear wiper", "seals", arm, arm + Vector((0.014, 0.415, 0.02)), 0.011, hatch)
+            visor(tree, hatch, scout=True)
+            parked(tree, hatch)
+        if golf:
+            arm = tree.ray_cast(Vector((-3, 0, ez + 0.053)), Vector((1, 0, 0)))[0]
+            if arm:
+                arm.x -= 0.023
+                oval("Rear spindle", "seals", arm, (0.033, 0.021, 0.021), hatch)
+                tube("Rear wiper", "seals", arm, arm + Vector((0.014, 0.415, 0.02)), 0.011, hatch)
     # Interior surfaces visible through moving panels
     box("Floor pan", "seals", (c.mid, 0, c.lower + 0.043), (2.2, 1.21, 0.06), 0.022)
     for x in (0.15, -0.79):

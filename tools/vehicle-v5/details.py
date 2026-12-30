@@ -77,7 +77,7 @@ lines = {
 }
 
 
-def faces(c, view, tree, hatch):
+def faces(c, view, tree, hatch, hood):
     k = view["s"]
     back = k < 0
     suv = c.key == "kodiaq"
@@ -142,23 +142,9 @@ def faces(c, view, tree, hatch):
                     lambda u, v: on(u, side + 0.021 * (v - 0.5), 0.005 + 0.002 * sin(pi * v)),
                 )
         if suv and not back:
-            patch(
-                "LED guide",
-                "chrome",
-                48,
-                6,
-                lambda u, v: on(0.02 + 0.90 * u, 0.812 - 0.101 * v - 0.41 * u**12, 0.008),
-            )
-            for i in range(6):
-                patch(
-                    "Optic partition",
-                    "steel",
-                    6,
-                    12,
-                    lambda u, v: on(
-                        0.14 + 0.119 * i + 0.014 * u, 0.094 + 0.564 * v, 0.005 + 0.003 * sin(pi * u)
-                    ),
-                )
+            from scout import lamp
+
+            lamp(on)
         elif sedan and not back:
             liftback.optics(on)
         elif golf:
@@ -170,7 +156,7 @@ def faces(c, view, tree, hatch):
         for edge in (0, 1):
             patch("Lens edge", "seals", 40, 3, lambda u, t: on(u, edge, 0.004 - 0.008 * t))
             patch("Lens edge", "seals", 20, 3, lambda v, t: on(edge, v, 0.004 - 0.008 * t))
-        if sedan and back:
+        if suv or (sedan and back):
             continue
         patch(
             "Indicator",
@@ -234,6 +220,15 @@ def faces(c, view, tree, hatch):
     )
     if back and not golf:
         z = min(z, c.back[1][2] - 0.04)
+    if suv:
+        from scout import medallion
+
+        medallion(surface, k, 1.099 if back else 0.991, hatch if back else hood)
+        if back:
+            from scout import valance
+
+            valance(surface, hatch)
+        return marks
     p = surface(0, z, 0.008)
     r = (0.061 if back else 0.081) if golf else 0.044
     oval("Badge rim", "chrome", p, (0.023, r, r), hatch if back else "")
@@ -244,10 +239,6 @@ def faces(c, view, tree, hatch):
         (0.015, r * 0.85, r * 0.85),
         hatch if back else "",
     )
-    if back and suv:
-        from scout import valance
-
-        valance(surface, hatch)
-    elif back and golf:
+    if back and golf:
         mk6.rear(surface)
     return marks

@@ -4,6 +4,41 @@ from math import sin, pi, exp
 from fixtures import patch
 
 
+def sill(y):
+    return 0.447 + 0.062 * (abs(y) / 0.846) ** 3
+
+
+def opening(x, y, z):
+    t = (z - sill(y)) / 0.122
+    return min(
+        x - 1.71,
+        z - sill(y),
+        sill(y) + 0.122 - z,
+        0.847 - 0.017 * t - 0.012 * (2 * max(0, min(1, t)) - 1) ** 8 - abs(y),
+    )
+
+
+def notch(y):
+    return 0.039 / (1 + exp(155 * (abs(y) - 0.106)))
+
+
+def width(v):
+    return 0.415 + 0.128 * v - 0.012 * v**6 - 0.035 * (1 - v) ** 9
+
+
+def upper_cut(x, y, z):
+    # Invert the parameterized grille at constant lateral coordinate.
+    v = max(0, min(1, (z - 0.724) / 0.232))
+    for i in range(4):
+        v = max(0, min(1, (z - 0.724 - 0.011 * (y / width(v)) ** 2 + notch(y) * v**2) / 0.232))
+    return min(
+        x - 1.87,
+        width(v) - abs(y),
+        z - 0.724 - 0.011 * (y / width(0)) ** 2,
+        0.956 + 0.011 * (y / width(1)) ** 2 - notch(y) - z,
+    )
+
+
 def nose(surface):
     def place(y, z, depth):
         # One shared longitudinal depth direction keeps adjacent strips registered
@@ -14,16 +49,14 @@ def nose(surface):
 
     def grille(u, v, d):
         a = 2 * u - 1
-        w = 0.397 + 0.146 * v - 0.023 * v**6 - 0.04 * (1 - v) ** 9
-        y = a * w
-        notch = 0.028 / (1 + exp(155 * (abs(y) - 0.106)))
-        z = 0.742 + 0.198 * v + 0.014 * a * a - notch * v**2
+        y = a * width(v)
+        z = 0.724 + 0.232 * v + 0.011 * a * a - notch(y) * v**2
         return place(y, z, d)
 
     def mouth(u, v, d):
         a = 2 * u - 1
-        y = (0.85 - 0.016 * v - 0.014 * (2 * v - 1) ** 10) * a
-        z = 0.449 + 0.113 * v + (0.069 + 0.013 * v) * a**4
+        y = (0.847 - 0.017 * v - 0.012 * (2 * v - 1) ** 8) * a
+        z = sill(y) + 0.122 * v
         return place(y, z, d)
 
     def rim(fn, width):
@@ -43,18 +76,15 @@ def nose(surface):
                 8,
                 lambda u, v: fn(side + sign * width * v * 0.18, u, height(v)),
             )
-            patch("Recess wall", "seals", 100, 2, lambda u, v: fn(u, side, 0.005 * v))
-            patch("Cheek wall", "seals", 36, 2, lambda u, v: fn(side, u, 0.005 * v))
 
-    patch("Grille", "duct", 96, 32, lambda u, v: grille(u, v, 0.003))
     rim(grille, 0.088)
     for i in range(-6, 7):
 
         def vane(u, v):
             return grille(
-                0.5 + 0.071 * (i + (v - 0.5) * 0.64),
-                0.098 + 0.80 * u,
-                0.004 + 0.012 * sin(pi * v) ** 0.34,
+                0.5 + 0.070 * (i + (v - 0.5) * 0.64),
+                0.104 + 0.792 * u,
+                -0.016 + 0.021 * sin(pi * v) ** 0.34,
             )
 
         patch("Folded vane", "steel", 32, 10, vane)
@@ -64,7 +94,7 @@ def nose(surface):
             32,
             3,
             lambda u, v: grille(
-                0.5 + 0.071 * (i - 0.18 + 0.09 * v), 0.13 + 0.723 * u, 0.016 + 0.002 * sin(pi * v)
+                0.5 + 0.070 * (i - 0.18 + 0.09 * v), 0.13 + 0.723 * u, 0.005 + 0.002 * sin(pi * v)
             ),
         )
     patch(
@@ -72,28 +102,58 @@ def nose(surface):
         "seals",
         26,
         14,
-        lambda u, v: grille(0.399 + 0.202 * u, 0.245 + 0.533 * v, 0.019),
+        lambda u, v: grille(0.399 + 0.202 * u, 0.245 + 0.533 * v, 0.012),
     )
-    patch("Intake", "duct", 112, 32, lambda u, v: mouth(u, v, 0.003))
-    rim(mouth, 0.04)
-    for i in range(4):
-        patch(
-            "Intake slat",
-            "steel",
-            112,
-            6,
-            lambda u, v: mouth(
-                0.012 + 0.976 * u,
-                0.143 + 0.195 * i + (0.13 if i == 3 else 0.043) * v,
-                0.004 + 0.005 * sin(pi * v),
-            ),
-        )
+    # Extruded staggered cells sit behind the actual cut in the fascia.
+    from math import cos
+    from body import mesh
+    from panels import tag
+
+    verts, faces = [], []
+    for row in range(-2, 3):
+        for col in range(-14, 15):
+            y0 = 0.057 * (col + 0.5 * (row % 2))
+            if abs(y0) > 0.784:
+                continue
+            base = len(verts)
+            for radius, d in [(1, -0.016), (0.89, -0.016), (0.89, -0.032), (1, -0.032)]:
+                for k in range(6):
+                    a = pi * k / 3 + pi / 6
+                    y = y0 + 0.032 * radius * cos(a)
+                    z = sill(y) + 0.061 + row * 0.018 + 0.0116 * radius * sin(a)
+                    verts.append(tuple(place(y, z, d)))
+            for n in range(4):
+                for k in range(6):
+                    faces.append(
+                        tuple(
+                            base + 6 * (i % 4) + j % 6
+                            for i, j in ((n, k), (n, k + 1), (n + 1, k + 1), (n + 1, k))
+                        )
+                    )
+    tag(mesh("Intake cells", verts, faces), "steel", "")
+    patch(
+        "Intake slat",
+        "steel",
+        112,
+        8,
+        lambda u, v: mouth(0.03 + 0.94 * u, 0.89 + 0.077 * v, -0.007 + 0.005 * sin(pi * v)),
+    )
+
+    patch(
+        "Apron trim",
+        "seals",
+        108,
+        20,
+        lambda u, v: place(
+            (0.82 + 0.042 * v) * (2 * u - 1), 0.289 + 0.15 * v + 0.036 * (2 * u - 1) ** 4, 0.003
+        ),
+    )
 
     def shield(u, v, d):
         a = 2 * u - 1
         return place(
-            (0.804 - 0.034 * v**5) * a,
-            0.336 + 0.089 * v + 0.035 * a**4,
+            (0.815 - 0.034 * v**5) * a,
+            0.303 + 0.116 * v + 0.029 * a**4,
             0.006 + 0.02 * sin(pi * v) ** 0.56 + d,
         )
 
@@ -120,7 +180,7 @@ def nose(surface):
     for side in (-1, 1):
 
         def fog(u, v, d):
-            y = side * (0.578 + 0.264 * u + 0.047 * (1 - u) * v - 0.01 * (2 * v - 1) ** 6)
+            y = side * (0.567 + 0.275 * u + 0.047 * (1 - u) * v - 0.01 * (2 * v - 1) ** 6)
             return place(y, 0.735 + 0.032 * u + (0.03 + 0.054 * u) * (v - 0.5), d)
 
         patch("Auxiliary lamp surround", "seals", 32, 12, lambda u, v: fog(u, v, 0.005))
@@ -253,8 +313,8 @@ def valance(surface, hatch):
             24,
             12,
             lambda u, v: pt(
-                s * (0.62 + (0.19 + 0.014 * v) * u),
-                0.645 + 0.040 * v,
+                s * (0.622 + (0.200 + 0.015 * v) * u),
+                0.650 + 0.040 * v,
                 0.007 + 0.003 * sin(pi * v),
             ),
         )
@@ -269,8 +329,8 @@ def valance(surface, hatch):
     def lower(u, v, depth):
         a = 2 * u - 1
         return pt(
-            a * (0.813 - 0.037 * v - 0.025 * v**6),
-            0.286 + 0.127 * v + 0.012 * a * a,
+            a * (0.825 - 0.037 * v - 0.025 * v**6),
+            0.296 + 0.116 * v + 0.012 * a * a,
             0.009 + 0.021 * sin(pi * v) ** 0.65 + depth,
         )
 
@@ -301,7 +361,8 @@ def mirror(c, s, joint):
     from trim import tube
 
     b, _, z = c.front[1]
-    b -= 0.069 if c.key == "kodiaq" else 0.091 if c.key == "golf" else -0.035
+    b -= 0.138 if c.key == "kodiaq" else 0.091 if c.key == "golf" else -0.035
+    cy, radius = (0.975, 0.108) if c.key == "kodiaq" else (c.w + 0.054, 0.115)
     if c.key == "golf":
         z -= 0.046
     tube(
@@ -324,7 +385,7 @@ def mirror(c, s, joint):
         r = (1 - v**2) ** 0.46
         return (
             b - 0.251 + 0.137 * v - 0.018 * y * r,
-            s * ((c.w + 0.054) + 0.115 * y * r),
+            s * (cy + radius * y * r),
             z + 0.083 + 0.069 * h * r - 0.019 * y * r,
         )
 
@@ -333,8 +394,8 @@ def mirror(c, s, joint):
     def glass(u, v):
         x, y, h = section(u, 0)
         return (
-            x + 0.004 * v + 0.018 * (s * y - (c.w + 0.054)) / 0.115 * v,
-            y + (s * (c.w + 0.054) - y) * v,
+            x + 0.004 * v + 0.018 * (s * y - cy) / radius * v,
+            y + (s * cy - y) * v,
             h + (z + 0.083 - h) * v,
         )
 
@@ -345,8 +406,122 @@ def mirror(c, s, joint):
         angle = pi * u
         return (
             b - 0.251 + 0.14 * sin(angle) - 0.018 * cos(angle),
-            s * ((c.w + 0.054) + 0.113 * cos(angle)),
+            s * (cy + (radius - 0.002) * cos(angle)),
             z + 0.046 + 0.009 * v - 0.019 * cos(angle),
         )
 
     patch("Mirror repeater", "chrome", 36, 4, repeater, joint)
+
+
+def parked(tree, hatch):
+    from trim import oval, tube
+    from mathutils import Vector
+
+    def at(y, z, r):
+        p, n, *_ = tree.ray_cast(Vector((-3, y, z)), Vector((1, 0, 0)))
+        return p + n * r
+
+    def arm(u, v):
+        return at(
+            0.238 * u,
+            1.214 + 0.004 * u + (0.041 - 0.025 * u) * (v - 0.5),
+            0.021 + 0.011 * sin(pi * v),
+        )
+
+    def blade(u, v):
+        return at(0.034 + 0.405 * u, 1.208 + 0.004 * u + 0.012 * v, 0.003 + 0.006 * sin(pi * v))
+
+    oval("Rear spindle", "seals", at(0, 1.218, 0.018), (0.031, 0.027, 0.023), hatch)
+    patch("Rear wiper", "seals", 44, 10, arm, hatch)
+    patch("Hatch blade", "seals", 58, 8, blade, hatch)
+    tube("Wiper link", "seals", arm(1, 0.5), blade(0.5, 0.5), 0.007, hatch)
+
+
+def medallion(surface, sign, z, joint):
+    from math import cos
+
+    # Conform to the curved bonnet instead of sinking a sphere into the shut line.
+    def disk(u, r, depth):
+        a = u * 2 * pi
+        p = surface(0.049 * r * cos(a), z + 0.043 * r * sin(a), 0)
+        p.x += depth * sign
+        return p
+
+    patch(
+        "Badge rim",
+        "chrome",
+        64,
+        12,
+        lambda u, v: disk(u, 0.79 + 0.21 * v, 0.006 + 0.006 * sin(pi * v)),
+        joint,
+    )
+    patch(
+        "Badge face",
+        "steel",
+        64,
+        12,
+        lambda u, v: disk(u, 0.79 * (1 - 0.999 * v), 0.006 + 0.004 * sin(0.5 * pi * v)),
+        joint,
+    )
+    patch("Badge edge", "seals", 64, 4, lambda u, v: disk(u, 1, 0.006 * v), joint)
+
+
+def rail(tree, s, c):
+    from math import cos
+    from mathutils import Vector
+
+    def section(u, v):
+        a = 2 * pi * v
+        x = -1.743 + 1.94 * u
+        y = s * (0.532 + 0.022 * cos(a))
+        pt = tree.ray_cast(Vector((x, y, 2)), Vector((0, 0, -1)))[0]
+        end = min(1, u / 0.083, (1 - u) / 0.083)
+        z = pt.z + (c.H - 0.018 - 0.032 * (2 * u - 1) ** 2 - pt.z) * sin(pi * end / 2)
+        return (x, y, z + 0.018 * sin(a))
+
+    patch("Longitudinal rail", "chrome", 86, 22, section)
+
+
+def lamp(on):
+    # Visible optical relief on the inner panel. The projected footprint stays
+    # fixed. Bound each part inside the housing in the original UV domain.
+    from math import cos, copysign
+
+    for centre, rad in ((0.224, 0.148), (0.561, 0.159), (0.817, 0.082)):
+
+        def sample(u, r, d):
+            a = 2 * pi * u
+            x = copysign(abs(cos(a)) ** 0.59, cos(a))
+            y = copysign(abs(sin(a)) ** 0.67, sin(a))
+            return on(centre + rad * r * x, 0.394 + 0.236 * r * y - 0.027 * r * x, d)
+
+        patch(
+            "Optic bezel",
+            "seals",
+            52,
+            7,
+            lambda u, v: sample(u, 0.929 + 0.071 * v, 0.006 + 0.002 * sin(pi * v)),
+        )
+        patch(
+            "Projector",
+            "chrome",
+            52,
+            12,
+            lambda u, v: sample(u, 0.929 * (1 - 0.999 * v), 0.006 + 0.006 * sin(0.5 * pi * v)),
+        )
+    patch(
+        "LED guide",
+        "chrome",
+        60,
+        8,
+        lambda u, v: on(
+            0.039 + 0.925 * u, 0.88 - 0.097 * v - 0.49 * u**14, 0.006 + 0.003 * sin(pi * v)
+        ),
+    )
+    patch(
+        "Indicator",
+        "indicator",
+        42,
+        5,
+        lambda u, v: on(0.078 + 0.785 * u, 0.694 + 0.039 * v, 0.006 + 0.002 * sin(pi * v)),
+    )
