@@ -115,21 +115,29 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     assert.ok(verge.filter(t=>t.x>14).length>=3,'east trees');
     const southernTrees=model.trees.filter(t=>t.z>449&&t.z<499&&t.x>3&&t.x<16);
     assert.equal(southernTrees.length,3,'duplicate crown candidates or missing verge trees');
-    const east=[[25.9,361],[26.2,383],[26.1,393],[21.6,428],
+    const east=[[26.6,315],[26.45,326],[25.9,344],[25.9,361],[26.2,383],[26.1,393],[21.6,428],
       [19.9,438],[17.1,460],[15.9,475],[13.5,492],[11.95,504]];
+    // The deep wings at 9, 10 and 12 formerly fell back to doorless
+    // blocks. Frontage orientation also matters for the short pair at 5/7.
+    const junction=['3','4','5','6','7','8','9','10','11','12'];
     const row=['26','28','30','32','34','35','36','37','38','39'];
-    for(const no of row){
+    for(const no of [...junction,...row]){
       const lot=survey.lots.find(l=>l.street==='Kpt. Nálepku'&&l.no===no);
       assert.equal(lot.level,'L1');
-      const openings=model.access.filter(e=>e.id===lot.id);
-      assert.equal(openings.length,1,no);
-      const [{reason,door,normal,line}]=openings;
+      const entries=model.access.filter(e=>e.id===lot.id);
+      assert.equal(entries.length,1,no);
+      const [{door,normal,line,reason,publicFront}]=entries;
+      if(['5','7'].includes(no))assert.ok(publicFront,no+' fenced across forecourt');
       assert.ok(!reason,no+' '+reason);
-      assert.ok(normal[0]<-.7,no+' faces a party wall');
       assert.ok(lot.ring.some((a,i,r)=>distance(door,a,r[(i+1)%r.length])<.01),no+' door off wall');
-      assert.ok(east.slice(1).some((b,i)=>distance(line.at(-1),east[i],b)<=.99),no+' misses pavement');
-      assert.ok(Math.abs(line.at(-1)[1]-door[1])<1,no+' indirect path');
+      const right=lot.at[0]>0,walk=right?east:west;
+      assert.ok((right?-1:1)*normal[0]>.95,no+' faces the wrong way');
+      assert.ok(walk.slice(1).some((b,i)=>distance(line.at(-1),walk[i],b)<=(right?.99:.91)),no+' misses walk');
+      assert.ok(Math.abs(line.at(-1)[1]-door[1])<(no==='3'?5:1),no+' indirect path');
     }
+    assert.equal(above(-20,335),undefined,'Nálepku 3 fills the yard');
+    assert.ok(above(-11,335)>6,'Nálepku 3 missing street range');
+    for(const [x,z] of [[32,348],[32,359]])assert.ok(above(x,z)-grade(x,z)>6,'lost upper storey at '+z);
     for(const {id,ring,no,at} of survey.lots.filter(l=>l.street==='Kpt. Nálepku'&&l.level==='L2')){
       const openings=model.access.filter(e=>e.id===id);
       assert.equal(openings.length,1,no);

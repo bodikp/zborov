@@ -20,7 +20,7 @@ import {settlementCover} from '../ground/settlement.js';
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {grade,level,nearest,avenue,route} from '../../packages/world/bardejov.js';
 import survey from '../../places/sk/localities/bardejov/survey.json' with {type:'json'};
-import {houses} from '../../places/sk/localities/bardejov/houses.js';
+import {houses,junctionRow} from '../../places/sk/localities/bardejov/houses.js';
 
 const {min,max,abs,hypot,cos,sin,PI}=Math;
 const ground=(x,y,z)=>[x,grade(x,z)+y,z];
@@ -29,8 +29,14 @@ const widths={primary:8,secondary:7,tertiary:7,residential:5.6,service:3.7,footw
 // would put its side entrance. Use the common fitted shell and the longest
 // street-facing edge. Keep its dimensions independent of the L2 treatments.
 const attached=l=>l.street==='Kpt. Nálepku'&&l.at[0]>0&&l.at[1]>425&&l.at[1]<505;
-const plots=survey.lots.filter(l=>l.street==='Kpt. Nálepku'&&(l.level==='L2'||attached(l)));
+const plots=survey.lots.filter(l=>l.street==='Kpt. Nálepku'&&(l.level==='L2'||junctionRow[l.no]||attached(l)));
 const fits=Object.fromEntries(plots.map(l=>{
+  if(junctionRow[l.no]){
+    const [edge,tone,ridge,rise]=junctionRow[l.no];
+    const upper=l.levels===2,corner=l.no==='3';
+    const surveyed={edge,tone,ridge,rise,bays:corner?7:upper?4:3,entry:upper||corner?'centre':Number(l.id)%2?'left':'right'};
+    return [l.id,{template:upper?'ironwork':'triple',eave:upper?6.78:corner?4.1:3.72,surveyed}];
+  }
   if(attached(l)){
     const lengths=l.ring.map((a,i)=>{
       const [dx,dz]=sub(l.ring[(i+1)%l.ring.length],a);
@@ -263,11 +269,17 @@ function streets(batch){
     next-=len;
   }
   // MP-167 shows a second pavement along the attached frontages.
-  const eastWalk=[[25.9,361],[26.2,383],[26.1,393],[21.6,428],
+  const eastWalk=[[26.6,315],[26.45,326],[25.9,344],[25.9,361],[26.2,383],[26.1,393],[21.6,428],
     [19.9,438],[17.1,460],[15.9,475],[13.5,492],[11.95,504]];
   batch.part('Nálepku east pavement');
   strip(eastWalk,1.96,.089,'paving',0xbdb5ab);
   for(let i=1;i<eastWalk.length;i++)walks.push(segment(eastWalk[i-1],eastWalk[i],.98,'eastWalk'));
+  // Link the east landing to the paved strip along the attached houses.
+  // The paved area in front of 5 and 7 includes the bays visible on MP-167.
+  for(const [a,b,w] of [[[21.56,325.7],[26.45,326],3.17],[[3.65,346.9],[2.54,367.6],9.5]]){
+    strip([a,b],w,.058,'gravel',0xbdb9af);
+    walks.push(segment(a,b,w/2,'forecourt'));
+  }
   // Breaks between tree crowns on the east verge in MP-167.
   // These are paved parking pockets, not inferred vehicle entrances.
   batch.part('Nálepku parking');
@@ -336,7 +348,9 @@ function gardens(batch,detail,lanes,walks,entries){
     if(fits[id]){
       // A continuous paved edge on the east. On the west allow
       // garden returns beside the path where the measured gap permits.
-      fronts.opening(lot,entries.get(id),at[0]>0);
+      // MP-167 shows paving through the setback at 5 and 7.
+      const paved=at[0]>0||lot.no==='5'||lot.no==='7';
+      fronts.opening(lot,entries.get(id),paved);
       continue;
     }
     if(!['Puškinova','Kpt. Nálepku'].includes(street)||at[1]<340||at[1]>489)continue;
@@ -389,7 +403,7 @@ export function compose({textured=true}={}){
   }
   for(const [x,z,h] of survey.trees){
     if(x>4&&x<92&&z>-110&&z<102)continue;
-    if(x>-2&&x<24&&(z>360&&z<500||z>330&&z<347))continue;
+    if(x>-2&&x<24&&z>330&&z<500)continue;
     tree(x,z,h);
   }
   for(const [x,z,h] of [[2.6,291,11.4],[-7.6,285.5,12],[-15,276,10],
@@ -399,7 +413,10 @@ export function compose({textured=true}={}){
     batch.part('pit/'+x);
     frame(batch,ground).box('verge',0x75834b,x,.089,z,3.5,.032,4.1);
   }
-  for(const s of [-1,1])tree(13.6+s*4.55,348,8.1+cos(348));
+  batch.part('Nálepku forecourt tree pit');
+  frame(batch,ground).box('verge',0x817e5d,5.25,.064,349,1.8,.018,2.5);
+  tree(5.25,349,9.4,'lime');
+  tree(20.5,349,9.6,'lime');
   // MP-167 crown centres adjusted clear of paths. BJ-FM-674877
   // shows broad crowns on both sides. Species and height are inferred.
   for(const [x,z,h] of [[18.5,369,11],[18,388,11.8],[17.3,394,10.4],[16,407,8.3],[15.65,412,6.8],[15.4,426.5,12],

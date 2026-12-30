@@ -37,3 +37,21 @@ export const houses={
   '24':{edge:2,template:'garden',eave:3.49,paint:0xf1dfca,bays:3,entry:'right',
     rise:2.58,ridge:joined(65,0,68,80),tone:0x525b6a,stack:[31.4,422.4]}
 };
+
+// L1 beside the splitter island. The BJ-OSM-01 house tags give storeys
+// on the east. MP-167 3-8 shows a narrow street range and long lower
+// returns. Estimate the front depth as a fraction of the entire plot.
+// For west fronts the local horizontal axis points north.
+export const junctionRow={
+  // edge, roof tone, ridge, rise
+  '4': [7,0xb76b4d,joined(38,0,78,68),2.4],
+  '6': [3,0x954f37,['x',0,0,57],2.5],
+  '8': [1,0x696667,joined(54,0,69,73),2.35],
+  '10':[3,0xc6c3b7,joined(27,0,60,50),1.95],
+  '12':[0,0xb57760,joined(19,15,87,48),1.72],
+  '3': [2,0xb87554,joined(56,14,40,46),2.95],
+  '5': [0,0x8d969e,joined(74,0,55,58),1.55],
+  '7': [2,0x475568,joined(61,0,56,46),2.3],
+  '9': [3,0xb0b7b7,joined(26,38,100,67),1.85],
+  '11':[4,0xb39980,['x',0,0,50],1.95]
+};
