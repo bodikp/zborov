@@ -20,6 +20,7 @@ import {treeLayer} from '../vegetation/tree-layer.js';
 import {settlementCover} from '../ground/settlement.js';
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {grade,level,nearest,avenue,route} from '../../packages/world/bardejov.js';
+import park from '../../places/sk/localities/bardejov/park.json' with {type:'json'};
 import survey from '../../places/sk/localities/bardejov/survey.json' with {type:'json'};
 import {houses,junctionRow,puskinova} from '../../places/sk/localities/bardejov/houses.js';
 
@@ -114,7 +115,11 @@ function rowSpec(row){
   const square=street==='Radničné námestie',corner=id==='113553119';
   const palette=[0xe6ba7e,0xd6ccad,0xefddc7,0xe7ab8a,0xf0d295,0xc2d2c3,0xf2deba,0xd9a58d];
   if(row.rearLine||id==='113552934')return northSpec(row,palette[seed%8]);
-  return {...row,seed,base:level((z+v)/2)+.05,plinth:1.45,
+  // The return lies below the square. Anchor each threshold to the
+  // cross-street slope, keeping the long church range on a deep base.
+  const west=street==='Františkánov'||street==='Kláštorská';
+  const base=west?grade((x+u)/2,(z+v)/2):level((z+v)/2);
+  return {...row,seed,base:base+.05,plinth:west?2.6:1.45,
     type:square?'merchant':'plain',bays:Math.max(2,Math.round(w/3.35)),
     ground:corner?4.24:3.68+seed%5*.14,storey:3.4+seed%7*.13,pitch:corner?34:29+seed%9,
     depth:corner?22.65:row.depth,siteRoof:corner,
@@ -283,6 +288,25 @@ function streets(batch){
     batch.part(id);
     for(let i=1;i<points.length;i++)(foot?walks:lanes).push(segment(points[i-1],points[i],w/2,id));
     if(['276195322','1268140431','1271159557','1271159558'].includes(id))continue;
+    // MP-167 3-8. Two asphalt zebras on the Jiráskova return,
+    // then a short crossing on setts outside the park.
+    if(['1268140438','1077217310','1268140444'].includes(id)){
+      const a=points[0],b=points.at(-1),axis=unit(sub(b,a)),side=perp(axis);
+      const length=hypot(...sub(b,a)),refuge=id==='1077217310';
+      const cobbles=id==='1268140444';
+      strip(points,3.4,.093,cobbles?'court':'asphalt',cobbles?0xaea18e:0x676666);
+      if(refuge){
+        const centre=mix(a,b,.5);
+        strip([add(centre,axis,-.88),add(centre,axis,.88)],3.6,.101,'paving',0xc8b9a6);
+      }
+      for(let i=.8;i<length-.5;i+=.9){
+        if(refuge&&Math.abs(i-length/2)<1.1)continue;
+        const p=add(a,axis,i);
+        strip([add(p,side,-1.53),add(p,side,1.53)],.44,.114,'stripe',0xe6e2d8);
+      }
+      continue;
+    }
+    if(id==='1268140436')continue; // unmarked, asphalt road surface
     if(!foot)strip(points,w+1.1,.028,'gravel',0xa69e91);
     strip(points,w,surfaceHeight(id,foot?.079:setts?.057:.042),foot?'paving':setts?'court':'asphalt',
       foot?0xc4b8a7:setts?0xa99e8d:0x676666);
@@ -370,13 +394,13 @@ function streets(batch){
     const row=side===1?[[82,-100],[86,14],[80,97]]:[[9,-100],[14,-43],[24,96]];
     strip(row,7.8,.084,'paving',0xc5bba8);
   }
-  strip(route.slice(-9,-3),8.1,.087,'court',0xb1a18a);
+  strip(survey.ways.find(w=>w.id==='241746956').points,8.1,.087,'court',0xb1a18a);
   strip([[29.5,98],[27.4,186]],14.6,.082,'court',0xb6aa92);
   flat.box('court',0xb1a798,24,.04,198,32,.106,30);
   strip([[23,199],[19.8,214],[17,244],[6,245]],5.5,.101,'court',0xbab09f,flat);
   strip(route.slice(12,18),2.4,.094,'paving',0xbeb19e,flat);
   // The measured pavement continues around the corner onto 1271163191.
-  // Follow the visible bend into the service lane, leaving the private
+  // Follow the visible bend into the service lane, leaving the adjoining
   // parking area north of the dogleg outside the walking corridor.
   const bend=route.findIndex(([x,z])=>x===-111.04&&z===371.5);
   if(bend<0)throw Error('Missing Puškinova pavement endpoint');
@@ -384,7 +408,7 @@ function streets(batch){
   // Join the end of the pavement to the road. Use the mapped asphalt
   // for the two mapped ways 368753500 and 276195323.
   strip(route.slice(bend,bend+3),3.3,.092,'asphalt',0x676666);
-  strip(route.slice(-12,-8),3.3,.092,'asphalt',0x85807b);
+
   const apron=junction(batch,t,strip);
   batch.part('543108449');bridge(batch,level(245));
   for(const {id,points} of survey.walls){
@@ -500,7 +524,13 @@ export function compose({textured=true}={}){
     const id='bj/'+x+'/'+z;
     trees.push(treePlacement(id,x,grade(x,z)-.025,z,h,abs(sin(x*31+z*17))*.98,{kind}));
   }
+  const canopy=new Map(park.map(([x,z,h])=>[x+'/'+z,h]));
   for(const [x,z,h] of survey.trees){
+    const height=canopy.get(x+'/'+z);
+    if(height!==undefined){
+      if(height>=5)tree(x,z,height,'lime');
+      continue;
+    }
     if(x>4&&x<92&&z>-110&&z<102)continue;
     if(x>-2&&x<24&&z>330&&z<500)continue;
     tree(x,z,h);

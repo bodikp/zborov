@@ -161,6 +161,23 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       assert.equal(partAt(hit),'1268140431');
       assert.match(hit.object.name,/stripe$/);
     }
+    // The former shortcut drew asphalt diagonally through the park.
+    // Follow the three mapped zebras and the footway beneath the trees.
+    for(const id of ['1268140438','1077217310','1268140444']){
+      const {points}=survey.ways.find(w=>w.id===id);
+      const [x,z]=points[0],[u,v]=points.at(-1);
+      const k=1.7/Math.hypot(u-x,v-z);
+      const hit=surface(x+k*(u-x),z+k*(v-z));
+      assert.equal(partAt(hit),id);
+      assert.match(hit.object.name,/stripe$/);
+      for(const [a,b] of points){
+        // The north kerb on Františkánov is tight against No. 5.
+        const tolerance=id==='1268140444'&&b===105.75?.55:.02;
+        assert.ok(route.some(([i,j])=>Math.hypot(i-a,j-b)<tolerance),id);
+      }
+    }
+    assert.equal(partAt(surface(-149.84,144.87)),'387644614');
+    assert.equal(ground(-165.21,187.32),null);
     // A passing deck test previously hid walls across two arch mouths.
     const eye=new Vector3(...cameras['Most-01'].pose.slice(0,3));
     assert.ok(eye.z>249&&eye.y-grade(eye.x,eye.z)>1);

@@ -61,3 +61,7 @@ The [west approach and reverse aerial](review.md#basilica-ridge-and-tower) expos
 ## North of the basilica
 
 The [shared townhouse generator](../../../../assets/architecture/townhouse.js) supplies the six merchant ranges, the former gymnasium and both volumes of No. 50. Keep a single placement for that block. Its shallow roofs approximate the aerial outline. Check the setbacks, parapets and windows against a modern view looking north along the east pavement. The [surface survey](../../../../places/sk/localities/bardejov/surface.csv) constrains the roof envelope alone.
+
+## Jiráskova and the park
+
+Reuse the [street surfaces and crossing markings](../../../../assets/scenes/bardejov.js) and the shared lime tree for the [mapped park path](../../../../places/sk/localities/bardejov/README.md#return-through-the-park). Check the island noses, signs, kerbs and tree clearances at street level. No. 4 on Františkánov still has a simplified wall and roof along the return. Check the end wall and tower against modern obliques before refining the silhouette.

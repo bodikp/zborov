@@ -17,6 +17,22 @@
       "notes": "Retrieval date. Way geometry and address tags support planning. See locality notes for the cut and connectivity limits."
     },
     {
+      "id": "BJ-CITY-WORKS",
+      "type": "web",
+      "title": "Oznam o prekopávkach",
+      "source": "https://www.bardejov.sk/index.php?option=com_content&view=article&id=258:oznam-o-prekopavkach&catid=41:informacie-pre-vas&Itemid=41",
+      "date": "2026-08-12",
+      "credit": "Mesto Bardejov",
+      "license": "unknown",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Jiráskova"
+      ],
+      "notes": "Update date. The July 2026 Jiráskova closure concerns the stretch from Dlhý rad to Partizánska and Hviezdoslavova. The notice leaves pedestrian access to the southern bridge and Puškinova unresolved."
+    },
+    {
       "id": "BJ-CITY-CORE",
       "type": "web",
       "title": "Historické jadro",

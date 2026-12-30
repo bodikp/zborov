@@ -55,6 +55,23 @@ def north_grade(cache):
     print(']}')
 
 
+def park_canopy(cache):
+    import json
+
+    x, z, s, t = cut(cache)
+    keep = (x > -190) & (x < -67) & (z > 96) & (z < 178)
+    x, z, h = x[keep], z[keep], (s-t)[keep]
+    root = Path(__file__).resolve().parents[1] / 'places/sk/localities/bardejov'
+    # MP-167 candidates can fall on turf. Keep low values in the
+    # record so the assembly can exclude those false positives.
+    rows = []
+    for i, j, _ in json.loads((root/'survey.json').read_text())['trees']:
+        if -180 < i < -80 and 113 < j < 159:
+            cells = h[(x-i)**2 + (z-j)**2 < 9]
+            rows.append([i, j, round(float(np.percentile(cells, 85)), 1)])
+    print('[\n' + ',\n'.join(json.dumps(row) for row in rows) + '\n]')
+
+
 def report(cache, roofs=False):
     import json
     from shapely import Polygon, contains_xy
@@ -99,7 +116,9 @@ def report(cache, roofs=False):
 if __name__ == '__main__':
     cache = Path(sys.argv[1])
     cache.mkdir(parents=True, exist_ok=True)
-    if '--north' in sys.argv[2:]:
+    if '--park' in sys.argv[2:]:
+        park_canopy(cache)
+    elif '--north' in sys.argv[2:]:
         north_grade(cache)
     else:
         report(cache, roofs='--roofs' in sys.argv[2:])

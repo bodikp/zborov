@@ -6,6 +6,11 @@
       "notes": "Retrieval date. Way geometry and address tags support planning. See locality notes for the cut and connectivity limits."
     },
     {
+      "id": "BJ-CITY-WORKS",
+      "use": "support",
+      "notes": "Update date. The July 2026 Jiráskova closure concerns the stretch from Dlhý rad to Partizánska and Hviezdoslavova. The notice leaves pedestrian access to the southern bridge and Puškinova unresolved."
+    },
+    {
       "id": "BJ-CITY-CORE",
       "use": "support",
       "notes": "Basilica west tower and polygonal sanctuary, town hall oriel and carved details. Historical account, no contemporary height control."

@@ -26,7 +26,10 @@ function streetLevel(x,z){
   // Fade before the next road. Keep the carriageway datum unchanged.
   const bank=1.85*ease((2-x)/15)*ease((x+68)/38)*ease((z-352)/42)*ease((490-z)/49);
   const fall=.68*ease((x-20)/16)*ease((80-x)/25)*ease((z-330)/36)*ease((448-z)/55);
-  return level(z)+west*slope-1.14*ease(west/56)*ease((190-z)/55)+bank-fall;
+  // MP-182 along the Jiráskova service lane. Its last descent is
+  // steeper than the park approach, ending at the unmarked crossing.
+  const lane=ease((z-243)/20)*ease((351-z)/89)*ease((x+170)/30)*ease((-70-x)/30);
+  return level(z)+lane+west*slope-1.14*ease(west/56)*ease((190-z)/55)+bank-fall;
 }
 // MP-100 GLO-30 is a surface model. Use only low-frequency relief
 // beyond the surveyed town, blending out the street profile at its edge.
