@@ -1,0 +1,56 @@
+# Bardejov · Old town and southern neighbourhood
+
+Bardejov (also Bártfa and Bartfeld) in Bardejov district, Slovakia. The English name is Bardejov. The [2021 district table](../../../../evidence/collections/bardejov-district/coverage.csv) gives SK0411519006 and 2,536 family houses citywide. Keep the district Lab key and the separate Dlhá Lúka study intact. Use sk.bardejov for this town and bardejov-town for its collection.
+
+[Summer 2026 target](../../../../worlds/sk/bardejov/2026/target.md) · [Route and scope](route.geojson) · [Building register](footprints.csv) · [Sources and photo search](../../../../evidence/collections/bardejov-town/README.md) · [Selected evidence](../../../../worlds/sk/bardejov/2026/evidence.json)
+
+## Can the walk connect the square and the gardens?
+
+Yes in plan. **Turn west across the high bridge at Horná brána.** The original eastward sketch approached the lower path in the ditch. The [August 2026 view from below](https://commons.wikimedia.org/?curid=198089260) shows a grass floor and five arch positions with brick surrounds in masonry. The 2025 aerial shows the deck, the west landing and the crossing. Model these as different levels. The old amphitheatre seating in BJ-FM-9984 and the screening in BJ-FM-9397 belong to earlier states. The city describes a lost gate tower and earlier bridges in BJ-CITY-GATE. Preserve the surviving arc. Do not reconstruct the medieval gate in 2026.
+
+The [working line](route.geojson) totals approximately **1.72 km** in plan. The 282 m square approach and 977 m return are sketches. The central 464 m follows connected OSM footways. The estimate includes the loop around the town hall and excludes exploratory detours. It establishes neither public opening hours nor safe, continuous or step-free access.
+
+| Leg | Map control | What to verify at eye level |
+| --- | --- | --- |
+| Basilica to Rhodyho | Walk east of the hall, cross at the south end and enter between Rhodyho 1 and Radničné námestie 27. | Check the arcade and steps at No. 1. The line touches its footprint at node 11805885931. Maintain clearance from the piers. |
+| Rhodyho to the outer wall | Ways 1271291055 and 543108450, 67 and 72 m. | Preserve the change from narrow setts to an open paved terrace. BJ-FM-511840 and 511842 show a tower, benches and glazed stair enclosure. |
+| Bridge to Jiráskova | 543108449 is a 37 m viaduct in plan. Continue on 814520473, 368451082 and 1268140430. | Keep the deck above the moat. Tunnel 1271291052, stairs 1271159543 and informal path 1552003080 are separate. Check parapets and both landings. |
+| Roundabout to Sv. Jakuba | Cross the western arm on 1268140431, a mapped 14 m zebra with island. Use 387797069 then 1271163190 along the west pavement to node 11804778685. | Check the island, dropped kerbs, tree pits and the turn west. Crossing 1271159557 leads across Kpt. Nálepku and is optional. |
+| Return | Follow Sv. Jakuba 483642615, Puškinova pavements 1271163191 or 1271163192, the short offset 368753500 and service lane 276195323 to Jiráskova. Return via Františkánov and the west square row. | Puškinova road 241746959 has destination access. Verify the pavement ends and pedestrian access at the dogleg before routing. Inspect the junction at Františkánov in reverse. |
+
+## What can be built from the evidence?
+
+The 13.88 ha working polygon came from the agreed north-up sketch. It is a search boundary. Complete visible plots and preserve corner returns. The register has **250 intersecting closed building ways**, 222 with centroids inside, of which 147 carry a house number. The remaining 28 need edge decisions. Check the north-east wall of the square including No. 7 on the edge and the sightline past No. 6 outside. No. 1–6 continue along the north approach. The earlier 100–150 principal-building estimate cannot substitute for these counts. A way may represent a wing, a whole institution or an outbuilding.
+
+| Treatment | Local evidence and limits | Next control |
+| --- | --- | --- |
+| L3 · Bazilika sv. Egídia | 188074579, footprint envelope about 57 × 34 m. BJ-CITY-CORE describes the west tower, three aisles and polygonal sanctuary. BJ-FM-9768 gives the skyline from the south, 9352 the tower openings. | Obtain a measured section, resolve spire and roof heights and reserve independent north and side views. No fitted camera. |
+| L3 · Historic town hall | 42146740, about 29 × 16 m. The aerial shows the long roof and offset projection. BJ-MESTO-03 and 04 show steep triangular gables, BJ-FM-9835 the oriel, 9691 carved detail. | Check stair landings, oriel depth, height and the opposite long wall. Test the changing overlap with the basilica on both sides. |
+| L2 · South corners | Rhodyho 1 (113553360) and square 27 (113553119). [October 2026](https://commons.wikimedia.org/?curid=205186175) shows three street arches, a side return, steps, grey painted quoins and a deep eave at No. 1. The image description references monument 1731, as does the mapped building. | Verify summer finishes and the other corner. No. 26 adjacent has a painted façade and pointed portal per BJ-CITY-HOUSES. Do not transfer these to 27. |
+| L2 · Upper Gate | The arc, bridge and junction are one connected custom site outside the building count. See route controls above. | Measure both ground levels, arch openings and parapets. Do not equate the 37 m path with a masonry length. |
+| L2 · West row | Kpt. Nálepku 13, 15, 17, 19, 21 and 23. Mapped areas 83–187 m². Minimum distance to road centreline 14.2–15.1 m. Gardens appear through breaks. | For each house verify openings, gate, drive, fence and renovation state. BJ-FM-9720 shows 422/9 outside this run. |
+| L2 · East row | North to south 14, **16A**, 16, 18, 20, 22 and 24, 126–207 m² and 16.2–18.0 m from the road line. 16A and 16 share conscription number 377 but have separate outlines. Only 14, 16A, 16 and 18 explicitly carry one-storey gabled tags in this group. | Preserve their order. Check joined roofs, party walls, rear additions and whether each gate survives. The aerial and BJ-FM-674877 cannot establish 13 individual façades. |
+| L1 · Other 205 core ways | 43 core ways carry the square address including the two landmarks, 41 Kpt. Nálepku, 13 Puškinova and nine Rhodyho. These counts include custom sites. | Vary adjoining roof heights and passage widths. Keep mixed uses and hospital edge. Sample both renovated and older plots on Puškinova before fixing presets. |
+
+Use the [merchant frontage](../../../../assets/building/urban/frontage/merchant/brief.md) as a starting point for the typically three-axis, two-storey square houses with through passages described in BJ-CITY-HOUSES. Test BJ-MESTO-09 to 12 for variation. Preserve the square’s central open paving and tree pits along the sides. Check [granite setts](../../../../assets/material/paving/granite/setts/brief.md) at Rhodyho before assigning a stone type. The [district gable template](../../../../assets/building/modern/house/gable-front/brief.md) fits selected detached buildings. Narrow attached wings need individual plans. The [bridge asset](../../../../assets/infrastructure/bridge/span/brief.md) provides deck checks. This site still needs its own masonry geometry.
+
+[Prešov](../presov/README.md) shows why a guided camera cannot prove the connection at a doorway. [Košice](../kosice/cathedral-survey.md) separates roof checks from threshold levels. Use the [Dlhá Lúka review](../../../../worlds/sk/dlha-luka/2026/review.md) for gate and verge checks and [Zborov measurements](../zborov/survey.md) for roof joins and driveway openings. No quality score or camera calibration transfers.
+
+## Survey and limitations
+
+- BJ-OSM-01, retrieved 30 December 2026. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), derived database under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). GeoJSON uses WGS84 longitude and latitude. Project to EPSG:32634 for metres. Intersect closed building ways with the GeoJSON polygon, repair invalid rings with a zero buffer and use polygon centroids for membership. No relation assembly, untagged sites or parcel ownership inferred. Envelope sizes use minimum rotated rectangles. House distances are polygon-to-way 374850897 minima, not setbacks from kerbs. Middle route follows shared nodes between the stated endpoints. Intersecting the three lines with all 250 polygons finds only the corner touch, with no positive length inside. Street furniture, surface continuity and headroom remain untested.
+- [National map register](../../../../research/maps/README.md) MP-167, BARDEJOV_3-7 and 3-8 RGB plus TFW. Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC, CC BY 4.0. EPSG:5514, 15 cm cells. MP-168 eastern flight polygon 18_2453 covers the entire envelope on 12 August 2025. Compared reduced windows at 30–45 cm sampling. Adjacent flight and orthophoto data are related. No independently measured registration residuals. Roof displacement, tree occlusion and shadows limit boundaries.
+- MP-184 © ÚGKK SR. Project to EPSG:8353. LOT37 records 123, 130, 138 and 144 each cover the polygon, record 111 overlaps about 18% (zero-based). Request 37_Bardejov_22_519632_5459179_f_c.las, 37_Bardejov_22_520088_5460517_d_c.las, 37_Bardejov_22_520563_5460412_c_c.las and 37_Bardejov_22_520816_5458275_f_c.las first. Only the point-file index and MP-182/183 archive directories were read. Heights and roof pitches await actual points or paired DMR/DMP cuts with Bpv control. Zborov’s archived byte ranges cover another site.
+- MP-100 N49 E021 Copernicus GLO-30, surface heights at eight route stations span roughly 282–303 m, higher to the south. Trees and roofs contribute. Never use these samples for door or moat heights. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA.
+- [1955 SMO5](https://www.staremapy.sk/c/BJ/Bardejov/1955/SMO5/) is a catalogue lead. The sheet was not registered. The date of the neighbourhood and individual houses remains unresolved. No assumption that the residential strip was a separate settlement.
+
+### SHA-256 of inspected inputs
+
+| Input | Digest |
+| --- | --- |
+| BJ-OSM-01 XML | 1e3c5c8fd93a1c25a5e4da987760568d06d52d72696adc3b7dfb8ae0b1f84c8a |
+| MP-167 3-7 TIFF | 07de9ba4dac0f71b312a8a9a8a9bfb10245f110e71b5d46be5db4d22927e1335 |
+| MP-167 3-8 TIFF | 8e78201e39fe0f9fa2f86da84a066d4430d0aebb5b122aef303d47d16d148271 |
+| MP-168 ZIP | 224dd9b565e289b163adafdb47feaac38685bbdcdc004310a2391ef2cd713579 |
+| MP-184 ZIP | 15f7303c864af88cf97e7f7a5493d0f4a1a90fad84a9aa1a23cdc6d0fefa386f |
+| MP-100 TIFF | 5a687404bf0bbbc0d3d9c5fc99eafb520a441d42605d856b25da7a1c86e6c185 |

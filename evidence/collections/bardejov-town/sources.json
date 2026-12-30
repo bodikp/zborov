@@ -1,0 +1,452 @@
+{
+  "sources": [
+    {
+      "id": "BJ-OSM-01",
+      "type": "dataset",
+      "title": "Bardejov centre and southern approach",
+      "source": "https://api.openstreetmap.org/api/0.6/map?bbox=21.2695,49.286,21.278,49.295",
+      "date": "2026-12-30",
+      "credit": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Retrieval date. Way geometry and address tags support planning. See locality notes for the cut and connectivity limits."
+    },
+    {
+      "id": "BJ-CITY-CORE",
+      "type": "web",
+      "title": "Historické jadro",
+      "source": "https://www.bardejov.sk/turizmus/2252-historicke-jadro",
+      "date": null,
+      "credit": "Mesto Bardejov",
+      "license": "unknown",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Historické jadro"
+      ],
+      "notes": "Basilica west tower and polygonal sanctuary, town hall oriel and carved details. Historical account, no contemporary height control."
+    },
+    {
+      "id": "BJ-CITY-HOUSES",
+      "type": "web",
+      "title": "Meštianske domy",
+      "source": "https://www.bardejov.sk/turizmus/2255-mestianske-domy",
+      "date": null,
+      "credit": "Mesto Bardejov",
+      "license": "unknown",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Meštianske domy"
+      ],
+      "notes": "Three-axis two-storey houses and through passages. Specific exceptions include painted No. 26 and stucco No. 41."
+    },
+    {
+      "id": "BJ-CITY-GATE",
+      "type": "web",
+      "title": "Bašty, pamätníky, pomníky",
+      "source": "https://www.bardejov.sk/turizmus/2256-basty-pamaetniky-pomniky",
+      "date": null,
+      "credit": "Mesto Bardejov",
+      "license": "unknown",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bašty, pamätníky, pomníky"
+      ],
+      "notes": "Horná brána s barbakánom describes the arc and earlier bridges. Do not copy the historical gate into the modern state."
+    },
+    {
+      "id": "BJ-WM-95599377",
+      "type": "image",
+      "title": "Bardejov, Chrám svätých Petra a Pavla, 2020 01.jpg",
+      "source": "https://commons.wikimedia.org/?curid=95599377",
+      "date": "2020-08-08",
+      "credit": "Robert Jahoda",
+      "license": "CC BY-SA 4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "South approach"
+      ],
+      "notes": "Tower sightline along Jiráskova. Gallery thumbnail only."
+    },
+    {
+      "id": "BJ-WM-198089260",
+      "type": "image",
+      "title": "Most pri hornej bráne v Bardejove a bývalý amfiteáter.jpg",
+      "source": "https://commons.wikimedia.org/?curid=198089260",
+      "date": "2026-08-23",
+      "credit": "EfreetSK",
+      "license": "CC BY-SA 4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Upper gate"
+      ],
+      "notes": "August 2026 outer face. Five arch positions with brick surrounds, stone masonry and grass below. No deck clearance or structural survey. Reduced original."
+    },
+    {
+      "id": "BJ-WM-70756500",
+      "type": "image",
+      "title": "BARDEJOV, AB-042.jpg",
+      "source": "https://commons.wikimedia.org/?curid=70756500",
+      "date": "2018-06-03",
+      "credit": "Antekbojar",
+      "license": "CC BY-SA 4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "South approach"
+      ],
+      "notes": "Institutional building and tree screen on Jiráskova. Gallery thumbnail only."
+    },
+    {
+      "id": "BJ-WM-205186175",
+      "type": "image",
+      "title": "Bardejov - Dom na križovatke ulíc Rhodyho a Františkánska, 2026.jpg",
+      "source": "https://commons.wikimedia.org/?curid=205186175",
+      "date": "2026-10-23",
+      "credit": "Patrik Kunec",
+      "license": "CC BY-SA 4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Rhodyho"
+      ],
+      "notes": "Rhodyho corner arcade and projecting eaves. October postdates summer. Reduced original."
+    },
+    {
+      "id": "BJ-WM-70756151",
+      "type": "image",
+      "title": "BARDEJOV, AB-027.jpg",
+      "source": "https://commons.wikimedia.org/?curid=70756151",
+      "date": "2018-06-03",
+      "credit": "Antekbojar",
+      "license": "CC BY-SA 4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Rhodyho"
+      ],
+      "notes": "Down Rhodyho, joined elevations, street width and skyline. Gallery thumbnail only."
+    },
+    {
+      "id": "BJ-WM-11269680",
+      "type": "image",
+      "title": "Bardejov, Rhodyho (1).jpg",
+      "source": "https://commons.wikimedia.org/?curid=11269680",
+      "date": "2010-08-22",
+      "credit": "Doko Ing. Mgr. Jozef Kotulič",
+      "license": "CC BY-SA 3.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Rhodyho"
+      ],
+      "notes": "Arcade and adjoining frontages, earlier state. Gallery thumbnail only."
+    },
+    {
+      "id": "BJ-WM-70756511",
+      "type": "image",
+      "title": "BARDEJOV, AB-050.jpg",
+      "source": "https://commons.wikimedia.org/?curid=70756511",
+      "date": "2018-06-03",
+      "credit": "Antekbojar",
+      "license": "CC BY-SA 4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "South approach"
+      ],
+      "notes": "Roundabout and wall context only. Reduced original."
+    },
+    {
+      "id": "BJ-WM-70756517",
+      "type": "image",
+      "title": "BARDEJOV, AB-054.jpg",
+      "source": "https://commons.wikimedia.org/?curid=70756517",
+      "date": "2018-06-03",
+      "credit": "Antekbojar",
+      "license": "CC BY-SA 4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "South approach"
+      ],
+      "notes": "Junction context. Does not establish individual house finishes. Reduced original."
+    },
+    {
+      "id": "BJ-WM-70756501",
+      "type": "image",
+      "title": "BARDEJOV, AB-043.jpg",
+      "source": "https://commons.wikimedia.org/?curid=70756501",
+      "date": "2018-06-03",
+      "credit": "Antekbojar",
+      "license": "CC BY-SA 4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "South approach"
+      ],
+      "notes": "Low buildings beside Jiráskova. Gallery thumbnail only."
+    },
+    {
+      "id": "BJ-FM-511840",
+      "type": "image",
+      "title": "Bardejov 511840",
+      "source": "https://www.freemap.sk/#map=18/49.290829/21.275415&layers=X~I&show=gallery-viewer/511840",
+      "date": "2023-07-11",
+      "credit": "Filip009",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Tower and café edge at southern exit. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-511842",
+      "type": "image",
+      "title": "Bardejov 511842",
+      "source": "https://www.freemap.sk/#map=18/49.290684/21.275520&layers=X~I&show=gallery-viewer/511842",
+      "date": "2023-07-11",
+      "credit": "Filip009",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Glass stair enclosure, benches and setts at upper level. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-511843",
+      "type": "image",
+      "title": "Bardejov 511843",
+      "source": "https://www.freemap.sk/#map=18/49.290596/21.275574&layers=X~I&show=gallery-viewer/511843",
+      "date": "2023-07-11",
+      "credit": "Filip009",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Stair interior. Do not assume a through route. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-511889",
+      "type": "image",
+      "title": "Bardejov 511889",
+      "source": "https://www.freemap.sk/#map=18/49.290798/21.276379&layers=X~I&show=gallery-viewer/511889",
+      "date": "2023-07-11",
+      "credit": "Filip009",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Panoramic view of moat and high path. Projection distorted. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-674877",
+      "type": "image",
+      "title": "Bardejov 674877",
+      "source": "https://www.freemap.sk/#map=18/49.288513/21.275148&layers=X~I&show=gallery-viewer/674877",
+      "date": "2019-08-18",
+      "credit": "PavolG",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Street trees, parked cars, wire and filtered views north. No gate-by-gate detail. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-674878",
+      "type": "image",
+      "title": "Bardejov 674878",
+      "source": "https://www.freemap.sk/#map=18/49.289474/21.275286&layers=X~I&show=gallery-viewer/674878",
+      "date": "2019-08-18",
+      "credit": "PavolG",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Roundabout looking toward walls. Construction scaffold is period-specific. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-674879",
+      "type": "image",
+      "title": "Bardejov 674879",
+      "source": "https://www.freemap.sk/#map=18/49.289768/21.274866&layers=X~I&show=gallery-viewer/674879",
+      "date": "2019-08-18",
+      "credit": "PavolG",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Low roof on approach, road edge and boundary wall. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-674880",
+      "type": "image",
+      "title": "Bardejov 674880",
+      "source": "https://www.freemap.sk/#map=18/49.290340/21.273685&layers=X~I&show=gallery-viewer/674880",
+      "date": "2019-08-18",
+      "credit": "PavolG",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Church and pavement on Jiráskova. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9352",
+      "type": "image",
+      "title": "Bazilika",
+      "source": "https://www.freemap.sk/#map=18/49.293068/21.275602&layers=X~I&show=gallery-viewer/9352",
+      "date": null,
+      "credit": "PavolG",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Tower openings seen from below, perspective foreshortened. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9397",
+      "type": "image",
+      "title": "Bardejov",
+      "source": "https://www.freemap.sk/#map=18/49.289886/21.274702&layers=X~I&show=gallery-viewer/9397",
+      "date": null,
+      "credit": "PavolG",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Older stage of work at the wall. Exclude temporary green screening. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9691",
+      "type": "image",
+      "title": "Radnica",
+      "source": "https://www.freemap.sk/#map=18/49.292538/21.275894&layers=X~I&show=gallery-viewer/9691",
+      "date": "2011-05-06",
+      "credit": "PavolG",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Carved town hall detail. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9720",
+      "type": "image",
+      "title": "Okienko na bráne",
+      "source": "https://www.freemap.sk/#map=18/49.289059/21.275097&layers=X~I&show=gallery-viewer/9720",
+      "date": null,
+      "credit": "PavolG",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Door with address plate 422/9. Undated, check replacement. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9768",
+      "type": "image",
+      "title": "Námestie",
+      "source": "https://www.freemap.sk/#map=18/49.292103/21.275654&layers=X~I&show=gallery-viewer/9768",
+      "date": null,
+      "credit": "PavolG",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Square looking north, relative tower and hall silhouettes. Undated. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9835",
+      "type": "image",
+      "title": "Radnica",
+      "source": "https://www.freemap.sk/#map=18/49.292503/21.275852&layers=X~I&show=gallery-viewer/9835",
+      "date": "2011-05-06",
+      "credit": "PavolG",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Town hall oriel and stair beside wall. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9984",
+      "type": "image",
+      "title": "Amfiteáter",
+      "source": "https://www.freemap.sk/#map=18/49.289951/21.275263&layers=X~I&show=gallery-viewer/9984",
+      "date": null,
+      "credit": "PavolG",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Former amphitheatre and tunnel opening. Earlier configuration only. Freemap 600 px preview."
+    }
+  ]
+}
