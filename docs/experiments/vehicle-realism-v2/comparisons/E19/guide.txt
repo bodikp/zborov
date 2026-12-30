@@ -1,0 +1,22 @@
+Channel endpoints and height in metres [-2.236 -1.038  1.233]
+t51 [[18.52, 100.11], [57.38, 105.38]]
+t52 [[226.52, 137.95], [326.96, 130.85]]
+Mean endpoint error in px 12.86
+Channel endpoints and height in metres [-2.1076 -1.0243  1.1383]
+t51 [[22.03, 108.6], [57.7, 114.67]]
+t52 [[239.75, 152.31], [327.59, 143.15]]
+Mean endpoint error in px 2.01
+t51 export [[19.96, 100.17], [58.98, 105.44]]
+t52 export [[224.38, 137.83], [325.04, 130.78]]
+Export mean endpoint error in px 13.0
+Channel endpoints and height in metres [-2.236 -1.038  1.233]
+t51 [[18.52, 100.11], [57.38, 105.38]]
+t52 [[226.52, 137.95], [326.96, 130.85]]
+Mean endpoint error in px 12.86
+Channel endpoints and height in metres [-2.1076 -1.0243  1.1383]
+t51 [[22.03, 108.6], [57.7, 114.67]]
+t52 [[239.75, 152.31], [327.59, 143.15]]
+Mean endpoint error in px 2.01
+t51 export [[21.12, 108.6], [56.69, 114.67]]
+t52 export [[241.09, 152.46], [328.78, 143.26]]
+Export mean endpoint error in px 2.91

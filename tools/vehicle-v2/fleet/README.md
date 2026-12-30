@@ -178,3 +178,7 @@ The default study includes the [Scout hatch and bumper](../../../docs/experiment
 ## E18 · Rear access
 
 Run `node tools/vehicle-v2/fleet/access.mjs "$d/final"` after export. It checks the actual Hatch control and writes temporary open GLBs for inspection. Use the existing -back cameras from orbit_views.py. Pass --e17 to raster.mjs to reproduce the older one-piece Sprinter hatch. See [inspection renders](../../../docs/experiments/vehicle-realism-v2/comparisons/E18/README.md).
+
+## E19 · Cargo panels and straight guides
+
+Use --e18 with raster.mjs to reproduce the previous panels. Run `python tools/vehicle-v2/fleet/guide.py "$d"` on an exported study to fit the T5 rail from the two cameras and measure the exported endpoints. With the photo and two colour render sets in place, run `python tools/vehicle-v2/fleet/pressings.py "$d" e18 final` for fixed local comparisons. [Results](../../../docs/experiments/vehicle-realism-v2/comparisons/E19/README.md).

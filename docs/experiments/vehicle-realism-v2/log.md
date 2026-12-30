@@ -355,3 +355,7 @@ Fixed the hidden rear badge, split the bumper from the moving hatch and added re
 ## E18 · Rear access
 
 Separated the remaining bumpers and split the Sprinter cargo doors around independent vertical hinges. [Open and parked comparisons](comparisons/E18/README.md).
+
+## E19 · Cargo panels and door rails
+
+Pressed the Sprinter cargo panels and fitted rigid van guide rails after deformation. Two-camera T5 endpoint error on the export fell from 13.00 to 2.91 px across the two straight-rail trials. [Results and remaining mismatches](comparisons/E19/README.md).

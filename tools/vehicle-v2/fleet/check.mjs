@@ -29,6 +29,14 @@ for(const key of Object.keys(offsets)){
     assert.ok(badge.geometry.boundingBox.min.y>frame.geometry.boundingBox.max.y,'Hatch badge clears frame');
     assert.ok(hatch.every(o=>o.geometry.boundingBox.min.y>.60),'Bumper must stay off hatch');
   }
+  if(key==='t5'||key==='sprinter'){
+    const guides=car.children.filter(o=>o.material.name==='guide channel');
+    assert.equal(guides.length,2);
+    for(const m of guides){
+      const size=m.geometry.boundingBox.getSize(new Vector3());
+      assert.ok(size.x>1&&size.y<.017&&!m.userData.joint);
+    }
+  }
   const body=fleetStudy(key,{textured:false});
   assert.equal(body.children.length,car.children.length);
   for(const [i,m] of car.children.entries()){
