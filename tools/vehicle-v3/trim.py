@@ -39,8 +39,8 @@ def accessories(o):
     for k in [-1,1]:
         back=k<0
         joint=hatch if back else ''
-        h=.782 if back else .488
-        x=-1.849 if back else 1.996
+        h=.779 if back else .488
+        x=-1.812 if back else 1.996
         box('Plate surround','seals',(x-k*.01,0,h),(.022,.544,.136),.008,joint)
         box('Display plate','plate',(x,0,h),(.006,.52,.11),.002,joint)
         for s in [-1,1]:
@@ -59,8 +59,43 @@ def accessories(o):
         bpy.ops.object.convert(target='MESH')
         bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
         tag(label,'white',joint)
-    for r,x,mat in [(.049,-1.846,'chrome'),(.043,-1.855,'seals'),(.029,-1.86,'emblem')]:
-        oval('Hatch emblem',mat,(x,0,.929),(.009,r,r),hatch)
+    for s in [-1,1]:
+        # Bumper joins finish where the lamp edge meets the wing.
+        for c,p1,p2 in [(front,(351,374),(412,396)),(rear,(405,331),(459,384))]:
+            def seam(u,v):
+                point,n=c.locate(p1[0]+(p2[0]-p1[0])*u,p1[1]+(p2[1]-p1[1])*u+.94*v)
+                if abs(point.y)<.648:
+                    raise ValueError(('Bumper split left the wing',point))
+                point+=n*.002
+                point.y=s*abs(point.y)
+                return point
+            patch('Bumper split','steel',42,2,seam)
+    # Flat medallions with turned bezels. Use the outward-facing
+    # normal at the centre instead of bending type over the bonnet.
+    for k,origin,tilt,joint in [(1,(1.972,0,.743),.39,''),(-1,(-1.86,0,.954),.117,hatch)]:
+        def medallion(y,z,h):
+            return origin[0]+k*(h*cos(tilt)-z*sin(tilt)),k*y,origin[2]+z*cos(tilt)+h*sin(tilt)
+        for r,d,h,mat in [(.045,.041,.009,'chrome'),(.041,.031,.01,'seals'),(.031,.027,.011,'chrome'),(.027,0,.012,'emblem')]:
+            patch('Crest',mat,54,6,lambda u,v:medallion((r+(d-r)*v)*cos(2*pi*u),(r+(d-r)*v)*sin(2*pi*u),h+.001*sin(pi*v)),joint)
+        patch('Bezel','steel',54,6,lambda u,v:medallion(.045*cos(2*pi*u),.045*sin(2*pi*u),.009-.044*v),joint)
+        for j in range(5):
+            a=pi/2+(j-2)*.287
+            patch('Crest inset','white',5,3,lambda u,v:medallion((.034+.006*v)*cos(a+.126*(u-.5)),(.034+.006*v)*sin(a+.126*(u-.5)),.0116),joint)
+    font=bpy.data.curves.new('Hatch lettering','FONT')
+    font.body='Fabia';font.align_x='CENTER';font.align_y='CENTER'
+    font.size=.046;font.shear=.21;font.extrude=.001
+    label=bpy.data.objects.new('Rear script',font)
+    bpy.context.collection.objects.link(label)
+    label.rotation_euler=(pi/2,0,-pi/2+.15)
+    label.location=(-1.84,-.411,.916)
+    bpy.ops.object.select_all(action='DESELECT')
+    label.select_set(True);bpy.context.view_layer.objects.active=label
+    bpy.ops.object.convert(target='MESH')
+    bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+    tag(label,'chrome',hatch)
+    box('Hatch release','seals',(-1.83,0,.858),(.037,.132,.011),.004,hatch)
+    for s in [-1,1]:
+        box('Plate light','crystal',(-1.836,s*.153,.858),(.032,.056,.009),.004,hatch)
     # Narrow spoiler with a light-catching rolled lip above the back glass.
     def lip(u,v):
         t=2*u-1;a=2*pi*v
@@ -68,8 +103,9 @@ def accessories(o):
         return -1.384+.049*t*t-.107*f*cos(a),t*.605,1.431-.022*t*t+.037*f*sin(a)
     patch('Spoiler','enamel',60,24,lip,hatch)
     box('Upper brake light','stop light',(-1.485,0,1.424),(.012,.32,.013),.004,hatch)
+    tube('Hatch arm','seals',(-1.743,0,1.11),(-1.758,-.215,1.133),.012,hatch)
     tube('Hatch blade','seals',(-1.769,-.031,1.112),(-1.746,-.401,1.153),.008,hatch)
-    oval('Wiper spindle','seals',(-1.733,0,1.11),(.023,.023,.023),hatch)
+    oval('Wiper spindle','seals',(-1.733,0,1.11),(.025,.025,.025),hatch)
     tube('Roof aerial','seals',(-1.129,0,1.478),(-1.297,0,1.746),.0038)
     oval('Aerial foot','seals',(-1.136,0,1.477),(.04,.023,.018))
     for s in [-1,1]:
@@ -80,14 +116,14 @@ def accessories(o):
         for back,x,z in [(True,-1.078,.902),(False,-.166,.861)]:
             joint=door(s,back)
             def bar(u,v):
-                t=(1-u)*.89 if back else u
-                X=(-.857+.543*u) if back else (-.308+.988*u)
-                Z=.577-.039*X+.063*(v-.5)*(1-.98*t**18)
+                t=(1-u)*.984 if back else u
+                X=(-.908+.594*u) if back else (-.308+.988*u)
+                Z=.564-.043*X+.063*(v-.5)*(1-.98*t**18)
                 return side(X,Z,.0015+.012*sin(v*pi)**.45*(1-t**16))
             patch('Protective rubbing strip','seals',64,8,bar,joint)
-            patch('Handle dish','enamel',40,6,lambda u,v:side(x+.051*cos(u*pi*2)*v,z+.042*sin(u*pi*2)*v,.0015),joint)
+            patch('Handle dish','enamel',40,6,lambda u,v:side(x+.064*cos(u*pi*2)*v,z+.042*sin(u*pi*2)*v,.0015+.003*sin(pi*v)),joint)
             pos=side(x,z,.023)
-            box('Pull handle','enamel',pos,(.148,.034,.032),.014,joint)
+            box('Pull handle','enamel',pos,(.158,.038,.032),.014,joint)
             for d in [-.057,.057]:
                 oval('Handle foot','enamel',side(x+d,z,.008),(.018,.02,.013),joint)
         # Mirror head pivots with its door, including the reflecting face.

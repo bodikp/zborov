@@ -39,19 +39,26 @@ assert.equal(distance([[1,2],[1,-2],[2,0]]),1);
 assert.equal(clip([[0,0,1],[0,1,1],[1,0,1]],1,.1).length,0);
 
 const report={};
-for(const key of ['fabia','kodiaq','sprinter','t5']){
+for(const key of (process.env.ONLY?[process.env.ONLY]:['fabia','kodiaq','sprinter','t5'])){
   const car=parked(process.argv[2],key);
   const {B}=types[key];
-  const wheels=car.children.filter(m=>m.material.name==='tyres');
-  assert.equal(wheels.length,4);
+  // Sidewall rings may be separate meshes. Use every tyre vertex,
+  // and check the swept envelope once per physical hub.
+  const wheels=new Map();
+  for(const m of car.children.filter(m=>m.material.name==='tyres')){
+    const id=m.userData.joint;
+    assert.ok(id?.startsWith('wheel:'));
+    if(!wheels.has(id))wheels.set(id,[]);
+    wheels.get(id).push(m.geometry.attributes.position);
+  }
+  assert.equal(wheels.size,4);
   report[key]=[];
-  for(const wheel of wheels){
-    const [,x,r,z]=wheel.userData.joint.split(':').map(Number);
+  for(const [joint,parts] of wheels){
+    const [,x,r,z]=joint.split(':').map(Number);
     const limit=Math.ceil(Math.max(...course().samples.map(p=>Math.abs(Math.atan2(B*p.k,1-z*p.k))))*180/Math.PI);
     const lock=x>0?Math.max(30,limit):0;
-    const tyre=wheel.geometry.attributes.position;
     let half=0;
-    for(let i=0;i<tyre.count;i++){
+    for(const tyre of parts)for(let i=0;i<tyre.count;i++){
       half=Math.max(half,Math.abs(tyre.getZ(i)-z));
       assert.ok(Math.hypot(tyre.getX(i)-x,tyre.getY(i)-r)<r+1e-5);
     }

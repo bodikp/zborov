@@ -7,8 +7,10 @@ from panels import door,center,aft,ahead,base,hatch
 from registration import cameras
 
 def cabin(o):
+    from panels import material
+    material("stop trim",(.37,.004,.003))
     cam,_=cameras(o)
-    box('Floor','seals',(-.133,0,.312),(1.99,1.41,.08),.024)
+    box('Floor','seals',(.002,0,.312),(1.706,1.41,.08),.024)
     box('Console','seals',(.105,0,.455),(.792,.184,.23),.056)
     box('Console inlay','steel',(.153,0,.575),(.348,.122,.018),.008)
     tube('Gear lever','seals',(.183,0,.571),(.136,0,.688),.018)
@@ -60,6 +62,18 @@ def cabin(o):
     oval('Horn','seals',(.364,.36,.866),(.051,.073,.057))
     for u in [.25,.5,.75]:
         tube('Spoke','seals',(.364,.36,.866),wheel(u,.5),.02)
+    for s in [-1,1]:
+        box('Belt buckle','seals',(-.152,s*.111,.609),(.039,.046,.068),.008)
+        box('Buckle release','stop trim',(-.152,s*.111,.643),(.024,.037,.008),.003)
+        tube('Shoulder belt','seals',(-.331,s*.633,.454),(-.363,s*.587,1.248),.014)
+        box('Back pocket','upholstery',(-.277,s*.357,.746),(.037,.331,.21),.018)
+        box('Pocket welt','seals',(-.298,s*.357,.844),(.007,.318,.008),.003)
+        box('Vent surround','steel',(.473,s*.501,.89),(.028,.114,.101),.012)
+        for k in range(6):
+            box('Air vent','seals',(.455,s*.501,.856+.013*k),(.014,.099,.008),.003)
+        oval('Instrument surround','chrome',(.448,.36+s*.075,.917),(.019,.068,.068))
+        oval('Instrument dial','seals',(.443,.36+s*.075,.917),(.021,.062,.062))
+        tube('Gauge needle','white',(.421,.36+s*.075,.917),(.427,.36+s*.11,.902),.002)
     # Engine envelope and trays below the moving bonnet.
     box('Bulkhead','seals',(1.261,0,.534),(.779,.869,.457),.042)
     box('Motor cover','steel',(1.277,.045,.766),(.46,.542,.124),.052)
@@ -77,6 +91,48 @@ def cabin(o):
             p,n,_,_=cam.bvh.ray_cast(Vector((x,y,2)),Vector((0,0,-1)))
             return p+n*.008
         p=blade(0,0)
-        joint=f'Wipers:z:.81:{p.x}:{p.z}:{-p.y}'
+        joint=f'Wipers:screen:1.01:{p.x}:{p.z}:{-p.y}'
         patch('Wiper blade','seals',44,4,blade,joint)
         tube('Wiper arm','seals',p,blade(.55,.5),.005,joint)
+
+def structure(o):
+    from panels import bonnet
+    cam,_=cameras(o)
+    for s in [-1,1]:
+        def pillar(u,v,d=0):
+            z=.271+1.157*v
+            x=center(z)+(.117-.048*v)*(u-.5)
+            y=.746-.034*v-.115*max(0,(z-.945)/.482)
+            return (x,s*(y-d),z)
+        for d in [.0,.058]:
+            patch('Fixed centre pillar','seals',8,42,lambda u,v:pillar(u,v,d))
+        for j in [0,1]:
+            patch('Pillar return','upholstery',6,42,lambda u,v:pillar(j,v,u*.058))
+        box('Sill return','seals',(-.038,s*.727,.271),(1.657,.112,.057),.018)
+        tube('Front jamb','seals',(.74,s*.714,.28),(.704,s*.687,.978),.042)
+        tube('Roof header','upholstery',(.092,s*.548,1.398),(-1.219,s*.562,1.393),.027)
+        for back in [False,True]:
+            joint=door(s,back)
+            def ledge(u,v):
+                x=(aft(.976)+(center(.976)-aft(.976))*u) if back else center(.976)+(.699-center(.976))*u
+                return x,s*(.687+.037*v-.022*x),base(x)-.022
+            patch('Door top seal','seals',28,5,ledge,joint)
+            x=-.68 if back else .198
+            box('Storage bin','seals',(x,.665*s,.422),(.416,.073,.11),.031,joint)
+            box('Storage welt','upholstery',(x,.633*s,.468),(.399,.013,.02),.006,joint)
+            box('Door pull insert','steel',(x,.626*s,.667),(.244,.016,.019),.007,joint)
+        box('Cargo side bolster','upholstery',(-1.376,s*.532,.807),(.54,.142,.366),.055)
+        tube('Hatch seal','seals',(-1.739,s*.507,.682),(-1.685,s*.5,.958),.012)
+    # Inset bonnet reinforcement with folded front and rear margins.
+    def liner(u,v,d):
+        y=(2*u-1)*(.574-.104*v)
+        x=.997-.29*y*y+v*(.881-.43*y*y)
+        p,n,_,_=cam.bvh.ray_cast(Vector((x,y,2)),Vector((0,0,-1)))
+        return p-Vector((0,0,d))
+    patch('Bonnet return','enamel',44,36,lambda u,v:liner(u,v,.019),bonnet)
+    for j in [0,1]:
+        patch('Bonnet end fold','enamel',44,5,lambda u,v:liner(u,j,.001+.018*v),bonnet)
+        patch('Bonnet side fold','enamel',6,36,lambda u,v:liner(j,v,.001+.018*u),bonnet)
+    patch('Acoustic liner','seals',34,24,lambda u,v:liner(.082+.836*u,.114+.728*v,.024),bonnet)
+    for i in range(2):
+        patch('Reinforcement','steel',42,6,lambda u,v:liner(.06+.88*u,.19+.563*i+.053*v,.024+.012*sin(pi*v)),bonnet)

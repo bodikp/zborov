@@ -109,6 +109,13 @@ def ring(row,refined=True):
                     q*=.92
                 xx=xx*(1-q)+q*target
             profile[j]=(xx,yy,zz)
+    # Bonnet character line widens towards the scuttle. Sculpt the
+    # cage before subdivision to preserve the shared wing shut lines.
+    if .82<x<1.944:
+        for j,(xx,yy,zz) in enumerate(profile[:8]):
+            d=yy-(.242+.177*(1.94-x))
+            strength=min(1,(x-.82)/.22,(1.944-x)/.12)
+            profile[j]=(xx,yy,zz+strength*(.012*np.exp(-((d+.052)/.093)**2)-.007*np.exp(-((d-.071)/.082)**2)))
     return profile
 
 def interpolate(grid):
