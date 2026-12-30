@@ -357,18 +357,16 @@ def valance(surface, hatch):
 
 
 def mirror(c, s, joint, winter=False):
+    if winter or c.key in ("golf", "octavia"):
+        from mirror_fit import build
+
+        return build(s, joint, c.key)
     from math import cos, copysign
     from trim import tube
 
     b, _, z = c.front[1]
-    b -= 0.138 if c.key == "kodiaq" else 0.091 if c.key == "golf" else -0.035
-    cy, radius = (0.975, 0.108) if c.key == "kodiaq" else (c.w + 0.054, 0.115)
-    if winter:
-        from mirror_fit import build
-
-        return build(s, joint)
-    if c.key == "golf":
-        z -= 0.046
+    b -= 0.138
+    cy, radius = 0.975, 0.108
     tube(
         "Mirror arm",
         "seals",

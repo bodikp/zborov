@@ -38,6 +38,29 @@ def audit(path):
             fs = get(p["indices"]).reshape(-1, 3)
             parts[key].append((node["name"].split(".")[0], vs, fs))
 
+    if "--mounts" in sys.argv:
+        # Verify both attachments on each moving leaf, independently of the
+        # grouped intersection counts in the closed position.
+        report = {}
+        for key, nodes in parts.items():
+            if not key.startswith("Front doors:"):
+                continue
+            lookup = {}
+            for name, vs, fs in nodes:
+                if name in ("Door pressing", "Mirror shell", "Mirror arm"):
+                    assert name not in lookup
+                    lookup[name] = BVHTree.FromPolygons(
+                        vs.tolist(), fs.tolist(), all_triangles=True
+                    )
+            arm = lookup["Mirror arm"]
+            report[key] = {
+                n: len(arm.overlap(lookup[n])) for n in ("Door pressing", "Mirror shell")
+            }
+        path.with_suffix(".mounts.json").write_text(json.dumps(report, indent=2) + "\n")
+        print(path.stem, report)
+        assert len(report) == 2 and all(min(v.values()) > 0 for v in report.values())
+        return
+
     def combine(groups, t=0):
         V = []
         F = []
@@ -118,5 +141,5 @@ def audit(path):
 
 
 for p in sys.argv[sys.argv.index("--") + 1 :]:
-    if p != "--combined":
+    if p not in ("--combined", "--mounts"):
         audit(Path(p))

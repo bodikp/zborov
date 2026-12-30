@@ -176,7 +176,7 @@ def faces(c, view, tree, hatch, hood):
     joint = hatch if back and not golf else ""
     p = surface(0, h, 0.009)
     if sedan and back:
-        p.x = -2.173
+        p.x = -2.166
         p.z = h
     if suv and back:
         p.x = -c.F + 0.086
@@ -210,7 +210,7 @@ def faces(c, view, tree, hatch, hood):
 
         nose(surface)
     elif sedan and not back:
-        liftback.fascia(surface)
+        liftback.fascia(surface, hood)
     elif not back:
         mk6.fascia(surface)
     z = (
@@ -229,15 +229,20 @@ def faces(c, view, tree, hatch, hood):
 
             valance(surface, hatch)
         return marks
+    if sedan and back:
+        z += 0.034
     p = surface(0, z, 0.008)
     r = (0.061 if back else 0.081) if golf else 0.044
-    oval("Badge rim", "chrome", p, (0.023, r, r), hatch if back else "")
+    badge_joint = hatch if back else hood if sedan else ""
+    if sedan and not back:
+        p.x -= 0.013
+    oval("Badge rim", "chrome", p, (0.023, r, r), badge_joint)
     oval(
         "Badge face",
         "steel",
         p + Vector((k * 0.011, 0, 0)),
         (0.015, r * 0.85, r * 0.85),
-        hatch if back else "",
+        badge_joint,
     )
     if back and golf:
         mk6.rear(surface)

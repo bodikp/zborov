@@ -17,28 +17,52 @@ def point(u, v, s=1, params=PARAMS):
     return (x + length * v - rake * a, s * (y + radius * a - sweep * v), z + height * h - tilt * a)
 
 
-def build(s, joint):
+# Raked housing fit, followed by foot XYZ and neck XYZ in body space.
+FITTINGS = {
+    "golf": (
+        (0.507, 0.952, 1.005, 0.157, 0.064, 0.104, 0.040, 0.031, 0.029),
+        (0.684, 0.867, 0.925),
+        (0.567, 0.946, 0.970),
+    ),
+    "octavia": (
+        (0.589, 0.946, 1.019, 0.145, 0.060, 0.099, 0.044, 0.026, -0.001),
+        (0.717, 0.862, 0.909),
+        (0.648, 0.935, 0.984),
+    ),
+    "kodiaq": (PARAMS, (0.759, 0.893, 1.077), (0.714, 0.965, 1.166)),
+}
+
+
+def build(s, joint, key="kodiaq"):
+    params, (x0, y0, z0), (x1, y1, z1) = FITTINGS[key]
     from fixtures import patch
 
     def arm(u, v):
         # Broad foot on the door, curved neck tucked under the housing.
         a = 2 * pi * u
         t = v * v * (3 - 2 * v)
+        if key != "kodiaq":
+            # Flatten the root across the sail panel.
+            return (
+                x0 + (x1 - x0) * t + (0.033 + 0.028 * (1 - v) ** 2) * cos(a),
+                s * (y0 + (y1 - y0) * v),
+                z0 + (z1 - z0) * v**1.9 + (0.014 + 0.003 * v) * sin(a),
+            )
         return (
-            0.759 - 0.045 * t + (0.041 + 0.024 * (1 - v) ** 3) * cos(a),
-            s * (0.893 + 0.072 * v),
-            1.077 + 0.089 * v**1.55 + (0.026 - 0.009 * v) * sin(a),
+            x0 + (x1 - x0) * t + (0.041 + 0.024 * (1 - v) ** 3) * cos(a),
+            s * (y0 + (y1 - y0) * v),
+            z0 + (z1 - z0) * v**1.55 + (0.026 - 0.009 * v) * sin(a),
         )
 
     patch("Mirror arm", "seals", 32, 14, arm, joint)
-    patch("Mirror shell", "enamel", 64, 26, lambda u, v: point(u, v * 0.99999, s), joint)
+    patch("Mirror shell", "enamel", 64, 26, lambda u, v: point(u, v * 0.99999, s, params), joint)
 
     def glass(u, v):
-        x, y, z = point(u, 0, s)
+        x, y, z = point(u, 0, s, params)
         return (
-            x + (PARAMS[0] + 0.004 - x) * v,
-            y + (s * PARAMS[1] - y) * v,
-            z + (PARAMS[2] - z) * v,
+            x + (params[0] + 0.004 - x) * v,
+            y + (s * params[1] - y) * v,
+            z + (params[2] - z) * v,
         )
 
     patch("Mirror rim", "seals", 64, 5, lambda u, v: glass(u, v * 0.095), joint)
@@ -46,7 +70,7 @@ def build(s, joint):
 
     def strip(u, v):
         # Follow the forward skin, below the widest section.
-        x, y, z = point(0.975 - v * 0.018, u * 0.991, s)
+        x, y, z = point(0.975 - v * 0.018, u * 0.991, s, params)
         return x + 0.002, y + s * 0.002, z
 
     patch("Mirror repeater", "chrome", 42, 5, strip, joint)

@@ -320,8 +320,39 @@ def master(c):
             return x - (0.85 if front else -1.14) * inset, y - inset, z
 
         vs = [taper(p) for p in vs]
+    if golf:
+        # Return the front bumper more tightly above the two duct corners.
+        vs = [
+            (
+                x
+                - 0.037
+                * exp(
+                    -(((x - 1.955) / 0.19) ** 2)
+                    - ((y - 0.644) / 0.151) ** 2
+                    - ((z - 0.396) / 0.101) ** 2
+                ),
+                y,
+                z,
+            )
+            for x, y, z in vs
+        ]
+    if sedan:
+        # Carry the shoulder into the recessed plate well below the rear badge.
+        vs = [
+            (
+                x
+                + 0.042
+                * exp(
+                    -(((x + 2.189) / 0.177) ** 2) - (y / 0.405) ** 4 - ((z - 1.012) / 0.106) ** 2
+                ),
+                y,
+                z,
+            )
+            for x, y, z in vs
+        ]
     old = list(vs)
-    rev = [add(x, -y, z) for x, y, z in old]
+    # After shaping, the original coordinate cache no longer identifies centre vertices.
+    rev = [i if y == 0 else add(x, -y, z) for i, (x, y, z) in enumerate(old)]
     fs.extend([[rev[i] for i in reversed(face)] for face in list(fs)])
     grid([bottom, [rev[i] for i in bottom]])
     fs = [face for face in fs if len(face) >= 3]

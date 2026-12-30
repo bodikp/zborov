@@ -36,6 +36,7 @@ def side_window(x, y, z, centre, start):
 def hatch_width(z):
     return (
         0.647
+        - 0.021 * smooth((z - 0.822) / 0.082) * (1 - smooth((z - 0.935) / 0.056))
         - 0.086 * (1 - min(1, max(0, (z - 0.67) / 0.123)) ** 0.52) ** 1.6
         + 0.091 * smooth((z - 0.968) / 0.094)
         - 0.121 * smooth((z - 1.057) / 0.36)
@@ -90,12 +91,12 @@ def sill(y):
 
 
 def radius(v):
-    return 0.694 + 0.061 * v - 0.048 * (2 * v - 1) ** 6
+    return 0.702 + 0.038 * v - 0.078 * (2 * v - 1) ** 6
 
 
 def opening(x, y, z):
-    v = (z - sill(y)) / 0.122
-    return min(x - 1.68, z - sill(y), sill(y) + 0.122 - z, radius(min(1, max(0, v))) - abs(y))
+    v = (z - sill(y)) / 0.111
+    return min(x - 1.68, z - sill(y), sill(y) + 0.111 - z, radius(min(1, max(0, v))) - abs(y))
 
 
 def duct(skin, field=opening, depth=0.036, name="Intake"):
@@ -138,7 +139,7 @@ def fascia(surface):
     def intake(u, v, d):
         a = 2 * u - 1
         y = radius(v) * a
-        return at(y, sill(y) + 0.122 * v, d)
+        return at(y, sill(y) + 0.111 * v, d)
 
     for i in range(4):
         for lo, hi in [(-0.981, -0.641), (-0.569, 0.569), (0.641, 0.981)]:

@@ -125,17 +125,20 @@ def optics(on):
         )
 
 
-def fascia(surface):
+def fascia(surface, hood):
     # Raised shield surround with a lowered central badge landing.
     def at(u, v, d):
         a = 2 * u - 1
-        y = a * (0.362 + 0.111 * v - 0.017 * (2 * v - 1) ** 10)
-        z = 0.624 + 0.168 * v + 0.006 * a * a - 0.043 * v**3 * exp(-((y / 0.065) ** 4))
+        y = a * (0.324 + 0.078 * v - 0.017 * (2 * v - 1) ** 10)
+        z = 0.625 + 0.203 * v + 0.006 * a * a - 0.043 * v**3 * exp(-((y / 0.065) ** 4))
         return surface(y, z, d)
 
-    patch("Grille", "duct", 108, 30, lambda u, v: at(u, v, 0.003))
+    def mounted(*args):
+        return patch(*args, hood)
+
+    mounted("Grille", "duct", 108, 30, lambda u, v: at(u, v, 0.003))
     for j in range(31):
-        patch(
+        mounted(
             "Grille vane",
             "steel",
             32,
@@ -145,14 +148,14 @@ def fascia(surface):
             ),
         )
     for e in [0, 1]:
-        patch(
+        mounted(
             "Shield lip",
             "chrome",
             112,
             9,
             lambda u, v: at(u, e + (1 - 2 * e) * 0.069 * v, 0.005 + 0.012 * sin(pi * v)),
         )
-        patch(
+        mounted(
             "Shield cheek",
             "chrome",
             36,
@@ -184,8 +187,8 @@ def fascia(surface):
     for s in [-1, 1]:
 
         def fog(u, v, d):
-            y = s * (0.458 + 0.173 * u + 0.035 * u * v - 0.025 * (1 - v) ** 4 * u**7)
-            return surface(y, 0.347 + 0.102 * v + 0.028 * u, d)
+            y = s * (0.493 + 0.166 * u + 0.035 * u * v - 0.025 * (1 - v) ** 4 * u**7)
+            return surface(y, 0.335 + 0.087 * v + 0.023 * u, d)
 
         patch("Auxiliary lamp surround", "seals", 40, 16, lambda u, v: fog(u, v, 0.004))
         patch(

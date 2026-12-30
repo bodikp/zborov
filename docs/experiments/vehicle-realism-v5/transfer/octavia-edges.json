@@ -1,0 +1,662 @@
+{
+  "1": {
+    "Grille": {
+      "earlier": {
+        "centre": [
+          -2.65,
+          7.95
+        ],
+        "size": [
+          21.5,
+          -15.9
+        ],
+        "mae": 9.35,
+        "worst": 15.9
+      },
+      "revised": {
+        "centre": [
+          -1.45,
+          1.15
+        ],
+        "size": [
+          1.5,
+          -3.3
+        ],
+        "mae": 1.55,
+        "worst": 2.8
+      }
+    },
+    "Badge rim": {
+      "earlier": {
+        "centre": [
+          -4.1,
+          0.6
+        ],
+        "size": [
+          -2.6,
+          -3.8
+        ],
+        "mae": 3.0,
+        "worst": 5.4
+      },
+      "revised": {
+        "centre": [
+          -1.2,
+          -0.1
+        ],
+        "size": [
+          -2.6,
+          -3.8
+        ],
+        "mae": 1.6,
+        "worst": 2.5
+      }
+    },
+    "Display plate": {
+      "earlier": {
+        "centre": [
+          0.4,
+          0.1
+        ],
+        "size": [
+          8.2,
+          -8.6
+        ],
+        "mae": 4.2,
+        "worst": 4.5
+      },
+      "revised": {
+        "centre": [
+          0.4,
+          0.1
+        ],
+        "size": [
+          8.2,
+          -8.6
+        ],
+        "mae": 4.2,
+        "worst": 4.5
+      }
+    },
+    "Auxiliary lamp surround": {
+      "earlier": {
+        "centre": [
+          -10.1,
+          -6.65
+        ],
+        "size": [
+          1.6,
+          7.5
+        ],
+        "mae": 8.375,
+        "worst": 10.9
+      },
+      "revised": {
+        "centre": [
+          3.7,
+          -0.8
+        ],
+        "size": [
+          2.0,
+          1.6
+        ],
+        "mae": 2.25,
+        "worst": 4.7
+      }
+    },
+    "Mirror shell": {
+      "earlier": {
+        "centre": [
+          -15.3,
+          -3.6
+        ],
+        "size": [
+          -1.6,
+          6.2
+        ],
+        "mae": 9.45,
+        "worst": 16.1
+      },
+      "revised": {
+        "centre": [
+          -0.05,
+          0.9
+        ],
+        "size": [
+          0.3,
+          -0.6
+        ],
+        "mae": 0.525,
+        "worst": 1.2
+      }
+    },
+    "Clear shell": {
+      "earlier": {
+        "centre": [
+          -0.1,
+          0.4
+        ],
+        "size": [
+          0.8,
+          -1.4
+        ],
+        "mae": 0.55,
+        "worst": 1.1
+      },
+      "revised": {
+        "centre": [
+          -0.1,
+          0.4
+        ],
+        "size": [
+          0.8,
+          -1.4
+        ],
+        "mae": 0.55,
+        "worst": 1.1
+      }
+    }
+  },
+  "2": {
+    "Display plate": {
+      "earlier": {
+        "centre": [
+          -3.4,
+          0.65
+        ],
+        "size": [
+          4.2,
+          -0.5
+        ],
+        "mae": 2.025,
+        "worst": 5.5
+      },
+      "revised": {
+        "centre": [
+          -1.85,
+          0.5
+        ],
+        "size": [
+          4.1,
+          -0.6
+        ],
+        "mae": 1.275,
+        "worst": 3.9
+      }
+    },
+    "Badge rim": {
+      "earlier": {
+        "centre": [
+          -2.7,
+          10.9
+        ],
+        "size": [
+          2.2,
+          0.6
+        ],
+        "mae": 6.8,
+        "worst": 11.2
+      },
+      "revised": {
+        "centre": [
+          -0.9,
+          -1.25
+        ],
+        "size": [
+          2.2,
+          0.5
+        ],
+        "mae": 1.175,
+        "worst": 2.0
+      }
+    },
+    "Tail housing": {
+      "earlier": {
+        "centre": [
+          0.3,
+          -0.95
+        ],
+        "size": [
+          0.0,
+          0.3
+        ],
+        "mae": 0.625,
+        "worst": 1.1
+      },
+      "revised": {
+        "centre": [
+          0.3,
+          -0.95
+        ],
+        "size": [
+          0.0,
+          0.3
+        ],
+        "mae": 0.625,
+        "worst": 1.1
+      }
+    },
+    "Mirror shell": {
+      "earlier": {
+        "centre": [
+          12.25,
+          -8.7
+        ],
+        "size": [
+          14.5,
+          10.6
+        ],
+        "mae": 10.475,
+        "worst": 19.5
+      },
+      "revised": {
+        "centre": [
+          0.25,
+          -0.95
+        ],
+        "size": [
+          0.5,
+          1.5
+        ],
+        "mae": 0.6,
+        "worst": 1.7
+      }
+    }
+  },
+  "3": {
+    "Grille": {
+      "earlier": {
+        "centre": [
+          -22.3,
+          8.85
+        ],
+        "size": [
+          -5.2,
+          -14.3
+        ],
+        "mae": 15.575,
+        "worst": 24.9
+      },
+      "revised": {
+        "centre": [
+          -21.25,
+          0.1
+        ],
+        "size": [
+          -6.1,
+          -6.0
+        ],
+        "mae": 12.125,
+        "worst": 24.3
+      }
+    },
+    "Badge rim": {
+      "earlier": {
+        "centre": [
+          -30.4,
+          -0.1
+        ],
+        "size": [
+          2.4,
+          1.4
+        ],
+        "mae": 15.55,
+        "worst": 31.6
+      },
+      "revised": {
+        "centre": [
+          -24.8,
+          -1.8
+        ],
+        "size": [
+          2.2,
+          1.2
+        ],
+        "mae": 13.3,
+        "worst": 25.9
+      }
+    },
+    "Display plate": {
+      "earlier": {
+        "centre": [
+          -28.9,
+          9.2
+        ],
+        "size": [
+          2.6,
+          -8.2
+        ],
+        "mae": 19.05,
+        "worst": 30.2
+      },
+      "revised": {
+        "centre": [
+          -28.9,
+          9.2
+        ],
+        "size": [
+          2.6,
+          -8.2
+        ],
+        "mae": 19.05,
+        "worst": 30.2
+      }
+    },
+    "Auxiliary lamp surround": {
+      "earlier": {
+        "centre": [
+          -39.05,
+          6.4
+        ],
+        "size": [
+          4.1,
+          -12.6
+        ],
+        "mae": 22.725,
+        "worst": 41.1
+      },
+      "revised": {
+        "centre": [
+          -18.7,
+          14.9
+        ],
+        "size": [
+          7.0,
+          -19.2
+        ],
+        "mae": 16.8,
+        "worst": 24.5
+      }
+    },
+    "Mirror shell": {
+      "earlier": {
+        "centre": [
+          -2.25,
+          -15.75
+        ],
+        "size": [
+          11.9,
+          12.9
+        ],
+        "mae": 10.85,
+        "worst": 22.2
+      },
+      "revised": {
+        "centre": [
+          12.5,
+          -12.15
+        ],
+        "size": [
+          11.8,
+          -1.7
+        ],
+        "mae": 12.325,
+        "worst": 18.4
+      }
+    },
+    "Clear shell": {
+      "earlier": {
+        "centre": [
+          -25.8,
+          4.25
+        ],
+        "size": [
+          19.2,
+          -4.9
+        ],
+        "mae": 15.025,
+        "worst": 35.4
+      },
+      "revised": {
+        "centre": [
+          -25.8,
+          4.25
+        ],
+        "size": [
+          19.2,
+          -4.9
+        ],
+        "mae": 15.025,
+        "worst": 35.4
+      }
+    }
+  },
+  "4": {
+    "Display plate": {
+      "earlier": {
+        "centre": [
+          -3.85,
+          -0.5
+        ],
+        "size": [
+          8.7,
+          2.8
+        ],
+        "mae": 2.875,
+        "worst": 8.2
+      },
+      "revised": {
+        "centre": [
+          -1.0,
+          -1.4
+        ],
+        "size": [
+          8.8,
+          2.4
+        ],
+        "mae": 2.9,
+        "worst": 5.4
+      }
+    },
+    "Badge rim": {
+      "earlier": {
+        "centre": [
+          3.35,
+          18.55
+        ],
+        "size": [
+          8.7,
+          2.3
+        ],
+        "mae": 11.45,
+        "worst": 19.7
+      },
+      "revised": {
+        "centre": [
+          2.8,
+          1.15
+        ],
+        "size": [
+          8.8,
+          2.7
+        ],
+        "mae": 2.875,
+        "worst": 7.2
+      }
+    },
+    "Tail housing": {
+      "earlier": {
+        "centre": [
+          -5.2,
+          13.0
+        ],
+        "size": [
+          4.8,
+          8.8
+        ],
+        "mae": 9.1,
+        "worst": 17.4
+      },
+      "revised": {
+        "centre": [
+          -5.2,
+          13.0
+        ],
+        "size": [
+          4.8,
+          8.8
+        ],
+        "mae": 9.1,
+        "worst": 17.4
+      }
+    },
+    "Mirror shell": {
+      "earlier": {
+        "centre": [
+          14.6,
+          -4.95
+        ],
+        "size": [
+          13.2,
+          6.5
+        ],
+        "mae": 9.775,
+        "worst": 21.2
+      },
+      "revised": {
+        "centre": [
+          8.95,
+          4.6
+        ],
+        "size": [
+          3.1,
+          -1.0
+        ],
+        "mae": 6.775,
+        "worst": 10.5
+      }
+    }
+  },
+  "5": {
+    "Grille": {
+      "earlier": {
+        "centre": [
+          -11.55,
+          -1.2
+        ],
+        "size": [
+          37.5,
+          -12.8
+        ],
+        "mae": 12.575,
+        "worst": 30.3
+      },
+      "revised": {
+        "centre": [
+          -10.35,
+          -8.15
+        ],
+        "size": [
+          7.7,
+          0.3
+        ],
+        "mae": 9.25,
+        "worst": 14.2
+      }
+    },
+    "Badge rim": {
+      "earlier": {
+        "centre": [
+          -12.6,
+          -12.9
+        ],
+        "size": [
+          -0.6,
+          3.0
+        ],
+        "mae": 12.75,
+        "worst": 14.4
+      },
+      "revised": {
+        "centre": [
+          -10.0,
+          -13.15
+        ],
+        "size": [
+          -0.6,
+          2.9
+        ],
+        "mae": 11.575,
+        "worst": 14.6
+      }
+    },
+    "Auxiliary lamp surround": {
+      "earlier": {
+        "centre": [
+          -18.55,
+          -7.55
+        ],
+        "size": [
+          6.1,
+          7.9
+        ],
+        "mae": 13.05,
+        "worst": 21.6
+      },
+      "revised": {
+        "centre": [
+          -4.4,
+          -0.35
+        ],
+        "size": [
+          5.6,
+          1.1
+        ],
+        "mae": 2.475,
+        "worst": 7.2
+      }
+    },
+    "Mirror shell": {
+      "earlier": {
+        "centre": [
+          3.4,
+          -9.4
+        ],
+        "size": [
+          1.8,
+          6.6
+        ],
+        "mae": 6.4,
+        "worst": 12.7
+      },
+      "revised": {
+        "centre": [
+          15.45,
+          -1.65
+        ],
+        "size": [
+          1.5,
+          -1.9
+        ],
+        "mae": 8.55,
+        "worst": 16.2
+      }
+    },
+    "Clear shell": {
+      "earlier": {
+        "centre": [
+          -1.8,
+          -10.15
+        ],
+        "size": [
+          13.4,
+          2.5
+        ],
+        "mae": 8.425,
+        "worst": 11.4
+      },
+      "revised": {
+        "centre": [
+          -1.8,
+          -10.15
+        ],
+        "size": [
+          13.4,
+          2.5
+        ],
+        "mae": 8.425,
+        "worst": 11.4
+      }
+    }
+  }
+}

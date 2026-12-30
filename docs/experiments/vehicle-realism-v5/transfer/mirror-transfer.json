@@ -1,0 +1,162 @@
+{
+  "golf": {
+    "estimated_mm": [
+      507.42,
+      951.35,
+      1004.27,
+      156.97,
+      63.55,
+      104.15,
+      39.97,
+      30.52,
+      28.71
+    ],
+    "built_mm": [
+      507.0,
+      952.0,
+      1005.0,
+      157.0,
+      64.0,
+      104.0,
+      40.0,
+      31.0,
+      29.0
+    ],
+    "sampled_edges_px": [
+      [
+        0.26,
+        0.65,
+        -0.24,
+        -1.88
+      ],
+      [
+        0.11,
+        -1.9,
+        0.44,
+        1.04
+      ],
+      [
+        10.73,
+        7.33,
+        8.1,
+        10.96
+      ]
+    ],
+    "before": {
+      "interfaces": {
+        "Mirror arm / Mirror shell": 152,
+        "Mirror arm / Reveal": 114,
+        "Door pressing / Mirror shell": 73,
+        "Mirror shell / Reveal": 71,
+        "Door pressing / Mirror arm": 65,
+        "Mirror rim / Reveal": 37,
+        "Door pressing / Mirror rim": 34,
+        "Door pressing / Mirror glass": 16,
+        "Mirror shell / Opening return": 13,
+        "Mirror arm / Opening return": 11,
+        "Mirror rim / Opening return": 7,
+        "Mirror glass / Opening return": 3
+      },
+      "missing": [],
+      "unexpected": [
+        "Door pressing / Mirror glass",
+        "Door pressing / Mirror rim",
+        "Door pressing / Mirror shell",
+        "Mirror arm / Opening return",
+        "Mirror arm / Reveal",
+        "Mirror glass / Opening return",
+        "Mirror rim / Opening return",
+        "Mirror rim / Reveal",
+        "Mirror shell / Opening return",
+        "Mirror shell / Reveal"
+      ]
+    },
+    "after": {
+      "interfaces": {
+        "Mirror arm / Mirror shell": 244,
+        "Door pressing / Mirror arm": 162
+      },
+      "missing": [],
+      "unexpected": []
+    }
+  },
+  "octavia": {
+    "estimated_mm": [
+      588.78,
+      945.7,
+      1019.18,
+      145.12,
+      60.15,
+      99.11,
+      43.63,
+      26.48,
+      -1.45
+    ],
+    "built_mm": [
+      589.0,
+      946.0,
+      1019.0,
+      145.0,
+      60.0,
+      99.0,
+      44.0,
+      26.0,
+      -1.0
+    ],
+    "sampled_edges_px": [
+      [
+        -0.11,
+        1.22,
+        0.03,
+        0.55
+      ],
+      [
+        0.01,
+        -1.67,
+        0.45,
+        -0.19
+      ],
+      [
+        6.77,
+        -11.18,
+        18.26,
+        -12.99
+      ],
+      [
+        7.36,
+        5.07,
+        10.5,
+        4.04
+      ],
+      [
+        14.7,
+        -0.66,
+        16.23,
+        -2.57
+      ]
+    ],
+    "before": {
+      "interfaces": {
+        "Mirror arm / Mirror shell": 152,
+        "Glazing / Mirror arm": 39,
+        "Door pressing / Mirror arm": 37,
+        "Mirror arm / Opening return": 30,
+        "Mirror arm / Reveal": 25
+      },
+      "missing": [],
+      "unexpected": [
+        "Glazing / Mirror arm",
+        "Mirror arm / Opening return",
+        "Mirror arm / Reveal"
+      ]
+    },
+    "after": {
+      "interfaces": {
+        "Mirror arm / Mirror shell": 252,
+        "Door pressing / Mirror arm": 164
+      },
+      "missing": [],
+      "unexpected": []
+    }
+  }
+}

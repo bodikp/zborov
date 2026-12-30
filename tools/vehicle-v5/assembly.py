@@ -285,11 +285,17 @@ def build(name, folder, winter=False):
         lambda x, y, z: min(
             x - scuttle(y),
             by - (0.025 if suv else 0.097) * (x - b) - abs(y),
-            z
-            - c.lip
-            - (0.003 if suv else 0.013)
-            + (0.061 * (1 - smooth((abs(y) - 0.055) / 0.063)) if suv else 0),
-            c.F - 0.066 - 0.30 * (y / by) ** 4 - x,
+            # On the liftback the bonnet carries the upper grille.
+            max(
+                min(
+                    z
+                    - c.lip
+                    - (0.003 if suv else 0.013)
+                    + (0.061 * (1 - smooth((abs(y) - 0.055) / 0.063)) if suv else 0),
+                    c.F - 0.066 - 0.30 * (y / by) ** 4 - x,
+                ),
+                min(x - 1.887, z - 0.605, 0.348 + 0.369 * (z - 0.605) - abs(y)) if sedan else -1,
+            ),
         ),
     )
     part("Bonnet", cover, "enamel", hood)
