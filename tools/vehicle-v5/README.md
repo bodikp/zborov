@@ -71,3 +71,13 @@ Run `python tools/vehicle-v5/part_changes.py OLD NEW kodiaq` after two builds wi
 Each rectangle produces four signed edge errors at width 920. The mean of opposite signed edges measures centre displacement. Their difference measures width or height error. The chart reports the largest absolute edge error for each part. White marks 5 px, green indicates strictly below 5 px. The console reports mean absolute error across all four edges and all listed parts per frame. A recessed duct's full bounds can include hidden vertices.
 
 The standard build also runs `axle.py`. It reads the five Scout registrations and estimates alternatives without using the scored plate, lights or handles as anchors. The three angled frames use hubs, projected rim extrema, road contacts and a wheels-and-glass pose prior. The first two use EXIF priors. For the head-on frames the four parameters are distance and height in metres, focal length in pixels and pitch in radians. Their anchors are the tyre contact, roof, two glass corners and outer tyre edge. The last anchor constrains horizontal position only to useful precision. Read `axle.json` alongside the frozen camera scores. The build never imports these alternative poses into the vehicle.
+
+## Same-shoot Scout experiment
+
+After reproduce.sh, run the following with a fresh second directory. The last argument is optional and enables local photo pairs using the original JPEG filenames linked in checkpoint 7.
+
+```sh
+bash tools/vehicle-v5/winter.sh /tmp/vehicle-v5 /tmp/winter /path/to/photographs
+```
+
+The baseline supplies the frozen prior, camera registrations, comparison renders, exported vehicle and rasterizer. snow.py fits a single set of 12 landmarks and four cameras. assembly.py winter applies the field to generated meshes, leaving the original hidden cage as a source for regeneration. snow_review.py verifies both sets of points against exported vertices or part centres within 0.5 mm. winter-fit.json distinguishes estimated points from realised ones. winter-errors.json records signed landmark errors in canonical image orientation, part edges in original image orientation, and each projection matrix. Box edges include occluded geometry. The separate kodiaq-errors.json and kodiaq-edges.json use the original five cameras. The default fleet remains unchanged.

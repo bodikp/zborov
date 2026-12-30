@@ -53,8 +53,19 @@ def pane(faces, field, joint):
     return outside
 
 
-def build(name, folder):
+def build(name, folder, winter=False):
     c = cars[name]
+    fit = None
+    if winter:
+        from correction import Shape
+
+        fit = Shape(np.load(folder / "winter.npz"))
+    if fit:
+        from copy import copy
+
+        c = copy(c)
+        c.mid = -0.113
+        c.end = -1.222
     views = json.loads((folder / (name + ".json")).read_text())
     bpy.ops.wm.read_factory_settings(use_empty=True)
     panels.materials()
@@ -112,6 +123,21 @@ def build(name, folder):
             + 0.031 * smooth((z - ez) / 0.4)
         )
         centre = lambda z: c.mid - 0.053 * max(0, z - 1.05) / 0.55
+    if fit:
+        belt = lambda x: 1.155 - 0.047 * x
+        start = lambda z: b - 0.041 - (b - a) * max(0, (z - bz) / (az - bz))
+        end = (
+            lambda z: c.end
+            + 0.368 * (1 - smooth((z - 0.35) / 0.756))
+            + 0.099 * smooth((z - ez) / 0.4)
+        )
+        centre = lambda z: c.mid - 0.071 * max(0, z - 1.05) / 0.55
+        top = (
+            lambda x: 1.586
+            - 0.014 * (x + 0.54) ** 2
+            - 0.176 * max(0, x - 0.01) ** 2
+            - 0.159 * max(0, -x - 1.26) ** 2
+        )
     if sedan:
         import liftback
 
@@ -163,9 +189,16 @@ def build(name, folder):
                     r - hypot(max(0, r - x + back), max(0, r - z + belt(x))),
                 )
 
-            leaf = pane(leaf, window, joint)
+            if fit:
+                from correction import trim_window
+
+                leaf = trim_window(leaf, joint, part, belt, top, start, end, centre, False)
+            else:
+                leaf = pane(leaf, window, joint)
             part("Door pressing", leaf, "enamel", joint)
             hx, _, hz = views[0]["parts"][i]
+            if fit:
+                hx, _, hz = fit.Y[i]
             p = tree.ray_cast(Vector((hx, s * 2, hz)), Vector((0, -s, 0)))[0]
             p.y += s * 0.018
             if s == 1:
@@ -194,8 +227,10 @@ def build(name, folder):
             if not i:
                 from scout import mirror
 
-                mirror(c, s, joint)
-    if suv:
+                mirror(c, s, joint, winter=winter)
+    if fit:
+        skin = trim_window(skin, "", part, belt, top, start, end, centre, True)
+    elif suv:
         skin = pane(
             skin,
             lambda x, y, z: min(
@@ -297,7 +332,7 @@ def build(name, folder):
 
     for i, view in enumerate(views[:2]):
         landmarks.extend(faces(c, view, tree, hatch, hood))
-    np.save(folder / (name + "-points.npy"), landmarks)
+
     if suv:
         for s in (1, -1):
             from scout import rail
@@ -371,7 +406,7 @@ def build(name, folder):
             from golf import visor
             from scout import parked
 
-            visor(tree, hatch, scout=True)
+            visor(tree, hatch, scout=True, winter=winter)
             parked(tree, hatch)
         if golf:
             arm = tree.ray_cast(Vector((-3, 0, ez + 0.053)), Vector((1, 0, 0)))[0]
@@ -410,7 +445,7 @@ def build(name, folder):
     if sedan:
         alloy(c, 0.2032, 0.205, spokes=6)
     elif suv:
-        alloy(c, 0.2413, 0.235)
+        alloy(c, 0.2413, 0.235, spokes=10 if winter else None)
     else:
         alloy(c, 0.1905, 0.195, spokes=15)
     from hinges import pivot
@@ -420,6 +455,9 @@ def build(name, folder):
             obj["joint"] = pivot(obj["joint"], c)
     o.hide_render = True
     o.hide_set(True)
+    if fit:
+        landmarks = fit.apply(bpy.context.scene, landmarks)
+    np.save(folder / (name + "-points.npy"), landmarks)
     for partobj in bpy.context.scene.objects:
         partobj.select_set(not partobj.hide_render)
     bpy.context.view_layer.objects.active = o
@@ -435,4 +473,4 @@ def build(name, folder):
 
 folder, *keys = sys.argv[sys.argv.index("--") + 1 :]
 for key in keys:
-    build(key, Path(folder).resolve())
+    build("kodiaq" if key == "winter" else key, Path(folder).resolve(), key == "winter")

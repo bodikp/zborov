@@ -137,6 +137,8 @@ def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
                         half = 0.129 - 0.076 * u + 0.052 * u**6
                         if spokes == 15:
                             half = 0.159 - 0.073 * u + 0.069 * u**6
+                        elif spokes == 10:
+                            half = 0.22 - 0.138 * u + 0.088 * u**5
                         elif spokes:
                             half = 0.265 - 0.154 * u + 0.123 * u**6
                         if not spokes:
@@ -153,6 +155,9 @@ def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
                         if not spokes:
                             h -= 0.012 * sin(pi * v) ** 2 * (0.42 + 0.58 * u)
                             h += 0.003 * hand * (2 * v - 1)
+                        if spokes == 10:
+                            h -= 0.021 * sin(pi * v) ** 5 * (0.42 + 0.58 * u)
+                            h += 0.005 * sin(pi * u)
                         return r, a, h
 
                     patch(

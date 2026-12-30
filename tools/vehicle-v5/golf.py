@@ -218,7 +218,7 @@ def rear(surface):
         )
 
 
-def visor(tree, hatch, scout=False):
+def visor(tree, hatch, scout=False, winter=False):
     """Loft a swept spoiler directly from the top skin to a rolled trailing lip."""
     from mathutils import Vector
 
@@ -229,6 +229,9 @@ def visor(tree, hatch, scout=False):
         root = tree.ray_cast(Vector((x, y, 2)), Vector((0, 0, -1)))[0]
         length = 0.211 - 0.121 * a**6 if not scout else 0.168 - 0.112 * a**4
         z = root.z + 0.001 + 0.019 * sin(pi * v) - 0.016 * v * v
+        if winter:
+            length -= 0.049 * (1 - a**4)
+            z += 0.049 * v
         if under:
             z -= (0.061 - 0.033 * a**6) * (0.41 + 0.59 * sin(0.42 * pi * v))
             if scout:
