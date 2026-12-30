@@ -122,6 +122,24 @@ test('visitor and Lab share their Three renderer and world view without applicat
   assert.match(read('apps/asset-lab/urban-view.js'),/renderer\/street-view/);
 });
 
+test('a close Cycles ground sample preserves the distant terrain and default span',async()=>{
+  const {exportScene}=await import('../packages/renderer/cycles-scene.js');
+  const camera=new T.PerspectiveCamera(),scene=new T.Scene();
+  const land=new T.Mesh(new T.PlaneGeometry(600,600),new T.MeshStandardMaterial());
+  const compile=land.material.onBeforeCompile;
+  const spans=[];
+  const renderer={
+    getRenderTarget:()=>null,setRenderTarget(){},readRenderTargetPixels(){},
+    render:(_,view)=>spans.push(view.right-view.left)
+  };
+  const capture=groundSpan=>exportScene({camera,scene,land,renderer,groundSpan});
+  await capture();
+  await capture(48);
+  assert.deepEqual(spans,[320,600,48,600]);
+  assert.equal(land.material.onBeforeCompile,compile);
+  for(const bad of [0,-48,NaN,Infinity])await assert.rejects(capture(bad),/ground span/);
+});
+
 test('the browser to Cycles camera retains pose, horizon, zoom and both lens shifts',async()=>{
   const {transferView}=await import('../packages/renderer/cycles-scene.js');
   const {applyView}=await import('../packages/renderer/shot.js');

@@ -1,9 +1,12 @@
 # Decisions
 
-| Trial | Status | Choice | Revisit when |
-| --- | --- | --- | --- |
-| E00 | Accepted | Use the current assembled street as the control. Retain the older study for diagnosis because its [gate layout differs](results.md#e00--gate-alignment). | A change to the assembly, media or camera invalidates a saved control. Recapture the affected pairs. |
-| E02 | Proposed | Test placement and ground contact before replacing finishes. | The current walk already reads naturally or the evidence points to another cause. |
-| E04 | Proposed | Test full-detail Three.js before attributing a gap to the renderer. | Different camera, mesh or material inputs prevent a fair comparison. Resolve the mismatch and repeat. |
+The question was where the next hour would make the most visible difference in the visitor. The [evidence and pictures](results.md) support the following order.
 
-Link each new decision to the [trial](log.md) and [observed result](results.md). Keep a change local until a second use demonstrates what can be shared.
+| Priority | Decision | What could change it |
+| --- | --- | --- |
+| 1 · Shared rendering | Address the toothed centre and edge lines in motion. Preserve the actual lane widths, dash phase and worn paint. Check the same shader on a second road before shipping. | Repeat [the road test](results.md#road-paint) on a hardware GPU and a tablet, including angled approaches. A driver-specific defect may need a narrower fix. |
+| 2 · L2 property assembly | Keep the corrected gate centres. Verify the long turn from the pedestrian gate to the steps and the screening across the road. The four flared, lowered mouths are plausible sketches. | A registered orthophoto plus a second dated ground view should locate the fence breaks, parking end, planting and paths. Use the same outline for paving, clearances, traffic and plant exclusions before adoption. |
+| 3 · Shared paving | Keep gate-aligned courses and a softer normal as candidates. Use the generated concrete as a visual reference. Hold the actual maps and the dense mesh. | Check the paving under the gate, derive a consistent normal from height and repeat the return walk on a contrasting property. Establish the local material independently. |
+| 4 · Lighting and vegetation | Retain adaptive foliage. Use Cycles to inspect light under the eaves and contact below the lip. Keep real-time lighting as the primary test. | Compare a specific improvement to near-contact shadow or moving reflections with matched inputs. Extra leaf geometry alone did not win a blind comparison. |
+
+The experiment changes no shared material, town placement or runtime renderer. Its optional [Cycles export setting](../../../packages/renderer/cycles-scene.js) improves sampling of nearby terrain for close inspection. Existing callers retain their previous default. The [world's asset needs](../../../worlds/sk/zborov/2026/asset-needs.md) track the reusable problem.

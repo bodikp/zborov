@@ -1,13 +1,17 @@
 # Duklianska street realism
 
-**Zborov · 2026 · Planning.** What gives the street away first at walking height? Test the way the property meets the street, the quality of the assets and the limits of real-time rendering separately.
+**Zborov · 2026 · E00–E05**
 
-[Plan](plan.md) · [Working log](log.md) · [Decisions](decisions.md) · [Results](results.md) · [Comparison boards](comparisons/README.md) · [Tools and reproduction](tooling.md)
+Which changes make someone walking past No. 28 believe the street is real?
 
-Start at [Duklianska 28 in the assembled world](https://zborov-lab.bodikp.chatgpt.site/production.html?sv=28#duklianska). Follow each entrance from the road, across the verge and through its gate. Can you see how someone walks to the steps and where a car would go?
+[Results](results.md) · [Comparison boards](comparisons/README.md) · [Decisions](decisions.md) · [Original plan](plan.md) · [Run log](log.md) · [Reproduce](tooling.md)
 
-The [older comparison](comparisons/README.md) gave us a useful clue. The paving ran into the fence in both renderers. The current plan already centres both approaches on their gates. [E00](results.md#e00--gate-alignment) checks that distinction in plan. The current visual result is still open.
+**The clearest improvement was in the road paint.** Repeated teeth along the white lines survived full foliage and Cycles. Reading the same road data differently in WebGL reduced [measured edge wobble](results.md#road-paint) from 0.73 to 0.11 pixels on the software renderer. The returning reviewer preferred the change in both views and both lighting conditions.
 
-**First milestone · E01–E02.** Save the current visitor views and a return walk. Test the largest remaining placement or ground-contact error with the same assets and lighting. If the current assembly holds up, keep it and move straight to the material comparison.
+[![Current road on the left and shader interpolation on the right](comparisons/E05-road.jpg)](comparisons/E05-road.jpg)
 
-The [world target](../../../worlds/sk/zborov/2026/target.md) calls for L2 properties here and R3 realism at walking height. This experiment informs that review. It carries no separate scene score.
+**At the gates**, a gentler approach and quieter paving helped on the [return walk](comparisons/E05-walk.jpg). The independent reviewer preferred [generated concrete](comparisons/E03-paving.jpg) up close. The street still falls short of [R3 at walking height](../../../worlds/sk/zborov/2026/target.md).
+
+**Where to invest.** Check paint and verge transitions on real devices, then verify the boundary, planting and route to the door against better site evidence. Keep the visitor's adaptive trees. The [extra 13 million leaf triangles](comparisons/E04-sun.jpg) made no clear difference here.
+
+[Visit the current assembled street](https://zborov-lab.bodikp.chatgpt.site/production.html?sv=28#duklianska). Only the control is part of the visitor. The other columns and rows are experimental renders. No place score or site release changed.

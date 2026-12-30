@@ -63,11 +63,14 @@ export function transferView(camera){
  return {...view,projection:camera.projectionMatrix.toArray(),inverse:camera.matrixWorldInverse.toArray()}
 }
 
-export async function exportScene({scene,camera:c,land,sky,renderer:R},write){
+export async function exportScene({scene,camera:c,land,sky,renderer:R,groundSpan},write){
  const parts=[],groups=[],lights=[],maps=new Map(),skipped=new Set()
  const view=transferView(c)
  const dir=c.getWorldDirection(new T.Vector3()),center=c.getWorldPosition(new T.Vector3())
- const span=Math.max(320,Math.abs(dir.y)*3200)
+ // A close street view needs a smaller patch to resolve a paint edge or
+ // gravel lip. Retain the second terrain sample outside that patch.
+ const span=groundSpan??Math.max(320,Math.abs(dir.y)*3200)
+ if(!Number.isFinite(span)||span<=0)throw Error('Invalid ground span')
  const ground=land&&groundMap(R,land,center,span)
  // Keep the local texel density and sample the complete terrain at a lower
  // density beyond it. Clamping a single tile smears its edge to the horizon.

@@ -1,5 +1,7 @@
 # Duklianska street realism · Experiment plan
 
+The following is the original test design. See the [actual trials and limitations](results.md) and [run log](log.md). B denotes the candidate taken through the comparison. A preference in this study does not grant approval for the live world.
+
 **Prediction.** At No. 28 a continuous, believable route through the property will matter more to a pedestrian than extra shading detail. If the current routes already look convincing, or a renderer change alone fixes the dominant defect, revise that prediction. Keep failed comparisons in the [log](log.md).
 
 ## E01 · Freeze the assembled street
