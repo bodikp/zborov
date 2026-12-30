@@ -10,8 +10,7 @@ export function rig(key,track,options){
 }
 
 // An imported vehicle may provide the same parked body and joint metadata.
-export function rigBody(key,track,body){
-  const spec=types[key];
+export function rigBody(key,track,body,spec=types[key]){
   const [length,,,base,over]=spec?[spec.L,spec.W,spec.H,spec.B,spec.O]:fleet[key]??({
     wagon:[3.2,0,0,2,.6],roadster:[2,0,0,1.076,.384],handcart:[1.4,0,0,0,.598]
   })[key];
