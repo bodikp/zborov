@@ -293,12 +293,25 @@ def lamp(net):
     outer = np.concatenate([a[0],a[1:,-1],a[-1,-2::-1],a[-2:0:-1,0]])
     centre = np.array([1.857,.696,.62])
     inward = np.array([-.083,-.003,-.056])
-    patch('Lamp surround',[outer*1.065-centre*.065+inward*.1,outer*1.043-centre*.043-inward*.03,
+    collar = (outer-centre)*.046
+    collar[:,0] *= .45
+    collar[:,2] *= .45
+    patch('Lamp surround',[outer+collar+inward*.15,outer+collar*.61-inward*.012,
                            outer,outer*.966+centre*.034,outer*.95+centre*.05+inward*.34],
           [1,0,1],black,loop=True)
     patch('Lamp case',[outer+inward*.12,outer+inward*.91,outer*.9+centre*.1+inward,
                        outer*.1+centre*.9+inward,outer*.001+centre*.999+inward],
           [1,0,1],graphite,loop=True)
+    tray = finish('reflector tray',(.49,.48,.47),.285,.68)
+    # Back plate, embossed shoulder and a darker sill below the bowls.
+    back = a.copy()
+    back[0,:,1] -= .012
+    back[-1,:,1] += .052
+    back[-2,:,1] += .018
+    back[0] += inward*.59
+    back[1:-1] += inward*.96
+    back[-1] += inward*.66
+    patch('Lamp tray',back,[1,0,1],tray)
     for side in [0,1]:
         cover = a.copy()
         cover[1:-1,1:-1] += [.006,0,.004]
@@ -311,6 +324,8 @@ def lamp(net):
     for i in range(7):
         r = .0044*(i+1)
         revolve('Indicator ridge',turn,.51,[(r-.002,.004),(r,.006),(r+.002,.004)],lens,segments=24)
+    opal=finish('indicator diffuser',(.61,.585,.55),.294,.21)
+    revolve('Indicator diffuser',turn,.51,[(.0001,.003),(.015,.002),(.026,0),(.031,-.003)],opal)
     for centre,r,angle in [((1.748,.707,.67),.068,.116),((1.916,.671,.509),.047,.095),
                            (turn,.032,.51)]:
         revolve('Reflector sleeve',centre,angle,[(r+.002,.001),(r+.003,-.004),(r+.004,-.049),(r-.004,-.059)],chrome)
@@ -318,9 +333,8 @@ def lamp(net):
                 reflector,segments=17,level=0)
         if r>.04:
             # Shallow stepped reflector sectors surrounding the optical axis.
-            for i in range(3):
-                x = -.012*i
-                revolve('Chrome return',centre,angle,[(r+.003,x),(r+.009,x-.004),(r+.006,x-.014)],chrome)
+            revolve('Chrome return',centre,angle,[(r+.003,.001),(r+.007,-.005),(r+.009,-.024),
+                                                 (r+.01,-.047),(r+.011,-.061)],tray)
         revolve('Chrome bezel',centre,angle,[(r*.95,-.004),(r,.002),(r+.003,.002),(r+.006,-.006),(r+.006,-.02)],chrome)
         revolve('Bulb shield',centre,angle,[(.0001,-r*.11),(.007,-r*.13),(.009,-r*.18),(.007,-r*.7)],alloy)
 
@@ -385,7 +399,7 @@ def seams():
 
 
     on_skin('Fender joint',['Bumper','Bumper cheek','Wing and side skin'],[
-        [(1.46,.593),(1.552,.593),(1.626,.593),(1.669,.596),(1.708,.644),(1.729,.66)]],.0016,graphite)
+        [(1.46,.593),(1.552,.593),(1.626,.593),(1.669,.596),(1.708,.644),(1.734,.658),(1.74,.659)]],.0016,graphite)
     on_skin('Bonnet seam',['Bonnet and shoulder'],[
         [(.92,.733),(1.01,.731),(1.106,.721),(1.42,.696),(1.722,.675)]],.002,black,axis=1)
 
