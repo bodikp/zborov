@@ -1,0 +1,42 @@
+[
+ {
+  "part": "Wheel casting",
+  "through_openings_excluding_axle": 5,
+  "vertices": 5560,
+  "triangles": 11140,
+  "bad_edges": 0,
+  "nonadjacent_contacts": 0,
+  "signed_volume_m3": 0.0022676892098044267,
+  "minimum_area_mm2": 0.27255426102817637
+ },
+ {
+  "part": "Wheel casting",
+  "through_openings_excluding_axle": 5,
+  "vertices": 5560,
+  "triangles": 11140,
+  "bad_edges": 0,
+  "nonadjacent_contacts": 0,
+  "signed_volume_m3": 0.0022676892098044727,
+  "minimum_area_mm2": 0.27255426102817637
+ },
+ {
+  "part": "Wheel casting",
+  "through_openings_excluding_axle": 5,
+  "vertices": 5560,
+  "triangles": 11140,
+  "bad_edges": 0,
+  "nonadjacent_contacts": 0,
+  "signed_volume_m3": 0.002267690116286273,
+  "minimum_area_mm2": 0.27259577273282726
+ },
+ {
+  "part": "Wheel casting",
+  "through_openings_excluding_axle": 5,
+  "vertices": 5560,
+  "triangles": 11140,
+  "bad_edges": 0,
+  "nonadjacent_contacts": 0,
+  "signed_volume_m3": 0.002267690116286272,
+  "minimum_area_mm2": 0.27259577273282726
+ }
+]

@@ -7,13 +7,13 @@ from panels import tag
 
 
 def casting(point, joint, bead, w, pcd, count, phase, scout):
-    # 120 stations gives whole sectors for five studs and 6 or 15 spokes.
+    # 120 stations gives whole sectors for five studs and 5, 6 or 15 spokes.
     N = 120
     step = N // count
     span = step // 4
     front = 0.67 * w
     back = 0.038
-    inner = 0.079
+    inner = 0.071 if count == 5 else 0.079
     outer = bead - 0.006
     verts = []
     faces = []
@@ -66,9 +66,10 @@ def casting(point, joint, bead, w, pcd, count, phase, scout):
     # Five annular sectors flow into circular countersinks. Each has a
     # floor for the separate hexagonal stud, with no buried sheet.
     core = ring(0.032, front)
-    seams = [add(point(pcd / 2, theta(24 * k - 12), front)) for k in range(5)]
+    offset = 12 if count == 5 else 0
+    seams = [add(point(pcd / 2, theta(24 * k + offset - 12), front)) for k in range(5)]
     for k in range(5):
-        m = 24 * k
+        m = 24 * k + offset
         indices = [i % N for i in range(m - 12, m + 13)]
         edge = (
             [top[j] for j in indices]
@@ -86,7 +87,12 @@ def casting(point, joint, bead, w, pcd, count, phase, scout):
             ]
             for j in seq
         ]
-        for radius, depth in [(0.018, 0), (0.016, 0.002), (0.015, 0.014), (0.014, 0.016)]:
+        for radius, depth in [
+            (0.017 if count == 5 else 0.018, 0),
+            (0.016, 0.002),
+            (0.015, 0.014),
+            (0.014, 0.016),
+        ]:
             row = [add(point(pcd / 2 + radius * cos(a), theta(m), front - depth)) for a in angles]
             for idx, a in zip(row, angles):
                 # Offset in the tangent direction, retaining a true circle.
@@ -126,11 +132,16 @@ def casting(point, joint, bead, w, pcd, count, phase, scout):
                     else 0.301 - 0.153 * u + 0.076 * u**6
                 )
             )
+            if count == 5:
+                half = 0.407 - 0.234 * u + 0.186 * u**6
             blend = min(1, u * 12, (1 - u) * 18)
             angle = theta(i * step) + v * (pi * 2 * span / N * (1 - blend) + half * blend)
             crown = sin(pi * u)
             h = front + (0.896 * w - front) * u + 0.012 * crown
-            if scout and not narrow:
+            if count == 5:
+                angle += 0.090 * crown
+                h -= blend * (0.004 * abs(v) ** 4 + 0.005 * v * crown)
+            elif scout and not narrow:
                 # Two adjoining chamfers lean toward the single straight rib.
                 hand = 1 if i % 3 == 1 else -1
                 h -= blend * (0.003 * abs(v) ** 4 + 0.014 * max(0, hand * v + 0.32) * crown)
@@ -154,7 +165,12 @@ def casting(point, joint, bead, w, pcd, count, phase, scout):
             for k in (0, -1):
                 faces.append((a[k], b[k], d[k], c[k]))
             a, b = c, d
-    obj = tag(mesh("Wheel casting", verts, faces), "wheel alloy", joint)
+    finish_shell("Wheel casting", verts, faces, joint)
+    return front
+
+
+def finish_shell(label, verts, faces, joint, mat="wheel alloy"):
+    obj = tag(mesh(label, verts, faces), mat, joint)
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     assert all(e.is_manifold for e in bm.edges)
@@ -163,4 +179,3 @@ def casting(point, joint, bead, w, pcd, count, phase, scout):
         e.smooth = e.calc_face_angle() < 0.58
     bm.to_mesh(obj.data)
     bm.free()
-    return front

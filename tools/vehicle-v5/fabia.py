@@ -32,7 +32,12 @@ panels.materials()
 panels.separate(o, relief_with_lamps(o, base.relief))
 fixtures.fittings(o, t)
 trim.accessories(o, t)
-panels.wheels()
+from running_gear import alloy
+
+if "--five-spoke" in sys.argv:
+    alloy(cars["fabia"], 0.1905, 0.185, bolt_circle=0.100, spokes=5)
+else:
+    alloy(cars["fabia"], 0.1778, 0.175)
 interior.cabin(o)
 interior.structure(o)
 revise(o)

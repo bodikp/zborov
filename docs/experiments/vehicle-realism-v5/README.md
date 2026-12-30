@@ -413,3 +413,19 @@ The automatic methods back-project visible glass and tyre boundary samples using
 * **Scout.** The studio rear still shows the lower lamp point far from its click. The [earlier correspondence trial](../../../tools/vehicle-v5/calibration.py) tests a different point. On winter frames 18 and 19 the tight search increases means from 3.54 and 3.60 to 4.75 and 3.80 px. Wide search gives 8.48 and 3.77 px. Leave the winter solution in place.
 
 Badge centres come from the previous component boxes or fresh Fabia clicks. Hub controls reuse the wheel surveys, including the revised grey rear observations. The boxes omit the badge everywhere. The other boxes may include obscured geometry. The initial cameras have already been fitted and the check photos inspected. The separate JSON field `answers` deliberately fits the scoring points to test camera sensitivity. It is neither a lower bound nor a validation score. Even this trial leaves the grey Fabia rear at 7.32 px and the studio Scout rear at 17.08 px. Recheck feature identity and physical variant before moving those parts.
+
+## Checkpoint 17 · Two Fabia wheel variants
+
+The silver car has a pressed cover with six openings. The yellow car has a five-spoke casting with exposed bolt seats. The earlier Fabia put seven openings on both. The [fixed-camera comparison](fabia-wheels/fabia-wheels.jpg) shows silver front and rear, then yellow rear and front (frames 1, 4, 2, 3). Both columns use complete GLBs. Each crop spans 150 × 180 original pixels, enlarged twice. We inspected all four photos to estimate wheel rotations. These are development views. The grey car’s wheel design remains unverified.
+
+* **Silver.** Built a closed cover from six joined sectors with recessed returns over a separate wheel. The initial returns crossed the rim in 2,436 triangle pairs. Lowering the steel lip resolved those. Widening the groove and narrowing the pins cleared 1,556 fastener contacts. The vents still look too rounded, the raised creases too soft and the face too small in the rear view.
+* **Yellow.** Adapted the shared casting to five swept spokes, narrowed the blades and shifted the bolt seats. The shoulders still look too flat and the front centre appears too far right. The 14 and 15 inch nominal sizes and tyre widths are working assumptions.
+
+| Export | Through openings per face excluding axle | Minimum sampled course gap | Review |
+| --- | ---: | ---: | --- |
+| [Pressed](fabia-wheels/pressed/fabia-finish.wheels.json) | 6 | 22.21 mm | [Clay](fabia-wheels/pressed/fabia-clay.jpg) · [Bands](fabia-wheels/pressed/fabia-stripe.jpg) |
+| [Alloy](fabia-wheels/alloy/fabia-finish.wheels.json) | 5 | 20.80 mm | [Clay](fabia-wheels/alloy/fabia-clay.jpg) · [Bands](fabia-wheels/alloy/fabia-stripe.jpg) |
+
+All eight cover or casting meshes had paired directed edges, one connected shell, positive signed volume and no detected nonadjacent triangle contacts. Rerunning the count on Golf, Octavia and winter Scout gave 15, 6 and 15 respectively. Both Fabias completed the driving course and showed no reported contacts in the individual opening samples or 22 simultaneous poses. Closed body contacts still require classification. The twelve views show the changed wheels but do not resolve the front and rear surface problems.
+
+Both exports measure 4.0031 × 1.6481 × 1.4961 m under the existing body measurement convention. The [landmark errors](fabia-wheels/pressed/fabia-errors.json) are byte-identical to checkpoint 12. They do not score spoke or vent shape. The grey rear still averages 15.65 px. No whole-car acceptance.

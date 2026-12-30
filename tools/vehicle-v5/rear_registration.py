@@ -37,7 +37,11 @@ def fabia(folder):
     parts = {}
     geo = review.load(folder / "fabia-finish.glb", parts=parts, dimensions=False)
     tyres = sorted(
-        [x for x in parts["tyres"] if x[:, 1].mean() > 0.6 and np.ptp(x[:, 2]) > 0.57],
+        [
+            x
+            for x in parts.get("Sidewall and tread", parts.get("tyres", []))
+            if x[:, 1].mean() > 0.6 and np.ptp(x[:, 2]) > 0.57
+        ],
         key=lambda x: -x[:, 0].mean(),
     )
     assert len(tyres) == 2

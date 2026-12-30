@@ -86,34 +86,6 @@ def insert(cam, s):
         )
 
 
-def cover(x, T, s, joint):
-    # Seven radiused openings between pressed ribs, narrowing toward the hub.
-    for i in range(7):
-
-        def cap(u, v):
-            r = 0.086 + 0.077 * u
-            gap = 0.219 * max(0.0001, 1 - abs(2 * u - 1) ** 3) ** 0.44 * (0.82 + 0.18 * u)
-            a = (i + 0.5) * 2 * pi / 7 + (2 * v - 1) * (pi / 7 - gap)
-            depth = (
-                0.079
-                + 0.004 * cos(pi * u)
-                + 0.005 * sin(pi * u)
-                - 0.007 * (2 * v - 1) ** 10 * sin(pi * u) ** 0.4
-            )
-            return Vector((x + r * cos(a), s * (T + depth), 0.293 + r * sin(a)))
-
-        patch("Pressed wheel cover", "wheel alloy", 30, 20, cap, joint)
-        for side in (0, 1):
-            patch(
-                "Cover return",
-                "steel",
-                30,
-                4,
-                lambda u, v: cap(u, side) + Vector((0, -s * 0.013 * v, 0)),
-                joint,
-            )
-
-
 def housings(s, joint):
     # The reflective face and shell use a common contour.
     def edge(u):
@@ -232,7 +204,6 @@ def revise(o):
         "Angled lamp separator",
         "Prism",
         "Mirror facet",
-        "Hub cap spoke",
         "Mirror housing",
         "Mirror glass",
         "Clear signal",
@@ -245,20 +216,14 @@ def revise(o):
         "Red optics",
         "Tail reflector",
     }
-    wheels = set()
     for obj in list(bpy.context.scene.objects):
         name = obj.name.split(".")[0]
-        if name == "Hub cap spoke":
-            wheels.add(obj["joint"])
         if name in erase:
             bpy.data.objects.remove(obj, do_unlink=True)
             continue
         if name in ("Plate light", "Hatch release"):
             for v in obj.data.vertices:
                 v.co.z += 0.025
-    for joint in sorted(wheels):
-        _, x, _, y = joint.split(":")
-        cover(float(x), abs(float(y)), 1 if float(y) < 0 else -1, joint)
     from panels import door
     from trim import oval
 

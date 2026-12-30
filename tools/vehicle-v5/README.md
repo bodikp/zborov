@@ -157,3 +157,14 @@ python "$t/edge_winter.py" OUT WINTER STORYBOARD
 ```
 
 The outputs use the same filenames as camera inputs. Keep OUT separate. Each method starts from the original projection with fixed principal point. The pose prior permits transverse translation, changes in magnification and camera distance, and three rotations about the body. Corrections in the JSON are in units of the prior. Boxes contain signed left, top, right, bottom differences in pixels. The deliberately contaminated `answers` run is only a sensitivity diagnostic.
+
+### Fabia wheel variants
+
+The standard build uses the silver hatchback’s six-opening cover. Build the yellow car’s alloy option separately. STANDARD is a completed reproduce.sh directory. ALLOY must be new. PREVIOUS is a standard build from f8760749.
+
+```sh
+bash tools/vehicle-v5/fabia_wheels.sh STANDARD ALLOY
+python tools/vehicle-v5/fabia_wheel_review.py PREVIOUS STANDARD ALLOY
+```
+
+The comparison saves fabia-wheels.jpg in ALLOY. With oriented 920-wide fabia1.jpg through fabia4.jpg in PREVIOUS it also saves a local photo comparison. The Blender option is `--five-spoke` before the directory argument. The audit counts handles of the welded shell excluding the central bore. This catches changed vent counts, but cannot validate vent shape or the fit to a particular car.

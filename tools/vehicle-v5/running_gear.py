@@ -62,6 +62,11 @@ def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
                 "tyres",
                 [(r, -h) for r, h in wall] + tread + wall[::-1] + [(bead + 0.001, -0.82 * w)],
             )
+            if c.key == "fabia" and not spokes:
+                from pressed import cover
+
+                cover(point, ring, joint, (6 if x == c.A else 37) * pi / 180)
+                continue
             if spokes:
                 from casting import casting
 
@@ -71,6 +76,8 @@ def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
                     if scout
                     else (pi / 6 if spokes == 6 and x == c.A else 0)
                 )
+                if spokes == 5:
+                    phase = (22 if x == c.A else 29) * pi / 180
                 face = casting(point, joint, bead, w, bolt_circle, spokes, phase, scout)
                 ring(
                     "Brake disc",
@@ -87,19 +94,24 @@ def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
                         (0.029, 0.012),
                     ],
                 )
-                ring(
-                    "Centre cap",
-                    "emblem",
-                    [
-                        (0.0001, face - 0.002),
-                        (0.029, face - 0.002),
-                        (0.029, face + 0.002),
-                        (0.027, face + 0.004),
-                        (0.0001, face + 0.005),
-                        (0.0001, face - 0.002),
-                    ],
-                )
-                if not scout:
+                if spokes == 5:
+                    from pressed import button
+
+                    button(point, joint, 0.029, face - 0.002, face + 0.005, "emblem")
+                else:
+                    ring(
+                        "Centre cap",
+                        "emblem",
+                        [
+                            (0.0001, face - 0.002),
+                            (0.029, face - 0.002),
+                            (0.029, face + 0.002),
+                            (0.027, face + 0.004),
+                            (0.0001, face + 0.005),
+                            (0.0001, face - 0.002),
+                        ],
+                    )
+                if not scout and spokes != 5:
                     # The photographed Golf and Octavia have covered studs.
                     ring(
                         "Hub trim",
@@ -119,7 +131,7 @@ def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
                         ],
                     )
                 for i in range(5):
-                    phi = phase + i * 2 * pi / 5
+                    phi = phase + i * 2 * pi / 5 + (pi / 5 if spokes == 5 else 0)
                     verts = []
                     for h, r in [(-0.0159, 0.011), (-0.007, 0.011), (-0.005, 0.009)]:
                         for j in range(6):

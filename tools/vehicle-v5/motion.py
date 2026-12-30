@@ -43,6 +43,13 @@ def audit(path):
         from wheel_audit import wheels
 
         report = wheels(parts)
+        expected = {
+            "fabia": 6 if report[0]["part"] == "Pressed wheel cover" else 5,
+            "golf": 15,
+            "octavia": 6,
+            "kodiaq": 15,
+        }
+        assert report[0]["through_openings_excluding_axle"] == expected[path.stem.split("-")[0]]
         path.with_suffix(".wheels.json").write_text(json.dumps(report, indent=1) + "\n")
         print(path.stem, report)
         assert all(
