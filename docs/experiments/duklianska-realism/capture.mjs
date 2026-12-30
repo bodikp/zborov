@@ -77,7 +77,9 @@ try{
        await shot('w'+s,BENCH?'measure':'walk',String(i).padStart(4,'0'))
      }
    }else for(const id of poses.split(',')){
-     await shot(id,'still')
+     // The first gate position can be a cold start. Let it settle once,
+     // then sample the moving visitor through the turn and return.
+     await shot(id,id.startsWith('g')&&id!==poses.split(',')[0]?'walk':'still')
      if(transfer&&transfer.split(',').includes(id)){
        folder=join(process.env.PACKET||OUT,trial+'-'+light,id)
        mkdirSync(folder,{recursive:true})

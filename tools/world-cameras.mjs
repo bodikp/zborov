@@ -6,7 +6,7 @@ import {Vector3} from 'three';
 import {build} from 'esbuild';
 import {records,resolveWorld} from './reconstruction.mjs';
 import {cameraView,measurements,validateLocal} from './photo-match.mjs';
-import {readCollections} from '../research/collections.mjs';
+import {imageSources,readCollections} from '../research/collections.mjs';
 import {frames,landmarkIds} from '../packages/world/heritage.js';
 import {at,angle,k} from '../packages/world/atlas.js';
 import {H,makeHeight} from '../packages/world/land.js';
@@ -98,7 +98,12 @@ export function directViews(key,folder,sources){
   return rows;
 }
 
-export function worldCameras({assetRows=()=>[],worlds=records('world'),assets=records('asset'),sources=readCollections()}={}){
+function comparisonSources(){
+  const photos=imageSources();
+  return new Map([...readCollections(undefined,photos.keys()),...photos]);
+}
+
+export function worldCameras({assetRows=()=>[],worlds=records('world'),assets=records('asset'),sources=comparisonSources()}={}){
   return withTerrain(()=>Array.from(worlds,([key,{folder}])=>{
     const world=resolveWorld(key);
     const rows=directViews(key,folder,sources),excluded=[];

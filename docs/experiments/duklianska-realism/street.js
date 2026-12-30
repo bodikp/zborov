@@ -8,6 +8,12 @@ import {walkPose,panorama,entrancePose} from '../../../packages/world/streetRout
 import {aimStreet} from '../../../packages/world/streetTour.js'
 import {transferView,exportScene} from '../../../packages/renderer/cycles-scene.js'
 
+import {centrePose} from '../../../packages/world/propertyNetwork.js'
+import {estates} from '../../../packages/world/valley.js'
+import {visit} from '../../../packages/world/villageStops.js'
+import {cameraShot} from '../../../apps/asset-lab/photo-fit.js'
+import cameras from '../../../worlds/sk/zborov/2026/cameras.json' with {type:'json'}
+
 const state={},errors=[]
 let E,gl,views,loading=false,start
 const pixel=new Uint8Array(4)
@@ -80,7 +86,27 @@ globalThis.prepare=async (register,trial,generated,scanned)=>{
    mode:E.street.options.mode,revision:T.REVISION,init:performance.now()-start}
 }
 
+let originalSize
+// Distance from the steps along the clear entrance path. Use the actual
+// collision surface, in both directions, without changing the fitted lots.
+function gatePose(id){
+ const [lot,metres,turn]=id.split('-')
+ const n=estates[2026].network
+ const {line}=n.access.find(e=>e.id===lot.slice(1)&&!e.drive&&e.line)
+ if(line.length!==2)throw Error('Expected a straight gate approach')
+ const [a,b]=line.map(p=>at(...p))
+ const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz)
+ if(+metres>len)throw Error('Outside entrance path')
+ const x=a[0]+dx*metres/len,z=a[1]+dz*metres/len
+ const y=n.walkingHeight(x,z)
+ if(!Number.isFinite(y))throw Error('No support under '+id)
+ const angle=Math.atan2(-dz,-dx)+Number(turn??0)*Math.PI/180
+ return {eye:[x,y+1.62,z],target:[x+Math.cos(angle),y+1.47,z+Math.sin(angle)],fov:62}
+}
 function pose(id){
+ if(id.startsWith('g'))return gatePose(id)
+ if(id.startsWith('a'))return centrePose(estates[2026],id.slice(1))
+ if(id.startsWith('v')){const [eye,target,fov]=visit(+id.slice(1),1.6,2026);return {eye,target,fov}}
  if(id==='lip'){
    const [x,z]=at(...station(229,-2.95)),[u,v]=at(...station(230,-5.08))
    return {eye:[x,H(x,z)+1.42,z],target:[u,H(u,v),v],fov:53}
@@ -107,7 +133,19 @@ function pose(id){
 }
 globalThis.capture=async (id,mode)=>{
  const motion=['measure','walk'].includes(mode)
- aimStreet(E,pose(id))
+ originalSize??=[gl.drawingBufferWidth,gl.drawingBufferHeight]
+ const photo=Object.hasOwn(cameras,id)&&cameras[id],p=photo?cameraShot(photo):pose(id)
+ if(photo){
+   document.getElementById('viewport').style.height=Math.round(originalSize[0]/photo.aspect)+'px'
+   E.register(p)
+   E.resize()
+ }else{
+   aimStreet(E,p)
+   if(gl.drawingBufferHeight!==originalSize[1]){
+     document.getElementById('viewport').style.height=originalSize[1]+'px'
+     E.resize()
+   }
+ }
  const t=performance.now()
  let ms
  for(let i=0;i<24;i++){
@@ -117,13 +155,14 @@ globalThis.capture=async (id,mode)=>{
    ms=performance.now()-before
    if(errors.length||gl.isContextLost())throw Error('Capture error '+errors)
    console.info(id,i,Math.round(ms),E.street.stats.pending)
-   const settled=!loading&&!E.street.stats.pending&&!E.street.stats.morphing&&E.street.data?.materials.ready
+   const settled=!loading&&(!E.street.stats.active||(!E.street.stats.pending&&!E.street.stats.morphing&&E.street.data?.materials.ready))
    if(motion||mode==='cold'||settled)break
    if(i===23)throw Error('Street did not settle')
    await new Promise(r=>setTimeout(r,60))
  }
  const {R,street,settings}=E,{stats:s,data,daylight:d}=street
- if(!s.active||s.edition!=='g36'||!R.info.render.calls||d.mode.value!==1)throw Error('Inactive street or daylight')
+ const village=/^[agv]/.test(id)
+ if((!village&&(!s.active||s.edition!=='g36'))||!R.info.render.calls||d.mode.value!==1)throw Error('Inactive street or daylight')
  if(settings.still){
    for(let n=1;n<6;n++)E.draw(true)
    if(state.pipeline.samples!==6)throw Error('Unexpected still resolve')
@@ -131,10 +170,11 @@ globalThis.capture=async (id,mode)=>{
  const {sun,hemi}=state.ctx
  const image=['still','walk'].includes(mode)?R.domElement.toDataURL('image/jpeg',.95).split(',')[1]:null
  return {image,ms,elapsed:performance.now()-t,sinceInit:performance.now()-start,
+   size:[gl.drawingBufferWidth,gl.drawingBufferHeight],
    view:transferView(state.camera),exposure:R.toneMappingExposure,sky:state.scene.environmentRotation.y,
    sun:sun.intensity,direction:sun.position.clone().sub(sun.target.position).normalize().toArray(),
-   fill:hemi.intensity,charted:data.daylight?.panels,charts:d.charts,houses:s.houses,
-   field:settings.field,window:settings.windowProbe,ready:!loading&&data.materials.ready,pending:s.pending,
+   fill:hemi.intensity,pose:p,active:s.active,charted:data?.daylight?.panels,charts:d.charts,houses:s.houses,
+   field:settings.field,window:settings.windowProbe,ready:!loading&&(!s.active||data?.materials.ready),pending:s.pending,
    samples:state.pipeline.samples,trees:s.trees,grass:s.grass,leaf:s.leafTriangles,calls:R.info.render.calls,triangles:R.info.render.triangles,
    bytes:s.allocated+s.reserved+s.textures+(s.detail?.detailBytes||0)}
 }

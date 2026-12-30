@@ -105,6 +105,18 @@ function fadeTrackJoins(data,w,h){
 export const rutOffset=wagonTrack*Math.sqrt(gridScaleSquared)/2
 export const streetShader=`
  vec4 roadData=texture2D(roadField,tc);
+ // Eight-bit hardware interpolation steps are visible on narrow painted
+ // lines viewed along the road. Refine only the marked carriageway nearby.
+ if(currentSurvey>.5 && roadData.a>.74 && length(cameraPosition-vWorldP)<85.){
+   ivec2 bounds=textureSize(roadField,0)-1;
+   vec2 st=tc*vec2(bounds+1)-.5;
+   ivec2 lo=clamp(ivec2(floor(st)),ivec2(0),bounds);
+   ivec2 hi=clamp(ivec2(floor(st))+1,ivec2(0),bounds);
+   vec2 f=fract(st);
+   roadData=mix(
+     mix(texelFetch(roadField,lo,0),texelFetch(roadField,ivec2(hi.x,lo.y),0),f.x),
+     mix(texelFetch(roadField,ivec2(lo.x,hi.y),0),texelFetch(roadField,hi,0),f.x),f.y);
+ }
  float edgeM=roadData.r*6.7105263-2.;
  float lat=(roadData.g*255.-128.)/19.;
  float aa=clamp(fwidth(edgeM)*.68,.024,.72);
@@ -189,6 +201,10 @@ export const streetShader=`
  float inset=foot*(1.-imprint)*(.21+.31*tufts);
  edgeWear-=inset;
  float soilMix=smoothstep(-1.04+.76*foot,-.12+.25*foot,edgeWear+.44*(scuff-.52))*.79;
+ // Fine deposits and rooted grass break up the last handspan beside
+ // asphalt. Vary the shoulder only. Keep the traffic surface in place.
+ float gravel=smoothstep(-.73,-.06,edgeM+.39*(scuff-.5)+.34*(trackNoise-.5)+.32*(tips26.g-.5));
+ soilMix=mix(soilMix,.84*gravel,currentSurvey*enabled*paved);
  vec3 verge=mix(garden,mix(dustRoad*.77,c*.65,paved),max(soilMix,.88*imprint));
  dustRoad*=1.+packedSoil*(.15*(dryTurf-.5)+.28*(tips26.g-.5)*enabled-.14*imprint);
  // Use the street aggregate without longitudinal tyre tracks in yards.
@@ -196,6 +212,10 @@ export const streetShader=`
  vec3 hardSurface=mix(chip26,bitumen,.45+.23*traffic)*(.89+.23*thing);
  verge=mix(verge,hardSurface,currentSurvey*smoothstep(.23,.74,zmap.r));
  float lane=smoothstep(-aa-.4*(1.-paved),aa+.13*(1.-paved),edgeM+(.48-.46*paved)*(trackNoise-.5)+packedSoil*(.42*(thing-.5)+.25*tarChip));
+ // Eroded tar at the shoulder. Keep the markings and driving width
+ // stable and fade out all granular breakup below the pixel scale.
+ float fray=(.16*(trackNoise-.5)+.24*crushed+.1*grain)*(1.-smoothstep(.08,.31,aa));
+ lane=mix(lane,smoothstep(-aa-.034,aa+.024,edgeM+fray),currentSurvey*enabled*paved);
  float pathEdge=smoothstep(-aa-.14,aa+.19,edgeWear-.07+.13*imprint);
  lane=mix(lane,max(pathEdge,.64*smoothstep(.10,.41,edgeM)),foot);
  vec3 town=mix(verge,mix(dustRoad,tar,paved),lane)*(1.-.65*zmap.g*(1.-lane));

@@ -1,9 +1,31 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {Box3,Group} from 'three';
-import {gardenForms,gardenShrub} from '../assets/vegetation/garden.js';
+import {gardenForms,gardenShrub,entranceBeds} from '../assets/vegetation/garden.js';
 import {frame} from '../assets/architecture/components.js';
 import {construction} from '../assets/architecture/batch.js';
+
+test('entrance planting respects reserved ground and keeps the path open',()=>{
+  const site={id:'front',door:[0,0],normal:[0,1],w:1.24,line:[[0,1],[0,10]]};
+  const place=accept=>{
+    const chosen=[];
+    entranceBeds(site,plant=>{
+      if(!accept(plant))return false;
+      chosen.push(plant);
+      return true;
+    });
+    return chosen;
+  };
+  assert.deepEqual(place(()=>false),[]);
+  const plants=place(()=>true);
+  assert.deepEqual(place(()=>true),plants);
+  assert(plants.length>=4&&plants.length<=6);
+  assert.equal(new Set(plants.map(p=>p.id)).size,plants.length);
+  for(const {at:[x,z],axis:[ux,uz],width,depth} of plants){
+    assert(Math.abs(x)-(Math.abs(ux)*width+Math.abs(uz)*depth)/2>site.w/2);
+    assert(z-(Math.abs(uz)*width+Math.abs(ux)*depth)/2>0);
+  }
+});
 
 function specimen(form,options,id='plot/left'){
   const batch=construction(),plant=gardenShrub(frame(batch),id,form,options);

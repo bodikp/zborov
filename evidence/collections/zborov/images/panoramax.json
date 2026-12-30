@@ -2844,6 +2844,10 @@
   },
   {
     "id": "PX-4c3e6028",
+    "lab": {
+      "source": true,
+      "preview": "https://panoramax.openstreetmap.fr/derivates/4c/3e/60/28/897a-4b72-9509-6b3acd1d17cd/sd.jpg"
+    },
     "title": "Zborov road sequence · 04:06:36 UTC",
     "source": "Panoramax",
     "sourceUrl": "https://api.panoramax.xyz/api/collections/7022477e-695f-4906-b777-70f28975e6cb/items/4c3e6028-897a-4b72-9509-6b3acd1d17cd",
@@ -2870,6 +2874,10 @@
   },
   {
     "id": "PX-df813eef",
+    "lab": {
+      "source": true,
+      "preview": "https://panoramax.openstreetmap.fr/derivates/df/81/3e/ef/7fc3-48b5-9fb1-4cda3169a80d/sd.jpg"
+    },
     "title": "Zborov road sequence · 04:06:37 UTC",
     "source": "Panoramax",
     "sourceUrl": "https://api.panoramax.xyz/api/collections/7022477e-695f-4906-b777-70f28975e6cb/items/df813eef-7fc3-48b5-9fb1-4cda3169a80d",

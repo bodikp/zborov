@@ -99,7 +99,7 @@ function materialSet(keys,upgrade,maps,library){
      n.normalScale.setScalar(.67);varyFinish(n,key)
    }else if(library&&['render','ashlar','mosaic','clay','concreteTile','crossing','grid','joinery','enamel','zinc'].includes(key)){
      // Cluster buffers are streamed every frame with metric UVs already set.
-     const settings=key==='crossing'?{gain:.79,wear:.46}:{}
+     const settings=key==='crossing'?{gain:.79,wear:.46,bump:.22}:{}
      library.apply({material:n,geometry:{userData:{metric:true}}},key,settings)
      varyFinish(n,key,key==='render'?weather:null)
    }

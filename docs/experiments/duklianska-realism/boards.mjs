@@ -28,6 +28,21 @@ async function board(file,cells){
   writeFileSync(join(output,file+'.jpg'),plate.toBuffer('image/jpeg',84))
 }
 
+if(process.argv.includes('--village')){
+  if(!follow)throw Error('Provide the second capture directory')
+  const pair=([id,label])=>['Before','After'].map((side,i)=>
+    [label+'   ·   '+side,frame('A',id,'sun',i?follow:source)])
+  await board('E07-gardens',[
+    ['a50952436','SNP 52'],['a51103368','Osloboditeľov 11'],['a51103006','Lesná 7']
+  ].flatMap(pair))
+  await board('E07-approaches',[
+    ['a51103520','Úzka 3'],['a51102834','Námestie Čsl. Arm. 3'],['w231','Duklianska 28']
+  ].flatMap(pair))
+  await board('E07-gate',[6.9,3.9,1.2].flatMap(d=>['Towards the house','Towards the street'].map((side,i)=>
+    [side+'   ·   '+d+' m from the steps',frame('A','g51103520-'+d+(i?'-180':''),'sun',follow)])))
+  process.exit(0)
+}
+
 const variants=['A','B','C','D','E','F']
 const captions=['Visitor · current','Visitor · trial','Full foliage · current','Full foliage · trial','Cycles · current','Cycles · trial']
 for(const light of ['sun','diffuse']){

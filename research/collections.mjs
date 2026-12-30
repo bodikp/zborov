@@ -52,7 +52,7 @@ export function collectionRecord({row, file, theme}) {
 
 // Existing photo inventories keep their native fields and stable IDs. Order
 // matters for survey sampling. Only the listed image files join a collection.
-export function imageBatches(key, base = root) {
+export function imageBatches(key, base = root, {includeLab=false} = {}) {
   const dir = 'evidence/collections/' + key;
   const {places, imageFiles} = JSON.parse(readFileSync(join(base, dir, 'sources.json'), 'utf8'));
   if (!list(places) || !list(imageFiles) || new Set(imageFiles).size !== imageFiles.length)
@@ -61,6 +61,8 @@ export function imageBatches(key, base = root) {
     if (!/^[\w-]+\.json$/.test(name)) throw Error('Invalid inventory filename ' + name);
     const file = dir + '/images/' + name;
     const rows = JSON.parse(readFileSync(join(base, file), 'utf8'));
+    // Keep comparison permissions out of the published photo inventories.
+    if (!includeLab) for (const row of rows) delete row.lab;
     return {name, file, places, rows};
   });
 }
@@ -72,13 +74,14 @@ export function imageSources(base = root) {
   for (const key of readdirSync(parent).sort()) {
     const manifest = join(parent, key, 'sources.json');
     if (!existsSync(manifest) || !JSON.parse(readFileSync(manifest, 'utf8')).imageFiles) continue;
-    for (const {file, places, rows} of imageBatches(key, base)) {
+    for (const {file, places, rows} of imageBatches(key, base, {includeLab:true})) {
       for (const photo of rows) {
         const {id, title, date, tags, aliases, credit, license, sourceUrl, village, notes, cropOf} = photo;
         if (result.has(id) || !text(id) || !text(sourceUrl)) throw Error(file + ' invalid or repeated image ' + id);
         const row = {id, title, type:'image', source:sourceUrl, date:date || null, places,
           subjects:[photo.source, village].filter(Boolean), aliases, tags, parent:cropOf,
           credit:credit || 'Unknown credit', license:license || 'Rights unknown', notes};
+        if (photo.lab) row.lab = photo.lab;
         result.set(id, {row, file, theme:key});
       }
     }

@@ -121,7 +121,7 @@ test('survey canopies keep their library identity from the bridge to the outer t
   const T=await import('three');
   const {specimen}=await import('../assets/vegetation/catalog.js');
   const {clearance}=await import('../packages/world/dlha-luka.js');
-  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture());
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture({width:1,height:1}));
   const model=compose({textured:false});
   const layer=model.createTrees(()=>{});
   t.after(()=>{layer.dispose();model.dispose()});

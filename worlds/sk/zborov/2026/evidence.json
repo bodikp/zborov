@@ -1,6 +1,18 @@
 {
   "sources": [
     {
+      "id": "PX-4c3e6028",
+      "use": "compare",
+      "camera": "Duklianska-01",
+      "limits": "24 August 2024, looking towards the centre. Compare the street opening and opposing roof profiles at 6, 29 and 30. The fitted eye is uncertain. Hold out the small window at 6 and both chimney tops. Exclude cars, light, roof colour and later resurfacing."
+    },
+    {
+      "id": "PX-df813eef",
+      "use": "compare",
+      "camera": "Duklianska-02",
+      "limits": "One second later on the same approach. Compare the verge, sidewalk and fence continuity. Hold out the window and wall foot at 6 and the far rear eave and chimney at 29. The two photos share a journey and geometry assumptions. The camera is approximate and the road markings may have changed."
+    },
+    {
       "id": "OSM-50952056",
       "use": "support",
       "limits": "Modern footprint and surface context. No registration of an entire walk."

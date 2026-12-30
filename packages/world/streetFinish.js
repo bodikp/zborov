@@ -22,14 +22,36 @@ export const groundVariation=`
  vec3 tips26=streetSample(coord/.68);
  vec3 lawn26=mix(vec3(.068,.137,.026),vec3(.187,.132,.056),dryTurf);
  lawn26*=max(.45,1.+(tips26.g-.5)*2.25);
+ // In a cut garden the straw is interspersed with green basal growth.
+ // Keep the stress field used by individual grass blades. Under a crown
+ // there is less sun on the tips. Resolve flecks only at walking scale.
+ float cutGrain=tips26.g-.5;
+ float dryTips=smoothstep(.32,1.04,dryTurf+.27*(scuff-.5)+.9*cutGrain-.32*zmap.g);
+ vec3 sward=mix(vec3(.042,.101,.019),vec3(.112,.17,.037),smoothstep(.25,.77,thing+.42*cutGrain));
+ sward=mix(sward,vec3(.166,.141,.049),dryTips);
+ float stubble=1.-smoothstep(.022,.14,length(fwidth(xz)));
+ sward*=max(.38,1.+2.38*cutGrain+.34*(scuff-.5)+.62*(wobble(xz*31.)-.5)*stubble);
+ // Let the underlying soil show through the driest parts of the cut.
+ float bare=smoothstep(.64,1.04,dryTurf+.54*(scuff-.5)+.26*(thing-.5)-.13*zmap.g);
+ sward=mix(sward,vec3(.128,.075,.036)*(.8+1.95*cutGrain+.4*thing),bare*.72);
+ lawn26=mix(lawn26,sward,currentSurvey);
  vec3 chip26=vec3(.31,.278,.222)*(.92+1.1*(grain26.b-.63));
  garden=mix(garden,lawn26*(.99+1.52*(grain26.g-.5))*(.78+.41*thing),enabled);
  c=mix(c,chip26,enabled);
 `
 export const tarVariation=`
  float traffic=layer(coord*vec2(.031,.069));
- vec3 bitumen=vec3(.134,.139,.146)*(.91+1.2*(grain26.r-.445)+.21*traffic+.11*(grain26.b-.63)
+ vec3 bitumen=vec3(.096,.103,.11)*(.91+1.34*(grain26.r-.445)+.21*traffic+.11*(grain26.b-.63)
    -.19*seal-.19*crack-.027*abrasion-.03*seam-.029*repair);
+ // The original wear layer disappears under the aggregate in a street
+ // view. Restore the wheel tracks and tar repairs before applying paint.
+ float crushed=grain26.r-.445+.54*(tips26.r-.445);
+ float wheel=1.-smoothstep(.15,.67,abs(abs(lat)-1.08+.13*(scuff-.5)));
+ float edgeDust=1.-smoothstep(.04,.52,edgeM+.22*(trackNoise-.5));
+ float seal26=smoothstep(.54,.68,scuff+.16*(trackNoise-.5)+.17*crushed);
+ bitumen*=clamp(.95+.24*traffic+.76*crushed+.32*grain+.15*tarChip
+   -.14*wheel-.13*seal26-.41*seal-.22*crack,.48,1.42);
+ bitumen=mix(bitumen,chip26*.61,edgeDust*clamp(.48+1.5*crushed+.32*(thing-.5),.05,.96));
  tar=mix(tar,bitumen,currentSurvey*enabled);
 `
 

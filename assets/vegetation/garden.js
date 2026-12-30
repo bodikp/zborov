@@ -182,6 +182,58 @@ export function gardenMix(id,width,depth){
   return {form,width,depth:min(depth,typical.depth),height:typical.height*(.73+.39*sample(id,'height'))};
 }
 
+// Inferred low borders against the front wall or following a garden path.
+// All positions are in plan metres. The caller owns the actual clearances
+// and can refuse an entire run, including the ground under its foliage.
+export function entranceBeds({id,door,normal,line,w,publicFront},reserve){
+  const offset=([x,z],[u,v],d)=>[x+u*d,z+v*d];
+  const right=([x,z])=>[-z,x];
+  const [start,next]=line;
+  const length=Math.hypot(next[0]-start[0],next[1]-start[1]);
+  if(length<.8)return;
+  const tangent=next.map((v,i)=>(v-start[i])/length);
+  const first=sample(id,'bed-side')<.5?-1:1;
+  // A clipped foreground alone reads as a line of cones. Let the loose
+  // mid-height planting step down into lower flowering ground cover.
+  const long=length>7;
+  const profile=sample(id,'border-type');
+  const accent=profile<.36?2:profile<.8?1:-1;
+  let count=0;
+  for(const sign of [first,-first]){
+    const key=id+'/front/'+sign;
+    const wall=right(normal).map(v=>sign*v);
+    const path=length>4.5&&sample(key,'line')<.5;
+    for(const along of [path,!path]){
+      if(along&&length<4.5)continue;
+      const bed=key+(along?'/walk':'/wall');
+      const axis=along?tangent:wall;
+      const origin=along?offset(start,right(tangent),sign*(w/2+1.1)):
+        offset(offset(door,normal,1.47),axis,w/2+.65);
+      let cursor=along?.4:0;
+      const span=along?min(7.6,length-1.05):publicFront?7.4:5.5;
+      let placed=false;
+      for(let i=0;i<3;i++){
+        const seed=bed+'/'+i;
+        const width=min(1.52+sample(seed,'width')*1.43,span-cursor);
+        if(width<.96)break;
+        const at=offset(origin,axis,cursor+width/2);
+        const habit=sample(seed,'habit');
+        const form=i===accent?(habit<.65?'loose':'round'):
+          habit<.55?'bank':habit<.81?'spread':i===0?'round':'bank';
+        const depth=form==='bank'?.92:1.23;
+        const height=(form==='loose'?1.19:form==='round'?.93:form==='spread'?.69:.44)*
+          (.86+sample(seed,'height')*.4);
+        if(!reserve({id:seed,bed,along,at,axis,form,width,height,depth}))break;
+        cursor+=width+.08;
+        count++;
+        placed=true;
+      }
+      if(placed)break;
+    }
+    if(count&&!long&&sample(id,'paired-beds')<.44)break;
+  }
+}
+
 // Spiral attachments shared by the detailed plot and village mesh.
 export function rosette(rng,size,emit,count=16){
   for(let i=0;i<count;i++){

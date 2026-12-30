@@ -102,7 +102,8 @@ test('middle crowns retain finite clustered leaf geometry for each village speci
 test('approach and retreat replace only the representation of a surveyed root',async t=>{
   const T=await import('three');
   const {streetTrees}=await import('../packages/world/streetTrees.js');
-  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture());
+  const blade=new T.Texture();
+  t.mock.method(T.TextureLoader.prototype,'load',url=>url.endsWith('-blade.webp')?blade:new T.Texture({width:1,height:1}));
   const gardens=new T.Group();
   const legacy=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshBasicMaterial(),3);
   gardens.add(legacy);
@@ -126,6 +127,9 @@ test('approach and retreat replace only the representation of a surveyed root',a
   const mid=trees.root.children.find(o=>o.name===id+' · instanced');
   const matrix=new T.Matrix4();
   mid.getMatrixAt(0,matrix);
+  // The close representation must not sample an uninitialised texture.
+  assert.deepEqual(pose(9),[0,1]);
+  blade.image={width:1,height:1};
   assert.deepEqual(pose(9),[1,0]);
   assert(matrix.elements.every((n,i)=>Math.abs(n-root.group.matrix.elements[i])<1e-5));
   assert.deepEqual(pose(50),[0,1]);
@@ -212,7 +216,7 @@ test('castle and survey planting follow the mesh diagonal at their respective sp
 
 test('woodland trees use the same specimen and ground anchor from either side',async t=>{
   const T=await import('three');
-  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture());
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture({width:1,height:1}));
   const sapling=woodlandPlacement(-42,-30,3.1);
   const tree=woodlandPlacement(-37,-32,6.7);
   for(const p of [sapling,tree]){

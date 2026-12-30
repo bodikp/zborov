@@ -2,7 +2,8 @@
 // them intact in the survey and replace them only in the 2026 draw list.
 import * as T from 'three'
 import {at,grid} from './atlas.js'
-import {H,pavedHeight} from './land.js'
+import {H,pavedHeight,surveySurface} from './land.js'
+import {pavingLayout} from '../../assets/materials/paving-layout.js'
 import {station,curbHeight} from './roads.js'
 import {nearest} from './streetRoute.js'
 import {properties,apron,lotPoint} from './duklianska2026.js'
@@ -209,10 +210,24 @@ function sidewalk(s){
 }
 export function accessRecords(accept,residential=true){
  const groups=new Map()
+ const layouts=new Map(),edges={positions:[],colors:[],quads:[]}
+ function bed(a,b){
+   const foot=([x,,z])=>[x,surveySurface(x,z)-.06,z]
+   edges.quads.push(edges.positions.length/3)
+   edges.positions.push(...a,...b,...foot(b),...foot(a))
+   for(const gain of [.82,.82,.42,.42])edges.colors.push(.44*gain,.4*gain,.33*gain)
+ }
  for(const {s,sections,material,color,gate,link,stairs,offset=0} of accessPlan(residential)){
    if(!accept(100,s))continue
-   if(!groups.has(material))groups.set(material,{positions:[],colors:[],quads:[]})
-   const {positions,colors,quads}=groups.get(material)
+   if(!groups.has(material))groups.set(material,{positions:[],colors:[],quads:[],parts:new Map()})
+   const {positions,colors,quads,parts}=groups.get(material)
+   // Keep the same bond through turns and the garden connector. Adjacent
+   // paths share their course datum when the gate plans share a station.
+   const anchor=gate===gates.walk28?gates.drive28:gate
+   if(!layouts.has(anchor)){
+     const ends=threshold(anchor,1).map(q=>{const [x,z]=at(...q);return [x,0,z]})
+     layouts.set(anchor,{metric:pavingLayout(...ends)})
+   }
    const rgb=new T.Color(color).toArray()
    const width=length(...sections[0]),acrossSteps=Math.ceil(width/.76)
    const positive=gate[2]>0
@@ -240,9 +255,17 @@ export function accessRecords(accept,residential=true){
          if(foot&&k===sections.length-1)y+=(Math.max(level,y)-y)*j/steps
          return [x,y,z]
        })
+       if(residential){
+         if(previous){
+           bed(previous[0],row[0]);bed(row.at(-1),previous.at(-1))
+         }
+         if(!link&&(!previous||k===sections.length-1&&j===steps))
+           for(let i=1;i<row.length;i++)bed(row[i-1],row[i])
+       }
        if(previous)for(let i=1;i<row.length;i++){
          const verts=[previous[i-1],previous[i],row[i],row[i-1]]
          if(positive)verts.reverse()
+         if(residential)parts.set(positions.length/3,layouts.get(anchor))
          quads.push(positions.length/3)
          for(const v of verts){positions.push(...v);colors.push(...rgb)}
        }
@@ -250,11 +273,12 @@ export function accessRecords(accept,residential=true){
      }
    }
  }
- return Array.from(groups,([key,{positions,colors,quads}])=>{
+ if(edges.quads.length)groups.set('stone',edges)
+ return Array.from(groups,([key,{positions,colors,quads,parts}])=>{
    const geometry=new T.BufferGeometry()
    geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3))
    geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3))
-   return {key,geometry,quads}
+   return {key,geometry,quads,parts,bedding:key==='stone'}
  })
 }
 

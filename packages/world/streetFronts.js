@@ -30,6 +30,7 @@ export function surface(type,part,p,n,color,i){
  else if(type==='metal'&&Math.abs(n.y)>.4&&p[0].distanceTo(p[1])*p[0].distanceTo(p[3])>1)key='zinc'
  else if(type==='oak')key='joinery'
  else return
+ if(type==='paving'&&part?.metric)return {key,project:q=>part.metric(q.toArray()).map(x=>x*metre)}
  if(type==='gridStone'||type==='paving')return {key,project:q=>[q.x*metre,-q.z*metre]}
  const u=new T.Vector3(n.z,0,-n.x)
  if(u.lengthSq()<1e-8)u.set(1,0,0)

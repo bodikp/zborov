@@ -160,7 +160,15 @@ export function createTreeLayer(list,refresh,library){
    }
    candidates.sort((a,b)=>b.priority-a.priority)
    const cut=crownCut(candidates,software)
-   const next=new Set(cut.near),visible=new Set([...cut.near,...cut.middle])
+   // A turn can reveal a new species before its leaf map has decoded.
+   // Use its coloured clusters while the detailed material would sample
+   // black. Keep the same root and respect the instance buffer capacity.
+   const next=new Set()
+   for(const t of cut.near){
+     if(load(t.kind+'-blade').image)next.add(t)
+     else if(cut.middle.length<capacity)cut.middle.push(t)
+   }
+   const visible=new Set([...next,...cut.middle])
    for(const t of volume)if(!visible.has(t))t.hide(false)
    for(const t of visible)if(!volume.has(t))t.hide(true)
    volume=visible

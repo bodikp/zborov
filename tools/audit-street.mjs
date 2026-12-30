@@ -76,11 +76,19 @@ if(process.argv.includes('--vegetation')){
   process.exit(0)
 }
 ctx.street.options.edition='g13'
-let paving=0
-for(const {geometry,quads} of accessRecords(()=>true,true)){
+let paving=0,beds=0
+for(const {geometry,quads,bedding} of accessRecords(()=>true,true)){
  const p=geometry.attributes.position
  for(const i of quads){
    const [a,b,c,d]=[0,1,2,3].map(j=>new T.Vector3().fromBufferAttribute(p,i+j))
+   if(bedding){
+     for(const [top,toe] of [[a,d],[b,c]]){
+       assert(top.x===toe.x&&top.z===toe.z)
+       assert(top.y>toe.y&&toe.y<surveySurface(toe.x,toe.z),'Exposed paving return')
+     }
+     beds++
+     continue
+   }
    for(const tri of [new T.Triangle(a,b,c),new T.Triangle(a,c,d)]){
      assert(tri.getNormal(new T.Vector3()).y>.9,'Inverted access surface')
      const v=tri.getMidpoint(new T.Vector3())
@@ -92,8 +100,8 @@ for(const {geometry,quads} of accessRecords(()=>true,true)){
    paving++
  }
 }
-assert(paving>0)
-console.log('Checked',paving,'paving panels')
+assert(paving>0&&beds>0)
+console.log('Checked',paving,'paving panels and',beds,'edge returns')
 // Probe the actual collision bodies along both margins and the centre.
 // This includes approach drives and the branches inside the gates.
 const mix=([a,b],t)=>a.map((x,i)=>x+t*(b[i]-x))

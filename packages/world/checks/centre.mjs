@@ -206,6 +206,13 @@ for(const root of town.recovered){
  assert(!town.network.blocked(root,1))
 }
 const yard=town.network.planted.filter(b=>b.basis==='yard25')
+const inferred=town.network.planted.filter(b=>b.basis==='inferred-border')
+assert(inferred.length>0)
+for(const {id} of inferred)assert(cover[id]?.length,id+' lacks survey support for planting')
+console.log('Inferred borders',inferred.length,'sites',new Set(inferred.map(b=>b.id)).size)
+const gates=access.filter(e=>e.sharedGate)
+assert(gates.some(e=>e.id==='51103520'&&e.sharedGate==='51103496'),'missing shared opening at Úzka')
+console.log('Splayed junctions',gates.length)
 for(const {id,x,z} of yard)assert(cover[id]?.some(([u,v])=>u===x&&v===z),id)
 const sites=new Set(yard.map(b=>b.id))
 const forms=Object.groupBy(yard,b=>b.form)

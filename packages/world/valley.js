@@ -441,6 +441,15 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   for(const [x,z,h,form] of entrance?.trees??[]){
     if(!groves.some(([u,v])=>hypot(x-u,z-v)<1.5))tree(x,z,h,groves.length,2,form)
   }
+  if(network){
+    const planting=construction()
+    network.frontGardens(planting,groves,p=>!collides(p))
+    const border=planting.finish(group(gardens),null,{label:'Garden borders'})
+    for(const mesh of border.children){
+      mesh.castShadow=mesh.receiveShadow=true
+      sectors(mesh,false,135)
+    }
+  }
   if(now){
    const bed=painter(maps,local,[],'Plantings')
    understory(bed,groves,at,H,hash);bed.finish()
@@ -521,7 +530,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
    finishPanels([...meshes,...details],maps)
    for(let o of meshes)sectors(o,false,235)
    if(!maps.study){
-     street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes,receivers,network&&{sample:network.groundCover(collides,groves,channel,entrance),beds:network.beds3D})
+     street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes,receivers,network&&{sample:network.groundCover(collides,groves,channel,entrance,accepted),beds:network.beds3D})
      // Use the actual assembled surfaces, including regional houses. The
      // URL comes from the same asset manifest as the rest of the renderer.
      street.receivers=[...receivers,...street.regionalMeshes]
@@ -529,7 +538,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
    }
   }
   registry.set(year,{solids,fences,roofs,walkingHeight:network?.walkingHeight})
-  return {parent,local,gardens,layer,yards,regionalMeshes,lanes,crops,layout,accepted,groves,street,historicPlanting,currentStreet}
+  return {parent,local,gardens,layer,yards,network,regionalMeshes,lanes,crops,layout,accepted,groves,street,historicPlanting,currentStreet}
  }
  const periods=datedSettlement(year=>year===1680?null:make(year),(item,year)=>{
    bank.visible=!!item
@@ -556,7 +565,7 @@ export function groundPaint(){
  map.flipY=false;map.anisotropy=4
  function clear(){roads.clear();g.setTransform(1,0,0,1,0,0);g.fillStyle='#000000';g.fillRect(0,0,2000,2304);map.needsUpdate=true}
  clear()
- function paint({lanes,crops,accepted,groves,currentStreet,yards},year){
+ function paint({lanes,crops,accepted,groves,currentStreet,yards,network},year){
   clear();g.setTransform(1,0,0,1,1000,900)
   g.fillStyle='#000031';g.fillRect(-1000,-900,2000,2304)
   if(year===2026){
@@ -590,16 +599,20 @@ export function groundPaint(){
    g.save();g.translate(p.x,p.z);g.rotate(-p.a)
    g.fillStyle='#00d92d';g.shadowColor='#00d922';g.shadowBlur=6;g.fillRect(-p.w/2-.5,-p.d/2-.5,p.w+1,p.d+1);g.restore()
   }
-  if(yards){
+  if(yards||network){
    // Reuse the contact field from the village studies. Store the deepest
    // occlusion in the existing green channel, preserving crop and soil data.
    const {width,height}=el
    const {shade,map:visibility}=groundVisibility({width,height,x0:-1000,z0:-900})
-   for(const {x,z,w,d,a} of yards.beds){
+   for(const {x,z,w,d,a} of yards?.beds??[]){
     const along=Math.max(0,w-d)/2,dx=Math.cos(a)*along,dz=-Math.sin(a)*along
     shade([x-dx,z-dz],[x+dx,z+dz],d*.8+.55,.83)
    }
-   for(const {l,r} of yards.rails)shade(l,r,1.12,.48)
+   for(const {l,r} of yards?.rails??[])shade(l,r,1.12,.48)
+   // The same indirect contact belongs beneath modern boundary walls
+   // and low plants. Distance to the axis avoids seams between sections.
+   for(const {a,b,r} of network?.borders??[])shade(a,b,.86+1.42*r,r<.25?.55:.88)
+   for(const {a,b,r} of network?.paths??[])shade(a,b,.72+r,.38)
    const plan=g.getImageData(0,0,width,height),light=visibility.image.data
    for(let i=0;i<light.length;i++)plan.data[i*4+1]=Math.max(plan.data[i*4+1],255-light[i])
    g.putImageData(plan,0,0);visibility.dispose()

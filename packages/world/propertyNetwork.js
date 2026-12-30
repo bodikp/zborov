@@ -17,7 +17,7 @@ import {H,pavedHeight,surveySurface,surveyIntrusion,noise} from './land.js'
 import {pavingLayout} from '../../assets/materials/paving-layout.js'
 import {sample} from '../../assets/architecture/resolve.js'
 import {toolsFor} from '../../assets/architecture/batch.js'
-import {gardenShrub,gardenMix,kitchenRow} from '../../assets/vegetation/garden.js'
+import {gardenShrub,gardenMix,kitchenRow,entranceBeds} from '../../assets/vegetation/garden.js'
 import {frame as plantFrame} from '../../assets/architecture/components.js'
 import {data} from './geo/district.js'
 import {spatial} from '../../assets/architecture/sites.js'
@@ -369,6 +369,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        if(u<=0)outside.push(a)
        if(u*v<0){
          const p=a.map((x,j)=>x+(b[j]-x)*u/(u-v))
+         p.tone=a.tone+(b.tone-a.tone)*u/(u-v)
          inside.push(p);outside.push(p)
        }
      }
@@ -396,13 +397,44 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      return true
    })
  }
+ // Join two converging paths with a short splayed corner. A sliver of
+ // lawn only a handspan wide would be trampled at a shared gate. Keep
+ // the reservation out of the road and clip against the first walk as
+ // usual, so there is only one walking surface through the junction.
+ function sharedGate(e,cuts){
+   if(e.drive||e.sidewalk||e.line.length!==2)return
+   const [start,end]=e.line,forward=unit(sub(end,start))
+   for(const {entry:q,finish} of paved){
+     if(!q||q.drive||q.sidewalk)continue
+     const a=q.line.at(-2),b=q.line.at(-1),along=unit(sub(b,a))
+     if(mag(sub(b,end))>(q.w+e.w)*.5-.1||dot(forward,along)<.81)continue
+     const right=perp(along),side=Math.sign(dot(sub(start,a),right))
+     const gap=p=>side*dot(sub(p,a),right)-q.w/2
+     const j=gap(cuts[0][0])<gap(cuts[0][1])?0:1
+     for(let i=1;i<cuts.length;i++){
+       const first=cuts[i-1],last=cuts[i]
+       const u=gap(first[j]),v=gap(last[j])
+       if(u<.48||v>-.04)continue
+       const section=g=>first.map((p,k)=>mix(p,last[k],(u-g)/(u-v)))
+       const from=section(.38),to=section(.32)
+       const corner=add(to[j],right,-side*.36)
+       const p=project(corner,a,b)
+       if(min(mag(sub(p,a)),mag(sub(p,b)))<1||mag(sub(p,corner))>q.w/2||
+          min(mag(sub(start,corner)),mag(sub(end,corner)))<1||
+          local.get(e.id).edges.some(s=>distance(corner,s.a,s.b)<s.r+.5))continue
+       to[j]=corner
+       cuts.splice(i,0,from,to)
+       paths.push(segment(from[j],corner,.08,e.id))
+       if(recordPaving)e.sharedGate=q.id
+       return finish
+     }
+   }
+ }
  // Only walkable tops, after clipping and grading. Exclude vertical
  // bedding, painted markings and unrelated uses of the same materials.
  const {top,height:walkingHeight}=groundSupport()
  function pave(e){
    const {line,w,drive,id}=e
-   const material=drive?'court':sample(id,'pavers')<.48?'crossing':'paving'
-   const tint=drive?0xb4aa98:0xcfc6b6
    const cuts=sections(e)
    meetWalk(cuts,e)
    // Preserve the full collision route even where a separate strip of
@@ -416,6 +448,9 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      if(recordPaving)e.apron=cuts.at(-1)
    }
    if(recordPaving)e.paving=cuts
+   // A threshold directly on the sidewalk has no intervening course.
+   if(cuts.length<2)return
+   const gate=sharedGate(e,cuts)
    const regions=cuts.slice(1).map(([right,left],i)=>{
      const ring=[...cuts[i],left,right].map(([u,v])=>at(u,v))
      const sides=ring.map(([x,z],j)=>{
@@ -425,6 +460,20 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      return {sides,box:bounds(ring.map(([x,z])=>[x,0,z]))}
    })
    const nearbyPaving=paved.filter(q=>regions.some(r=>overlaps(r.box,q.box)))
+   // Two front doors can meet at a single street opening. Carry the
+   // first pavement's courses all the way across that fork. Proximity
+   // alone (especially across a narrow road) does not imply a join.
+   const throat=regions.at(-1),end=cuts.at(-1).map(p=>at(...p))
+   const shared=nearbyPaving.find(q=>q.finish&&overlaps(q.box,throat.box)&&
+     q.entry.drive===drive&&q.sides.every(f=>end.some(([x,z])=>f([x,0,z])>=0))&&
+     throat.sides.every(f=>q.end.some(([x,z])=>f([x,0,z])>=0)))
+   const finish=gate??shared?.finish??{
+     material:drive?'court':sample(id,'pavers')<.48?'crossing':'paving',
+     tint:drive?0xa29a8e:[0xaaa598,0x9f9a91,0xb8afa3,0xa7a49e][Math.floor(4*sample(id,'stone'))],
+     metric:pavingLayout(...cuts[0].map(p=>{const [x,z]=at(...p);return [x,0,z]}))
+   }
+   const {material,tint,metric}=finish
+   Object.assign(throat,{finish,entry:e,end})
    paved.push(...regions)
    // Sample across a drive as well as along it. Wide quads bridging the
    // diagonal of a survey cell can otherwise disappear under a ridge.
@@ -438,7 +487,13 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        const row=Array.from({length:columns+1},(_,j)=>{
          const [x,z]=at(...mix(left,right,j/columns))
          const ground=e.sidewalk?pavedHeight(x,z):surveySurface(x,z)
-         return [x,ground+(e.sidewalk&&i===cuts.length-1&&k===n?.038:pavingLift),z]
+         const p=[x,ground+(e.sidewalk&&i===cuts.length-1&&k===n?.038:pavingLift),z]
+         // Worn outer courses darken near soil and road grit. Do not
+         // draw a dark stripe through the middle of a shared entrance.
+         const edge=(j===0||j===columns)&&!gate
+         const lip=!e.sidewalk&&i===cuts.length-1&&k===n
+         p.tone=(edge?.73:.96)*(lip?.61:1)
+         return p
        })
        rows.push(row)
      }
@@ -508,13 +563,11 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      }
      rows.reverse()
    }
-   // A threshold directly on the sidewalk has no intervening course.
    if(rows.length<2)return
    // Preserve the same joints and mean tint through every cut and bend.
-   const metric=pavingLayout(rows[0][0],rows[0][columns])
    function course(...points){
      top(...points)
-     batch.quad(material,tint,...points,[.96,.96,.96,.96],null,points.map(metric))
+     batch.quad(material,tint,...points,points.map(p=>p.tone),null,points.map(metric))
    }
    // The terrain mesh can sit well below an eased path on a bank.
    // Close the exposed perimeter, using the same points as the top
@@ -669,10 +722,50 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  // Texture and colour suggest low vegetation, not a botanical identity.
  // Fit runs in the observed direction and reject unresolved conflicts.
  const planted=[],beds3D=[]
- function plant(point,id,form,options){
+ function plant(point,id,form,options,target=batch){
    const [x,y,z]=point(0,0,0)
    beds3D.push({x,y,z,point,id,form,options})
-   return gardenShrub(plantFrame(batch,point),id,form,options)
+   return gardenShrub(plantFrame(target,point),id,form,options)
+ }
+ // Give existing surveyed planting, trees and paths first choice. Evidence
+ // of low cover at a property supports a garden, not its exact layout.
+ function frontGardens(target,groves,clear){
+   const trunks=spatial(groves.map(([x,z])=>({x,z,w:1.4,d:1.4})))
+   for(const entry of access){
+     const {id,line,drive,forecourt}=entry
+     if(!line||line.length<2||drive||forecourt||!beds[id]||sample(id,'open-yard')<.19)continue
+     const {lanes,edges}=local.get(id)
+     entranceBeds(entry,({id:key,bed,along,at:[x,z],axis,form,width,height,depth})=>{
+       const p=[x,z],a=add(p,axis,-width/2),b=add(p,axis,width/2)
+       // Stop foundation plants at the real wall return. A short front
+       // beside a public green cannot justify a border across the lawn.
+       if(!along&&!edges.some(s=>s.id===id&&distance(b,s.a,s.b)<2.25))return false
+       const r=depth/2+.08,run=segment(a,b,r,id)
+       if(crossesCourt(a,b,r)||!clear({x,z,a:Math.atan2(-axis[1],axis[0]),w:width,d:depth}))return false
+       // The two aligned sections of one bed have square ends, not a
+       // capsule at their shared end. All other reservations stay clear.
+       run.bed=bed
+       if([lanes,edges,paths,borders,walks].some(list=>list.some(q=>q.bed!==bed&&intersects(run,q))))return false
+       if(trunks.hit({x,z,w:run.w*2,d:run.d*2},(_,t)=>distance([t.x,t.z],a,b)<r+1))return false
+       for(let t=0;t<=1;t+=.25)if(obstructs(mix(a,b,t),r))return false
+       // Follow the soil at the roots without querying the terrain again
+       // for each leaf tip. Reject banks too steep for a planted border.
+       const end=sign=>surveySurface(...at(...add(p,axis,sign*width/2)))
+       const left=end(-1),right=end(1),[u,v]=at(x,z),base=surveySurface(u,v)
+       if(abs(right-left)>.19*width||abs(base-(left+right)/2)>.08)return false
+       const point=(l,h,d)=>{
+         const [X,Z]=at(...add(add(p,axis,l),perp(axis),d))
+         return [X,base-.035+h+l*(right-left)/width,Z]
+       }
+       plant(point,key,form,{width,depth,height,compact:true},target)
+       planted.push({id,x,z,form,basis:'inferred-border'})
+       borders.push(run)
+       return true
+     })
+   }
+   // Tree recovery already used the index. Include the new planting in
+   // subsequent clearances and in the ground cover's no-grass areas.
+   occupied=undefined
  }
  function yardCover(clear){
    for(const [id,rows] of Object.entries(beds)){
@@ -826,7 +919,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  }
  // The aerial rows are low-vegetation observations, not permission to put
  // a hedge on every row. Keep the surface inference separate from shrub fits.
- function groundCover(collides,groves=[],channel=[],{lawns,lots}={}){
+ function groundCover(collides,groves=[],channel=[],{lawns,lots=[]}={},homes=[]){
    const elevations=new Map()
    function elevation(x,z){
      const key=x+','+z
@@ -837,7 +930,11 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      return elevations.get(key)
    }
    return settlementCover({
-     grid,noise,roads,lawns,lots,height:(x,z)=>surveySurface(x,z,elevation),
+     grid,noise,roads,lawns,height:(x,z)=>surveySurface(x,z,elevation),
+     // An uncovered house with no resolved flower bed is still in a yard.
+     // Use the same oriented envelopes as the other settlement ground layers.
+     lots:[...lots,...homes.filter(p=>local.has(p.id)).map(({x,z,w,d,a})=>
+       ({at:[x,z],width:w,depth:d,yaw:a}))],
      beds:[...beds3D.map(b=>grid(b.x,b.z)),...Object.values(beds).flat()],
      trees:groves.map(([x,z,h])=>({x,z,h})),
      // The river ribbon extends 7.5 metres either side of the survey line.
@@ -845,7 +942,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      blocked:box=>collides(box)||blocked([box.x,box.z],.19)||obstructs([box.x,box.z],.19)
    })
  }
- return {walkingHeight,plant,beds3D,includes,front,threshold,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,footways,groundCover}
+ return {walkingHeight,plant,beds3D,includes,front,threshold,opening,recover,assemble,yardCover,frontGardens,planted,access,blocked,borders,paths,footways,groundCover}
 }
 
 // Inspection cameras are derived from the same access geometry as the walk.

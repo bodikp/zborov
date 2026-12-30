@@ -12,6 +12,7 @@ import {at,angle,k} from '../packages/world/atlas.js';
 import {frames,landmarkIds} from '../packages/world/heritage.js';
 import {registerLandmarks} from '../tools/landmark-register.mjs';
 import photo from '../worlds/sk/dlha-luka/2026/cameras.json' with {type:'json'};
+import road from '../worlds/sk/zborov/2026/cameras.json' with {type:'json'};
 
 test('a transferred lens preserves controlled and reserved pixels including shifts',()=>{
   const v={...photo['Kostolna-01'],shiftX:.025,scale:1.03};
@@ -44,6 +45,15 @@ test('assemblies keep their own photos, asset transfers and estimated positions 
     if(w.era!=='2026')assert(!w.rows.some(r=>r.asset?.endsWith('.2026')));
   }
   const z=worlds.get('sk.zborov@2026');
+  for(const name of ['Duklianska-01','Duklianska-02']){
+    const match=z.rows.find(r=>r.camera===name),local=road[name];
+    assert.equal(match.kind,'world');
+    assert.equal(match.id,local.source);
+    assert.equal(match.credit,'czecko');
+    assert.match(match.previewUrl,/^https:\/\/panoramax\.openstreetmap\.fr\/derivates\/.+\/sd\.jpg$/);
+    assert(match.fit.count>=6&&match.check.count>=3);
+    assert.deepEqual(fitPose({...local,pose:local.start,checks:[]}),local.pose);
+  }
   const estimates=z.rows.filter(r=>r.kind==='estimate');
   assert(estimates.length&&estimates.every(r=>!r.fit&&!r.check&&!r.view.points));
   const village=registerLandmarks();
