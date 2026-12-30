@@ -30,7 +30,7 @@ def tube(name,mat,start,end,r,joint=''):
     b=d.normalized().cross(a)
     return patch(name,mat,12,1,lambda u,v:Vector(start)+v*d+a*cos(2*pi*u)+b*sin(2*pi*u),joint)
 
-def accessories(o):
+def accessories(o,controls=None):
     front,rear=cameras(o)
     tree=front.bvh
     material('plate',(.009,.012,.017),.38,.03)
@@ -123,6 +123,10 @@ def accessories(o):
                 t=(1-u)*.984 if back else u
                 X=(-.908+.594*u) if back else (-.308+.988*u)
                 Z=.564-.043*X+.063*(v-.5)*(1-.98*t**18)
+                if controls is not None:
+                    i=4 if back else 3
+                    X+=controls[i]*(1-u)+controls[i-1]*u
+                    Z+=controls[6+i]*(1-u)+controls[5+i]*u
                 return side(X,Z,.0015+.012*sin(v*pi)**.45*(1-t**16))
             patch('Protective rubbing strip','seals',64,8,bar,joint)
             def dish(u,v):
@@ -154,8 +158,9 @@ def accessories(o):
                 return side(X,Z,.0006+.009*(1-v))
             patch('Folded arch flange','enamel',88,5,arch)
         patch('Sill','enamel',68,8,lambda u,v:side(-.897+1.686*u,.245+.033*v,.007*sin(pi*v)))
-        oval('Side repeater','chrome',side(.893,.748,.003),(.021,.006,.019))
-        oval('Repeater core','indicator',side(.893,.748,.007),(.009,.004,.011))
+        rx,rz=(.893,.748) if controls is None else (.893+controls[5],.748+controls[11])
+        oval('Side repeater','chrome',side(rx,rz,.003),(.021,.006,.019))
+        oval('Repeater core','indicator',side(rx,rz,.007),(.009,.004,.011))
         if s==-1:
             patch('Filler lid perimeter','seals',60,2,
                   lambda u,v:side(-1.41+(.092+.002*v)*cos(u*2*pi),.875+(.092+.002*v)*sin(u*2*pi),.002))
