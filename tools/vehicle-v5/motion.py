@@ -59,6 +59,17 @@ def audit(path):
             names,
         )
 
+    # Closed position. Keep the complete candidate list, including intended
+    # interfaces such as tyre/bead and mounting feet. Do not imply clearance
+    # from successful motion alone. Names here are grouped by Blender base name.
+    rest, names = combine(parts)
+    pairs = Counter(
+        " / ".join(sorted([names[i], names[j]]))
+        for i, j in rest.overlap(rest)
+        if i < j and names[i] != names[j]
+    )
+    path.with_suffix(".interfaces.json").write_text(json.dumps(dict(pairs.most_common()), indent=1))
+    del rest, names
     report = {}
     groups = defaultdict(list)
     for key in parts:

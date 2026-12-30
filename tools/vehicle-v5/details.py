@@ -105,6 +105,14 @@ def faces(c, view, tree, hatch):
             point.y *= s
             return point
 
+        if suv and back:
+            from scout import tail
+
+            corners = tail(on, hatch)
+            if s == 1:
+                marks.extend(corners)
+            continue
+
         # A rolled edge around the optical face.
         joint = ""
         lens = patch(
@@ -126,7 +134,25 @@ def faces(c, view, tree, hatch):
                     5,
                     lambda u, v: on(u, side + 0.021 * (v - 0.5), 0.005 + 0.002 * sin(pi * v)),
                 )
-        if not back:
+        if suv and not back:
+            patch(
+                "LED guide",
+                "chrome",
+                48,
+                6,
+                lambda u, v: on(0.02 + 0.90 * u, 0.812 - 0.101 * v - 0.41 * u**12, 0.008),
+            )
+            for i in range(6):
+                patch(
+                    "Optic partition",
+                    "steel",
+                    6,
+                    12,
+                    lambda u, v: on(
+                        0.14 + 0.119 * i + 0.014 * u, 0.094 + 0.564 * v, 0.005 + 0.003 * sin(pi * u)
+                    ),
+                )
+        elif not back:
             for loc, rad in [(0.309, 0.204), (0.691, 0.136)]:
 
                 def bezel(u, v):
@@ -168,6 +194,12 @@ def faces(c, view, tree, hatch):
     _, _, h = view["parts"][2]
     joint = hatch if back and not golf else ""
     p = surface(0, h, 0.009)
+    if suv and back:
+        p.x = -c.F + 0.086
+        p.z = h
+    if suv and not back:
+        p.x = c.F - 0.003
+        p.z = h
     box("Plinth", "seals", (p.x - 0.01 * k, 0, h), (0.023, 0.544, 0.133), 0.007, joint)
     box("Display plate", "chrome", p, (0.006, 0.52, 0.11), 0.002, joint)
     marks.append(list(p))
@@ -206,7 +238,11 @@ def faces(c, view, tree, hatch):
                 lambda u, v: at(e + 0.009 * (v - 0.5), u, 0.005 + 0.004 * sin(pi * v)),
             )
 
-    if not back:
+    if suv and not back:
+        from scout import nose
+
+        nose(surface)
+    elif not back:
         intake(
             "Intake",
             0.81 if suv else 0.497 if golf else 0.433,
@@ -242,7 +278,7 @@ def faces(c, view, tree, hatch):
         (0.015, r * 0.85, r * 0.85),
         hatch if back else "",
     )
-    if not back and not golf:
+    if not back and not golf and not suv:
         for s in (-1, 1):
 
             def aux(u, v, h):
@@ -261,7 +297,11 @@ def faces(c, view, tree, hatch):
                     0.061 + 0.878 * u, 0.108 + 0.784 * v, 0.012 + 0.003 * sin(u * pi) * sin(v * pi)
                 ),
             )
-    if back:
+    if back and suv:
+        from scout import valance
+
+        valance(surface, hatch)
+    elif back:
 
         def apron(u, v):
             y = (2 * u - 1) * (0.774 if suv else 0.685)
@@ -281,16 +321,4 @@ def faces(c, view, tree, hatch):
                 8,
                 lambda u, v: surface(s * (0.464 + 0.253 * u), z0 + 0.035 * v + 0.018 * u, 0.009),
             )
-    if suv:
-        patch(
-            "Skid plate",
-            "chrome",
-            64,
-            16,
-            lambda u, v: surface(
-                (u - 0.5) * (1.42 + 0.098 * v),
-                (0.354 if not back else 0.406) + 0.084 * v,
-                0.013 + 0.012 * sin(pi * v),
-            ),
-        )
     return marks

@@ -41,3 +41,27 @@ Mean Euclidean distances to manually observed points at width 920. Check columns
 [Measurements](review/scorecard.json) · [Combined openings](review/access.jpg)
 
 All nominal exterior dimensions are within 0.5%. The four cars completed the driving course and had zero detected contacts for each separate door group, bonnet and hatch at 5%, 25%, 50%, 75% and 100% travel. Wiper clearance, simultaneous opening paths and arbitrary static intersections remain unverified. The open image shows the transfer cars still lack inner trim. The Golf shoulder returns too abruptly at the rear, the Octavia lenses reach onto the deck, and the Scout lamps wrap too far around the fenders. The Fabia has a soft front and inconsistent grille projection. The current profiles and camera registrations are provisional. None of these four is a verified Level 3 model.
+
+## Second checkpoint · Scout
+
+[Same-camera comparison](scout/kodiaq-progress.jpg) · [Cycles clay](scout/kodiaq-cycle.png) · [Twelve angles](scout/kodiaq-clay.jpg) · [Reflection bands](scout/kodiaq-stripe.jpg) · [All four scores](scout/scorecard.json)
+
+| 920 px frame | First mean | Revised mean |
+|---|---:|---:|
+| White front | 1.36 | 1.08 |
+| White rear | 2.06 | 1.71 |
+| Studio front | 51.46 | 26.47 |
+| Studio rear, original annotation | 51.68 | 28.64 |
+| Low three-quarter | 13.29 | 10.82 |
+
+The camera matrices and original observations are unchanged. The two studio frames informed section design and model selection. Treat them as development evidence now. The low view was excluded from fitting but has been inspected repeatedly. Acquire fresh independent views before acceptance. The remaining three vehicles kept their first-checkpoint geometry. Reran their scene and photo checks and extended the closed-position diagnostic across the fleet.
+
+### Interventions and rejected trials
+
+1. Replaced local lens displacement with new longitudinal stations, a swept hood nose, projecting lower bumper, a recessed rear plate mount, and a shared taper through the shoulders. A first rear cage folded in 232 triangle pairs. Even a later version had two crosses. Reduced the rear inset and longitudinal shift until the evaluated master gave zero non-adjacent intersections. Re-running the [elastic deformation](scout/field.json) still compresses local directions by up to 34% and worsens the front training image. Left it out of the export.
+2. Built the grille surround, raised vanes, lower intake, slots, auxiliary lamps, guides, mirror housings, rear channel and lower valance from separate surfaces. Split each tail lamp by intersecting its trace with the moving hatch seam. The moving and fixed segments have separate returns. Changed spoke, barrel, tread and brake profiles. Moved the second row of seats between the wheel wells.
+3. Added [part measurements](scout/regions.json) for [front](scout/kodiaq-regions-1.png), [rear](scout/kodiaq-regions-2.png), [studio front](scout/kodiaq-regions-3.png) and [studio rear](scout/kodiaq-regions-4.png). Orange shows observed extents and cyan shows projected extents. The rear skid plate initially missed by up to 57.3 and 52.7 px. Lowering the floor return and changing the wrap reduced these to 15.0 and 6.2. Restoring nominal length and widening the support changed them to 9.0 and 15.4. This is a tradeoff. Auxiliary lamp error fell from 23.9 to 5.7 on white but rose from 33.0 to 35.1 in the studio.
+4. The [camera sensitivity check](scout/studio-diagnostic.json) fits a pitched camera to wheel, roof, glazing and plate anchors. Plate error collapses but lamp residuals remain. Kept the original cameras. The white rear observation at (324,242) is at the hatch seam. The original studio mark (716,322) sits partway down the diagonal. Measuring the corresponding seam at (777,349) changes that one residual from 59.84 to 14.79 px and the rear mean to 19.63 px. Both versions fail.
+5. [Clearance](scout/kodiaq-gap.json) is 41.35 mm at minimum. [Motion samples](scout/kodiaq-finish.motion.json) give zero contacts at five steps per independently moving group. [Open pose](scout/access.jpg). [Closed pairs](scout/kodiaq-finish.interfaces.json) include mounting interfaces and unresolved candidates at the mirror arm and glazing, wheel housing and door, battery and engine envelope. Treat static, simultaneous and continuous clearance as unresolved.
+
+The roof and side glazing still look too flat, the rear window is too arched, the spoiler ends abruptly, the lower bumper is too square at the sides, and the lights lack proper recesses. Check the corner sections and glazing against new evidence before adding further small details. This checkpoint fails visual and numeric acceptance.

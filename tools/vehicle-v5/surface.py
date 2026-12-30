@@ -21,9 +21,15 @@ def master(c):
     def row(x, z, s, w, h, n=0, r=0):
         rows.append((x, z, s, w, h, n, r))
 
-    row(F - 0.028, f, -0.327, W * 0.62, f - 0.054, -0.022)
-    row(F - 0.063, f + 0.036, -0.312, W * 0.63, f - 0.036, -0.011)
-    row(F - 0.207, f + 0.092, -0.227, W * 0.67, f + 0.036, -0.002)
+    if suv:
+        # Front edge drops back from the proud licence plinth into the wings.
+        row(F - 0.128, f, -0.450, W * 0.62, f - 0.012, -0.022)
+        row(F - 0.152, f + 0.034, -0.437, W * 0.63, f - 0.001, -0.011)
+        row(F - 0.263, f + 0.078, -0.359, W * 0.67, f + 0.018, -0.002)
+    else:
+        row(F - 0.028, f, -0.327, W * 0.62, f - 0.054, -0.022)
+        row(F - 0.063, f + 0.036, -0.312, W * 0.63, f - 0.036, -0.011)
+        row(F - 0.207, f + 0.092, -0.227, W * 0.67, f + 0.036, -0.002)
     row(c.A + 0.13, bz - 0.063, -0.03, W * 0.74, bz - 0.116, 0)
     row(b + 0.296, bz - 0.019, -0.132, by, bz - 0.066, -0.002)
     row(b + 0.152, bz + 0.012, -0.107, by, bz - 0.028, -0.004)
@@ -99,6 +105,10 @@ def master(c):
     ]
     top = []
     for x, z, s, w, h, n, r in rows:
+        if suv and x < d + 0.217:
+            # Carry the sweep through the rear pillar rather than folding
+            # the corner of the hatch back through the quarter glass.
+            s = 0.025 + 0.540 * (d + 0.217 - x)
         strip = []
         for j, u in enumerate(us):
             # smooth corners of planform at ends, maintain full width near axles
@@ -144,8 +154,14 @@ def master(c):
             )
             Z = Z * (1 - r) + roof * r
             sweep = 0.36 * v * v + 0.64 * v**8
+            if suv and x > c.A + 0.13:
+                sweep = v**2.85
+            if suv and x < d + 0.217:
+                sweep = v**4
             if r:
                 sweep = sweep * (1 - r) + r * (0.96 * t * t + 0.04 * q)
+            if suv and x < d + 0.217:
+                sweep += r * (v**4 - sweep) * min(1, (d + 0.217 - x) / 0.40)
             strip.append(add(x + s * sweep, y, Z))
         top.append(strip)
     grid(top)
@@ -193,7 +209,7 @@ def master(c):
         end = vs[top[-1][-1]][0]
         a = max(0, min(1, 1 + (x - start) / 0.48))
         b = max(0, min(1, 1 + (end - x) / 0.48))
-        low = c.lower + 0.028 * a + 0.11 * b
+        low = c.lower + 0.028 * a + (0.019 if suv else 0.11) * b
         if suv and 0.68 < t < 0.88:
             t -= (
                 0.019
@@ -203,6 +219,18 @@ def master(c):
             )
         # Tail and nose follow their own bumper radii across the corner.
         blend = 1 - 0.95 * v**6
+        if suv and a:
+            rise = min(1, t / 0.48)
+            front += 0.088 * rise + 0.052 * min(1, t / 0.25) * v**2
+            x += a * 0.196 * rise * v**5
+        if suv and b:
+            tail -= 0.040 * max(0, min(1, (t - 0.07) * 22, (0.33 - t) * 20)) * max(0, 1 - v**4)
+            # Tight lower wrap. Carry the rear apron round towards the wheel,
+            # with a smaller departure angle than the hatch above.
+            x -= b * min(1, t / 0.61) * 0.092 * v**5
+            x += b * min(1, max(0, (t - 0.36) / 0.52)) * (0.012 + 0.16 * v**3)
+        if suv and t > 0.61:
+            side = 0.5 * side - 0.021 * (t - 0.61)
         return add(x + (front * a - tail * b) * blend, y + side * v, z * (1 - t) + low * t)
 
     for i in (0, -1):
@@ -222,6 +250,19 @@ def master(c):
         ]
     )
     bottom = [add(vs[i][0] * 0.972, vs[i][1] * 0.935, vs[i][2] - 0.006) for i in bottom]
+    if suv:
+        # Vary the corner radius through the lamp band, on the joined half.
+        # A shared spatial map keeps pillar, end and side rows in register.
+        def taper(p):
+            x, y, z = p
+            front = x > 0
+            u = max(0, min(1, (abs(x) - 1.15) / 0.79))
+            v = max(0, min(1, (z - 0.52) / 0.465))
+            band = u * u * (3 - 2 * u) * v * v * (3 - 2 * v)
+            inset = (0.078 if front else 0.090) * band * (y / W) ** 5
+            return x - (0.85 if front else -1.14) * inset, y - inset, z
+
+        vs = [taper(p) for p in vs]
     old = list(vs)
     rev = [add(x, -y, z) for x, y, z in old]
     fs.extend([[rev[i] for i in reversed(face)] for face in list(fs)])

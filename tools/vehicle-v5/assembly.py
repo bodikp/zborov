@@ -210,7 +210,11 @@ def build(name, folder):
                     (0.021, 0.021, 0.016),
                     joint,
                 )
-            if not i:
+            if not i and suv:
+                from scout import mirror
+
+                mirror(c, s, joint)
+            elif not i:
                 tube(
                     "Mirror arm",
                     "seals",
@@ -247,15 +251,21 @@ def build(name, folder):
         )
     hatch = f"Hatch:z:-1.28:{d+.086}:{dz+.038}:0"
     hood = f"Bonnet:z:1.00:{b+.092}:{bz}:0"
+    from scout import hatch_width
+
     lid, skin = cut(
         skin,
         lambda x, y, z: min(
             d + 0.06 - x,
-            z - (0.64 if not suv else 0.826),
-            (0.563 if sedan else 0.616)
-            + 0.101 * smooth((z - ez + 0.18) / 0.18)
-            - abs(y)
-            - 0.077 * smooth((z - ez) / 0.41),
+            z - (0.64 if not suv else 0.694),
+            (
+                hatch_width(z) - abs(y)
+                if suv
+                else (0.563 if sedan else 0.616)
+                + 0.101 * smooth((z - ez + 0.18) / 0.18)
+                - abs(y)
+                - 0.077 * smooth((z - ez) / 0.41)
+            ),
         ),
     )
     lid = pane(
@@ -401,15 +411,35 @@ def build(name, folder):
     box("Floor pan", "seals", (c.mid, 0, c.lower + 0.043), (2.2, 1.21, 0.06), 0.022)
     for x in (0.15, -0.79):
         for y in (-0.347, 0.347):
-            box("Seat base", "upholstery", (x, y, 0.435), (0.49, 0.49, 0.167), 0.064)
-            box("Backrest", "upholstery", (x - 0.239, y, 0.748), (0.147, 0.474, 0.605), 0.066)
+            if suv and x < 0:
+                # Outer edge of the rear seat sits between the wheel housings.
+                y *= 0.65
+            box(
+                "Seat base",
+                "upholstery",
+                (x, y, 0.435),
+                (0.49, 0.448 if suv and x < 0 else 0.49, 0.167),
+                0.064,
+            )
+            box(
+                "Backrest",
+                "upholstery",
+                (x - 0.239, y, 0.748),
+                (0.147, 0.448 if suv and x < 0 else 0.474, 0.605),
+                0.066,
+            )
             box("Head restraint", "upholstery", (x - 0.239, y, 1.107), (0.133, 0.282, 0.178), 0.052)
     box("Dashboard", "seals", (b - 0.138, 0, bz - 0.157), (0.414, 1.36, 0.218), 0.079)
     from structure import structure
 
     structure(c, tree, hatch, hood)
-    wheels(c)
-    spokes(c)
+    if suv:
+        from running_gear import alloy
+
+        alloy(c, 0.2413, 0.235)
+    else:
+        wheels(c)
+        spokes(c)
     from hinges import pivot
 
     for obj in bpy.context.scene.objects:

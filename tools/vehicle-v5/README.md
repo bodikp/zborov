@@ -31,3 +31,12 @@ Two optional ablations run after the build. The first fits a lamp in two registe
 python tools/vehicle-v5/parallax.py /tmp/vehicle-v5
 python tools/vehicle-v5/field.py /tmp/vehicle-v5
 ```
+
+## Local checks
+
+* `regions.py` reads actual GLB vertices grouped by part name. It compares the left, top, right and bottom of selected Scout components to manual observations at width 920. Amber rectangles mark observations, cyan marks projections. A positive delta means right or down. These boxes reveal gross placement and scale errors. They cannot measure curvature, partial occlusion or lens internals.
+* `calibration.py` keeps the original camera and annotations intact and writes a separate sensitivity test to `studio-diagnostic.json`. It compares the hatch seam to the corresponding seam, then allows camera pitch and uses the plate as an extra anchor. The latter results are in-sample for the plate. Do not substitute them for the original checks.
+* `motion.py` also emits `*-finish.interfaces.json`. This is a list of intersecting triangle pairs across distinct object base names with everything closed. It includes intentional joints and shared boundaries, omits pairs with identical base names, and cannot distinguish contact from penetration. Review each candidate. Empty motion reports alone cannot certify a collision-free assembly.
+* `running_gear.py` builds a separate five-pair wheel assembly from the tyre radius, bead radius, tyre width, track and bolt circle. The Scout uses an estimated 19-inch rim and 235 mm tyre. Other wheel designs still use the previous generator.
+
+Run `python tools/vehicle-v5/compare.py OLD_DIR NEW_DIR kodiaq` to generate the earlier/revised sheet from two builds. The script rejects changed camera matrices or observations.

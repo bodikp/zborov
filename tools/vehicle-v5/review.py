@@ -7,7 +7,7 @@ from specs import cars
 from fit import project, camera
 
 
-def load(path, opened=False):
+def load(path, opened=False, parts=None):
     b = path.read_bytes()
     off = 20 + int.from_bytes(b[12:16], "little")
     data = json.loads(b[20:off])
@@ -48,6 +48,8 @@ def load(path, opened=False):
                 for s in ("mirror", "aerial", "repeater", "handle", "bracket")
             ):
                 bounds.extend([X.min(0), X.max(0)])
+            if parts is not None:
+                parts.setdefault(node["name"].split(".")[0], []).append(X)
             mat = data["materials"][p["material"]]["name"]
             code = {
                 "safety glass": 1,
