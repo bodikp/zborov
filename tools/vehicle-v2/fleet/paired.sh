@@ -25,7 +25,7 @@ for stage in baseline refit geometry paired; do
 done
 python "$t/joint.py" "$root/paired" "$root/detail" --detail
 cmp "$root/detail/detail.js" "$t/detail.js"
-node "$t/raster.mjs" "$root/detail" final --check --finish --export
+node "$t/raster.mjs" "$root/detail" final --e13 --check --finish --export
 mkdir -p "$root/fixed"
 cp "$root/paired/poses.json" "$root/fixed"
 PARKED="$root/detail/final" node "$t/raster.mjs" "$root/fixed" final
@@ -35,3 +35,14 @@ for stage in detail fixed; do
   python "$t/refine.py" "$d" final tmp --measure
   python "$t/grille.py" "$d" final
 done
+# Use identical E13 camera matrices to isolate the effect of the lower body.
+d="$root/apron"
+mkdir -p "$d"
+cp "$root/detail/poses.json" "$d"
+node "$t/raster.mjs" "$d" final --check --finish --export
+python "$t/fit.py" "$d" final
+python "$t/refine.py" "$d" final tmp --measure
+python "$t/grille.py" "$d" final
+python "$t/intakes.py" "$d" > "$d/intakes.json"
+node "$t/sections.mjs" "$d/final" > "$d/sections.json"
+node "$t/verify-apron.mjs" "$d/final"

@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import sys,json
-from targets import regions,rear,traces
+from targets import regions,rear,traces,intakes
 import numpy as np
 root=Path(sys.argv[1])
 obs=json.loads(Path(__file__).with_name('observations.json').read_text())
@@ -30,6 +30,7 @@ for k in obs:
             areas[name+'-lamp']=common&region_mask(lens)
             if screen:areas[name+'-glass']=common&region_mask(screen)
             if not i:areas[name+'-grille']=common&region_mask(traces[k])
+            if not i:areas[name+"-intake"]=common&np.logical_or.reduce([region_mask(poly) for poly in intakes[k]])
         for label,mask in areas.items():
             assert mask.any(),label
             print(label,mask.sum(),*[round(float(e[mask].mean()),2) for e in errors])

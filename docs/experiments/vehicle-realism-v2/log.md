@@ -335,3 +335,7 @@ Crossed both generations of cameras and bodies to isolate registration effects. 
 ## E13 · Local lamp and grille controls
 
 Corrected the Kodiaq plate mark for the second stage, restrained its cabin deformation and rebuilt the four reflector designs. The third Kodiaq silhouette partially recovered. Fixed cameras show a grille gain but no overall lamp gain. Added local RGB checks to distinguish coverage from internal appearance. [Images and measurements](comparisons/E13/README.md).
+
+## E14 · Lower bumpers and inlet geometry
+
+Kept E13 cameras fixed and built separate intake inserts against the final body pressing. All four front views improved in mean RGB error. The Sprinter's intake region got worse and average silhouette overlap slipped 0.06 points. [Measurements and inspection views](comparisons/E14/README.md).

@@ -110,7 +110,7 @@ The two crossed trials reuse parked GLBs for depth and mask measurements only. T
 
 ## E13 · Lamp and grille refinement
 
-The study factory now defaults to [E13](../../../docs/experiments/vehicle-realism-v2/comparisons/E13/README.md). The paired.sh command above also builds detail (E13) and fixed (E13 with E12 cameras). The second fit uses the previous stage’s nodes.json, camera poses, material labels and reciprocal depth. The comparison keeps the old coarse-stage plate coordinate only to reproduce E12 exactly.
+Pass {apron:false} for [E13](../../../docs/experiments/vehicle-realism-v2/comparisons/E13/README.md). The paired.sh command above also builds detail (E13) and fixed (E13 with E12 cameras). The second fit uses the previous stage’s nodes.json, camera poses, material labels and reciprocal depth. The comparison keeps the old coarse-stage plate coordinate only to reproduce E12 exactly.
 
 To measure local colour residuals, place the original eight photos at the root of the comparison folder as fabia1.jpg through t52.jpg with their original resolution. Render E12 and E13 in their own cameras.
 
@@ -120,3 +120,19 @@ for stage in paired detail; do
 done
 python "$t/colour.py" "$d" paired/final detail/final --parts
 ```
+
+## E14 · Bumper sections and intake inserts
+
+The opt-in study now defaults to [E14](../../../docs/experiments/vehicle-realism-v2/comparisons/E14/README.md). Use --e13 in raster.mjs to reproduce the previous model. The last stage of paired.sh builds the apron directory using the E13 cameras. To run just this comparison from the repository root, start with a fresh directory.
+
+```sh
+t=tools/vehicle-v2/fleet
+d=$(mktemp -d)
+cp docs/experiments/vehicle-realism-v2/comparisons/E13/poses.json "$d"
+node "$t/raster.mjs" "$d" final --check --finish --export
+python "$t/intakes.py" "$d"
+node "$t/sections.mjs" "$d/final"
+node "$t/verify-apron.mjs" "$d/final"
+```
+
+The outer skin is sampled after the coarse and fine shape adjustments. The mesh must be in vehicle coordinates. The new lower trim is attached before material finishing and rigging. Its dark backing covers intact metal, so it does not model an open passage to the engine bay.

@@ -1,3 +1,4 @@
+import {valance} from './valance.js';
 import {detail} from './detail.js';
 import {control} from './control.js';
 import {localFit} from './local.js';
@@ -12,19 +13,19 @@ import {fields} from './fields.js';
 import {refine,envelope} from './field.js';
 import {optics,plates} from './optics.js';
 
-export function shell(key,{bare=false,panels=false,coach=false}={}){
+export function shell(key,{bare=false,panels=false,coach=false,apron=false}={}){
   if(!Object.hasOwn(offsets,key))throw Error('Unknown E09 vehicle '+key);
   const grid=panels?offsets[key].map(([x,y,z],i)=>{
     const scale=i>=8&&i<32?.17:1;
     return [x*scale,y*scale,z*scale];
   }):offsets[key];
-  const study={...geometry,bare,panels,coach,wheel,offsets:grid,wrap:true,focus:true,
+  const study={...geometry,ends:args=>geometry.ends({...args,apron}),bare,panels,coach,wheel,offsets:grid,wrap:true,focus:true,
     shape:(g,t)=>geometry.sections(g,t,true)};
   return vehicle(key,true,{study});
 }
 
-export function fleetStudy(key,{textured=true,coach=true,paired=coach,sculpt=paired}={}){
-  const car=shell(key,{bare:true,panels:true,coach});
+export function fleetStudy(key,{textured=true,coach=true,paired=coach,sculpt=paired,apron=sculpt}={}){
+  const car=shell(key,{bare:true,panels:true,coach,apron});
   for(const stage of fields)refine(car,stage[key],true);
   optics(car,sculpt);
   plates(car,coach);
@@ -32,6 +33,7 @@ export function fleetStudy(key,{textured=true,coach=true,paired=coach,sculpt=pai
   if(coach)crown(car);
   if(paired)localFit(car,control[key]);
   if(sculpt)localFit(car,detail[key]);
+  if(apron)valance(car);
   if(textured)finish(car);
   return car;
 }

@@ -8,7 +8,7 @@ export const profiles={
   t5:{waist:.585,nose:.135,rake:.558,stern:.095,lean:.141,taper:.943,grille:.396,drop:.203}
 };
 
-export function ends({coach,bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black,bright,red,canvas,lamp,orange,material,surface,rod,oval,box}){
+export function ends({apron,coach,bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black,bright,red,canvas,lamp,orange,material,surface,rod,oval,box}){
   const [g,drop]=coach?{
     fabia:[.304,.198],kodiaq:[.528,.19],sprinter:[.595,.169],t5:[.706,.146]
   }[key]:[profiles[key].grille,profiles[key].drop];
@@ -84,17 +84,19 @@ export function ends({coach,bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black
     }
   }
   const intakeY=base+(coach?(scout?.132:sprinter?.105:van?.226:.069):.061);
-  const iw=w*(scout?.83:van?.56:.424),ih=coach?(scout?.173:van?.138:.13):van?.128:.116;
-  const vent=(u,v,t)=>front((u*2-1)*iw*(1-.067*(1-v)**4),intakeY+ih*v,t);
-  surface(black,40,6,(u,v)=>vent(u,v,.006));
-  for(let j=1;j<=3;j++)line(u=>vent(u,j/4,.01),.004,steel);
-  if(coach&&scout){
-    line(u=>vent(u,.036,.021),.014,bright);
-    line(u=>vent(u,-.36,.026),.025,bright);
-    for(const s of [-1,1]){
-      const fog=(u,v,h)=>front(s*(.472+.24*u),top-.295+.042*u+.069*v,h);
-      surface(black,20,5,(u,v)=>fog(u,v,.013));
-      surface(reflector,16,4,(u,v)=>fog(.043+.903*u,.2+.568*v,.018));
+  if(!apron){
+    const iw=w*(scout?.83:van?.56:.424),ih=coach?(scout?.173:van?.138:.13):van?.128:.116;
+    const vent=(u,v,t)=>front((u*2-1)*iw*(1-.067*(1-v)**4),intakeY+ih*v,t);
+    surface(black,40,6,(u,v)=>vent(u,v,.006));
+    for(let j=1;j<=3;j++)line(u=>vent(u,j/4,.01),.004,steel);
+    if(coach&&scout){
+      line(u=>vent(u,.036,.021),.014,bright);
+      line(u=>vent(u,-.36,.026),.025,bright);
+      for(const s of [-1,1]){
+        const fog=(u,v,h)=>front(s*(.472+.24*u),top-.295+.042*u+.069*v,h);
+        surface(black,20,5,(u,v)=>fog(u,v,.013));
+        surface(reflector,16,4,(u,v)=>fog(.043+.903*u,.2+.568*v,.018));
+      }
     }
   }
   for(const s of [-1,1]){
@@ -126,11 +128,11 @@ export function ends({coach,bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black
       line(u=>light(u,.932,.038),.005,bright);
     }
     if(scout&&!coach)surface(steel,12,4,(u,v)=>light(.21+.52*u,-1.04+.59*v,.009));
-    if(!van&&!scout)surface(black,20,8,(u,v)=>{
+    if(!apron&&!van&&!scout)surface(black,20,8,(u,v)=>{
       const round=coach?.026*(2*v-1)**4:0;
       return front(s*((coach?.352:.396)+round+((coach?.299:.232)-2*round)*u),intakeY+(coach?.13:.105)*v+.017*u,.008);
     });
-    if(van)oval(...front(s*.642,intakeY+.054,.007),.018,.043,.063,reflector);
+    if(!apron&&van)oval(...front(s*.642,intakeY+.054,.007),.018,.043,.063,reflector);
     if(!bare){
       const width=scout?.401:van?.173:.239,height=scout?.129:van?.345:.283;
       const tail=(u,v,t)=>[-l-.017-t,top-height*.49+v*height+u*.027,s*(edge-width+.012+width*(u+.11*(v-.5)))];

@@ -1,0 +1,46 @@
+{
+ "fabia": {
+  "plate_pixels": 1106,
+  "plate_centre_error": 12.04,
+  "iou": 76.64,
+  "crop": [
+   4,
+   222,
+   180,
+   277
+  ]
+ },
+ "kodiaq": {
+  "plate_pixels": 390,
+  "plate_centre_error": 13.63,
+  "iou": 71.21,
+  "crop": [
+   0,
+   106,
+   155,
+   147
+  ]
+ },
+ "sprinter": {
+  "plate_pixels": 564,
+  "plate_centre_error": 6.37,
+  "iou": 74.85,
+  "crop": [
+   78,
+   247,
+   165,
+   279
+  ]
+ },
+ "t5": {
+  "plate_pixels": 688,
+  "plate_centre_error": 2.54,
+  "iou": 81.82,
+  "crop": [
+   329,
+   200,
+   458,
+   255
+  ]
+ }
+}

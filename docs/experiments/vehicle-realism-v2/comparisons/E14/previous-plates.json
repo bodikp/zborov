@@ -1,0 +1,18 @@
+{
+ "fabia": {
+  "plate_pixels": 1113,
+  "plate_centre_error": 12.29
+ },
+ "kodiaq": {
+  "plate_pixels": 400,
+  "plate_centre_error": 15.06
+ },
+ "sprinter": {
+  "plate_pixels": 576,
+  "plate_centre_error": 11.93
+ },
+ "t5": {
+  "plate_pixels": 684,
+  "plate_centre_error": 8.71
+ }
+}
