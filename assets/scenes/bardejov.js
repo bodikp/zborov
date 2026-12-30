@@ -7,8 +7,8 @@ import {streetLamp} from '../architecture/street-lamp.js';
 import {frame} from '../architecture/components.js';
 import {secondary} from '../architecture/secondary.js';
 import {segment,streetEdges,unit,perp,mix,add,sub,project,distance} from '../architecture/site-plan.js';
-import {properties,buildProperties} from '../architecture/property.js';
-import {basilica,hall,arcade,bridge} from '../architecture/bardejov.js';
+import {properties,buildProperties,surveyedResidence} from '../architecture/property.js';
+import {basilica,hall,arcade,bridge,exitRoof} from '../architecture/bardejov.js';
 import {finishLibrary} from '../materials/architecture.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
@@ -23,7 +23,7 @@ const ground=(x,y,z)=>[x,grade(x,z)+y,z];
 const widths={primary:8,secondary:7,tertiary:7,residential:5.6,service:3.7,footway:1.8,pedestrian:6};
 const plots=survey.lots.filter(l=>l.level==='L2'&&l.street==='Kpt. Nálepku');
 const fits=Object.fromEntries(plots.map(l=>{
-  const [template,eave,paint]=houses[l.no];
+  const {template,eave,paint}=houses[l.no];
   return [l.id,{template,eave,paint,source:'Regional inference · MP-167 plan'}];
 }));
 const civic={'188074579':basilica,'42146740':hall,'113553360':b=>arcade(b,level(110))};
@@ -51,11 +51,13 @@ function rowSpec(row){
   const palette=[0xe6ba7e,0xd6ccad,0xefddc7,0xe7ab8a,0xf0d295,0xc2d2c3,0xf2deba,0xd9a58d];
   return {...row,seed,base:level((z+v)/2)+.05,plinth:1.45,
     type:square?'merchant':'plain',bays:Math.max(2,Math.round(w/3.35)),
-    ground:corner?4.24:3.68+seed%5*.14,storey:3.4+seed%7*.13,pitch:29+seed%9,
-    roofLights:seed%4,roof:[0xa55436,0x963c2b,0xba6941,0xb75c36][seed%4],
+    ground:corner?4.24:3.68+seed%5*.14,storey:3.4+seed%7*.13,pitch:corner?34:29+seed%9,
+    depth:corner?22.65:row.depth,siteRoof:corner,
+    rearLine:id==='113553081'?[row.ring[2],row.ring[1]]:undefined,
+    roofLights:corner?0:seed%4,roof:corner?0xab5941:[0xa55436,0x963c2b,0xba6941,0xb75c36][seed%4],
     paint:corner?0xe5bc89:palette[seed%8],recessed:true,number:no,
     shop:square&&no!=='16'&&seed%5!==1,groundSashes:!square,
-    frieze:corner||seed%7===0,pediment:corner||seed%8===2,returnWall:corner||id==='113552842'?1:0,
+    frieze:corner||seed%7===0,pediment:!corner&&seed%8===2,returnWall:corner||id==='113552842'?1:0,
     awning:square&&seed%4===1?0x884231:undefined};
 }
 
@@ -89,6 +91,32 @@ function streets(batch){
     if(!foot)strip(points,w+1.1,.028,'gravel',0xa69e91);
     strip(points,w,(foot?.079:setts?.057:.042)+Number(id)%13*.00031,foot?'paving':setts?'court':'asphalt',
       foot?0xc4b8a7:setts?0xa99e8d:0x676666);
+  }
+  // Pale centre dashes and the east parking edge in MP-167 and
+  // BJ-FM-674877. Stop short of the roundabout and southern crossing.
+  batch.part('374850897');
+  const centre=[[13.36,350],[11.39,372.03],[7.6,428.43],[6.49,448]];
+  const east=centre.map(([x,z])=>[x+3.36,z+.23]);
+  strip(east.map(([x,z])=>[x+1,z+.07]),2.1,.049,'asphalt',0x74716e);
+  strip(east,.115,.065,'stripe',0xd4cdbb);
+  let next=0;
+  for(let i=1;i<centre.length;i++){
+    const a=centre[i-1],b=centre[i],len=hypot(...sub(b,a));
+    for(;next<len;next+=6)strip([mix(a,b,next/len),mix(a,b,(next+3)/len)],.12,.06,'stripe',0xdad4c4);
+    next-=len;
+  }
+  // MP-167 shows a second pavement along the attached frontages.
+  const eastWalk=[[25.9,361],[26.2,383],[26.1,393],[21.6,428]];
+  batch.part('Nálepku east pavement');
+  strip(eastWalk,1.96,.089,'paving',0xbdb5ab);
+  for(let i=1;i<eastWalk.length;i++)walks.push(segment(eastWalk[i-1],eastWalk[i],.98,'eastWalk'));
+  // Breaks between tree crowns on the east verge in MP-167.
+  // These are paved parking pockets, not inferred vehicle entrances.
+  batch.part('Nálepku parking');
+  for(const [x,z] of [[20,380],[18.9,399],[18.6,402],[16.7,436],[16.5,439]]){
+    const line=[[x-5,z-.34],[x+2.4,z+.16]];
+    strip(line,2.87,.063,'gravel',0xb1aba0);
+    walks.push(segment(...line,1.44,'parking'));
   }
   batch.part('square');
   flat.box('court',0xbaad98,50,.024,-4,90,.097,225);
@@ -143,20 +171,28 @@ function streets(batch){
 }
 
 function gardens(batch,detail,lanes,walks,entries){
-  const fronts=residentialFronts({batch,pavedHeight:grade,lots:survey.lots});
+  const walls=plots.flatMap(l=>l.ring.map((a,i)=>segment(a,l.ring[(i+1)%l.ring.length],.06,l.id)));
+  const pavements=walks.filter(l=>l.id==='eastWalk'||l.id==='1271163190');
+  const fronts=residentialFronts({batch,pavedHeight:grade,roads:pavements,walls,
+    lots:survey.lots.filter(l=>!fits[l.id])});
   const edge=streetEdges(lanes,[]),margins=[];
   for(const lot of survey.lots){
-    const {id,no,street,at,width,yaw}=lot;
+    const {id,street,at,width,yaw}=lot;
     if(!['Puškinova','Kpt. Nálepku'].includes(street)||at[1]<340||at[1]>489)continue;
+    if(fits[id]){
+      // A continuous paved edge on the east. On the west allow
+      // garden returns beside the path where the measured gap permits.
+      fronts.opening(lot,entries.get(id),at[0]>0);
+      continue;
+    }
     const line=lanes.filter(l=>l.id===(street==='Puškinova'?'241746959':'374850897'));
     if(!line.length)continue;
     const lane=line.reduce((a,b)=>distance(at,a.a,a.b)<distance(at,b.a,b.b)?a:b);
     let axis=unit(sub(lane.b,lane.a));
     if(perp(axis)[0]*sin(yaw)<0)axis=axis.map(n=>-n);
     const anchor=add(project(at,lane.a,lane.b),perp(axis),-(lane.r+4.8));
-    const fit=street==='Kpt. Nálepku'?houses[no]:null;
-    const w=max(8.6,fit?.[5]??min(11.7,width-.25));
-    const row=[id,...add(anchor,axis,-w/2),...add(anchor,axis,w/2),1,fit?.[3]??'steel',fit?.[4]??'hedge',1.5-w/2];
+    const w=max(8.6,min(11.7,width-.25));
+    const row=[id,...add(anchor,axis,-w/2),...add(anchor,axis,w/2),1,'steel','hedge',1.5-w/2];
     const plot=streetPlot(row,ground,()=>false,{streetEdge:edge,entrance:entries.get(id)});
     detail.add(anchor[0],grade(...anchor),anchor[1],plot.build);
     margins.push(plot);
@@ -177,28 +213,48 @@ export function compose({textured=true}={}){
   }
   for(const row of survey.fronts){
     const [x,z]=row.line[0];
-    detail.add(x,level(z),z,b=>frontageRow(b,[row],{resolve:rowSpec}));
+    detail.add(x,level(z),z,b=>frontageRow(b,[row],{resolve:rowSpec,
+      finish:row.id==='113553119'?exitRoof:undefined}));
   }
   const rows=[...properties(survey.lots,{year:2026,fits,reserved:Object.keys(civic)})];
-  const entries=buildProperties(rows,{terrain:grade,detail,
+  const entries=buildProperties(rows.filter(r=>!fits[r.lot.id]),{terrain:grade,detail,
     secondary:(b,p,l,h)=>secondary(frame(b,p),l,h)});
+  for(const row of rows.filter(r=>fits[r.lot.id])){
+    const {id,no,at:[x,z]}=row.lot;
+    detail.add(x,grade(x,z),z,b=>{
+      const entrance=surveyedResidence(b,row,houses[no],grade);
+      if(!entries.has(id))entries.set(id,entrance);
+    });
+  }
   const fronts=gardens(batch,detail,lanes,walks,entries);
   const trees=[];
-  function tree(x,z,h){
+  function tree(x,z,h,kind){
     // MP-167 shows mown turf here. Dark grass in the parapet shadow
     // produced false crown candidates in the automatic vegetation pass.
     if(x>-31&&x<5&&z>229&&z<249)return;
-    if(nearest(x,z).d<1.55)return;
+    if(nearest(x,z).d<1.55||fronts.blocked([x,z],.44))return;
+    if(z>360&&z<447&&walks.some(l=>distance([x,z],l.a,l.b)<l.r+.35))return;
     const id='bj/'+x+'/'+z;
-    trees.push(treePlacement(id,x,grade(x,z)-.025,z,h,abs(sin(x*31+z*17))*.98));
+    trees.push(treePlacement(id,x,grade(x,z)-.025,z,h,abs(sin(x*31+z*17))*.98,{kind}));
   }
-  for(const [x,z,h] of survey.trees)if(!(x>4&&x<92&&z>-110&&z<102))tree(x,z,h);
+  for(const [x,z,h] of survey.trees){
+    if(x>4&&x<92&&z>-110&&z<102)continue;
+    if(x>-2&&x<24&&z>360&&z<447)continue;
+    tree(x,z,h);
+  }
   for(const [x,z] of avenue){
     tree(x,z,5.2);
     batch.part('pit/'+x);
     frame(batch,ground).box('verge',0x75834b,x,.089,z,3.5,.032,4.1);
   }
-  for(let z=348;z<498;z+=16)for(const s of [-1,1])tree(13.6-.069*(z-348)+s*4.55,z,8.1+cos(z));
+  for(let z=348;z<498;z+=16)for(const s of [-1,1]){
+    if(z>360&&z<447)continue;
+    tree(13.6-.069*(z-348)+s*4.55,z,8.1+cos(z));
+  }
+  // MP-167 crown centres adjusted clear of paths. BJ-FM-674877
+  // shows broad crowns on both sides. Species and height are inferred.
+  for(const [x,z,h] of [[18.5,369,11],[18,388,10.5],[16,407,10],[15,418,8],[15,428,12],
+    [2.65,398,9.7],[2.2,403,11],[.78,427,10.5],[-.75,444,11]])tree(x,z,h,'lime');
   detail.seal();finish(batch,group);
   const cover=settlementCover({height:grade,trees,roads:[...lanes,...walks,...fronts.paths],lots:survey.lots});
   const groundCover={parent:group,sample(x,z){

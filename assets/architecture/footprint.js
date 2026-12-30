@@ -270,3 +270,9 @@ function inside(a,x,z){
  }
  return flag
 }
+
+// Polygon roofs also serve street assemblies that already own their wall
+// and threshold meshes. The caller supplies the same local ring and datum.
+export function surveyedRoof(face,points,{eave,rise,ridge,material,tone,wall}){
+ return roof({face},points,eave,rise,1,material,tone,wall,ridge[0]==='z',ridge,null,points)
+}

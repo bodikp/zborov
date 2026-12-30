@@ -4,6 +4,7 @@ import {Raycaster,Vector3} from 'three';
 import cameras from '../worlds/sk/bardejov/2026/cameras.json' with {type:'json'};
 import {resolveWorld} from '../tools/reconstruction.mjs';
 import {visitorPlan} from '../tools/visitor-plan.mjs';
+import {distance} from '../assets/architecture/site-plan.js';
 import {compose} from '../assets/scenes/bardejov.js';
 import {route,streetGround,grade} from '../packages/world/bardejov.js';
 import {pedestrian} from '../packages/renderer/street-ground.js';
@@ -32,6 +33,13 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     assert.ok(ground(-12,245.6)-grade(-12,245.6)>5);
     // A passing deck test previously hid walls across two arch mouths.
     model.group.updateMatrixWorld();
+    // No. 27 narrows behind the square. Its return has a roof to the
+    // west and leaves the eastern part of the courtyard open.
+    const above=(x,z)=>new Raycaster(new Vector3(x,20,z),new Vector3(0,-1,0),0,14)
+      .intersectObject(model.group)[0]?.point.y;
+    assert.ok(above(46,123)>7,'gap at the party wall between 26 and 27');
+    assert.ok(above(37.5,133)>10,'missing rear wing of No. 27');
+    assert.equal(above(43,133),undefined,'filled courtyard of No. 27');
     const eye=new Vector3(...cameras['Most-01'].pose.slice(0,3));
     assert.ok(eye.z>249&&eye.y-grade(eye.x,eye.z)>1);
     for(let i=-2;i<=2;i++){
@@ -39,6 +47,25 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       const mouth=new Vector3(-11.905+offset,-2.2,248.51-offset*.02126);
       const ray=new Raycaster(eye,mouth.clone().sub(eye).normalize(),0,eye.distanceTo(mouth)+.2);
       assert.equal(ray.intersectObject(model.group).length,0,'Blocked arch '+i);
+    }
+    const west=survey.ways.find(w=>w.id==='1271163190').points;
+    // A path clearance filter once removed the entire western canopy.
+    const verge=model.trees.filter(t=>t.z>365&&t.z<447&&t.x>-2&&t.x<24);
+    assert.ok(verge.filter(t=>t.x<5).length>=2,'west trees');
+    assert.ok(verge.filter(t=>t.x>14).length>=3,'east trees');
+    const east=[[25.9,361],[26.2,383],[26.1,393],[21.6,428]];
+    for(const {id,ring,no,at} of survey.lots.filter(l=>l.street==='Kpt. Nálepku'&&l.level==='L2')){
+      const openings=model.access.filter(e=>e.id===id);
+      assert.equal(openings.length,1,no);
+      const [{reason,door,normal,line}]=openings;
+      const {edge}=houses[no];
+      assert.ok(!reason,no+' '+reason);
+      assert.ok(distance(door,ring[edge],ring[(edge+1)%ring.length])<.01,no);
+      assert.ok(normal[0]*at[0]<0,no+' faces away from the street');
+      assert.ok(line.length>=2&&line.flat().every(Number.isFinite),no);
+      const walk=at[0]>0?east:west;
+      const radius=at[0]>0?.98:.9;
+      assert.ok(walk.slice(1).some((b,i)=>distance(line.at(-1),walk[i],b)<=radius+.01),no+' misses pavement');
     }
     assert.deepEqual(route[0],route.at(-1));
     const body=pedestrian(ground,route[0]);

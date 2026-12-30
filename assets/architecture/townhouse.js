@@ -224,7 +224,16 @@ export function upperOpening(a,i,j){
 export function buildFront(batch,spec,facade){
   const a=resolveFront(spec),{width:w,depth:d,eave:h,ground:g,trim,paint,bays:n,levels:l}=a;
   const local=wall(a.x,a.z,a.angle);
-  const point=a.base?(u,y,v)=>local(u,y+a.base,v):local;
+  const origin=a.base?(u,y,v)=>local(u,y+a.base,v):local;
+  // A tapering party wall follows its surveyed rear corners. Keep the
+  // shopfront square to the street and distribute the offset with depth.
+  const point=a.rearLine?(u,y,v)=>{
+    const [x,h,z]=origin(u,y,v);
+    if(v>=0)return [x,h,z];
+    const [[i,j],[k,l]]=a.rearLine;
+    const [p,,q]=origin(u,0,-d);
+    return [x-v/d*(i+(k-i)*u/w-p),h,z-v/d*(j+(l-j)*u/w-q)];
+  }:origin;
   const f=elevation(batch,point),{pane,box}=f;
   if(facade){
     facade(batch,f,a);
@@ -498,6 +507,8 @@ export function buildFront(batch,spec,facade){
 }
 
 function roof(f,a){
+  // A site-specific roof can accompany the shared storefront and returns.
+  if(a.siteRoof)return a;
   const {width:w,depth:d,eave:h}=a,{box}=f;
   // Party walls share a roof edge. Only end buildings turn the ridge back.
   hip(f,a.sheet?'standing':'clay',a.roof,w/2,-d/2,w+.1,d+.53,h,a.rise,a.returnWall?w*.65:w);

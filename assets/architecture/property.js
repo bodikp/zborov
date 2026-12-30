@@ -1,3 +1,6 @@
+import {frame} from './components.js';
+import {elevation} from './front.js';
+import {surveyedRoof} from './footprint.js';
 // Inference is a fallback. A dated survey may provide a template, surface
 // changes or pigment without having to take over the whole building.
 import {residentialFinish} from '../materials/residential.js';
@@ -97,4 +100,45 @@ export function buildProperties(rows,{terrain,detail,secondary,custom,decorate})
     });
   }
   return entrances;
+}
+
+// Use the surveyed street edge as the local X axis. The outward normal
+// is (-dz, dx) in east/south metres. The house and the approach planner share the emitted doorway.
+export function surveyedResidence(batch,{house,lot,eave},fit,terrain){
+  const {ring,at:[x,z]}=lot;
+  const {edge,entry,bays,ridge,rise,tone,stack}=fit;
+  const [a,b]=ring[edge],[u,v]=ring[(edge+1)%ring.length];
+  const yaw=Math.atan2(b-v,u-a),c=Math.cos(yaw),s=Math.sin(yaw);
+  const local=([i,j])=>[(i-x)*c-(j-z)*s,(i-x)*s+(j-z)*c];
+  const floor=terrain(x,z),point=lotFrame(x,z,yaw,floor);
+  const {wall}=house.parts;
+  const shell={...house,parts:{...house.parts,entry,bays}};
+  const t=frame(batch,point);
+  batch.part(lot.id);
+  batch.exposeRoof?.('standing');
+  const level=surveyedRoof((m,...args)=>t.quad(m==='wall'?wall:m==='oak'?'joinery':m,...args),
+    ring.map(local),{eave,rise,ridge,material:'standing',tone,wall:house.wallTone});
+  if(stack){
+    const [i,j]=local(stack),h=level([i,j]);
+    t.box('render',0xc1aa94,i,h+.25,j,.49,1.65,.55);
+    t.box('zinc',0x635959,i,h+1.1,j,.61,.11,.69);
+  }
+  let entrance;
+  for(const [i,[left,top]] of ring.entries()){
+    const [right,bottom]=ring[(i+1)%ring.length];
+    const length=Math.hypot(right-left,bottom-top);
+    const at=lotFrame((left+right)/2,(top+bottom)/2,Math.atan2(top-bottom,right-left),floor);
+    const grades=[terrain(left,top)-floor,terrain(right,bottom)-floor];
+    const low=Math.min(...grades)-.65;
+    const facing=i===edge,back=Math.abs((right-left)*c-(bottom-top)*s)>length*.9;
+    if(facing||(back&&length>3)){
+      const door=elevation(batch,shell,{point:at,length,eave,terrain:grades,wallBottom:low,
+        role:facing?'front':'rear',gutter:ridge[0]==='x'});
+      if(facing)entrance=door;
+    }else{
+      // Leave party walls and short returns blind.
+      frame(batch,at).pane(wall,house.wallTone,0,(low+eave-.122)/2,0,length,eave-.122-low);
+    }
+  }
+  return entrance;
 }

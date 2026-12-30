@@ -1,6 +1,6 @@
 // Individual L2 exteriors. Horizontal controls are in the town survey.
 // Vertical dimensions, openings and pigment are estimates for street review.
-import {frame,balustrade} from './components.js';
+import {frame,balustrade,dormer} from './components.js';
 import {elevation,hip,turn} from './stonework.js';
 import {sash} from './townhouse.js';
 
@@ -186,4 +186,29 @@ export function bridge(b,y){
     t.box('courses',0xbba788,0,.55,s*2.75,37.14,1.04,.5);
     t.box('ashlar',0xb5a592,0,1.11,s*2.75,37.22,.16,.62);
   }
+}
+
+// No. 27. BJ-OSM-01 way 113553119 and MP-167 sheet 3-8.
+// The high ridge is normal to the square. Its shorter offset continuation
+// follows the street wall of the rear wing. Heights and sash bays inferred.
+export function exitRoof(batch,a){
+  const {x,z,base,angle,width:w,depth:d,eave:h,roof,paint,trim}=a;
+  const t=frame(batch).at(x,base,z,-angle);
+  const slope=Math.tan(a.pitch*Math.PI/180),rise=(w/2+.22)*slope;
+  hip(t.at(w/2,0,-d/2,Math.PI/2),'clay',roof,0,0,d+.58,w+.44,h,rise,d-6.2);
+  const light=(f,width,s)=>{
+    const height=width*.74;
+    dormer(f,{w:width,h:height,run:(height+width*.36)/s,slope:s,
+      style:{color:trim},tone:roof,cover:'clay'});
+  };
+  for(const u of [3.3,7.7])light(t.at(u,h+.47,-.12),1.37,rise/3.39);
+  for(const v of [5.1,11.3,17.5])light(t.at(w-.36,h+.36,-v,Math.PI/2),1.82,slope);
+  // Local +X goes south along the exposed Rhodyho wall, +Z faces west.
+  const wing=frame(batch).at(34.53,base,131.65,-1.589);
+  wing.box('render',paint,0,h/2-.3,-3.07,14.02,h+.6,6.14);
+  for(const y of [a.ground,h-.25])wing.box('skim',trim,0,y,.07,14,.2,.24);
+  for(let i=0;i<4;i++)for(const y of [2.1,a.ground+a.storey*.48])
+    sash(face(wing),-5.03+i*3.34,y,1.14,1.86,trim,1,i+3);
+  hip(wing,'clay',roof,-1,-3.07,16.49,6.56,h,3.1,10.1);
+  light(wing.at(-3.25,h+.39,-.22),1.55,3.1/3.28);
 }
