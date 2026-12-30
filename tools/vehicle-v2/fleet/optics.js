@@ -85,12 +85,12 @@ export function optics(body){
 
 // Attach rigid plates after the shell fit. Sample the swept width so the
 // corners sit outside the metal even on a curved or asymmetric door.
-export function plates(body){
+export function plates(body,coach=false){
   body.updateMatrixWorld(true);
   const skin=body.children.filter(m=>['enamel','seals','steel'].includes(m.material.name));
   for(const m of skin)m.geometry.computeBoundingSphere();
   const hatch=skin.find(m=>m.userData.joint?.startsWith('Hatch:')).userData.joint;
-  const [nose,tail]={fabia:[.555,.796],kodiaq:[.669,.906],sprinter:[.55,.834],t5:[.623,.944]}[body.name];
+  const [nose,tail]={fabia:[coach?.533:.555,.796],kodiaq:[coach?.713:.669,.906],sprinter:[.55,.834],t5:[coach?.427:.623,.944]}[body.name];
   for(const s of [-1,1]){
     const back=s<0,y=back?tail:nose,z=back&&body.name==='sprinter'?-.426:0;
     const width=back&&body.name==='t5'?.37:.52;

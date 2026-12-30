@@ -12,6 +12,7 @@ for key in ('fabia','kodiaq','sprinter','t5'):
           environmentYaw=100,exposure=1.15,pose=[1.64*l*math.cos(math.radians(a)),
           t['H']*.52+.215*l,1.64*l*math.sin(math.radians(a)),a-90,-7.45,
           math.degrees(2*math.atan(.87/3.3)),0,0])
+    views[key+"-side"]={**views[key+"-aft"],"pose":[0,t["H"]*.56,1.64*t["L"],0,-.67,25,0,0]}
     for label,angle,elevation in [('high',65,23),('low',146,8)]:
         if key=='t5':angle=-angle
         a,e=map(math.radians,[angle,elevation])

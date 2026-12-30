@@ -22,13 +22,13 @@ python "$t/lens_fit.py" "$d" refine3 "$d/nets.js"
 python "$t/freeze.py" "$d"
 cmp "$t/fields.js" "$d/fields.js"
 cmp "$t/nets.js" "$d/nets.js"
-node "$t/raster.mjs" "$d" final --finish --export --check
+node "$t/raster.mjs" "$d" final --finish --export --check --e10
 for name in refine0 final; do
   python "$t/fit.py" "$d" "$name"
   python "$t/refine.py" "$d" "$name" diagnostic --measure
 done
 python "$t/regions.py" "$d" refine0 final > "$d/regions.json"
 python "$t/register.py" "$d" final "$d/registered"
-node "$t/raster.mjs" "$d/registered" final
+node "$t/raster.mjs" "$d/registered" final --e10
 python "$t/fit.py" "$d/registered" final
 python "$t/refine.py" "$d/registered" final diagnostic --measure

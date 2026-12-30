@@ -57,7 +57,7 @@ Small score changes can occur with rounded coordinates, raster coverage, source 
 
 ## E10 · Constrained bodies and wraparound lamps
 
-The scene example at the top now builds [E10](../../../docs/experiments/vehicle-realism-v2/comparisons/E10/README.md). To inspect the previous E09 shape use shell(key). The older run.sh still builds E09. The new factory is computationally expensive. Build it once per vehicle type and retain the model for animation.
+The scene example at the top with {coach:false} builds [E10](../../../docs/experiments/vehicle-realism-v2/comparisons/E10/README.md). To inspect the previous E09 shape use shell(key). The older run.sh still builds E09. The new factory is computationally expensive. Build it once per vehicle type and retain the model for animation.
 
 From the repo root, regenerate the intermediate fields in a fresh directory, compare them to the frozen JS and score the final geometry with both camera sets.
 
@@ -74,6 +74,23 @@ The final model reduces deformation across the cabin and roof, then enforces the
 ```sh
 bash "$t/render.sh" /tmp/vehicle-e10 "$HDRI" axes final
 # For matched colour renders, export the parked textured version into registered.
-node "$t/raster.mjs" /tmp/vehicle-e10/registered final --finish --export
+node "$t/raster.mjs" /tmp/vehicle-e10/registered final --finish --export --e10
 bash "$t/render.sh" /tmp/vehicle-e10/registered "$HDRI" colour final
+```
+
+## E11 · Local geometry
+
+The default fleetStudy now includes the [E11](../../../docs/experiments/vehicle-realism-v2/comparisons/E11/README.md) changes. To compare with E10 at the same poses, add --e10 to the raster command in a separate directory.
+
+```sh
+t=tools/vehicle-v2/fleet
+d=/tmp/geometry-e11
+mkdir -p "$d"
+cp docs/experiments/vehicle-realism-v2/comparisons/E10/poses.json "$d"
+node "$t/raster.mjs" "$d" final --finish --export --check
+python "$t/grille.py" "$d" final
+python "$t/fit.py" "$d" final
+python "$t/refine.py" "$d" final tmp --measure
+SAMPLES=4 bash "$t/render.sh" "$d" "$HDRI" axes final
+SAMPLES=4 bash "$t/render.sh" "$d" "$HDRI" colour final
 ```

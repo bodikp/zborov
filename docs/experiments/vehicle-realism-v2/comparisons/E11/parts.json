@@ -1,0 +1,41 @@
+{
+ "fabia1": {
+  "outline": 95.56,
+  "glass": 67.84,
+  "lamp": 89.09
+ },
+ "fabia2": {
+  "outline": 94.19,
+  "glass": 86.44,
+  "lamp": 79.46
+ },
+ "kodiaq1": {
+  "outline": 94.44,
+  "glass": 78.99,
+  "lamp": 80.22
+ },
+ "kodiaq2": {
+  "outline": 95.59,
+  "glass": 88.28,
+  "lamp": 83.49
+ },
+ "sprinter1": {
+  "outline": 94.76,
+  "glass": 83.62,
+  "lamp": 90.59
+ },
+ "sprinter2": {
+  "outline": 95.77,
+  "lamp": 75.94
+ },
+ "t51": {
+  "outline": 95.64,
+  "glass": 86.76,
+  "lamp": 83.4
+ },
+ "t52": {
+  "outline": 96.05,
+  "glass": 90.88,
+  "lamp": 71.57
+ }
+}

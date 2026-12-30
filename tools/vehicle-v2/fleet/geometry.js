@@ -8,8 +8,10 @@ export const profiles={
   t5:{waist:.585,nose:.135,rake:.558,stern:.095,lean:.141,taper:.943,grille:.396,drop:.203}
 };
 
-export function ends({bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black,bright,red,canvas,lamp,orange,material,surface,rod,oval,box}){
-  const {grille:g,drop}=profiles[key];
+export function ends({coach,bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black,bright,red,canvas,lamp,orange,material,surface,rod,oval,box}){
+  const [g,drop]=coach?{
+    fabia:[.304,.198],kodiaq:[.528,.19],sprinter:[.595,.169],t5:[.706,.146]
+  }[key]:[profiles[key].grille,profiles[key].drop];
   const van=key==='t5'||key==='sprinter',sprinter=key==='sprinter',scout=key==='kodiaq';
   const top=waist-.116,base=y0+.013,edge=d-.094;
   const lens=material('lamp cover',0xb9c7cf,.071,.17);
@@ -48,11 +50,14 @@ export function ends({bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black,brigh
       });
     }
   }
-  const grille=(u,v,t)=>front((2*u-1)*g*(.823+.177*v),top-.018-drop*(1-v),t);
-  surface(black,32,10,(u,v)=>grille(u,v,.007));
+  const shelf=top-(coach?({fabia:.021,kodiaq:.014,sprinter:.097,t5:.041})[key]:.018);
+  const taper=coach?(key==='t5'?.018:sprinter?.097:.18):.177;
+  const grille=(u,v,t)=>front((2*u-1)*g*(1-taper*(1-v)),shelf-drop*(1-v),t+(coach&&!van?.012*(1-(2*u-1)**2):0));
+  const surround=coach?material('radiator inset',0x08090a,.38,.18):black;
+  surface(surround,32,10,(u,v)=>grille(u,v,.007));
   for(let i=0;i<=(van?4:16);i++){
     const a=(i+.25)/(van?4.5:16.5);
-    surface(van?steel:bright,14,3,(u,v)=>van?grille(u,a+.033*v,.013):grille(a+.012*v,u,.014));
+    surface(coach?(van?bright:steel):van?steel:bright,14,3,(u,v)=>van?grille(u,a+.033*v,.013):grille(a+.012*v,u,.014));
   }
   const line=(at,r,m,n=18)=>{
     for(let j=0;j<n;j++)rod(at(j/n),at((j+1)/n),r,m,8);
@@ -61,7 +66,8 @@ export function ends({bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black,brigh
     line(u=>grille(u,k,.017),.009,bright);
     line(u=>grille(k,u,.017),.009,bright);
   }
-  const centre=top-(van?.018+drop*.48:.015),radius=van?.083:.04;
+  const centre=coach?shelf-(van?drop*.48:-.012):top-(van?.018+drop*.48:.015);
+  const radius=coach?(sprinter?.082:van?.076:.046):van?.083:.04;
   const [cx]=front(0,centre,.032);
   oval(cx,centre,0,.014,radius,radius,black);
   line(t=>[cx+.014,centre+radius*Math.sin(t*2*Math.PI),radius*Math.cos(t*2*Math.PI)],.006,bright,32);
@@ -69,10 +75,28 @@ export function ends({bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black,brigh
     const a=j*Math.PI*2/3;
     rod([cx+.016,centre,0],[cx+.016,centre+radius*Math.cos(a),radius*Math.sin(a)],.005,bright);
   }
-  const intakeY=base+.061,iw=w*(scout?.83:van?.56:.424),ih=van?.128:.116;
+  if(coach&&key==='t5'){
+    for(const s of [-1,1]){
+      const at=(z,y)=>[cx+.016,centre+y,s*z];
+      rod(at(.037,.061),at(0,.004),.005,bright,8);
+      rod(at(.062,.022),at(.031,-.051),.005,bright,8);
+      rod(at(.031,-.051),at(0,-.004),.005,bright,8);
+    }
+  }
+  const intakeY=base+(coach?(scout?.132:sprinter?.105:van?.226:.069):.061);
+  const iw=w*(scout?.83:van?.56:.424),ih=coach?(scout?.173:van?.138:.13):van?.128:.116;
   const vent=(u,v,t)=>front((u*2-1)*iw*(1-.067*(1-v)**4),intakeY+ih*v,t);
   surface(black,40,6,(u,v)=>vent(u,v,.006));
   for(let j=1;j<=3;j++)line(u=>vent(u,j/4,.01),.004,steel);
+  if(coach&&scout){
+    line(u=>vent(u,.036,.021),.014,bright);
+    line(u=>vent(u,-.36,.026),.025,bright);
+    for(const s of [-1,1]){
+      const fog=(u,v,h)=>front(s*(.472+.24*u),top-.295+.042*u+.069*v,h);
+      surface(black,20,5,(u,v)=>fog(u,v,.013));
+      surface(reflector,16,4,(u,v)=>fog(.043+.903*u,.2+.568*v,.018));
+    }
+  }
   for(const s of [-1,1]){
     const low=focus&&key==="t5"?.156:wrap?(scout?.115:van?.205:.176):(scout?.091:van?.175:.15);
     const light=(u,v,t)=>{
@@ -101,8 +125,11 @@ export function ends({bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black,brigh
       line(v=>light(.942,.29+.42*v,.041),.006,orange,5);
       line(u=>light(u,.932,.038),.005,bright);
     }
-    if(scout)surface(steel,12,4,(u,v)=>light(.21+.52*u,-1.04+.59*v,.009));
-    if(!van&&!scout)surface(black,20,4,(u,v)=>front(s*(.396+.232*u),intakeY+.105*v+.017*u,.008));
+    if(scout&&!coach)surface(steel,12,4,(u,v)=>light(.21+.52*u,-1.04+.59*v,.009));
+    if(!van&&!scout)surface(black,20,8,(u,v)=>{
+      const round=coach?.026*(2*v-1)**4:0;
+      return front(s*((coach?.352:.396)+round+((coach?.299:.232)-2*round)*u),intakeY+(coach?.13:.105)*v+.017*u,.008);
+    });
     if(van)oval(...front(s*.642,intakeY+.054,.007),.018,.043,.063,reflector);
     if(!bare){
       const width=scout?.401:van?.173:.239,height=scout?.129:van?.345:.283;

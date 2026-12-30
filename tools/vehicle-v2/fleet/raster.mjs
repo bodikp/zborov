@@ -33,7 +33,7 @@ for(const key of Object.keys(views)){
    'press-wrap':{...study,wrap:true,shape:study.sections},
    'press-roll':study
  }[trial]??{profiles:study.profiles,ends:study.ends};
- const car=trial==='final'?fleetStudy(key,{textured:false}):
+ const car=trial==='final'?fleetStudy(key,{textured:false,coach:!process.argv.includes('--e10')}):
    trial.startsWith('refine')?shell(key,{bare:process.argv.includes('--bare')}):
    vehicle(key,true,trial.startsWith('press')?{study:experiment}:{});
  for(const step of process.argv.slice(4).filter(x=>x.endsWith('.json')))refine(car,json(step)[key]);

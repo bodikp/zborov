@@ -323,3 +323,7 @@ Compared single-view and paired fits on Fabia II, Kodiaq Scout, Sprinter and T5 
 ## E10 · Correct the wrap of the lamps and constrain the body dimensions
 
 Straight rear inspections caught a failure hidden by the silhouette scores. The Fabia lamps were mostly on the side, and a flexible plate had stretched from 52 to 91 cm. Refit the rear cameras with corner and plate estimates, lofted the lamps over diagonal depth sections, rebuilt the side panels and limited the cabin deformation. Rigid plates attach after the fit. Compare the geometry in unchanged cameras before inspecting the optional pose correction. [Results and next fixes](comparisons/E10/README.md).
+
+## E11 · Local grille measurements and four wheel designs
+
+Followed the E10 review with a sloped upper Sprinter cab, wheels specific to the four front references, Kodiaq rails, revised air intakes and independent grille masks. Held the E10 registered cameras fixed. The wheel faces and T5 grille improve visually. The older Kodiaq camera still exposes an error along the roof and the Fabia central grille is displaced. [Comparisons](comparisons/E11/README.md).
