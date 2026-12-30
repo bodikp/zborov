@@ -20,7 +20,7 @@ import {settlementCover} from '../ground/settlement.js';
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {grade,level,nearest,avenue,route} from '../../packages/world/bardejov.js';
 import survey from '../../places/sk/localities/bardejov/survey.json' with {type:'json'};
-import {houses,junctionRow} from '../../places/sk/localities/bardejov/houses.js';
+import {houses,junctionRow,puskinova} from '../../places/sk/localities/bardejov/houses.js';
 
 const {min,max,abs,hypot,cos,sin,PI}=Math;
 const ground=(x,y,z)=>[x,grade(x,z)+y,z];
@@ -29,8 +29,18 @@ const widths={primary:8,secondary:7,tertiary:7,residential:5.6,service:3.7,footw
 // would put its side entrance. Use the common fitted shell and the longest
 // street-facing edge. Keep its dimensions independent of the L2 treatments.
 const attached=l=>l.street==='Kpt. Nálepku'&&l.at[0]>0&&l.at[1]>425&&l.at[1]<505;
-const plots=survey.lots.filter(l=>l.street==='Kpt. Nálepku'&&(l.level==='L2'||junctionRow[l.no]||attached(l)));
+// Detached east plots have room for the shared gate and garden assembly.
+// Keep the short west approaches and the split frontage on 6/6A separate.
+const gated=l=>l.street==='Puškinova'&&['5','7','8','9','10'].includes(l.no);
+const plots=survey.lots.filter(l=>l.street==='Puškinova'?puskinova[l.no]:
+  l.street==='Kpt. Nálepku'&&(l.level==='L2'||junctionRow[l.no]||attached(l)));
 const fits=Object.fromEntries(plots.map(l=>{
+  if(l.street==='Puškinova'){
+    const [edge,tone,ridge,rise,entry]=puskinova[l.no];
+    const narrow=l.width<9;
+    const surveyed={edge,tone,ridge,rise,entry,bays:narrow?2:l.no==='11'?4:3};
+    return [l.id,{template:narrow?'loft':'triple',eave:l.no==='11'?4.25:3.64,surveyed}];
+  }
   if(junctionRow[l.no]){
     const [edge,tone,ridge,rise]=junctionRow[l.no];
     const upper=l.levels===2,corner=l.no==='3';
@@ -162,24 +172,34 @@ function junction(batch,t,strip){
 // Stationary examples only. No assignment of a vehicle to an address.
 const nalepku=[[13.36,350],[11.39,372.03],[7.6,428.43],[3.67,499]];
 const parkingHeight=.049;
+// Separate overlapping road finishes by the same amount at placement.
+const surfaceHeight=(id,base=.042)=>base+Number(id)%13*.00031;
 function parking(town){
-  const group=town.section('Kpt. Nálepku · parking');
-  const [a,b]=nalepku.slice(1);
-  const up=new T.Vector3(0,1,-(grade(...b)-grade(...a))/(b[1]-a[1])).normalize();
-  const nose=new T.Vector3(a[0]-b[0],grade(...a)-grade(...b),a[1]-b[1]).normalize();
-  const axes=new T.Matrix4().makeBasis(nose,up,nose.clone().cross(up));
-  for(const [model,station,paint] of [['fabia',393,3],['t5',374.9,0]]){
+  // Rotate each vehicle onto the local tangent plane. The Puškinova
+  // crossfall changes with station and is significant at the kerb.
+  function place(group,model,paint,placement,x,z,dx,dz,height){
+    const gx=(grade(x+1,z)-grade(x-1,z))/2,gz=(grade(x,z+1)-grade(x,z-1))/2;
+    const up=new T.Vector3(-gx,1,-gz).normalize();
+    const nose=new T.Vector3(dx,dx*gx+dz*gz,dz).normalize();
     const car=vehicle(model,false);
-    const x=mix(a,b,(station-a[1])/(b[1]-a[1]))[0]+4.36,z=station+.30;
     car.userData.assetId='object.vehicle.'+model;
-    car.userData.placement='374850897/'+station;
-    car.position.set(x,grade(x,z)+parkingHeight,z);
-    car.setRotationFromMatrix(axes);
+    car.userData.placement=placement;
+    car.position.set(x,grade(x,z)+height,z);
+    car.setRotationFromMatrix(new T.Matrix4().makeBasis(nose,up,nose.clone().cross(up)));
     if(paint)for(const mesh of car.children){
       if(mesh.material.name==='enamel')mesh.material.color.setHex(finishes(model)[paint].hex);
     }
     group.add(car);
   }
+  const group=town.section('Kpt. Nálepku · parking');
+  const [a,b]=nalepku.slice(1);
+  for(const [model,station,paint] of [['fabia',393,3],['t5',374.9,0]]){
+    const x=mix(a,b,(station-a[1])/(b[1]-a[1]))[0]+4.36;
+    place(group,model,paint,'374850897/'+station,x,station+.30,a[0]-b[0],a[1]-b[1],parkingHeight);
+  }
+  // MP-167 3-8 shows parked cars on the west side below the bend.
+  const west=town.section('Puškinova · parking');
+  place(west,'fabia',3,'241746959/380.6',-118.1,380.6,14.77,-122.37,surfaceHeight('241746959'));
 }
 
 function verge(batch,t){
@@ -237,7 +257,7 @@ function streets(batch){
     for(let i=1;i<points.length;i++)(foot?walks:lanes).push(segment(points[i-1],points[i],w/2,id));
     if(['276195322','1268140431','1271159557','1271159558'].includes(id))continue;
     if(!foot)strip(points,w+1.1,.028,'gravel',0xa69e91);
-    strip(points,w,(foot?.079:setts?.057:.042)+Number(id)%13*.00031,foot?'paving':setts?'court':'asphalt',
+    strip(points,w,surfaceHeight(id,foot?.079:setts?.057:.042),foot?'paving':setts?'court':'asphalt',
       foot?0xc4b8a7:setts?0xa99e8d:0x676666);
   }
   // Pale centre dashes and the east parking edge in MP-167 and
@@ -288,19 +308,43 @@ function streets(batch){
     strip(line,2.87,.063,'gravel',0xb1aba0);
     walks.push(segment(...line,1.44,'parking'));
   }
+  // MP-167 3-8. Keep the shared forecourt of 1528/31 and 1528/32
+  // separate from both public footways and the road at the dogleg.
+  batch.part('Puškinova 1528 · yard');
+  const court=[[-93,335],[-95.7,351.5]];
+  strip(court,2.65,.043,'gravel',0xb7b1a5);
+  walks.push(segment(...court,1.325,'yard'));
+  const parkingRow=[[-111.5,335.2],[-94.9,340.3]];
+  strip(parkingRow,11.5,.04,'gravel',0xb7b1a5);
+  walks.push(segment(...parkingRow,5.75,'yardParking'));
+  // The western apron and the hard standing at the bend meet the road.
+  batch.part('Puškinova · aprons');
+  for(const [a,b,w] of [[[-120.75,370.8],[-122.1,381.2],3.5],
+    [[-135,364.8],[-134,360.5],7],[[-106.6,390],[-108,398],4.5]]){
+    strip([a,b],w,.036,'gravel',0xb5afa5);
+    walks.push(segment(a,b,w/2,'apron'));
+  }
   batch.part('square');
   flat.box('court',0xbaad98,50,.024,-4,90,.097,225);
   for(const side of [-1,1]){
     const row=side===1?[[82,-100],[86,14],[80,97]]:[[9,-100],[14,-43],[24,96]];
     strip(row,7.8,.084,'paving',0xc5bba8);
   }
-  strip(route.slice(38,44),8.1,.087,'court',0xb1a18a);
+  strip(route.slice(-9,-3),8.1,.087,'court',0xb1a18a);
   strip([[29.5,98],[27.4,186]],14.6,.082,'court',0xb6aa92);
   flat.box('court',0xb1a798,24,.04,198,32,.106,30);
   strip([[23,199],[19.8,214],[17,244],[6,245]],5.5,.101,'court',0xbab09f,flat);
   strip(route.slice(12,18),2.4,.094,'paving',0xbeb19e,flat);
-  strip(route.slice(19,32),1.98,.094,'paving',0xb9af9e);
-  strip(route.slice(31,39),3.3,.092,'asphalt',0x85807b);
+  // The measured pavement continues around the corner onto 1271163191.
+  // Follow the visible bend into the service lane, leaving the private
+  // parking area north of the dogleg outside the walking corridor.
+  const bend=route.findIndex(([x,z])=>x===-111.04&&z===371.5);
+  if(bend<0)throw Error('Missing Puškinova pavement endpoint');
+  strip(route.slice(19,bend+1),1.98,.094,'paving',0xb9af9e);
+  // Join the end of the pavement to the road. Use the mapped asphalt
+  // for the two mapped ways 368753500 and 276195323.
+  strip(route.slice(bend,bend+3),3.3,.092,'asphalt',0x676666);
+  strip(route.slice(-12,-8),3.3,.092,'asphalt',0x85807b);
   const apron=junction(batch,t,strip);
   batch.part('543108449');bridge(batch,level(245));
   for(const {id,points} of survey.walls){
@@ -339,13 +383,23 @@ function streets(batch){
 
 function gardens(batch,detail,lanes,walks,entries){
   const walls=plots.flatMap(l=>l.ring.map((a,i)=>segment(a,l.ring[(i+1)%l.ring.length],.06,l.id)));
-  const pavements=walks.filter(l=>l.id==='eastWalk'||l.id==='1271163190');
-  const fronts=residentialFronts({batch,pavedHeight:grade,roads:pavements,walls,
-    lots:survey.lots.filter(l=>!fits[l.id])});
+  const network={batch,pavedHeight:grade,walls,lots:survey.lots.filter(l=>!fits[l.id])};
+  const pavements=walks.filter(l=>['eastWalk','1271163190','1271163191','1271163192'].includes(l.id));
+  const fronts=residentialFronts({...network,roads:pavements});
+  const yard=residentialFronts({...network,roads:walks.filter(l=>l.id==='yard')});
   const edge=streetEdges(lanes,[]),margins=[];
   for(const lot of survey.lots){
     const {id,street,at,width,yaw}=lot;
-    if(fits[id]){
+    if(street==='Puškinova'&&fits[id]&&!gated(lot)){
+      if(lot.no==='31'||lot.no==='32'){
+        const entry=yard.opening(lot,entries.get(id),false);
+        entry.privateYard=true;
+      }else{
+        fronts.opening(lot,entries.get(id),lot.no==='11');
+      }
+      continue;
+    }
+    if(street==='Kpt. Nálepku'&&fits[id]){
       // A continuous paved edge on the east. On the west allow
       // garden returns beside the path where the measured gap permits.
       // MP-167 shows paving through the setback at 5 and 7.
@@ -368,7 +422,9 @@ function gardens(batch,detail,lanes,walks,entries){
   }
   fronts.connectPlots(margins,entries);
   fronts.assemble();
-  return fronts;
+  yard.assemble();
+  return {access:[...fronts.access,...yard.access],paths:[...fronts.paths,...yard.paths],
+    blocked:(p,r)=>fronts.blocked(p,r)||yard.blocked(p,r)};
 }
 
 export function compose({textured=true}={}){

@@ -23,7 +23,7 @@
       {"id":"crossing","en":"Jiráskova · Crossing","sk":"Jiráskova · Priechod","at":[0.94,283.63],"look":[-11,0,307]},
       {"id":"houses","en":"Kpt. Nálepku","sk":"Kpt. Nálepku","at":[7.28,369.72],"look":[19,3,407]},
       {"id":"gardens","en":"Sv. Jakuba","sk":"Sv. Jakuba","at":[-4.01,501.01],"look":[-93,4,486]},
-      {"id":"puskinova","en":"Puškinova","sk":"Puškinova","at":[-128,483],"look":[-114,2,398]},
+      {"id":"puskinova","en":"Puškinova","sk":"Puškinova","at":[-125.75,483],"look":[-114.54,-3.9,398]},
       {"id":"return","en":"Františkánov","sk":"Františkánov","at":[-66.98,105.7],"look":[28,4,98]}
     ]}],
   "defaults":{"year":2026,"button":"bardejov","landing":"egidia","fallback":true,"collision":"packages/world/bardejov.js","composition":"assets/scenes/bardejov.js#compose","visitor":"apps/visitor/bardejov.js","start":"bardejov-visit.html#egidia"}

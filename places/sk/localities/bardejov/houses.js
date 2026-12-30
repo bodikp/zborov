@@ -55,3 +55,22 @@ export const junctionRow={
   '9': [3,0xb0b7b7,joined(26,38,100,67),1.85],
   '11':[4,0xb39980,['x',0,0,50],1.95]
 };
+
+// L1 on the return. MP-167 3-8 supplies broad roof tones and orientation.
+// The short walks at 31/32 end inside the yard, not on the visitor route.
+// Edge, finish, ridge, rise, assumed entry side.
+export const puskinova={
+  '5':[5,0xa7afb5,['x',0,0,50],2.15,'left'],
+  '6A':[5,0xd5d5cc,['x',0,0,50],.22,'left'],
+  '6':[0,0xd5d5cc,['x',0,0,50],.22,'right'],
+  '7':[2,0xb8c0bf,joined(78,0,54,64),2.35,'left'],
+  '8':[3,0xb27860,['x',0,0,50],2.7,'left'],
+  '9':[3,0x867869,['x',39,36,50],2.9,'left'],
+  '10':[0,0xacb7ba,['x',0,0,50],2.05,'left'],
+  '11':[5,0x515862,['x',0,0,50],1.35,'right'],
+  '12':[0,0xafb5b6,['x',0,0,50],2.6,'centre'],
+  '13':[6,0xab9a83,['x',0,0,50],.32,'left'],
+  '14':[1,0x974c38,['z',25,23,50],2.75,'right'],
+  '31':[4,0xd5d5ce,['x',0,0,50],.24,'centre'],
+  '32':[4,0xd5d5ce,['x',0,0,50],.24,'centre']
+};
