@@ -165,6 +165,12 @@
       "limits": "Terrain only. The bridge deck, building heights and current surface changes need separate controls."
     },
     {
+      "id": "MP-183",
+      "use": "support",
+      "notes": "DMP 1.0 paired with MP-182 in the locality surface.csv. Inset footprint samples, civic roof sections, bridge and two open paving controls.",
+      "limits": "First-cycle 1 m surfaces include vegetation, roof furniture and mixed cells. No classification, precise finial height, 2026 condition or proof of access."
+    },
+    {
       "id": "MP-184",
       "use": "context",
       "notes": "First-cycle LAS tile index only. No point-derived dimensions."

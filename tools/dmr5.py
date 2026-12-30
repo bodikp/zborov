@@ -15,14 +15,14 @@ URL = 'https://opendata.skgeodesy.sk/static/LLS/DMR5/DMR5_0_sjtsk03_bpv.zip'
 INDEX = (151398764158, 30000000, 51174, 0, 156942950196 - 78153537)
 
 
-def part(cache, spec):
+def part(cache, spec, *, url=URL, total=197707257567, prefix='dmr'):
     start, size, offset, bit, origin = spec
-    path = cache / f'dmr-{start}-{size}'
+    path = cache / f'{prefix}-{start}-{size}'
     if not path.exists():
         end = start + size - 1
-        request = urllib.request.Request(URL, headers={'Range': f'bytes={start}-{end}'})
+        request = urllib.request.Request(url, headers={'Range': f'bytes={start}-{end}'})
         with urllib.request.urlopen(request, timeout=120) as reply:
-            if reply.headers.get('Content-Range') != f'bytes {start}-{end}/197707257567':
+            if reply.headers.get('Content-Range') != f'bytes {start}-{end}/{total}':
                 raise ValueError('Unexpected national archive or range')
             data = reply.read(size + 1)
             if len(data) != size:
@@ -59,15 +59,16 @@ def decode(data):
         return np.array(tile)
 
 
-def mosaic(cache, specs, rows, columns, expected):
-    index = part(cache, INDEX)
-    bands = [part(cache, spec) for spec in specs]
+def mosaic(cache, specs, rows, columns, expected, *, directory=INDEX,
+           stride=3357, offsets=156899897908, sizes=156878372824, **archive):
+    index = part(cache, directory, **archive)
+    bands = [part(cache, spec, **archive) for spec in specs]
     tiles = []
     for row in rows:
         for col in columns:
-            i = 3357*row + col
-            addr, = struct.unpack('<Q', index(156899897908 + 8*i, 8))
-            size, = struct.unpack('<I', index(156878372824 + 4*i, 4))
+            i = stride*row + col
+            addr, = struct.unpack('<Q', index(offsets + 8*i, 8))
+            size, = struct.unpack('<I', index(sizes + 4*i, 4))
             matches = {read(addr, size) for read in bands} - {None}
             if len(matches) != 1:
                 raise ValueError(f'Missing or inconsistent tile {col}, {row}')

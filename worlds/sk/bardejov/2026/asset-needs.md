@@ -47,3 +47,9 @@ The [return survey](../../../../places/sk/localities/bardejov/README.md#puškino
 ## Civic comparison follow-up
 
 The [square and oriel comparisons](review.md#civic-camera-comparisons) now use an open stair landing, glazed oriel, taller south gable, divided tower stages, stepped nave and narrower sanctuary. Reuse the existing wall, sash, arch and rail builders. Check the small spire from the east before refining the roof junction. Verify the upper chamber returns and gate depth, the stepped chapel roofs, north gable and west openings. The crest, clock and painted panels are simplified. A standing photo of the west wall and a measured section would distinguish projection errors from the estimates. Compare the square paving, shade and surrounding shop heights separately from the permanent civic outlines.
+
+## Height corrections from MP-183
+
+Use the [inset surfaces and roof strips](../../../../places/sk/localities/bardejov/README.md#surface-survey) before another camera adjustment. Keep the shared roof and house builders. Check plot grade separately from eave height and roof slope. At the custom houses prioritise 15, 17, 23 and 16A, then compare the Puškinova pair at 6 and 6A with the higher eastern group. Check the number of floors from dated elevations before adding upper openings.
+
+Resolve the near-level ridges over the nave and choir against the east and south photographs. Verify the offset of each spire separately. The upper gate tower has a smaller discrepancy of the opposite sign. Check the 2022 surface against the 2026 bridge and stair evidence before inferring any change in walking level.

@@ -22,6 +22,28 @@ test('Bardejov survey assigns every footprint once and keeps both house runs',()
   assert.deepEqual(custom.filter(r=>r.street==='Kpt. Nálepku').map(r=>r.no).sort(),Object.keys(houses).sort());
 });
 
+function surfaceSamples(){
+  const measurements=readFileSync(new URL('../places/sk/localities/bardejov/surface.csv',import.meta.url),'utf8')
+    .trim().split('\n').slice(1).map(line=>line.split(','));
+  const samples=new Map(measurements.map(([id,...row])=>[id,row.map(Number)]));
+  assert.equal(samples.size,measurements.length);
+  return samples;
+}
+
+test('Bardejov surface survey covers every lot and agrees on both paving controls',()=>{
+  const samples=surfaceSamples();
+  for(const {id,level} of [...survey.fronts,...survey.lots]){
+    assert.ok(samples.has(id),id);
+    if(level!=='L2')continue;
+    const [count,ground,top,p10,median,p95]=samples.get(id);
+    assert.ok(count>50&&ground<top&&0<p10&&p10<=median&&median<=p95,id);
+  }
+  for(const id of ['west','east']){
+    const [count,,,,median]=samples.get(id);
+    assert.ok(count>=150&&Math.abs(median)<.1,id);
+  }
+});
+
 test('Bardejov follows the measured longitudinal and cross-street rises',()=>{
   const samples=readFileSync(new URL('../places/sk/localities/bardejov/ground.csv',import.meta.url),'utf8')
     .trim().split('\n').slice(1).filter(line=>line.startsWith('walk,'));
@@ -58,6 +80,16 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       assert.ok(Math.abs(ground(x,z)-grade(x,z))<.2,'unsupported western path '+[x,z]);
     }
     model.group.updateMatrixWorld();
+    // Check identity independently of height. A 1 m peak cell can
+    // include a chimney or a tree, and cannot set the roof by itself.
+    const samples=surfaceSamples();
+    for(const {id,street,level} of [...survey.fronts,...survey.lots]){
+      if(level!=='L2'&&street!=='Puškinova'&&!['113553265','113552842','1234309544'].includes(id))continue;
+      const [,,,,,,x,z]=samples.get(id);
+      const hit=new Raycaster(new Vector3(x,100,z),new Vector3(0,-1,0)).intersectObject(model.group)[0];
+      assert.ok(hit,id);
+      assert.equal(partAt(hit),id,'surface peak over '+id);
+    }
     // No. 27 narrows behind the square. Its return has a roof to the
     // west and leaves the eastern part of the courtyard open.
     const above=(x,z)=>new Raycaster(new Vector3(x,20,z),new Vector3(0,-1,0),0,14)

@@ -154,3 +154,22 @@ The largest stair-view error is the small spire, projected 40.43 px left and 54.
 Additional Lab views at 480 × 300 and 60° use local metre coordinates (eye → aim). From (70, −4.8, −28) → (57, −2, −25) the intermediate landing is open below the glazed chamber. From (33, −4.92, −29) → (55, −1, −26) the west windows repeat too uniformly. Looking south from (36.6, −7.3, −95.79) → (50, −3, −42), the hall stands clear between the two rows but the square looks sparse. From (63, −6.72, −79) → (22, 2, −115) the choir and nave rooflines separate, while the chapel front still needs more depth.
 
 Northbound in Nalepku-01 the distant ridge no longer dominates the skyline. The model trees leave more of the church exposed than the photograph does. Looking back south from (3, 6.98, 428) → (1, 8.7, 470), the relief stays low beyond the avenue and the abrupt end of the built frontage is still visible. This reverse view checks continuity only.
+
+## First paired height check
+
+Builder check on 93d32e7. The [MP-182 and MP-183 cut](../../../../places/sk/localities/bardejov/README.md#surface-survey) was not used to fit the previous roofs. Keep the reserved street photographs separate. From each [sample](../../../../places/sk/localities/bardejov/surface.csv) peak x,z cast a vertical ray down from y = 100 m in the untextured assembly. Compare the first hit plus 287.75 m against surface_max_bpv. The [placement test](../../../../tests/bardejov.test.js) checks the hit identity. These residuals combine position, underlying grade, shape, cell size and any existing roof furniture. They are not amounts to add to a model.
+
+| Sample | Model minus raster at the peak cell |
+| --- | --- |
+| Rhodyho 1 and square 27 | −4.0, −4.6 m |
+| Powder tower, stair enclosure and terrace house | +1.2, −0.1, −1.1 m |
+| Kpt. Nálepku 13, 15, 17, 19, 21, 23 | −3.8, −6.3, −6.3, −4.3, −3.7, −6.0 m |
+| Kpt. Nálepku 14, 16A, 16, 18, 20, 22, 24 | −3.5, −5.1, −2.3, −2.8, −1.7, −3.2, −3.7 m |
+| Puškinova 6, 6A and 5 | −7.8, −7.9, −8.8 m |
+| Hall, nave and choir | −3.3, −4.6, −10.2 m |
+
+The 17 L2 rays, three gate-area buildings and 13 return houses hit their own IDs. The next correction needs broader profiles. In particular, the nave and choir are modeled with a 5.6 m ridge step, while 28 and 16 central cells give median heights above local terrain within 0.05 m of each other. The spire cells miss both modeled tips. At the main tower the ray gives −13.4 m even though the modeled tip itself reaches 346.61 m Bpv, only about a metre below the raster maximum. Its plan position is about 2.2 m away. Check those axes before raising the spires. The grade controls on paving give +0.4 m west and +0.1 m east at the maximum surface cells.
+
+### Rhodyho in the visitor
+
+In the local visitor at #rhodyho (Slovak, Chromium SwiftShader, 560 × 350, map hidden at this height), turn down the lane and use Shift + W. The steps emerge behind the piers and the lamp stands clear of the line of travel. A thin broken horizontal line cuts across the right-hand wall and columns near eye level. Check the same geometry on another GPU. With O to reverse and W back into the square the tower returns left of the hall, partly screened by a tree. The two sides of the square are too evenly spaced and the trees sit in conspicuous rectangular cutouts. Controls obscure much of the upper view in short landscape mode. Software rendering here took seconds per frame. This short control check cannot establish walking-speed appearance or the full two-way route.
