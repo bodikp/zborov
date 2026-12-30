@@ -1,0 +1,4 @@
+sprinter 2 hinge axes, lowest moving point (m) 0.536
+fabia 1 hinge axes, lowest moving point (m) 0.480
+kodiaq 1 hinge axes, lowest moving point (m) 0.640
+t5 1 hinge axes, lowest moving point (m) 0.633

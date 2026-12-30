@@ -347,3 +347,15 @@ Split the body at the arch tangents and added rolled returns, splash shields and
 ## E16 · Tyre sections and wheel fitment
 
 Corrected hub depths and tyre widths across four vehicles. Mean hub error fell from 5.56 to 4.21 px. Arch colour error rose slightly and the Kodiaq has little spare clearance at full lock. [Comparisons and sources](comparisons/E16/README.md).
+
+## E17 · Kodiaq hatch and stationary bumper
+
+Fixed the hidden rear badge, split the bumper from the moving hatch and added reflectors and guard geometry. Discarded a cabin and nose change that failed the oblique photos. [Studio checks and measured tradeoffs](comparisons/E17/README.md).
+
+## E18 · Rear access
+
+Separated the remaining bumpers and split the Sprinter cargo doors around independent vertical hinges. [Open and parked comparisons](comparisons/E18/README.md).
+
+## E19 · Cargo panels and door rails
+
+Pressed the Sprinter cargo panels and fitted rigid van guide rails after deformation. Two-camera T5 endpoint error on the export fell from 13.00 to 2.91 px across the two straight-rail trials. [Results and remaining mismatches](comparisons/E19/README.md).

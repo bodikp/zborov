@@ -60,7 +60,7 @@ node "$t/hubs.mjs" "$d" --e15 > "$d/hubs.json"
 d="$root/fitment"
 mkdir -p "$d"
 cp "$root/arches/poses.json" "$d"
-node "$t/raster.mjs" "$d" final --check --finish --export
+node "$t/raster.mjs" "$d" final --e16 --check --finish --export
 python "$t/fit.py" "$d" final
 python "$t/refine.py" "$d" final tmp --measure
 python "$t/grille.py" "$d" final

@@ -1,0 +1,38 @@
+{
+    "kodiaq1": {
+        "frame": "asset",
+        "status": "fitted",
+        "width": 600,
+        "height": 510,
+        "pose": [
+            12,
+            0.9,
+            0,
+            -90,
+            -0.533243513921355,
+            9.78640014303375,
+            0,
+            0
+        ],
+        "exposure": 1.15,
+        "environmentYaw": 100
+    },
+    "kodiaq2": {
+        "frame": "asset",
+        "status": "fitted",
+        "width": 600,
+        "height": 510,
+        "pose": [
+            -15,
+            0.9,
+            0,
+            90,
+            -0.3569035887722147,
+            7.634916220626353,
+            0,
+            0
+        ],
+        "exposure": 1.15,
+        "environmentYaw": 100
+    }
+}

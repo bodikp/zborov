@@ -1,0 +1,8 @@
+kodiaq2 [np.float64(95.52), 5.0]
+kodiaq2 36590 57.49 56.0
+kodiaq2-front-wheel 1365 37.07 37.07
+kodiaq2-front-arch 796 29.19 29.2
+kodiaq2-rear-wheel 2640 33.54 33.55
+kodiaq2-rear-arch 1905 35.51 35.63
+kodiaq2-lamp 819 58.44 57.3
+kodiaq2-glass 2597 67.56 66.54

@@ -20,6 +20,23 @@ for(const key of Object.keys(offsets)){
     const rear=m.userData.joint?.startsWith('Hatch:');
     assert.ok(Math.abs(width-(rear&&key==='t5'?.37:.52))<.0001);
   }
+  if(key==='kodiaq'){
+    const hatch=car.children.filter(o=>o.userData.joint?.startsWith('Hatch:'));
+    const reflector=car.children.find(o=>o.material.name==='rear reflector');
+    assert.ok(reflector&&!reflector.userData.joint,'Reflectors stay on the fixed bumper');
+    const badge=hatch.find(o=>o.material.name==='chrome');
+    const frame=hatch.find(o=>o.material.name==='frame');
+    assert.ok(badge.geometry.boundingBox.min.y>frame.geometry.boundingBox.max.y,'Hatch badge clears frame');
+    assert.ok(hatch.every(o=>o.geometry.boundingBox.min.y>.60),'Bumper must stay off hatch');
+  }
+  if(key==='t5'||key==='sprinter'){
+    const guides=car.children.filter(o=>o.material.name==='guide channel');
+    assert.equal(guides.length,2);
+    for(const m of guides){
+      const size=m.geometry.boundingBox.getSize(new Vector3());
+      assert.ok(size.x>1&&size.y<.017&&!m.userData.joint);
+    }
+  }
   const body=fleetStudy(key,{textured:false});
   assert.equal(body.children.length,car.children.length);
   for(const [i,m] of car.children.entries()){

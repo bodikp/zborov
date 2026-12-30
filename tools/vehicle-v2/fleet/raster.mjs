@@ -40,8 +40,11 @@ for(const key of Object.keys(views)){
  const sculpt=paired&&!process.argv.includes("--e12");
  const apron=sculpt&&!process.argv.includes("--e13");
  const rolled=apron&&!process.argv.includes("--e14");
+ const fitment=rolled&&!process.argv.includes("--e15");
+ const hatch=fitment&&!process.argv.includes("--e16");
+ const rear=hatch&&!process.argv.includes("--e17");
  const car=process.env.PARKED?parked(process.env.PARKED,key):
-   trial==="final"?fleetStudy(key,{textured:false,coach:!e10,paired,sculpt,apron,rolled,fitment:rolled&&!process.argv.includes("--e15")}):
+   trial==="final"?fleetStudy(key,{textured:false,coach:!e10,paired,sculpt,apron,rolled,fitment,hatch,rear,pressed:rear&&!process.argv.includes("--e18")}):
    trial.startsWith('refine')?shell(key,{bare:process.argv.includes('--bare')}):
    vehicle(key,true,trial.startsWith('press')?{study:experiment}:{});
  for(const step of process.argv.slice(4).filter(x=>x.endsWith('.json')))refine(car,json(step)[key]);
