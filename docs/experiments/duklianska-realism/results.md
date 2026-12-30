@@ -94,4 +94,8 @@ Each run started a fresh browser process and used local assets. At 1280 × 720 t
 
 The counter covers the street allocator, reservations, textures and detail buffers. It excludes process memory and the experiment's separate patch meshes. These runs establish neither memory savings nor a reliable time penalty on a GPU. Load times include local initialization and shader compilation. A physical desktop and tablet were unavailable. The proposed [33.3 ms tablet p95](../../../scenes/locations/zborov/duklianska-26-30/2026/README.md) remains untested.
 
+## E06 · Cinematic stills
+
+The [Blender study](cinema.md) reuses D's transferred street for a higher-sample repeat of F and three directed views. It follows the blind comparison. These plates have no effect on the earlier ranking.
+
 [Decision and what would change it](decisions.md)

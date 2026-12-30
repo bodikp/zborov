@@ -46,3 +46,9 @@ The [adapter](../../../packages/renderer/cycles-scene.js) transfers live geometr
 **Follow-up.** The same judge then saw three anonymised pairs labelled M (A) and V (L). This was a returning reviewer who had already identified the road problem. The change and measurements were withheld. V won all three, especially the oblique, with softer dash ends and a remaining corrugated kerb. No meaningful improvement at the entrances was attributed to L.
 
 The interrupted first 1280 × 720 benchmark stopped after 15 measured A samples. It was discarded. Both complete runs used fresh browser processes. Main advanced to `e9123eaf` with vehicle work and related research. No street or renderer sources changed in that merge.
+
+## E06 · Photographic stills
+
+**30 December 2026.** I reused the D export from the `44d95344` street study recorded in `641d5bf6`. It includes the trial verge crossings and full foliage. The [four Cycles shots](cinema.md) retain those meshes and materials. Only daylight shares the browser's projection. The three directed views test the effect of camera position, optics and light.
+
+The returning reviewer examined all four, preferring **Along the street** for its roof silhouette, recessed windows and tree shadow. At the gate, the foreground pier and rail obscure the entrance. Angular grass and the open edge beneath the paving stand out at full size. This follow-up was a visual critique, separate from the blind ranking. The [landing check](measure.mjs) confirmed a 36 mm gap in the model inside the gate. The actual path still needs site evidence.

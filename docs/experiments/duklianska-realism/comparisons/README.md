@@ -1,5 +1,7 @@
 # Comparison boards
 
+[E06 · Four full-resolution Blender stills and the matched WebGL view](../cinema.md)
+
 ## E00 · Archived Duklianska study
 
 | Three.js | Blender Cycles |

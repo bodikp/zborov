@@ -1,10 +1,12 @@
 # Duklianska street realism
 
-**Zborov · 2026 · E00–E05**
+**Zborov · 2026 · E00–E06**
 
 Which changes make someone walking past No. 28 believe the street is real?
 
-[Results](results.md) · [Comparison boards](comparisons/README.md) · [Decisions](decisions.md) · [Original plan](plan.md) · [Run log](log.md) · [Reproduce](tooling.md)
+[Cycles stills](cinema.md) · [Results](results.md) · [Comparison boards](comparisons/README.md) · [Decisions](decisions.md) · [Original plan](plan.md) · [Run log](log.md) · [Reproduce](tooling.md)
+
+**How far can the same assets go in Blender?** [E06](cinema.md) keeps the exported materials and geometry fixed for four high-resolution stills. The daylight shot shares the browser's camera. Three directed shots explore the same frontage with different lenses and low sunlight.
 
 **The clearest improvement was in the road paint.** Repeated teeth along the white lines survived full foliage and Cycles. Reading the same road data differently in WebGL reduced [measured edge wobble](results.md#road-paint) from 0.73 to 0.11 pixels on the software renderer. The returning reviewer preferred the change in both views and both lighting conditions.
 

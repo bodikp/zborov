@@ -40,3 +40,19 @@ for(const name of ['drive28','walk28','drive29','walk29']){
  console.log(name,{oldLipMM:mean(oldRoad.map(relief)),newLipMM:mean(road.map(relief)),
    roadWidth:span(road),gateWidth:span(throat),maxEndErrorMM:gap*1000,penetration,top})
 }
+
+// E06. The slit visible through the railings is on the original garden
+// path, beyond the gate. Sample only the stretch near the stair landing.
+const inside=accessRecords((_,s)=>s===(gates.walk28[0]+gates.walk28[1])/2,true)[0]
+const gaps=[]
+let sides=0
+for(const i of inside.quads){
+  const quad=Array.from({length:4},(_,j)=>read(inside.geometry.attributes.position,i+j))
+  if(!quad.every(([x,,z])=>x<1014&&z< -1597))continue
+  gaps.push(...quad.map(relief))
+  if(quad.some(([x,y,z])=>quad.some(([u,v,w])=>
+    Math.hypot(x-u,z-w)<.0001&&Math.abs(y-v)>.001)))sides++
+}
+assert(gaps.length,'No paving faces in the landing sample')
+console.log('Garden path near No. 28 steps',{quads:gaps.length/4,sides,
+  minMM:Math.min(...gaps),maxMM:Math.max(...gaps)})
