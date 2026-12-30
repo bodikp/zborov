@@ -156,6 +156,12 @@
       "notes": "Frame 18_2453 covers the envelope on 12 August 2025. Shared flight evidence."
     },
     {
+      "id": "MP-182",
+      "use": "support",
+      "notes": "First-cycle DMR 5.0. Route stations and a cross-section at the gate in the locality ground.csv.",
+      "limits": "Terrain only. The bridge deck, building heights and current surface changes need separate controls."
+    },
+    {
       "id": "MP-184",
       "use": "context",
       "notes": "First-cycle LAS tile index only. No point-derived dimensions."
