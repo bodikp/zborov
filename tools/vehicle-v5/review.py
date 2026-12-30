@@ -130,7 +130,9 @@ def run(name, folder):
         scores.append(err.round(2).tolist())
         print(i + 1, round(err.mean(), 2), err.round(1))
         actual = P.copy()
-        if name == "fabia" and i in (1, 5) and (folder / "dealer.json").exists():
+        if (name == "fabia" and i in (1, 5) and (folder / "dealer.json").exists()) or (
+            name == "golf" and row["s"] < 0
+        ):
             actual[:, 1] *= -1
         buf = render(actual, row["h"], geo)
         im = shade(buf, "parts")

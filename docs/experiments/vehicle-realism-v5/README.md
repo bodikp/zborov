@@ -258,3 +258,33 @@ Both cars now measure under 5 px on all 22 sampled **fitted** component boxes at
 [Octavia comparisons](transfer/octavia-progress.jpg) · [Edges](transfer/octavia-edges.png) · [Clay](transfer/octavia-clay.jpg) · [Stripes](transfer/octavia-stripe.jpg) · [Mounts](transfer/octavia-finish.mounts.json) · [Closed](transfer/octavia-finish.interfaces.json) · [Combined](transfer/octavia-finish.combined.json)
 
 All three shared cage tests reported zero nonadjacent crossings. Both revised cars ran the course, stayed within 0.5% on all measured dimensions and showed no moving contacts at five independent and 22 simultaneous samples. Minimum sampled steering gaps were 16.46 and 43.68 mm respectively. Closed interfaces remain under review, including the Golf door and wheel wells, and the Octavia grille vanes and shield lip. No continuous clearance or visual acceptance claim.
+
+## Checkpoint 11 · Are these landmarks compatible across cameras?
+
+**Six of eleven standard photo pairs cannot satisfy both mean targets with the current camera matrices and clicked correspondences.** This result assumes the same physical point in both images, including symmetry where reflected. A view-dependent contour, different variant, inaccurate click, camera or lens model can break that assumption. It does not identify which explanation applies. No change to camera parameters, labels, point scores or thresholds. The dealer and winter experiments use different registers and are excluded here.
+
+| Car and fitted → check views | Check mean lower bound if fitted mean ≤ 3 px | Largest lower bound on the worse of two clicks |
+|---|---:|---|
+| Fabia 1 → 3 | 0.13 | grille 3 · 4.61 |
+| Fabia 2 → 4 | 2.44 | rear handle · 6.25 |
+| Fabia 1 → 5 | 1.12 | plate 4 · 5.00 |
+| Fabia 2 → 6 | **9.39** | lamp 4 · 12.93 |
+| Golf 2 → 3 | **7.55** | outer upper lamp · 10.87 |
+| Octavia 1 → 3 | **8.46** | inner lower lamp · 7.78 |
+| Octavia 2 → 4 | **5.54** | front handle · 23.98 |
+| Octavia 1 → 5 | 4.82 | plate centre · 6.36 |
+| Kodiaq 1 → 3 | **15.30** | plate centre · 16.64 |
+| Kodiaq 2 → 4 | **7.89** | inner upper lamp · 7.56 |
+| Kodiaq 1 → 5 | 1.72 | plate centre · 4.74 |
+
+[All points](registration/pair-bounds.json) · [Derivation and code](../../../tools/vehicle-v5/pair_bounds.py). For clicks x and y, epipolar geometry requires a shared point to satisfy yᵀFx = 0 after correction. With displacement lengths a and b, the original absolute residual r is at most Aa + Bb + Qab, with A and B the norms of the first two components of Fᵀy and Fx and Q the spectral norm of the leading 2×2 block. Setting both errors to their maximum gives the individual bound. For the mean, lower-bound b by the positive part of the tangent at zero of (r − Aa)/(B + Qa). Minimise the sum by spending the entire fitted budget on the steepest segments first. Even the two five-point Scout checks receive the full seven-point fitted budget. These bounds relax physical constraints. A small bound cannot establish feasibility. Regression tests use known 3D points, noisy clicks in 200 synthetic perspective pairs and an exact rectified example.
+
+**Next evidence work.** Revisit the Fabia grey rear lamp corner and the red Octavia handle identities before editing the shapes. Check the Golf rear camera with additional independent registration features. Preserve the historical scores. Prefer the same-shoot Scout trial for further geometry work and reserve fresh angles for validation. Never use the bound as the model's score.
+
+### Golf rear and plate mounting
+
+Cut the right quarter into a separate flush fuel lid and seal. Shaped the bumper into a continuous recessed plate bed. Replaced the parked wiper rod with a surface-following arm, link and blade using the Scout generator. The two rear renders now show the observed right side. The previous images showed the mirrored flank. Symmetric scoring coordinates remain unchanged. The lid is stationary. Front and rear mounting beds meet their plinths. The old grouped report obscured which end was intersecting. The [separated baseline](registration/previous-plates.json) puts all 56 display-to-body pairs at the front and no rear mount-to-body contact. [Revised counts](registration/golf-finish.plates.json) show zero display-to-body pairs and contact at both mounts. Contact counts alone cannot distinguish flush seams from penetration.
+
+[Before and after](registration/golf-progress.jpg) · [Edges](registration/golf-edges.png) · [Clay](registration/golf-clay.jpg) · [Reflections](registration/golf-stripe.jpg) · [Interfaces](registration/golf-finish.interfaces.json) · [Combined motion](registration/golf-finish.combined.json)
+
+The Golf still scores 1.62 and 1.39 px fitted and **14.16 px withheld**. The course ran and sampled motion was clear with a minimum steering gap of 16.46 mm. Dimensions remain within 0.5%. Twelve views show an abrupt rear shoulder below the lamp, a stiff spoiler tip and a thin lower valance with exposed underside. Lamp internals and door handles are simplified. No overall acceptance.

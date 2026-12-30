@@ -278,3 +278,131 @@ def hinge_slots(skin):
         _, right = split(strip, lambda x, y, z: 0.167 - s * y)
         roof = left + right
     return keep + roof
+
+
+def pressing(skin, part):
+    """Form the bumper around the display and split a right-hand fuel door."""
+    from contours import split
+    from math import sqrt
+
+    # Seat front plinth on a flat landing, easing into the original nose.
+    def landing(q):
+        x, y, z = q[:3]
+        if x < 1.93:
+            return q
+        w = (
+            smooth((0.295 - abs(y)) / 0.077)
+            * smooth((z - 0.391) / 0.052)
+            * smooth((0.591 - z) / 0.014)
+        )
+        if not w:
+            return q
+        return (
+            x + w * (2.0755 - x),
+            y,
+            z,
+            *[(1 - w) * a + w * b for a, b in zip(q[3:], (1, 0, 0))],
+        )
+
+    skin = [[landing(q) for q in f] for f in skin]
+    # Split in the quarter panel, leaving the adjacent lens and arch unaltered.
+    port, skin = split(
+        skin, lambda x, y, z: min(-y - 0.64, 0.083 - hypot((x + 1.637) * 0.907, z - 0.942))
+    )
+    lid, seam = split(port, lambda x, y, z: 0.0795 - hypot((x + 1.637) * 0.907, z - 0.942))
+    if not lid:
+        raise ValueError("Missing fuel door")
+    part("Fuel door", lid, "enamel")
+    part("Fuel seal", seam, "seals")
+    # Only the rear face. Resample the local triangles before shaping the
+    # continuous pressing so that each rolled edge has its own support rows.
+    zone, fixed = split(skin, lambda x, y, z: min(-x - 1.925, 0.53 - abs(y), z - 0.357, 0.661 - z))
+
+    def refine(faces, axis, levels):
+        pieces = []
+        for value in levels:
+            faces, lower = split(faces, lambda *p: p[axis] - value)
+            pieces.extend(lower)
+        return pieces + faces
+
+    stops = [
+        0.213,
+        0.243,
+        0.26,
+        0.272,
+        0.283,
+        0.294,
+        0.303,
+        0.311,
+        0.318,
+        0.325,
+        0.332,
+        0.342,
+        0.354,
+        0.375,
+        0.405,
+        0.447,
+    ]
+    zone = refine(zone, 1, [-a for a in reversed(stops)] + stops)
+    zone = refine(
+        zone,
+        2,
+        [
+            0.376,
+            0.39,
+            0.398,
+            0.404,
+            0.410,
+            0.416,
+            0.422,
+            0.428,
+            0.434,
+            0.44,
+            0.45,
+            0.461,
+            0.49,
+            0.52,
+            0.55,
+            0.568,
+            0.58,
+            0.586,
+            0.592,
+            0.598,
+            0.604,
+            0.61,
+            0.616,
+            0.627,
+            0.639,
+            0.65,
+        ],
+    )
+
+    def shape(y, z):
+        # Radius at the top is wider than the bottom. Blend into a flat
+        # mounting bed just behind the plinth. No offset overlay.
+        dy = abs(y) - (0.286 + 0.095 * (z - 0.51))
+        dz = abs(z - 0.509) - 0.069
+        edge = hypot(max(0, dy), max(0, dz)) + min(0, max(dy, dz)) - 0.03
+        depth = 0.046 * smooth((0.005 - edge) / 0.029)
+        outside = -2.097 + 0.047 * (y / 0.60) ** 2 + 0.013 * ((z - 0.518) / 0.131) ** 2
+        return outside + (-2.0515 - outside) * depth / 0.046
+
+    def deform(q):
+        x, y, z = q[:3]
+        w = (
+            smooth((0.523 - abs(y)) / 0.127)
+            * smooth((z - 0.358) / 0.042)
+            * smooth((0.66 - z) / 0.043)
+        )
+        if not w:
+            return q
+        eps = 0.0001
+        dx = shape(y, z) - x
+        dy = (shape(y + eps, z) - shape(y - eps, z)) / (2 * eps)
+        dz = (shape(y, z + eps) - shape(y, z - eps)) / (2 * eps)
+        norm = sqrt(1 + dy**2 + dz**2)
+        n = [(1 - w) * a + w * b / norm for a, b in zip(q[3:], (-1, dy, dz))]
+        return (x + w * dx, y, z, *n)
+
+    part("Plate recess", [[deform(q) for q in face] for face in zone], "enamel")
+    return fixed

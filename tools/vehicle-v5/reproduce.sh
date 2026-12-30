@@ -16,6 +16,7 @@ fi
 cp "$d/v4/revision.npz" "$d/initial.npz"
 cp "$d/v4/controls.npy" "$d/fabia/"
 python "$t/fit.py" "$d"
+python "$t/pair_bounds.py" "$d"
 run_blender "$t/test.py" "$d"
 run_blender "$t/fabia.py" "$d/fabia"
 run_blender tools/vehicle-v4/extract.py review "$d/fabia"

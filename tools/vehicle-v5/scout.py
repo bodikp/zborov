@@ -415,12 +415,12 @@ def mirror(c, s, joint, winter=False):
     patch("Mirror repeater", "chrome", 36, 4, repeater, joint)
 
 
-def parked(tree, hatch):
+def parked(tree, hatch, height=1.218, direction=1):
     from trim import oval, tube
     from mathutils import Vector
 
     def at(y, z, r):
-        p, n, *_ = tree.ray_cast(Vector((-3, y, z)), Vector((1, 0, 0)))
+        p, n, *_ = tree.ray_cast(Vector((-3, direction * y, z + height - 1.218)), Vector((1, 0, 0)))
         return p + n * r
 
     def arm(u, v):

@@ -38,6 +38,31 @@ def audit(path):
             fs = get(p["indices"]).reshape(-1, 3)
             parts[key].append((node["name"].split(".")[0], vs, fs))
 
+    if "--plates" in sys.argv:
+        # Distinguish front and rear instances despite shared base names.
+        lookup = {}
+        for group in parts.values():
+            for name, vs, fs in group:
+                if name in ("Plinth", "Display plate", "Fixed panels", "Plate recess"):
+                    if name in ("Plinth", "Display plate"):
+                        name = ("front " if vs[:, 0].mean() > 0 else "rear ") + name
+                    assert name not in lookup
+                    lookup[name] = BVHTree.FromPolygons(vs.tolist(), fs.tolist(), all_triangles=True)
+        report = {}
+        for end in ("front ", "rear "):
+            display = lookup[end + "Display plate"]
+            mount = lookup[end + "Plinth"]
+            shell = [lookup[n] for n in ("Fixed panels", "Plate recess") if n in lookup]
+            assert shell
+            report[end.strip()] = {
+                "plate_body": sum(len(display.overlap(s)) for s in shell),
+                "mount_body": sum(len(mount.overlap(s)) for s in shell),
+                "plate_mount": len(display.overlap(mount)),
+            }
+        path.with_suffix(".plates.json").write_text(json.dumps(report, indent=2) + "\n")
+        print(path.parent, report)
+        return
+
     if "--mounts" in sys.argv:
         # Verify both attachments on each moving leaf, independently of the
         # grouped intersection counts in the closed position.
@@ -141,5 +166,5 @@ def audit(path):
 
 
 for p in sys.argv[sys.argv.index("--") + 1 :]:
-    if p not in ("--combined", "--mounts"):
+    if p not in ("--combined", "--mounts", "--plates"):
         audit(Path(p))

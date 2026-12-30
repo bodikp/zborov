@@ -1,0 +1,12 @@
+{
+  "front": {
+    "plate_body": 0,
+    "mount_body": 130,
+    "plate_mount": 16
+  },
+  "rear": {
+    "plate_body": 0,
+    "mount_body": 16,
+    "plate_mount": 16
+  }
+}

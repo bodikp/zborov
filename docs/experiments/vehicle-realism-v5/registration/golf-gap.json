@@ -1,0 +1,44 @@
+{
+ "golf": [
+  {
+   "x": 1.2294999999999998,
+   "z": 0.77,
+   "lock": 30,
+   "at": -30,
+   "part": "seals",
+   "courseLimit": 18,
+   "courseGapMm": 45.03,
+   "radialGapMm": 16.46
+  },
+  {
+   "x": 1.2294999999999998,
+   "z": -0.77,
+   "lock": 30,
+   "at": -30,
+   "part": "seals",
+   "courseLimit": 18,
+   "courseGapMm": 45.03,
+   "radialGapMm": 16.46
+  },
+  {
+   "x": -1.3485,
+   "z": 0.757,
+   "lock": 0,
+   "at": 0,
+   "part": "seals",
+   "courseLimit": 0,
+   "courseGapMm": 58,
+   "radialGapMm": 58
+  },
+  {
+   "x": -1.3485,
+   "z": -0.757,
+   "lock": 0,
+   "at": 0,
+   "part": "seals",
+   "courseLimit": 0,
+   "courseGapMm": 58,
+   "radialGapMm": 58
+  }
+ ]
+}

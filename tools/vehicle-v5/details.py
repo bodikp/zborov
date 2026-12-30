@@ -190,8 +190,8 @@ def faces(c, view, tree, hatch, hood):
     box(
         "Plinth",
         "seals",
-        (p.x - 0.01 * k, 0, h),
-        (0.023, 0.399 if golf else 0.544, 0.115 if golf else 0.133),
+        (p.x - (0.012 if golf else 0.01) * k, 0, h),
+        (0.018 if golf else 0.023, 0.399 if golf else 0.544, 0.115 if golf else 0.133),
         0.007,
         joint,
     )

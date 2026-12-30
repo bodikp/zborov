@@ -333,6 +333,7 @@ def build(name, folder, winter=False):
         skin = duct(skin, upper_cut, 0.047, "Grille")
     if golf:
         skin = mk6.duct(skin)
+        skin = mk6.pressing(skin, part)
     part("Fixed panels", skin, "enamel")
     from details import faces
 
@@ -415,11 +416,9 @@ def build(name, folder, winter=False):
             visor(tree, hatch, scout=True, winter=winter)
             parked(tree, hatch)
         if golf:
-            arm = tree.ray_cast(Vector((-3, 0, ez + 0.053)), Vector((1, 0, 0)))[0]
-            if arm:
-                arm.x -= 0.023
-                oval("Rear spindle", "seals", arm, (0.033, 0.021, 0.021), hatch)
-                tube("Rear wiper", "seals", arm, arm + Vector((0.014, 0.415, 0.02)), 0.011, hatch)
+            from scout import parked
+
+            parked(tree, hatch, height=ez + 0.074, direction=-1)
     # Interior surfaces visible through moving panels
     box("Floor pan", "seals", (c.mid, 0, c.lower + 0.043), (2.2, 1.21, 0.06), 0.022)
     for x in (0.15, -0.79):

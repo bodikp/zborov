@@ -111,3 +111,9 @@ python tools/vehicle-v5/part_changes.py /tmp/old /tmp/new octavia
 ```
 
 The --mounts option of motion.py expects one arm, door pressing and housing on each of two front door joints. It requires both ends of each arm to meet their respective meshes. The ordinary closed report is still needed to find unintended interfaces. These checks are specific to this mirror design.
+
+## Frozen camera consistency
+
+Run `python tools/vehicle-v5/pair_bounds.py /tmp/vehicle-v5` after fit.py on the standard four registers. This read-only diagnostic writes pair-bounds.json with the lower bounds explained in checkpoint 11. Keep the isolated winter and dealer registers separate. Run `python tools/vehicle-v5/test_pair_bounds.py` for rectified, perspective and budget tests.
+
+Run `blender -b --python-exit-code 1 -P tools/vehicle-v5/motion.py -- --plates /tmp/vehicle-v5/golf-finish.glb` to distinguish the Golf front and rear plate assemblies. Counts include touching faces.
