@@ -277,6 +277,41 @@ def build(name, folder, winter=False):
         ),
         hatch,
     )
+    if winter:
+        from contours import split as subdivide
+
+        zone, lid = subdivide(lid, lambda x, y, z: min(0.45 - abs(y), z - 0.765, 1.083 - z))
+        for axis, stops in [
+            (1, [-0.39, -0.354, -0.329, -0.303, -0.284, 0.284, 0.303, 0.329, 0.354, 0.39]),
+            (
+                2,
+                [
+                    0.803,
+                    0.821,
+                    0.835,
+                    0.849,
+                    0.865,
+                    0.88,
+                    0.895,
+                    0.965,
+                    0.99,
+                    1.0,
+                    1.006,
+                    1.011,
+                    1.016,
+                    1.021,
+                    1.026,
+                    1.032,
+                    1.041,
+                ],
+            ),
+        ]:
+            pieces = []
+            for t in stops:
+                zone, lower = subdivide(zone, lambda *p: p[axis] - t)
+                pieces.extend(lower)
+            zone += pieces
+        lid += zone
     part("Liftgate", lid, "enamel", hatch)
     scuttle = lambda y: b + 0.139 - 0.128 * (y / by) ** 2
     cover, skin = cut(
@@ -326,9 +361,9 @@ def build(name, folder, winter=False):
         tube("Wiper arm", "seals", pin, blade(0.55, 0.5), 0.005, wiper)
     if suv:
         from golf import duct
-        from scout import opening, upper_cut
+        from scout import opening, upper_cut, winter_opening
 
-        skin = duct(skin, opening, 0.052)
+        skin = duct(skin, winter_opening if winter else opening, 0.038 if winter else 0.052)
         skin = duct(skin, upper_cut, 0.047, "Grille")
     if golf:
         skin = mk6.duct(skin)
@@ -342,7 +377,7 @@ def build(name, folder, winter=False):
     from details import faces
 
     for i, view in enumerate(views[:2]):
-        landmarks.extend(faces(c, view, tree, hatch, hood))
+        landmarks.extend(faces(c, view, tree, hatch, hood, winter))
 
     if suv:
         for s in (1, -1):
@@ -466,6 +501,19 @@ def build(name, folder, winter=False):
     o.hide_set(True)
     if fit:
         landmarks = fit.apply(bpy.context.scene, landmarks)
+        # Seat the plate carrier on two bosses above the duct, on the
+        # evaluated bumper after the winter displacement field.
+        bpy.context.view_layer.update()
+        face = BVHTree.FromObject(
+            bpy.data.objects["Fixed panels"], bpy.context.evaluated_depsgraph_get()
+        )
+        px, _, pz = landmarks[6]
+        for y in (-0.161, 0.161):
+            z = pz + 0.027
+            foot = face.ray_cast(Vector((3, y, z)), Vector((-1, 0, 0)))[0]
+            assert foot and px - 0.013 > foot.x
+            tube("Carrier boss", "seals", foot, (px - 0.012, y, z), 0.012)
+
     np.save(folder / (name + "-points.npy"), landmarks)
     for partobj in bpy.context.scene.objects:
         partobj.select_set(not partobj.hide_render)

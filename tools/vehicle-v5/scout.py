@@ -18,6 +18,26 @@ def opening(x, y, z):
     )
 
 
+def lower_edge(y):
+    return sill(y) - 0.005 - 0.029 * (abs(y) / 0.846) ** 4
+
+
+def throat(y):
+    # The upper row stays high beside the plate and rolls down into
+    # both corner returns. Coordinates precede the optical deformation.
+    q = abs(y) / 0.846
+    return sill(y) - lower_edge(y) + 0.122 + 0.053 * exp(-((q / 0.69) ** 4)) - 0.016 * q**6
+
+
+def winter_opening(x, y, z):
+    base = lower_edge(y)
+    h = throat(y)
+    t = max(0, min(1, (z - base) / h))
+    return min(
+        x - 1.71, z - base, base + h - z, 0.839 - 0.018 * t - 0.015 * (2 * t - 1) ** 8 - abs(y)
+    )
+
+
 def notch(y):
     return 0.039 / (1 + exp(155 * (abs(y) - 0.106)))
 
@@ -39,7 +59,7 @@ def upper_cut(x, y, z):
     )
 
 
-def nose(surface):
+def nose(surface, winter=False):
     def place(y, z, depth):
         # One shared longitudinal depth direction keeps adjacent strips registered
         # at high curvature where a normal offset would curl back into the bezel.
@@ -56,7 +76,7 @@ def nose(surface):
     def mouth(u, v, d):
         a = 2 * u - 1
         y = (0.847 - 0.017 * v - 0.012 * (2 * v - 1) ** 8) * a
-        z = sill(y) + 0.122 * v
+        z = lower_edge(y) + throat(y) * v if winter else sill(y) + 0.122 * v
         return place(y, z, d)
 
     def rim(fn, width):
@@ -83,7 +103,7 @@ def nose(surface):
         def vane(u, v):
             return grille(
                 0.5 + 0.070 * (i + (v - 0.5) * 0.64),
-                0.104 + 0.792 * u,
+                (0.135 + 0.732 * u if winter else 0.104 + 0.792 * u),
                 -0.016 + 0.021 * sin(pi * v) ** 0.34,
             )
 
@@ -121,6 +141,10 @@ def nose(surface):
                     a = pi * k / 3 + pi / 6
                     y = y0 + 0.032 * radius * cos(a)
                     z = sill(y) + 0.061 + row * 0.018 + 0.0116 * radius * sin(a)
+                    if winter:
+                        z = lower_edge(y) + (
+                            0.415 + row * 0.142 + 0.091 * radius * sin(a)
+                        ) * throat(y)
                     verts.append(tuple(place(y, z, d)))
             for n in range(4):
                 for k in range(6):
@@ -131,12 +155,36 @@ def nose(surface):
                         )
                     )
     tag(mesh("Intake cells", verts, faces), "steel", "")
+    if winter:
+        # Raised horizontal separator below the single row of larger cells.
+        patch(
+            "Intake slat",
+            "steel",
+            112,
+            10,
+            lambda u, v: mouth(0.033 + 0.934 * u, 0.801 + 0.046 * v, -0.016 + 0.009 * sin(pi * v)),
+        )
+        for side in (-1, 1):
+            # Outer ultrasonic sensor and flush bezel on the lower grille.
+            def sensor(u, v):
+                a = 2 * pi * u
+                radius = 0.014 * v
+                y = side * (0.741 + radius * cos(a))
+                return place(
+                    y,
+                    lower_edge(0.741) + 0.47 * throat(0.741) + radius * sin(a),
+                    -0.010 + 0.003 * sin(pi * v) ** 2,
+                )
+
+            patch("Park sensor", "seals", 32, 8, lambda u, v: sensor(u, 0.002 + 0.998 * v))
     patch(
         "Intake slat",
         "steel",
         112,
         8,
-        lambda u, v: mouth(0.03 + 0.94 * u, 0.89 + 0.077 * v, -0.007 + 0.005 * sin(pi * v)),
+        lambda u, v: mouth(
+            0.03 + 0.94 * u, 0.89 + 0.077 * v, (-0.016 if winter else -0.007) + 0.005 * sin(pi * v)
+        ),
     )
 
     patch(
@@ -145,7 +193,9 @@ def nose(surface):
         108,
         20,
         lambda u, v: place(
-            (0.82 + 0.042 * v) * (2 * u - 1), 0.289 + 0.15 * v + 0.036 * (2 * u - 1) ** 4, 0.003
+            (0.82 + 0.042 * v) * (2 * u - 1),
+            0.289 + (0.143 if winter else 0.15) * v + 0.036 * (2 * u - 1) ** 4,
+            0.003,
         ),
     )
 
@@ -153,7 +203,7 @@ def nose(surface):
         a = 2 * u - 1
         return place(
             (0.815 - 0.034 * v**5) * a,
-            0.303 + 0.116 * v + 0.029 * a**4,
+            0.303 + (0.105 if winter else 0.116) * v + 0.029 * a**4,
             0.006 + 0.02 * sin(pi * v) ** 0.56 + d,
         )
 
@@ -285,7 +335,7 @@ def tail(on, hatch, width=hatch_width, mk6=None):
     return [pts[i] for i in [0, 2, 1, 3]]
 
 
-def valance(surface, hatch):
+def valance(surface, hatch, winter=False):
     def pt(y, z, d):
         p = surface(y, z, 0)
         p.x -= d
@@ -296,7 +346,9 @@ def valance(surface, hatch):
         "seals",
         72,
         8,
-        lambda u, v: pt((u - 0.5) * 0.85, 1.004 + 0.03 * v, 0.004),
+        lambda u, v: pt(
+            (u - 0.5) * 0.85, (1.013 if winter else 1.004) + (0.021 if winter else 0.03) * v, 0.004
+        ),
         hatch,
     )
     patch(
@@ -484,17 +536,28 @@ def rail(tree, s, c):
     patch("Longitudinal rail", "chrome", 86, 22, section)
 
 
-def lamp(on):
+def lamp(on, winter=False):
     # Visible optical relief on the inner panel. The projected footprint stays
     # fixed. Bound each part inside the housing in the original UV domain.
     from math import cos, copysign
 
-    for centre, rad in ((0.224, 0.148), (0.561, 0.159), (0.817, 0.082)):
+    modules = (
+        ((0.214, 0.084), (0.388, 0.079), (0.547, 0.068), (0.756, 0.125))
+        if winter
+        else ((0.224, 0.148), (0.561, 0.159), (0.817, 0.082))
+    )
+    for centre, rad in modules:
 
         def sample(u, r, d):
             a = 2 * pi * u
             x = copysign(abs(cos(a)) ** 0.59, cos(a))
             y = copysign(abs(sin(a)) ** 0.67, sin(a))
+            if winter:
+                # Swept dividers, three small scallops and the outer projector.
+                h = 0.219 if centre < 0.7 else 0.25
+                return on(
+                    centre + rad * r * x - 0.041 * r * y, 0.371 + h * r * y - 0.022 * r * x, d
+                )
             return on(centre + rad * r * x, 0.394 + 0.236 * r * y - 0.027 * r * x, d)
 
         patch(
@@ -511,6 +574,14 @@ def lamp(on):
             12,
             lambda u, v: sample(u, 0.929 * (1 - 0.999 * v), 0.006 + 0.006 * sin(0.5 * pi * v)),
         )
+        if winter and centre < 0.7:
+            patch(
+                "Reflector cheek",
+                "chrome",
+                24,
+                6,
+                lambda u, v: sample(0.30 + 0.40 * u, 0.63 + 0.25 * v, 0.012 + 0.003 * sin(v * pi)),
+            )
     patch(
         "LED guide",
         "chrome",
@@ -525,5 +596,7 @@ def lamp(on):
         "indicator",
         42,
         5,
-        lambda u, v: on(0.078 + 0.785 * u, 0.694 + 0.039 * v, 0.006 + 0.002 * sin(pi * v)),
+        lambda u, v: on(
+            0.078 + (0.731 if winter else 0.785) * u, 0.694 + 0.039 * v, 0.006 + 0.002 * sin(pi * v)
+        ),
     )

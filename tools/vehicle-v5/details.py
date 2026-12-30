@@ -77,7 +77,7 @@ lines = {
 }
 
 
-def faces(c, view, tree, hatch, hood):
+def faces(c, view, tree, hatch, hood, winter=False):
     k = view["s"]
     back = k < 0
     suv = c.key == "kodiaq"
@@ -144,7 +144,7 @@ def faces(c, view, tree, hatch, hood):
         if suv and not back:
             from scout import lamp
 
-            lamp(on)
+            lamp(on, winter)
         elif sedan and not back:
             liftback.optics(on)
         elif golf:
@@ -190,9 +190,13 @@ def faces(c, view, tree, hatch, hood):
     box(
         "Plinth",
         "seals",
-        (p.x - (0.012 if golf else 0.01) * k, 0, h),
-        (0.018 if golf else 0.023, 0.399 if golf else 0.544, 0.115 if golf else 0.133),
-        0.007,
+        (p.x - (0.008 if winter and not back else 0.012 if golf or winter else 0.01) * k, 0, h),
+        (
+            0.010 if winter and not back else 0.018 if golf or winter else 0.023,
+            0.399 if golf else 0.544,
+            0.115 if golf or winter else 0.133,
+        ),
+        0.004 if winter else 0.007,
         joint,
     )
     box(
@@ -208,7 +212,7 @@ def faces(c, view, tree, hatch, hood):
     if suv and not back:
         from scout import nose
 
-        nose(surface)
+        nose(surface, winter)
     elif sedan and not back:
         liftback.fascia(surface, hood)
     elif not back:
@@ -227,7 +231,7 @@ def faces(c, view, tree, hatch, hood):
         if back:
             from scout import valance
 
-            valance(surface, hatch)
+            valance(surface, hatch, winter)
         return marks
     if sedan and back:
         z += 0.034

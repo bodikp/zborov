@@ -315,3 +315,21 @@ The rear cut now follows the lamp wall. The first bumper seam kinked at the corn
 **Golf.** Reused the same quarter-panel cutter for elliptical and rounded rectangular lids. Rebuilt the Golf and compared all three registered renders byte for byte with checkpoint 11. All three matched. The Kodiaq was unchanged.
 
 Both revised vehicles ran the course and stayed within 0.5% of nominal dimensions. Minimum sampled wheel gaps were [22.37 mm](rear/fabia-gap.json) and [43.68 mm](rear/octavia-gap.json). The [Fabia](rear/fabia-finish.motion.json) and [Octavia](rear/octavia-finish.motion.json) opening sweeps and 22 combined samples reported no contacts. Closed interfaces and visual defects remain unresolved. No acceptance change.
+
+## Checkpoint 13 · Scout intake sections and plate mounts
+
+Winter experiment only. Compared with checkpoint 8. The six camera matrices and landmark definitions are unchanged. The six arrays of scored point offsets match the previous report exactly at its recorded precision. The [winter report](fascia/winter-errors.json) uses the original checkpoint 6 baseline for its Earlier column.
+
+[Earlier and revised geometry, frames 11, 17, 18 and 20](fascia/fascia.png) · [Visible intake sections](fascia/intake.png) · [Signed vertical residuals](fascia/intake.json)
+
+| Frame | Visible boundary MAE before → after | Worst sampled boundary before → after | Full intake worst box edge before → after |
+|---|---:|---:|---:|
+| 11 fit | 5.47 → 1.49 | 14.00 → 3.33 | 5.69 → 4.68 |
+| 17 fit | 4.21 → 1.81 | 9.00 → 5.67 | 10.05 → 6.86 |
+| 18 check | 4.24 → 2.29 | 8.67 → 5.33 | 16.58 → 13.32 |
+
+1. The upper edge sagged beside the display even on frame 11 where the extremal box nearly passed. Measured 47 ordinate samples in 920-wide camera space with the plate and body occluding the intake. Orange marks manually identified photo edges, cyan marks the rasterized model. Sample locations and clicks are approximate. Frame 18 has been inspected during development. It is excluded from fitting and is no longer blind.
+2. Lifted the middle of the opening, rolled it around the corners and carried the same profile through the cells and separator. The first pass still missed the lower corner by 8.67 px. Lowered the sill at the ends and narrowed the duct, trimming its depth to 38 mm. The full vertex measurement includes the hidden return. Both measurements remain in force. The grille pattern still differs from the photo and the cell backing and attachment need inspection.
+3. Added the outer sensor faces, reshaped the airfoil ends and replaced the three repeated optic shapes with three small swept facets plus an outer projector. Eliminated the reported indicator-to-guide and folded-vane-to-grille pairs. Four bezel-to-projector pairs remain. These are surface details and the optical cavity is incomplete.
+4. Resampled the rear pressing and blended a flat mounting seat into the hatch. Reduced the plate carrier thickness and moved the reveal upwards. The [original](fascia/previous-plates.json) 50 plate-to-hatch triangle pairs fell to [zero](fascia/kodiaq-finish.plates.json). The thinner front mount lost contact with the skin. Added two bosses above the opening using ray casts on the displaced bumper. Both contact the body and carrier. Rear mount-to-body pairs include the seating surface and still need depth review. Reran the expanded check on the Golf and reproduced its counts.
+5. Inspected twelve [clay](fascia/kodiaq-clay.jpg) and [reflection](fascia/kodiaq-stripe.jpg) views. The lower rear remains bulky and the wheel shoulders show uneven curvature. The [envelope](fascia/kodiaq-finish.dimensions.json) remains within 0.5% of nominal. The course ran, [wheel clearance](fascia/kodiaq-gap.json) reached 41.35 mm minimum and [individual](fascia/kodiaq-finish.motion.json) and [combined](fascia/kodiaq-finish.combined.json) motion samples reported zero moving contacts. [Closed contacts](fascia/kodiaq-finish.interfaces.json) remain. Neither the winter component criteria nor the original camera benchmark pass.

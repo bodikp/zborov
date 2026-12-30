@@ -48,6 +48,19 @@ class Shape:
         result[:, 1] += (ridge - inset) * flank * np.sign(x[:, 1])
         return result
 
+    def seat(self, x):
+        p = self.moved(x)
+        a, y, z = p.T
+        # Preserve the skin around the light bar. Retain a tiny positive
+        # longitudinal derivative to keep the normal transform invertible.
+        w = (
+            smooth((0.389 - abs(y)) / 0.101)
+            * smooth((z - 0.828) / 0.063)
+            * smooth((1.049 - z) / 0.020)
+        )
+        a += 0.998 * w * (self.Y[11, 0] + 0.021 - a)
+        return p
+
     def apply(self, scene, landmarks):
         # Keep the base subdivision cage editable, as with the V5 skin cuts.
         for o in scene.objects:
@@ -56,6 +69,7 @@ class Shape:
             # Winter mirrors are fitted in final world space, including their feet.
             if o.name.startswith("Mirror "):
                 continue
+            transform = self.seat if o.name.split(".")[0] == "Liftgate" else self.moved
             mesh = o.data
             pts = np.empty(3 * len(mesh.vertices), "f")
             mesh.vertices.foreach_get("co", pts)
@@ -75,14 +89,14 @@ class Shape:
                     q = x[mask]
                     jac = np.stack(
                         [
-                            (self.moved(q + d) - self.moved(q - d)) / (2 * eps)
+                            (transform(q + d) - transform(q - d)) / (2 * eps)
                             for d in eps * np.eye(3)
                         ],
                         axis=1,
                     )
                     normals[mask] = np.linalg.solve(jac, normals[mask, :, None])[:, :, 0]
                     normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-10)
-                x[mask] = self.moved(x[mask])
+                x[mask] = transform(x[mask])
             mesh.vertices.foreach_set("co", np.ascontiguousarray(x, "f").ravel())
             mesh.update()
             if mesh.has_custom_normals:
