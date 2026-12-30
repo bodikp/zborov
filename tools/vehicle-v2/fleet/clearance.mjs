@@ -71,16 +71,17 @@ for(const key of ['fabia','kodiaq','sprinter','t5']){
         panels.push([m.material.name,tri]);
       }
     }
-    let min=Infinity,at,part;
+    let min=Infinity,at,part,courseGap=Infinity;
     for(let angle=-lock;angle<=lock;angle++){
       const c=Math.cos(angle*Math.PI/180),s=Math.sin(angle*Math.PI/180);
       for(const [name,tri] of panels){
         const turned=tri.map(([a,b,h])=>[c*a-s*h,b,s*a+c*h]);
         const d=distance(clip(clip(turned,1,half),-1,half))-r;
+        if(Math.abs(angle)<=limit)courseGap=Math.min(courseGap,d);
         if(d<min){min=d;part=name;at=angle;}
       }
     }
-    report[key].push({x,z,lock,at,part,radialGapMm:+(min*1000).toFixed(2)});
+    report[key].push({x,z,lock,at,part,courseLimit:x>0?limit:0,courseGapMm:+(courseGap*1000).toFixed(2),radialGapMm:+(min*1000).toFixed(2)});
     if(min<=0)process.exitCode=1;
   }
 }

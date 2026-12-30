@@ -1,0 +1,79 @@
+{
+ "fabia": {
+  "track": [
+   1436,
+   1426
+  ],
+  "original": [
+   1392,
+   1392
+  ],
+  "section": 165,
+  "rimInches": 14,
+  "nominalUnloadedRadiusMm": 293.3,
+  "sceneRadiusMm": 293,
+  "meanHubErrorPx": {
+   "previous": 6.821,
+   "capOnly": 3.901,
+   "revised": 4.555
+  }
+ },
+ "kodiaq": {
+  "track": [
+   1586,
+   1576
+  ],
+  "original": [
+   1632,
+   1632
+  ],
+  "section": 235,
+  "rimInches": 19,
+  "nominalUnloadedRadiusMm": 358.8,
+  "sceneRadiusMm": 365,
+  "meanHubErrorPx": {
+   "previous": 5.027,
+   "capOnly": 3.534,
+   "revised": 3.952,
+   "alternative190hp": 4.262
+  }
+ },
+ "sprinter": {
+  "track": [
+   1770,
+   1770
+  ],
+  "original": [
+   1770,
+   1770
+  ],
+  "section": 235,
+  "rimInches": 16,
+  "nominalUnloadedRadiusMm": 355.95,
+  "sceneRadiusMm": 360,
+  "meanHubErrorPx": {
+   "previous": 5.393,
+   "capOnly": 3.888,
+   "revised": 3.888
+  }
+ },
+ "t5": {
+  "track": [
+   1654,
+   1654
+  ],
+  "original": [
+   1654,
+   1654
+  ],
+  "section": 235,
+  "rimInches": 17,
+  "nominalUnloadedRadiusMm": 345.15,
+  "sceneRadiusMm": 340,
+  "meanHubErrorPx": {
+   "previous": 4.988,
+   "capOnly": 4.446,
+   "revised": 4.446
+  }
+ }
+}

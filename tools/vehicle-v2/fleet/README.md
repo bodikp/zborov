@@ -139,7 +139,24 @@ The outer skin is sampled after the coarse and fine shape adjustments. The mesh 
 
 ## E15 · Wheel arches and steering clearance
 
-The opt-in study now defaults to [E15](../../../docs/experiments/vehicle-realism-v2/comparisons/E15/README.md). The regular vehicle factory is unchanged unless supplied the arches callbacks. Use the same E13 poses for both E14 and E15.
+Pass {fitment:false} for [E15](../../../docs/experiments/vehicle-realism-v2/comparisons/E15/README.md). The regular vehicle factory is unchanged unless supplied the arches callbacks. Use the same E13 poses for both E14 and E15.
+
+```sh
+t=tools/vehicle-v2/fleet
+d=$(mktemp -d)
+cp docs/experiments/vehicle-realism-v2/comparisons/E13/poses.json "$d"
+node "$t/raster.mjs" "$d" final --e15 --check --finish --export
+node "$t/verify-apron.mjs" "$d/final"
+node "$t/clearance.mjs" "$d/final"
+node "$t/hubs.mjs" "$d" --e15
+bash "$t/steering.sh" "$d/final" "$HDRI"
+```
+
+The steering script makes two inspection copies of each GLB. Wheel groups turn about the exported pivots at the curvature extrema of the course. The test keeps the tyres at ride height. It uses one-degree steps and excludes central axle triangles inside a 90 mm hub radius. It does not simulate suspension travel. The photo hub diagnostic uses a nominal cap face 126 mm outboard of the wheel pivot. Use the reported pixel discrepancies to inspect registration before changing the track.
+
+## E16 · Wheel dimensions
+
+The default study uses [E16](../../../docs/experiments/vehicle-realism-v2/comparisons/E16/README.md). See the [source and variant notes](../../../docs/experiments/vehicle-realism-v2/comparisons/E16/sources.md) before changing the dimensions. The running gear stage replaces only wheels, keeping the scene's nominal radius, wheelbase and steering rig. Pivot metadata follows the front and rear tracks. Use --e15 for the older factory and also for hubs.mjs when measuring that version.
 
 ```sh
 t=tools/vehicle-v2/fleet
@@ -147,9 +164,9 @@ d=$(mktemp -d)
 cp docs/experiments/vehicle-realism-v2/comparisons/E13/poses.json "$d"
 node "$t/raster.mjs" "$d" final --check --finish --export
 node "$t/verify-apron.mjs" "$d/final"
-node "$t/clearance.mjs" "$d/final"
+node "$t/fitment.mjs" "$d"
 node "$t/hubs.mjs" "$d"
-bash "$t/steering.sh" "$d/final" "$HDRI"
+node "$t/clearance.mjs" "$d/final"
 ```
 
-The steering script makes two inspection copies of each GLB. Wheel groups turn about the exported pivots at the curvature extrema of the course. The test keeps the tyres at ride height. It uses one-degree steps and excludes central axle triangles inside a 90 mm hub radius. It does not simulate suspension travel. The photo hub diagnostic uses a nominal cap face 126 mm outboard of the wheel pivot. Use the reported pixel discrepancies to inspect registration before changing the track.
+fitment.mjs verifies tyre widths, front and rear tracks, axle positions, rolling envelope and contact height on the exported GLBs. It also compares the old and proposed cap positions at the original and revised tracks. clearance.mjs reports both the 30-degree test and the course range rounded up to whole degrees, per wheel.

@@ -1,3 +1,4 @@
+import {fitments} from './running-gear.js';
 // Compare near-side wheel centres using each parked GLB's axle metadata.
 // Project the outer face of the centre cap, not the midpoint of the tyre.
 import {parked} from './parked.mjs';
@@ -16,7 +17,7 @@ for(const [key,views] of Object.entries(observations)){
     for(const m of wheels){
       const [,x,r,z]=m.userData.joint.split(':').map(Number);
       if(side*z<0)continue;
-      const [u,v]=projectPoint(pose,[x,r,z+side*.126],w,w/h);
+      const [u,v]=projectPoint(pose,[x,r,z+side*(process.argv.includes("--e15")?.126:fitments[key].cap)],w,w/h);
       const [tx,ty]=x>0?front:rear;
       const round=n=>+n.toFixed(2);
       record[x>0?'front':'rear']={trace:[tx,ty],projected:[round(u),round(v)],error:round(Math.hypot(u-tx,v-ty))};

@@ -343,3 +343,7 @@ Kept E13 cameras fixed and built separate intake inserts against the final body 
 ## E15 · Wheel wells and steering clearance
 
 Split the body at the arch tangents and added rolled returns, splash shields and recessed wheel faces. A triangle sweep across the front steering range found at least 20 mm radial clearance at the sampled positions. Local colour error improved slightly overall, with remaining offsets at the Fabia and Sprinter hubs. [Measurements and steering renders](comparisons/E15/README.md).
+
+## E16 · Tyre sections and wheel fitment
+
+Corrected hub depths and tyre widths across four vehicles. Mean hub error fell from 5.56 to 4.21 px. Arch colour error rose slightly and the Kodiaq has little spare clearance at full lock. [Comparisons and sources](comparisons/E16/README.md).

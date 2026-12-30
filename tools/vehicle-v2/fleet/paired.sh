@@ -49,11 +49,22 @@ node "$t/verify-apron.mjs" "$d/final"
 d="$root/arches"
 mkdir -p "$d"
 cp "$root/apron/poses.json" "$d"
-node "$t/raster.mjs" "$d" final --check --finish --export
+node "$t/raster.mjs" "$d" final --e15 --check --finish --export
 python "$t/fit.py" "$d" final
 python "$t/refine.py" "$d" final tmp --measure
 python "$t/grille.py" "$d" final
 node "$t/verify-apron.mjs" "$d/final"
 node "$t/clearance.mjs" "$root/apron/final" > "$root/apron/clearance.json"
 node "$t/clearance.mjs" "$d/final" > "$d/clearance.json"
+node "$t/hubs.mjs" "$d" --e15 > "$d/hubs.json"
+d="$root/fitment"
+mkdir -p "$d"
+cp "$root/arches/poses.json" "$d"
+node "$t/raster.mjs" "$d" final --check --finish --export
+python "$t/fit.py" "$d" final
+python "$t/refine.py" "$d" final tmp --measure
+python "$t/grille.py" "$d" final
+node "$t/verify-apron.mjs" "$d/final"
+node "$t/clearance.mjs" "$d/final" > "$d/clearance.json"
 node "$t/hubs.mjs" "$d" > "$d/hubs.json"
+node "$t/fitment.mjs" "$d" > "$d/fitment.json"
