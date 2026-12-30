@@ -2,7 +2,7 @@
   "id":"sk.bardejov","place":"sk.bardejov","era":"2026",
   "extent":"Radničné námestie to Sv. Jakuba and back along Puškinova",
   "frame":{"origin":[520000,5460000],"units":"m","axes":"east, up, south","datum":"EPSG:32634 plan, smoothed heights above 287.75 m Bpv"},
-  "terrain":{"entry":"packages/world/bardejov.js#grade","source":"MP-182 route and ditch sections, MP-167 plan, inferred eastern bank and distant relief"},
+  "terrain":{"entry":"packages/world/bardejov.js#grade","source":"MP-182 route and ditch sections, MP-167 plan, inferred eastern bank and MP-100 distant relief"},
   "treatment":{
     "default":"L1",
     "customExteriors":["188074579","42146740","113553360","113553119",

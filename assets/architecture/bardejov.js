@@ -32,76 +32,177 @@ function needle(b,x,z,y,r,h){
 }
 export function basilica(b,base){
   const t=frame(b).at(24,base,-119,.107);
-  t.box('limewash',0xeedcb0,0,8,0,40,17,20);
-  gable(t,40,20,16.5,10,pale);
-  t.box('limewash',pale,23,7.3,0,12,15.4,12);
-  hip(t,'clay',brick,23,0,13,12.6,15,7,7);
-  const [x,,z]=t.point(29,0,0);
-  turn(b,x,z,[[base-.6,6.35,pale],[base+15.05,6.35,pale,'limewash'],[base+21.65,.04,brick,'clay']],8);
-  for(const s of sides){
-    const a=t.at(0,0,s*10,s===1?0:Math.PI);
-    for(let j=-2;j<=2;j++){
-      lancet(a.at(j*7.2,6.8,0),2.5,8.1);
-      a.box('ashlar',sand,j*7.2+3.5,6.6,.48,.88,14,1.1);
-      a.box('bandStone',sand,j*7.2+3.5,3.4,.84,1.08,7.7,.92);
-    }
-    a.box('bandStone',pale,0,16.23,0,40,.44,.73);
-    lancet(a.at(s*24,3.7,-4),2.2,9.7);
+  // The south edge steps back behind the side chapels. The narrower
+  // eastern range ends in a polygon, with windows between buttresses.
+  const nave=t.at(-2.5,0,0);
+  nave.box('limewash',0xeedcb0,0,9.8,0,35,21.6,20);
+  gable(nave,35,20,20.6,10.4,pale);
+  const choir=t.at(21,0,0);
+  choir.box('limewash',pale,0,8.35,0,14,18.9,13);
+  gable(choir,14,13,17.8,7.6,pale);
+  const [x,,z]=t.point(28,0,0);
+  turn(b,x,z,[[base-1,6.5,pale],[base+17.8,6.5,pale,'limewash'],[base+25.4,.04,brick,'clay']],8,Math.PI/8-.107);
+  for(const a of [0,Math.PI/4,Math.PI/2,3*Math.PI/4,Math.PI]){
+    const wall=t.at(28,0,0,a).at(0,0,5.98);
+    lancet(wall.at(0,4.2,0),2.45,12.85);
+    wall.box('ashlar',sand,2.36,7.34,.5,.88,16.8,1.15);
+    wall.box('bandStone',sand,2.36,3.2,.91,1.05,8.8,1.15);
   }
-  const chapel=t.at(4,0,13.2);
+  for(const side of sides){
+    const f=choir.at(0,0,side*6.5,side===1?0:Math.PI);
+    for(const u of [-3.5,3.5])lancet(f.at(u,4.2,0),2.69,12.85);
+    for(const u of [-6.85,0,6.85])f.box('ashlar',sand,u,7.34,.58,.89,17.1,1.32);
+    f.box('bandStone',pale,0,17.58,.06,14,.4,.76);
+  }
+  for(const s of sides){
+    const a=nave.at(0,0,s*10,s===1?0:Math.PI);
+    for(let j=-2;j<=2;j++){
+      lancet(a.at(j*6.8,7.8,0),2.5,11.8);
+      a.box('ashlar',sand,j*6.8+3.32,8.8,.48,.88,19.2,1.1);
+      a.box('bandStone',sand,j*6.8+3.32,3.4,.84,1.08,7.7,.92);
+    }
+    a.box('bandStone',pale,0,20.36,0,35,.44,.73);
+  }
+  const chapel=t.at(2.4,0,13.2);
   chapel.box('limewash',pale,0,4.2,0,22,9.4,7);
   hip(chapel,'clay',brick,0,0,22.7,7.7,8.9,4.1,18);
   for(const i of [-9,-5,5,9])lancet(chapel.at(i,1.8,3.5),1.7,5.7);
-  face(chapel.at(0,0,3.5)).arch('boards',0x624334,0,.16,.1,3.4,5.6,2.35,.36,sand);
-  for(let j=0;j<3;j++)chapel.box('ashlar',sand,0,j*.116,4.5-j*.32,5,.15,1.9-j*.45);
-  const tower=t.at(-14,0,8),top=40;
-  tower.box('limewash',0xeee1bf,0,19.5,0,9.7,41,9.7);
-  for(const y of [8,19,27,33,39.8])tower.box('bandStone',sand,0,y,0,10.3,.48,10.3);
+  const porch=chapel.at(0,0,2.1,Math.PI/2);
+  porch.box('limewash',pale,0,5.3,0,4.5,11.3,6.1);
+  gable(porch,4.5,6.1,10.95,5.3,pale);
+  const entry=chapel.at(0,0,4.36);
+  lancet(entry.at(0,7.4,0),1.65,3.05);
+  face(entry).arch('boards',0x624334,0,.16,.1,3.4,5.6,2.35,.36,sand);
+  for(let j=0;j<3;j++)chapel.box('ashlar',sand,0,j*.116,5.32-j*.32,5,.15,1.9-j*.45);
+  const tower=t.at(-14,0,8);
+  tower.box('limewash',0xeee1bf,0,17.6,0,9.7,39.2,9.7);
+  for(const y of [4.9,12.8,18.65,23.3,33.6,37.2])tower.box('bandStone',sand,0,y,0,10.3,.48,10.3);
+  tower.box('boards',0x554536,0,38.75,0,10.7,2.85,10.7);
   for(let j=0;j<4;j++){
     const f=tower.at(0,0,0,j*Math.PI/2).at(0,0,4.87);
-    for(const y of [21,28.4,34.5])for(const u of [-1.5,1.5])lancet(f.at(u,y,0),1.55,4.05);
-    lancet(f.at(0,10,0),1.42,5.2);
-    for(const s of sides)f.box('ashlar',sand,s*4.54,19,.075,.54,40,.3);
+    for(const [y,h,count] of [[8,3.25,1],[14.2,2.94,2],[19.6,2.38,3],[25.1,6.17,3]]){
+      for(let k=0;k<count;k++)face(f).arch('glass',0x2a2521,(k-(count-1)/2)*1.61,y,.06,1.12,h,.75,.13,sand,false);
+    }
+    if(j===0)face(f).arch('boards',0x3f2b20,0,0,.1,2.4,4.35,1.42,.21,sand);
+    for(const s of sides)f.box('ashlar',sand,s*4.54,17.6,.075,.54,39.2,.3);
+    for(let i=-4;i<=4;i++)f.box('oak',0x392f27,i*1.14,38.71,.58,.13,2.93,.16);
+    f.box('oak',0x342b26,0,37.46,.56,10.95,.23,.25);
+    f.box('oak',0x342b26,0,39.92,.56,10.95,.23,.25);
+    for(const s of sides)face(f).strip('metal',slate,[-1,35.32-s*.74],[1,35.32+s*.74],.15,.09);
   }
   for(const a of sides)for(const c of sides){
     const [u,,v]=tower.point(a*4.5,0,c*4.5);needle(b,u,v,base+39.65,1.32,7.5);
   }
-  const [u,,v]=tower.point(0,0,0);needle(b,u,v,base+top-.35,7.1,28);
-  const [i,,k]=t.point(11,0,0);needle(b,i,k,base+24.65,1.65,8);
+  const [u,,v]=tower.point(0,0,0);needle(b,u,v,base+39.65,7.1,26.435);
+  const [i,,k]=t.point(12.47,0,0);needle(b,i,k,base+30.25,1.65,8.885);
+}
+
+// The east projection runs along the hall. Its south return is the
+// narrow end in BJ-FM-9835. Local x goes north, positive z faces east.
+function hallStair(t){
+  const bay=t.at(1.11,0,-6.85,Math.PI),olive=0x536044,trim=0xb6a482;
+  const level=2.85,depth=2.08;
+  bay.box('courses',trim,0,1.23,depth/2,5,3.16,depth);
+  bay.box('ashlar',sand,0,level-.08,1.06,5.12,.16,2.16);
+  for(const x of [-2.43,0,2.43]){
+    bay.box('oak',olive,x,3.78,2,.17,2.04,.16);
+    bay.box('ashlar',trim,x,2.97,2,.24,.25,.25);
+  }
+  balustrade(bay,0,level,2.06,4.9,.9,0x403c33);
+  face(bay).arch('boards',0x51382a,0,level,.04,1.29,1.86,.55,.12,trim,false);
+  // Projecting glazed chamber above the open landing.
+  bay.box('render',0x927858,0,6.4,depth/2,5,3.34,depth);
+  for(const y of [4.77,5.36,7.33,8.04])bay.box('joinery',olive,0,y,1.08,5.22,.13,2.24);
+  for(const [i,a] of [bay.at(0,0,depth),bay.at(-2.5,0,1.04,-Math.PI/2),bay.at(2.5,0,1.04,Math.PI/2)].entries()){
+    const wide=i===0;
+    const f=face(a),n=wide?5:2;
+    for(let j=0;j<n;j++){
+      const u=(j-(n-1)/2)*.95;
+      sash(f,u,6.33,.74,1.77,olive,0,j,0x413727);
+      f.box('joinery',olive,u-.47,6.38,.08,.095,3.24,.18);
+      f.ring('bandStone',trim,u,5.05,.1,.21,.055,10);
+      for(let k=0;k<3;k++)f.pane('render',0x803d30,u,4.95+.1*k,.11,.26,.046);
+      f.pane('render',sand,u,7.7,.1,.73,.46);
+    }
+    f.box('joinery',olive,n*.475,6.38,.08,.095,3.24,.18);
+  }
+  const cap=bay.at(0,0,.3,Math.PI/2);
+  bay.box('render',0x927858,0,8.38,1.05,5.05,.65,2.15);
+  bay.box('oak',0x413729,0,8.72,.99,5.45,.23,2.8);
+  hip(cap,'clay',0x8c402e,0,0,4.64,5.62,8.82,2.38,3.57);
+  bay.pipe('metal',slate,[0,11,1.83],[0,12.63,1.83],.04);
+  bay.pipe('metal',slate,[0,11.62,1.83],[0,11.84,1.83],.12,10);
+  // Steps run north from the gated portal. Leave the opening under
+  // the chamber clear and carry the rail on the actual stair pitch.
+  const run=3.82,count=14,bottom=.36;
+  for(let i=0;i<count;i++){
+    const u=-2.5-run+(i+.5)*run/count,h=bottom+(level-bottom)*(i+1)/count;
+    bay.box('ashlar',trim,u,(h-.4)/2,1,run/count+.005,h+.4,1.94);
+    bay.box('ashlar',sand,u,h-.045,1,run/count+.045,.09,2.02);
+    bay.box('oak',0x494338,u,h+.44,1.97,.085,.91,.095);
+  }
+  bay.pipe('oak',0x494338,[-6.32,bottom+.96,1.97],[-2.46,level+.96,1.97],.084);
+  const gate=bay.at(-6.32,bottom,1,-Math.PI/2),f=face(gate);
+  for(const s of sides){
+    gate.box('ashlar',trim,s*.92,1.55,0,.24,3.4,.34);
+    gate.box('ashlar',sand,s*.92,2.96,0,.39,.18,.51);
+  }
+  gate.box('ashlar',sand,0,3,0,2.18,.27,.38);
+  f.arch('ashlar',trim,0,3.08,0,1.89,.85,.85,.12,sand,false);
+  balustrade(gate,0,.08,.08,1.64,1.83,0x39352f);
+  for(const s of sides)gate.pipe('metal',slate,[s*.8,.22,.12],[-s*.8,1.82,.12],.026);
 }
 
 export function hall(b,base){
   const t=frame(b).at(51.6,base,-26.5,-Math.PI/2+.079);
   t.box('limewash',0xf1d9ad,0,3.8,0,28.3,9.15,13.7);
-  gable(t,28.3,13.7,8.38,10.5,pale);
+  gable(t,28.3,13.7,8.38,12.72,pale);
+  // Three roof penetrations in the aerial. Their height and caps are estimates.
+  for(const [x,z] of [[-6.3,-1.26],[-4.4,1.36],[5.2,1.64]]){
+    t.box('limewash',pale,x,19.45,z,1.08,5.15,.93);
+    t.box('bandStone',sand,x,21.6,z,1.22,.23,1.07);
+    hip(t,'clay',brick,x,z,1.34,1.18,22,.52,.91);
+  }
   for(const y of [.34,4.1,8.19])t.box('ashlar',sand,0,y,0,28.7,.32,14.16);
   for(const s of sides){
     const end=t.at(s*14.16,0,0,s*Math.PI/2),f=face(end);
     for(let i=-1;i<=1;i++)sash(f,i*3.45,6.13,1.34,2,sand,0,i+4,0x503c31);
     for(const i of [-3,3])sash(f,i,2,.9,1.3,sand,0,i+3);
     f.arch('boards',0x5e402b,0,.2,.15,1.95,3.38,1.12,.21,sand,false);
-    for(let j=0;j<3;j++){
-      const y=10.2+j*2.65;
-      for(const x of j===0?[-3,0,3]:[0])f.arch('glass',0x3c3330,x,y-.7,.09,.74,1.26,.38,.09,sand,false);
+    for(const y of [10.63,13.52]){
+      for(const x of [-3.37,0,3.37])f.pane('glass',0x403833,x,y,.055,.68,1.14);
+    }
+    if(s===1){
+      f.pane('render',0x894c35,0,13.58,.12,1.13,1.45);
+      f.pane('ashlar',sand,0,13.33,.16,.73,.79);
+      for(const sign of sides)f.strip('bandStone',sand,[sign*.95,13.99],[0,14.84],.2,.17);
+      const brass=0xc6a861;
+      f.ring('metal',0x342e21,0,16.5,.09,.47,.93,32);
+      f.ring('metal',brass,0,16.5,.11,.89,.06,32);
+      for(let k=0;k<12;k++){
+        const a=k*Math.PI/6;
+        const tick=r=>[Math.sin(a)*r,16.5+Math.cos(a)*r];
+        f.strip('metal',brass,tick(.62),tick(.8),.125,.044);
+      }
+      for(const [x,y] of [[-.43,16.81],[.04,17.16]])f.strip('metal',brass,[0,16.5],[x,y],.14,.055);
+      for(const sign of sides)for(let j=1;j<6;j++){
+        end.box('ashlar',sand,sign*6.85*(1-j/6),8.4+12.72*j/6,.02,.29,.56,.33);
+      }
+      // Roof crest silhouette only. No claim for the figure's detail.
+      end.pipe('metal',slate,[0,21,0],[0,22.77,0],.18,8,.12);
+      end.pipe('metal',slate,[-.52,22.42,0],[.38,22.15,0],.067);
+      end.pipe('metal',slate,[-.45,21.62,0],[-.45,23.2,0],.04);
     }
     const side=t.at(0,0,s*6.85,s===1?0:Math.PI),wall=face(side);
     for(let i=-3;i<=3;i++){
-      if(i===0&&s===-1)continue;
+      if(s===-1&&i>=0&&i<=1)continue;
       sash(wall,i*3.8,6.04,1.31,2,sand,0,i+4,0x49382e);
+      if(s===-1&&i===2)continue;
       sash(wall,i*3.8,2,1.02,1.45,sand,0,i+4,0x49382e);
     }
     for(let i=-13;i<=13;i++)side.box('ashlar',sand,i,7.92,.21,.3,.39,.36);
   }
-  const bay=t.at(0,0,-8.05,Math.PI);
-  bay.box('ashlar',sand,0,3.8,0,4.1,7.6,2.5);
-  hip(bay,'clay',brick,0,0,4.8,3.1,7.55,2.2,2.2);
-  for(const x of [-.98,.98])sash(face(bay.at(0,0,1.26)),x,5.79,1.37,1.86,pale,0,7,0x49382e);
-  for(let j=0;j<21;j++){
-    const h=(j+1)*.18;
-    bay.box('ashlar',0xc7b499,8.4-j*.31,h/2,0,.32,h,2.15);
-  }
-  bay.pipe('bandStone',sand,[8.55,1,1.05],[2.05,4.75,1.05],.12);
-  balustrade(bay,0,3.8,1.53,4);
+  hallStair(t);
 }
 
 // Open barrel vault. Extrude the intrados, leaving the passage clear.

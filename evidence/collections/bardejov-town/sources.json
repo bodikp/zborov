@@ -408,6 +408,7 @@
     },
     {
       "id": "BJ-FM-9768",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/9768/image?width=600"},
       "type": "image",
       "title": "Námestie",
       "source": "https://www.freemap.sk/#map=18/49.292103/21.275654&layers=X~I&show=gallery-viewer/9768",
@@ -424,6 +425,7 @@
     },
     {
       "id": "BJ-FM-9835",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/9835/image?width=600"},
       "type": "image",
       "title": "Radnica",
       "source": "https://www.freemap.sk/#map=18/49.292503/21.275852&layers=X~I&show=gallery-viewer/9835",

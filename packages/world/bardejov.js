@@ -1,4 +1,5 @@
 import scene from '../../scenes/locations/bardejov/radnicne/2026/scene.json' with {type:'json'};
+import relief from '../../places/sk/localities/bardejov/relief.json' with {type:'json'};
 import {buildStreetGround} from '../renderer/street-ground.js';
 
 export const route=scene.views[0].path;
@@ -21,6 +22,16 @@ function streetLevel(x,z){
   const slope=.059*ease((z-260)/220)-.016*ease((240-z)/85);
   return level(z)+west*slope-1.14*ease(west/56)*ease((190-z)/55);
 }
+// MP-100 GLO-30 is a surface model. Use only low-frequency relief
+// beyond the surveyed town, blending out the street profile at its edge.
+function distant(x,z){
+  const {heights:h,step}=relief;
+  const u=Math.max(0,Math.min(h[0].length-1,(x-relief.x)/step));
+  const v=Math.max(0,Math.min(h.length-1,(z-relief.z)/step));
+  const i=Math.min(h[0].length-2,Math.floor(u)),j=Math.min(h.length-2,Math.floor(v));
+  const row=r=>h[r][i]+(u-i)*(h[r][i+1]-h[r][i]);
+  return row(j)+(v-j)*(row(j+1)-row(j))-287.75;
+}
 export function grade(x,z){
   // The former amphitheatre opens out south of the bridge, inside
   // the curved wall. Preserve high ground at the eastern landing.
@@ -31,8 +42,9 @@ export function grade(x,z){
   const pit=ease((x-westBank)/3.5)*ease((floorEdge-x)/6)*ease((z-210)/18)*ease((285-z)/4);
   const depth=5.2+.25*ease((z-245)/20);
   const east=ease((x-22)/7)*ease((75-x)/23)*ease((z-204)/15)*ease((274-z)/14);
-  const edge=ease((Math.hypot(x+35,z-180)-390)/400);
-  return streetLevel(x,z)-depth*pit-5.9*east+edge*(77+31*Math.sin(x*.012)+27*Math.cos(z*.021));
+  const edge=ease((Math.hypot(x+35,z-180)-390)/260);
+  const local=streetLevel(x,z)-depth*pit-5.9*east;
+  return edge?local+edge*(distant(x,z)-local):local;
 }
 
 const segments=route.slice(1).map((b,i)=>({a:route[i],b,r:i===11?1.94:i>=8&&i<=12?1.28:i>=21&&i<29?1.1:1.7}));

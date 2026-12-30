@@ -133,12 +133,14 @@
     },
     {
       "id": "BJ-FM-9768",
-      "use": "support",
+      "use": "compare",
+      "camera": "Namestie-01",
       "notes": "Square looking north, relative tower and hall silhouettes. Undated. Freemap 600 px preview."
     },
     {
       "id": "BJ-FM-9835",
-      "use": "support",
+      "use": "compare",
+      "camera": "Radnica-01",
       "notes": "Town hall oriel and stair beside wall. Freemap 600 px preview."
     },
     {
@@ -170,7 +172,7 @@
     {
       "id": "MP-100",
       "use": "context",
-      "notes": "Broad relief only. Surface samples include buildings and trees."
+      "notes": "Distant relief on a 100 m grid outside the walking area. Surface samples include buildings and trees."
     }
   ]
 }

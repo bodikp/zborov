@@ -43,3 +43,7 @@ At the [south splitter island](../../../../places/sk/localities/bardejov/README.
 ## Puškinova
 
 The [return survey](../../../../places/sk/localities/bardejov/README.md#puškinova-return-and-yard) uses the common fitted shells for all thirteen address records. Use short paths opposite the close west fronts, shared street plots for five deeper eastern setbacks and separate paths at 6 and 6A. The west kerb uses a stationary shared Fabia as a scale reference. Its model, colour and exact position are estimates. Resolve the roof arrays at 11, mixed-use or service openings at the bend, the joined roof at 6/6A and the boundary of the yard at 31/32. Street-level references for a typical gate, a renovation and the institutional edge are still missing.
+
+## Civic comparison follow-up
+
+The [square and oriel comparisons](review.md#civic-camera-comparisons) now use an open stair landing, glazed oriel, taller south gable, divided tower stages, stepped nave and narrower sanctuary. Reuse the existing wall, sash, arch and rail builders. Check the small spire from the east before refining the roof junction. Verify the upper chamber returns and gate depth, the stepped chapel roofs, north gable and west openings. The crest, clock and painted panels are simplified. A standing photo of the west wall and a measured section would distinguish projection errors from the estimates. Compare the square paving, shade and surrounding shop heights separately from the permanent civic outlines.

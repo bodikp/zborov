@@ -37,6 +37,10 @@ test('Bardejov follows the measured longitudinal and cross-street rises',()=>{
     total+=error;
   }
   assert.ok(total/samples.length<.3);
+  // The square looks across the low ground north of the basilica.
+  // A synthetic ridge used to project above the nave.
+  assert.equal(grade(0,-600)+287.75,269);
+  assert.ok(grade(-600,-1000)>grade(0,-600)+40);
 });
 
 test('Bardejov connects both sides of the square, bridge and residential loop in both directions',()=>{
@@ -88,6 +92,23 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       const ray=new Raycaster(eye,mouth.clone().sub(eye).normalize(),0,eye.distanceTo(mouth)+.2);
       assert.equal(ray.intersectObject(model.group).length,0,'Blocked arch '+i);
     }
+    // At the hall the stair climbs from the south. The landing must
+    // remain open beneath the glazed room when seen from the square.
+    const hallBase=level(-26.5),angle=-Math.PI/2+.079;
+    const local=(u,y,v)=>new Vector3(51.6+u*Math.cos(angle)+v*Math.sin(angle),
+      hallBase+y,-26.5-u*Math.sin(angle)+v*Math.cos(angle));
+    const testBay=(u,y)=>{
+      const eye=local(u,y,-11),toward=local(u,y,-6.85).sub(eye).normalize();
+      const hits=new Raycaster(eye,toward,0,3.72).intersectObject(model.group);
+      assert.ok(hits.every(h=>partAt(h)==='42146740'));
+      return hits.length;
+    };
+    assert.ok(testBay(2.2,2)>0,'missing plinth');
+    assert.equal(testBay(2.2,4.28),0,'solid wall across the oriel landing');
+    assert.ok(testBay(2.2,6.1)>0,'missing upper oriel');
+    const tread=u=>new Raycaster(local(u,4,-7.87),new Vector3(0,-1,0),0,4)
+      .intersectObject(model.group)[0]?.point.y-hallBase;
+    assert.ok(tread(4.2)>tread(6.5)+1,'stair should climb north');
     // The lane is banked relative to the parked vehicles' local axes.
     // Check all twelve tyre heights and ray-check the strip under each car.
     const parked=model.parts['Kpt. Nálepku · parking'].children;
