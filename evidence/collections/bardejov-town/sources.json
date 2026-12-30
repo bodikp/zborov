@@ -212,6 +212,7 @@
     },
     {
       "id": "BJ-FM-511840",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/511840/image?width=600"},
       "type": "image",
       "title": "Bardejov 511840",
       "source": "https://www.freemap.sk/#map=18/49.290829/21.275415&layers=X~I&show=gallery-viewer/511840",
@@ -228,6 +229,7 @@
     },
     {
       "id": "BJ-FM-511842",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/511842/image?width=600"},
       "type": "image",
       "title": "Bardejov 511842",
       "source": "https://www.freemap.sk/#map=18/49.290684/21.275520&layers=X~I&show=gallery-viewer/511842",
@@ -292,6 +294,7 @@
     },
     {
       "id": "BJ-FM-674878",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/674878/image?width=600"},
       "type": "image",
       "title": "Bardejov 674878",
       "source": "https://www.freemap.sk/#map=18/49.289474/21.275286&layers=X~I&show=gallery-viewer/674878",

@@ -4,12 +4,20 @@ const iron=0x343632;
 
 // The slats face local -Z. Match the shallow bend in the seat and the
 // white backrest in KE-WM-198205014 and KE-WM-198255029.
-export function slattedBench(b,x,y,z,angle){
+export function slattedBench(b,x,y,z,angle,{backless=false,length=2.08}={}){
   const axis=wall(x,z,angle),f=elevation(b,(u,h,v)=>axis(u,y+h,v));
+  if(backless){
+    for(const u of [-length/2+.345,length/2-.345]){
+      for(const v of [-.24,.24])f.box('metal',iron,u,.215,v,.055,.43,.04);
+      f.box('metal',iron,u,.41,0,.065,.05,.54);
+    }
+    for(let i=-4;i<=4;i++)f.box('boards',i%2?0x795645:0x604635,0,.47,i*.068,length,.092,.056);
+    return;
+  }
   for(let k=0;k<5;k++){
     const v=k*.105-.21,shade=k%2?0xeae9df:0xf6f4eb;
-    f.box('boards',shade,0,.456+.36*v*v,v,2.08,.052,.096);
-    f.box('boards',shade,0,.566+.104*k,.249+.021*k,2.08,.096,.057);
+    f.box('boards',shade,0,.456+.36*v*v,v,length,.052,.096);
+    f.box('boards',shade,0,.566+.104*k,.249+.021*k,length,.096,.057);
   }
   for(const u of [-.735,.735]){
     const side=elevation(b,(v,h,d)=>axis(u+d,y+h,v));

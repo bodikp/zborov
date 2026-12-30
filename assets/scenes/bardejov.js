@@ -1,14 +1,15 @@
 import * as T from 'three';
 import {townAssembly,residentialFronts} from './town.js';
-import {frontageRow} from './urban.js';
+import {seats,canopy} from '../architecture/cafe.js';
+import {frontageRow,bed} from './urban.js';
 import {streetPlot,utilityLine} from './neighbourhood.js';
 import {construction} from '../architecture/batch.js';
 import {streetLamp} from '../architecture/street-lamp.js';
 import {frame} from '../architecture/components.js';
 import {secondary} from '../architecture/secondary.js';
 import {segment,streetEdges,unit,perp,mix,add,sub,project,distance} from '../architecture/site-plan.js';
-import {properties,buildProperties,surveyedResidence} from '../architecture/property.js';
-import {basilica,hall,arcade,bridge,exitRoof} from '../architecture/bardejov.js';
+import {properties,buildProperties} from '../architecture/property.js';
+import {basilica,hall,arcade,bridge,exitRoof,powderTower,stairEnclosure,terraceHouse} from '../architecture/bardejov.js';
 import {finishLibrary} from '../materials/architecture.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
@@ -24,9 +25,10 @@ const widths={primary:8,secondary:7,tertiary:7,residential:5.6,service:3.7,footw
 const plots=survey.lots.filter(l=>l.level==='L2'&&l.street==='Kpt. Nálepku');
 const fits=Object.fromEntries(plots.map(l=>{
   const {template,eave,paint}=houses[l.no];
-  return [l.id,{template,eave,paint,source:'Regional inference · MP-167 plan'}];
+  return [l.id,{template,eave,paint,surveyed:houses[l.no],source:'Regional inference · MP-167 plan'}];
 }));
-const civic={'188074579':basilica,'42146740':hall,'113553360':b=>arcade(b,level(110))};
+const civic={'188074579':basilica,'42146740':hall,'113553360':b=>arcade(b,level(110)),
+  '113552842':terraceHouse,'113553265':powderTower,'1234309544':b=>stairEnclosure(b,survey.lots.find(l=>l.id==='1234309544').ring)};
 
 function terrain(town){
   const axis=(n,start)=>Array.from({length:n+1},(_,i)=>start+i*2+min(0,i-14)*68+max(0,i-n+14)*68);
@@ -57,8 +59,72 @@ function rowSpec(row){
     roofLights:corner?0:seed%4,roof:corner?0xab5941:[0xa55436,0x963c2b,0xba6941,0xb75c36][seed%4],
     paint:corner?0xe5bc89:palette[seed%8],recessed:true,number:no,
     shop:square&&no!=='16'&&seed%5!==1,groundSashes:!square,
-    frieze:corner||seed%7===0,pediment:!corner&&seed%8===2,returnWall:corner||id==='113552842'?1:0,
+    frieze:corner||seed%7===0,pediment:!corner&&seed%8===2,returnWall:corner?1:0,
     awning:square&&seed%4===1?0x884231:undefined};
+}
+
+// MP-167 sheet 3-8, centre of the planted bed and outer edges of the
+// three refuges. Approach widths and kerb rises are approximate.
+function junction(batch,t,strip){
+  batch.part('276195322');
+  const island=t.at(9.26,0,308.72),slate=0x5a6160;
+  // Annuli share vertices so the apron follows the approach grade.
+  const radial=(a,r,h)=>[r*cos(a),h,r*sin(a)];
+  for(let i=0;i<64;i++){
+    const a=i*PI/32,b=(i+1)*PI/32;
+    const band=(r,y,s,h,m,c)=>island.quad(m,c,radial(a,r,y),radial(b,r,y),radial(b,s,h),radial(a,s,h));
+    band(7.83,.079,13.75,.079,'asphalt',0x646263);
+    band(7.63,.086,7.82,.086,'stripe',0xdad6cb);
+    band(7.42,.075,7.42,.175,'bandStone',0xb7afa2);
+    band(5.63,.195,7.42,.175,'paving',0xb18270);
+    band(5.3,.23,5.63,.195,'bandStone',0xb1ada3);
+    band(0,.31,5.3,.23,'verge',0x657538);
+    if(i%2===0){
+      const site=island.at(0,.24,0,a).at(0,0,3.98);
+      bed(batch,(x,y,z)=>site.point(x,y*.64,z),'276195322/bed/'+i,'bank',{count:2,shoots:72});
+    }
+  }
+  // A dark central base is still visible in 2025. The upright and
+  // pole are approximate silhouettes from BJ-FM-674878.
+  island.box('courses',0x575343,0,.53,0,1.8,.52,1.75);
+  island.pipe('boards',0x89613b,[0,.76,0],[.24,4.3,0],.32,8,.09);
+  island.pipe('boards',0x735033,[.05,1.44,0],[-.74,2.37,0],.29,7,.15);
+  const lamp=t.at(23.35,0,297.7);
+  lamp.pipe('metal',slate,[0,.1,0],[0,11.5,0],.112,8,.058);
+  lamp.pipe('metal',slate,[0,11.5,0],[-1.29,11.9,0],.054);
+  lamp.box('enamel',0x7b7d7e,-1.46,11.92,0,.68,.21,.29);
+  // Fan each surveyed road out to both sides of its splitter island.
+  for(const [id,start,end,tip,base] of [
+    ['1268140431',[-5.44,294.79],[-13.53,306.47],[-4.45,303.94],[-21.4,289.92]],
+    ['1271159557',[5.97,329.16],[21.56,325.7],[11.45,322.04],[14.02,339.25]],
+    ['1271159558',[23.65,292.15],[30.14,304.17],[22.46,299.96],[38,289.79]]
+  ]){
+    batch.part(id);
+    const direction=unit(sub(end,start)),length=hypot(...sub(end,start));
+    const middle=mix(start,end,.5);
+    const axis=unit(sub(base,tip)),side=perp(axis);
+    const edge=(p,w,y)=>[-w,w].map(s=>{const [x,z]=add(p,side,s);return [x,y,z]});
+    const span=(a,b,w,v,y,m,c)=>{
+      // Short cells across as well as along the crown keep the painted
+      // surface clear at the break in grade on the Jiráskova arm.
+      const [A,B]=edge(a,w,y),[C,D]=edge(b,v,y);
+      const length=Math.ceil(hypot(...sub(a,b))),width=Math.ceil(2*max(w,v));
+      const cell=(i,j)=>mix3(mix3(A,B,i/width),mix3(C,D,i/width),j/length);
+      function mix3(P,Q,u){return P.map((p,k)=>p+(Q[k]-p)*u)}
+      for(let j=0;j<length;j++)for(let i=0;i<width;i++)
+        t.quad(m,c,cell(i,j),cell(i+1,j),cell(i+1,j+1),cell(i,j+1));
+    };
+    // Keep the whole road below the painted crossing.
+    span(add(tip,axis,-4.5),base,8.5,3.5,.073,'asphalt',0x646263);
+    span(tip,base,1.83,.19,.087,'stripe',0xe2dbce);
+    span(add(tip,axis,.45),add(base,axis,-.9),1.53,.09,.105,'verge',0x858859);
+    strip([start,end],3.17,.12,'paving',0xb39b85);
+    const normal=perp(direction);
+    for(let i=1.86;i<length/2-.92;i+=.86)for(const sign of [-1,1]){
+      const p=add(middle,direction,sign*i);
+      strip([add(p,normal,-1.49),add(p,normal,1.49)],.41,.134,'stripe',0xdedbd1);
+    }
+  }
 }
 
 function streets(batch){
@@ -88,6 +154,7 @@ function streets(batch){
     const w=widths[kind]??5;
     batch.part(id);
     for(let i=1;i<points.length;i++)(foot?walks:lanes).push(segment(points[i-1],points[i],w/2,id));
+    if(['276195322','1268140431','1271159557','1271159558'].includes(id))continue;
     if(!foot)strip(points,w+1.1,.028,'gravel',0xa69e91);
     strip(points,w,(foot?.079:setts?.057:.042)+Number(id)%13*.00031,foot?'paving':setts?'court':'asphalt',
       foot?0xc4b8a7:setts?0xa99e8d:0x676666);
@@ -131,16 +198,7 @@ function streets(batch){
   strip(route.slice(12,18),2.4,.094,'paving',0xbeb19e,flat);
   strip(route.slice(19,32),1.98,.094,'paving',0xb9af9e);
   strip(route.slice(31,39),3.3,.092,'asphalt',0x85807b);
-  batch.part('1268140431');
-  const crossing=t.at(-9.485,0,300.63,-Math.atan2(11.68,-8.09));
-  for(let i=-8;i<=8;i++)crossing.box('stripe',0xede8da,i*.78,.11,0,.42,.019,2.95);
-  batch.part('roundabout');
-  const round=t.at(10,0,307);
-  for(let i=0;i<48;i++){
-    const p=round.at(0,0,0,i*PI/24);
-    p.box('asphalt',0x625f5d,0,.037,9.1,1.92,.033,9);
-    p.box('bandStone',0xc8c1b2,0,.11,4.7,.66,.21,.24);
-  }
+  junction(batch,t,strip);
   batch.part('543108449');bridge(batch,level(245));
   for(const {id,points} of survey.walls){
     batch.part(id);
@@ -151,16 +209,23 @@ function streets(batch){
       const a=points[i-1],b=points[i],len=hypot(...sub(b,a));
       const [x,z]=mix(a,b,.5);
       const wall=flat.at(x,0,z,-Math.atan2(b[1]-a[1],b[0]-a[0]));
-      const tall=['113560492','542989633','543108451'].includes(id);
+      const tall=id==='542989633'||id==='113560492'&&i>6;
       const h=tall?2.45:1.04;
       wall.box('courses',0xb5a182,0,h-3.5,0,len+.25,7,.84);
       wall.box('ashlar',0xc5b598,0,h+.06,0,len+.29,.18,.96);
     }
   }
+  // The aerial shows three canopies beside the tower.
+  for(const [i,[x,z]] of [[14,188.4],[17.6,189.2],[16.4,193.55]].entries()){
+    batch.part('113553265/terrace/'+i);
+    const table=flat.at(x,0,z,.19);
+    canopy(table,0,0xf1e1bc);
+    seats(batch,table.point,0);
+  }
   // Inferred positions between tree pits, clear of walking lines.
   batch.part('lamps');
   for(const [x,z] of [...avenue.filter(([,z])=>(z+78)%28===0).map(([x,z])=>[x,z+6]),
-    [32,119],[32,151],[27,190],[12,240],[-33,243]]){
+    [32,119],[32,151],[12,240],[-33,243]]){
     if(nearest(x,z).d<1.6)continue;
     const lift=([a,y,b])=>[a,y+level(z)+.08,b];
     streetLamp({quad:(m,c,a,b,d,e,...args)=>batch.quad(m,c,lift(a),lift(b),lift(d),lift(e),...args)},x,z,4.6);
@@ -212,20 +277,14 @@ export function compose({textured=true}={}){
     batch.part(id);build(batch);
   }
   for(const row of survey.fronts){
+    if(civic[row.id])continue;
     const [x,z]=row.line[0];
     detail.add(x,level(z),z,b=>frontageRow(b,[row],{resolve:rowSpec,
       finish:row.id==='113553119'?exitRoof:undefined}));
   }
-  const rows=[...properties(survey.lots,{year:2026,fits,reserved:Object.keys(civic)})];
-  const entries=buildProperties(rows.filter(r=>!fits[r.lot.id]),{terrain:grade,detail,
+  const rows=properties(survey.lots,{year:2026,fits,reserved:Object.keys(civic)});
+  const entries=buildProperties(rows,{terrain:grade,detail,
     secondary:(b,p,l,h)=>secondary(frame(b,p),l,h)});
-  for(const row of rows.filter(r=>fits[r.lot.id])){
-    const {id,no,at:[x,z]}=row.lot;
-    detail.add(x,grade(x,z),z,b=>{
-      const entrance=surveyedResidence(b,row,houses[no],grade);
-      if(!entries.has(id))entries.set(id,entrance);
-    });
-  }
   const fronts=gardens(batch,detail,lanes,walks,entries);
   const trees=[];
   function tree(x,z,h,kind){
@@ -242,6 +301,7 @@ export function compose({textured=true}={}){
     if(x>-2&&x<24&&z>360&&z<447)continue;
     tree(x,z,h);
   }
+  for(const [x,z,h] of [[2.6,291,11.4],[-7.6,285.5,12],[-15,276,10]])tree(x,z,h,'lime');
   for(const [x,z] of avenue){
     tree(x,z,5.2);
     batch.part('pit/'+x);

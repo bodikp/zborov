@@ -69,12 +69,14 @@
     },
     {
       "id": "BJ-FM-511840",
-      "use": "support",
+      "use": "compare",
+      "camera": "Basta-01",
       "notes": "Tower and café edge at southern exit. Freemap 600 px preview."
     },
     {
       "id": "BJ-FM-511842",
-      "use": "support",
+      "use": "compare",
+      "camera": "Schody-01",
       "notes": "Glass stair enclosure, benches and setts at upper level. Freemap 600 px preview."
     },
     {
@@ -94,7 +96,8 @@
     },
     {
       "id": "BJ-FM-674878",
-      "use": "support",
+      "use": "compare",
+      "camera": "Jiraskova-01",
       "notes": "Roundabout looking toward walls. Construction scaffold is period-specific. Freemap 600 px preview."
     },
     {

@@ -4,6 +4,7 @@ import {Raycaster,Vector3} from 'three';
 import cameras from '../worlds/sk/bardejov/2026/cameras.json' with {type:'json'};
 import {resolveWorld} from '../tools/reconstruction.mjs';
 import {visitorPlan} from '../tools/visitor-plan.mjs';
+import {partAt} from '../assets/architecture/batch.js';
 import {distance} from '../assets/architecture/site-plan.js';
 import {compose} from '../assets/scenes/bardejov.js';
 import {route,streetGround,grade} from '../packages/world/bardejov.js';
@@ -31,7 +32,6 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     assert.equal(ground(51,-26),null);
     assert.equal(ground(-100,0),null);
     assert.ok(ground(-12,245.6)-grade(-12,245.6)>5);
-    // A passing deck test previously hid walls across two arch mouths.
     model.group.updateMatrixWorld();
     // No. 27 narrows behind the square. Its return has a roof to the
     // west and leaves the eastern part of the courtyard open.
@@ -40,6 +40,23 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     assert.ok(above(46,123)>7,'gap at the party wall between 26 and 27');
     assert.ok(above(37.5,133)>10,'missing rear wing of No. 27');
     assert.equal(above(43,133),undefined,'filled courtyard of No. 27');
+    // Check the visible surfaces as well as the pedestrian path. A
+    // single sloping road quad once covered most of the west zebra.
+    const surface=(x,z)=>new Raycaster(new Vector3(x,40,z),new Vector3(0,-1,0))
+      .intersectObject(model.group)[0];
+    for(const [x,z,id,min,max] of [[7.18,186.2,'113553265',27,29],
+      [30,205,'1234309544',4.6,4.9],[12,223,'113552842',8,10]]){
+      const hit=surface(x,z);
+      assert.equal(partAt(hit),id);
+      assert.ok(hit.point.y>min&&hit.point.y<max,id);
+    }
+    for(const s of [-1,1])for(const d of [1.86,3.58,5.3]){
+      const k=d*s/Math.hypot(8.09,11.68);
+      const hit=surface(-9.485-8.09*k,300.63+11.68*k);
+      assert.equal(partAt(hit),'1268140431');
+      assert.match(hit.object.name,/stripe$/);
+    }
+    // A passing deck test previously hid walls across two arch mouths.
     const eye=new Vector3(...cameras['Most-01'].pose.slice(0,3));
     assert.ok(eye.z>249&&eye.y-grade(eye.x,eye.z)>1);
     for(let i=-2;i<=2;i++){

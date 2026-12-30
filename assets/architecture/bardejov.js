@@ -2,6 +2,7 @@
 // Vertical dimensions, openings and pigment are estimates for street review.
 import {frame,balustrade,dormer} from './components.js';
 import {elevation,hip,turn} from './stonework.js';
+import {slattedBench} from './slatted-bench.js';
 import {sash} from './townhouse.js';
 
 const pale=0xf3e5c7,sand=0xd0b998,brick=0xa74e32,slate=0x48494a;
@@ -211,4 +212,79 @@ export function exitRoof(batch,a){
     sash(face(wing),-5.03+i*3.34,y,1.14,1.86,trim,1,i+3);
   hip(wing,'clay',roof,-1,-3.07,16.49,6.56,h,3.1,10.1);
   light(wing.at(-3.25,h+.39,-.22),1.55,3.1/3.28);
+}
+
+// Prašná bašta, way 113553265. The eaves sit above three blind
+// storeys. BJ-FM-511840 constrains the small covered stair and finial.
+export function powderTower(batch){
+  const t=frame(batch).at(7.18,.97,186.2,-.194);
+  const render=0xe8c998;
+  const h=15.53,rise=10.8;
+  t.box('limewash',render,0,h/2-.18,0,7.72,h+.32,8.2);
+  t.box('boards',0x5e392b,0,h-.06,0,8.43,.18,8.84);
+  hip(t,'clay',0xae5835,0,0,8.58,8.94,h,rise,.04);
+  t.pipe('metal',slate,[0,h+rise,0],[0,h+rise+1.57,0],.052);
+  for(const y of [h+rise+.5,h+rise+1.16])t.pipe('metal',slate,[-.36,y,0],[.36,y,0],.038);
+  for(let i=0;i<4;i++){
+    const f=t.at(0,0,0,i*Math.PI/2),d=i%2?4.29:4.47;
+    // A narrow dormer set into each plane of the pyramidal roof.
+    const vent=f.at(0,h+2,d*(1-2/rise)+.04);
+    vent.pane('joinery',0x352920,0,.49,0,.41,.98);
+    for(const s of sides)vent.quad('clay',brick,[s*.33,0,.05],[s*.33,0,-.32],
+      [0,1.35,-.94],[0,1.35,.05]);
+  }
+  for(const u of [-2.7,0,2.7])t.at(3.87,h-3.1,u,Math.PI/2).pane('joinery',0x30221d,0,0,0,.2,.28);
+  const stair=t.at(2.5,0,-4.82,Math.PI/2);
+  stair.box('render',0xddb67f,0,2.12,0,3.16,4.46,1.55);
+  gable(stair,3.6,1.92,4.35,2.35,render);
+  stair.pane('boards',0x483125,0,1.05,.79,1.23,2.1);
+  for(let i=0;i<3;i++)stair.box('bandStone',sand,0,i*.15,1.43-i*.24,1.56,.16,.31);
+}
+
+// Glazed head of the stairs, way 1234309544. The north edge faces
+// the four backless seats. The curved rim follows the surveyed return.
+export function stairEnclosure(batch,ring){
+  const steel=0x50585b,glass=0x91b7b3;
+  const t=frame(batch),base=.97,top=4.72;
+  const at=([x,z],y)=>[x,y,z];
+  for(const [i,a] of ring.entries()){
+    const b=ring[(i+1)%ring.length],n=i===ring.length-1?3:i===0?4:1;
+    const p=(j,y)=>at(a.map((v,k)=>v+(b[k]-v)*j/n),y);
+    for(let j=0;j<n;j++){
+      t.quad('glazing',glass,p(j,base),p(j+1,base),p(j+1,top),p(j,top));
+      t.pipe('metal',steel,p(j,base),p(j,top),.051,6);
+    }
+    for(const y of [top,base+.045])t.pipe('metal',steel,at(a,y),at(b,y),.075,6);
+    t.quad('glazing',glass,at(a,top),at(b,top),[30,top,206],[30,top,206]);
+  }
+  const f=t.at(27.67,base,202.5,-.154);
+  for(const u of [1.63,3.65]){
+    for(const v of [0,4.47])f.box('metal',steel,u,1.88,v,.12,3.75,.14);
+    f.box('glazing',glass,u,1.84,2.24,.025,3.68,4.47);
+    f.box('metal',steel,u,3.7,2.24,.16,.14,4.47);
+  }
+  f.box('metal',0x3c4445,2.64,2.9,1.02,2.02,1.35,2.05);
+  f.pane('glass',0x586562,2.64,1.1,1.03,2.04,2.2);
+  for(const x of [.02,1.63,4.04,6.12]){
+    const [u,y,v]=f.point(x,0,-2.04);
+    slattedBench(batch,u,y,v,.154+Math.PI/2,{backless:true,length:3.75});
+  }
+}
+
+// Low end wall and chamfered gable behind the glazed stair in BJ-FM-511842.
+// West of the high path, the lighter north end faces the terrace café.
+export function terraceHouse(batch){
+  const t=frame(batch).at(12.27,.97,223.08,-.085),paint=0xead49e;
+  const w=9.58,d=15.2,h=5.74;
+  t.box('render',paint,0,h/2-.32,0,w,h+.64,d);
+  t.box('courses',0x99806a,0,.41,0,w+.13,.86,d+.13);
+  hip(t.at(0,0,0,Math.PI/2),'clay',0xa35035,0,0,d+.58,w+.54,h,2.45,d-2.9);
+  const end=t.at(0,0,-d/2,Math.PI);
+  end.polygon('render',paint,[[-w/2,h-.03,0],[w/2,h-.03,0],[2.76,h+1.67,0],[-2.76,h+1.67,0]]);
+  for(const s of sides)end.pipe('standing',slate,[s*w/2,h,.05],[s*2.76,h+1.67,.05],.078);
+  end.box('standing',slate,0,h+1.67,.04,5.54,.12,.14);
+  const street=t.at(w/2,0,0,Math.PI/2);
+  for(const u of [-5.4,-2.2,1.8,5.2])sash(face(street),u,3.1,1.16,1.86,pale,0,1);
+  street.pane('boards',0x422d25,0,1.22,.06,1.36,2.46);
+  street.box('skim',pale,0,h-.31,.06,d,.26,.22);
 }

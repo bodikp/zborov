@@ -69,7 +69,7 @@ export function* properties(lots,{year,fits={},reserved=[],custom=[]}){
     }
     const {house,eave}=rectangularProperty(lot,year,fits[lot.id]);
     const local=overrides.has(lot.id);
-    yield {lot,house:local?null:house,eave,local};
+    yield {lot,house:local?null:house,eave,local,surveyed:fits[lot.id]?.surveyed};
   }
 }
 
@@ -91,8 +91,9 @@ export function buildProperties(rows,{terrain,detail,secondary,custom,decorate})
       // A side entrance can face away from the street. Route from the
       // outermost tread of the selected door, never its wall centre.
       let garage;
-      const {entrance}=placeHouse(b,house,{point,height:eave,terrain,
-        onEntrance:opening=>{if(opening.drive)garage??=opening}});
+      const entrance=row.surveyed?surveyedResidence(b,row,row.surveyed,terrain):
+        placeHouse(b,house,{point,height:eave,terrain,
+          onEntrance:opening=>{if(opening.drive)garage??=opening}}).entrance;
       if(entrance){
         if(!entrances.has(lot.id))entrances.set(lot.id,{...entrance,garage});
         decorate?.(b,point,lot,entrance);
@@ -104,7 +105,7 @@ export function buildProperties(rows,{terrain,detail,secondary,custom,decorate})
 
 // Use the surveyed street edge as the local X axis. The outward normal
 // is (-dz, dx) in east/south metres. The house and the approach planner share the emitted doorway.
-export function surveyedResidence(batch,{house,lot,eave},fit,terrain){
+function surveyedResidence(batch,{house,lot,eave},fit,terrain){
   const {ring,at:[x,z]}=lot;
   const {edge,entry,bays,ridge,rise,tone,stack}=fit;
   const [a,b]=ring[edge],[u,v]=ring[(edge+1)%ring.length];
@@ -114,7 +115,6 @@ export function surveyedResidence(batch,{house,lot,eave},fit,terrain){
   const {wall}=house.parts;
   const shell={...house,parts:{...house.parts,entry,bays}};
   const t=frame(batch,point);
-  batch.part(lot.id);
   batch.exposeRoof?.('standing');
   const level=surveyedRoof((m,...args)=>t.quad(m==='wall'?wall:m==='oak'?'joinery':m,...args),
     ring.map(local),{eave,rise,ridge,material:'standing',tone,wall:house.wallTone});
