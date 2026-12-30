@@ -3,7 +3,7 @@ import {nets} from './nets.js';
 
 // Control points in tenths of a millimetre. The front and rear corner
 // assemblies are fixed to the wings and reflected across the centreline.
-export function optics(body){
+export function optics(body,sculpt=false){
   const batch=new Map();
   function mat(name,color,roughness,metalness){
     const m=new T.MeshStandardMaterial({name,color,roughness,metalness,side:T.DoubleSide});
@@ -53,16 +53,44 @@ export function optics(body){
       patch(gasket,32,2,(u,v)=>point(u,j+(1-2*j)*.026*v,.014));
     }
     if(!rear){
-      patch(gasket,32,12,(u,v)=>point(u,v,.002));
-      for(const [cx,rx] of [[.25,.19],[.643,.173]]){
-        patch(silver,36,10,(u,v)=>{
-          const a=u*2*Math.PI,r=v*.96;
-          return point(cx+rx*r*Math.cos(a),.49+.356*r*Math.sin(a),.005+.01*r*r+.001*Math.cos(12*a));
-        });
-        patch(lamp,24,5,(u,v)=>point(cx+.041*v*Math.cos(u*6.283),.49+.081*v*Math.sin(u*6.283),.016-.005*v));
+      if(sculpt){
+        // Approximate reflector footprints along the curved lens, inner to outer.
+        // The bowls are stamped with flutes and a separate rolled lip.
+        const {name}=body;
+        const bowls={
+          fabia:[[.28,.415,.238,.338],[.696,.485,.155,.279]],
+          kodiaq:[[.233,.55,.173,.287],[.602,.53,.159,.311]],
+          sprinter:[[.222,.442,.18,.368],[.578,.453,.165,.376]],
+          t5:[[.241,.477,.159,.34],[.62,.48,.176,.379]]
+        }[name];
+        const dark=name==='kodiaq'||name==='t5';
+        patch(dark?gasket:crystal,32,12,(u,v)=>point(u,v,.003));
+        for(const [cx,cy,rx,ry] of bowls){
+          const at=(a,r,h)=>point(cx+rx*r*Math.cos(a),cy+ry*r*Math.sin(a),h);
+          patch(silver,64,8,(u,v)=>at(u*2*Math.PI,v,.006+.009*v*v+.0012*v*Math.cos(u*32*Math.PI)));
+          patch(crystal,48,5,(u,v)=>at(u*2*Math.PI,.94+.102*v,.015+.002*Math.sin(Math.PI*v)));
+          patch(lamp,32,6,(u,v)=>at(u*2*Math.PI,v*(dark?.54:.23),.017-.007*v*v));
+        }
+        if(name==='kodiaq'){
+          // Lower light guide turns up toward the wing.
+          patch(crystal,36,3,(u,v)=>point(.02+.927*u,.065+.13*v+.23*u**5,.016));
+        }else{
+          patch(crystal,40,4,(u,v)=>point(.036+.91*u,.846+.099*v,.015+.001*Math.sin(40*Math.PI*u)));
+          patch(silver,12,8,(u,v)=>point(.817+.14*u,.173+.606*v,.012+.002*Math.cos(u*12*Math.PI)));
+          patch(signal,6,8,(u,v)=>point(.858+.047*u,.379+.235*v,.016));
+        }
+      }else{
+        patch(gasket,32,12,(u,v)=>point(u,v,.002));
+        for(const [cx,rx] of [[.25,.19],[.643,.173]]){
+          patch(silver,36,10,(u,v)=>{
+            const a=u*2*Math.PI,r=v*.96;
+            return point(cx+rx*r*Math.cos(a),.49+.356*r*Math.sin(a),.005+.01*r*r+.001*Math.cos(12*a));
+          });
+          patch(lamp,24,5,(u,v)=>point(cx+.041*v*Math.cos(u*6.283),.49+.081*v*Math.sin(u*6.283),.016-.005*v));
+        }
+        patch(signal,5,10,(u,v)=>point(.865+.037*u,.24+.53*v,.012));
+        patch(crystal,32,2,(u,v)=>point(.04+.91*u,.835+.053*v,.014));
       }
-      patch(signal,5,10,(u,v)=>point(.865+.037*u,.24+.53*v,.012));
-      patch(crystal,32,2,(u,v)=>point(.04+.91*u,.835+.053*v,.014));
       patch(cover,32,18,(u,v)=>point(u,v,.018+.007*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)));
     }else{
       patch(red,32,18,(u,v)=>point(u,v,.016));

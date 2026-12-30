@@ -97,7 +97,7 @@ SAMPLES=4 bash "$t/render.sh" "$d" "$HDRI" colour final
 
 ## E12 · Paired fit
 
-The opt-in fleetStudy uses E12 by default. Pass paired:false for E11. Run the [four comparisons](../../../docs/experiments/vehicle-realism-v2/comparisons/E12/README.md) in a fresh directory from the repository root.
+Pass {sculpt:false} for E12 or {paired:false} for E11. Run the [four comparisons](../../../docs/experiments/vehicle-realism-v2/comparisons/E12/README.md) in a fresh directory from the repository root.
 
 ```sh
 t=tools/vehicle-v2/fleet
@@ -107,3 +107,16 @@ SAMPLES=4 bash "$t/render.sh" "$d/paired" "$HDRI" colour final
 ```
 
 The two crossed trials reuse parked GLBs for depth and mask measurements only. The paired trial rebuilds the full moving vehicle. The script checks the fitted controls against control.js before testing that factory.
+
+## E13 · Lamp and grille refinement
+
+The study factory now defaults to [E13](../../../docs/experiments/vehicle-realism-v2/comparisons/E13/README.md). The paired.sh command above also builds detail (E13) and fixed (E13 with E12 cameras). The second fit uses the previous stage’s nodes.json, camera poses, material labels and reciprocal depth. The comparison keeps the old coarse-stage plate coordinate only to reproduce E12 exactly.
+
+To measure local colour residuals, place the original eight photos at the root of the comparison folder as fabia1.jpg through t52.jpg with their original resolution. Render E12 and E13 in their own cameras.
+
+```sh
+for stage in paired detail; do
+  SAMPLES=4 bash "$t/render.sh" "$d/$stage" "$HDRI" colour final
+done
+python "$t/colour.py" "$d" paired/final detail/final --parts
+```

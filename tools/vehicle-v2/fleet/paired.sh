@@ -16,8 +16,20 @@ cp "$root/paired/nodes.json" "$root/geometry"
 for stage in refit geometry; do
   PARKED="$root/baseline/final" node "$t/raster.mjs" "$root/$stage" final
 done
-node "$t/raster.mjs" "$root/paired" final --check --finish --export
+node "$t/raster.mjs" "$root/paired" final --check --finish --export --e12
 for stage in baseline refit geometry paired; do
+  d="$root/$stage"
+  python "$t/fit.py" "$d" final
+  python "$t/refine.py" "$d" final tmp --measure
+  python "$t/grille.py" "$d" final
+done
+python "$t/joint.py" "$root/paired" "$root/detail" --detail
+cmp "$root/detail/detail.js" "$t/detail.js"
+node "$t/raster.mjs" "$root/detail" final --check --finish --export
+mkdir -p "$root/fixed"
+cp "$root/paired/poses.json" "$root/fixed"
+PARKED="$root/detail/final" node "$t/raster.mjs" "$root/fixed" final
+for stage in detail fixed; do
   d="$root/$stage"
   python "$t/fit.py" "$d" final
   python "$t/refine.py" "$d" final tmp --measure

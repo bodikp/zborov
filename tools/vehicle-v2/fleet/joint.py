@@ -11,7 +11,12 @@ from calibration import axes
 
 base,dest=map(Path,sys.argv[1:3])
 dest.mkdir(exist_ok=True,parents=True)
+detail='--detail' in sys.argv
 read=lambda p:json.loads(p.read_text())
+if detail:
+    # Reuse the coarse controls to restrain the SUV cabin during refinement.
+    prior=np.array(read(base/'nodes.json')['kodiaq'])
+    cabin=slice(3,10)
 obs=read(Path(__file__).with_name('observations.json'))
 poses=read(base/'poses.json')
 types=read(base/'types.json')
@@ -89,11 +94,11 @@ def sample(key,i,t,nodes):
         dist=nd.distance_transform_edt(~ref)-nd.distance_transform_edt(ref)
         dist=nd.gaussian_filter(dist-.5*np.sign(dist),1.)
         rows.append((name,points,np.array([dist,*np.gradient(dist)[::-1]]),weight))
-    collect('shell',np.isfinite(depth),outline,1.5,'outline')
+    collect('shell',np.isfinite(depth),outline,3. if detail else 1.5,'outline')
     screen,lamp=regions[key][:2] if i==0 else rear[key][::-1]
     if screen:collect('screen',layer('safety glass'),screen,1.65)
-    collect('lamp',layer('lamp cover') if not i else layer('stop light','clear optic','ribbed acrylic'),lamp,3.2)
-    if not i:collect('grille',layer('radiator inset'),traces[key],3.6,'hull')
+    collect('lamp',layer('lamp cover') if not i else layer('stop light','clear optic','ribbed acrylic'),lamp,(24 if key=="kodiaq" else 13) if detail else 3.2)
+    if not i:collect('grille',layer('radiator inset'),traces[key],14. if detail else 3.6,'hull')
     y,x=np.where(layer('safety glass'))
     flank=np.zeros_like(ids,dtype=bool)
     pos=xyz(y,x)
@@ -102,12 +107,17 @@ def sample(key,i,t,nodes):
     flank[y[keep],x[keep]]=True
     if keep.sum()>50:collect('side',flank,side_windows[view],.75,'hull')
     plate=xyz(*np.where(layer('plate'))).mean(0)
-    hubs=[[t['L']/2-t['O']-j*t['B'],t['r'],side*t['W']/2] for j in [0,1]]
+    # The visible tyre flank sits 21 mm inside the nominal body width.
+    track=t['W']/2-(.021 if detail else 0.)
+    hubs=[[t['L']/2-t['O']-j*t['B'],t['r'],side*track] for j in [0,1]]
     fixed=np.array([*hubs,plate])
-    marks=np.array([front[:2],back[:2],plates[view]])
+    # Keep the old, misplaced plate mark only to reproduce frozen E12.
+    marks=np.array([front[:2],back[:2],plates[view] if detail or view!='kodiaq1' else (51,95)])
     P=np.vstack([fixed]+[a[1] for a in rows])
     B=basis(P,t,nodes)
     B[:3]=0
+    if detail and key=='kodiaq':
+        P[3:]-=basis(P[3:],t,prior[cabin]).sum(1)
     scales=np.array([.37,.31,.96,3.2,2.7,q[5]*.13,1.15])
     def pose(p):
         a=q.copy()
@@ -133,7 +143,7 @@ def sample(key,i,t,nodes):
             J[:,:,14+j::3]=(project(p,X+dx)-uv)[:,:,None]*10000*B[:,None,:,j]
         err=[(uv[:3]-marks).ravel()]
         jac=[J[:3].reshape(-1,len(p))]
-        wt=[np.repeat([63,63,18],2)]
+        wt=[np.repeat([72,72,8] if detail else [63,63,18],2)]
         start=3
         for name,points,d,weight in rows:
             part=slice(start,start+len(points))
@@ -150,24 +160,48 @@ result={}
 for key in obs:
     t=types[key]
     nodes=controls(t)
+    if detail:
+        # Paired rows along each lens and the radiator lip.
+        nodes[:,6:]*=.55
+        l,w=t['L']/2,t['W']/2
+        level={'fabia':.75,'kodiaq':.951,'sprinter':.89,'t5':.967}[key]
+        nodes=np.vstack([nodes,[
+            [l-d,level+dy,w-dz,.294,.166,.241,.032,.029,.024]
+            for d,dz in [(.055,.47),(.122,.259),(.335,.103)] for dy in [-.085,.084]
+        ]])
+        nodes=np.vstack([nodes,[
+            [l-.03,level+dy,z,.306,.167,.236,0,.033,.023]
+            for dy in [-.111,.083] for z in [0.,.26]
+        ]])
+        if key=='kodiaq':
+            nodes[cabin,6:]=0
+            nodes=np.vstack([nodes,[
+                [-l+dx,.94+dy,w-dz,.32,.24,.23,.039,.034,.032]
+                for dx,dz in [(.061,.28),(.20,.086)] for dy in [-.123,.115]
+            ]])
     pairs=[sample(key,i,t,nodes) for i in range(2)]
     p=np.zeros(14+3*len(nodes))
     for j in range(12):
         err,J,w=[np.concatenate(a) for a in zip(*(fn(p) for fn,_ in pairs))]
         if j in [0,11]:print(key,j,round(np.average(abs(err),weights=w),3),err[:6].round(1))
         W=w/np.hypot(1.,err/8.)
-        penalty=np.diag(np.r_[np.full(14,210),np.full(len(p)-14,540)])
+        camera,body=((175 if key=='kodiaq' else 480),180) if detail else (210,540)
+        penalty=np.diag(np.r_[np.full(14,camera),np.full(len(p)-14,body)])
         if '--pose' in sys.argv:penalty[14:,14:]*=100000000
         step=np.linalg.solve(J.T@(W[:,None]*J)+penalty,-J.T@(W*err)-penalty@p)
         p=np.clip(p+.62*step,-1.25,1.25)
     for i,(_,pose) in enumerate(pairs):
         poses[key+str(i+1)]['pose']=pose(p)[:8].tolist()
     nodes[:,6:]*=p[14:].reshape(-1,3)
+    if detail and key=='kodiaq':
+        nodes[cabin,6:]=-prior[cabin,6:]
     result[key]=nodes.round(6).tolist()
 (dest/'poses.json').write_text(json.dumps(poses,indent=1)+'\n')
 (dest/'nodes.json').write_text(json.dumps(result)+'\n')
-with (dest/'control.js').open('w') as out:
-    print('// Generated by joint.py from paired E11 projections. Metres.\nexport const control={',file=out)
+name='detail' if detail else 'control'
+with (dest/(name+'.js')).open('w') as out:
+    source='E12' if detail else 'E11'
+    print(f'// Generated by joint.py from paired {source} projections. Metres.\nexport const {name}={{',file=out)
     for key,rows in result.items():
         print('  '+key+':[',file=out)
         for row in rows:print('    '+json.dumps(row,separators=(',',':'))+',',file=out)

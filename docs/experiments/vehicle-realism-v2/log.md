@@ -331,3 +331,7 @@ Followed the E10 review with a sloped upper Sprinter cab, wheels specific to the
 ## E12 · Paired body and camera fit
 
 Crossed both generations of cameras and bodies to isolate registration effects. Grilles improved with either camera set. The Kodiaq holdout worsened and the Fabia front still needs work. [Results and inspection renders](comparisons/E12/README.md).
+
+## E13 · Local lamp and grille controls
+
+Corrected the Kodiaq plate mark for the second stage, restrained its cabin deformation and rebuilt the four reflector designs. The third Kodiaq silhouette partially recovered. Fixed cameras show a grille gain but no overall lamp gain. Added local RGB checks to distinguish coverage from internal appearance. [Images and measurements](comparisons/E13/README.md).

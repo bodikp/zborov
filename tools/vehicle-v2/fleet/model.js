@@ -1,3 +1,4 @@
+import {detail} from './detail.js';
 import {control} from './control.js';
 import {localFit} from './local.js';
 import {crown,wheel} from './coach.js';
@@ -22,14 +23,15 @@ export function shell(key,{bare=false,panels=false,coach=false}={}){
   return vehicle(key,true,{study});
 }
 
-export function fleetStudy(key,{textured=true,coach=true,paired=coach}={}){
+export function fleetStudy(key,{textured=true,coach=true,paired=coach,sculpt=paired}={}){
   const car=shell(key,{bare:true,panels:true,coach});
   for(const stage of fields)refine(car,stage[key],true);
-  optics(car);
+  optics(car,sculpt);
   plates(car,coach);
   envelope(car);
   if(coach)crown(car);
   if(paired)localFit(car,control[key]);
+  if(sculpt)localFit(car,detail[key]);
   if(textured)finish(car);
   return car;
 }
