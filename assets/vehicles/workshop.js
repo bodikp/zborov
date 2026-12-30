@@ -1303,7 +1303,10 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
       const normal=(x,y)=>V([s*(shoulder(x+.001,y)-shoulder(x-.001,y)),
         s*(shoulder(x,y+.001)-shoulder(x,y-.001)),-.002]);
       if(study?.arches){
-        study.arches.skin({s,x0,x1,top,paint,surface,shoulder,normal,y0,f,b,r});
+        const cut=study.rearCut;
+        if(cut&&Math.abs(x0-tail)<.01)x0=-.986;
+        if(cut&&Math.abs(x1-tail)<.01)x1=-.99;
+        study.arches.skin({s,x0,x1,top,paint,surface,shoulder,normal,y0,f,b,r,cut,waist});
         return;
       }
       const tip=estate&&x1===l;
@@ -1395,7 +1398,9 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
         skin(s,x+reveal,q-reveal,()=>waist);
         const top=estate?1.37:belt;
         const p=[point(x,waist),point(q,waist),point(Q,top,highZ),point(X,top,highZ)];
-        {
+        if(study?.glazing&&!(sprinter&&rear)){
+          study.glazing({key,p,part:rear?'rear':'front',surface,glass,paint,black,bright});
+        }else{
           if(estate){
             const at=(u,v)=>point((x+(q-x)*u)*(1-v)+(X+(Q-X)*u)*v+(rear?0:.151*u*v*(1-v)),
               waist+(top-waist)*v,d+(highZ-d)*v+.018*Math.sin(pi*v)+.004*Math.sin(pi*u));
@@ -1416,9 +1421,13 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
           for(let i=0;i<4;i++)if(sprinter&&rear&&study?.pressings)rod(p[i],p[(i+1)%4],.014,paint);
           else if(!estate||rear||i!==1)rod(p[i],p[(i+1)%4],estate?(i===0?.009:.019):i===0?.018:.029,i===0?bright:black);
         }
-        const divisions=estate?64:9;
+        const divisions=estate||study?.rearCut?64:9;
         const seam=i=>{
           const v=i/divisions,X=tailCut(x,v);
+          if(study?.rearCut&&rear){
+            const y=atHeight(-.99,waist,v),a=study.rearCut(-.99,y,waist);
+            return point(a,y,shoulder(a,y)+.001);
+          }
           const y=estate&&rear?Math.max(lower(X),y0+(waist-y0)*v):atHeight(X,waist,v);
           return point(X,y,shoulder(X,y)+(estate?.0014:0));
         };
@@ -1453,7 +1462,7 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
           box((from+q)/2,.266,s*.842,q-from,.018,.039,paint,.008);
         }else{
           // Sliding door pulls sit at the leading edge, next to the cab pull.
-          const handle=study?.cargoCut&&rear?q-.161:x+.161;
+          const handle=study?.rearCut&&rear?x+.456:study?.cargoCut&&rear?q-.161:x+.161;
           const grip=shoulder(handle,waist-.083);
           oval(handle,waist-.083,s*grip,.107,.032,.009,black);
           box(handle,waist-.083,s*(grip+.019),.153,.031,.039,classic?bright:paint,.012);
@@ -1463,7 +1472,7 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
             const h=sprinter?.81:.644;
             if(end>a+.026)box((a+end)/2,h,s*(shoulder((a+end)/2,h)+.009),
               end-a-.021,sprinter?.026:.088,.026,paint,.011);
-          }else{
+          }else if(!study?.rearCut){
             const lineY=waist-(van?.315:.147);
             box((x+q)/2,lineY,s*shoulder((x+q)/2,lineY),width-.011,.016,.019,van?black:paint);
           }
@@ -1558,9 +1567,11 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
               rod(at(k-1),at(k),.0022,black,6);
             }
           }
+        }else if(study?.glazing&&(suv||key==='t5')){
+          study.glazing({key,p:quarter,part:'quarter',surface,glass,paint,black,bright});
         }else if(sprinter&&study?.pressings)study.pressings.sideBlank(surface,paint,quarter);
         else face(classic||hatch||sprinter?paint:glass,...quarter);
-        if(!estate)for(let i=0;i<4;i++)rod(quarter[i],quarter[(i+1)%4],.025,paint);
+        if(!estate&&!(study?.glazing&&(suv||key==='t5')))for(let i=0;i<4;i++)rod(quarter[i],quarter[(i+1)%4],.025,paint);
         if(suv){
           box((b+f)/2,.264,s*(w-.04),B-2*(r+.082),.119,.076,black,.032);
           if(!study?.arches)for(const cx of [f,b])for(const q of sides){
@@ -1601,6 +1612,10 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
         oval(cx-.022,cy+.006,s*cz,.011,.049,.094,bright);
         surface(bright,14,3,(u,v)=>point(cx+.079*Math.cos(1.115*u)-.015*Math.sin(1.115*u),
           cy-.012+.009*v,cz+.108*Math.sin(1.115*u)));
+        joint='';
+      }else if(study?.mirror&&!sprinter){
+        action('Front doors','y',s*1.16,head,0,s*d);
+        study.mirror({key,head,waist,s,w,rod,oval,surface,black,paint,bright});
         joint='';
       }else{
         rod(point(head-.05,waist),point(head-.15,waist+.076,w+.082),.019,black);

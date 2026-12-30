@@ -186,3 +186,7 @@ Use --e18 with raster.mjs to reproduce the previous panels. Run `python tools/ve
 ### E20–21 rear panels and door cuts
 
 The current study uses the van sliding-door cuts and the Fabia II rear assembly by default. Use `--e19` with `raster.mjs` to reproduce the previous study. In JS, `fleetStudy('fabia',{alloy:false})` keeps the six-hole covers with the new rear. `cuts.py OLD NEW` reads parked exports under each run's `final/` and the 480 × 319 Fabia rear camera from `poses.json`. See the [clay review](../../../docs/experiments/vehicle-realism-v2/comparisons/E21/README.md).
+
+### E22 · Side glass and door geometry
+
+Use `--e21` with `raster.mjs` or `fleetStudy(key,{panes:false})` for the preceding version. Run `node tools/vehicle-v2/fleet/check-glazing.mjs RUN/final` on the current parked exports. The test checks which door owns each pane and mirror and samples the T5 quarter window at seven stations. `pressings.py RUN e21 final` also compares the eight side-window regions. [Visual review](../../../docs/experiments/vehicle-realism-v2/comparisons/E22/README.md).

@@ -8,6 +8,15 @@ from scipy.ndimage import gaussian_filter
 root = Path(sys.argv[1])
 trials = sys.argv[2:]
 regions = {
+    'fabia1-glazing': [290,116,316,23,434,23,450,78],
+    'fabia2-glazing': [244,32,376,22,438,96,275,114],
+    'fabia2-door': [245,98,343,96,364,205,312,230,241,111],
+    'kodiaq1-glazing': [203,66,218,21,280,22,308,59],
+    'kodiaq2-glazing': [45,66,83,18,175,20,186,67],
+    'sprinter1-glazing': [216,146,261,49,298,58,298,156],
+    'sprinter2-glazing': [14,143,39,80,61,79,58,149],
+    't51-glazing': [25,99,32,28,173,27,211,133],
+    't52-glazing': [221,20,411,46,448,125,221,131],
     'sprinter1-side': [296, 56, 382, 68, 388, 143, 296, 168],
     'sprinter2-side': [56, 77, 225, 52, 212, 215, 47, 174],
     'sprinter2-doors': [247, 55, 367, 65, 371, 166, 242, 163],

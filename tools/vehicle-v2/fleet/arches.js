@@ -7,7 +7,7 @@ const pi=Math.PI;
 
 // Split the pressing exactly at the tangent points. A regular X grid
 // interpolates across the vertical legs of the opening, leaving spikes.
-export function skin({s,x0,x1,top,paint,surface,shoulder,normal,y0,f,b,r}){
+export function skin({s,x0,x1,top,paint,surface,shoulder,normal,y0,f,b,r,cut,waist}){
   const radius=r+.041;
   const cuts=[x0,x1];
   for(const ax of [f,b])for(const x of [ax-radius,ax+radius])if(x>x0&&x<x1)cuts.push(x);
@@ -23,7 +23,8 @@ export function skin({s,x0,x1,top,paint,surface,shoulder,normal,y0,f,b,r}){
       const x=arc?ax+radius*Math.cos(t):lo+(hi-lo)*u;
       const bottom=arc?r+radius*Math.sin(t):y0;
       const y=bottom+(top(x)-bottom)*v;
-      return [x,y,s*shoulder(x,y)];
+      const a=cut?cut(x,y,waist):x;
+      return [a,y,s*shoulder(a,y)];
     },normal);
   }
 }

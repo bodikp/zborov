@@ -363,3 +363,7 @@ Pressed the Sprinter cargo panels and fitted rigid van guide rails after deforma
 ## E20–21 · Fabia II rear reconstruction and van door cuts
 
 An independent clay review exposed a broken bumper corner, projecting plate block, floating lamps and a gap at the rear pillar. Rebuilt the rear in final vehicle coordinates. Compared the export with E19 from the same camera and checked the moving hatch separately. [Review and remaining issues](comparisons/E21/README.md).
+
+## E22 · Door geometry and side glazing
+
+Replaced flat panes on four vehicles. Recut the Fabia rear doors at the wheel arch, fitted door-mounted mirrors and corrected the van side panels. [Photo regions, clay and paint comparison](comparisons/E22/README.md).

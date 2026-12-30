@@ -1,0 +1,16 @@
+region pixels e21-rgb e21-gradient final-rgb final-gradient
+fabia1-glazing 10343 51.92 12.29 46.74 11.32
+fabia2-glazing 12175 72.86 9.91 68.59 11.04
+fabia2-door 10466 61.43 7.32 59.02 7.06
+kodiaq1-glazing 3489 105.84 17.3 99.26 19.21
+kodiaq2-glazing 5514 85.11 14.31 73.53 13.78
+sprinter1-glazing 6123 70.82 9.97 63.84 10.23
+sprinter2-glazing 2007 122.07 18.14 115.47 17.59
+t51-glazing 13764 57.72 11.38 52.71 11.88
+t52-glazing 19461 68.71 10.62 64.29 11.19
+sprinter1-side 8453 61.4 5.35 61.07 5.35
+sprinter2-side 21962 51.23 5.24 50.65 5.3
+sprinter2-doors 13125 52.47 5.04 52.41 5.07
+t51-guide 1225 24.03 8.6 21.6 8.44
+t52-guide 4690 27.39 8.3 27.27 8.25
+fabia2-plate 3104 46.27 12.04 46.26 12.04
