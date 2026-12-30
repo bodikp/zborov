@@ -194,3 +194,23 @@ The second build from cached V4 input reproduced all 19 sets of landmark scores.
 [Clay](winter/kodiaq-clay.jpg) · [Reflection stripes](winter/kodiaq-stripe.jpg) · [Cycles](winter/kodiaq-cycle.png) · [Openings](winter/access.jpg)
 
 The 12 angles and source pairs show insufficient relief below the handles, an early quarter-window termination, a blocky rear bumper, uneven reflection around the rear arch and a shallow hatch recess. The winter mean errors conceal these problems. In the [original cameras](winter/scorecard.json), the fit means regressed from 1.08 and 1.71 to 9.20 and 7.89 px. The three checks now read 21.85, 31.89 and 9.88 px. [Component regression chart](winter/kodiaq-edges.png). Reconcile camera and trim differences before merging either shape into the other.
+
+## Checkpoint 8 · Scout mirrors, doors and pane boundaries
+
+The winter generator now includes this revision. The standard four-car export is unchanged. The comparison here uses bd94f434 as the earlier winter export. The earlier column in [winter-errors.json](panes/winter-errors.json) still measures the checkpoint 6 baseline. No camera or observation in that file changed.
+
+[Matched detail crops](panes/details.png) · [Visible glass and housing contours in blue, manual boxes in orange](panes/visible.png) · [Signed residuals](panes/visible.json)
+
+| Frame | Worst mirror edge before → after, px | Full glass worst edge, px | Visible glass worst edge, px |
+|---|---:|---:|---:|
+| 11 | 11.34 → 1.98 | 10.30 | 7.33 |
+| 16 | 8.16 → 3.10 | 3.89 | 3.00 |
+| 17 | 11.71 → 1.35 | 1.94 | 2.00 |
+| 20 | 8.52 → 1.96 | 20.03 | 4.33 |
+| 18, check | 19.11 → 8.46 | 6.21 | 7.00 |
+| 19, check | 3.80 → 4.21 | 2.10 | 2.00 |
+
+1. Fit mirror rake, taper, sweep, position and dimensions to the four training boxes with a door clearance prior. Rounded the lateral placement out by about 1 mm. The first cylindrical stalk contacted the pillar cover and window bead. A second stalk was too thin in the three-quarter views. Replaced it with a tapered curved foot mounted below the sill. The [closed report](panes/kodiaq-finish.interfaces.json) lists mirror contacts only at the foot with the door and housing. Static interfaces elsewhere still need review.
+2. The mirror concealed part of the glazing near the A-post. Rasterized named parts with the full vehicle in the depth buffer at 3× resolution and measured the surviving pixels. The full projection still tests all vertices, including those behind the mirror. Both scores remain available. Neither test describes the complete shape of each pane.
+3. Linear interpolation across multiple competing cut constraints left a jagged C-post. Bisected sign-changing edges, shared the result across neighbouring faces and separated the small rear door light with a real post. Added rising relief in the lower doors. Widened the rear pillar after the first divider trial. Profile scans at y=260 and 270 still put the last transition 24 and 35 px behind the apparent end of the transparent area. The outer window surround continues beyond that. Interior shadows and the far-side aperture complicate identification. Measure the inner black border separately before changing the roof pillars. Divider error reaches 12.33 px in 19.
+4. Inspected [12 clay views](panes/kodiaq-clay.jpg), [stripes](panes/kodiaq-stripe.jpg), [side](panes/winter-19.jpg) and [rear](panes/winter-20.jpg). The lower stamping reads more clearly. The mirror foot extends too far down the door and the rear bumper, arch reflections and hatch recess still look wrong. The course ran, [steering clearance](panes/kodiaq-gap.json) stayed at 41.35 mm minimum and [individual](panes/kodiaq-finish.motion.json) and [combined](panes/kodiaq-finish.combined.json) samples recorded zero moving pairs. Body dimensions are unchanged. Legacy [landmark](panes/kodiaq-errors.json) and [component](panes/kodiaq-edges.png) checks still fail. No vehicle approved.

@@ -14,6 +14,7 @@ build() {
 build assembly "$dst" winter
 python "$t/review.py" "$dst" kodiaq
 python "$t/snow_review.py" "$base" "$dst" "${@:3}"
+python "$t/visible.py" "$dst"
 python "$t/part_changes.py" "$base" "$dst" kodiaq
 model="$dst/kodiaq-finish.glb"
 node "$t/check.mjs" "$model" kodiaq

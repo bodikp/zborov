@@ -364,15 +364,15 @@ def mirror(c, s, joint, winter=False):
     b -= 0.138 if c.key == "kodiaq" else 0.091 if c.key == "golf" else -0.035
     cy, radius = (0.975, 0.108) if c.key == "kodiaq" else (c.w + 0.054, 0.115)
     if winter:
-        b += 0.046
-        z -= 0.011
-        cy, radius = 0.968, 0.102
+        from mirror_fit import build
+
+        return build(s, joint)
     if c.key == "golf":
         z -= 0.046
     tube(
         "Mirror arm",
         "seals",
-        (b - 0.207, s * (c.w - (0.101 if winter else 0.16)), z - 0.008),
+        (b - 0.207, s * (c.w - 0.16), z - 0.008),
         (b - 0.198, s * (c.w + 0.003), z + 0.051),
         0.022,
         joint,
@@ -388,7 +388,7 @@ def mirror(c, s, joint, winter=False):
         h = signed(sin(a))
         r = (1 - v**2) ** 0.46
         return (
-            b - 0.251 + (0.161 if winter else 0.137) * v - 0.018 * y * r,
+            b - 0.251 + 0.137 * v - 0.018 * y * r,
             s * (cy + radius * y * r),
             z + 0.083 + 0.069 * h * r - 0.019 * y * r,
         )
@@ -409,7 +409,7 @@ def mirror(c, s, joint, winter=False):
     def repeater(u, v):
         angle = pi * u
         return (
-            b - 0.251 + (0.164 if winter else 0.14) * sin(angle) - 0.018 * cos(angle),
+            b - 0.251 + 0.14 * sin(angle) - 0.018 * cos(angle),
             s * (cy + (radius - 0.002) * cos(angle)),
             z + 0.046 + 0.009 * v - 0.019 * cos(angle),
         )

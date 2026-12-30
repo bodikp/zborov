@@ -81,3 +81,15 @@ bash tools/vehicle-v5/winter.sh /tmp/vehicle-v5 /tmp/winter /path/to/photographs
 ```
 
 The baseline supplies the frozen prior, camera registrations, comparison renders, exported vehicle and rasterizer. snow.py fits a single set of 12 landmarks and four cameras. assembly.py winter applies the field to generated meshes, leaving the original hidden cage as a source for regeneration. snow_review.py verifies both sets of points against exported vertices or part centres within 0.5 mm. winter-fit.json distinguishes estimated points from realised ones. winter-errors.json records signed landmark errors in canonical image orientation, part edges in original image orientation, and each projection matrix. Box edges include occluded geometry. The separate kodiaq-errors.json and kodiaq-edges.json use the original five cameras. The default fleet remains unchanged.
+
+### Measuring visible panes
+
+winter.sh also runs visible.py. The JSON stores signed left, top, right and bottom differences in canonical orientation. Mirror pixels include the shell, glass, rim and repeater, excluding the foot. A profile scan reports null differences if the number of transitions differs. The visible measurement supplements the original full-vertex tests. To inspect two successive winter builds, keep the first output directory and pass both paths to detail_review.py. Add --photos for a local reference column if the newer build includes photo pairs.
+
+```sh
+python tools/vehicle-v5/test_contours.py
+python tools/vehicle-v5/mirror_fit.py /tmp/winter/winter.npz
+python tools/vehicle-v5/detail_review.py /tmp/winter-old /tmp/winter
+```
+
+The mirror solver prints the unrounded estimate and projections for the frozen construction parameters. Check exported contact pairs again after changing those parameters. contours.split refines an edge with a sign change. It cannot discover a complete narrow feature inside one face. The rear door divider uses two sequential cuts to preserve both edges.

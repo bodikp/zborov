@@ -39,6 +39,13 @@ class Shape:
         shoulder *= smooth((r - 0.442) / 0.106)
         result = x + d * w[:, None]
         result[:, 1] -= 0.022 * shoulder * np.sign(x[:, 1])
+        # The undercut rises aft and fades into both wheel openings.
+        flank = smooth((xx + 0.945) / 0.33) * smooth((1.016 - xx) / 0.33)
+        flank *= smooth((y - 0.807) / 0.066) * smooth((z - 0.35) / 0.066)
+        level = z - 0.541 + 0.046 * xx
+        inset = 0.021 * np.exp(-(((level - 0.039) / 0.077) ** 2))
+        ridge = 0.010 * np.exp(-(((level + 0.036) / 0.038) ** 2))
+        result[:, 1] += (ridge - inset) * flank * np.sign(x[:, 1])
         return result
 
     def apply(self, scene, landmarks):
@@ -46,12 +53,15 @@ class Shape:
         for o in scene.objects:
             if o.type != "MESH" or o.hide_render or o.get("joint", "").startswith("wheel:"):
                 continue
+            # Winter mirrors are fitted in final world space, including their feet.
+            if o.name.startswith("Mirror "):
+                continue
             mesh = o.data
             pts = np.empty(3 * len(mesh.vertices), "f")
             mesh.vertices.foreach_get("co", pts)
             x = pts.reshape(-1, 3).astype(float)
             mask = (abs(x[:, 0]) > 1.27) | (
-                (abs(x[:, 1]) > 0.59) & (x[:, 2] > 0.56) & (x[:, 2] < 1.28)
+                (abs(x[:, 1]) > 0.59) & (x[:, 2] > 0.35) & (x[:, 2] < 1.28)
             )
             if not mask.any():
                 continue
@@ -84,14 +94,14 @@ class Shape:
 
 
 def trim_window(skin, joint, part, belt, top, start, end, centre, quarter):
-    from panels import split
+    from contours import split
     from math import hypot
 
     def field(x, y, z):
         low = z - belt(x)
-        high = top(x) - 0.009 - z
+        high = top(x) - 0.003 - z
         front = start(z) - 0.015 - x
-        rear = x + 1.739 - 0.726 * (z - 1.23)
+        rear = x + 1.723 - 0.80 * (z - 1.23)
 
         # Round upper corners using the two distances to the nearest edges.
         def corner(a, b, r):
@@ -103,7 +113,7 @@ def trim_window(skin, joint, part, belt, top, start, end, centre, quarter):
             high,
             front,
             rear,
-            corner(high, front, 0.159),
+            corner(high, front, 0.129),
             corner(high, rear, 0.061),
             corner(low, rear, 0.041),
         )
@@ -113,12 +123,24 @@ def trim_window(skin, joint, part, belt, top, start, end, centre, quarter):
     part("Window bead", bead, "chrome", joint)
 
     def glass(x, y, z):
-        distance = (
-            (end(z) - x - 0.054) if quarter else min(x - end(z) - 0.072, abs(x - centre(z)) - 0.072)
-        )
+        if quarter:
+            distance = end(z) - x - 0.049
+        elif joint.startswith("Front"):
+            distance = x - centre(z) - 0.111 - 0.091 * max(0, 1.48 - z)
+        else:
+            distance = min(x - end(z) - 0.218, centre(z) - x - 0.071)
         return min(distance, field(x, y, z) - 0.025)
 
     pane, seals = split(inside, glass)
+    if joint.startswith("Rear"):
+        # The opening pane and rear fixed light share a narrow divider.
+        def divider(x, y, z):
+            return x + 0.801 + 0.095 * (z - 1.24)
+
+        forward, tail = split(pane, lambda *p: divider(*p) - 0.014)
+        fixed, post = split(tail, lambda *p: -divider(*p) - 0.014)
+        pane = forward + fixed
+        seals.extend(post)
     part("Pillar cover", seals, "seals", joint)
     part("Glazing", pane, "safety glass", joint, 0.012)
     return outer

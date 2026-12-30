@@ -7,7 +7,7 @@ from specs import cars
 from fit import project, camera
 
 
-def load(path, opened=False, parts=None, *, dimensions=True):
+def load(path, opened=False, parts=None, *, dimensions=True, classify=None):
     b = path.read_bytes()
     off = 20 + int.from_bytes(b[12:16], "little")
     data = json.loads(b[20:off])
@@ -60,6 +60,8 @@ def load(path, opened=False, parts=None, *, dimensions=True):
                 "stop light": 6,
                 "headlamp lens": 7,
             }.get(mat, 0)
+            if classify is not None:
+                code = classify(node["name"].split(".")[0], X)
             fs.append(get(p["indices"]).astype("i") + k)
             vs.append(np.c_[X, N, np.full(len(X), code)])
             k += len(X)
