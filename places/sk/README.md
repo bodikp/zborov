@@ -15,3 +15,4 @@ The [place and asset layout](../../.agents/skills/world-building/layout.md) desc
 | Kobyly · SK0411519341 | [Local research note](localities/kobyly/README.md) | Worked example of starting from an existing district collection. No placement or world yet. |
 | [Prešov · SK0417524140](localities/presov/README.md) | [Hlavná photo references](../../evidence/collections/presov/README.md) | [2026 visit target](../../worlds/sk/presov/2026/target.md) · [Hlavná · 2026 street exteriors](../../scenes/locations/presov/hlavna/2026/scene.json) |
 | [Dlhá Lúka · Bardejov](localities/dlha-luka/README.md) | [Local evidence](../../evidence/collections/dlha-luka/README.md) | [Pánska to St Anne’s · 2026](../../worlds/sk/dlha-luka/2026/target.md) |
+| [Bardejov town · SK0411519006](localities/bardejov/README.md) | [Town sources and photo search](../../evidence/collections/bardejov-town/README.md) | [Radničné námestie to Sv. Jakuba · 2026](../../worlds/sk/bardejov/2026/target.md) |

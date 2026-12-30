@@ -1,0 +1,164 @@
+{
+  "sources": [
+    {
+      "id": "BJ-OSM-01",
+      "use": "support",
+      "notes": "Retrieval date. Way geometry and address tags support planning. See locality notes for the cut and connectivity limits."
+    },
+    {
+      "id": "BJ-CITY-CORE",
+      "use": "support",
+      "notes": "Basilica west tower and polygonal sanctuary, town hall oriel and carved details. Historical account, no contemporary height control."
+    },
+    {
+      "id": "BJ-CITY-HOUSES",
+      "use": "support",
+      "notes": "Three-axis two-storey houses and through passages. Specific exceptions include painted No. 26 and stucco No. 41."
+    },
+    {
+      "id": "BJ-CITY-GATE",
+      "use": "support",
+      "notes": "Horná brána s barbakánom describes the arc and earlier bridges. Do not copy the historical gate into the modern state."
+    },
+    {
+      "id": "BJ-WM-95599377",
+      "use": "support",
+      "notes": "Tower sightline along Jiráskova. Gallery thumbnail only."
+    },
+    {
+      "id": "BJ-WM-198089260",
+      "use": "support",
+      "notes": "August 2026 outer face. Five arch positions with brick surrounds, stone masonry and grass below. No deck clearance or structural survey. Reduced original."
+    },
+    {
+      "id": "BJ-WM-70756500",
+      "use": "support",
+      "notes": "Institutional building and tree screen on Jiráskova. Gallery thumbnail only."
+    },
+    {
+      "id": "BJ-WM-205186175",
+      "use": "support",
+      "notes": "Rhodyho corner arcade and projecting eaves. October postdates summer. Reduced original."
+    },
+    {
+      "id": "BJ-WM-70756151",
+      "use": "support",
+      "notes": "Down Rhodyho, joined elevations, street width and skyline. Gallery thumbnail only."
+    },
+    {
+      "id": "BJ-WM-11269680",
+      "use": "support",
+      "notes": "Arcade and adjoining frontages, earlier state. Gallery thumbnail only."
+    },
+    {
+      "id": "BJ-WM-70756511",
+      "use": "support",
+      "notes": "Roundabout and wall context only. Reduced original."
+    },
+    {
+      "id": "BJ-WM-70756517",
+      "use": "support",
+      "notes": "Junction context. Does not establish individual house finishes. Reduced original."
+    },
+    {
+      "id": "BJ-WM-70756501",
+      "use": "support",
+      "notes": "Low buildings beside Jiráskova. Gallery thumbnail only."
+    },
+    {
+      "id": "BJ-FM-511840",
+      "use": "support",
+      "notes": "Tower and café edge at southern exit. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-511842",
+      "use": "support",
+      "notes": "Glass stair enclosure, benches and setts at upper level. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-511843",
+      "use": "support",
+      "notes": "Stair interior. Do not assume a through route. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-511889",
+      "use": "support",
+      "notes": "Panoramic view of moat and high path. Projection distorted. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-674877",
+      "use": "support",
+      "notes": "Street trees, parked cars, wire and filtered views north. No gate-by-gate detail. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-674878",
+      "use": "support",
+      "notes": "Roundabout looking toward walls. Construction scaffold is period-specific. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-674879",
+      "use": "support",
+      "notes": "Low roof on approach, road edge and boundary wall. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-674880",
+      "use": "support",
+      "notes": "Church and pavement on Jiráskova. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9352",
+      "use": "support",
+      "notes": "Tower openings seen from below, perspective foreshortened. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9397",
+      "use": "exclude",
+      "notes": "Older stage of work at the wall. Exclude temporary green screening. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9691",
+      "use": "support",
+      "notes": "Carved town hall detail. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9720",
+      "use": "support",
+      "notes": "Door with address plate 422/9. Undated, check replacement. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9768",
+      "use": "support",
+      "notes": "Square looking north, relative tower and hall silhouettes. Undated. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9835",
+      "use": "support",
+      "notes": "Town hall oriel and stair beside wall. Freemap 600 px preview."
+    },
+    {
+      "id": "BJ-FM-9984",
+      "use": "exclude",
+      "notes": "Former amphitheatre and tunnel opening. Earlier configuration only. Freemap 600 px preview."
+    },
+    {
+      "id": "MP-167",
+      "use": "support",
+      "notes": "BARDEJOV 3-7 and 3-8. Roof runs, raised path, crossing and gardens. No street heights."
+    },
+    {
+      "id": "MP-168",
+      "use": "support",
+      "notes": "Frame 18_2453 covers the envelope on 12 August 2025. Shared flight evidence."
+    },
+    {
+      "id": "MP-184",
+      "use": "context",
+      "notes": "First-cycle LAS tile index only. No point-derived dimensions."
+    },
+    {
+      "id": "MP-100",
+      "use": "context",
+      "notes": "Broad relief only. Surface samples include buildings and trees."
+    }
+  ]
+}

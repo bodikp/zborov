@@ -4,6 +4,10 @@
 
 **First example · [manor → St Sophia → footbridge walk](../places/sk/localities/zborov/periods.md#manor-to-footbridge).** It joins three recognisable stops in two periods. We know the collision model can make the trip. We still need someone to follow it continuously and judge whether the turns and destinations make sense in both directions.
 
+## Bardejov · Old town and southern neighbourhood
+
+[Summer 2026 target](sk/bardejov/2026/target.md) · [Discovery and route](../places/sk/localities/bardejov/README.md) · [Evidence](sk/bardejov/2026/evidence.json). The proposed walk connects Radničné námestie to Sv. Jakuba across the Upper Gate bridge. No playable visit yet.
+
 ## Košice · Staré Mesto / Old Town
 
 [2026 · Hlavná and the cathedral block](sk/kosice/2026/target.md) covers both sides of the street and the cathedral nave. The [Lab study](../scenes/locations/kosice/cathedral-square/2026/README.md) covers the central block. The [Hlavná assembly](sk/kosice/2026/world.json) adds guided and free walking along both rows in the Lab at `square.html?walk=hlavna`. [Checks and limits](sk/kosice/2026/review.md) include the outstanding connection to the nave.
