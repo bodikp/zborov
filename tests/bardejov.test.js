@@ -171,6 +171,19 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       assert.equal(partAt(hit),'1268140431');
       assert.match(hit.object.name,/stripe$/);
     }
+    // Each split refuge leaves the full crossing open at pavement level.
+    for(const id of ['1268140431','1271159557','1271159558']){
+      const {points}=survey.ways.find(w=>w.id===id);
+      const [x,z]=points[0],[u,v]=points.at(-1);
+      for(const d of [-2.5,-1.45,0,1.45,2.5]){
+        const k=d/Math.hypot(u-x,v-z);
+        const a=(x+u)/2-(v-z)*k,b=(z+v)/2+(u-x)*k;
+        const hit=surface(a,b),bed=Math.abs(d)>1.5;
+        assert.equal(partAt(hit),id);
+        assert.match(hit.object.name,bed?/verge$/:/paving$/);
+        assert.ok(Math.abs(hit.point.y-grade(a,b)-(bed?.17:.12))<.02);
+      }
+    }
     // The former shortcut drew asphalt diagonally through the park.
     // Follow the three mapped zebras and the footway beneath the trees.
     for(const id of ['1268140438','1077217310','1268140444']){

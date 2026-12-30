@@ -11,7 +11,7 @@ import {construction} from '../architecture/batch.js';
 import {streetLamp} from '../architecture/street-lamp.js';
 import {frame} from '../architecture/components.js';
 import {secondary} from '../architecture/secondary.js';
-import {segment,streetEdges,unit,perp,mix,add,sub,project,distance} from '../architecture/site-plan.js';
+import {segment,streetEdges,unit,dot,perp,mix,add,sub,project,distance} from '../architecture/site-plan.js';
 import {properties,buildProperties} from '../architecture/property.js';
 import {basilica,hall,arcade,bridge,exitRoof,powderTower,stairEnclosure,terraceHouse} from '../architecture/bardejov.js';
 import {civicLibrary} from '../materials/civic.js';
@@ -189,9 +189,32 @@ function junction(batch,t,strip){
     // Ground cover needs the flared apron as well as the OSM centreline.
     for(let j=0;j<5;j++)paved.push(segment(mix(lip,base,j/5),mix(lip,base,(j+1)/5),8.5-j,id));
     span(tip,base,1.83,.19,.087,'stripe',0xe2dbce);
-    span(add(tip,axis,.45),add(base,axis,-.9),1.53,.09,.105,'verge',0x858859);
+    // MP-167 3-8. Square off both beds parallel to the crossing.
+    // The zebra runs through the gap at paving level.
+    const normal=perp(direction),outward=dot(normal,axis)>0?normal:normal.map(d=>-d);
+    function refuge(inner,outer,w,v){
+      const at=(p,d)=>add(p,direction,d);
+      const corners=[at(inner,-w),at(inner,w),at(outer,v),at(outer,-v)];
+      const lift=([x,z],h)=>[x,h,z];
+      const n=Math.ceil(hypot(...sub(inner,outer)));
+      for(let i=0;i<n;i++){
+        const edge=k=>[0,1].map(j=>lift(mix(corners[j],corners[3-j],k/n),.17));
+        const [a,b]=edge(i),[c,d]=edge(i+1);
+        t.quad('verge',0x858859,a,b,d,c);
+      }
+      for(let i=0;i<4;i++){
+        const a=corners[i],b=corners[(i+1)%4];
+        strip([a,b],.16,.196,'bandStone',0xbab4a6);
+        const count=Math.ceil(hypot(...sub(a,b)));
+        for(let j=0;j<count;j++){
+          const p=mix(a,b,j/count),q=mix(a,b,(j+1)/count);
+          t.quad('bandStone',0xaaa597,lift(p,.077),lift(q,.077),lift(q,.196),lift(p,.196));
+        }
+      }
+    }
+    refuge(add(middle,outward,-1.67),add(tip,axis,.48),1.19,1.49);
+    refuge(add(middle,outward,1.67),add(base,axis,-.92),.95,.16);
     strip([start,end],3.17,.12,'paving',0xb39b85);
-    const normal=perp(direction);
     for(let i=1.86;i<length/2-.92;i+=.86)for(const sign of [-1,1]){
       const p=add(middle,direction,sign*i);
       strip([add(p,normal,-1.49),add(p,normal,1.49)],.41,.134,'stripe',0xdedbd1);

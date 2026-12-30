@@ -24,6 +24,8 @@ Radničné námestie 27 (113553119) uses a fitted [merchant frontage](../../../.
 
 The [tower and enclosure](../../../../assets/architecture/bardejov.js) use the existing wall, roof, glazing and construction components. Compare the stair roof, parapet return and café backdrop against [BJ-FM-511840](https://www.freemap.sk/#map=18/49.290829/21.275415&layers=X~I&show=gallery-viewer/511840). The fitted tower view still misses the finial. Check the height against the [roundabout view](https://www.freemap.sk/#map=18/49.289474/21.275286&layers=X~I&show=gallery-viewer/674878) and a measured section. The slatted seats at [the stair](https://www.freemap.sk/#map=18/49.290684/21.275520&layers=X~I&show=gallery-viewer/511842) have no backrest. Check glass reflections, lift framing and paving from the approach. Verify the modern centrepiece and tree cover on site before refining them. The access check must include both landings, the western refuge and the return to the wall.
 
+The three [junction refuges](../../../../assets/scenes/bardejov.js) reuse the shared stone, paving, stripe and verge finishes. Keep the cut-through clear. Check edge profiles, drainage, markings and any poles against a close street view before adding detail.
+
 ## Shared assembly
 
 All 13 surveyed Nálepku houses pass their measured outlines through [buildProperties](../../../../assets/architecture/property.js). The terrace reuses [café seats and canopies](../../../../assets/architecture/cafe.js) and the [slatted bench](../../../../assets/architecture/slatted-bench.js) with the backrest disabled. The junction uses the shared planted bed and shrubs. The mapped road layout, stair enclosure and tower still require local geometry.
