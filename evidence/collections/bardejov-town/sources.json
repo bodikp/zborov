@@ -244,6 +244,23 @@
       "notes": "Tower and café edge at southern exit. Freemap 600 px preview."
     },
     {
+      "id": "BJ-FM-511841",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/511841/image?width=600"},
+      "type": "image",
+      "title": "Bardejov 511841",
+      "source": "https://www.freemap.sk/#map=18/49.290798/21.275423&layers=X~I&show=gallery-viewer/511841",
+      "date": "2023-07-11",
+      "credit": "Filip009",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Bardejov"
+      ],
+      "notes": "Terrace from Rhodyho, with two posts, a vehicle sign and a change of paving. Same visit as Schody-01. The photograph cannot establish current pedestrian access."
+    },
+    {
       "id": "BJ-FM-511842",
       "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/511842/image?width=600"},
       "type": "image",

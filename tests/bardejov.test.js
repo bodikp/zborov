@@ -153,6 +153,16 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       assert.equal(partAt(hit),id);
       assert.ok(hit.point.y>min&&hit.point.y<max,id);
     }
+    // The two photographed posts belong beside the high path.
+    // Keep the change of material separate from the walkable route.
+    for(const [x,z] of [[31.78,190.27],[30.04,189.87]]){
+      const hit=surface(x,z);
+      assert.equal(partAt(hit),'1191363875/threshold');
+      assert.ok(Math.abs(hit.point.y-level(z)-.664)<.01);
+    }
+    assert.match(surface(31,189).object.name,/flags$/);
+    assert.match(surface(23,191).object.name,/graniteSetts$/);
+    assert.notEqual(ground(23,191),null);
     // From the Jiráskova side an apron once painted over the bend.
     assert.match(surface(-135,360.9).object.name,/asphalt$/);
     for(const s of [-1,1])for(const d of [1.86,3.58,5.3]){

@@ -14,7 +14,7 @@ import {secondary} from '../architecture/secondary.js';
 import {segment,streetEdges,unit,perp,mix,add,sub,project,distance} from '../architecture/site-plan.js';
 import {properties,buildProperties} from '../architecture/property.js';
 import {basilica,hall,arcade,bridge,exitRoof,powderTower,stairEnclosure,terraceHouse} from '../architecture/bardejov.js';
-import {finishLibrary} from '../materials/architecture.js';
+import {civicLibrary} from '../materials/civic.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
 import {settlementCover} from '../ground/settlement.js';
@@ -260,6 +260,30 @@ function verge(batch,t){
   }
 }
 
+// BJ-FM-511841. Set the posts and flagstone band off the return of
+// wall 1191363875. The pedestrian line passes west of this entrance.
+function terraceEntry(batch,flat){
+  batch.part('1191363875/threshold');
+  flat.box('flags',0xc8a777,30.35,.082,188.91,6.95,.06,1.88);
+  for(const [x,z] of [[31.78,190.27],[30.04,189.87]]){
+    const post=flat.at(x,.094,z);
+    post.pipe('metal',0x343235,[0,0,0],[0,.54,0],.106,14);
+    post.pipe('enamel',0xc64136,[0,.41,0],[0,.47,0],.11,14);
+    post.pipe('metal',0x686665,[0,.54,0],[0,.57,0],.109,14,.082);
+  }
+  const sign=flat.at(33.69,.095,188.02,-1.69);
+  sign.pipe('metal',0x92897d,[0,0,0],[0,2.73,0],.039);
+  sign.pipe('metal',0x8b8b80,[0,2.74,0],[0,2.74,.06],.36,32);
+  sign.pipe('enamel',0xb6362b,[0,2.74,.06],[0,2.74,.07],.35,32);
+  sign.box('enamel',0xf3efe4,0,2.74,.077,.53,.115,.016);
+  // A ground-only projection at z=196.38 obstructs the nearer
+  // Schody-01 camera. Keep the bin on the same ray at the near edge.
+  const bin=flat.at(33.12,.094,194.23);
+  bin.pipe('metal',0x534d44,[0,0,0],[0,.93,0],.195,16);
+  bin.pipe('metal',0x756960,[0,.89,0],[0,.96,0],.215,16);
+  bin.pipe('metal',0x211f1c,[0,.96,0],[0,.967,0],.153,16);
+}
+
 function streets(batch){
   const t=frame(batch,ground),flat=frame(batch,(x,y,z)=>[x,level(z)+y,z]);
   const lanes=[],walks=[];
@@ -395,9 +419,13 @@ function streets(batch){
     strip(row,7.8,.084,'paving',0xc5bba8);
   }
   strip(survey.ways.find(w=>w.id==='241746956').points,8.1,.087,'court',0xb1a18a);
-  strip([[29.5,98],[27.4,186]],14.6,.082,'court',0xb6aa92);
-  flat.box('court',0xb1a798,24,.04,198,32,.106,30);
-  strip([[23,199],[19.8,214],[17,244],[6,245]],5.5,.101,'court',0xbab09f,flat);
+  batch.part('1271291055');
+  strip([[29.5,98],[27.4,188]],14.6,.082,'graniteSetts',0x888b92);
+  batch.part('543108450');
+  flat.box('graniteSetts',0xa19e99,24,.04,198,32,.106,30);
+  terraceEntry(batch,flat);
+  batch.part('543108450');
+  strip([[23,199],[19.8,214],[17,244],[6,245]],5.5,.101,'graniteSetts',0xa19e99,flat);
   strip(route.slice(12,18),2.4,.094,'paving',0xbeb19e,flat);
   // The measured pavement continues around the corner onto 1271163191.
   // Follow the visible bend into the service lane, leaving the adjoining
@@ -495,8 +523,8 @@ function gardens(batch,detail,lanes,walks,entries){
 }
 
 export function compose({textured=true}={}){
-  const town=townAssembly(),{group}=town,batch=construction(),library=town.retain(textured?finishLibrary():null);
-  const finish=(b,g)=>b.finish(g,library,{label:'Bardejov'});
+  const town=townAssembly(),{group}=town,batch=construction(),finishes=town.retain(textured?civicLibrary():null);
+  const finish=(b,g)=>b.finish(g,finishes?.regular,{label:'Bardejov'});
   const detail=architecturalDetail(group,construction,finish);
   terrain(town);
   parking(town);
@@ -552,6 +580,8 @@ export function compose({textured=true}={}){
     [2.65,396.8,9.7],[2.2,403,11],[.78,427,10.5],[-.75,444,11],
     [13.1,456,10],[12.35,465,9],[11.05,484,9.6],[-2.5,454,10],[-5.6,483,8.5]])tree(x,z,h,'lime');
   detail.seal();finish(batch,group);
+  // Preserve the existing plinths that also have a civic finish key.
+  finishes?.apply({children:group.children.filter(m=>m.name.endsWith(' · graniteSetts'))});
   const cover=settlementCover({height:grade,trees,roads:[...lanes,...apron,...walks,...fronts.paths],lots:survey.lots});
   const groundCover={parent:group,sample(x,z){
     if(x>3&&x<97&&z>-118&&z<112||x>8&&x<40&&z>=112&&z<213||nearest(x,z).d<2.2)return {height:grade(x,z)};

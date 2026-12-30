@@ -414,8 +414,21 @@ export function stairEnclosure(batch,base,ring){
     f.box('glazing',glass,u,1.84,2.24,.025,3.68,4.47);
     f.box('metal',steel,u,3.7,2.24,.16,.14,4.47);
   }
-  f.box('metal',0x3c4445,2.64,2.9,1.02,2.02,1.35,2.05);
-  f.pane('glass',0x586562,2.64,1.1,1.03,2.04,2.2);
+  // BJ-FM-511842. The central doors transmit light beneath a dark
+  // header. A second steel frame and grilles show through the side bay.
+  f.box('metal',0x444644,2.64,2.9,1.08,2.02,1.23,1.98);
+  for(const u of [1.83,3.45]){
+    f.box('upright',0x897256,u,1.14,.14,.15,2.28,.12);
+    f.box('metal',steel,u,1.68,2.06,.11,3.36,.12);
+  }
+  f.box('upright',0x897256,2.64,2.22,.14,1.68,.14,.12);
+  f.box('metal',steel,2.64,1.1,.14,.048,2.2,.068);
+  f.pane('glazing',glass,2.64,1.1,.16,1.58,2.2);
+  f.box('ashlar',0xa39f92,2.66,.073,-.12,5.6,.14,.37);
+  for(const u of [4.02,5.95])f.box('metal',steel,u,1.64,1.09,.074,3.28,.08);
+  f.box('metal',steel,4.98,3.23,1.09,2,.1,.08);
+  for(let i=1;i<=14;i++)f.box('metal',0x626259,4.02+i*.128,1.62,1.09,.016,3.24,.017);
+  for(const y of [.87,1.98,2.76])f.box('metal',steel,4.98,y,1.09,1.94,.021,.025);
   for(const x of [.02,1.63,4.04,6.12]){
     const [u,y,v]=f.point(x,0,-2.04);
     slattedBench(batch,u,y,v,.154+Math.PI/2,{backless:true,length:3.75});

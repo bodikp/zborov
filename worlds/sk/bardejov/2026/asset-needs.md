@@ -65,3 +65,7 @@ The [shared townhouse generator](../../../../assets/architecture/townhouse.js) s
 ## Jiráskova and the park
 
 Reuse the [street surfaces and crossing markings](../../../../assets/scenes/bardejov.js) and the shared lime tree for the [mapped park path](../../../../places/sk/localities/bardejov/README.md#return-through-the-park). Check the island noses, signs, kerbs and tree clearances at street level. No. 4 on Františkánov still has a simplified wall and roof along the return. Check the end wall and tower against modern obliques before refining the silhouette.
+
+## Upper terrace entrance
+
+The terrace and southern lane use the [granite setts](../../../../assets/materials/civic.js) shared with Košice and Prešov. The pale strip uses the common flagstone finish. Check the sign orientation, removable posts and bin against a later summer street view. The 2023 photo leaves the back of the sign unseen. The position of the poles alone cannot establish a through route.
