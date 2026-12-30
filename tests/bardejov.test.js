@@ -113,7 +113,23 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     const verge=model.trees.filter(t=>t.z>365&&t.z<447&&t.x>-2&&t.x<24);
     assert.ok(verge.filter(t=>t.x<5).length>=2,'west trees');
     assert.ok(verge.filter(t=>t.x>14).length>=3,'east trees');
-    const east=[[25.9,361],[26.2,383],[26.1,393],[21.6,428]];
+    const southernTrees=model.trees.filter(t=>t.z>449&&t.z<499&&t.x>3&&t.x<16);
+    assert.equal(southernTrees.length,3,'duplicate crown candidates or missing verge trees');
+    const east=[[25.9,361],[26.2,383],[26.1,393],[21.6,428],
+      [19.9,438],[17.1,460],[15.9,475],[13.5,492],[11.95,504]];
+    const row=['26','28','30','32','34','35','36','37','38','39'];
+    for(const no of row){
+      const lot=survey.lots.find(l=>l.street==='Kpt. Nálepku'&&l.no===no);
+      assert.equal(lot.level,'L1');
+      const openings=model.access.filter(e=>e.id===lot.id);
+      assert.equal(openings.length,1,no);
+      const [{reason,door,normal,line}]=openings;
+      assert.ok(!reason,no+' '+reason);
+      assert.ok(normal[0]<-.7,no+' faces a party wall');
+      assert.ok(lot.ring.some((a,i,r)=>distance(door,a,r[(i+1)%r.length])<.01),no+' door off wall');
+      assert.ok(east.slice(1).some((b,i)=>distance(line.at(-1),east[i],b)<=.99),no+' misses pavement');
+      assert.ok(Math.abs(line.at(-1)[1]-door[1])<1,no+' indirect path');
+    }
     for(const {id,ring,no,at} of survey.lots.filter(l=>l.street==='Kpt. Nálepku'&&l.level==='L2')){
       const openings=model.access.filter(e=>e.id===id);
       assert.equal(openings.length,1,no);

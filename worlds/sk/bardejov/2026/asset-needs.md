@@ -35,3 +35,5 @@ Use the [MP-182 profile and gate section](../../../../places/sk/localities/barde
 ## Nálepku parking strip
 
 Compare [Nalepku-01](review.md#northbound-residential-comparison) with MP-167 sheet 3-8. The [Fabia](../../../../assets/object/vehicle/fabia/brief.md) and [T5](../../../../assets/object/vehicle/t5/brief.md) represent stationary vehicles in the longitudinal strip. Colour, model and occupancy are illustrative. Check contact and shade across the slope from the west pavement. Leave the perpendicular bays open. The crossing wire, low hedge and cabinet use the visible relationships in the street view. Confirm service routes, hedge ends, canopy density and the curb beside each entrance from newer street evidence.
+
+The [eastern continuation](../../../../places/sk/localities/bardejov/README.md#eastern-continuation-to-sv-jakuba) uses shared surveyed residences and public frontage assembly at L1. Check the assumed street entrances, steps and roof profiles from the west pavement, especially the change at 34–35. Resolve shared passages, rear wings and any shopfronts with street evidence before choosing new components.
