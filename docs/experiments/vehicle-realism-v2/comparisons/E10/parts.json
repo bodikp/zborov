@@ -1,0 +1,125 @@
+{
+ "baseline": {
+  "fabia1": {
+   "outline": 93.86,
+   "glass": 64.43,
+   "lamp": 61.37
+  },
+  "fabia2": {
+   "outline": 91.54,
+   "glass": 56.57,
+   "lamp": 32.69
+  },
+  "kodiaq1": {
+   "outline": 92.12,
+   "glass": 72.74,
+   "lamp": 52.87
+  },
+  "kodiaq2": {
+   "outline": 93.4,
+   "glass": 75.29,
+   "lamp": 16.15
+  },
+  "sprinter1": {
+   "outline": 94.71,
+   "glass": 75.2,
+   "lamp": 64.31
+  },
+  "sprinter2": {
+   "outline": 94.53,
+   "lamp": 33.56
+  },
+  "t51": {
+   "outline": 95.16,
+   "glass": 75.25,
+   "lamp": 59.88
+  },
+  "t52": {
+   "outline": 94.93,
+   "glass": 74.77,
+   "lamp": 26.4
+  }
+ },
+ "fixed": {
+  "fabia1": {
+   "outline": 92.17,
+   "glass": 64.01,
+   "lamp": 75.08
+  },
+  "fabia2": {
+   "outline": 91.55,
+   "glass": 81.43,
+   "lamp": 82.56
+  },
+  "kodiaq1": {
+   "outline": 92.12,
+   "glass": 70.21,
+   "lamp": 79.45
+  },
+  "kodiaq2": {
+   "outline": 94.34,
+   "glass": 84.63,
+   "lamp": 89.19
+  },
+  "sprinter1": {
+   "outline": 93.82,
+   "glass": 76.19,
+   "lamp": 73.39
+  },
+  "sprinter2": {
+   "outline": 93.67,
+   "lamp": 83.68
+  },
+  "t51": {
+   "outline": 93.28,
+   "glass": 86.66,
+   "lamp": 78.08
+  },
+  "t52": {
+   "outline": 93.44,
+   "glass": 84.72,
+   "lamp": 84.24
+  }
+ },
+ "registered": {
+  "fabia1": {
+   "outline": 95.56,
+   "glass": 67.84,
+   "lamp": 89.12
+  },
+  "fabia2": {
+   "outline": 94.21,
+   "glass": 86.44,
+   "lamp": 79.46
+  },
+  "kodiaq1": {
+   "outline": 94.48,
+   "glass": 79.42,
+   "lamp": 80.5
+  },
+  "kodiaq2": {
+   "outline": 95.41,
+   "glass": 89.0,
+   "lamp": 83.49
+  },
+  "sprinter1": {
+   "outline": 95.55,
+   "glass": 84.42,
+   "lamp": 90.59
+  },
+  "sprinter2": {
+   "outline": 96.66,
+   "lamp": 75.94
+  },
+  "t51": {
+   "outline": 95.52,
+   "glass": 86.76,
+   "lamp": 82.82
+  },
+  "t52": {
+   "outline": 96.09,
+   "glass": 90.88,
+   "lamp": 71.57
+  }
+ }
+}

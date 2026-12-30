@@ -1,3 +1,5 @@
+import {refine} from './field.js';
+import {fleetStudy,shell} from './model.js';
 import {finish} from './finish.js';
 import {rigBody} from '../../../assets/vehicles/rig.js';
 import {course,duration} from '../../../assets/vehicles/course.js';
@@ -23,6 +25,7 @@ writeFileSync(root+'/types.json',JSON.stringify(types));
 const cameras=existsSync(root+'/poses.json')?json(root+'/poses.json'):{};
 const views=json(new URL('observations.json',import.meta.url));
 for(const key of Object.keys(views)){
+ if(process.env.ONLY&&process.env.ONLY!==key)continue;
  if(process.argv.includes('--validation')&&views[key].length<3)continue;
  if(existsSync(folder+'/fit.json'))bodyOffsets[key]=json(folder+'/fit.json')[key];
  const experiment={
@@ -30,8 +33,15 @@ for(const key of Object.keys(views)){
    'press-wrap':{...study,wrap:true,shape:study.sections},
    'press-roll':study
  }[trial]??{profiles:study.profiles,ends:study.ends};
- const car=vehicle(key,true,trial.startsWith('press')?{study:experiment}:{});
+ const car=trial==='final'?fleetStudy(key,{textured:false}):
+   trial.startsWith('refine')?shell(key,{bare:process.argv.includes('--bare')}):
+   vehicle(key,true,trial.startsWith('press')?{study:experiment}:{});
+ for(const step of process.argv.slice(4).filter(x=>x.endsWith('.json')))refine(car,json(step)[key]);
  car.updateMatrixWorld(true);
+ if(process.argv.includes("--bare")){
+   const {L,W}=types[key];
+   raster(car,900,800,({x,y,z})=>[450+500*(x+L/2+z-W/2),800-500*y,z-x],folder+"/"+key+"-corner.f32");
+ }
  const points=[];
  car.traverse(m=>{
    if(!m.isMesh)return;

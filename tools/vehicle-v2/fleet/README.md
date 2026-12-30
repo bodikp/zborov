@@ -1,4 +1,4 @@
-# Four vehicle geometry trials · E09
+# Four vehicle geometry trials · E09 and E10
 
 Use the opt-in factory in a scene with the existing course and rig. The factory uses the frozen offsets and has no file, Python, Blender or network dependency at runtime.
 
@@ -54,3 +54,26 @@ python "$t/colour.py" /tmp/four-cars press-roll press-wrap press-focus
 ```
 
 Small score changes can occur with rounded coordinates, raster coverage, source resizing and render noise. The frozen offsets reproduce the selected model. The first press-roll clay renders predate a small front indicator and lamp material adjustment.
+
+## E10 · Constrained bodies and wraparound lamps
+
+The scene example at the top now builds [E10](../../../docs/experiments/vehicle-realism-v2/comparisons/E10/README.md). To inspect the previous E09 shape use shell(key). The older run.sh still builds E09. The new factory is computationally expensive. Build it once per vehicle type and retain the model for animation.
+
+From the repo root, regenerate the intermediate fields in a fresh directory, compare them to the frozen JS and score the final geometry with both camera sets.
+
+```sh
+t=tools/vehicle-v2/fleet
+bash "$t/rebuild.sh" /tmp/vehicle-e10
+node "$t/check.mjs"
+```
+
+The front photo calibration comes from the E09 snapshot. The rear fit includes plate and corner estimates. In each of three iterations, refine.py back-projects silhouette and glass boundary pixels using reciprocal depth. The first pass also includes the original lamp edges. A robust least-squares solve estimates a symmetric 12 × 7 × 4 cubic spline field with a penalty on neighbouring control differences. The last two passes omit lamp geometry. The diagonal depth buffer in raster.mjs samples the rear corner on a 2 mm grid. lens_fit.py uses it to limit the wrap of the photo-derived lens rails. The frozen results are in fields.js and nets.js. To retune them, inspect the candidate files in the output directory before replacing either module. Numeric library versions can affect the exact byte comparison.
+
+The final model reduces deformation across the cabin and roof, then enforces the specified length and height. register.py optionally adjusts the eight inspection cameras against the frozen car using wheel centres and visible contours. The separate Kodiaq view is never adjusted. Use the same output root for the extra angles and its registered subdirectory for the matched views.
+
+```sh
+bash "$t/render.sh" /tmp/vehicle-e10 "$HDRI" axes final
+# For matched colour renders, export the parked textured version into registered.
+node "$t/raster.mjs" /tmp/vehicle-e10/registered final --finish --export
+bash "$t/render.sh" /tmp/vehicle-e10/registered "$HDRI" colour final
+```

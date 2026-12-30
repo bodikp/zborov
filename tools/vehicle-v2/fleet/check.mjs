@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {Box3,Vector3} from 'three';
+import {types} from '../../../assets/vehicles/types.js';
 import {fleetStudy} from './model.js';
 import {offsets} from './offsets.js';
 import {bodyOffsets} from '../../../assets/vehicles/body-offsets.js';
@@ -8,6 +10,16 @@ import {course} from '../../../assets/vehicles/course.js';
 const initial=JSON.stringify(bodyOffsets);
 for(const key of Object.keys(offsets)){
   const car=fleetStudy(key);
+  const size=new Box3().setFromObject(car).getSize(new Vector3());
+  assert.ok(Math.abs(size.x-types[key].L)<.002,key+' overall length '+size.x);
+  assert.ok(Math.abs(size.y-types[key].H)<.002,key+' overall height '+size.y);
+  const plates=car.children.filter(o=>o.material.name==='plate');
+  assert.equal(plates.length,2);
+  for(const m of plates){
+    const width=m.geometry.boundingBox.getSize(new Vector3()).z;
+    const rear=m.userData.joint?.startsWith('Hatch:');
+    assert.ok(Math.abs(width-(rear&&key==='t5'?.37:.52))<.0001);
+  }
   const body=fleetStudy(key,{textured:false});
   assert.equal(body.children.length,car.children.length);
   for(const [i,m] of car.children.entries()){

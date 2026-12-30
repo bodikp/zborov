@@ -1,3 +1,4 @@
+import {BoxGeometry,Vector3} from 'three';
 import {deformSurface} from "../../../assets/vehicles/body-fit.js";
 // Dimensions in metres. Keep attachments on the same curved bumper sections.
 export const profiles={
@@ -7,7 +8,7 @@ export const profiles={
   t5:{waist:.585,nose:.135,rake:.558,stern:.095,lean:.141,taper:.943,grille:.396,drop:.203}
 };
 
-export function ends({wrap,focus,key,l,w,y0,waist,d,paint,steel,black,bright,red,canvas,lamp,orange,material,surface,rod,oval,box}){
+export function ends({bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black,bright,red,canvas,lamp,orange,material,surface,rod,oval,box}){
   const {grille:g,drop}=profiles[key];
   const van=key==='t5'||key==='sprinter',sprinter=key==='sprinter',scout=key==='kodiaq';
   const top=waist-.116,base=y0+.013,edge=d-.094;
@@ -86,52 +87,84 @@ export function ends({wrap,focus,key,l,w,y0,waist,d,paint,steel,black,bright,red
       const z=g+.012+(edge-g-.026)*(.94*u+.06*v);
       return front(s*z,top-.018-low*(1-v)+u*(scout?.043:.039)+.035*u*(1-v)+.013*Math.sin(Math.PI*u),t);
     };
-    surface(black,28,10,(u,v)=>light(u,v,.012));
-    for(const a of [.27,.685]){
-      const size=low*.325;
-      surface(reflector,24,6,(u,v)=>{
-        const k=u*2*Math.PI;
-        return light(a+.177*v*Math.cos(k),.51+.343*v*Math.sin(k),.014+.016*v*v);
-      });
-      oval(...light(a,.51,.021),.009,size*.42,size*.42,lamp);
+    if(!bare){
+      surface(black,28,10,(u,v)=>light(u,v,.012));
+      for(const a of [.27,.685]){
+        const size=low*.325;
+        surface(reflector,24,6,(u,v)=>{
+          const k=u*2*Math.PI;
+          return light(a+.177*v*Math.cos(k),.51+.343*v*Math.sin(k),.014+.016*v*v);
+        });
+        oval(...light(a,.51,.021),.009,size*.42,size*.42,lamp);
+      }
+      surface(lens,28,12,(u,v)=>light(u,v,.036+.009*Math.sin(Math.PI*u)));
+      line(v=>light(.942,.29+.42*v,.041),.006,orange,5);
+      line(u=>light(u,.932,.038),.005,bright);
     }
-    surface(lens,28,12,(u,v)=>light(u,v,.036+.009*Math.sin(Math.PI*u)));
-    line(v=>light(.942,.29+.42*v,.041),.006,orange,5);
-    line(u=>light(u,.932,.038),.005,bright);
     if(scout)surface(steel,12,4,(u,v)=>light(.21+.52*u,-1.04+.59*v,.009));
     if(!van&&!scout)surface(black,20,4,(u,v)=>front(s*(.396+.232*u),intakeY+.105*v+.017*u,.008));
     if(van)oval(...front(s*.642,intakeY+.054,.007),.018,.043,.063,reflector);
-    const width=scout?.401:van?.173:.239,height=scout?.129:van?.345:.283;
-    const tail=(u,v,t)=>[-l-.017-t,top-height*.49+v*height+u*.027,s*(edge-width+.012+width*(u+.11*(v-.5)))];
-    if(wrap){
-      const end=(v,t)=>tail(1,v,t);
-      surface(red,18,9,(u,v)=>{
-        const [x,y,z]=end(v,.006);
-        return [x+.154*u*u,y+.033*u,s*(Math.abs(z)+(.105-.11*width*(v-.5))*(2*u-u*u))];
-      });
-      surface(black,18,4,(u,v)=>{
-        const [x,y,z]=end(v,.005);
-        return [x+.062*u,y,s*(Math.abs(z)-width)];
-      });
+    if(!bare){
+      const width=scout?.401:van?.173:.239,height=scout?.129:van?.345:.283;
+      const tail=(u,v,t)=>[-l-.017-t,top-height*.49+v*height+u*.027,s*(edge-width+.012+width*(u+.11*(v-.5)))];
+      if(wrap){
+        const end=(v,t)=>tail(1,v,t);
+        surface(red,18,9,(u,v)=>{
+          const [x,y,z]=end(v,.006);
+          return [x+.154*u*u,y+.033*u,s*(Math.abs(z)+(.105-.11*width*(v-.5))*(2*u-u*u))];
+        });
+        surface(black,18,4,(u,v)=>{
+          const [x,y,z]=end(v,.005);
+          return [x+.062*u,y,s*(Math.abs(z)-width)];
+        });
+      }
+      surface(red,26,8,(u,v)=>tail(u,v,.006));
+      surface(reflector,18,4,(u,v)=>tail(.05+.85*u,.226+.155*v,.014));
+      for(const a of [.51,.68,.85])line(u=>tail(.045+.89*u,a,.012),.003,red);
     }
-    surface(red,26,8,(u,v)=>tail(u,v,.006));
-    surface(reflector,18,4,(u,v)=>tail(.05+.85*u,.226+.155*v,.014));
-    for(const a of [.51,.68,.85])line(u=>tail(.045+.89*u,a,.012),.003,red);
     box(-l-.014,base+.132,s*w*.698,.029,.031,.162,red,.011);
   }
   const py=top-drop-.101;
-  box(l+.047,py,0,.014,.124,.53,black,.006);
-  box(l+.058,py,0,.009,.104,.506,canvas);
+  if(!bare)box(l+.047,py,0,.014,.124,.53,black,.006);
+  if(!bare)box(l+.058,py,0,.009,.104,.506,canvas);
   box(-l+.012,base+.064,0,.158,.137,w*2-.2,sprinter?black:paint,.059);
 }
 
-export function tailgate({surface,paint,l,d,waist,y0}){
+export function tailgate({surface,paint,l,d,waist,y0,key,black,bright,rod,oval,panels}){
   const edge=d-.094;
   const top=waist-.116;
-  surface(paint,48,18,(u,v)=>{
-    const z=u*2-1;
-    return [-l-.009*Math.sin(Math.PI*v),y0+(top-y0+.032*(1-z*z))*v,z*edge];
-  });
+  const van=key==='t5'||key==='sprinter',scout=key==='kodiaq';
+  const split=van?.29:scout?.35:.315;
+  function skin(z,v,h=0){
+    const r=z/edge;
+    const roll=panels?.043*smooth((split+.038-v)/.083)+.026*Math.exp(-(((v-split)/.051)**2)):0;
+    return [-l-.009*Math.sin(Math.PI*v)-roll-h,y0+(top-y0+.032*(1-r*r))*v,z];
+  }
+  surface(paint,48,panels?44:18,(u,v)=>skin((2*u-1)*edge,v));
+  if(panels){
+    const stroke=(fn,r,m,n=30)=>{
+      for(let j=0;j<n;j++)rod(fn(j/n),fn((j+1)/n),r,m,8);
+    };
+    const lip=key==='sprinter'?.865:scout?.84:.79;
+    stroke(u=>skin((2*u-1)*edge*lip,split+.046,.004),.004,black);
+    for(const s of [-1,1]){
+      stroke(u=>skin(s*edge*(lip+.084*u),split+.046+(.947-split)*u,.003),.0036,black);
+    }
+    if(scout||key==='sprinter'){
+      surface(black,48,20,(u,v)=>skin((2*u-1)*edge,v*(split-.019),.006));
+      stroke(u=>skin((2*u-1)*edge,.13,.012),scout?.016:.007,scout?bright:black);
+    }
+    if(key==='sprinter'){
+      stroke(u=>skin(0,.333+.667*u,.006),.009,black);
+      stroke(u=>skin(.038+.18*u,.694,.02),.019,black);
+    }else{
+      const v=scout?.87:.902;
+      const [x,y]=skin(0,v,.017);
+      oval(x,y,0,.017,.048,.048,bright);
+      oval(x-.012,y,0,.009,.037,.037,black);
+      stroke(u=>skin(.62*(u-.5),v-.089,.012),.012,bright);
+    }
+  }
   for(const s of [-1,1]){
     surface(paint,16,20,(u,v)=>[-l-.009*Math.sin(Math.PI*v)+.141*u*u,
       y0+(top-y0+.054*u)*v,s*(edge+.096*(2*u-u*u))]);
@@ -176,4 +209,25 @@ export function sections(g,spec,focus=false){
     out[1]=rise*cowl*(1-end)-fall*end*light;
     out[2]=0;
   })(g);
+}
+
+// Retain intermediate stations through the straight section of long curved
+// rails. The standard rounded box spans that whole section with one quad.
+export function panelBox(a,h,d,c){
+  const segments=t=>Math.max(c?6:1,Math.ceil(t/.067));
+  const g=new BoxGeometry(a,h,d,segments(a),segments(h),segments(d));
+  if(!c)return g;
+  const radius=Math.min(c,a/2,h/2,d/2);
+  const half=new Vector3(a,h,d).multiplyScalar(.5).addScalar(-radius);
+  const low=half.clone().negate(),p=new Vector3(),centre=new Vector3();
+  const {position,normal}=g.attributes;
+  for(let i=0;i<position.count;i++){
+    p.fromBufferAttribute(position,i);
+    centre.copy(p).clamp(low,half);
+    p.sub(centre).normalize();
+    normal.setXYZ(i,p.x,p.y,p.z);
+    p.multiplyScalar(radius).add(centre);
+    position.setXYZ(i,p.x,p.y,p.z);
+  }
+  return g;
 }

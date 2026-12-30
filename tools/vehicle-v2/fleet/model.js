@@ -4,11 +4,27 @@ import {offsets} from './offsets.js';
 import * as geometry from './geometry.js';
 import {finish} from './finish.js';
 
-export function fleetStudy(key,{textured=true}={}){
+import {fields} from './fields.js';
+import {refine,envelope} from './field.js';
+import {optics,plates} from './optics.js';
+
+export function shell(key,{bare=false,panels=false}={}){
   if(!Object.hasOwn(offsets,key))throw Error('Unknown E09 vehicle '+key);
-  const study={...geometry,offsets:offsets[key],wrap:true,focus:true,
+  const grid=panels?offsets[key].map(([x,y,z],i)=>{
+    const scale=i>=8&&i<32?.17:1;
+    return [x*scale,y*scale,z*scale];
+  }):offsets[key];
+  const study={...geometry,bare,panels,offsets:grid,wrap:true,focus:true,
     shape:(g,t)=>geometry.sections(g,t,true)};
-  const car=vehicle(key,true,{study});
+  return vehicle(key,true,{study});
+}
+
+export function fleetStudy(key,{textured=true}={}){
+  const car=shell(key,{bare:true,panels:true});
+  for(const stage of fields)refine(car,stage[key],true);
+  optics(car);
+  plates(car);
+  envelope(car);
   if(textured)finish(car);
   return car;
 }

@@ -319,3 +319,7 @@ Request individual full-frame depth and camera-space normal maps of the same 900
 ## E09 · Four additional vehicles
 
 Compared single-view and paired fits on Fabia II, Kodiaq Scout, Sprinter and T5 Multivan. Front-only corrections harmed three rear views. Rebuilt fascia and tyre sections, then corrected bumper returns where the excess mask identified paint below the traced outline. Independent visual review found the low windshield bases and short lamp housings. Added local glass and lamp checks, adjusted the sections, then applied separate materials and tested the standard scene rig. Keep these vehicles opt-in pending better roof, tailgate and lamp geometry. [Trial details](comparisons/E09/README.md).
+
+## E10 · Correct the wrap of the lamps and constrain the body dimensions
+
+Straight rear inspections caught a failure hidden by the silhouette scores. The Fabia lamps were mostly on the side, and a flexible plate had stretched from 52 to 91 cm. Refit the rear cameras with corner and plate estimates, lofted the lamps over diagonal depth sections, rebuilt the side panels and limited the cabin deformation. Rigid plates attach after the fit. Compare the geometry in unchanged cameras before inspecting the optional pose correction. [Results and next fixes](comparisons/E10/README.md).

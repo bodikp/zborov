@@ -6,6 +6,12 @@ types=json.loads((root/'types.json').read_text())
 views={}
 for key in ('fabia','kodiaq','sprinter','t5'):
     t=types[key]
+    for label,a in [('aft',180),('nose',0),('angle',37),('back',145)]:
+        l=t['L']
+        views[key+'-'+label]=dict(width=560,height=360,frame='asset',status='inspection',
+          environmentYaw=100,exposure=1.15,pose=[1.64*l*math.cos(math.radians(a)),
+          t['H']*.52+.215*l,1.64*l*math.sin(math.radians(a)),a-90,-7.45,
+          math.degrees(2*math.atan(.87/3.3)),0,0])
     for label,angle,elevation in [('high',65,23),('low',146,8)]:
         if key=='t5':angle=-angle
         a,e=map(math.radians,[angle,elevation])

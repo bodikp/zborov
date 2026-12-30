@@ -300,12 +300,15 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
     set.get(m).push(g);
   }
   function box(x,y,z,a,h,d,m,c=0){
-    part(c?new RoundedBoxGeometry(a,h,d,2,c):new T.BoxGeometry(a,h,d),m,[x,y,z]);
+    if(study?.panels&&Math.max(a,h,d)>.47){
+      part(study.panelBox(a,h,d,c),m,[x,y,z]);
+    }else part(c?new RoundedBoxGeometry(a,h,d,2,c):new T.BoxGeometry(a,h,d),m,[x,y,z]);
   }
   function rod(a,b,r,m,n=12,r2=r){
     const u=V(a),v=V(b),dir=v.clone().sub(u);
     if(dir.lengthSq()<1e-12)return;
-    const g=new T.CylinderGeometry(r2,r,dir.length(),n);
+    const spans=study?.panels?Math.ceil(dir.length()/.08):1;
+    const g=new T.CylinderGeometry(r2,r,dir.length(),n,spans);
     g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize()));
     part(g,m,u.lerp(v,.5).toArray());
   }
@@ -342,6 +345,10 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
     part(g,m);
   }
   function face(m,...points){
+    if(study?.panels&&points.length===4){
+      const [a,b,c,d]=points.map(p=>V(p));
+      return surface(m,12,24,(v,u)=>a.clone().lerp(b,u).lerp(d.clone().lerp(c,u),v).toArray());
+    }
     const pos=[];
     for(let i=1;i<points.length-1;i++)pos.push(...points[0],...points[i],...points[i+1]);
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));part(g,m);
@@ -1652,14 +1659,20 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
           rod([roofB,H-.048,s*highZ],[roofF,H-.048,s*highZ],.044,paint);
           rod([roofB+.05,H-.016,s*(highZ-.023)],[roofF-.05,H-.016,s*(highZ-.023)],.009,black);
         }
-        for(const x of [roofB,roofF])box(x,H-.051,0,.176,.085,highZ*2,paint,.042);
+        for(const x of [roofB,roofF]){
+          if(study?.panels)surface(paint,40,14,(u,v)=>{
+            const z=2*u-1,a=Math.PI*v;
+            return [x+.086*Math.cos(a),H-.092+.072*Math.sin(a)-.034*z**4,highZ*z];
+          });
+          else box(x,H-.051,0,.176,.085,highZ*2,paint,.042);
+        }
       }
       if(estate){
         // Short roof aerial ahead of the spoiler in both Rejha views.
         oval(-1.473,1.456,0,.079,.024,.043,black);
         rod([-1.477,1.464,0],[-1.522,1.505,0],.024,black,10,.009);
       }
-      if(type==='hatch')box(roofB+.019,H-.025,0,.25,.051,highZ*2,paint,.025);
+      if(type==='hatch'&&!study?.panels)box(roofB+.019,H-.025,0,.25,.051,highZ*2,paint,.025);
       action('Hatch','z',-1.225,estate?roofB+.052:roofB,estate?1.346:H-.067,0);
       const rearPane=(q,v,offset=0)=>[back+lean*v-.043*(1-q*q)-offset,
         waist+(belt-waist)*v,q*(d+v*(highZ-d))];
@@ -1798,14 +1811,14 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
           const z=v*2-1;
           return [-l+u*stern,waist-.116*(1-u)**3+.032*(1-z*z),z*(d-inset(-l+u*stern))];
         });
-        if(profile&&study.tailgate)study.tailgate({surface,paint,l,d,waist,y0});
+        if(profile&&study.tailgate)study.tailgate({surface,paint,l,d,waist,y0,key,black,bright,rod,oval,panels:study.panels});
         else box(-l+.055,(waist+y0-.116)/2,0,.123,waist-y0-.116,2*d-.164,paint,.06);
       }
       if(!classic){
         if(estate){
           box(-l+.022,.694,0,.015,.114,.533,black,.006);
           estatePlate(-1);
-        }else{
+        }else if(!study?.bare){
           box(-l-.014,waist-.229,0,.024,.148,.594,black,.011);
           box(-l-.031,waist-.226,0,.017,.111,.519,canvas);
         }
@@ -1833,7 +1846,7 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
     box(f,waist-.281,0,.69,.313,W-.838,black,.069);
     box(f,waist-.141,0,.453,.088,.49,steel,.031);
     if(profile){
-      study.ends({wrap:study.wrap,focus:study.focus,key,l,w,y0,waist,d,paint,steel,black,bright,red,canvas,lamp,orange,material,surface,rod,oval,box});
+      study.ends({bare:study.bare,wrap:study.wrap,focus:study.focus,key,l,w,y0,waist,d,paint,steel,black,bright,red,canvas,lamp,orange,material,surface,rod,oval,box});
     }else if(key==='octavia'){
       part(coachwork('octavia_fascia'),paint);
       glass.opacity=.57;

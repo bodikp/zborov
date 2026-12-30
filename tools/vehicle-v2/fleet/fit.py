@@ -16,7 +16,7 @@ types=json.loads((root/'types.json').read_text())
 def save(path,data):
     path.write_text(json.dumps(data,indent=1)+'\n')
 
-def register(key,index):
+def register(key,index,anchors=False):
     width,height,side,front,rear,edge=obs[key][index]
     outline=np.array(edge).reshape(-1,2)
     t=types[key]
@@ -35,6 +35,18 @@ def register(key,index):
         rot,f,_=axes(np.array([0,0,0,yaw,-elev,fov,0,roll,0]),width,height)
         eye=np.array([0,H*.5,0])-distance*rot[2]-(rot[0]*u+rot[1]*v)*distance/f
         return np.array([*eye,yaw,-elev,fov,0,roll,0])
+    if anchors:
+        # Approximate plate centres and near lamp inner/outer edges.
+        # Sprinter mounts the plate on the left door, T5 uses a shorter plate.
+        py,pz,pw,plate,lights={
+          'fabia':(.729,0,.52,[51,153,114,165],[[.05,.75,.51,155,169],[.26,.93,.786,231,128]]),
+          'kodiaq':(.853,0,.52,[290,84,251,86],[[.043,.946,.41,236,77],[.31,.98,.904,172,75]]),
+          'sprinter':(.774,.444,.52,[302,226,254,232],[[.09,1.0,.73,240,207],[.24,1.,.967,216,208]]),
+          't5':(.883,0,.37,[92,167,129,171],[[.062,.91,.714,192,178],[.21,.92,.922,229,174]])
+        }[key]
+        anchors3=np.array([[-L/2+.07,py,side*(pz+i*pw/2)] for i in (-1,1)]+
+                          [[-L/2+x,y,side*z] for x,y,z,*_ in lights])
+        marks=np.vstack([np.array(plate).reshape(2,2),np.array(lights)[:,3:]])
     def residual(p):
         q=pose(p)
         rot,f,c=axes(q,width,height)
@@ -42,8 +54,12 @@ def register(key,index):
             d=(x-q[:3])@rot.T
             return c+f*d[:,:2]/d[:,2:]
         wheel=(project(hubs)-target)*np.tile([[2,2],[0,1.1],[0,1.1]],(2,1))
+        if anchors:
+            delta=(project(anchors3)-marks)*[[3,.75],[3,.75],[1.6,.48],[1.6,.48]]
+            return np.r_[wheel.flatten()*1.6,delta.ravel(),.53*((project(car)@directions).max(0)-support),p[6]*2,p[1]*.18]
         return np.r_[wheel.flatten(),(project(car)@directions).max(0)-support,p[6]*2,p[1]*.18]
     result=least_squares(residual,[42,9,L*2,25,0,0,0],bounds=([8,0,L*.8,6,-90,-90,-6],[80,29,L*9,65,90,90,6]),loss='soft_l1',f_scale=4,x_scale='jac')
+    if anchors:print('anchors',residual(result.x)[12:20].round(2))
     p=pose(result.x)
     print(key,index,np.round(p,2),np.round(residual(result.x)[:12:6],2))
     return dict(frame='asset',status='fitted',width=width,height=height,pose=p[:8].tolist(),exposure=1.15,environmentYaw=100)
@@ -89,7 +105,11 @@ def measure(key,i):
     A=(basis(xyz,types[key])*grad[:,None,:]).reshape(len(x),120)
     return A,-dist[y,x]-.95
 
-if len(sys.argv)==2:
+if '--rear' in sys.argv:
+    poses=json.loads((root/'poses.json').read_text())
+    for k in obs:poses[k+'2']=register(k,1,True)
+    save(root/'poses.json',poses)
+elif len(sys.argv)==2:
     save(root/'poses.json',{k+str(i+1):register(k,i) for k in obs for i in range(len(obs[k]))})
 else:
     poses=json.loads((root/'poses.json').read_text())
