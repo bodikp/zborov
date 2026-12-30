@@ -8,6 +8,8 @@ Bardejov (also Bártfa and Bartfeld) in Bardejov district, Slovakia. The English
 
 Yes in plan. **Turn west across the high bridge at Horná brána.** The original eastward sketch approached the lower path in the ditch. The [August 2026 view from below](https://commons.wikimedia.org/?curid=198089260) shows a grass floor and five arch positions with brick surrounds in masonry. The 2025 aerial shows the deck, the west landing and the crossing. Model these as different levels. The old amphitheatre seating in BJ-FM-9984 and the screening in BJ-FM-9397 belong to earlier states. The city describes a lost gate tower and earlier bridges in BJ-CITY-GATE. Preserve the surviving arc. Do not reconstruct the medieval gate in 2026.
 
+Two more [EfreetSK photographs](../../../../evidence/collections/bardejov-town/README.md#southern-follow-up) have original capture dates of 23 August 2026. The [inner elevation](https://commons.wikimedia.org/?curid=198052157) shows five arches, four projecting channels above the intermediate piers and a stone face without an exposed paving band. Its geotag falls south of the bridge, in conflict with the visible abutments. The [barbican view](https://commons.wikimedia.org/?curid=198052320) shows a separate low tunnel beneath the terrace and a path turning across the ditch. The glass enclosure is above it. Keep the higher route across the bridge separate from this lower path. The [fenced landing in 2020](https://commons.wikimedia.org/?curid=95599167) cannot establish present access.
+
 The [working line](route.geojson) totals approximately **1.72 km** in plan. The 282 m square approach and 977 m return are sketches. The central 464 m follows connected OSM footways. The estimate includes the loop around the town hall and excludes exploratory detours. It establishes neither public opening hours nor safe, continuous or step-free access.
 
 | Leg | Map control | What to verify at eye level |
@@ -172,3 +174,9 @@ python3 tools/extract-bardejov-surface.py /tmp/bjdmr --roofs | node tools/check-
 ```
 
 The [comparison](../../../../tools/check-bardejov-roofs.mjs) evaluates the shared surveyed roof planes in the street-edge frame. Add the lot centre grade and 287.75 m to compare each roof with the absolute DMP elevation. The comparison omits chimneys and other objects above the covering. In each inset polygon, every fourth cell in row-major order, starting with the first, is reported separately. These cells were visible in the inspection plots and the summary statistics. Their errors are useful for checking the fit across the whole lot but do not constitute independent validation.
+
+### Eastern ditch
+
+[Terrain grid](ditch.json) from MP-182, with the same attribution and licence as the [surface samples](surface.csv). Run the [extractor](../../../../tools/extract-bardejov-ground.py) with the tile cache followed by `--ditch`. Rows run south, columns east, every 2 m from (22, 188) to (90, 270). Heights are metres Bpv. Subtract 287.75 m for the world datum. The paved terrace limits high returns. The cut into the bank at the tunnel is inferred.
+
+For BJ-OSM-01 wall 543108451, MP-183 maxima within roughly 1.6 m of the eastern crest give local heights of −1.24, −1.16, −1.12, −0.80 and −0.57 m at vertices 4–8 counting from zero. Use −0.65 m near (45, 264) for the next bend. At x = 55.5 and z = 237–240, neighbouring surface returns around −2.0 m suggest a raised strip behind this wall. Continue it to the back of the parapet, where MP-182 interpolates across the drop. These are surface estimates including possible vegetation. BJ-WM-198052320 shows the view from above the crest towards the lower fork. The grade under the tunnel and the depth of the passage are unknown.

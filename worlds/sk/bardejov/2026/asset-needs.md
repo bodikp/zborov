@@ -4,7 +4,7 @@
 
 ## South bridge and arcade
 
-The [shared bridge](../../../../assets/infrastructure/bridge/span/brief.md) supplies a deck precedent. [Most-01 and Rhodyho-01](review.md#southern-comparison-pass) now constrain five shorter vaults with end abutments and an east-facing arcade. The window alignment, roof and masonry still need verification. Measure the span independently of the surveyed path length. Compare the five openings from below with [BJ-WM-198089260](https://commons.wikimedia.org/?curid=198089260) and keep the deck clear on the return. Check the corner pier and return arch at Rhodyho 1 against [BJ-WM-205186175](https://commons.wikimedia.org/?curid=205186175).
+The [shared bridge](../../../../assets/infrastructure/bridge/span/brief.md) supplies a deck precedent. [Most-01 and Rhodyho-01](review.md#southern-comparison-pass) now constrain five shorter vaults with end abutments and an east-facing arcade. [Most-02](review.md#inner-bridge-elevation) adds the inner face. Reuse the fieldstone tile and the common metal finish for the projecting channels. Check channel depth, coping joints and the west end against a closer view. The window alignment, roof and masonry still need verification. Measure the span independently of the surveyed path length. Compare the five openings from below with [BJ-WM-198089260](https://commons.wikimedia.org/?curid=198089260) and keep the deck clear on the return. Check the corner pier and return arch at Rhodyho 1 against [BJ-WM-205186175](https://commons.wikimedia.org/?curid=205186175).
 
 ## Civic silhouettes
 

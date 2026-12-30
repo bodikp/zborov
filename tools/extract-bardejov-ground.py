@@ -1,6 +1,7 @@
 """Print the Bardejov walk and gate section in metres Bpv from MP-182.
 
 python3 tools/extract-bardejov-ground.py CACHE > ground.csv
+python3 tools/extract-bardejov-ground.py CACHE --ditch > ditch.json
 Requires NumPy, Pillow with libtiff and pyproj. Three byte ranges (~44 MB).
 """
 import json
@@ -40,6 +41,14 @@ if __name__ == '__main__':
     cache = Path(sys.argv[1])
     cache.mkdir(parents=True, exist_ok=True)
     data = mosaic(cache, BANDS, ROWS, COLUMNS, DIGEST)
+    if '--ditch' in sys.argv[2:]:
+        # Match the 2 m grid used for terrain under the eastern wall.
+        xs, zs = range(22, 91, 2), range(188, 271, 2)
+        heights = sample(data, [(x, z) for z in zs for x in xs]).reshape(len(zs), len(xs))
+        print('{"x":22,"z":188,"step":2,"heights":[')
+        print(',\n'.join(json.dumps(row, allow_nan=False) for row in heights.round(2).tolist()))
+        print(']}')
+        sys.exit()
     scene = Path(__file__).resolve().parents[1] / 'scenes/locations/bardejov/radnicne/2026/scene.json'
     route = json.loads(scene.read_text())['views'][0]['path']
     print('section,index,x_m,z_m,terrain_bpv_m')

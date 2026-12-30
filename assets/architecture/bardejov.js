@@ -256,14 +256,26 @@ export function hall(b,base){
 }
 
 // Open barrel vault. Extrude the intrados, leaving the passage clear.
+// Approximate the loss of sky light towards the middle of a barrel.
+// Carry the same gradient from each reveal up into the curved soffit.
+function vaultLining(t,a,b,d){
+  for(const s of sides){
+    const band=(u,v,p,q)=>t.quad('fieldstone',0x867967,
+      [...a,u*s],[...b,u*s],[...b,v*s],[...a,v*s],[p,p,q,q]);
+    band(0,d*.7,.105,.22);
+    band(d*.7,d,.22,.68);
+  }
+}
+
 function vault(t,span,spring,rise,top,depth,trim){
   const r=span/2,n=24;
   for(let i=0;i<n;i++){
     const pt=j=>[-r*Math.cos(j*Math.PI/n),spring+rise*Math.sin(j*Math.PI/n)];
     const a=pt(i),b=pt(i+1),d=depth/2;
-    t.quad('ashlar',sand,[...a,-d],[...b,-d],[...b,d],[...a,d]);
+    if(depth>1)vaultLining(t,a,b,d);
+    else t.quad('ashlar',sand,[...a,-d],[...b,-d],[...b,d],[...a,d]);
     for(const s of sides){
-      t.quad(depth>1?'courses':'limewash',depth>1?0xb2a18a:0xf1e9da,[...a,s*d],[...b,s*d],[b[0],top,s*d],[a[0],top,s*d]);
+      t.quad(depth>1?'fieldstone':'limewash',depth>1?0x979183:0xf1e9da,[...a,s*d],[...b,s*d],[b[0],top,s*d],[a[0],top,s*d]);
       const edge=span*(depth>1?.079:.086);
       const outer=j=>[-(r+edge)*Math.cos(j*Math.PI/n),spring+(rise+edge)*Math.sin(j*Math.PI/n)];
       const color=i%3===0?trim:trim+0x0c0b0a;
@@ -330,13 +342,34 @@ export function bridge(b,y){
   // The mapped 37 m includes solid abutments. Pitch and spring line
   // are provisional estimates from BJ-WM-198089260.
   const span=6.35;
-  for(const s of sides)t.box('courses',0xb2a18a,s*17.23,-3.5,0,2.72,6.5,5.86);
-  for(let j=-2;j<=2;j++)vault(t.at(j*span,0,0),span-1.59,-3.35,2.07,-.27,5.85,0x994e35);
-  for(let i=0;i<6;i++)t.box('courses',0xb2a18a,(i-2.5)*span,-3.5,0,1.595,6.5,5.86);
-  t.box('court',0xb7a895,0,-.14,0,37.18,.48,6.08);
+  for(const s of sides)t.box('fieldstone',0x979183,s*17.23,-3.5,0,2.72,6.5,5.86);
+  for(let j=-2;j<=2;j++)vault(t.at(j*span,0,0),span-1.59,-3.35,2.07,-.27,5.85,0x82412d);
+  for(let i=0;i<6;i++){
+    const pier=t.at((i-2.5)*span,0,0);
+    for(const side of sides){
+      pier.pane('fieldstone',0x979183,0,-3.5,side*2.93,1.59,6.5,1);
+      vaultLining(pier,[side*.795,-6.75],[side*.795,-3.35],2.925);
+    }
+  }
+  // Keep the paving inside the masonry. A wider slab formed a band
+  // across both elevations that is absent in the two August views.
+  t.box('court',0xb7a895,0,-.14,0,37.18,.48,5.76);
   for(const s of sides){
-    t.box('courses',0xbba788,0,.55,s*2.75,37.14,1.04,.5);
-    t.box('ashlar',0xb5a592,0,1.11,s*2.75,37.22,.16,.62);
+    t.box('fieldstone',0x979183,0,.38,s*2.75,37.14,1.38,.5);
+    t.box('ashlar',0x89857c,0,1.11,s*2.75,37.22,.16,.62);
+    // BJ-WM-198052157. Open channels above the four intermediate
+    // piers. The south frame masks two of the corresponding positions.
+    for(const i of [-1.5,-.5,.5,1.5]){
+      const spout=t.at(i*span,-.77,s*2.92,s<0?Math.PI:0);
+      spout.box('metal',0x443f37,0,.02,.21,.38,.054,.48);
+      spout.box('metal',0x272420,0,.18,.018,.28,.26,.04);
+      for(const side of sides){
+        const x=side*.165;
+        spout.box('metal',0x544e45,x,.13,.21,.056,.2,.46);
+        spout.quad('metal',0x544e45,[x,.23,0],[x,.42,0],[x,.42,.08],[x,.23,.44]);
+      }
+      spout.box('metal',0x59534b,0,.41,.035,.47,.075,.17);
+    }
   }
 }
 

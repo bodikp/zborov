@@ -10,6 +10,7 @@ import {span} from './catalog.js';
 
 export const architecture={
   ...residentialProfiles,
+  fieldstone: {id:'fieldstone',wear:.34,contrast:1.45,bump:.92},
   courses:  {id:'courses',wear:.18,contrast:1.22,bump:.72},
   enamel:   {id:'enamel',wear:.12,contrast:.88,bump:.38,roughness:.96,metalness:.22},
   pressed:  {id:'pressed',wear:.12,contrast:.93,bump:.85,metalness:.12},

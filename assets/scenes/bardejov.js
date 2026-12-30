@@ -19,7 +19,7 @@ import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
 import {settlementCover} from '../ground/settlement.js';
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
-import {grade,level,nearest,avenue,route} from '../../packages/world/bardejov.js';
+import {grade,level,lowerWalk,nearest,avenue,route} from '../../packages/world/bardejov.js';
 import vergeTrees from '../../places/sk/localities/bardejov/avenue.json' with {type:'json'};
 import park from '../../places/sk/localities/bardejov/park.json' with {type:'json'};
 import survey from '../../places/sk/localities/bardejov/survey.json' with {type:'json'};
@@ -71,7 +71,9 @@ const civic={'188074579':b=>basilica(b,level(-108)),'42146740':b=>hall(b,level(-
 
 function terrain(town){
   const axis=(n,start)=>Array.from({length:n+1},(_,i)=>start+i*2+min(0,i-14)*68+max(0,i-n+14)*68);
-  const xs=axis(286,-280),zs=axis(414,-214);
+  // Add vertices at the lower portal to keep the cut clear of the path.
+  const refine=(values,lo,hi)=>values.flatMap(u=>u>=lo&&u<hi?[u,u+.5,u+1,u+1.5]:[u]);
+  const xs=refine(axis(286,-280),40,54),zs=refine(refine(axis(414,-214),206,216),234,242);
   const mesh=new T.PlaneGeometry(1,1,xs.length-1,zs.length-1).rotateX(-PI/2);
   const position=mesh.attributes.position,colors=[],c=new T.Color();
   for(let i=0;i<position.count;i++){
@@ -384,6 +386,10 @@ function streets(batch){
       }
       continue;
     }
+    if(id==='1191363872'){
+      strip(points,1.88,.08,'paving',0x999487,frame(batch,(x,y,z)=>[x,lowerWalk(x)+y,z]));
+      continue;
+    }
     if(id==='1268140436')continue; // unmarked, asphalt road surface
     if(!foot)strip(points,w+1.1,.028,'gravel',0xa69e91);
     strip(points,w,surfaceHeight(id,foot?.079:setts?.057:.042),foot?'paving':setts?'court':'asphalt',
@@ -476,7 +482,11 @@ function streets(batch){
   batch.part('1271291055');
   strip([[29.5,98],[27.4,188]],14.6,.082,'graniteSetts',0x888b92);
   batch.part('543108450');
-  flat.box('graniteSetts',0xa19e99,24,.04,198,32,.106,30);
+  // Follow the exposed rim of the terrace over the lower approach.
+  // A rectangular slab projects beyond the curve at the tunnel mouth.
+  const rim=survey.walls.find(w=>w.id==='113560492').points;
+  flat.polygon('graniteSetts',0xa19e99,[[8,183],[8,213],
+    ...rim.slice(0,8),[42.39,183]].map(([x,z])=>[x,.093,z]));
   terraceEntry(batch,flat);
   batch.part('543108450');
   strip([[23,199],[19.8,214],[17,244],[6,245]],5.5,.101,'graniteSetts',0xa19e99,flat);
@@ -491,8 +501,32 @@ function streets(batch){
   // for the two mapped ways 368753500 and 276195323.
   strip(route.slice(bend,bend+3),3.3,.092,'asphalt',0x676666);
 
+  // MP-167 and BJ-WM-198052320. Only the lower path at the mouth
+  // and the eastern bend are visible. Keep these outside the high walk.
+  batch.part('1191363873');
+  const lowerPaths=survey.ways.filter(w=>w.id==='1191363873');
+  const bendPath=[...lowerPaths.find(w=>w.points[0][0]<0).points.slice(11,-1),
+    ...lowerPaths.find(w=>w.points[0][0]>40).points];
+  strip(bendPath,1.85,.11,'paving',0x999487);
+  for(let i=1;i<bendPath.length;i++)walks.push(segment(bendPath[i-1],bendPath[i],.925,'1191363873'));
+  batch.part('1271291052');
+  const portal=frame(batch).at(43.26,lowerWalk(43.26),210.44,Math.atan2(8.29,2.84));
+  portal.box('masonryBase',0x9d9c94,0,2.47,-.43,2.5,.29,1.04);
+  portal.box('masonryBase',0x494a47,0,1.19,-1.39,2.22,2.38,.1);
+  portal.box('paving',0x78756e,0,.025,-.68,2.1,.11,1.4);
+  for(const side of [-1,1]){
+    portal.box('masonryBase',0x777872,side*1.1,1.14,-.68,.22,2.4,1.4);
+    const x=side*1.02;
+    portal.quad('masonryBase',0xaaa99e,[x,0,0],[x,2.34,0],[x,.26,1.66],[x,0,1.66]);
+    const edge=x*1.19;
+    portal.quad('masonryBase',0x928e82,[edge,0,1.66],[edge,.26,1.66],[edge,2.34,0],[edge,0,0]);
+    portal.quad('masonryBase',0xbebdaf,[x,2.34,0],[x*1.19,2.34,0],[x*1.19,.26,1.66],[x,.26,1.66]);
+  }
   const apron=junction(batch,t,strip);
   batch.part('543108449');bridge(batch,level(245));
+  // MP-183 surface maxima above the local datum along the eastern
+  // ditch. Blend back into the street profile beyond the survey patch.
+  const crest=[null,null,null,level(230.04)+1.19,-1.24,-1.16,-1.12,-.8,-.57,-.65,level(271.15)+1.19];
   for(const {id,points} of survey.walls){
     batch.part(id);
     for(let i=1;i<points.length;i++){
@@ -501,12 +535,20 @@ function streets(batch){
       if(id==='543109385'&&i<=2)continue;
       const a=points[i-1],b=points[i],len=hypot(...sub(b,a));
       const north=a[1]<-110,n=north?Math.ceil(len/2):1;
+      let base=north?t:flat;
+      if(id==='543108451'&&i>=4&&i<crest.length){
+        base=frame(batch,(x,y,z)=>{
+          const u=((x-a[0])*(b[0]-a[0])+(z-a[1])*(b[1]-a[1]))/(len*len);
+          return [x,crest[i-1]+u*(crest[i]-crest[i-1])-1.19+y,z];
+        });
+      }
       const tall=id==='542989633'||id==='113560492'&&i>6;
       const h=tall?2.45:1.04;
       for(let j=0;j<n;j++){
         const [x,z]=mix(a,b,(j+.5)/n);
-        const wall=(north?t:flat).at(x,0,z,-Math.atan2(b[1]-a[1],b[0]-a[0]));
-        wall.box('courses',0xb5a182,0,h-3.5,0,len/n+.25,7,.84);
+        const wall=base.at(x,0,z,-Math.atan2(b[1]-a[1],b[0]-a[0]));
+        const gate=id==='113560492'&&i<=7;
+        wall.box(gate?'fieldstone':'courses',gate?0x9f998b:0xb5a182,0,h-3.5,0,len/n+.25,7,.84);
         wall.box('ashlar',0xc5b598,0,h+.06,0,len/n+.29,.18,.96);
       }
     }

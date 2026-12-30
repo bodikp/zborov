@@ -1,4 +1,5 @@
 import scene from '../../scenes/locations/bardejov/radnicne/2026/scene.json' with {type:'json'};
+import ditch from '../../places/sk/localities/bardejov/ditch.json' with {type:'json'};
 import north from '../../places/sk/localities/bardejov/north.json' with {type:'json'};
 import relief from '../../places/sk/localities/bardejov/relief.json' with {type:'json'};
 import {buildStreetGround} from '../renderer/street-ground.js';
@@ -41,6 +42,10 @@ function sample(grid,x,z){
   const row=r=>h[r][i]+(u-i)*(h[r][i+1]-h[r][i]);
   return row(j)+(v-j)*(row(j+1)-row(j))-287.75;
 }
+// The mapped tunnel axis runs underneath the upper terrace. MP-182
+// samples the bank over its entrance, so interpolate the last metres of
+// footway 1191363872 separately from the turf above the lintel.
+export const lowerWalk=x=>-6.42-.049*(x-43.26);
 export function grade(x,z){
   // The former amphitheatre opens out south of the bridge, inside
   // the curved wall. Preserve high ground at the eastern landing.
@@ -53,6 +58,23 @@ export function grade(x,z){
   const east=ease((x-22)/7)*ease((75-x)/23)*ease((z-204)/15)*ease((274-z)/14);
   const edge=ease((Math.hypot(x+35,z-180)-390)/260);
   let local=streetLevel(x,z)-depth*pit-5.9*east;
+  if(x>22&&x<90&&z>188&&z<270){
+    const weight=ease((x-22)/7)*ease((90-x)/14)*ease((z-188)/9)*ease((270-z)/8);
+    // Keep the paved platform clear of high returns near the wall.
+    const surface=Math.min(sample(ditch,x,z),level(z));
+    local+=weight*(surface-local);
+    // MP-183 sees the raised path behind the retaining wall where
+    // the 2 m bare-earth grid interpolates across the drop.
+    if(z>232.86&&z<252.2){
+      const rim=z<237.33?56.62-(z-232.86)*3.87/4.47:
+        z<240.87?52.75-(z-237.33)*1.56/3.54:51.19-(z-240.87)*1.54/11.33;
+      const bank=ease((x-rim+.3)/.65)*ease((rim+3.5-x)/1.5)*ease((z-232.86)/3)*ease((252.2-z)/4);
+      local+=bank*Math.max(0,-2.02-local);
+    }
+    const lateral=Math.abs(z-210.44-(x-43.26)*2.84/8.29);
+    const cut=ease((x-39.6)/1.7)*ease((54-x)/2)*ease((2.4-lateral)/.94);
+    local+=cut*(lowerWalk(x)-local);
+  }
   // MP-182 captures the descent behind the church. Blend beyond the walk.
   if(z < -100){
     const weight=ease((-100-z)/24)*ease((z+285)/65)*ease((x+100)/40)*ease((180-x)/40);

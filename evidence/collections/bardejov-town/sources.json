@@ -114,6 +114,78 @@
       "notes": "August 2026 outer face. Five arch positions with brick surrounds, stone masonry and grass below. No deck clearance or structural survey. Reduced original."
     },
     {
+      "id": "BJ-WM-198052157",
+      "lab": {
+        "source": true,
+        "preview": "https://upload.wikimedia.org/wikipedia/commons/0/05/Mestsk%C3%A9_hradby%2C_most.jpg"
+      },
+      "type": "image",
+      "title": "Mestské hradby, most.jpg",
+      "source": "https://commons.wikimedia.org/?curid=198052157",
+      "date": "2026-08-23",
+      "credit": "EfreetSK",
+      "license": "CC BY-SA 4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Upper gate"
+      ],
+      "notes": "Inner bridge face from the ditch. Five brick arch surrounds, four projecting channels and a continuous stone face. EXIF 23 August 2026. The geotag is inconsistent with the sightline. Same outing as the outer view."
+    },
+    {
+      "id": "BJ-WM-198052320",
+      "lab": {
+        "source": true,
+        "preview": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Mestsk%C3%A9_hradby%2C_horn%C3%BD_barbak%C3%A1n.jpg"
+      },
+      "type": "image",
+      "title": "Mestské hradby, horný barbakán.jpg",
+      "source": "https://commons.wikimedia.org/?curid=198052320",
+      "date": "2026-08-23",
+      "credit": "EfreetSK",
+      "license": "CC BY-SA 4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Upper gate"
+      ],
+      "notes": "EXIF 23 August 2026. Separate lower tunnel under the terrace, grass slope, glazed stair and tower. The deck and both landings are outside the view."
+    },
+    {
+      "id": "BJ-WM-95599167",
+      "type": "image",
+      "title": "Bardejov, oblúkový most, 2020 03.jpg",
+      "source": "https://commons.wikimedia.org/?curid=95599167",
+      "date": "2020-08-08",
+      "credit": "Robert Jahoda",
+      "license": "CC BY-SA 4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Upper gate"
+      ],
+      "notes": "Fenced works at the landing in August 2020. Use for the direction of the inner elevation and the projecting channels only. The barriers do not establish 2026 access."
+    },
+    {
+      "id": "BJ-FM-511839",
+      "type": "image",
+      "title": "Bardejov 511839",
+      "source": "https://www.freemap.sk/#map=18/49.291222/21.275421&layers=X~I&show=gallery-viewer/511839",
+      "date": "2023-07-11",
+      "credit": "Filip009",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "bardejov"
+      ],
+      "subjects": [
+        "Rhodyho"
+      ],
+      "notes": "View along the setts past the museum. Planters, lamps and parked vehicles. The glass enclosure is visible, the bridge landings are not. Same outing as BJ-FM-511840."
+    },
+    {
       "id": "BJ-WM-70756500",
       "type": "image",
       "title": "BARDEJOV, AB-042.jpg",

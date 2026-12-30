@@ -36,7 +36,7 @@ test('assemblies keep their own photos, asset transfers and estimated positions 
   const local=photo['Kostolna-01'];
   assert.deepEqual(fitPose(local),fitPose({...local,checks:[]}));
   const town=worlds.get('sk.bardejov@2026');
-  for(const name of ['Rhodyho-01','Most-01']){
+  for(const name of ['Rhodyho-01','Most-01','Most-02','Barbakan-01']){
     const match=town.rows.find(r=>r.camera===name),local=bardejov[name];
     assert.equal(match.kind,'world');
     assert.equal(match.id,local.source);

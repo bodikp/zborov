@@ -85,6 +85,9 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     for(const {at,id} of routes[0].stops)assert.notEqual(ground(...at),null,id);
     assert.equal(ground(51,-26),null);
     assert.equal(ground(-100,0),null);
+    assert.equal(ground(51.55,213.28),null);
+    assert.ok(Math.abs(grade(46,224)+7.07)<.02);
+    assert.ok(Math.abs(grade(40,216)+3.38)<.02);
     assert.ok(ground(-12,245.6)-grade(-12,245.6)>5);
     for(const [x,z] of route.slice(13,18)){
       assert.ok(Math.abs(ground(x,z)-grade(x,z))<.2,'unsupported western path '+[x,z]);
@@ -164,6 +167,18 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     assert.match(surface(31,189).object.name,/flags$/);
     assert.match(surface(23,191).object.name,/graniteSetts$/);
     assert.notEqual(ground(23,191),null);
+    assert.equal(partAt(surface(48,212)),'1191363872');
+    assert.equal(partAt(surface(43.26,210.44)),'1271291052');
+    const rimEye=new Vector3(...cameras['Barbakan-01'].pose.slice(0,3));
+    assert.ok(Math.abs(rimEye.y-grade(rimEye.x,rimEye.z)-1.6)<.2);
+    const fork=new Vector3(51.55,-6.65,213.28).sub(rimEye);
+    const sightline=new Raycaster(rimEye,fork.clone().normalize(),0,fork.length()-1);
+    assert.equal(sightline.intersectObject(model.group).length,0);
+    const approach=new Vector3(51.55,-5.18,213.28);
+    const direction=new Vector3(43.26,-5.2,210.44).sub(approach);
+    const recess=new Raycaster(approach,direction.clone().normalize()).intersectObject(model.group)[0];
+    assert.equal(partAt(recess),'1271291052');
+    assert.ok(recess.distance>direction.length());
     // From the Jiráskova side an apron once painted over the bend.
     assert.match(surface(-135,360.9).object.name,/asphalt$/);
     for(const s of [-1,1])for(const d of [1.86,3.58,5.3]){
@@ -219,13 +234,15 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     assert.equal(partAt(surface(-149.84,144.87)),'387644614');
     assert.equal(ground(-165.21,187.32),null);
     // A passing deck test previously hid walls across two arch mouths.
-    const eye=new Vector3(...cameras['Most-01'].pose.slice(0,3));
-    assert.ok(eye.z>249&&eye.y-grade(eye.x,eye.z)>1);
-    for(let i=-2;i<=2;i++){
-      const offset=i*6.35;
-      const mouth=new Vector3(-11.905+offset,-2.2,248.51-offset*.02126);
-      const ray=new Raycaster(eye,mouth.clone().sub(eye).normalize(),0,eye.distanceTo(mouth)+.2);
-      assert.equal(ray.intersectObject(model.group).length,0,'Blocked arch '+i);
+    for(const [name,side] of [['Most-01',1],['Most-02',-1]]){
+      const eye=new Vector3(...cameras[name].pose.slice(0,3));
+      assert.ok((eye.z-245.585)*side>3.5&&eye.y-grade(eye.x,eye.z)>1,name);
+      for(let i=-2;i<=2;i++){
+        const offset=i*6.35;
+        const mouth=new Vector3(-11.905+offset+side*.062,-2.2,245.585+side*2.925-offset*.02126);
+        const ray=new Raycaster(eye,mouth.clone().sub(eye).normalize(),0,eye.distanceTo(mouth)+.2);
+        assert.equal(ray.intersectObject(model.group).length,0,name+' blocked arch '+i);
+      }
     }
     // At the hall the stair climbs from the south. The landing must
     // remain open beneath the glazed room when seen from the square.
