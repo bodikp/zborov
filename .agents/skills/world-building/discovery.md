@@ -21,6 +21,32 @@ Summarize findings in the locality README with links to the source collections, 
 | What can we reuse? | Look at the actual models, assets, templates, materials, cameras, Lab scenes and previous reviews. Which fit the date and geography? What could prevent an adequate visit? |
 | What can we verify? | Identify measurable controls, independent angles and repeatable checks. Separate strong local observations, regional analogies, disputed interpretations and unknowns. A collection size says little about the visible elevations. |
 
+### Evidence sweep for a place and era
+
+For detailed discovery, cover the target boundary, visible surroundings and every approach in both directions. Work through the families below. In the locality findings link each relevant source or reproducible search, report what was inspected, what decision it supports and what is missing. Distinguish measured data, visual observations, regional analogies, catalogue leads and failed searches. Explain material omissions. For a narrow question update the affected findings. Use existing records and link shared products once.
+
+| Evidence to seek | What to establish |
+| --- | --- |
+| Identity, census, street directories and address registers | Place and district codes, historical names, renumbering and building stock. Regional frequencies can guide sampling. They cannot identify an individual house. |
+| Contemporary and historical maps, cadastre, building footprints and parcels | Keep IDs and dates. Separate walls, building parts, shared roofs, extensions, yards and plot boundaries. Reconcile addresses, corner properties and duplicates. State the inclusion rule behind counts. |
+| Streets and paths | Trace the pedestrian network through junctions, crossings, islands, stairs, tunnels, bridges and entrances. Check access tags, levels, surfaces, breaks and reverse views. Separate a mapped connection from verified passage or a tested visitor route. |
+| Classified LiDAR, terrain (DMR) and surface (DMP) grids | Check flight lots and actual returns or cells. Test slopes, threshold levels, bridge decks, roof planes and canopy. Record gaps and checks on clear ground. A footprint index establishes availability only. See [ground surveys](#ground-surveys). |
+| Dated orthophotos, historical aerials, obliques and satellite scenes | Check sheet seams, exposure dates, shadows and displacement. Compare roof runs, street widths, paving, tracks, planting, gardens, water and settlement edges. Use satellite data at its native scale. |
+| Photographs, panoramas, film and walking or driving sequences | Run the [photo search](#photo-search-by-era). Seek street elevations, roof and rear views, approach sequences, ordinary properties, vegetation, signs, materials and changing uses. Inspect interiors when in scope. |
+| Measured plans, sections, heritage inventories, works records, archives and testimony | Verify heights, openings, repairs, demolitions and period changes. Distinguish designs, completed works and surviving fabric. Check dates against an independent source. |
+| Existing models, cameras and prior reviews | Inspect the applicable shared assets and placed examples. Record reusable parts, mismatches, missing views and independent tests. A guided camera path alone cannot establish free movement. |
+
+Worked examples include [Zborov’s roof joins and driveways](../../../places/sk/localities/zborov/survey.md), [Dlhá Lúka’s bridge and staggered crossing](../../../places/sk/localities/dlha-luka/README.md), [Prešov’s missing approaches](../../../places/sk/localities/presov/README.md) and [Košice’s roof sections and threshold limits](../../../places/sk/localities/kosice/cathedral-survey.md).
+
+### Photo search by era
+
+Seek **all discoverable photographs relevant to the target state** across accessible sources. Inventory broadly before choosing references. For a modern visit search the target year first, then earlier modern views, checking continuity feature by feature. A recent upload can show an old exposure. Keep undated views pending where dating matters. For an earlier visit search both original exposures and later publications of them.
+
+1. Search the repo, then use both spatial queries and names. Cover the area plus viewpoints outside it. Search each street, landmark, alias, historical spelling, local-language name and relevant address. Check Wikimedia Commons geosearch, nested categories and file pages, Freemap, Panoramax and other accessible street imagery, municipal and heritage galleries, museums, archives, local collections, dated videos and linked albums. Follow pagination, neighbouring frames and credits back to originals. Respect access and reuse limits.
+2. Record provider, query or bounds, date, pagination and stopping point. Preserve a repeatable candidate inventory with provider IDs and links. Separate retrieved metadata from inspected images, blocked previews and exclusions. Group repeated publications of an exposure and frames of a journey. Count distinct viewpoints separately from file counts. Keep public inventory metadata separate from private or restricted media.
+3. Check coverage by street side, direction, landmark elevation, ordinary plot type and era. Record capture date or range, visible state, occlusion and changes. Pursue gaps with targeted searches even when the central landmark is well covered. Report exhausted searches and outstanding leads. Never claim global completeness from one provider.
+4. Apply the [source collection](#source-collection) and [selection](#selection-for-an-asset-or-world) rules. Name views usable for geometry or appearance, contradictions and missing checks. Reserve independent views before fitting and disclose prior use. Publish only rights-cleared previews.
+
 ### Adopt a study or expand coverage
 
 For existing work, start from what the Lab shows. Košice has a cathedral block. Prešov has a Hlavná walk. Inspect approach routes, entrances, neighbours, ground, camera frames and study limits. Identify what still separates the composition from a continuous visit. Preserve the studies.
