@@ -1,0 +1,20 @@
+normal degrees [33.8, 73.62]
+door [12.25, 14.67]
+bonnet [44.27, 45.29]
+windscreen [64.77, 72.92]
+lamp [31.14, 41.87]
+bumper [31.15, 36.68]
+calibration 321 -2.8149833186372386 6.526787786717662
+depth vs generated normal degrees [41.51, 89.96]
+requested range mm [229.22, 555.47]
+control 248414 491591 reprojection px 3.410605131648481e-13
+control mm [0.0, 0.0]
+control orientation vs model [0.0, 0.0]
+depth-only 242024 468402 reprojection px 3.410605131648481e-13
+depth-only mm [100.37, 266.1]
+depth-only orientation vs model [31.44, 87.19]
+fused 242024 473222 reprojection px 3.410605131648481e-13
+fused mm [94.99, 253.41]
+fused orientation vs model [20.26, 71.19]
+quantized control mm [3.93, 7.05]
+control with normals mm [0.14, 1.46]

@@ -28,7 +28,7 @@ const hatchSide=([,y,z])=>.578+.28*(y-.81)-Math.abs(z);
 // The optical partition follows the measured lamp angle at its own depth.
 const lampSplit=([x,y,z])=>.46+.405*(y-.852)-Math.atan2(Math.abs(z)-.4,-x-1.525);
 const sideGlass=/^(Side_glass|Side_glass_seal|Pillar_trim|Waist_seal|Window_return|Door_cut)$/;
-const latch=/^(Armrest|Door_pull|Release_recess|Release_lever|Door_bin|Mirror_glass|Mirror_cap|Mirror_base|Mirror_foot|Door_handle|Handle_pocket)$/;
+const latch=/^(Armrest|Door_pull|Release_recess|Release_lever|Door_bin|Mirror_repeater|Mirror_glass|Mirror_cap|Mirror_base|Mirror_foot|Door_handle|Handle_pocket)$/;
 const hatchTrim=/^(Backlight|Backlight_seal|Spoiler_return|Spoiler_end|Centre_brake_light|Wiper_arm|Wiper_blade|Wiper_pivot|Model_lettering|Tailgate_reveal)$/;
 const tailLens=/^(Stop_lamp|Stop_lamp_edge|Clear_strip|Clear_strip_edge|Prism|Tail_flute|Tail_reflector|Lamp_seat|Lamp_end|Lens_division)$/;
 

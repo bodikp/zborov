@@ -285,3 +285,33 @@ The stored overlays use 900 × 602 source previews resized to the 850 × 568 mas
 After registration the front clay hub at (326,382) in the 768 × 512 quadrant lands about 19 px from the hub at (353,456) in the 900 × 602 photo. The upper outer light corner (415,266) differs from (462,325) by about 15 px. Manual reading uncertainty is a few pixels. Rear clay hub (454,394) differs from (526,462) by about 7 px. These are spot checks only. Check edges against each photo before fitting. Depth and normals are uncalibrated predictions. Comparing camera-space normal colours across views requires transforming them into a shared coordinate frame first. Use them to identify areas for inspection, never as metric surface constraints without validation.
 
 AJ is the pre-E07a specimen with a reflector tray. E04z near lamp MAE 30.301 and corner 24.761. The tray visibly intersects the reflector and requires revision. Use orbit.py with --road and render with --asphalt assets/lighting/asphalt-02.jpg for the elevated road inspection cameras. These are synthetic views.
+
+## E07b · Single full-frame clay
+
+Repeat with the same two 900 × 602 images and one full-frame output per call. [Exact prompts](comparisons/E07b/prompt.txt). Record pre-fit results using --single on register_guides.py, followed by a single similarity alignment against the source silhouette. No local image warp.
+
+## E07c · Shape first
+
+Use the clay silhouettes to suggest constrained smooth deformations of the existing AJ cage. Lock the original E02a cameras, wheel assemblies and centreline. Compare three versions on the original mask, first existing mesh then clay-only proposals and finally photo-refined proposals. Keep the independent Rome profile as a shape check for this trial. Render in clay before testing appearance separately.
+
+AK single-clay proposal raises front/rear silhouette overlap to 98.01/97.57% from 97.66/97.43%, but profile falls to 95.85% from 96.26%. AL refining against two real photos only reaches 98.12/97.62/95.93%. The excess front roof and missing rear roof are partly inconsistent. AM adds the third source silhouette as a soft constraint. From this point the profile is also fit data.
+
+AM 97.95/97.71/96.63%, AN 97.92/97.75/96.79%. Select AN for the next trial because all cameras improved relative to AJ and it has the best worst-view result. This is still a fit trial. The orbit renders supply no new observations.
+
+## E07d · Interior body lines in clay
+
+The new full-frame clay passes clarify the planar arch bevel, rocker scallop, mirror turn strip and rounded grille end. Refine these on the original cage and apply the same AN controls. Keep the headlamp tray behind the reflector rim. Compare with the previous mesh before any finish changes.
+
+AO 97.92/97.76/96.80%. The opposite front angle shows the termination slit still visible on the chin and a second ridge between the bonnet and arch. AP will share the corner between the chin and bumper, reduce the upper ridge and adjust the handle profile. The rear glass seal also needs a smooth corner.
+
+AP fixed-camera geometry scored 97.92/97.76/96.80%. Freeze the mesh for a separate surface experiment. All percentages refer to silhouettes, not accuracy of every panel.
+
+## E07e · Independent surface layer
+
+Apply generated repeatable tyre tread and sidewall maps, subtle clearcoat roughness and adjustable colour to a copy of AP. Keep the original geometry buffers, position, normal and index accessors byte-identical. Verify UV transfer through the moving rig and compare a material render against the same camera in clay. No reference photograph as a surface texture.
+
+AS splits tread from the liners and filter. The 83 moving batches retain UVs through panel clipping. Rig checks passed with all four wheels, reversible paint, opening panels, braking, left and right turns, reverse and stop. At 850 px AP → AS mean absolute RGB changed 27.144 → 27.175 front and 27.596 → 27.576 rear. Little effect. AU lowered the front arch crown 20 mm and lifted the rear 23 mm with a smoother shoulder. Front arch error improved marginally (22.15 → 22.01), rear worsened (22.78 → 24.51). Discard AU. Keep AP geometry and optional AS finish.
+
+## E08 · Recover a surface from depth and normals
+
+Request individual full-frame depth and camera-space normal maps of the same 900 × 602 public front photo. Compare geometric normals from the AP raster against the generated directions. Back-project and triangulate the visible surface three ways, then render in Blender from an elevated side view. [Measurements, limitations and reproduction](results.md#e08--depth-and-normal-integration). Keep the recovered surfaces diagnostic only.

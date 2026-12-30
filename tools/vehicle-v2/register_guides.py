@@ -1,5 +1,5 @@
 """Register a generated 2x2 guide sheet to a reference mask without local warping.
-Usage: python register_guides.py sheet.png reference-mask.png [model-clay.png]
+Usage: python register_guides.py [--single] guide.png reference-mask.png [model-clay.png]
 """
 import json
 import sys
@@ -50,11 +50,17 @@ def stats(moving,fixed,mat):
                 median=float(np.median(d)),p95=round(float(np.percentile(d,95)),2))
 
 if __name__=='__main__':
+    single='--single' in sys.argv
+    if single:
+        sys.argv.remove('--single')
     sheet=np.asarray(Image.open(sys.argv[1]).convert('RGB'))
     h,w=sheet.shape[0]//2,sheet.shape[1]//2
     fixed=np.asarray(Image.open(sys.argv[2]).getchannel('A'))>=128
     masks={key:binary_fill_holes(tile.max(2)>10) for key,tile in
            [('clay',sheet[:h,:w]),('depth',sheet[:h,w:]),('normals',sheet[h:,:w])]}
+    if single:
+        h,w=sheet.shape[:2]
+        masks={'clay':binary_fill_holes(sheet.max(2)>10)}
     naive=np.diag([fixed.shape[1]/w,fixed.shape[0]/h,1])
     fit=register(masks['clay'],fixed)
     report=dict(matrix=fit.tolist(),raw=stats(masks['clay'],fixed,naive))

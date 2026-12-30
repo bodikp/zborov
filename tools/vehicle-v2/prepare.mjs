@@ -15,11 +15,12 @@ export function prepare(scene) {
   body.name='golf';
   function emit(material,joint,tri) {
     const key=material.uuid+'|'+joint;
-    if(!batches.has(key)) batches.set(key,{material,joint,positions:[],normals:[]});
+    if(!batches.has(key)) batches.set(key,{material,joint,positions:[],normals:[],uv:[]});
     const batch=batches.get(key);
     for(const p of tri){
       batch.positions.push(p[0],p[1],p[2]);
       batch.normals.push(p[3],p[4],p[5]);
+      batch.uv.push(p[6]??0,p[7]??0);
     }
   }
   scene.traverse(mesh=>{
@@ -34,8 +35,8 @@ export function prepare(scene) {
     }
     const mat=materials.get(source);
     const geometry=mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
-    const {position:p,normal:n}=geometry.attributes;
-    const v=Array.from({length:p.count},(_,i)=>[p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i)]);
+    const {position:p,normal:n,uv}=geometry.attributes;
+    const v=Array.from({length:p.count},(_,i)=>[p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i),uv?.getX(i)??0,uv?.getY(i)??0]);
     const index=geometry.index;
     for(let i=0;i<(index?.count??p.count);i+=3){
       const tri=[i,i+1,i+2].map(j=>v[index?index.getX(j):j]);
@@ -56,10 +57,11 @@ export function prepare(scene) {
   });
   const enamel=[...materials.values()].find(m=>m.name==='enamel');
   edges.close((joint,face)=>emit(enamel,joint,face));
-  for(const {positions,normals,material,joint} of batches.values()){
+  for(const {positions,normals,uv,material,joint} of batches.values()){
     const geometry=new T.BufferGeometry();
     geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
     geometry.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+    geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
     const mesh=new T.Mesh(geometry,material);
     mesh.name=material.name;
     mesh.userData.joint=joint;

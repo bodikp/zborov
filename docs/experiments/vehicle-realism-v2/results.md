@@ -100,3 +100,44 @@ Segmenting the diffuser takes the local error from 27.55 to 26.56. The central w
 | Rear | 92.67% | 97.24% | 97.43% | 9.22 / 8.00 px |
 
 Percentages are intersections divided by unions of car silhouettes. Cyan lines are generated edges over the input photo. The lower two panels show generated clay and rendered mesh geometry. The generated sheet suppresses reflections well, yet shifts the front wheel, mirror and outer headlamp. Inspect fender transitions, intake termination and rear bumper volume in clay. Measure them on the photographs. Opaque headlamp covers hide reflectors on the actual mesh, while the generated clay shows their internal shapes.
+
+## E07b–e · Single-image clay and independent textures
+
+[Front stages](comparisons/E07b/front-stages.jpg) · [Rear stages](comparisons/E07b/rear-stages.jpg) · [Front errors](comparisons/E07b/front-board.jpg) · [Rear errors](comparisons/E07b/rear-board.jpg) · [Extra angles](comparisons/E07b/inspection.jpg)
+
+One clay image per call gave 98.88% front and 98.81% rear overlap with the original photo masks after resizing. The earlier sheets yielded 89.93% and 92.67%. Similarity registration raised the single images to 99.09% and 99.17%. Sparse internal points in the two JSON files are [guide x, guide y, source x, source y]. Median displacement after resizing to 900 × 602 was 1.84 and 1.35 px. A global similarity correction slightly worsened internal alignment. Use registered silhouettes for the first fit, original photos for panel placement. Two samples cannot establish repeatability.
+
+The actual Blender shell went from 97.66/97.43/96.26 to 97.92/97.76/96.80% front/rear/profile. All three were used in refinement. See the log for rejected fits. The registration reports' model field refers to the starting AJ mesh. AP still has a sharp wing ridge, heavy window pillars, incorrect reflector shapes, overly dark rear lights and insufficient glass reflections. The AS texture experiment only touches rubber and clearcoat. It preserved every original geometry byte. The textured version has 16,696 front and 20,051 rear shared pixels with mean absolute RGB error above 80. The colour boards exclude silhouette mismatches, which are shown separately.
+
+## E08 · Depth and normal integration
+
+[Single-image prompts](comparisons/E08/prompts.txt) · [Normal comparison](comparisons/E08/normals.jpg) · [Rotated meshes](comparisons/E08/rotation.jpg) · [Median and 90th percentiles](comparisons/E08/metrics.txt)
+
+At 850 × 568, camera-space normal directions from the Blender mesh's reciprocal-depth raster differ from generated normals by a median 33.8°. Door 12.25°, bonnet 44.27°, windscreen 64.77°. The generated depth gradient itself disagrees with the generated normals by 41.51°. This discrepancy exists independently of the Blender shape. The generated windscreen tilts through several colours across an almost planar panel. Do not bend the glass to follow it.
+
+For each pixel, multiply its calibrated ray by axial depth. Estimate a log-depth difference between neighbours from the condition that their connecting segment lies in the local tangent plane. Solve sparse least squares with a depth prior and weight 225 on the differences, skipping large jumps. Split neighbouring samples into triangles, dropping faces spanning over 105 mm of depth. The Blender inspection uses the same camera and geometric shading for each result. Gaps behind mirrors and at the far side are expected with one viewpoint.
+
+| Trial | Median absolute depth difference | 90th percentile |
+| --- | ---: | ---: |
+| Known AP depth quantized in 15.7 mm steps | 3.93 mm | 7.05 mm |
+| Quantized AP + AP normals | 0.14 mm | 1.46 mm |
+| Generated depth with requested scale | 229 mm | 555 mm |
+| Generated depth calibrated on 321 AP samples | 100 mm | 266 mm |
+| Calibrated depth + generated normals | 95 mm | 253 mm |
+
+All differences are against AP, **not measurements of the real Golf**. Generated-map scores exclude calibration points, silhouette boundaries and sharp model depth jumps. The masks and scale depend on AP. The control uses normals derived from unquantized AP depth, so it tests the solver with consistent inputs. Near-zero reprojection error follows from staying on camera rays and says nothing about depth accuracy. Fusion smooths the door but leaves the rear wheel distorted and the windscreen disconnected. Keep the editable Blender cage. Use single clay for outlines and crease inspection. Check angles against additional real photos before moving panels.
+
+From the repository root, with the existing public reference cache and Blender, NumPy, SciPy, Pillow, Three and pngjs available, run
+
+```sh
+t=tools/vehicle-v2
+d=docs/experiments/vehicle-realism-v2/comparisons/E08
+mkdir -p /tmp/golf-ap
+python "$t/solve.py" /tmp/golf-ap/cameras.json
+blender -b --python-exit-code 1 -P "$t/shell.py" -- /tmp/golf-ap --specimen
+node tools/vehicle-pixels.mjs /tmp/golf-ap golf /tmp/golf-ap/cameras.json 1 --glb=/tmp/golf-ap/golf.glb --materials
+python "$t/surfaces.py" /tmp/golf-ap/golf.glb /tmp/golf-ap/surfaced.glb
+node "$t/motion.mjs" /tmp/golf-ap/surfaced.glb
+python "$t/recover.py" /tmp/golf-ap/cameras.json /tmp/golf-ap "$d" /tmp/golf-recovery
+blender -b --python-exit-code 1 -P "$t/recover_view.py" -- /tmp/golf-recovery
+```

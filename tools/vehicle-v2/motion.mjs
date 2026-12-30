@@ -6,8 +6,28 @@ import {course,duration} from '../../assets/vehicles/course.js';
 import {prepare} from './prepare.mjs';
 
 const bytes=readFileSync(process.argv[2]);
+// Node has no browser image decoder. Decode the embedded test PNGs when
+// exercising the optional surface layer, leaving plain mesh tests independent.
+const doc=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
+if(doc.images?.length){
+  const {createRequire}=await import('node:module');
+  const {PNG}=createRequire(import.meta.url)('pngjs');
+  globalThis.self=globalThis;
+  globalThis.createImageBitmap=async blob=>PNG.sync.read(Buffer.from(await blob.arrayBuffer()));
+}
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'');
 const body=prepare(scene);
+if(doc.images?.length){
+  const tyres=body.children.filter(m=>m.material.name==='tyre');
+  assert.equal(tyres.length,4);
+  for(const m of tyres)assert.ok(m.material.normalMap && m.material.map);
+  for(const m of body.children){
+    const uv=m.geometry.attributes.uv;
+    assert.equal(uv.count,m.geometry.attributes.position.count);
+    assert.ok(uv.array.every(Number.isFinite));
+    if(m.material.name==='enamel')assert.ok(m.material.clearcoatRoughnessMap);
+  }
+}
 console.log(body.children.length,'batches',body.children.reduce((sum,m)=>sum+m.geometry.attributes.position.count/3,0),'triangles');
 const {root,wheels,kit,drive}=rigBody('golf',course(),body);
 assert.equal(wheels.length,4);

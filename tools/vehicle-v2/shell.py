@@ -166,15 +166,19 @@ def flanks():
         h,w = shoulder(x),width(x)
         flare = interp(d,[(.33,1),(.36,1),(.46,0)])
         base = interp(x,[(-1.77,.833),(-1.68,.852),(-1.38,.875),(-.8,.868),(.25,.875),(1.26,.871),(1.63,.86)])
-        lip = base + flare*.0155
+        lip = base + flare*.014
         # Blend the shoulder rows into the crown without folding the net.
         rocker = interp(x,[(-1,0),(-.81,1),(.67,1),(.88,0)])
-        high = max(y+.091,h-.138)
+        high = max(y+.087,h-.14)
+        shoulder_blend = interp(x,[(.7,0),(.95,1),(1.4,1),(1.63,0)])
         middle = .5*(y+.064+high)
-        rows.append([(x,y+.006,lip-.055),(x,y,lip-.004),(x,y,lip),(x,y+.032,lip-.008*rocker),
-                     (x,y+.046,base+.005-.015*rocker),(x,y+.064,base-.002-.018*rocker),(x,middle,base-.006-.011*rocker),
-                     (x,high,base-.003),(x,max(high+.012,h-.096),base-.003),(x,max(high+.024,h-.076),base-.007),
-                     (x,max(high+.032,h-.063),base-.015),(x,h-.034,w+.014),(x,h,w)])
+        # A broad, almost planar bevel breaks at the top of the wheel lip.
+        # The doors bow outward above a shallow concave rocker.
+        bevel = flare*min(1,max(0,(y-.275)/.14))
+        rows.append([(x,y+.006,lip-.055),(x,y,lip-.004),(x,y,lip),(x,y+.032,lip-.016*rocker-.006*bevel),
+                     (x,y+.046,base+.005-.023*rocker+.002*bevel),(x,y+.064,base+.002-.023*rocker+.003*bevel),(x,middle,base-.002-.004*rocker+.005*bevel),
+                     (x,high,base-.002+.003*rocker),(x,max(high+.012,h-.096),base-.002+.004*rocker),(x,max(high+.024,h-.076),base-.006+.004*rocker-.008*shoulder_blend),
+                     (x,max(high+.032,h-.063),base-.015-.013*shoulder_blend),(x,h-.034,w+.023*shoulder_blend+.014),(x,h,w)])
     for axle in [-1.3485,1.2295]:
         arch = [r for r in rows if abs(r[1][0]-axle)<.366]
         patch('Wheel liner', [[(x,y+.008,z-.01),(x,y+.008,.598),(axle,.325,.595)]
@@ -309,8 +313,8 @@ def lamp(net):
     back[-1,:,1] += .052
     back[-2,:,1] += .018
     back[0] += inward*.59
-    back[1:-1] += inward*.96
-    back[-1] += inward*.66
+    back[1:-1] += inward*1.16
+    back[-1] += inward*1.27
     patch('Lamp tray',back,[1,0,1],tray)
     for side in [0,1]:
         cover = a.copy()
@@ -357,14 +361,14 @@ def on_skin(name, source, paths, radius, material, axis=2):
     from mathutils.bvhtree import BVHTree
     graph = bpy.context.evaluated_depsgraph_get()
     trees = [BVHTree.FromObject(bpy.data.objects[item],graph) for item in source]
-    direction = Vector([( -1,0,0),(0,0,1),(0,-1,0)][axis])
+    direction = Vector([( -1,0,0),(0,0,1),(0,-1,0),(1,0,0)][axis])
     for path in paths:
         points = []
         for a,b in zip(path,path[1:]):
             length = np.linalg.norm(np.subtract(a,b))
             for u in np.linspace(0,1,max(3,int(length/.015)),endpoint=False):
                 x,y = np.array(a)*(1-u)+np.array(b)*u
-                eye = Vector([(-3,-x,y),(x,-y,2),(x,-2,y)][axis])
+                eye = Vector([(-3,-x,y),(x,-y,2),(x,-2,y),(3,-x,y)][axis])
                 hits = [tree.ray_cast(eye,-direction)[0] for tree in trees]
                 pt = next((hit for hit in hits if hit is not None),None)
                 if pt is None:
@@ -375,17 +379,20 @@ def on_skin(name, source, paths, radius, material, axis=2):
         rows = []
         for p,t in zip(points,np.gradient(points,axis=0)):
             t = t/np.linalg.norm(t)
-            n = np.eye(3)[axis]
+            n = np.eye(3)[axis%3]
             side = np.cross(n,t)
             side = side/np.linalg.norm(side)
             rows.append([p+radius*(np.cos(a)*side+np.sin(a)*n) for a in np.arange(6)*math.tau/6])
-        patch(name,rows,np.eye(3)[axis],material,mirror=name!='Fuel flap',level=1,loop=True,adjust=False)
+        patch(name,rows,np.eye(3)[axis%3],material,mirror=name not in ('Fuel flap','Tow eye cover'),level=1,loop=True,adjust=False)
 
 
 def seams():
     on_skin('Tailgate reveal',['Tailgate'],[
         [(0,.684),(.31,.683),(.478,.665),(.529,.674),(.562,.694),(.569,.74),(.581,.828)],
         [(.578,.977),(.591,1.02),(.602,1.043)]],.003,black,axis=0)
+    on_skin('Tow eye cover',['Bumper'],[
+        [(.334+.031*math.cos(t),.468+.031*math.sin(t)) for t in np.linspace(0,math.tau,49)]],
+        .0014,graphite,axis=3)
     side = ['Wing and side skin']
     on_skin('Door cut',side,[
         [(.748,.915),(.774,.858),(.793,.751),(.799,.606),(.799,.407),(.792,.257)],
@@ -469,12 +476,15 @@ def nose():
     # Rounded side termination with a rolled paint return into the intake.
     upper_end,lower_end = np.array(rim[6:]),np.array(lower[6:])
     end_rows = []
-    for f,bump in [(0,0),(.035,.015),(.14,.022),(.43,.018),(.76,.011),(.93,.007),(1,0)]:
+    for f,bump in [(0,0),(.022,.013),(.09,.023),(.25,.024),(.55,.015),(.78,.004),(.94,.004),(1,0)]:
         row = upper_end*(1-f)+lower_end*f
         row[0,2] += bump
         row[0,0] -= bump*.78
-        row[0,:2] += [0,-.016*math.sin(f*math.pi)]
+        row[0,:2] += [0,-.009*math.sin(f*math.pi)]
         end_rows.append(row)
+    # Close the small gap left by the intake blade return at the corner.
+    patch('Intake corner backing',[[r[0]+offset for offset in [(-.011,0,-.01),(-.009,0,0),(-.01,0,.03)]]
+                                    for r in end_rows],[1,0,1],white)
     patch('Bumper ends',end_rows,[1,0,.5],white)
     patch('Intake surround',[[r[0]+v for v in [[.004,0,.004],[.004,0,0],[-.001,0,-.005],[-.022,0,-.012]]]
                             for r in end_rows],[1,0,-.3],white)
@@ -487,7 +497,10 @@ def nose():
     edge[:,1] = [.189,.189,.201,.207,.204,.205,.212,.219,.226,.237]
     edge[:,0] -= [.018,.018,.015,.015,.015,.01,.008,.007,.005,0]
     fold = np.array([(.015,.006,0)]*9+[(0,0,0)])
-    patch('Chin', [lower,edge,edge-fold,edge-fold*2],[1,-1,.2])
+    # Preserve the intake corner at station 6 on both adjoining patches.
+    lip = [lower,edge,edge-fold,edge-fold*2]
+    patch('Chin',[r[:7] for r in lip],[1,-1,.2])
+    patch('Chin corner',[r[6:] for r in lip],[1,-1,1])
     patch('Intake ledge',[np.array(lower[:7])+d for d in [[-.022,.006,0],[.004,.006,0],[.007,-.001,0],[-.002,-.008,0]]],[1,1,.3])
     patch('Bonnet corner', [[(.741,.919,.813),(.794,.934,.799),(.856,.955,.772),(.882,.977,.762)],
                             [(.755,.949,.806),(.764,.964,.8),(.843,.975,.767),(.882,.977,.762)]],[0,1,1])
@@ -612,7 +625,7 @@ def stern(edge):
                         [(-1.926,1.129,.037),(-1.929,1.151,.037),(-1.927,1.158,.037)],
                         [(-1.907,1.132,.192),(-1.91,1.146,.192),(-1.909,1.15,.192)],
                         [(-1.883,1.13,.289),(-1.89,1.148,.289),(-1.885,1.151,.289)]],[-1,0,0],black,False)
-    patch('Wiper blade',[[(-1.914+.08*z,1.116,z),(-1.915+.08*z,1.128,z),(-1.899+.08*z,1.131,z)]
+    patch('Wiper blade',[[(-1.931+.055*z,1.116,z),(-1.932+.055*z,1.128,z),(-1.915+.055*z,1.131,z)]
                           for z in [.088,.167,.28,.44,.498]],[-1,0,0],black,False)
     revolve('Wiper pivot',(-1.904,1.138,0),math.pi,[(.001,.027),(.032,.026),(.035,.006),(.034,-.054)],graphite,False)
     patch('Bumper reflector',[[(-2.013,.398,.6),(-1.98,.399,.71),(-1.922,.398,.797),(-1.866,.393,.822)],
@@ -623,8 +636,8 @@ def stern(edge):
 def fittings():
     for x,y,z in [(-.15,.836,.871),(-1.031,.88,.865)]:
         for name,mat,profile in [
-            ('Handle pocket',white,[(.001,.001),(.028,.002),(.036,.001),(.039,-.005)]),
-            ('Door handle',white,[(.004,.038),(.013,.037),(.017,.032),(.016,.022),(.012,.014)])]:
+            ('Handle pocket',white,[(.001,.002),(.03,.003),(.039,.004),(.045,-.006)]),
+            ('Door handle',white,[(.005,.041),(.016,.04),(.021,.035),(.021,.023),(.017,.012)])]:
             rows = []
             for r,d in profile:
                 extent = .071 if name=='Handle pocket' else .088
@@ -788,6 +801,11 @@ def mirrors():
         patch(name,[[(.545+rx*math.cos(t)-.04*math.sin(t),y+.022+.004*math.sin(t),.91+rz*math.sin(t))
                      for t in np.linspace(0,2*math.pi,16,endpoint=False)]
                      for y,rx,rz in rings],[0,1,0],mat,loop=True)
+    patch('Mirror repeater', [[(.545+rx*math.cos(t)-.04*math.sin(t),y+.022+.004*math.sin(t),.91+rz*math.sin(t))
+                               for t in np.linspace(-.48,1.77,20)]
+                              for y,rx,rz in [(.983,.087,.116),(.984,.092,.121),
+                                              (.995,.092,.122),(.996,.089,.118)]],
+          [1,0,1],finish('mirror signal',(.30,.305,.302),.13,.56),level=1)
     patch('Mirror glass', [[(.477-.031*math.sin(t),1.014+r*.048*math.cos(t),.909+r*.098*math.sin(t))
                             for t in np.arange(24)*math.tau/24] for r in [.001,.9,1]],[-1,0,0],chrome,loop=True)
     patch('Mirror foot',[[(.502,.927,.826),(.65,.923,.817),(.749,.918,.816)],
@@ -805,5 +823,9 @@ seams()
 interior()
 bay()
 fittings()
-bpy.ops.wm.save_as_mainfile(filepath=str(out/'golf.blend'))
-bpy.ops.export_scene.gltf(filepath=str(out/'golf.glb'),export_apply=True,export_yup=True)
+if '--unfitted' in sys.argv:
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/'golf.blend'))
+    bpy.ops.export_scene.gltf(filepath=str(out/'golf.glb'),export_apply=True,export_yup=True)
+else:
+    from body_fit import deform
+    deform(Path(__file__).with_name('clay-fit.json'),out)
