@@ -361,3 +361,22 @@ The winter experiment uses the same six cameras as checkpoint 13. Frame 19 is ex
 Inspected twelve [clay](valance/kodiaq-clay.jpg) and [stripe](valance/kodiaq-stripe.jpg) angles plus two low views. The corner wrap, wheel spokes, lamp divisions and lower cladding still look wrong. The [winter landmark means](valance/winter-errors.json) remain inside their thresholds. Major components and the [original register](valance/kodiaq-errors.json) fail. The inspected check frames cannot establish blind generalization.
 
 The [body envelope](valance/kodiaq-finish.dimensions.json) is within 0.5% of nominal. The course completed with [41.35 mm minimum wheel gap](valance/kodiaq-gap.json). Sampled [individual](valance/kodiaq-finish.motion.json) and [combined](valance/kodiaq-finish.combined.json) motion had zero reported moving contacts. [Closed contacts](valance/kodiaq-finish.interfaces.json) still need review.
+
+## Checkpoint 15 · Spokes, bolt seats and wheel transfer
+
+[Same-camera clay comparisons](wheels/wheels.jpg) · [Scout spoke samples](wheels/wheel-profile.json)
+
+- **Kodiaq Scout winter.** Inspected the 4500-wide original of frame 16. The old wheel had ten identical grooved spokes. The photo has five narrow ribs in line with the five bolts, each flanked by two wider facets. Replaced the separate overlapping boss, spoke walls and barrel with one continuous casting per wheel. Set separate front and rear rotation from this profile. The first trial left 200 bolt-to-casting triangle pairs. Added a station at each countersink sector boundary and widened the seat floor. Removed the deep grooves and thinned the flange. The [closed audit](wheels/kodiaq-finish.interfaces.json) no longer finds the bolt pairs. The [winter landmarks](wheels/winter-errors.json) and [standard benchmark](wheels/kodiaq-errors.json) are unchanged.
+- **Golf VI.** Transferred the casting with 15 equal ribs and a thinner wheel section. The first trial showed naked bolts and too little space between spokes in the registered front view. Added the centre cover and reduced spoke depth. The wheel face still needs more relief. [Camera means](wheels/golf-errors.json) are 1.62, 1.39 and 14.16 px. The last view fails.
+- **Octavia II.** The blue liftback shows six broad spokes and a covered hub. Changed the radial spacing, rotated the front wheel and added the cover. The spoke roots still look too round. The [three other cameras](wheels/octavia-errors.json) remain above 5 px. This wheel does not represent the red showroom car.
+- **Fabia II.** Retained the separate pressed cover. Its apertures have a different construction. The summer Kodiaq also retains its forked pattern.
+
+For the winter rear wheel, sampled 1,200 positions on a single ellipse through the spokes at a 152 px horizontal radius in the full-resolution crop. The manually marked intervals include the visible side walls. Counted transitions on the actual occluded export and measured nearest-edge distances both ways at 920 wide. The earlier ten spokes yielded a deceptively small worst edge distance of 4.64 px, yet the casting occupied the wrong side of the boundary at 42.4% of samples. With fifteen spokes the disagreement fell to 8.7%, mean distance from 2.94 to 0.56 px and maximum from 4.64 to 1.59 px. This is a fitted local measurement with uncertain edges. It cannot establish wheel accuracy at other radii or angles.
+
+| Export | Casting audit | Minimum course gap | Inspection |
+|---|---|---:|---|
+| Scout | [four wheels](wheels/kodiaq-finish.wheels.json) | [41.35 mm](wheels/kodiaq-gap.json) | [clay](wheels/kodiaq-clay.jpg) · [stripes](wheels/kodiaq-stripe.jpg) |
+| Golf | [four wheels](wheels/golf-finish.wheels.json) | [45.03 mm](wheels/golf-gap.json) | [clay](wheels/golf-clay.jpg) · [stripes](wheels/golf-stripe.jpg) |
+| Octavia | [four wheels](wheels/octavia-finish.wheels.json) | [43.68 mm](wheels/octavia-gap.json) | [clay](wheels/octavia-clay.jpg) · [stripes](wheels/octavia-stripe.jpg) |
+
+Reviewed 12 clay and stripe views per changed car. Each envelope is within 0.5% of nominal. The three course runs completed, with no reported contacts in the sampled individual or combined opening sweeps. All twelve exported castings have paired edges, positive volume and zero detected nonadjacent triangle contacts. The hubs still lack detail and the small assembly gaps do not establish physical mounting. Closed contacts elsewhere, body surface issues and camera failures remain open.

@@ -38,6 +38,20 @@ def audit(path):
             fs = get(p["indices"]).reshape(-1, 3)
             parts[key].append((node["name"].split(".")[0], vs, fs))
 
+    if "--wheels" in sys.argv:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from wheel_audit import wheels
+
+        report = wheels(parts)
+        path.with_suffix(".wheels.json").write_text(json.dumps(report, indent=1) + "\n")
+        print(path.stem, report)
+        assert all(
+            not (r["bad_edges"] or r["nonadjacent_contacts"])
+            and r["minimum_area_mm2"] > 0
+            and r["signed_volume_m3"] > 0
+            for r in report
+        )
+        return
     if "--rear" in sys.argv:
         # Classify shared borders separately without removing any raw contacts.
         meshes = defaultdict(list)
@@ -227,5 +241,5 @@ def audit(path):
 
 
 for p in sys.argv[sys.argv.index("--") + 1 :]:
-    if p not in ("--combined", "--mounts", "--plates", "--rear"):
+    if p not in ("--combined", "--mounts", "--plates", "--rear", "--wheels"):
         audit(Path(p))
