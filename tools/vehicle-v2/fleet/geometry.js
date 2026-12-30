@@ -8,7 +8,7 @@ export const profiles={
   t5:{waist:.585,nose:.135,rake:.558,stern:.095,lean:.141,taper:.943,grille:.396,drop:.203}
 };
 
-export function ends({apron,coach,bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black,bright,red,canvas,lamp,orange,material,surface,rod,oval,box}){
+export function ends({lift,apron,coach,bare,wrap,focus,key,l,w,y0,waist,d,paint,steel,black,bright,red,canvas,lamp,orange,material,surface,rod,oval,box}){
   const [g,drop]=coach?{
     fabia:[.304,.198],kodiaq:[.528,.19],sprinter:[.595,.169],t5:[.706,.146]
   }[key]:[profiles[key].grille,profiles[key].drop];
@@ -156,7 +156,7 @@ export function ends({apron,coach,bare,wrap,focus,key,l,w,y0,waist,d,paint,steel
   const py=top-drop-.101;
   if(!bare)box(l+.047,py,0,.014,.124,.53,black,.006);
   if(!bare)box(l+.058,py,0,.009,.104,.506,canvas);
-  box(-l+.012,base+.064,0,.158,.137,w*2-.2,sprinter?black:paint,.059);
+  if(!lift)box(-l+.012,base+.064,0,.158,.137,w*2-.2,sprinter?black:paint,.059);
 }
 
 export function tailgate({surface,paint,l,d,waist,y0,key,black,bright,rod,oval,material,fixed,panels,hatch=false,rear=false}){

@@ -161,3 +161,32 @@ function scoutWheel({a,x,z,s,disc,ring,rod,surface,black,bright,steel,alloy}){
   disc(.145*R,.012,.12,black);
   ring(.14*R,.0025,.126,bright);
 }
+
+// Five-spoke option from the yellow hatchback in LS-PH-FABIA-2.
+// runningGear maps this workshop section onto the chosen bead and track.
+export function fabiaAlloy({a,x,z,s,disc,ring,rod,surface,black,bright,steel,alloy}){
+  const R=a*.668;
+  const at=(r,t,h)=>[x+R*r*Math.cos(t),a+R*r*Math.sin(t),z+s*h];
+  disc(R,.037,.046,black);
+  disc(.72*R,.009,.067,steel);
+  ring(.966*R,.006,.101,alloy);
+  ring(.99*R,.002,.102,bright);
+  surface(alloy,90,6,(u,v)=>at(.9+.093*v,2*pi*u,.09+.013*Math.sin(v*pi*.61)));
+  disc(.317*R,.025,.103,alloy);
+  for(let i=0;i<5;i++){
+    const angle=i*2*pi/5+.052;
+    const spoke=(u,v,h)=>{
+      const t=2*u-1;
+      const width=.19+.17*(1-v)**3+.142*v**5;
+      return at(.27+.689*v,angle+t*width,.12+.008*Math.sin(pi*v)-.014*v-.012*t**4-h);
+    };
+    surface(alloy,16,16,(u,v)=>spoke(u,v,0));
+    for(const edge of [0,1])surface(alloy,6,16,(u,v)=>spoke(edge,v,.027*u));
+    const t=angle+pi/5;
+    rod(at(.243,t,.115),at(.243,t,.12),.013,black,12);
+    rod(at(.243,t,.12),at(.243,t,.123),.009,steel,6);
+  }
+  disc(.159*R,.012,.119,black);
+  ring(.159*R,.002,.125,bright);
+  disc(.094*R,.003,.126,steel);
+}

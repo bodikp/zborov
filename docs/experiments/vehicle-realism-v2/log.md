@@ -359,3 +359,7 @@ Separated the remaining bumpers and split the Sprinter cargo doors around indepe
 ## E19 · Cargo panels and door rails
 
 Pressed the Sprinter cargo panels and fitted rigid van guide rails after deformation. Two-camera T5 endpoint error on the export fell from 13.00 to 2.91 px across the two straight-rail trials. [Results and remaining mismatches](comparisons/E19/README.md).
+
+## E20–21 · Fabia II rear reconstruction and van door cuts
+
+An independent clay review exposed a broken bumper corner, projecting plate block, floating lamps and a gap at the rear pillar. Rebuilt the rear in final vehicle coordinates. Compared the export with E19 from the same camera and checked the moving hatch separately. [Review and remaining issues](comparisons/E21/README.md).

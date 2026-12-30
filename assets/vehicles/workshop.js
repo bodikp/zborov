@@ -1377,7 +1377,7 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
       }
     }
     box(0,y0+.054,0,L-.25,.072,W-.87,steel);
-    const tail=estate?-1.319+postAdvance:van?-.25*L:Math.max(back+.134,b+(hatch?-.189:type==='estate'?.191:.067));
+    const tail=estate?-1.319+postAdvance:van?(study?.cargoCut??-.25*L):Math.max(back+.134,b+(hatch?-.189:type==='estate'?.191:.067));
     const head=estate?.877:van?hood-.08:Math.min(hood-.046,f-.15);
     for(const s of sides){
       const n=key==='tudor'?1:2;
@@ -1452,11 +1452,21 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
           rod(point(from,.347,shoulder(from,.347)),point(q-.009,.347,shoulder(q,.347)),.004,paint);
           box((from+q)/2,.266,s*.842,q-from,.018,.039,paint,.008);
         }else{
-          const grip=shoulder(x+.161,waist-.083);
-          oval(x+.161,waist-.083,s*grip,.107,.032,.009,black);
-          box(x+.161,waist-.083,s*(grip+.019),.153,.031,.039,classic?bright:paint,.012);
-          const lineY=waist-(van?.315:.147);
-          box((x+q)/2,lineY,s*shoulder((x+q)/2,lineY),width-.011,.016,.019,van?black:paint);
+          // Sliding door pulls sit at the leading edge, next to the cab pull.
+          const handle=study?.cargoCut&&rear?q-.161:x+.161;
+          const grip=shoulder(handle,waist-.083);
+          oval(handle,waist-.083,s*grip,.107,.032,.009,black);
+          box(handle,waist-.083,s*(grip+.019),.153,.031,.039,classic?bright:paint,.012);
+          if(study?.cargoCut){
+            // The rub strip moves with the leaf. Stop short of the wheel lips.
+            const a=Math.max(x,b+r+.102),end=Math.min(q,f-r-.115);
+            const h=sprinter?.81:.644;
+            if(end>a+.026)box((a+end)/2,h,s*(shoulder((a+end)/2,h)+.009),
+              end-a-.021,sprinter?.026:.088,.026,paint,.011);
+          }else{
+            const lineY=waist-(van?.315:.147);
+            box((x+q)/2,lineY,s*shoulder((x+q)/2,lineY),width-.011,.016,.019,van?black:paint);
+          }
         }
         const start=estate&&rear?tailCut(x,0):Math.max(x,b+r+.068),end=Math.min(q,f-r-.068);
         if(!estate&&end>start+.03)box((start+end)/2,y0+.026,s*(d-.032),end-start-.011,.058,.062,suv?black:paint,.018);
@@ -1601,7 +1611,7 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
         box((b+f)/2,waist-.399,s*(w-.006),B-.826,.048,.032,black,.013);
       }
       if(van){
-        if(!(study?.pressings&&sprinter))box(-.5,waist-.367,s*(w-.001),L*.694,.084,.032,study?.coach&&!sprinter?paint:black,.015);
+        if(!study?.cargoCut&&!(study?.pressings&&sprinter))box(-.5,waist-.367,s*(w-.001),L*.694,.084,.032,study?.coach&&!sprinter?paint:black,.015);
         if(!study?.pressings)box(-l+.981,waist-.056,s*(w-.029),1.776,.035,.044,steel,.014);
       }
       if(estate){

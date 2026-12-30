@@ -1,0 +1,8 @@
+e19b
+sprinter rail to cut mm [-412.9, -412.9]
+t5 rail to cut mm [-257.2, -257.2]
+Fabia vertical offsets px [17.37, 11.52, 9.63, 17.37, 29.35] MAE 17.05
+e21
+sprinter rail to cut mm [32.7, 32.7]
+t5 rail to cut mm [8.1, 8.1]
+Fabia vertical offsets px [-1.34, -0.6, 1.07, 0.98, 1.19] MAE 1.04

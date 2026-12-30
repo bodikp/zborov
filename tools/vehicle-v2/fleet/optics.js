@@ -3,7 +3,7 @@ import {nets} from './nets.js';
 
 // Control points in tenths of a millimetre. The front and rear corner
 // assemblies are fixed to the wings and reflected across the centreline.
-export function optics(body,sculpt=false){
+export function optics(body,sculpt=false,lift=false){
   const batch=new Map();
   function mat(name,color,roughness,metalness){
     const m=new T.MeshStandardMaterial({name,color,roughness,metalness,side:T.DoubleSide});
@@ -21,6 +21,7 @@ export function optics(body,sculpt=false){
   const crystal=mat('clear optic',0xbab5b2,.16,.58);
   for(const side of [-1,1])for(const end of [1,2]){
     const rear=end===2;
+    if(lift&&rear)continue;
     const net=nets[body.name+end].map(row=>row.map(([x,y,z])=>new T.Vector3(x,y,z*side).multiplyScalar(.0001)));
     const pos=(u,v)=>{
       const x=Math.min(15,Math.floor(16*u)),y=Math.min(5,Math.floor(6*v));
@@ -102,6 +103,7 @@ export function optics(body,sculpt=false){
     }
   }
   for(const [material,positions] of batch){
+    if(!positions.length)continue;
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
     g.computeVertexNormals();
@@ -113,13 +115,14 @@ export function optics(body,sculpt=false){
 
 // Attach rigid plates after the shell fit. Sample the swept width so the
 // corners sit outside the metal even on a curved or asymmetric door.
-export function plates(body,coach=false){
+export function plates(body,coach=false,lift=false){
   body.updateMatrixWorld(true);
   const skin=body.children.filter(m=>['enamel','seals','steel'].includes(m.material.name));
   for(const m of skin)m.geometry.computeBoundingSphere();
   const hatch=skin.find(m=>m.userData.joint?.startsWith('Hatch:')).userData.joint;
   const [nose,tail]={fabia:[coach?.533:.555,.796],kodiaq:[coach?.713:.669,.906],sprinter:[.55,.834],t5:[coach?.427:.623,.944]}[body.name];
   for(const s of [-1,1]){
+    if(lift&&s<0)continue;
     const back=s<0,y=back?tail:nose,z=back&&body.name==='sprinter'?-.426:0;
     const width=back&&body.name==='t5'?.37:.52;
     const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(-s,0,0));

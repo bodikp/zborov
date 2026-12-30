@@ -1,0 +1,6 @@
+region pixels e19-rgb e19-gradient final-rgb final-gradient
+sprinter1-side 8453 61.17 5.25 61.4 5.35
+sprinter2-side 21962 51.48 5.35 51.23 5.24
+sprinter2-doors 13125 52.46 5.04 52.47 5.04
+t51-guide 1237 27.87 10.51 23.92 8.75
+t52-guide 4690 33.45 9.12 27.39 8.3

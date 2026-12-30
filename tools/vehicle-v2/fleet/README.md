@@ -182,3 +182,7 @@ Run `node tools/vehicle-v2/fleet/access.mjs "$d/final"` after export. It checks 
 ## E19 · Cargo panels and straight guides
 
 Use --e18 with raster.mjs to reproduce the previous panels. Run `python tools/vehicle-v2/fleet/guide.py "$d"` on an exported study to fit the T5 rail from the two cameras and measure the exported endpoints. With the photo and two colour render sets in place, run `python tools/vehicle-v2/fleet/pressings.py "$d" e18 final` for fixed local comparisons. [Results](../../../docs/experiments/vehicle-realism-v2/comparisons/E19/README.md).
+
+### E20–21 rear panels and door cuts
+
+The current study uses the van sliding-door cuts and the Fabia II rear assembly by default. Use `--e19` with `raster.mjs` to reproduce the previous study. In JS, `fleetStudy('fabia',{alloy:false})` keeps the six-hole covers with the new rear. `cuts.py OLD NEW` reads parked exports under each run's `final/` and the 480 × 319 Fabia rear camera from `poses.json`. See the [clay review](../../../docs/experiments/vehicle-realism-v2/comparisons/E21/README.md).

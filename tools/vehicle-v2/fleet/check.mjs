@@ -20,6 +20,13 @@ for(const key of Object.keys(offsets)){
     const rear=m.userData.joint?.startsWith('Hatch:');
     assert.ok(Math.abs(width-(rear&&key==='t5'?.37:.52))<.0001);
   }
+  if(key==='fabia'){
+    const hatch=car.children.filter(o=>o.userData.joint?.startsWith('Hatch:'));
+    assert.ok(hatch.some(o=>o.material.name==='safety glass'));
+    assert.ok(hatch.find(o=>o.material.name==='plate').geometry.boundingBox.getSize(new Vector3()).x<.025);
+    const lenses=car.children.filter(o=>o.material.name==='clear optic');
+    assert.ok(lenses.length>0&&lenses.every(o=>!o.userData.joint));
+  }
   if(key==='kodiaq'){
     const hatch=car.children.filter(o=>o.userData.joint?.startsWith('Hatch:'));
     const reflector=car.children.find(o=>o.material.name==='rear reflector');
