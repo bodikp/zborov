@@ -3,7 +3,7 @@ import bpy
 from mathutils import Vector
 from body import mesh
 from fixtures import patch
-from panels import smooth,tag,door,hatch,material,center
+from panels import smooth,tag,door,hatch,material,handles
 from registration import cameras
 
 def box(name,mat,pos,size,r=.002,joint=''):
@@ -103,17 +103,21 @@ def accessories(o):
         return -1.384+.049*t*t-.107*f*cos(a),t*.605,1.431-.022*t*t+.037*f*sin(a)
     patch('Spoiler','enamel',60,24,lip,hatch)
     box('Upper brake light','stop light',(-1.485,0,1.424),(.012,.32,.013),.004,hatch)
-    tube('Hatch arm','seals',(-1.743,0,1.11),(-1.758,-.215,1.133),.012,hatch)
-    tube('Hatch blade','seals',(-1.769,-.031,1.112),(-1.746,-.401,1.153),.008,hatch)
+    tube('Hatch arm','seals',(-1.743,0,1.11),(-1.754,-.215,1.12),.012,hatch)
+    tube('Hatch blade','seals',(-1.769,-.031,1.112),(-1.729,-.401,1.128),.008,hatch)
     oval('Wiper spindle','seals',(-1.733,0,1.11),(.025,.025,.025),hatch)
     tube('Roof aerial','seals',(-1.129,0,1.478),(-1.297,0,1.746),.0038)
     oval('Aerial foot','seals',(-1.136,0,1.477),(.04,.023,.018))
+    # Tow eye below the valance.
+    patch('Towing eye','enamel',32,8,lambda u,v:
+          (-1.889+(.033+.007*cos(v*2*pi))*cos(u*2*pi),-.239+(.033+.007*cos(v*2*pi))*sin(u*2*pi),.326+.007*sin(v*2*pi)))
+    tube('Eye mount','steel',(-1.866,-.239,.32),(-1.866,-.239,.381),.011)
     for s in [-1,1]:
         def side(x,z,h):
             p,n,_,_=tree.ray_cast(Vector((x,s*1.15,z)),Vector((0,-s,0)))
             if p is None:raise ValueError(('No wing',x,z))
             return p+n*h
-        for back,x,z in [(True,-1.078,.902),(False,-.166,.861)]:
+        for back,(x,z) in enumerate(handles):
             joint=door(s,back)
             def bar(u,v):
                 t=(1-u)*.984 if back else u
@@ -121,8 +125,12 @@ def accessories(o):
                 Z=.564-.043*X+.063*(v-.5)*(1-.98*t**18)
                 return side(X,Z,.0015+.012*sin(v*pi)**.45*(1-t**16))
             patch('Protective rubbing strip','seals',64,8,bar,joint)
-            patch('Handle dish','enamel',40,6,lambda u,v:side(x+.064*cos(u*pi*2)*v,z+.042*sin(u*pi*2)*v,.0015+.003*sin(pi*v)),joint)
-            pos=side(x,z,.023)
+            def dish(u,v):
+                dx,dz=.138*(u-.5),.12*(v-.5)
+                r=hypot(dx/.058,dz/.048)
+                return side(x+dx,z+dz,.00025-.017*smooth((1-r)/.68))
+            patch('Handle dish','enamel',32,32,dish,joint)
+            pos=side(x,z,.02)
             box('Pull handle','enamel',pos,(.158,.038,.032),.014,joint)
             for d in [-.057,.057]:
                 oval('Handle foot','enamel',side(x+d,z,.008),(.018,.02,.013),joint)

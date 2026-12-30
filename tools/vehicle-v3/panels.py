@@ -8,6 +8,7 @@ from body import mesh
 # pivot metadata consumed by assets/vehicles/rig.js, in glTF coordinates.
 def door(s,rear):
     return ('Rear doors' if rear else 'Front doors')+f':y:{-1.1*s}:{-.313 if rear else .729}:0:{-s*.729}'
+handles=[(-.166,.857),(-1.078,.893)]
 hatch='Hatch:z:-1.41:-1.303:1.43:0'
 bonnet='Bonnet:z:1.04:.918:.979:0'
 
@@ -29,9 +30,9 @@ def materials(alloy=False):
     coat['Coat Weight'].default_value=.61
     coat['Coat Roughness'].default_value=.152
     material('seals',(.008,.011,.015),.46)
-    material('safety glass',(.021,.033,.037),.051,.24,.57)
+    material('safety glass',(.042,.061,.068),.076,.29,.53)
     material('tyres',(.009,.01,.011),.645)
-    material('wheel alloy',(.57,.585,.59),.28,.48)
+    material('wheel alloy',(.53,.545,.555),.195 if alloy else .29,.77 if alloy else .39)
     material('steel',(.064,.07,.074),.28,.6)
     material('chrome',(.71,.74,.76),.14,.86)
     material('upholstery',(.048,.052,.06),.86,0)
@@ -68,7 +69,7 @@ def smooth(t):return max(0,min(1,t))**2*(3-2*max(0,min(1,t)))
 def base(x):return 1.009-.041*x
 def center(z):return -.311-.046*smooth((z-.93)/.48)
 def aft(z):
-    return -1.358+.518*(1-smooth((z-.28)/.75))+.094*smooth((z-1.05)/.36)
+    return -1.336+.496*(1-smooth((z-.28)/.75))+.094*smooth((z-1.05)/.36)
 def ahead(z):return .766-.04*smooth((z-.37)/.62)-1.41*max(0,z-.988)
 
 def envelope(x,y,z):
@@ -78,7 +79,7 @@ def aperture(x,y,z):
     a=x+.316
     curve=.127 if a<0 else .027
     bottom=base(x)
-    back=-1.304+.18*(z-1.05)
+    back=-1.272+.176*(z-1.05)
     # radius at the bottom rear corner of the rear quarter glass
     dx=max(0,curve-(x-back))
     dz=max(0,curve-z+bottom)
@@ -135,7 +136,13 @@ def separate(o):
                 bar,remainder=split(pane,lambda x,y,z:.012-abs(x+1.027-.055*(z-1.05)))
                 out['safety glass',joint]=remainder
                 out['seals',joint].extend(bar)
-            out['enamel',joint].extend(part)
+            # Split at the four limits separately. A small circular field
+            # can miss the interior of a large, almost planar triangle.
+            cx,cz=handles[rear]
+            for axis,limit,sign in [(0,cx-.068,1),(0,cx+.068,-1),(2,cz-.059,1),(2,cz+.059,-1)]:
+                part,rest=split(part,lambda *p:(p[axis]-limit)*sign)
+                out['enamel',joint].extend(rest)
+            assert part
     lid,body=cut(body,rear_lid)
     # Cut the plate pocket out of the hatch and loft the return onto
     # the original pressing, preserving the original edge at the join.
@@ -226,8 +233,8 @@ def wheels(alloy=False):
                 r=(.064+.105*t)*(1.063 if alloy else 1)
                 for b in range(9):
                     u=b/4-1
-                    angle=2*pi*j/count+u*((.446-.129*t+.154*(2*t-1)**6) if alloy else (.45-.169*t+.135*(2*t-1)**4))
-                    h=.078+.007*cos(t*pi)-.023*u**8+.003*sin(pi*t)-(.008*sin(t*pi) if alloy else 0)
+                    angle=2*pi*j/count+(.102*sin(pi*t) if alloy else 0)+u*((.461-.192*t+.202*(2*t-1)**6) if alloy else (.45-.169*t+.135*(2*t-1)**4))
+                    h=.078+.007*cos(t*pi)-.023*u**8+.003*sin(pi*t)-(.011*sin(t*pi)+.009*sin(t*pi)*u if alloy else 0)
                     verts.append((x+r*cos(angle),s*(track+h),.293+r*sin(angle)))
                     i=a*9+b
                     if a*b:faces.append([i-10,i-9,i,i-1][::s])
