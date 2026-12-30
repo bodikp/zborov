@@ -190,3 +190,7 @@ The current study uses the van sliding-door cuts and the Fabia II rear assembly 
 ### E22 · Side glass and door geometry
 
 Use `--e21` with `raster.mjs` or `fleetStudy(key,{panes:false})` for the preceding version. Run `node tools/vehicle-v2/fleet/check-glazing.mjs RUN/final` on the current parked exports. The test checks which door owns each pane and mirror and samples the T5 quarter window at seven stations. `pressings.py RUN e21 final` also compares the eight side-window regions. [Visual review](../../../docs/experiments/vehicle-realism-v2/comparisons/E22/README.md).
+
+### E23 · Moulded panels
+
+Use `--e22` for the previous stage or `fleetStudy(key,{moulded:false})`. The new stampings run after the shared fit. `panel-kit.js` keeps fixed panels and moving hatch geometry in separate material batches. Run `check.mjs` on the factory, then `verify-apron.mjs`, `access.mjs`, `check-glazing.mjs` and `clearance.mjs` on the exported directory. `pressings.py RUN e22 final` compares local photo regions. See the [E23 review](../../../docs/experiments/vehicle-realism-v2/comparisons/E23/README.md).

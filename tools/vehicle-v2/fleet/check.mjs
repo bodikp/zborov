@@ -36,6 +36,20 @@ for(const key of Object.keys(offsets)){
     assert.ok(badge.geometry.boundingBox.min.y>frame.geometry.boundingBox.max.y,'Hatch badge clears frame');
     assert.ok(hatch.every(o=>o.geometry.boundingBox.min.y>.60),'Bumper must stay off hatch');
   }
+  if(key==='t5'){
+    const hatch=car.children.filter(o=>o.userData.joint?.startsWith('Hatch:'));
+    assert.ok(hatch.every(m=>m.geometry.boundingBox.min.y>.54));
+    for(const name of ['safety glass','stop light','frame','plate']){
+      assert.ok(hatch.some(m=>m.material.name===name),name+' missing from T5 hatch');
+    }
+    assert.ok(car.children.some(m=>!m.userData.joint&&m.material.name==='rear reflector'));
+  }
+  if(key==='sprinter'){
+    const apron=car.children.find(o=>o.material.name==='bumper polymer'&&o.geometry.boundingBox.min.x>0);
+    assert.ok(apron&&!apron.userData.joint);
+    const {min,max}=apron.geometry.boundingBox;
+    assert.ok(min.x<2.4&&max.z>.99&&min.z<-.99,'Return must reach both wheel openings');
+  }
   if(key==='t5'||key==='sprinter'){
     const guides=car.children.filter(o=>o.material.name==='guide channel');
     assert.equal(guides.length,2);

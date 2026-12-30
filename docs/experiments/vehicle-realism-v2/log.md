@@ -367,3 +367,7 @@ An independent clay review exposed a broken bumper corner, projecting plate bloc
 ## E22 · Door geometry and side glazing
 
 Replaced flat panes on four vehicles. Recut the Fabia rear doors at the wheel arch, fitted door-mounted mirrors and corrected the van side panels. [Photo regions, clay and paint comparison](comparisons/E22/README.md).
+
+## E23 · Moulded bumpers and hatch panels
+
+Rebuilt the Sprinter front and T5 rear, fitted the Kodiaq plate recess and wraparound bumper, and added Fabia post returns and reflector flutes. [Review, experimental failures and fixed-camera comparisons](comparisons/E23/README.md).

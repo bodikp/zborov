@@ -1,3 +1,6 @@
+import {scoutRear} from './scout-rear.js';
+import {t5Rear} from './t5-rear.js';
+import {sprinterFront} from './sprinter-front.js';
 import {glazing,rearCut,mirror,straightenBelt} from './glazing.js';
 import {fabiaRear} from './fabia-rear.js';
 import * as pressings from './panels.js';
@@ -36,7 +39,7 @@ export function shell(key,{bare=false,panels=false,coach=false,apron=false,rolle
   return vehicle(key,true,{study});
 }
 
-export function fleetStudy(key,{textured=true,coach=true,paired=coach,sculpt=paired,apron=sculpt,rolled=apron,fitment=rolled,hatch=fitment,rear=hatch,pressed=rear,cuts=pressed,lift=cuts,alloy=lift,panes=lift}={}){
+export function fleetStudy(key,{textured=true,coach=true,paired=coach,sculpt=paired,apron=sculpt,rolled=apron,fitment=rolled,hatch=fitment,rear=hatch,pressed=rear,cuts=pressed,lift=cuts,alloy=lift,panes=lift,moulded=panes}={}){
   lift=lift&&key==='fabia';
   const car=shell(key,{bare:true,panels:true,coach,apron,rolled,formed:fitment,hatch,rear,pressed,cuts,lift,alloy,panes});
   for(const stage of fields)refine(car,stage[key],true);
@@ -51,8 +54,11 @@ export function fleetStudy(key,{textured=true,coach=true,paired=coach,sculpt=pai
   if(fitment)runningGear(car);
   if(rear)cargoDoors(car);
   if(panes&&(key==='t5'||key==='sprinter'))straightenBelt(car);
-  if(lift)fabiaRear(car);
+  if(lift)fabiaRear(car,moulded);
   else if(pressed)pressings.hardware(car);
+  if(moulded&&key==='sprinter')sprinterFront(car);
+  if(moulded&&key==='t5')t5Rear(car);
+  if(moulded&&key==='kodiaq')scoutRear(car);
   if(textured)finish(car);
   return car;
 }

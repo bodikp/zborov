@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {panelKit} from './panel-kit.js';
 import {panelBox} from './geometry.js';
 
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -9,7 +9,7 @@ const pi=Math.PI;
 
 // Final metre-space sections, after the shared shell deformation. The
 // fold below the glass, licence pocket and sill have distinct tangents.
-export function fabiaRear(car){
+export function fabiaRear(car,posts=false){
   const find=name=>car.children.find(o=>o.material.name===name).material;
   const paint=find('enamel'),glass=find('safety glass');
   const joint=car.children.find(o=>o.userData.joint?.startsWith('Hatch:')).userData.joint;
@@ -47,38 +47,18 @@ export function fabiaRear(car){
   const ruby=material('ribbed acrylic',0xa20013,.3,.28);
   const crystal=material('clear optic',0xe2e4ec,.24,.32);
   const smoke=material('reflector cells',0xa6a1a3,.24,.54);
-  const groups=[new Map(),new Map()];
-  function mesh(g,m,moving=false){
-    const group=groups[Number(moving)];
-    if(!group.has(m))group.set(m,[]);
-    g.deleteAttribute('uv');
-    group.get(m).push(g);
-  }
-  function emit(g,m,moving){
-    g.computeBoundingBox();
-    g.computeBoundingSphere();
-    const o=new T.Mesh(g,m);
-    if(moving)o.userData.joint=joint;
-    o.castShadow=o.receiveShadow=true;
-    car.add(o);
-  }
-  function patch(m,w,h,point,moving=false){
-    const g=new T.BufferGeometry(),xyz=[],indices=[];
-    for(let j=0;j<=h;j++)for(let i=0;i<=w;i++){
-      xyz.push(...point(i/w,j/h));
-      const a=j*(w+1)+i;
-      if(i<w&&j<h)indices.push(a,a+1,a+w+1,a+1,a+w+2,a+w+1);
+  const {mesh,tube,patch,finish}=panelKit(car,joint);
+  if(posts){
+    // Fixed B pillars sit behind the door seals. Leave room for the front
+    // and rear frames to swing independently around their own hinges.
+    for(const s of [-1,1]){
+      const post=(u,v,h)=>[-.359-.047*v+.071*u,.979+.466*v,
+        s*(.679-.092*v+.007*Math.sin(pi*v)-h)];
+      patch(black,8,32,(u,v)=>post(u,v,0));
+      patch(black,8,32,(u,v)=>post(u,v,.051));
+      for(const edge of [0,1])patch(black,4,32,(u,v)=>post(edge,v,.051*u));
     }
-    g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
-    g.setIndex(indices);
-    g.computeVertexNormals();
-    mesh(g,m,moving);
   }
-  function tube(m,r,point,moving=false){
-    const path=new T.CatmullRomCurve3(Array.from({length:33},(_,i)=>new T.Vector3(...point(i/32))));
-    mesh(new T.TubeGeometry(path,48,r,8),m,moving);
-  }
-
   // Each transverse station follows the same wrap around the rear wheel.
   // The lower valance rolls inward. A narrow shoulder catches light at
   // the top without the previous stacked bars.
@@ -161,7 +141,9 @@ export function fabiaRear(car){
     tube(black,.01,v=>window(i,v),true);
     patch(paint,14,32,(u,v)=>{
       const a=window(i,v);
-      return blend(a,[-1.47+.19*v,1.025+.414*v,s*(.783-.096*v)],u);
+      const p=blend(a,[-1.47+.19*v,1.025+.414*v,s*(.783-.096*v)],u);
+      if(posts)p[2]+=s*.017*Math.sin(pi*u)*Math.sin(pi*v);
+      return p;
     });
   }
   // Roof lip with a rounded leading edge and a dark undercut.
@@ -284,6 +266,10 @@ export function fabiaRear(car){
       patch(ruby,96,12,(a,b)=>{
         const u=mix(start,end,a),low=lens(u,0)[1],high=lens(u,1)[1];
         const v=(y+.021*a+b*h*Math.sin(pi*a)**.35-low)/(high-low);
+        if(posts){
+          const flute=.00045*Math.cos(22*pi*a)*Math.cos(6*pi*b);
+          return lens(u,Math.min(.98,v),.0043+flute+.00032*Math.cos(12*pi*a)*Math.sin(2*pi*b));
+        }
         return lens(u,Math.min(.98,v),.0039+.00032*Math.cos(24*pi*a)*Math.cos(8*pi*b)
           +.00023*Math.sin(16*pi*a+4*b));
       });
@@ -294,7 +280,5 @@ export function fabiaRear(car){
       return blend(lens(1,v),[-1.426,.82+.244*v,.803-.025*v],u);
     });
   }
-  for(const [moving,batch] of groups.entries())for(const [m,parts] of batch){
-    emit(parts.length===1?parts[0]:mergeGeometries(parts),m,moving);
-  }
+  finish();
 }
