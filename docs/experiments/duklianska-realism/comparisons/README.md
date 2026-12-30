@@ -1,5 +1,7 @@
 # Comparison boards
 
+[E07 · Visitor before and after](../street-progress.md) · [Gardens](E07-gardens.jpg) · [Approaches](E07-approaches.jpg) · [Return through the gate](E07-gate.jpg)
+
 [E06 · Four full-resolution Blender stills and the matched WebGL view](../cinema.md)
 
 ## E00 · Archived Duklianska study

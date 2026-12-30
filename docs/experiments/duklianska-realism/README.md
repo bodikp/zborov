@@ -1,6 +1,8 @@
 # Duklianska street realism
 
-**Zborov · 2026 · E00–E06**
+**Zborov · 2026 · E00–E07**
+
+[E07 · Ordinary streets, shared entrances and two fitted road photos](street-progress.md)
 
 Which changes make someone walking past No. 28 believe the street is real?
 
@@ -16,4 +18,4 @@ Which changes make someone walking past No. 28 believe the street is real?
 
 **Where to invest.** Check paint and verge transitions on real devices, then verify the boundary, planting and route to the door against better site evidence. Keep the visitor's adaptive trees. The [extra 13 million leaf triangles](comparisons/E04-sun.jpg) made no clear difference here.
 
-[Visit the current assembled street](https://zborov-lab.bodikp.chatgpt.site/production.html?sv=28#duklianska). Only the control is part of the visitor. The other columns and rows are experimental renders. No place score or site release changed.
+[Visit the published street](https://zborov-lab.bodikp.chatgpt.site/production.html?sv=28#duklianska). E00–E06 describe the earlier control and experimental renders. E07 moves selected treatments into the visitor source. The world score and the published site revision are separate decisions.

@@ -1,5 +1,15 @@
 # Working log
 
+## E07 · Ordinary streets at walking height
+
+**Run.** [Pictures, findings and commands](street-progress.md). Before `f799c4e5`, after `4b5efc46`. Node 24.22.3, Linux Chromium, ANGLE Mesa llvmpipe, Three.js r188. Local visitor engine, adaptive foliage, 640 × 400, daylight atlas built for the corresponding static geometry. The new captures used 1,105,533 daylit surfaces. No change to the sun, exposure or sky. The 12 paired views match in eye, target and projection within 10⁻¹². The two direct photo views use 640 × 360. The additional `lip` frame inspects the wide drive at No. 28. No external postprocessing.
+
+**Iterations.** A returning Visit judge v2 reviewer compared the first unlabelled candidates, then the gate join, fitting evidence and walking views. The final recheck covered nine views and three frames on the turn. The original proposed planting ran too far past some wall ends and repeated a bright shrub sequence. Shorter beds and varying the tall plant by property reduced the number of affected properties from 322 to 305. A capture that exhausted memory was discarded. The completed run contains all 35 frames.
+
+**Motion.** The 20-frame Úzka route runs from 7.65 m to 1.2 m from the steps, turns in 45° increments, returns and faces the house again with the same view matrix. The 45° and 90° samples were taken during texture loading. Retaining those frames exposed the need to keep the crown coloured on the turn. All 12 fixed views and both photo views finished loading.
+
+**Cost.** The Lesná 7 frame rose from 655 to 867 draw calls and 6.59 to 7.86 million submitted triangles. At Duklianska 28 the change was 543 to 573 calls and 5.64 to 5.74 million triangles. Level of detail and texture readiness vary with approach and capture order. These are complete frame counts, unsuitable for attributing the cost to any one asset or predicting device performance. Test the garden-heavy view on a phone before expanding the planting density.
+
 ## E00 · Which layout is in the pictures?
 
 **Question.** Does the paving error visible in the archived Duklianska comparison still exist in the current plan?

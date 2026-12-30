@@ -14,6 +14,19 @@ No verdict on the whole village follows from a single walk. See the [six matched
 
 [Target](target.md) · [Evidence](evidence.json) · [Asset needs](asset-needs.md)
 
+## Ordinary streets and a shared gate
+
+**Partial progress at `4b5efc46`. R3 remains open.** [E07](../../../../docs/experiments/duklianska-realism/street-progress.md) compares the assembled 2026 visitor with `f799c4e5`. A returning independent reviewer used Visit judge v2 on selected stills, the gate sequence and reference photographs. The reviewer had seen earlier candidates. This is a focused construction review. The village scores above remain open.
+
+- **L1 · Úzka 3 and 4, Lesná 7.** At the [shared gate](../../../../docs/experiments/duklianska-realism/comparisons/E07-gate.jpg) the paths now share a paved throat. The join holds through the turn at the steps and the return to the road. The long straight run past the fork and the open ground behind the birches at Lesná still make separate properties look like one field. Preserve the clear route and check the boundaries from across the street.
+- **L2 · SNP, Osloboditeľov, Šarišská and the square.** The [garden comparison](../../../../docs/experiments/duklianska-realism/comparisons/E07-gardens.jpg) shows the largest gain at the foot of bare walls. New borders follow available space. The district references [Dubinné (BJ-WM-170563153)](https://commons.wikimedia.org/?curid=170563153) and [Kružlov (BJ-FM-191734)](https://www.freemap.sk/#map=17/49.304886/21.135658&layers=X~I&show=gallery-viewer/191734) show how garden plants frame separate entrances, leaving exact placements uncertain. The entry at SNP 28 still runs too straight. Dark, empty windows above the smoother centre marking at Námestie Čsl. Arm. 3 are a stronger giveaway than the paint now.
+- **L2 · Duklianska.** [No. 28](../../../../docs/experiments/duklianska-realism/comparisons/E07-approaches.jpg) has a quieter road edge and physical sides to the raised paving. A dark line remains beside the narrow path. The new [Duklianska-01 and Duklianska-02](cameras.json) compare the opposite gables farther along the road. Held-out marks miss by 1.05% and 1.99% of image width on average. The repeated disagreement at the frontages is more important. The 2024 photos show a tree against No. 6 and a much lighter fence at No. 29. The model exposes the long wall and shows prominent piers, hard paving and differently placed poles. The [2025 crown survey](../../../../places/sk/localities/zborov/geo/tree25.json) has no matching centre at the wall. Resolve with a later reverse view. Retain the later roof colour pending dated evidence.
+- **Control views.** The church and chapel silhouette holds on the parish approach. At the Kamenec road crossing a first attempt obscured the near end of the rail. Shortening the wall planting restored the sightline. These two views do not verify all landmark approaches or interiors.
+
+On the final nine-view and three-frame recheck the reviewer saw no major regression. The shrub profiles differ more between SNP and Osloboditeľov, at the cost of barer ground beside some steps. The tree behind the red fence stays green through the turn but briefly has a coarser crown. Prioritise the missing divisions between properties at Lesná over further work on individual plants.
+
+The centre check covered 765 links and 124,276 steps without a traversal failure. Of 678 road joins, three still exceed 50 mm at properties `51102716`, `1160410594` and `1160410604`. The highest is 66 mm. These are measurements on the mesh. The sampled walking views cannot establish complete physical access or mobile performance.
+
 ## Belfry approach and residential verge
 
 Construction check in the public Lab world with full WebGL, reduced motion and no archive. The two stations are compared with `fb868813`. These are checks of the surroundings. They leave the landmark scores and the whole-village assessment unchanged.

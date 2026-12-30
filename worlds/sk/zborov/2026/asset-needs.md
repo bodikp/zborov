@@ -10,6 +10,8 @@ The [culvert prototype](../../../../assets/buildings/residential-plot/history/20
 
 ## Garden boundaries along residential streets
 
+The [walking-height comparison](../../../../docs/experiments/duklianska-realism/street-progress.md) added 756 inferred planting sections at 305 properties with [MP-167 low-cover observations](../../../../places/sk/localities/zborov/survey.md#yard-vegetation-in-the-2026-world). Lesná 7 and Osloboditeľov 11 still read as buildings in a shared field. Look for a dated cross-street view before drawing a continuous enclosure. [Úzka 3 and 4](review.md#ordinary-streets-and-a-shared-gate) test how an open gate interrupts a run. An inferred border or a detected crown does not fix the property line.
+
 **L1 and L2 · Garden variety.** Repeated clipped blocks make neighbouring plots look alike even where boundary heights and gate breaks differ.
 
 The [four-street review](review.md#four-street-check--g37g40) found repeated clipped shrubs. At Duklianska 21 and along the paired gardens at 7–8, check how the [regional planting](../../../../packages/world/regional.js) and the [street planting](../../../../packages/world/streetFronts.js) meet gates. The [hedge](../../../../assets/vegetation/shrub/hedge/review.md) has bright angular sprays over uniform shadow. The [screen](../../../../assets/vegetation/shrub/screen/review.md) shows flat sprays with dark gaps. Both need convincing ends and variation across adjacent spans.
@@ -31,6 +33,8 @@ At Duklianska 26–30 the [street planting](../../../../packages/world/streetTre
 Follow a single root from the opposite pavement into an elevated orbit and back. Check for crown collapse, visible planes, abrupt changes in colour or a different branching outline. Repeat on a planted side street with a smaller crown behind a gate.
 
 ## Wire fences and readable gate leaves
+
+The [two direct world fits](review.md#ordinary-streets-and-a-shared-gate) show where to test the lightweight wire assembly against heavier posts at Nos. 6 and 29. Use [PX-4c3e6028 and PX-df813eef](evidence.json) for the 2024 appearance. Verify the boundary type and the public grass margin from a more recent view before assigning either to 2026.
 
 **L2 · Connected Duklianska frontage.** A drive that appears fenced shut breaks the visible connection between the street and a usable entrance.
 
@@ -93,6 +97,8 @@ At the SNP study house the [side garage and porch](../../../../assets/buildings/
 Walk under the cover and look back from the court, then inspect the junction from above. Posts must bear on the ground clear of the opening. Check the flashing, gutter fall, outlet contact, headroom and paving at the threshold.
 
 ## Worn drives, road repairs and planted margins
+
+The [second gate treatment](../../../../docs/experiments/duklianska-realism/street-progress.md) carries exposed paving down into the soil and shares courses at two converging paths. Keep this item open for the raised inner edge at Úzka, the long straight walk at SNP 28 and the dark narrow approach at Duklianska 28. Check the two [fitted Panoramax views](cameras.json) for the difference between a narrow public footway, its grass margin and the private apron. Their dates and camera uncertainty limit what can be inferred at a different gate.
 
 **L1 and L2 · Road and yard transitions.** A repeated edge across a pavement, private drive and open verge hides the difference between maintained paving and a worn approach.
 

@@ -1,5 +1,9 @@
 # Decisions
 
+**E07 update.** [The visitor comparison](street-progress.md) took the road paint correction, aligned paving and planted margins into the world. The largest remaining gap in this sample is the lack of separation between adjacent properties. Resolve one pair from cross-street evidence before extending that treatment. Keep the earlier decisions below as the record of the first trials.
+
+## E00–E06
+
 The question was where the next hour would make the most visible difference in the visitor. The [evidence and pictures](results.md) support the following order.
 
 | Priority | Decision | What could change it |
