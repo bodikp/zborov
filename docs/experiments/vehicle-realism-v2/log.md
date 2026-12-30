@@ -267,3 +267,21 @@ E04x AI on AF geometry reduces front MAE 28.512 → 27.947, rear 26.350 → 26.2
 ## E04z · Headlight case
 
 End the surround with a tighter swept gasket, extend the chrome reflector skirts and insert a moulded silver rear tray. Test at the E04o camera and unmodified light first. Use headlight.py to inspect six fixed rectangles in addition to the original corners.py.
+
+## E07a · Image-generated geometry guides
+
+Test the landmark clay workflow on the public white Golf pair. Each 900 × 602 photo goes independently to the image generator. Request equal quadrants of matte clay, relative depth, camera normals and linework with the same framing. Measure alignment against the existing car masks before trusting interior lines. Render the AJ GLB in clay using the original E02a cameras. The generated passes are hypotheses, never independent photo evidence.
+
+E07a uses the same public domain YCC 207 source pair as E02a. Image generation requests one 1536 × 1024 sheet per photo, preserving camera framing and showing only the car on black. Top row matte clay and relative near-white depth. Bottom row camera-space normals and white edges. The generated sheets are stored to make the exact test repeatable. See [front](comparisons/E07a/front-guides.png) and [rear](comparisons/E07a/rear-guides.png).
+
+Use the usual E04o Cycles command at Lab resolution with --clay --samples 5 --cutout, guided OIDN, street 01 at 100° and EV 1.5. For each camera run the following with its E02 reference mask, original photo and model clay pass.
+
+```sh
+bash tools/vehicle-v2/guide_sheet.sh generated-sheet.png front-mask.png golf1.jpg front-clay.png /tmp/front
+```
+
+The stored overlays use 900 × 602 source previews resized to the 850 × 568 mask canvas. The code fits one orientation-preserving similarity transform per sheet using symmetric distances to the outline, with a robust loss. It applies that transform to all four passes. No interior correspondences influence the fit. IoU measures silhouette overlap only. The 95th percentile boundary distance pools nearest outline distances both ways. The pre-existing camera fit used these photos, so neither comparison is a held-out test. No generated pixels enter the GLB.
+
+After registration the front clay hub at (326,382) in the 768 × 512 quadrant lands about 19 px from the hub at (353,456) in the 900 × 602 photo. The upper outer light corner (415,266) differs from (462,325) by about 15 px. Manual reading uncertainty is a few pixels. Rear clay hub (454,394) differs from (526,462) by about 7 px. These are spot checks only. Check edges against each photo before fitting. Depth and normals are uncalibrated predictions. Comparing camera-space normal colours across views requires transforming them into a shared coordinate frame first. Use them to identify areas for inspection, never as metric surface constraints without validation.
+
+AJ is the pre-E07a specimen with a reflector tray. E04z near lamp MAE 30.301 and corner 24.761. The tray visibly intersects the reflector and requires revision. Use orbit.py with --road and render with --asphalt assets/lighting/asphalt-02.jpg for the elevated road inspection cameras. These are synthetic views.

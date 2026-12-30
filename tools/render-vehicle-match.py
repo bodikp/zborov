@@ -15,6 +15,7 @@ parser.add_argument("output", type=Path)
 choice = parser.add_mutually_exclusive_group(required=True)
 choice.add_argument("--camera", help="Asset-local camera ID from cameras.json")
 choice.add_argument("--frame", choices=["ro", "victoria", "side", "rear", "front", "rejha"], help="Legacy single-pose file")
+parser.add_argument("--clay",action="store_true",help="Inspect geometry with one opaque matte material")
 parser.add_argument("--stripes",type=float,metavar="ANGLE",
                     help="Inspection only. Show reflected bands on enamel, rotated in degrees")
 parser.add_argument("--inspection", nargs="*", metavar="ID",
@@ -83,6 +84,19 @@ tree.links.new(env.outputs[0], tree.nodes["Background"].inputs[0])
 tree.nodes["Background"].inputs[1].default_value = .731
 
 bpy.ops.import_scene.gltf(filepath=str(args.model.resolve()))
+if args.clay:
+    if args.paint or args.stripes is not None or args.reflector_probes:
+        parser.error("Clay requires a plain material override")
+    clay=bpy.data.materials.new("Inspection clay")
+    clay.use_nodes=True
+    shader=clay.node_tree.nodes["Principled BSDF"]
+    shader.inputs["Base Color"].default_value=(.35,.35,.35,1)
+    shader.inputs["Roughness"].default_value=.95
+    shader.inputs["Specular IOR Level"].default_value=.08
+    for obj in scene.objects:
+        if obj.type=="MESH":
+            for slot in obj.material_slots:
+                slot.material=clay
 if args.stripes is not None:
     if args.inspection is None or args.paint:
         parser.error("Stripes require synthetic inspection cameras and no paint override")

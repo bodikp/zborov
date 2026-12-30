@@ -89,3 +89,14 @@ The four reflection panels are inspection renders at 45°, 90°, 135° and 315°
 [Fixed crop and residuals](comparisons/E04v-lamp.jpg) · [Open hatch](comparisons/E04v-open.jpg)
 
 Segmenting the diffuser takes the local error from 27.55 to 26.56. The central white portions now align better, though their intensity and red reflector structure still differ. The 850 × 568 rear error is 26.350, against 27.110 on AB. Verify the next candidate at native size before comparing against V1.
+
+### E07a · Generated geometry guides versus Blender
+
+[Front overlay and clay](comparisons/E07a/front-check.jpg) · [Rear overlay and clay](comparisons/E07a/rear-check.jpg)
+
+| Fit photo at 850 px width | Generated clay before registration | After registration | Blender AJ at fitted camera | 95th percentile outline distance, generated / Blender |
+| --- | ---: | ---: | ---: | ---: |
+| Front | 89.93% | 96.64% | 97.66% | 11.18 / 7.07 px |
+| Rear | 92.67% | 97.24% | 97.43% | 9.22 / 8.00 px |
+
+Percentages are intersections divided by unions of car silhouettes. Cyan lines are generated edges over the input photo. The lower two panels show generated clay and rendered mesh geometry. The generated sheet suppresses reflections well, yet shifts the front wheel, mirror and outer headlamp. Inspect fender transitions, intake termination and rear bumper volume in clay. Measure them on the photographs. Opaque headlamp covers hide reflectors on the actual mesh, while the generated clay shows their internal shapes.
