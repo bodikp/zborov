@@ -37,6 +37,18 @@ def read(root):
     return geo, pts, parts
 
 
+def oriented_photo(photos, i):
+    ref = Image.open(photos / f"KODIAQ_00{i}.jpg")
+    ref = (
+        ref.resize((2000, 1333), Image.Resampling.LANCZOS).crop((900, 460, 1820, 1073))
+        if i == 11
+        else ref.resize((920, 613), Image.Resampling.LANCZOS)
+    )
+    if i in FLIP:
+        ref = ImageOps.mirror(ref)
+    return ref
+
+
 def render(base, root, photos=None):
     review.draw = ctypes.CDLL(str(root / "draw.so")).draw
     inputs = [read(p) for p in (base, root)]
@@ -67,9 +79,7 @@ def render(base, root, photos=None):
                 worst_px=round(float(e.max()), 3),
                 delta_px=error.round(3).tolist(),
             )
-            row[label]["max_box_edge_px"] = max(
-                a["worst_px"] for a in row[label]["parts"].values()
-            )
+            row[label]["max_box_edge_px"] = max(a["worst_px"] for a in row[label]["parts"].values())
             ink.text(
                 (928 * j + 14, 10),
                 f"{label}    /    {i}    /    {'Fit' if i in TRAIN else 'Check'}    /    {e.mean():.2f} px",
@@ -81,14 +91,7 @@ def render(base, root, photos=None):
         log[i] = dict(marks=list(frames[i][3]), matrix=M.tolist(), fit=i in TRAIN, **row)
         out.save(root / f"winter-{i}.jpg", quality=94)
         if photos:
-            ref = Image.open(photos / f"KODIAQ_00{i}.jpg")
-            ref = (
-                ref.resize((2000, 1333), Image.Resampling.LANCZOS).crop((900, 460, 1820, 1073))
-                if i == 11
-                else ref.resize((920, 613), Image.Resampling.LANCZOS)
-            )
-            if i in FLIP:
-                ref = ImageOps.mirror(ref)
+            ref = oriented_photo(photos, i)
             pair = Image.new("RGB", (920, 1230), "#171d24")
             pair.paste(ref)
             pair.paste(im, (0, 617))

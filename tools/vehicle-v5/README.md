@@ -142,3 +142,18 @@ python tools/vehicle-v5/wheel_review.py OLD_WINTER OLD_STANDARD OLD_STANDARD NEW
 ```
 
 The audit welds identical positions at split normals, counts unpaired directed edges, checks winding by signed volume and tests nonadjacent triangles for contact. It requires four castings per car. Separate inter-part checks are in the ordinary motion report. The photo comparison tests one ellipse through the Kodiaq spokes in frame 16 and produces unscored clay comparisons for the Golf and Octavia.
+
+### Camera sensitivity across the fleet
+
+After a standard build, put the 19 oriented reference JPEGs described in the experiment log in PHOTOS. Use a fresh output directory that does not yet exist. The four input folders are ordered Fabia, Golf, Octavia and standard Kodiaq. Repeat the same folder for a single standard build. The optional winter check uses the separate winter build and original Storyboard JPEGs.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+t=tools/vehicle-v5
+python "$t/test_edge_pose.py"
+python "$t/edge_pose.py" OUT PHOTOS STANDARD STANDARD STANDARD STANDARD
+python "$t/pose_board.py" OUT STANDARD STANDARD STANDARD STANDARD
+python "$t/edge_winter.py" OUT WINTER STORYBOARD
+```
+
+The outputs use the same filenames as camera inputs. Keep OUT separate. Each method starts from the original projection with fixed principal point. The pose prior permits transverse translation, changes in magnification and camera distance, and three rotations about the body. Corrections in the JSON are in units of the prior. Boxes contain signed left, top, right, bottom differences in pixels. The deliberately contaminated `answers` run is only a sensitivity diagnostic.

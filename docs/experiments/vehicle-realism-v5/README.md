@@ -382,3 +382,34 @@ For the winter rear wheel, sampled 1,200 positions on a single ellipse through t
 | Octavia | [four wheels](wheels/octavia-finish.wheels.json) | [43.68 mm](wheels/octavia-gap.json) | [clay](wheels/octavia-clay.jpg) · [stripes](wheels/octavia-stripe.jpg) |
 
 Reviewed 12 clay and stripe views per changed car. Each envelope is within 0.5% of nominal. The three course runs completed, with no reported contacts in the sampled individual or combined opening sweeps. All twelve exported castings have paired edges, positive volume and zero detected nonadjacent triangle contacts. The hubs still lack detail and the small assembly gaps do not establish physical mounting. Closed contacts elsewhere, body surface issues and camera failures remain open.
+
+## Checkpoint 16 · Camera corrections across the four fixed exports
+
+**Keep the existing cameras.** With the original 19 images, using badge and wheel centres to refine poses improved 10 of 11 check means, but none fell below 5 px. All eight fitted views got worse. Only seven checks improved their worst measured component edge. Automatic edge alignment drifted on both check views in the separate winter series. No geometry, validation labels or production records changed.
+
+[Before and after crops](camera-trials/registration.png) · [Fabia](camera-trials/fabia.json) · [Golf](camera-trials/golf.json) · [Octavia](camera-trials/octavia.json) · [Standard Scout](camera-trials/kodiaq.json) · [Winter series](camera-trials/winter.json)
+
+Each row below uses the original clicks and a fixed standard export at checkpoint 15. This is the standard Scout generator, distinct from the winter mesh tested on the same photos in the retrospective. Means are Euclidean distances at 920 wide. The figure shows selected crops with orange clicks and cyan projections. Its headings score the entire frame.
+
+| Check | Frozen | Wide edge search | Tight edge search | Badge and available hubs | Combined | Worst box edge frozen → badge and hubs |
+|---|---:|---:|---:|---:|---:|---:|
+| Fabia 3 | 7.27 | 26.02 | 16.98 | 6.45 | 6.45 | 13.45 → 14.89 |
+| Fabia 4 | 10.76 | 13.86 | 8.82 | 10.73 | 10.62 | 21.52 → 22.68 |
+| Fabia 5 | 11.90 | 17.03 | 16.68 | 9.19 | 9.16 | 27.77 → 16.48 |
+| Fabia 6 | 15.65 | 14.74 | 16.09 | 11.54 | 11.62 | 22.49 → 23.21 |
+| Golf 3 | 14.16 | 7.87 | 11.37 | 9.70 | 9.69 | 16.08 → 9.75 |
+| Octavia 3 | 22.99 | 15.60 | 23.44 | 11.16 | 11.15 | 35.37 → 18.13 |
+| Octavia 4 | 20.40 | 29.20 | 26.48 | 21.88 | 21.86 | 17.39 → 19.25 |
+| Octavia 5 | 11.82 | 9.67 | 11.51 | 7.86 | 7.82 | 16.23 → 11.83 |
+| Kodiaq 3 | 26.47 | 25.72 | 25.38 | 17.04 | 17.24 | 47.24 → 25.27 |
+| Kodiaq 4 | 28.65 | 25.29 | 24.61 | 21.52 | 21.55 | 21.71 → 19.72 |
+| Kodiaq 5 | 10.82 | 16.21 | 10.58 | 6.83 | 6.77 | 19.09 → 13.06 |
+
+The automatic methods back-project visible glass and tyre boundary samples using the export depth buffer. They search the photo along local normals at three scales. The wide search starts at ±28 px. The tighter search starts at ±17 px and penalizes camera drift more strongly. Both keep the initial visibility and normals, so an erroneous contour, reflection or neighbouring edge can bias the solve. The combined trial also uses the badge and hub controls. A point at each end of the car helps constrain perspective, but three image points still underdetermine the seven camera adjustments. The head-on Scout views use only the badge and the pose prior. No claim of a unique camera.
+
+* **Fabia.** On frame 6 the projected lamp corners move closer while the plate still misses on the left. The largest plate box error increases from 22.49 px to 23.21 px. Preserve the original lamp click for comparability, including the known problem in checkpoint 12.
+* **Golf.** The plate centre in frame 3 now nearly coincides. The outer upper lamp still sits too far right and the handle offsets persist. The wide edge fit helped on this frame but made the front fit more than nine times worse.
+* **Octavia.** The red front has a coherent lateral shift. Recentring the badge reduces the lamp displacement, but the auxiliary surround still misses by 18.13 px. The rear check regresses, including the disputed handle.
+* **Scout.** The studio rear still shows the lower lamp point far from its click. The [earlier correspondence trial](../../../tools/vehicle-v5/calibration.py) tests a different point. On winter frames 18 and 19 the tight search increases means from 3.54 and 3.60 to 4.75 and 3.80 px. Wide search gives 8.48 and 3.77 px. Leave the winter solution in place.
+
+Badge centres come from the previous component boxes or fresh Fabia clicks. Hub controls reuse the wheel surveys, including the revised grey rear observations. The boxes omit the badge everywhere. The other boxes may include obscured geometry. The initial cameras have already been fitted and the check photos inspected. The separate JSON field `answers` deliberately fits the scoring points to test camera sensitivity. It is neither a lower bound nor a validation score. Even this trial leaves the grey Fabia rear at 7.32 px and the studio Scout rear at 17.08 px. Recheck feature identity and physical variant before moving those parts.
