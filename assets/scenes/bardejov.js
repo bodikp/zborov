@@ -20,6 +20,7 @@ import {treeLayer} from '../vegetation/tree-layer.js';
 import {settlementCover} from '../ground/settlement.js';
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {grade,level,nearest,avenue,route} from '../../packages/world/bardejov.js';
+import vergeTrees from '../../places/sk/localities/bardejov/avenue.json' with {type:'json'};
 import park from '../../places/sk/localities/bardejov/park.json' with {type:'json'};
 import survey from '../../places/sk/localities/bardejov/survey.json' with {type:'json'};
 import {houses,junctionRow,puskinova} from '../../places/sk/localities/bardejov/houses.js';
@@ -616,8 +617,7 @@ export function compose({textured=true}={}){
     if(x>-2&&x<24&&z>330&&z<500)continue;
     tree(x,z,h);
   }
-  for(const [x,z,h] of [[2.6,291,11.4],[-7.6,285.5,12],[-15,276,10],
-    [3.9,335.6,10.3],[20.6,335.2,10.6],[4.3,343,9.6],[20,344,10.1]])tree(x,z,h,'lime');
+  for(const [x,z,h] of [[2.6,291,11.4],[-7.6,285.5,12],[-15,276,10]])tree(x,z,h,'lime');
   for(const [x,z] of [...avenue,[77,-91],[75,-106],[72,-119],[69,-132]]){
     tree(x,z,5.2);
     batch.part('pit/'+x);
@@ -625,13 +625,9 @@ export function compose({textured=true}={}){
   }
   batch.part('Nálepku forecourt tree pit');
   frame(batch,ground).box('verge',0x817e5d,5.25,.064,349,1.8,.018,2.5);
-  tree(5.25,349,9.4,'lime');
-  tree(20.5,349,9.6,'lime');
-  // MP-167 crown centres adjusted clear of paths. BJ-FM-674877
-  // shows broad crowns on both sides. Species and height are inferred.
-  for(const [x,z,h] of [[18.5,369,11],[18,388,11.8],[17.3,394,10.4],[16,407,8.3],[15.65,412,6.8],[15.4,426.5,12],
-    [2.65,396.8,9.7],[2.2,403,11],[.78,427,10.5],[-.75,444,11],
-    [13.1,456,10],[12.35,465,9],[11.05,484,9.6],[-2.5,454,10],[-5.6,483,8.5]])tree(x,z,h,'lime');
+  // MP-167 controls crown presence. MP-183 minus MP-182 sets height.
+  // The broadleaf form follows BJ-FM-674877. Species remains inferred.
+  for(const [x,z,h] of vergeTrees)tree(x,z,h,'lime');
   detail.seal();finish(batch,group);
   // Preserve the existing plinths that also have a civic finish key.
   finishes?.apply({children:group.children.filter(m=>m.name.endsWith(' · graniteSetts'))});

@@ -55,21 +55,29 @@ def north_grade(cache):
     print(']}')
 
 
-def park_canopy(cache):
+def canopy(cache, avenue=False):
     import json
 
     x, z, s, t = cut(cache)
-    keep = (x > -190) & (x < -67) & (z > 96) & (z < 178)
-    x, z, h = x[keep], z[keep], (s-t)[keep]
     root = Path(__file__).resolve().parents[1] / 'places/sk/localities/bardejov'
-    # MP-167 candidates can fall on turf. Keep low values in the
-    # record so the assembly can exclude those false positives.
+    if avenue:
+        # MP-167 crown centres adjusted clear of gates, parking and walks.
+        # Exclude the older surface peak over the now open bay at z=356.
+        sites = [(4.95, 336), (20.6, 335.2), (5.25, 349), (20.5, 349),
+                 (18.5, 369), (3.5, 389.25), (18.5, 392), (3.2, 396.8),
+                 (17, 405), (18, 415), (0.78, 427), (15.4, 428),
+                 (0, 444), (-2.5, 454), (13.1, 456), (12.35, 465),
+                 (-5.85, 483), (11.05, 484)]
+    else:
+        sites = [(i, j) for i, j, _ in json.loads((root/'survey.json').read_text())['trees']
+                 if -180 < i < -80 and 113 < j < 159]
+    # Keep low values in the record so the assembly can exclude turf.
+    h = s-t
     rows = []
-    for i, j, _ in json.loads((root/'survey.json').read_text())['trees']:
-        if -180 < i < -80 and 113 < j < 159:
-            cells = h[(x-i)**2 + (z-j)**2 < 9]
-            rows.append([i, j, round(float(np.percentile(cells, 85)), 1)])
-    print('[\n' + ',\n'.join(json.dumps(row) for row in rows) + '\n]')
+    for i, j in sites:
+        cells = h[(x-i)**2 + (z-j)**2 < 9]
+        rows.append([i, j, round(float(np.percentile(cells, 85)), 1)])
+    print('[\n' + ',\n'.join(json.dumps(row, allow_nan=False) for row in rows) + '\n]')
 
 
 def report(cache, roofs=False):
@@ -116,8 +124,8 @@ def report(cache, roofs=False):
 if __name__ == '__main__':
     cache = Path(sys.argv[1])
     cache.mkdir(parents=True, exist_ok=True)
-    if '--park' in sys.argv[2:]:
-        park_canopy(cache)
+    if '--park' in sys.argv[2:] or '--avenue' in sys.argv[2:]:
+        canopy(cache, avenue='--avenue' in sys.argv[2:])
     elif '--north' in sys.argv[2:]:
         north_grade(cache)
     else:

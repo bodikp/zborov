@@ -10,6 +10,7 @@ import {distance,add,perp,unit,sub,mix} from '../assets/architecture/site-plan.j
 import {compose} from '../assets/scenes/bardejov.js';
 import {route,streetGround,grade,level} from '../packages/world/bardejov.js';
 import {pedestrian} from '../packages/renderer/street-ground.js';
+import vergeTrees from '../places/sk/localities/bardejov/avenue.json' with {type:'json'};
 import survey from '../places/sk/localities/bardejov/survey.json' with {type:'json'};
 import {houses} from '../places/sk/localities/bardejov/houses.js';
 
@@ -270,6 +271,22 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       }
     }
     const west=survey.ways.find(w=>w.id==='1271163190').points;
+    // Reconcile the surveyed crowns with the final assembly. Clearance
+    // filters previously removed four west-side placements silently.
+    assert.equal(vergeTrees.length,18);
+    const sites=new Set();
+    for(const [x,z,h] of vergeTrees){
+      const id='bj/'+x+'/'+z;
+      assert.ok(!sites.has(id),id);
+      sites.add(id);
+      const match=model.trees.filter(t=>t.id===id);
+      assert.equal(match.length,1,id);
+      const [tree]=match;
+      assert.deepEqual([tree.x,tree.z,tree.h,tree.kind],[x,z,h,'lime']);
+      assert.equal(ground(x,z),null,'walkable trunk '+id);
+      for(const {line} of model.access)for(let i=1;i<line.length;i++)
+        assert.ok(distance([x,z],line[i-1],line[i])>.44,'trunk on entrance '+id);
+    }
     // A path clearance filter once removed the entire western canopy.
     const verge=model.trees.filter(t=>t.z>365&&t.z<447&&t.x>-2&&t.x<24);
     assert.ok(verge.filter(t=>t.x<5).length>=2,'west trees');
