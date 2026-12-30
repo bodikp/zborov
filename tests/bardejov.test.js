@@ -96,6 +96,21 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       assert.ok(hit,id);
       assert.equal(partAt(hit),id,'surface peak over '+id);
     }
+    // The basilica roof is continuous across the change of width.
+    // Sample the measured cells on both sides and the two actual
+    // cross tips separately. A raster maximum can miss the thin shaft.
+    for(const key of ['nave-axis','choir-axis']){
+      const [,,peak,,,,x,z]=samples.get(key);
+      const hit=new Raycaster(new Vector3(x,80,z),new Vector3(0,-1,0)).intersectObject(model.group)[0];
+      assert.equal(partAt(hit),'188074579');
+      assert.ok(Math.abs(hit.point.y+287.75-peak)<1,key);
+    }
+    const square=cameras['Namestie-01'];
+    for(const [x,y,z] of [square.points[7],square.checks[1]]){
+      const hit=new Raycaster(new Vector3(x,80,z),new Vector3(0,-1,0)).intersectObject(model.group)[0];
+      assert.equal(partAt(hit),'188074579');
+      assert.ok(Math.abs(hit.point.y-y)<.01,'spire control');
+    }
     // MP-183 cell centres in the two fitted rows. Sample both
     // sections of the return at 15 and the main span over its entry.
     for(const [no,x,z,bpv] of [

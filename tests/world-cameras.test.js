@@ -44,7 +44,7 @@ test('assemblies keep their own photos, asset transfers and estimated positions 
     assert.match(match.previewUrl,/^https:\/\/upload\.wikimedia\.org\//);
     assert.deepEqual(fitPose({...local,pose:local.start,checks:[]}),local.pose);
   }
-  for(const [name,id,n] of [['Namestie-01',9768,12],['Radnica-01',9835,11]]){
+  for(const [name,id,n] of [['Namestie-01',9768,12],['Radnica-01',9835,11],['Egidia-01',9352,12]]){
     const view=bardejov[name],row=town.rows.find(r=>r.camera===name);
     assert.equal(row.kind,'world');
     assert.equal(row.id,'BJ-FM-'+id);

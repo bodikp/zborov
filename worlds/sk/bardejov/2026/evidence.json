@@ -113,8 +113,10 @@
     },
     {
       "id": "BJ-FM-9352",
-      "use": "support",
-      "notes": "Tower openings seen from below, perspective foreshortened. Freemap 600 px preview."
+      "use": "compare",
+      "camera": "Egidia-01",
+      "notes": "Central slit, paired and triple openings, string courses and gallery in the full 600 × 900 Freemap preview.",
+      "limits": "Undated. Camera position and south face inferred. Ignore sky, low foreground plaster and edge buttresses. Do not use gallery silhouettes for spire height."
     },
     {
       "id": "BJ-FM-9397",

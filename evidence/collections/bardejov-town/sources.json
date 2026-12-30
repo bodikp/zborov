@@ -344,6 +344,7 @@
     },
     {
       "id": "BJ-FM-9352",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/9352/image?width=600"},
       "type": "image",
       "title": "Bazilika",
       "source": "https://www.freemap.sk/#map=18/49.293068/21.275602&layers=X~I&show=gallery-viewer/9352",
