@@ -65,3 +65,29 @@ The camera matrices and original observations are unchanged. The two studio fram
 5. [Clearance](scout/kodiaq-gap.json) is 41.35 mm at minimum. [Motion samples](scout/kodiaq-finish.motion.json) give zero contacts at five steps per independently moving group. [Open pose](scout/access.jpg). [Closed pairs](scout/kodiaq-finish.interfaces.json) include mounting interfaces and unresolved candidates at the mirror arm and glazing, wheel housing and door, battery and engine envelope. Treat static, simultaneous and continuous clearance as unresolved.
 
 The roof and side glazing still look too flat, the rear window is too arched, the spoiler ends abruptly, the lower bumper is too square at the sides, and the lights lack proper recesses. Check the corner sections and glazing against new evidence before adding further small details. This checkpoint fails visual and numeric acceptance.
+
+## Third checkpoint · Octavia II liftback
+
+[Profile comparison](liftback/octavia-profile.png) · [Cycles](liftback/octavia-cycle.png) · [Clay](liftback/octavia-clay.jpg) · [Reflections](liftback/octavia-stripe.jpg) · [Measurements](liftback/scorecard.json)
+
+The [long-lens side frame](https://commons.wikimedia.org/wiki/File:Skoda_Octavia_1.9_TDi_Ambiente_2007_%2825812649166%29.jpg) provides height constraints. The [Chilean front](https://commons.wikimedia.org/wiki/File:Skoda_Octavia_1.9_TDi_Ambiente_2007_%2813768619004%29.jpg) adds a check. Both show a pre-facelift 2007 Ambiente, with different registration plates and trim from the grey training car. No assumption of a common individual car across the sets. Rescale both to 920 wide and mirror only the front. Canon PowerShot A630 metadata gives 29.2 mm and 17.342 mm respectively. Assume a 7.2 mm sensor width. The side is a development frame. The new front camera uses glass and wheel anchors only. The old red pair has been inspected during development.
+
+| Mean landmark distance at 920 wide | Previous build | Revised mesh, previous cameras | Revised mesh, current cameras |
+|---|---:|---:|---:|
+| Grey front | 1.67 | 1.95 | 1.31 |
+| Grey rear | 2.12 | 2.62 | 1.77 |
+| Red front | 28.16 | 22.99 | 22.99 |
+| Red rear | 37.09 | 29.63 | 20.78 |
+| Chilean front | — | — | 11.82 |
+
+[Camera and section analysis](liftback/profile.json). Means use unrounded errors. The scorecard averages rounded point distances, so the red front appears as 23.00 there. On the red rear, (798,184) falls in the window area above the front handle. Remeasuring at (797,232) gives 14.34 px in the current camera. Keep that diagnostic separate. The improvement in the red rear includes a change in camera pose from moving the glass anchors.
+
+### Interventions
+
+1. The inner upper rear light landed on the deck at (−1.866, 0.352, 1.012) m. The side registration suggested roughly 1.07 m at the foot of the rear glass. Raising the backlight and deck brought the point to approximately (−2.120, 0.612, 1.046) m. Recessed the plate and separated shoulder and deck heights after the first rebuild put a ledge across the side windows.
+2. Used the 57 mm equivalent Casio metadata as a soft prior with uncertain crop and native resolution. Added plate corners and side-view position estimates to the training pair. Replaced the generic rear door arc, cut the quarter glass, shaped the grille, lamp inserts, fog lights and bumper mouldings, and reused the Scout mirror and wheel tools. The six-spoke wheel assumes a 16-inch rim with 205 mm tyres. Its resemblance to a specific wheel option is approximate.
+3. The new rear door crossing the old trim split produced 565 triangle contacts during opening. Shared the revised pillar position between the cut, trim and pivot. The first corner mouldings were projected from inside the wheel housing. Casting from outside removed the reported wheel housing crosses. The low-angle check revealed unsupported exhaust outlets, so the final assembly adds the silencer and hangers.
+4. [Component checks](liftback/octavia-regions.json) include [grey front](liftback/octavia-regions-1.png), [grey rear](liftback/octavia-regions-2.png), [red front](liftback/octavia-regions-3.png), [red rear](liftback/octavia-regions-4.png) and [Chilean front](liftback/octavia-regions-5.png). The fitted lamp edges are constrained by tracing. The worst measured red front fog-light edge misses by 41.1 px. The Chilean grille misses by 30.3 px. A different plate format limits comparison in that view.
+5. The [steering sweep](liftback/octavia-gap.json) gives 43.68 mm minimum. The [sampled door, hatch and bonnet poses](liftback/octavia-finish.motion.json) give zero contacts. [Combined access render](liftback/access.jpg). The [closed report](liftback/octavia-finish.interfaces.json) still flags the silencer and floor, the mirror mount and glass, and seat and engine envelopes. It does not establish a collision-free car.
+
+The twelve extra angles show the rear glass, quarter panel and roof now meeting more plausibly. The front still lacks depth at the optics and lower intake. The side windows remain angular and the lower rear corner and tailpipes need refinement. This model fails visual review and withheld-photo targets. Other vehicles retain checkpoint 2 geometry.

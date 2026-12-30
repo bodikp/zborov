@@ -82,6 +82,11 @@ def faces(c, view, tree, hatch):
     back = k < 0
     suv = c.key == "kodiaq"
     golf = c.key == "golf"
+    sedan = c.key == "octavia"
+    if sedan:
+        import liftback
+
+        liftback.wrap(c, tree, back)
     P = np.array(view["P"])
     inv = np.linalg.inv(P[:, :3])
     eye = Vector(-inv @ P[:, 3])
@@ -152,6 +157,8 @@ def faces(c, view, tree, hatch):
                         0.14 + 0.119 * i + 0.014 * u, 0.094 + 0.564 * v, 0.005 + 0.003 * sin(pi * u)
                     ),
                 )
+        elif sedan and not back:
+            liftback.optics(on)
         elif not back:
             for loc, rad in [(0.309, 0.204), (0.691, 0.136)]:
 
@@ -164,6 +171,8 @@ def faces(c, view, tree, hatch):
                     )
 
                 patch("Reflector rim", "chrome", 48, 6, bezel)
+        elif sedan:
+            liftback.tail_detail(on)
         else:
             patch(
                 "Reverse light",
@@ -177,6 +186,8 @@ def faces(c, view, tree, hatch):
         for edge in (0, 1):
             patch("Lens edge", "seals", 40, 3, lambda u, t: on(u, edge, 0.004 - 0.008 * t))
             patch("Lens edge", "seals", 20, 3, lambda v, t: on(edge, v, 0.004 - 0.008 * t))
+        if sedan and back:
+            continue
         patch(
             "Indicator",
             "indicator",
@@ -194,10 +205,13 @@ def faces(c, view, tree, hatch):
     _, _, h = view["parts"][2]
     joint = hatch if back and not golf else ""
     p = surface(0, h, 0.009)
+    if sedan and back:
+        p.x = -2.173
+        p.z = h
     if suv and back:
         p.x = -c.F + 0.086
         p.z = h
-    if suv and not back:
+    if (suv or sedan) and not back:
         p.x = c.F - 0.003
         p.z = h
     box("Plinth", "seals", (p.x - 0.01 * k, 0, h), (0.023, 0.544, 0.133), 0.007, joint)
@@ -242,6 +256,8 @@ def faces(c, view, tree, hatch):
         from scout import nose
 
         nose(surface)
+    elif sedan and not back:
+        liftback.fascia(surface)
     elif not back:
         intake(
             "Intake",
@@ -278,30 +294,11 @@ def faces(c, view, tree, hatch):
         (0.015, r * 0.85, r * 0.85),
         hatch if back else "",
     )
-    if not back and not golf and not suv:
-        for s in (-1, 1):
-
-            def aux(u, v, h):
-                w = 0.134 if suv else 0.111
-                y = s * ((0.715 if suv else 0.569) + w * (2 * u - 1) * (0.86 + 0.14 * sin(pi * v)))
-                z = (0.711 if suv else 0.351) + (0.072 if suv else 0.084) * (v - 0.5) + 0.032 * u
-                return surface(y, z, h)
-
-            patch("Auxiliary lamp surround", "seals", 32, 12, lambda u, v: aux(u, v, 0.009))
-            patch(
-                "Auxiliary lens",
-                "chrome",
-                32,
-                12,
-                lambda u, v: aux(
-                    0.061 + 0.878 * u, 0.108 + 0.784 * v, 0.012 + 0.003 * sin(u * pi) * sin(v * pi)
-                ),
-            )
     if back and suv:
         from scout import valance
 
         valance(surface, hatch)
-    elif back:
+    elif back and not sedan:
 
         def apron(u, v):
             y = (2 * u - 1) * (0.774 if suv else 0.685)

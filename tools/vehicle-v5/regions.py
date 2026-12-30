@@ -45,15 +45,54 @@ regions = {
 }
 
 
-def check(root):
-    views = json.loads((root / "kodiaq.json").read_text())
+liftback = {
+    1: [
+        ("Grille", 1, 0, [59, 307, 247, 387]),
+        ("Badge rim", 1, 0, [126, 308, 151, 339]),
+        ("Display plate", 1, 0, [63, 391, 177, 441]),
+        ("Auxiliary lamp surround", 1, 1, [259, 442, 333, 479]),
+        ("Mirror shell", 1, 1, [594, 178, 665, 214]),
+        ("Clear shell", 1, 1, [234, 328, 412, 382]),
+    ],
+    2: [
+        ("Display plate", -1, 0, [93, 230, 200, 280]),
+        ("Badge rim", -1, 0, [135, 194, 154, 220]),
+        ("Tail housing", -1, 1, [257, 212, 362, 309]),
+        ("Mirror shell", 1, 1, [786, 184, 822, 213]),
+    ],
+    3: [
+        ("Grille", 1, 0, [42, 309, 214, 478]),
+        ("Badge rim", 1, 0, [88, 345, 112, 379]),
+        ("Display plate", 1, 0, [37, 418, 132, 535]),
+        ("Auxiliary lamp surround", 1, 1, [226, 557, 322, 605]),
+        ("Mirror shell", 1, 1, [685, 182, 764, 227]),
+        ("Clear shell", 1, 1, [198, 409, 438, 493]),
+    ],
+    4: [
+        ("Display plate", -1, 0, [79, 322, 190, 409]),
+        ("Badge rim", -1, 0, [101, 276, 120, 311]),
+        ("Tail housing", -1, 1, [273, 311, 436, 463]),
+        ("Mirror shell", 1, 1, [837, 150, 882, 182]),
+    ],
+    5: [
+        ("Grille", 1, 0, [113, 421, 336, 497]),
+        ("Badge rim", 1, 0, [198, 423, 225, 450]),
+        ("Auxiliary lamp surround", 1, 1, [353, 551, 431, 591]),
+        ("Mirror shell", 1, 1, [645, 319, 716, 357]),
+        ("Clear shell", 1, 1, [326, 440, 504, 492]),
+    ],
+}
+
+
+def check(root, key="kodiaq", observations=regions):
+    views = json.loads((root / f"{key}.json").read_text())
     parts = {}
-    review.load(root / "kodiaq-finish.glb", parts=parts)
+    review.load(root / f"{key}-finish.glb", parts=parts)
     out = {}
-    for i, items in regions.items():
+    for i, items in observations.items():
         row = views[i - 1]
         out[i] = {}
-        image = Image.open(root / f"kodiaq-{i-1}.png").convert("RGB")
+        image = Image.open(root / f"{key}-{i-1}.png").convert("RGB")
         ink = ImageDraw.Draw(image)
         for label, end, side, observed in items:
             points = np.vstack(
@@ -71,11 +110,14 @@ def check(root):
             )
             ink.rectangle(observed, outline="#ffb43e", width=2)
             ink.rectangle(tuple(box), outline="#39daff", width=1)
-        image.save(root / f"kodiaq-regions-{i}.png")
-    (root / "regions.json").write_text(json.dumps(out, indent=2) + "\n")
+        image.save(root / f"{key}-regions-{i}.png")
+    (root / ("regions.json" if key == "kodiaq" else f"{key}-regions.json")).write_text(
+        json.dumps(out, indent=2) + "\n"
+    )
     for i, row in out.items():
         print(i, {k: v["worst_px"] for k, v in row.items()})
 
 
 if __name__ == "__main__":
     check(Path(sys.argv[1]))
+    check(Path(sys.argv[1]), "octavia", liftback)

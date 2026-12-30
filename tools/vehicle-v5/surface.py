@@ -26,6 +26,10 @@ def master(c):
         row(F - 0.128, f, -0.450, W * 0.62, f - 0.012, -0.022)
         row(F - 0.152, f + 0.034, -0.437, W * 0.63, f - 0.001, -0.011)
         row(F - 0.263, f + 0.078, -0.359, W * 0.67, f + 0.018, -0.002)
+    elif sedan:
+        row(F - 0.105, f, -0.364, W * 0.62, f - 0.047, -0.032)
+        row(F - 0.148, f + 0.024, -0.339, W * 0.63, f - 0.026, -0.019)
+        row(F - 0.286, f + 0.058, -0.257, W * 0.67, f + 0.021, -0.006)
     else:
         row(F - 0.028, f, -0.327, W * 0.62, f - 0.054, -0.022)
         row(F - 0.063, f + 0.036, -0.312, W * 0.63, f - 0.036, -0.011)
@@ -63,10 +67,10 @@ def master(c):
     row(e - 0.098 if sedan else -F + 0.201, ez + 0.045, 0.112, ey + 0.001, ez - 0.006, -0.004, 0.3)
     row(e - 0.119 if sedan else -F + 0.166, ez + 0.01, 0.111, ey, ez - 0.022, -0.006)
     if sedan:
-        row(-F + 0.211, ez + 0.014, 0.186, W * 0.726, ez - 0.031, -0.008)
-    row(-F + 0.129, rear + 0.074, 0.221 if sedan else 0.136, W * 0.714, rear + 0.007, -0.012)
-    row(-F + 0.081, rear + 0.033, 0.236 if sedan else 0.15, W * 0.68, rear - 0.018, -0.021)
-    row(-F + 0.075, rear, 0.231 if sedan else 0.146, W * 0.65, rear - 0.037, -0.026)
+        row(-F + 0.211, ez + 0.002, 0.163, W * 0.726, ez - 0.031, -0.008)
+    row(-F + 0.129, rear + 0.074, 0.195 if sedan else 0.136, W * 0.714, rear + 0.007, -0.012)
+    row(-F + 0.081, rear + 0.033, 0.225 if sedan else 0.15, W * 0.68, rear - 0.018, -0.021)
+    row(-F + 0.075, rear, 0.222 if sedan else 0.146, W * 0.65, rear - 0.037, -0.026)
     vs = []
     fs = []
     ids = {}
@@ -109,6 +113,11 @@ def master(c):
             # Carry the sweep through the rear pillar rather than folding
             # the corner of the hatch back through the quarter glass.
             s = 0.025 + 0.540 * (d + 0.217 - x)
+        if sedan and x < b + 0.1:
+            if d - 0.002 <= x <= a + 0.122:
+                z -= 0.031 * (x + 0.394) ** 2
+            # Let the luggage deck rise independently of the side glass.
+            h = 0.931 - 0.012 * x + 0.021 * max(0, min(1, (-x - 1.64) / 0.38))
         strip = []
         for j, u in enumerate(us):
             # smooth corners of planform at ends, maintain full width near axles
@@ -154,6 +163,8 @@ def master(c):
             )
             Z = Z * (1 - r) + roof * r
             sweep = 0.36 * v * v + 0.64 * v**8
+            if sedan and x > c.A + 0.13:
+                sweep = 0.88 * v**2.56 + 0.12 * v**8
             if suv and x > c.A + 0.13:
                 sweep = v**2.85
             if suv and x < d + 0.217:
@@ -210,6 +221,10 @@ def master(c):
         a = max(0, min(1, 1 + (x - start) / 0.48))
         b = max(0, min(1, 1 + (end - x) / 0.48))
         low = c.lower + 0.028 * a + (0.019 if suv else 0.11) * b
+        if sedan:
+            low += 0.036 * a + 0.031 * b
+            side -= (a + b) * 0.046 * max(0, (t - 0.75) / 0.25) ** 2
+            x += (0.051 * b - 0.045 * a) * max(0, (t - 0.78) / 0.22) ** 2
         if suv and 0.68 < t < 0.88:
             t -= (
                 0.019
@@ -219,6 +234,16 @@ def master(c):
             )
         # Tail and nose follow their own bumper radii across the corner.
         blend = 1 - 0.95 * v**6
+        if sedan:
+            front += 0.068 * min(1, t / 0.34)
+            x += a * 0.069 * v**6 * min(1, t / 0.34)
+            # Cavity for the rear plate, over the proud upper bumper.
+            tail -= 0.014 * min(1, max(0, (t - 0.36) * 8))
+            tail -= (
+                0.072
+                * max(0, min(1, (t - 0.006) * 29, (0.394 - t) * 24))
+                * max(0, min(1, (0.501 - v) * 8))
+            )
         if suv and a:
             rise = min(1, t / 0.48)
             front += 0.088 * rise + 0.052 * min(1, t / 0.25) * v**2

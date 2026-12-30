@@ -64,6 +64,22 @@ data = {
             [(280, 58), (149, 49), (212, 131), (67, 105)],
             [(399, 92), (344, 139), (155, 156), (207, 176), (138, 225), (217, 227), (67, 181)],
         ),
+        # Independent Chilean Ambiente. Mirror to front left.
+        (
+            690,
+            1,
+            [(291.5, 285, 252.5, 318), (423, 250.5, 225, 275.5)],
+            [(315, 123), (187.5, 123), (292, 177), (116, 176.5)],
+            [
+                (370.5, 190),
+                (412, 181),
+                (181.5, 220),
+                (238, 221.5),
+                (163, 245),
+                (252, 239.5),
+                (97, 264.5),
+            ],
+        ),
     ],
     "kodiaq": [
         (
@@ -84,7 +100,7 @@ data = {
 }
 
 
-def solve(c, row):
+def solve(c, row, canon=False):
     h, s, w, g, _ = row
     X = np.array([[c.A, c.T + 0.08, c.R], [c.D, c.U + 0.08, c.R]])
     G = np.array([(x, k * y, z) for x, y, z in (c.front if s > 0 else c.back) for k in [1, -1]])
@@ -92,6 +108,8 @@ def solve(c, row):
     # 35 mm equivalent from EXIF. Panasonic 4:3 frames use diagonal equivalence.
     if h == 690:
         p0[5] = np.degrees(2 * np.arctan(690 * 43.267 / (2 * 1150 * 28)))
+    if canon:
+        p0[5] = np.degrees(2 * np.arctan(h * 7.2 / (2 * 920 * 17.342)))
     if h == 484:
         p0[5] = np.degrees(2 * np.arctan(484 * 43.267 / (2 * 1150 * 158)))
     t = np.linspace(0, 2 * np.pi, 128)
@@ -144,7 +162,14 @@ def pair(c, rows):
                 (t[16], c.w + 0.016, t[17]),
                 (t[18], c.w + 0.016, t[19]),
                 (
-                    (c.F - 0.006) if not i else (-c.F + (0.009 if c.key == "golf" else 0.086)),
+                    (
+                        (c.F - 0.006)
+                        if not i
+                        else (
+                            -c.F
+                            + (0.009 if c.key == "golf" else 0.132 if c.key == "octavia" else 0.086)
+                        )
+                    ),
                     0,
                     t[20 + i],
                 ),
@@ -160,6 +185,23 @@ def pair(c, rows):
             G = np.array(
                 [(x, k * y, z) for x, y, z in (c.front if s > 0 else c.back) for k in [1, -1]]
             )
+            if c.key == "octavia":
+                # EX-Z1080 originals are cropped. Unknown prior resampling.
+                fpx = 920 * 57 * 4560 / (43.267 * (2316, 2253)[i])
+                out.append(np.array([(h / 2 / np.tan(np.radians(p[5] / 2)) - fpx) / 200]))
+                plate = np.array(
+                    [(65, 391), (175, 405), (63, 422), (175, 442)]
+                    if i == 0
+                    else [(98, 230), (200, 247), (93, 260), (196, 279)]
+                )
+                Xp = model(t, i)[2] + np.array(
+                    [(0, y, z) for z in [0.055, -0.055] for y in [-0.26, 0.26]]
+                )
+                out.append(((project(P, Xp) - plate) / 5).ravel())
+                out.append(
+                    (t[16:] - [0.003, 0.836, -1.002, 0.86, 0.533, 0.797])
+                    / [0.05, 0.025, 0.05, 0.025, 0.041, 0.035]
+                )
             if c.key == "kodiaq":
                 # Cropped EOS 200D frames, native 6000 px width on 22.3 mm sensor.
                 focal = (41, 36)[i] * 6000 * 920 / (22.3 * (4970, 4889)[i])
@@ -310,7 +352,7 @@ def main(folder):
         duo = pair(c, rows[:2])
         for i, row in enumerate(rows):
             h, s, w, g, marks = row
-            p, P = solve(c, row)
+            p, P = solve(c, row, canon=name == "octavia" and i == 4)
             if i < 2:
                 p, points = duo[i]
                 P = camera(p, h, s < 0)

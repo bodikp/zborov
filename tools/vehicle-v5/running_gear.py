@@ -7,7 +7,7 @@ from fixtures import patch
 from trim import oval
 
 
-def alloy(c, bead, width, bolt_circle=0.112):
+def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
     R = c.R
     w = width / 2
     for x, T in ((c.A, c.T), (c.D, c.U)):
@@ -127,12 +127,16 @@ def alloy(c, bead, width, bolt_circle=0.112):
                     (0.006, 0.003, 0.006),
                     joint,
                 )
-                for hand in (-1, 1):
+            for i in range(spokes or 5):
+                phi = 2 * pi * i / (spokes or 5)
+                for hand in ((0,) if spokes else (-1, 1)):
 
                     def blade(u, v):
                         r = 0.072 + (bead - 0.085) * u
                         bend = 0.159 + 0.156 * u + 0.036 * sin(pi * u)
                         half = 0.129 - 0.076 * u + 0.052 * u**6
+                        if spokes:
+                            half = 0.265 - 0.154 * u + 0.123 * u**6
                         a = phi + hand * bend + (2 * v - 1) * half
                         h = (
                             0.073

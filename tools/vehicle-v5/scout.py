@@ -285,12 +285,12 @@ def mirror(c, s, joint):
     from trim import tube
 
     b, _, z = c.front[1]
-    b -= 0.069
+    b -= 0.069 if c.key == "kodiaq" else -0.035
     tube(
         "Mirror arm",
         "seals",
         (b - 0.207, s * (c.w - 0.16), z - 0.008),
-        (b - 0.198, s * 0.944, z + 0.051),
+        (b - 0.198, s * (c.w + 0.003), z + 0.051),
         0.022,
         joint,
     )
@@ -306,7 +306,7 @@ def mirror(c, s, joint):
         r = (1 - v**2) ** 0.46
         return (
             b - 0.251 + 0.137 * v - 0.018 * y * r,
-            s * (0.995 + 0.115 * y * r),
+            s * ((c.w + 0.054) + 0.115 * y * r),
             z + 0.083 + 0.069 * h * r - 0.019 * y * r,
         )
 
@@ -315,8 +315,8 @@ def mirror(c, s, joint):
     def glass(u, v):
         x, y, h = section(u, 0)
         return (
-            x + 0.004 * v + 0.018 * (s * y - 0.995) / 0.115 * v,
-            y + (s * 0.995 - y) * v,
+            x + 0.004 * v + 0.018 * (s * y - (c.w + 0.054)) / 0.115 * v,
+            y + (s * (c.w + 0.054) - y) * v,
             h + (z + 0.083 - h) * v,
         )
 
@@ -327,7 +327,7 @@ def mirror(c, s, joint):
         angle = pi * u
         return (
             b - 0.251 + 0.14 * sin(angle) - 0.018 * cos(angle),
-            s * (0.995 + 0.113 * cos(angle)),
+            s * ((c.w + 0.054) + 0.113 * cos(angle)),
             z + 0.046 + 0.009 * v - 0.019 * cos(angle),
         )
 

@@ -39,3 +39,4 @@ run_blender "$t/motion.py" "$d"/{fabia,golf,octavia,kodiaq}-finish.glb
 python "$t/audit.py" "$d"
 python "$t/calibration.py" "$d"
 python "$t/regions.py" "$d"
+python "$t/profile_check.py" "$d"

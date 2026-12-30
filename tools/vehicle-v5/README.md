@@ -40,3 +40,9 @@ python tools/vehicle-v5/field.py /tmp/vehicle-v5
 * `running_gear.py` builds a separate five-pair wheel assembly from the tyre radius, bead radius, tyre width, track and bolt circle. The Scout uses an estimated 19-inch rim and 235 mm tyre. Other wheel designs still use the previous generator.
 
 Run `python tools/vehicle-v5/compare.py OLD_DIR NEW_DIR kodiaq` to generate the earlier/revised sheet from two builds. The script rejects changed camera matrices or observations.
+
+## Octavia side and validation cameras
+
+The fifth frame is the Chilean front, mirrored after resizing to 920 × 690. Supply the unmirrored 920 × 690 telephoto side image as `side.jpg` to include the photographic row in the local profile comparison. Source photos are optional. `profile_check.py` registers the side view with the hub centres, lens prior and approximate end and roof anchors. Its section estimates intersect rays with assumed lateral planes. Use them as shape constraints with uncertainty.
+
+Run `python tools/vehicle-v5/profile_check.py NEW_DIR OLD_DIR` to render both meshes through the side camera and project the revised landmarks through the old and revised camera matrices. Use the checkpoint 2 output for OLD_DIR. The standard build omits OLD_DIR. The older set has four views, the new set five. The diagnostic keeps the original red rear handle marks and reports a separate corrected mean. `regions.py` now also checks named 1Z components. The alloy generator supports a simple single-spoke pattern as well as the Scout split pairs.

@@ -164,6 +164,14 @@ def build(name, folder):
         - 0.035 * max(0, (x - a + 0.33) / 0.44) ** 2
     )
 
+    if sedan:
+        import liftback
+
+        top = liftback.top_line
+        end = liftback.end_line
+        belt = liftback.belt_line
+        centre = lambda z: c.mid - 0.169 * max(0, z - 0.94) / 0.45
+
     def sides(x, y, z):
         return min(
             abs(y) - (0.57 if not suv else 0.613),
@@ -183,6 +191,8 @@ def build(name, folder):
             ) + f" doors:y:{-s*1.03}:{c.mid if i else b-.048}:0:{-s*(c.w-.072)}"
 
             def window(x, y, z):
+                if sedan:
+                    return liftback.side_window(x, y, z, centre, start)
                 back = end(max(ez, z)) + 0.044
                 r = 0.09
                 return min(
@@ -210,7 +220,16 @@ def build(name, folder):
                     (0.021, 0.021, 0.016),
                     joint,
                 )
-            if not i and suv:
+            if i and sedan:
+
+                def divider(u, v):
+                    z = 0.984 + 0.314 * u
+                    x = -0.906 - 0.025 * v - 0.064 * u
+                    p, n, *_ = tree.ray_cast(Vector((x, 1.2 * s, z)), Vector((0, -s, 0)))
+                    return p + n * 0.001
+
+                patch("Quarter light post", "seals", 28, 5, divider, joint)
+            if not i and (suv or sedan):
                 from scout import mirror
 
                 mirror(c, s, joint)
@@ -261,10 +280,20 @@ def build(name, folder):
             (
                 hatch_width(z) - abs(y)
                 if suv
-                else (0.563 if sedan else 0.616)
-                + 0.101 * smooth((z - ez + 0.18) / 0.18)
-                - abs(y)
-                - 0.077 * smooth((z - ez) / 0.41)
+                else (
+                    (
+                        0.507
+                        + 0.059 * smooth((z - 0.739) / 0.282)
+                        + 0.062 * smooth((z - 1.035) / 0.06)
+                        - abs(y)
+                        - 0.060 * smooth((z - ez) / 0.31)
+                    )
+                    if sedan
+                    else 0.616
+                    + 0.101 * smooth((z - ez + 0.18) / 0.18)
+                    - abs(y)
+                    - 0.077 * smooth((z - ez) / 0.41)
+                )
             ),
         ),
     )
@@ -293,11 +322,15 @@ def build(name, folder):
     part("Bonnet", cover, "enamel", hood)
     skin = pane(
         skin,
-        lambda x, y, z: min(
-            scuttle(y) - x,
-            x - a - 0.09 + 0.102 * (y / ay) ** 2,
-            ay + (by - ay) * (x - a) / (b - a) - abs(y),
-            z - bz,
+        lambda x, y, z: (
+            liftback.screen(x, y, z, a, b, ay, by, bz, scuttle)
+            if sedan
+            else min(
+                scuttle(y) - x,
+                x - a - 0.09 + 0.102 * (y / ay) ** 2,
+                ay + (by - ay) * (x - a) / (b - a) - abs(y),
+                z - bz,
+            )
         ),
         "",
     )
@@ -379,6 +412,8 @@ def build(name, folder):
                     ),
                     joint,
                 )
+    if sedan:
+        liftback.hardware(c, tree)
     if not sedan:
         patch(
             "Spoiler",
@@ -433,10 +468,13 @@ def build(name, folder):
     from structure import structure
 
     structure(c, tree, hatch, hood)
-    if suv:
+    if suv or sedan:
         from running_gear import alloy
 
-        alloy(c, 0.2413, 0.235)
+        if sedan:
+            alloy(c, 0.2032, 0.205, spokes=6)
+        else:
+            alloy(c, 0.2413, 0.235)
     else:
         wheels(c)
         spokes(c)
