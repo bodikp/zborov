@@ -28,6 +28,10 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 for i, (x, z) in enumerate(panels.handles):
     panels.handles[i] = (x + t[i], z + t[i + 6])
 o = body.master("shell")
+if "--apron" in sys.argv:
+    import bumper
+
+    bumper.form(o)
 panels.materials()
 panels.separate(o, relief_with_lamps(o, base.relief))
 fixtures.fittings(o, t)
@@ -45,6 +49,8 @@ screen_blades(o)
 master_tree = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get())
 for part in list(bpy.context.scene.objects):
     name = part.name.split(".")[0]
+    if "--apron" in sys.argv and name in ("Eye mount", "Towing eye"):
+        bumper.seat(part, master_tree, name)
 
     if "joint" in part:
         part["joint"] = pivot(part["joint"], cars["fabia"])

@@ -429,3 +429,30 @@ The silver car has a pressed cover with six openings. The yellow car has a five-
 All eight cover or casting meshes had paired directed edges, one connected shell, positive signed volume and no detected nonadjacent triangle contacts. Rerunning the count on Golf, Octavia and winter Scout gave 15, 6 and 15 respectively. Both Fabias completed the driving course and showed no reported contacts in the individual opening samples or 22 simultaneous poses. Closed body contacts still require classification. The twelve views show the changed wheels but do not resolve the front and rear surface problems.
 
 Both exports measure 4.0031 × 1.6481 × 1.4961 m under the existing body measurement convention. The [landmark errors](fabia-wheels/pressed/fabia-errors.json) are byte-identical to checkpoint 12. They do not score spoke or vent shape. The grey rear still averages 15.65 px. No whole-car acceptance.
+
+## Checkpoint 18 · Fabia rear bumper sections and a new red pair
+
+**Keep the [revised section](apron/apron.jpg) optional.** The shelf reads more clearly, but the lower face still blends into the quarter before reaching the wheel. The upper and lower bends improve together on yellow. The grey and red views contradict moving the lower bend up. The original six landmark score arrays are unchanged by this edit because none of those points describes the bumper face.
+
+### Evidence
+
+The [front](https://commons.wikimedia.org/wiki/File:Škoda_Fabia_II_20090314_front.jpg) and [rear](https://commons.wikimedia.org/wiki/File:Škoda_Fabia_II_20090314_rear.jpg) photographs show matching red pre-facelift hatchbacks, steel wheels, mouldings, location and surrounding vehicles. Both EX-Z1080 exposures were at 11.8 mm, 27 seconds apart. Treat these as one probable specimen. Plate numbers are obscured. The export uses the silver car's wheel covers. Exclude the three Turnov views because they show the facelift. Reserve the March 21 pair pending future inspection. No claim of variant identity for that pair.
+
+At 920 wide with only the rear reflected, fit the red cameras to hub centres, steel rim boxes and standard plate corners. Share hub depth, rim radius and a soft focal-length prior in original sensor pixels. This assumes crops without resampling. The compromise focal estimate of 4807 px is far from the 6000 px prior derived from a nominal 3648-wide frame and 57 mm equivalent. Camera uncertainty remains substantial. The 15 front and 11 rear non-calibration clicks missed by **10.18 and 7.75 px** on average before any edits. The front lamp outer corners project about 20 px too far left. The [camera and click record](apron/report.json) uses the original model. No subsequent landmark improvement. The rear became a development view when we inspected the shelf.
+
+### Test and iterations
+
+The comparison shows baseline left and trial right, ordered yellow, silver, grey and red. Estimate the upper ledge and lower break from downward crossings of the world vertical normal component at 0.40 and −0.19. The baseline shelf did not reach 0.50 at silver x=380, so we lowered the threshold for both versions. These crossings approximate visible creases. Lighting, edge rounding, and hand tracing introduce uncertainty. Measure the painted bottom independently. [All samples](apron/bands.json) use y relative to row 315. The final column subtracts the upper ledge position from the lower break before scoring to expose spacing errors.
+
+| Frame | Upper ledge MAE px | Lower break MAE px | Bottom MAE px | Bend spacing MAE px |
+| --- | ---: | ---: | ---: | ---: |
+| Yellow | 7.0 → 5.8 | 11.0 → 7.0 | 9.0 → 5.2 | 7.6 → 1.6 |
+| Silver | 8.0 → 8.4 | 13.2 → 9.4 | 8.8 → 5.8 | 10.0 → 1.8 |
+| Grey | 20.17 → 20.0 | 20.83 → 23.67 | 29.83 → 34.0 | 2.67 → 3.67 |
+| Red | 2.8 → 3.2 | 3.6 → 6.4 | 5.8 → 7.0 | 1.6 → 3.2 |
+
+1. Lowering the underside by up to 63 mm overshot both showroom views and produced one nonadjacent body contact. Reducing that to 19 mm cleared the contact but left yellow and silver bottom errors at 15.4 and 13.8 px.
+2. Restoring lower height and tightening the shelf reduced yellow and silver lower break errors to 4.0 and 6.8 px. Grey and red worsened to 27.0 and 9.8 px. Rolling the lower face inward earlier gave the compromise above.
+3. The roll introduced 18 body contacts with the towing post. Moved the loop forward and down, centred the post on the loop, and ray-cast its top against the underside. The loop and post are deliberately joined. The [body-only test](apron/fabia-finish.apron.json) checks non-neighbour intersections after welding coincident vertices. It does not evaluate other parts. The smallest sampled deformation determinant was 0.084, positive with strong local compression.
+
+The final [closed audit](apron/fabia-finish.interfaces.json) no longer reports the body touching the loop or post. Other contacts remain. The course completed at 22.21 mm minimum sampled wheel clearance. All five sampled positions per opening group and 22 simultaneous poses reported no moving contacts. The [dimensions](apron/fabia-finish.dimensions.json) remain within 0.5% of the working envelope. In the twelve [clay](apron/fabia-clay.jpg) and [reflection](apron/fabia-stripe.jpg) views the rear still has a heavy spoiler and an uneven transition around the hatch corners. No visual approval.

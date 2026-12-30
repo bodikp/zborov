@@ -38,6 +38,26 @@ def audit(path):
             fs = get(p["indices"]).reshape(-1, 3)
             parts[key].append((node["name"].split(".")[0], vs, fs))
 
+    if "--apron" in sys.argv:
+        surfaces = [
+            (v, f) for group in parts.values() for name, v, f in group if name == "Body enamel"
+        ]
+        assert len(surfaces) == 1
+        v, f = surfaces[0]
+        vertices, ids = np.unique(v, axis=0, return_inverse=True)
+        faces = ids.ravel()[f]
+        tree = BVHTree.FromPolygons(vertices.tolist(), faces.tolist(), all_triangles=True)
+        # GLB Y is height. Report non-neighbours if either triangle touches the trial region.
+        region = np.any((vertices[faces, 0] < -1.59) & (vertices[faces, 1] < 0.72), axis=1)
+        pairs = [
+            (i, j)
+            for i, j in tree.overlap(tree)
+            if i < j and (region[i] or region[j]) and set(faces[i]).isdisjoint(faces[j])
+        ]
+        report = dict(region_triangles=int(region.sum()), nonadjacent_contacts=len(pairs))
+        print(path, report)
+        path.with_suffix(".apron.json").write_text(json.dumps(report, indent=1) + "\n")
+        return
     if "--wheels" in sys.argv:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from wheel_audit import wheels
@@ -248,5 +268,5 @@ def audit(path):
 
 
 for p in sys.argv[sys.argv.index("--") + 1 :]:
-    if p not in ("--combined", "--mounts", "--plates", "--rear", "--wheels"):
+    if p not in ("--combined", "--apron", "--mounts", "--plates", "--rear", "--wheels"):
         audit(Path(p))

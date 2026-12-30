@@ -168,3 +168,9 @@ python tools/vehicle-v5/fabia_wheel_review.py PREVIOUS STANDARD ALLOY
 ```
 
 The comparison saves fabia-wheels.jpg in ALLOY. With oriented 920-wide fabia1.jpg through fabia4.jpg in PREVIOUS it also saves a local photo comparison. The Blender option is `--five-spoke` before the directory argument. The audit counts handles of the welded shell excluding the central bore. This catches changed vent counts, but cannot validate vent shape or the fit to a particular car.
+
+### Fabia rear bumper experiment
+
+From the repo root run `bash tools/vehicle-v5/fabia_apron.sh STANDARD TRIAL`. Supply a standard checkpoint 17 or newer build and a fresh directory. The opt-in `--apron` switch applies the subdivision modifier to the working master and edits its vertices before cutting openings. The standard build keeps the original cage. The trial saves the editable result in TRIAL/fabia/review.blend. Its road-plate calibration assumes the original standard display geometry. Do not substitute the showroom preset.
+
+The script also runs a sampled deformation test, a local self-contact audit on exported body triangles and a four-camera section comparison. The section test reads full-vehicle depth and normal buffers, including occlusion, at 920 wide. The comparison's red frame is the horizontally flipped March 14 rear. No photo downloads are needed to repeat the calculations.
