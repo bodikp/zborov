@@ -61,7 +61,7 @@ def bracket(c, tree, key):
                     tube("Hinge cheek", "steel", a, (xx, a.y, p.z - 0.006), 0.0035)
 
 
-def structure(c, tree, hatch, hood):
+def structure(c, tree, hatch, hood, winter=False):
     bracket(c, tree, hatch)
     bracket(c, tree, hood)
     b, _, h = c.front[1]
@@ -104,13 +104,15 @@ def structure(c, tree, hatch, hood):
         0.037,
     )
     box("Cowl", "seals", (b + 0.116, 0, h - 0.156), (0.16, 1.19, 0.192), 0.04)
-    box("Cargo deck", "upholstery", (-c.F + 0.506, 0, c.lower + 0.357), (0.748, 1.04, 0.056), 0.023)
+    # Carry the load floor over the rear wheel tubs.
+    deck = 0.837 if winter else c.lower + 0.357
+    box("Cargo deck", "upholstery", (-c.F + 0.506, 0, deck), (0.748, 1.04, 0.056), 0.023)
     for s in (-1, 1):
         box(
             "Cargo lining",
             "upholstery",
-            (-c.F + 0.46, 0.551 * s, c.lower + 0.535),
-            (0.54, 0.087, 0.315),
+            (-c.F + (0.55 if winter else 0.46), 0.551 * s, deck + (0.181 if winter else 0.178)),
+            (0.48 if winter else 0.54, 0.087, 0.315),
             0.04,
         )
         box("B post", "seals", (c.mid - 0.013, 0.685 * s, 0.749), (0.056, 0.051, 0.823), 0.017)

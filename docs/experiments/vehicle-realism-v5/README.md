@@ -333,3 +333,31 @@ Winter experiment only. Compared with checkpoint 8. The six camera matrices and 
 3. Added the outer sensor faces, reshaped the airfoil ends and replaced the three repeated optic shapes with three small swept facets plus an outer projector. Eliminated the reported indicator-to-guide and folded-vane-to-grille pairs. Four bezel-to-projector pairs remain. These are surface details and the optical cavity is incomplete.
 4. Resampled the rear pressing and blended a flat mounting seat into the hatch. Reduced the plate carrier thickness and moved the reveal upwards. The [original](fascia/previous-plates.json) 50 plate-to-hatch triangle pairs fell to [zero](fascia/kodiaq-finish.plates.json). The thinner front mount lost contact with the skin. Added two bosses above the opening using ray casts on the displaced bumper. Both contact the body and carrier. Rear mount-to-body pairs include the seating surface and still need depth review. Reran the expanded check on the Golf and reproduced its counts.
 5. Inspected twelve [clay](fascia/kodiaq-clay.jpg) and [reflection](fascia/kodiaq-stripe.jpg) views. The lower rear remains bulky and the wheel shoulders show uneven curvature. The [envelope](fascia/kodiaq-finish.dimensions.json) remains within 0.5% of nominal. The course ran, [wheel clearance](fascia/kodiaq-gap.json) reached 41.35 mm minimum and [individual](fascia/kodiaq-finish.motion.json) and [combined](fascia/kodiaq-finish.combined.json) motion samples reported zero moving contacts. [Closed contacts](fascia/kodiaq-finish.interfaces.json) remain. Neither the winter component criteria nor the original camera benchmark pass.
+
+## Checkpoint 14 · Scout arch, load floor and bumper
+
+The winter experiment uses the same six cameras as checkpoint 13. Frame 19 is excluded from solving but was seen in earlier reviews. The comparison uses ten manually observed arch heights per profile and four visible box edges for each rear feature at 920 pixels wide. Orange indicates the photo, cyan the export. Click uncertainty matters at the dark tyre and far corner.
+
+[Fixed-camera differences](valance/rear-sections.png) · [Signed samples](valance/rear-sections.json) · [Low views](valance/low.png)
+
+1. Replaced the circular rear arch profile with a smooth displacement towards a superellipse. The same transformation carries the panel, trim, liner and door cut. The wheels stay round. The first trial missed the outer arch by up to 18.33 px on frame 16 and overlapped the sill step. Widened the trim, raised the crown, shortened the step and extended the ends before splitting the door. Sampled 168,000 local Jacobian determinants across the quarter, minimum 0.344. This only checks the sampled field.
+2. Tightened the lower overhang, changed the parked blade direction and replaced raised outlet shapes with three recessed pockets. The first recessed version still missed the centre opening by 15.67 px on the right. Pulled the centre section forward 46 mm and reduced the pocket width. Seventeen outlet-to-skid triangle pairs share both endpoints of an edge.
+3. Identified the bright wedge above the tyre by rasterizing part IDs. The previous deck and lining cut through the wheel tubs. Raising them eliminated those contacts but introduced 136 lining-to-hatch pairs at rest. Shortened and moved the lining forward. The [rear audit](valance/kodiaq-finish.rear.json) separates shared borders from contacts without common vertices.
+
+4. Ten door-trim triangle contacts remained after moving the floor. Increased the rear lip stand-off by 3 mm and reran the audit. No door pressing contacts remained. The inner trim line still shows a narrow discontinuity in profile. Its attachment needs further work.
+
+| Feature and frame | Mean absolute error before → after, px | Worst before → after, px |
+|---|---:|---:|
+| reflector 16 | 5.83 → 2.67 | 9.33 → 7.67 |
+| arch 16 | 16.87 → 1.57 | 27.00 → 6.00 |
+| reflector 20 | 4.92 → 1.58 | 9.67 → 3.33 |
+| skid 20 | 10.00 → 3.83 | 14.00 → 12.00 |
+| near 20 | 14.58 → 1.92 | 30.00 → 2.67 |
+| centre 20 | 15.66 → 2.50 | 19.33 → 3.67 |
+| far 20 | 9.00 → 3.00 | 19.67 → 5.33 |
+| reflector 19 | 7.33 → 4.00 | 9.00 → 7.67 |
+| arch 19 | 20.64 → 3.63 | 31.67 → 9.67 |
+
+Inspected twelve [clay](valance/kodiaq-clay.jpg) and [stripe](valance/kodiaq-stripe.jpg) angles plus two low views. The corner wrap, wheel spokes, lamp divisions and lower cladding still look wrong. The [winter landmark means](valance/winter-errors.json) remain inside their thresholds. Major components and the [original register](valance/kodiaq-errors.json) fail. The inspected check frames cannot establish blind generalization.
+
+The [body envelope](valance/kodiaq-finish.dimensions.json) is within 0.5% of nominal. The course completed with [41.35 mm minimum wheel gap](valance/kodiaq-gap.json). Sampled [individual](valance/kodiaq-finish.motion.json) and [combined](valance/kodiaq-finish.combined.json) motion had zero reported moving contacts. [Closed contacts](valance/kodiaq-finish.interfaces.json) still need review.

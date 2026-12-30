@@ -356,7 +356,7 @@ def valance(surface, hatch, winter=False):
         "duct",
         80,
         8,
-        lambda u, v: pt(1.65 * (u - 0.5), 0.642 + 0.046 * v, 0.005),
+        lambda u, v: pt((1.67 if winter else 1.65) * (u - 0.5), 0.642 + 0.046 * v, 0.005),
     )
     for s in [-1, 1]:
         patch(
@@ -365,7 +365,7 @@ def valance(surface, hatch, winter=False):
             24,
             12,
             lambda u, v: pt(
-                s * (0.622 + (0.200 + 0.015 * v) * u),
+                s * ((0.612 if winter else 0.622) + ((0.217 if winter else 0.200) + 0.015 * v) * u),
                 0.650 + 0.040 * v,
                 0.007 + 0.003 * sin(pi * v),
             ),
@@ -375,16 +375,57 @@ def valance(surface, hatch, winter=False):
         "seals",
         100,
         22,
-        lambda u, v: pt((u - 0.5) * (1.635 + 0.082 * v), 0.294 + 0.252 * v, 0.005),
+        lambda u, v: pt(
+            (u - 0.5) * (1.635 + 0.082 * v), 0.294 + (0.246 if winter else 0.252) * v, 0.005
+        ),
     )
 
     def lower(u, v, depth):
         a = 2 * u - 1
+        if winter:
+            return pt(
+                a * (0.801 - 0.034 * v - 0.049 * v**6),
+                0.297 + 0.124 * v + 0.008 * a * a,
+                0.009 + 0.016 * sin(pi * v) ** 0.65 + depth,
+            )
         return pt(
             a * (0.825 - 0.037 * v - 0.025 * v**6),
             0.296 + 0.116 * v + 0.012 * a * a,
             0.009 + 0.021 * sin(pi * v) ** 0.65 + depth,
         )
+
+    if winter:
+        # Three pressed recesses. Adjacent patches use the same border
+        # samples, with no flat skid plate spanning the pocket floors.
+        def stations(h):
+            v = max(0, min(1, (h - 0.295) / 0.401))
+            width = 0.801 - 0.034 * h - 0.049 * h**6
+            c = 0.590 + 0.017 * v
+            a = 0.056 + 0.028 * v
+            b = 0.361 - 0.052 * v
+            return [0, *[0.5 + 0.5 * y / width for y in (-c - a, -c + a, -b, b, c - a, c + a)], 1]
+
+        for band, (lo, hi, rows) in enumerate([(0, 0.295, 9), (0.295, 0.696, 12), (0.696, 1, 9)]):
+            for i, n in enumerate([10, 22, 14, 72, 14, 22, 10]):
+                pocket = band == 1 and i % 2
+
+                def panel(u, v):
+                    h = lo + (hi - lo) * v
+                    l, r = stations(h)[i : i + 2]
+                    depth = 0
+                    if pocket:
+                        t = min(1, min(u, 1 - u) * n / 3, min(v, 1 - v) * 4)
+                        depth = -0.014 * t * t * (3 - 2 * t)
+                    return lower(l + (r - l) * u, h, depth)
+
+                patch(
+                    "Outlet" if pocket else "Skid plate",
+                    "duct" if pocket else "chrome",
+                    n,
+                    rows,
+                    panel,
+                )
+        return
 
     patch("Skid plate", "chrome", 112, 28, lambda u, v: lower(u, v, 0))
     for s in [-1, 0, 1]:

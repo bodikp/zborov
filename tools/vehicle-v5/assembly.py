@@ -395,15 +395,23 @@ def build(name, folder, winter=False):
         # Return the sheet around each rolled arch, running down to the sill.
         for x in (c.A, c.D):
 
+            extended = winter and x == c.D
+            width = 0.099 if extended else 0.057 if suv else 0.015 if name == "golf" else 0.032
+
             def arch(u, v):
-                t = u * pi
-                r = c.R + 0.060 + (0.057 if suv else 0.015 if name == "golf" else 0.032) * v
+                # Include both straight returns on the same sheet, before cutting the door gap.
+                step = u * 96 - 6 if extended else u * 84
+                t = max(0, min(84, step)) * pi / 84
+                drop = max(-step, step - 84, 0) * (0.086 / 6)
+                r = c.R + 0.060 + width * v
                 return flank(
-                    x + r * cos(t), c.R + 0.008 + r * sin(t), 0.002 + 0.008 * (1 - v) ** 0.55
+                    x + r * cos(t),
+                    c.R + 0.008 + r * sin(t) - drop,
+                    (0.005 if extended else 0.002) + 0.008 * (1 - v) ** 0.55,
                 )
 
             finish = "seals" if suv else "enamel"
-            lip = patch("Arch lip", finish, 84, 6, arch)
+            lip = patch("Arch lip", finish, 96 if extended else 84, 6, arch)
             if x == c.D:
                 # A rear door carries the forward portion of its wheel arch.
                 # Share the door field and the 5 mm gap with the skin.
@@ -415,7 +423,7 @@ def build(name, folder, winter=False):
                 joint = f"Rear doors:y:{-s*1.03}:{c.mid}:0:{-s*(c.w-.072)}"
                 part("Arch lip", fixed, finish)
                 part("Door arch lip", leaf, finish, joint)
-        x1 = c.D + c.R + 0.063
+        x1 = c.D + c.R + (0.162 if winter else 0.063)
         x2 = c.A - c.R - 0.063
         patch(
             "Sill step",
@@ -453,7 +461,7 @@ def build(name, folder, winter=False):
             from scout import parked
 
             visor(tree, hatch, scout=True, winter=winter)
-            parked(tree, hatch)
+            parked(tree, hatch, direction=-1 if winter else 1)
         if golf:
             from scout import parked
 
@@ -483,7 +491,7 @@ def build(name, folder, winter=False):
     box("Dashboard", "seals", (b - 0.138, 0, bz - 0.157), (0.414, 1.36, 0.218), 0.079)
     from structure import structure
 
-    structure(c, tree, hatch, hood)
+    structure(c, tree, hatch, hood, winter=winter)
     from running_gear import alloy
 
     if sedan:

@@ -46,6 +46,36 @@ class Shape:
         inset = 0.021 * np.exp(-(((level - 0.039) / 0.077) ** 2))
         ridge = 0.010 * np.exp(-(((level + 0.036) / 0.038) ** 2))
         result[:, 1] += (ridge - inset) * flank * np.sign(x[:, 1])
+        # Tighten the overhang above the departure angle. Raise the
+        # lower cross-sections together with their mouldings and lamp strip.
+        aft = smooth((-xx - 1.68) / 0.24) * smooth((0.904 - z) / 0.185)
+        result[:, 2] += aft * (
+            0.037 + 0.016 * smooth((0.56 - z) / 0.16) - 0.027 * smooth((0.41 - z) / 0.11)
+        )
+        result[:, 0] += aft * (
+            0.027 * smooth((0.515 - z) / 0.234)
+            - 0.010 * smooth((0.58 - z) / 0.08) * smooth((z - 0.39) / 0.10)
+        )
+        # The central stamped web sits inboard of the outer corners.
+        result[:, 0] += (
+            aft
+            * 0.046
+            * smooth((0.56 - y) / 0.16)
+            * smooth((0.508 - z) / 0.099)
+            * smooth((z - 0.248) / 0.076)
+        )
+        # Carry the squared arch into the skin, its return and the moving
+        # door lip. Leave the circular wheel, hub and tyre untouched.
+        dx = xx + 1.3425
+        dz = np.maximum(z - 0.373, 0)
+        arc = np.hypot(dx, dz)
+        ratio = arc / np.maximum((abs(dx) ** 2.6 + dz**2.6) ** (1 / 2.6), 0.01)
+        weight = (
+            smooth((y - 0.59) / 0.18) * smooth((arc - 0.28) / 0.12) * smooth((0.744 - arc) / 0.205)
+        )
+        weight *= smooth((1.101 - z) / 0.185) * smooth((z - 0.35) / 0.078)
+        result[:, 0] += weight * dx * (ratio - 1) * 0.69
+        result[:, 2] += weight * (dz * (ratio - 1) * 1.11 + 0.038 * smooth(dz / 0.24))
         return result
 
     def seat(self, x):

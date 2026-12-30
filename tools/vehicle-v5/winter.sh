@@ -23,3 +23,5 @@ ONLY=kodiaq node tools/vehicle-v2/fleet/clearance.mjs "$dst" >"$dst/kodiaq-gap.j
 build motion "$model"
 build motion --combined "$model"
 build motion --plates "$model"
+build motion --rear "$model"
+python "$t/test_rear_warp.py" "$dst"

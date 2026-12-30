@@ -121,3 +121,13 @@ Run `blender -b --python-exit-code 1 -P tools/vehicle-v5/motion.py -- --plates /
 Run `python tools/vehicle-v5/rear_registration.py /tmp/vehicle-v5` after a standard build. Optionally supply a separate Octavia build as the second argument. The script keeps the original Fabia and Octavia registers intact, writes rear-registration.json and renders the grey Fabia rear under three camera hypotheses. The orange clicks in all three PNGs include the corrected lamp corner. The JSON includes both sets of scores. The camera solve uses only the wheels, body bounds, hatch window surround, spoiler and priors.
 
 After building two winter variants with identical camera registers, run `python tools/vehicle-v5/intake_review.py OLD_WINTER NEW_WINTER`. This compares the upper and lower visible boundaries of the intake assembly at fixed columns in the oriented photos. It uses the entire exported scene for occlusion and a 3× depth buffer. The diagnostic saves intake.png and intake.json in the new directory. Positive residuals point downwards. The plate obscures several upper samples. The full 3D intake box is still measured separately in winter-errors.json.
+
+For the Scout rear quarter run the following from the repo root with the previous and current winter build directories. Checkpoint 13 is the comparison baseline. The manual arch samples are vertical intersections at five fixed columns per oriented profile. Boxes are visible pixel extents in left, top, right, bottom order. Residuals are model minus photo in pixels. The low views use independent poses.
+
+```sh
+python tools/vehicle-v5/rear_sections.py OLD_WINTER NEW_WINTER
+python tools/vehicle-v5/test_rear_warp.py NEW_WINTER
+blender -b --python-exit-code 1 -P tools/vehicle-v5/motion.py -- --rear NEW_WINTER/kodiaq-finish.glb
+```
+
+The warp check samples local orientation of the rear quarter displacement field. It cannot rule out all self-intersections. Each rear contact histogram counts overlapping triangle pairs sharing zero, one, two or three identical vertex positions in the export. A shared edge is expected between adjoining patches. The complete interface count remains available separately.

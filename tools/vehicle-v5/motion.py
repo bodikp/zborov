@@ -38,6 +38,40 @@ def audit(path):
             fs = get(p["indices"]).reshape(-1, 3)
             parts[key].append((node["name"].split(".")[0], vs, fs))
 
+    if "--rear" in sys.argv:
+        # Classify shared borders separately without removing any raw contacts.
+        meshes = defaultdict(list)
+        for group in parts.values():
+            for name, vs, fs in group:
+                if name in (
+                    "Skid plate",
+                    "Outlet",
+                    "Cargo deck",
+                    "Cargo lining",
+                    "Wheel wells",
+                    "Liftgate",
+                    "Door arch lip",
+                    "Door pressing",
+                ):
+                    meshes[name].append(
+                        (BVHTree.FromPolygons(vs.tolist(), fs.tolist(), all_triangles=True), vs, fs)
+                    )
+        report = {}
+        for a, b in [("Outlet", "Skid plate"), ("Door arch lip", "Door pressing")] + [
+            (a, b) for a in ("Cargo deck", "Cargo lining") for b in ("Wheel wells", "Liftgate")
+        ]:
+            assert meshes[a] and meshes[b]
+            counts = [0, 0, 0, 0]
+            for m, v, f in meshes[a]:
+                for n, w, g in meshes[b]:
+                    for i, j in m.overlap(n):
+                        shared = sum(np.any(np.all(w[g[j]] == x, axis=1)) for x in v[f[i]])
+                        counts[shared] += 1
+            report[a + " / " + b] = counts
+        path.with_suffix(".rear.json").write_text(json.dumps(report, indent=1) + "\n")
+        print(path.stem, report)
+        return
+
     if "--plates" in sys.argv:
         # Distinguish front and rear instances despite shared base names.
         lookup = {}
@@ -193,5 +227,5 @@ def audit(path):
 
 
 for p in sys.argv[sys.argv.index("--") + 1 :]:
-    if p not in ("--combined", "--mounts", "--plates"):
+    if p not in ("--combined", "--mounts", "--plates", "--rear"):
         audit(Path(p))
