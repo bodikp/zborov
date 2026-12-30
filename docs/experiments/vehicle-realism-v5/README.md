@@ -1,5 +1,7 @@
 # Vehicle geometry V5
 
+[Read the four-car retrospective](../../retrospectives/vehicle-geometry-v5.md)
+
 **Research in progress.** Keep the production fleet unchanged. Test whether constrained fitting transfers from a Fabia II to a Golf VI, an Octavia II liftback and a Kodiaq Scout. [Build and inspection instructions](../../../tools/vehicle-v5/).
 
 ## Acceptance

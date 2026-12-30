@@ -1,6 +1,6 @@
 # Assets and landmarks
 
-[World building](SKILL.md) · [Asset identity and controls](layout.md#asset-identity) · [Landmarks](#landmarks) · [Rendering](rendering.md) · [Judging the result](review.md)
+[World building](SKILL.md) · [Asset identity and controls](layout.md#asset-identity) · [Vehicles](#vehicles) · [Landmarks](#landmarks) · [Rendering](rendering.md) · [Judging the result](review.md)
 
 An asset should work in the hands of a second builder. A garage should fit a plot at the resolved dimensions, a finish should hold across a return, and a person carrying a load should keep their grip throughout the action. Define success at the scale in the [brief](layout.md#asset-brief).
 
@@ -99,11 +99,25 @@ Some landmark records use a curated inventory and period tables read by `tools/l
 - Preserve **Compare**, **Partial**, **Support**, **Context**, **Exclude** and **Pending**. For Partial explicitly say “Ignore …” or “Exclude …” in Limits and mask the excluded regions. Cite only Compare, Partial or Support in Decisions. Distinguish visible, inferred and artistic choices. Include confidence and contradictory evidence.
 - For video keep one parent and a row per useful shot. Include a positive time range in Feature or Limits, visibility and the frame chosen for a fit. Use `npm run check:evidence` to inspect. Use `-- --write` only when intentionally refreshing generated links, dates and camera labels. Inspect the diff.
 
+## Vehicles
+
+Start with the intended view and action. A vehicle parked across a square, a close inspection of its lamps and an open door seen from the pavement expose different problems. The [V5 retrospective](../../../docs/retrospectives/vehicle-geometry-v5.md) explains the examples below. The [Blender experiment](../../../tools/vehicle-v5/README.md) provides optional tools. Its pixel targets belong to that experiment.
+
+**Identify the exact vehicle.** Record generation, body style, facelift, trim, market, wheel design, load and steering state where visible. Prefer a walkaround of one vehicle. Look for changes in fuel door, lamps, glass, mirrors, rims and plate mounts. A second car can constrain shared bodywork. List which pieces differ before combining observations. Keep a reflected image’s original side and crop transform so asymmetric features stay on the correct side.
+
+**Test the cameras before reshaping the car.** Use known dimensions, wheel centres, ground contacts and glass corners distributed across the visible depth. Reserve other features to test the solve. A lamp corner traced onto a surface from a photo measures construction accuracy in that photo. Test its depth from another direction. If several parts miss together, recheck focal length, crop, roll, landmark identity and variant. For repeated physical points, [pair_bounds.py](../../../tools/vehicle-v5/pair_bounds.py) can expose incompatible fixed cameras and clicks. Silhouette tangencies move with the camera. Keep the original measurements beside any revised solve. Once a check image changes a modelling decision, reserve a fresh view for independent review.
+
+**Review the body before detailing it.** Compare the whole car in neutral clay from matched and unfamiliar views, including low corners and above the roof. Sweep reflection bands across the bonnet, pillars, shoulder and quarters to find dents or abrupt curvature. Inspect cross sections through glass, wheel arches, bumpers and lamp seats. Count repeated features such as spokes and measure their gaps. A correct outer box can hide an entirely wrong interior. Check visible boundaries with occlusion and inspect the hidden returns in 3D. Use generated clay, depth or normals as hypotheses and verify against original photos.
+
+**Keep the vehicle usable.** Cut moving leaves and fixed surrounds from the same editable skin where practical. Preserve the cut lines, gaps, jambs, hinge axes, glass and attached trim through export. Centre tyres and hubs on the rolling axle. Check steering pivots separately, including their offsets. Inspect the actual scene export at rest, during individual and combined opening sweeps, and under steering, reversing and braking. Check tread clearance, ground contact, load, seating, access and any cargo or cabin geometry visible through openings. Distinguish shared seams and mounting contacts from penetration. A sampled sweep can miss collisions between poses.
+
+**Decide whether to keep an edit.** Compare the same cameras before and after. Pair the largest remaining error with a crop and inspect the whole vehicle again. If a local score improves while the main defect persists, test a different camera, evidence set or construction method in isolation. Record rejected changes and regressions. Use the standard Lab comparisons where cameras exist and reuse the scene rig. Keep experimental exports separate from accepted assets.
+
 ## Other asset families
 
 ### Components, objects and infrastructure
 
-Resolve width, endpoints, openings, base, support or grip from the same dimensions used for contact and interaction. Check a gate at both hinges and a span at both banks, including approaches, deck, piers and clearance. Test vehicles in motion where promised and inspect ground contact, load, moving parts, seating and interior access. Preserve semantic anchors across detail levels.
+Resolve width, endpoints, openings, base, support or grip from the same dimensions used for contact and interaction. Check a gate at both hinges and a span at both banks, including approaches, deck, piers and clearance. Preserve semantic anchors across detail levels.
 
 For household assets retain catalogue IDs, editable presets, plan and walk views, save/load and GLB dimensions. Linens follow the chosen bed or table. Verify clearances, support, attachment, floor contact and fit at actual transformed bounds.
 
