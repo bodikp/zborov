@@ -27,8 +27,8 @@ const fits=Object.fromEntries(plots.map(l=>{
   const {template,eave,paint}=houses[l.no];
   return [l.id,{template,eave,paint,surveyed:houses[l.no],source:'Regional inference · MP-167 plan'}];
 }));
-const civic={'188074579':basilica,'42146740':hall,'113553360':b=>arcade(b,level(110)),
-  '113552842':terraceHouse,'113553265':powderTower,'1234309544':b=>stairEnclosure(b,survey.lots.find(l=>l.id==='1234309544').ring)};
+const civic={'188074579':b=>basilica(b,level(-108)),'42146740':b=>hall(b,level(-26.5)),'113553360':b=>arcade(b,level(110)),
+  '113552842':b=>terraceHouse(b,level(223)+.095),'113553265':b=>powderTower(b,level(186)+.095),'1234309544':b=>stairEnclosure(b,level(202)+.095,survey.lots.find(l=>l.id==='1234309544').ring)};
 
 function terrain(town){
   const axis=(n,start)=>Array.from({length:n+1},(_,i)=>start+i*2+min(0,i-14)*68+max(0,i-n+14)*68);
@@ -38,7 +38,7 @@ function terrain(town){
   for(let i=0;i<position.count;i++){
     const x=xs[i%xs.length],z=zs[Math.floor(i/xs.length)],h=grade(x,z);
     position.setXYZ(i,x,h,z);
-    c.set(h>20?0x617342:0x869452).multiplyScalar(.9+.07*sin(.18*x+.03*z)+.043*cos(.093*z));
+    c.set(h>20?0x3e5749:0x869452).multiplyScalar(.9+.07*sin(.18*x+.03*z)+.043*cos(.093*z));
     colors.push(...c.toArray());
   }
   mesh.setAttribute('color',new T.Float32BufferAttribute(colors,3));mesh.computeVertexNormals();
@@ -66,6 +66,7 @@ function rowSpec(row){
 // MP-167 sheet 3-8, centre of the planted bed and outer edges of the
 // three refuges. Approach widths and kerb rises are approximate.
 function junction(batch,t,strip){
+  const paved=[segment([9.26,308.72],[9.26,308.72],14)];
   batch.part('276195322');
   const island=t.at(9.26,0,308.72),slate=0x5a6160;
   // Annuli share vertices so the apron follows the approach grade.
@@ -115,7 +116,10 @@ function junction(batch,t,strip){
         t.quad(m,c,cell(i,j),cell(i+1,j),cell(i+1,j+1),cell(i,j+1));
     };
     // Keep the whole road below the painted crossing.
-    span(add(tip,axis,-4.5),base,8.5,3.5,.073,'asphalt',0x646263);
+    const lip=add(tip,axis,-4.5);
+    span(lip,base,8.5,3.5,.073,'asphalt',0x646263);
+    // Ground cover needs the flared apron as well as the OSM centreline.
+    for(let j=0;j<5;j++)paved.push(segment(mix(lip,base,j/5),mix(lip,base,(j+1)/5),8.5-j,id));
     span(tip,base,1.83,.19,.087,'stripe',0xe2dbce);
     span(add(tip,axis,.45),add(base,axis,-.9),1.53,.09,.105,'verge',0x858859);
     strip([start,end],3.17,.12,'paving',0xb39b85);
@@ -125,6 +129,7 @@ function junction(batch,t,strip){
       strip([add(p,normal,-1.49),add(p,normal,1.49)],.41,.134,'stripe',0xdedbd1);
     }
   }
+  return paved;
 }
 
 function streets(batch){
@@ -192,13 +197,13 @@ function streets(batch){
     strip(row,7.8,.084,'paving',0xc5bba8);
   }
   strip(route.slice(38,44),8.1,.087,'court',0xb1a18a);
-  strip([[29.5,98],[27.4,186]],11.7,.082,'court',0xb6aa92);
+  strip([[29.5,98],[27.4,186]],14.6,.082,'court',0xb6aa92);
   flat.box('court',0xb1a798,24,.04,198,32,.106,30);
   strip([[23,199],[19.8,214],[17,244],[6,245]],5.5,.101,'court',0xbab09f,flat);
   strip(route.slice(12,18),2.4,.094,'paving',0xbeb19e,flat);
   strip(route.slice(19,32),1.98,.094,'paving',0xb9af9e);
   strip(route.slice(31,39),3.3,.092,'asphalt',0x85807b);
-  junction(batch,t,strip);
+  const apron=junction(batch,t,strip);
   batch.part('543108449');bridge(batch,level(245));
   for(const {id,points} of survey.walls){
     batch.part(id);
@@ -232,7 +237,7 @@ function streets(batch){
   }
   batch.part('utilities');
   utilityLine(batch,[[22.5,348],[19,392],[16,436],[13,480]],ground,8.45);
-  return {lanes,walks};
+  return {lanes,walks,apron};
 }
 
 function gardens(batch,detail,lanes,walks,entries){
@@ -272,7 +277,7 @@ export function compose({textured=true}={}){
   const finish=(b,g)=>b.finish(g,library,{label:'Bardejov'});
   const detail=architecturalDetail(group,construction,finish);
   terrain(town);
-  const {lanes,walks}=streets(batch);
+  const {lanes,walks,apron}=streets(batch);
   for(const [id,build] of Object.entries(civic)){
     batch.part(id);build(batch);
   }
@@ -298,10 +303,11 @@ export function compose({textured=true}={}){
   }
   for(const [x,z,h] of survey.trees){
     if(x>4&&x<92&&z>-110&&z<102)continue;
-    if(x>-2&&x<24&&z>360&&z<447)continue;
+    if(x>-2&&x<24&&(z>360&&z<447||z>330&&z<347))continue;
     tree(x,z,h);
   }
-  for(const [x,z,h] of [[2.6,291,11.4],[-7.6,285.5,12],[-15,276,10]])tree(x,z,h,'lime');
+  for(const [x,z,h] of [[2.6,291,11.4],[-7.6,285.5,12],[-15,276,10],
+    [3.9,335.6,10.3],[20.6,335.2,10.6],[4.3,343,9.6],[20,344,10.1]])tree(x,z,h,'lime');
   for(const [x,z] of avenue){
     tree(x,z,5.2);
     batch.part('pit/'+x);
@@ -316,7 +322,7 @@ export function compose({textured=true}={}){
   for(const [x,z,h] of [[18.5,369,11],[18,388,10.5],[16,407,10],[15,418,8],[15,428,12],
     [2.65,398,9.7],[2.2,403,11],[.78,427,10.5],[-.75,444,11]])tree(x,z,h,'lime');
   detail.seal();finish(batch,group);
-  const cover=settlementCover({height:grade,trees,roads:[...lanes,...walks,...fronts.paths],lots:survey.lots});
+  const cover=settlementCover({height:grade,trees,roads:[...lanes,...apron,...walks,...fronts.paths],lots:survey.lots});
   const groundCover={parent:group,sample(x,z){
     if(x>3&&x<97&&z>-118&&z<112||x>8&&x<40&&z>=112&&z<213||nearest(x,z).d<2.2)return {height:grade(x,z)};
     return cover(x,z);

@@ -17,4 +17,13 @@ Of 1,667 records, 27 potential image records carry 2026 dates. Metadata dates ar
 
 The strongest 2026 evidence is the [bridge](https://commons.wikimedia.org/?curid=198089260) in August and [Rhodyho 1](https://commons.wikimedia.org/?curid=205186175) in October. The latter cannot prove summer use. [Kpt. Nálepku](https://commons.wikimedia.org/wiki/Category:Kpt._Nálepku_(Bardejov)) yielded two views across the junction in June 2018. They do not show all the selected homes. [Jiráskova](https://commons.wikimedia.org/wiki/Category:Jiráskova_(Bardejov)) includes institutions and a tower approach. [Rhodyho](https://commons.wikimedia.org/wiki/Category:Rhodyho) shows several elevations and the arcade.
 
-The first missing survey is a continuous, dated walk along both sides of the 13 homes, then Puškinova and its northern offset. Capture the west landing and island on the return. Seek unoccluded opposite corners, both long sides of the hall and an independent side elevation of the basilica. No photographic comparison camera is fitted. None of the inspected images is claimed as a blind check.
+The first missing survey is a continuous, dated walk along both sides of the 13 homes, then Puškinova and its northern offset. Capture the west landing and island on the return. Seek unoccluded opposite corners, both long sides of the hall and an independent side elevation of the basilica. Five [world cameras](../../../worlds/sk/bardejov/2026/cameras.json) cover the arcade, bridge, tower, glass stair and roundabout. See the [measured fits and open discrepancies](../../../worlds/sk/bardejov/2026/review.md). None of the inspected images is claimed as a blind check.
+
+## Reserved civic references
+
+Keep these two Commons sequences separate from construction, calibration and material selection until a candidate revision is frozen. Only metadata in [candidates.csv](candidates.csv) was consulted when choosing them.
+
+- Juraj76, 20 August 2020. [Town hall](https://commons.wikimedia.org/?curid=95264442) and [basilica](https://commons.wikimedia.org/?curid=95264445) from the eastern square. Treat them as one outing. Check relative roof heights, the tower against the nave and the stair or bay if visible.
+- Ingo Mehling, 6 June 2019. [St Giles](https://commons.wikimedia.org/?curid=81161703) and [façade detail](https://commons.wikimedia.org/?curid=81161704). Check the angle and framing before deciding whether the first gives a second useful view. The detail alone cannot establish the silhouette.
+
+Before scoring, verify dates and sightlines and exclude duplicates, derivatives and changes since capture. These are candidates for durable geometry only. They cannot establish 2026 shopfronts, paving, vegetation or access. Record any use during development and replace that sequence for independent review.

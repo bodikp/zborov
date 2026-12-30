@@ -30,14 +30,14 @@ function needle(b,x,z,y,r,h){
   t.box('metal',0x59442d,0,1.34,0,.09,1.85,.09);
   t.box('metal',0x59442d,0,1.66,0,.96,.09,.09);
 }
-export function basilica(b){
-  const t=frame(b).at(24,-.65,-119,.107);
+export function basilica(b,base){
+  const t=frame(b).at(24,base,-119,.107);
   t.box('limewash',0xeedcb0,0,8,0,40,17,20);
   gable(t,40,20,16.5,10,pale);
   t.box('limewash',pale,23,7.3,0,12,15.4,12);
   hip(t,'clay',brick,23,0,13,12.6,15,7,7);
   const [x,,z]=t.point(29,0,0);
-  turn(b,x,z,[[-1,6.35,pale],[14.4,6.35,pale,'limewash'],[21,.04,brick,'clay']],8);
+  turn(b,x,z,[[base-.6,6.35,pale],[base+15.05,6.35,pale,'limewash'],[base+21.65,.04,brick,'clay']],8);
   for(const s of sides){
     const a=t.at(0,0,s*10,s===1?0:Math.PI);
     for(let j=-2;j<=2;j++){
@@ -64,15 +64,15 @@ export function basilica(b){
     for(const s of sides)f.box('ashlar',sand,s*4.54,19,.075,.54,40,.3);
   }
   for(const a of sides)for(const c of sides){
-    const [u,,v]=tower.point(a*4.5,0,c*4.5);needle(b,u,v,39,1.32,7.5);
+    const [u,,v]=tower.point(a*4.5,0,c*4.5);needle(b,u,v,base+39.65,1.32,7.5);
   }
-  const [u,,v]=tower.point(0,0,0);needle(b,u,v,top-1,7.1,28);
-  const [i,,k]=t.point(11,0,0);needle(b,i,k,24,1.65,8);
+  const [u,,v]=tower.point(0,0,0);needle(b,u,v,base+top-.35,7.1,28);
+  const [i,,k]=t.point(11,0,0);needle(b,i,k,base+24.65,1.65,8);
 }
 
-export function hall(b){
-  const t=frame(b).at(51.6,-.16,-26.5,-Math.PI/2+.079);
-  t.box('limewash',0xf1d9ad,0,4.05,0,28.3,8.65,13.7);
+export function hall(b,base){
+  const t=frame(b).at(51.6,base,-26.5,-Math.PI/2+.079);
+  t.box('limewash',0xf1d9ad,0,3.8,0,28.3,9.15,13.7);
   gable(t,28.3,13.7,8.38,10.5,pale);
   for(const y of [.34,4.1,8.19])t.box('ashlar',sand,0,y,0,28.7,.32,14.16);
   for(const s of sides){
@@ -216,8 +216,8 @@ export function exitRoof(batch,a){
 
 // Prašná bašta, way 113553265. The eaves sit above three blind
 // storeys. BJ-FM-511840 constrains the small covered stair and finial.
-export function powderTower(batch){
-  const t=frame(batch).at(7.18,.97,186.2,-.194);
+export function powderTower(batch,base){
+  const t=frame(batch).at(7.18,base,186.2,-.194);
   const render=0xe8c998;
   const h=15.53,rise=10.8;
   t.box('limewash',render,0,h/2-.18,0,7.72,h+.32,8.2);
@@ -243,9 +243,9 @@ export function powderTower(batch){
 
 // Glazed head of the stairs, way 1234309544. The north edge faces
 // the four backless seats. The curved rim follows the surveyed return.
-export function stairEnclosure(batch,ring){
+export function stairEnclosure(batch,base,ring){
   const steel=0x50585b,glass=0x91b7b3;
-  const t=frame(batch),base=.97,top=4.72;
+  const t=frame(batch),top=base+3.75;
   const at=([x,z],y)=>[x,y,z];
   for(const [i,a] of ring.entries()){
     const b=ring[(i+1)%ring.length],n=i===ring.length-1?3:i===0?4:1;
@@ -273,8 +273,8 @@ export function stairEnclosure(batch,ring){
 
 // Low end wall and chamfered gable behind the glazed stair in BJ-FM-511842.
 // West of the high path, the lighter north end faces the terrace café.
-export function terraceHouse(batch){
-  const t=frame(batch).at(12.27,.97,223.08,-.085),paint=0xead49e;
+export function terraceHouse(batch,base){
+  const t=frame(batch).at(12.27,base,223.08,-.085),paint=0xead49e;
   const w=9.58,d=15.2,h=5.74;
   t.box('render',paint,0,h/2-.32,0,w,h+.64,d);
   t.box('courses',0x99806a,0,.41,0,w+.13,.86,d+.13);

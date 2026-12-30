@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Raycaster,Vector3} from 'three';
@@ -7,7 +8,7 @@ import {visitorPlan} from '../tools/visitor-plan.mjs';
 import {partAt} from '../assets/architecture/batch.js';
 import {distance} from '../assets/architecture/site-plan.js';
 import {compose} from '../assets/scenes/bardejov.js';
-import {route,streetGround,grade} from '../packages/world/bardejov.js';
+import {route,streetGround,grade,level} from '../packages/world/bardejov.js';
 import {pedestrian} from '../packages/renderer/street-ground.js';
 import survey from '../places/sk/localities/bardejov/survey.json' with {type:'json'};
 import {houses} from '../places/sk/localities/bardejov/houses.js';
@@ -21,6 +22,23 @@ test('Bardejov survey assigns every footprint once and keeps both house runs',()
   assert.deepEqual(custom.filter(r=>r.street==='Kpt. Nálepku').map(r=>r.no).sort(),Object.keys(houses).sort());
 });
 
+test('Bardejov follows the measured longitudinal and cross-street rises',()=>{
+  const samples=readFileSync(new URL('../places/sk/localities/bardejov/ground.csv',import.meta.url),'utf8')
+    .trim().split('\n').slice(1).filter(line=>line.startsWith('walk,'));
+  assert.equal(samples.length,route.length);
+  let total=0;
+  for(const line of samples){
+    const [,i,x,z,h]=line.split(',').map(Number);
+    assert.deepEqual(route[i],[x,z]);
+    // Compare the landing profile at the deck, not the ditch below.
+    const y=i>=10&&i<=13?level(z):grade(x,z);
+    const error=Math.abs(y+287.75-h);
+    assert.ok(error<.9,'route station '+i);
+    total+=error;
+  }
+  assert.ok(total/samples.length<.3);
+});
+
 test('Bardejov connects both sides of the square, bridge and residential loop in both directions',()=>{
   const {routes,scenes}=resolveWorld('sk.bardejov@2026');
   assert.equal(scenes[0].id,routes[0].scene);
@@ -32,20 +50,23 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     assert.equal(ground(51,-26),null);
     assert.equal(ground(-100,0),null);
     assert.ok(ground(-12,245.6)-grade(-12,245.6)>5);
+    for(const [x,z] of route.slice(13,18)){
+      assert.ok(Math.abs(ground(x,z)-grade(x,z))<.2,'unsupported western path '+[x,z]);
+    }
     model.group.updateMatrixWorld();
     // No. 27 narrows behind the square. Its return has a roof to the
     // west and leaves the eastern part of the courtyard open.
     const above=(x,z)=>new Raycaster(new Vector3(x,20,z),new Vector3(0,-1,0),0,14)
       .intersectObject(model.group)[0]?.point.y;
-    assert.ok(above(46,123)>7,'gap at the party wall between 26 and 27');
-    assert.ok(above(37.5,133)>10,'missing rear wing of No. 27');
+    assert.ok(above(46,123)-level(108)>7,'gap at the party wall between 26 and 27');
+    assert.ok(above(37.5,133)-level(108)>10,'missing rear wing of No. 27');
     assert.equal(above(43,133),undefined,'filled courtyard of No. 27');
     // Check the visible surfaces as well as the pedestrian path. A
     // single sloping road quad once covered most of the west zebra.
     const surface=(x,z)=>new Raycaster(new Vector3(x,40,z),new Vector3(0,-1,0))
       .intersectObject(model.group)[0];
-    for(const [x,z,id,min,max] of [[7.18,186.2,'113553265',27,29],
-      [30,205,'1234309544',4.6,4.9],[12,223,'113552842',8,10]]){
+    for(const [x,z,id,min,max] of [[7.18,186.2,'113553265',26,28],
+      [30,205,'1234309544',3.6,3.9],[12,223,'113552842',7.5,9.5]]){
       const hit=surface(x,z);
       assert.equal(partAt(hit),id);
       assert.ok(hit.point.y>min&&hit.point.y<max,id);

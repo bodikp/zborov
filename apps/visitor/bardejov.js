@@ -14,7 +14,7 @@ export const visit={
     return model;
   },
   walker:start=>pedestrian(ground,start),
-  shadows:{grade},centre:[-38,5,180],haze:.0028,
+  shadows:{grade},centre:[-38,5,180],haze:.00135,
   overview:{eye:[-40,630,320],target:[-40,0,177],fov:67,near:10,far:2400,haze:0},
   back:['Places','Miesta'], routeMap:(canvas,stops)=>drawMap(canvas,stops,route)
 };

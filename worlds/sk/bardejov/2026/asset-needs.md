@@ -27,3 +27,7 @@ The [tower and enclosure](../../../../assets/architecture/bardejov.js) use the e
 ## Shared assembly
 
 All 13 surveyed Nálepku houses pass their measured outlines through [buildProperties](../../../../assets/architecture/property.js). The terrace reuses [café seats and canopies](../../../../assets/architecture/cafe.js) and the [slatted bench](../../../../assets/architecture/slatted-bench.js) with the backrest disabled. The junction uses the shared planted bed and shrubs. The mapped road layout, stair enclosure and tower still require local geometry.
+
+## Ground contact
+
+Use the [MP-182 profile and gate section](../../../../places/sk/localities/bardejov/ground.csv) to check the sloping square, the bridge abutments and the rising street west of Nálepku. The eastern bank, retaining faces, individual thresholds and distant hills remain approximations. Verify the wall returns from the ditch, the western path at the bend and the first street trees south of the refuge against dated street imagery. The 2025 orthophoto establishes the crowns beside the southern arm but leaves the species and trunk positions uncertain.

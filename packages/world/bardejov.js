@@ -4,16 +4,35 @@ import {buildStreetGround} from '../renderer/street-ground.js';
 export const route=scene.views[0].path;
 const clamp=t=>Math.max(0,Math.min(1,t));
 const ease=t=>clamp(t)**2*(3-2*clamp(t));
-// Relative heights only. Keep the walking deck separate from the moat floor.
-export const level=z=>.005*Math.min(175,z)+.042*Math.max(0,z-295);
+// Smoothed MP-182 route profile, metres above 287.75 m Bpv.
+// Keep the terrace and bridge landings level. The enclosed stair and
+// bridge are structures, so bare-ground samples cannot set their floors.
+export function level(z){
+  if(z<=108.5)return -1.48+.037*(Math.max(z,-155)-108.5);
+  if(z<180)return -1.48+1.355*(z-108.5)/71.5;
+  if(z<213)return -.125;
+  if(z<241)return -.125+(z-213)/28;
+  return .875+.04*Math.max(0,Math.min(z,560)-318);
+}
+// The return climbs west across the contours from Nálepku to Puškinova.
+// Blend it out at the western landing and near the square.
+function streetLevel(x,z){
+  const west=Math.max(0,Math.min(-x-6,160));
+  const slope=.059*ease((z-260)/220)-.016*ease((240-z)/85);
+  return level(z)+west*slope-1.14*ease(west/56)*ease((190-z)/55);
+}
 export function grade(x,z){
   // The former amphitheatre opens out south of the bridge, inside
   // the curved wall. Preserve high ground at the eastern landing.
   const floorEdge=7+10*ease((z-248)/12);
-  const pit=ease((x+32)/6)*ease((floorEdge-x)/6)*ease((z-210)/18)*ease((278-z)/12);
+  // MP-182 sections at 245, 260, 270 and 280 m. The bank bends
+  // around the former seating, supporting the path beyond the bridge.
+  const westBank=-30.5+.039*Math.min(32,Math.max(0,z-250))**2;
+  const pit=ease((x-westBank)/3.5)*ease((floorEdge-x)/6)*ease((z-210)/18)*ease((285-z)/4);
+  const depth=5.2+.25*ease((z-245)/20);
   const east=ease((x-22)/7)*ease((75-x)/23)*ease((z-204)/15)*ease((274-z)/14);
   const edge=ease((Math.hypot(x+35,z-180)-390)/400);
-  return level(Math.min(z,560))-5.9*(pit+east)+edge*(77+31*Math.sin(x*.012)+27*Math.cos(z*.021));
+  return streetLevel(x,z)-depth*pit-5.9*east+edge*(77+31*Math.sin(x*.012)+27*Math.cos(z*.021));
 }
 
 const segments=route.slice(1).map((b,i)=>({a:route[i],b,r:i===11?1.94:i>=8&&i<=12?1.28:i>=21&&i<29?1.1:1.7}));
@@ -29,7 +48,7 @@ export function nearest(x,z){
 }
 
 export function streetGround(model){
-  const datum=(x,z)=>level(z);
+  const datum=streetLevel;
   const meshGround=buildStreetGround({parts:{street:model.group}},{
     width:3200,length:6400,u:x=>(x+215)*10,v:(x,z)=>(z+115)*10,
     trees:model.trees.map(t=>[t.x,t.z]),base:datum,grade:datum
