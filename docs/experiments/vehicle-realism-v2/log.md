@@ -315,3 +315,7 @@ AS splits tread from the liners and filter. The 83 moving batches retain UVs thr
 ## E08 · Recover a surface from depth and normals
 
 Request individual full-frame depth and camera-space normal maps of the same 900 × 602 public front photo. Compare geometric normals from the AP raster against the generated directions. Back-project and triangulate the visible surface three ways, then render in Blender from an elevated side view. [Measurements, limitations and reproduction](results.md#e08--depth-and-normal-integration). Keep the recovered surfaces diagnostic only.
+
+## E09 · Four additional vehicles
+
+Compared single-view and paired fits on Fabia II, Kodiaq Scout, Sprinter and T5 Multivan. Front-only corrections harmed three rear views. Rebuilt fascia and tyre sections, then corrected bumper returns where the excess mask identified paint below the traced outline. Independent visual review found the low windshield bases and short lamp housings. Added local glass and lamp checks, adjusted the sections, then applied separate materials and tested the standard scene rig. Keep these vehicles opt-in pending better roof, tailgate and lamp geometry. [Trial details](comparisons/E09/README.md).

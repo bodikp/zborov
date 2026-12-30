@@ -1,0 +1,58 @@
+{
+  "fabia": {
+    "press-roll": {
+      "safety glass": 56.59,
+      "lamp cover": 29.67
+    },
+    "press-wrap": {
+      "safety glass": 65.88,
+      "lamp cover": 33.81
+    },
+    "press-focus": {
+      "safety glass": 65.92,
+      "lamp cover": 61.64
+    }
+  },
+  "kodiaq": {
+    "press-roll": {
+      "safety glass": 68.91,
+      "lamp cover": 19.74
+    },
+    "press-wrap": {
+      "safety glass": 75.63,
+      "lamp cover": 2.75
+    },
+    "press-focus": {
+      "safety glass": 75.75,
+      "lamp cover": 52.87
+    }
+  },
+  "sprinter": {
+    "press-roll": {
+      "safety glass": 63.73,
+      "lamp cover": 2.96
+    },
+    "press-wrap": {
+      "safety glass": 77.3,
+      "lamp cover": 48.12
+    },
+    "press-focus": {
+      "safety glass": 77.35,
+      "lamp cover": 64.47
+    }
+  },
+  "t5": {
+    "press-roll": {
+      "safety glass": 66.67,
+      "lamp cover": 0.6
+    },
+    "press-wrap": {
+      "safety glass": 76.88,
+      "lamp cover": 31.11
+    },
+    "press-focus": {
+      "safety glass": 76.95,
+      "lamp cover": 60.13
+    }
+  }
+}

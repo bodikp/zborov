@@ -141,3 +141,7 @@ node "$t/motion.mjs" /tmp/golf-ap/surfaced.glb
 python "$t/recover.py" /tmp/golf-ap/cameras.json /tmp/golf-ap "$d" /tmp/golf-recovery
 blender -b --python-exit-code 1 -P "$t/recover_view.py" -- /tmp/golf-recovery
 ```
+
+## E09 · Four additional vehicles
+
+[Shape trials, local scores, colour errors and orbit renders](comparisons/E09/README.md)

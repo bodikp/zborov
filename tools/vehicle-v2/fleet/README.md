@@ -1,0 +1,56 @@
+# Four vehicle geometry trials · E09
+
+Use the opt-in factory in a scene with the existing course and rig. The factory uses the frozen offsets and has no file, Python, Blender or network dependency at runtime.
+
+```js
+import {fleetStudy} from './tools/vehicle-v2/fleet/model.js';
+import {rigBody} from './assets/vehicles/rig.js';
+import {course} from './assets/vehicles/course.js';
+
+const key='t5'; // fabia, kodiaq, sprinter or t5
+const {root,drive,kit}=rigBody(key,course(),fleetStudy(key));
+scene.add(root);
+kit.finish(0,0,{paint:'#204c43'});
+drive(12);
+```
+
+Call drive with elapsed seconds on each frame. Pass {textured:false} as the second argument to fleetStudy to skip the added maps and finish overrides. This leaves the base workshop materials including its stock road film. Use the shared renderer's --clay override to ignore every material, including transparent glass. The rig uses existing simplified opening axes, including a top-hinged rear on the Sprinter. Tests cover transforms and action availability, not exact hinge kinematics or collision clearance.
+
+## Repeat
+
+Use Node with the repo's Three and @napi-rs/canvas packages, Python with NumPy, SciPy and Pillow, and Blender 4.3 for optional Cycles renders. From the repo root
+
+```sh
+t=tools/vehicle-v2/fleet
+node "$t/check.mjs"
+bash "$t/run.sh" /tmp/four-cars
+```
+
+A second argument to run.sh enables clay, colour and two orbit renders per final vehicle. Supply the path to Poly Haven's [Urban Street 01](https://polyhaven.com/a/urban_street_01) HDRI and optionally set OIDN to the oidnDenoise executable. The score files contain silhouette IoU in percent and symmetric boundary error p95 in source pixels. The GLBs are parked exports. Use the JS factory for runtime articulation.
+
+Each observation records width, height, near side sign, front and rear hub triples [x,y,vertical radius], then alternating silhouette x and y. View 1 is front oblique and 2 rear oblique. View 3 is a separate Kodiaq for validation only. The optimizer fits a perspective pose against hub positions, radii and 40 projected support directions of a sampled base mesh. It freezes that pose before fitting. This introduces some baseline bias and cannot resolve unknown lens distortion. The geometry fit back-projects contour pixels from reciprocal depth, projects the 40 symmetric displacement controls onto the reference distance gradient and solves regularized least squares with robust weights. Axles are excluded. The 82 mm bound limits each control component. Independent section edits are in geometry.js. See [measurements](../../../docs/experiments/vehicle-realism-v2/comparisons/E09/README.md).
+
+## Photo provenance
+
+Manual measurements refer to these public Wikimedia Commons files. The photos are excluded from the repo. Match the framing and sizes in observations.json without cropping. The first six IDs and the Vienna ID refer to [living streets sources](../../../evidence/collections/living-streets/sources.json).
+
+| Key | Front | Rear |
+| --- | --- | --- |
+| fabia | LS-PH-FABIA-1 | LS-PH-FABIA-2 |
+| kodiaq | LS-PH-KODIAQ-2 | LS-PH-KODIAQ-3 |
+| sprinter | LS-PH-SPRINTER-1 | LS-PH-SPRINTER-2 |
+| t5 | [2011 Multivan 7H MY11 01](https://commons.wikimedia.org/wiki/File:2011_Volkswagen_Multivan_(7H_MY11)_Comfortline_2.0_BiTDI_van_(2015-08-07)_01.jpg) | [02](https://commons.wikimedia.org/wiki/File:2011_Volkswagen_Multivan_(7H_MY11)_Comfortline_2.0_BiTDI_van_(2015-08-07)_02.jpg) |
+
+The Vienna Kodiaq is LS-PH-KODIAQ-1. The Fabia photos are two different cars. The Sprinter estimates inherit the repo's wheelbase and roof dimensions, which are unverified for this blue van. The two T5 photos show the same plate and trim. No image-generated depth was used as metric evidence.
+
+For colour diagnostics, place the eight reference JPEGs in the trial root as fabia1.jpg through t52.jpg using the key and view number. Export and render press-roll and press-wrap with the same settings as press-focus, then run
+
+```sh
+for trial in press-roll press-wrap; do
+  node "$t/raster.mjs" /tmp/four-cars "$trial" --finish --export
+  bash "$t/render.sh" /tmp/four-cars "$HDRI" colour "$trial"
+done
+python "$t/colour.py" /tmp/four-cars press-roll press-wrap press-focus
+```
+
+Small score changes can occur with rounded coordinates, raster coverage, source resizing and render noise. The frozen offsets reproduce the selected model. The first press-roll clay renders predate a small front indicator and lamp material adjustment.
