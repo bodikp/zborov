@@ -33,7 +33,7 @@ for part in list(bpy.context.scene.objects):
         part["joint"] = pivot(part["joint"], cars["fabia"])
     if name == "Front jamb":
         for v in part.data.vertices:
-            v.co.x += 0.095
+            v.co.x += 0.068
     if name in ["Fixed centre pillar", "Pillar return"]:
         for v in part.data.vertices:
             v.co.y *= 0.861
@@ -66,6 +66,12 @@ for part in list(bpy.context.scene.objects):
         p = part.data.polygons[len(part.data.polygons) // 2]
         if p.center.dot(p.normal) < 0:
             part.data.flip_normals()
+from structure import bracket
+from mathutils.bvhtree import BVHTree
+
+master_tree = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get())
+for key in [panels.hatch, panels.bonnet]:
+    bracket(cars["fabia"], master_tree, pivot(key, cars["fabia"]))
 trim.box("Plate backing", "seals", (1.977, 0, 0.488 + delta[1]), (0.035, 0.526, 0.116), 0.008)
 for part in bpy.context.scene.objects:
     part.select_set(not part.hide_render)

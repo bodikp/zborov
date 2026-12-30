@@ -16,3 +16,18 @@ The generator runs offline. For side-by-side comparisons, place the optional 920
 6. check.mjs exercises the batch loader, joints, lamps and course. clearance.mjs sweeps the wheel envelopes. motion.py separately reports triangle intersections of each moving group against the rest of the parked vehicle at five fractions of travel. Wipers deform on the screen and only receive a rig test. The discrete report does not certify continuous or simultaneous motion.
 
 A successful run means that the experiment executed. Read the scores, collision reports, and images before selecting any model.
+
+For a separate Cycles check using the standard vehicle renderer, run the following with the lighting and denoiser from V4. This uses only the fitted front cameras.
+
+```sh
+bash tools/vehicle-v5/clay.sh /tmp/vehicle-v5 /path/to/urban_street_01.hdr /path/to/oidnDenoise
+```
+
+The scorecard records exterior extents with mirrors, handles, repeaters, brackets and the flexible antenna excluded. It uses the nominal dimensions in specs.py. This tests consistency with the project targets, subject to the uncertainties in the evidence log. Motion contacts count triangle pairs, not unique collisions. The combined access sheet uses the existing scene equipment code with all four groups opened to 82%.
+
+Two optional ablations run after the build. The first fits a lamp in two registered photographs and tests a third. The second propagates the Scout correction over the front assembly with Gaussian radial basis functions, transforms normals with the inverse transpose and measures local stretch. Neither modifies the GLB.
+
+```sh
+python tools/vehicle-v5/parallax.py /tmp/vehicle-v5
+python tools/vehicle-v5/field.py /tmp/vehicle-v5
+```

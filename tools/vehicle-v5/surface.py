@@ -9,7 +9,7 @@ from body import mesh
 def master(c):
     suv = c.key == "kodiaq"
     sedan = c.key == "octavia"
-    F, W, H = c.F, c.w - 0.008, c.H - (0.035 if suv else 0)
+    F, W, H = c.F, c.w - (0.010 if suv else 0.008), c.H - (0.035 if suv else 0)
     (a, ay, az), (b, by, bz) = c.front
     (d, dy, dz), (e, ey, ez) = c.back
     f = c.lip
@@ -169,6 +169,22 @@ def master(c):
         (1, -0.031, 0.012, -0.032),
     ]
 
+    if suv:
+        # Narrow shoulder crease and the two breaks in the lower inset.
+        rings.extend(
+            [
+                (0.066, 0.007, 0.012, 0.003),
+                (0.098, 0.005, 0.013, 0.006),
+                (0.136, -0.005, 0.014, -0.011),
+                (0.692, 0.022, 0.073, -0.016),
+                (0.728, 0.019, 0.071, -0.014),
+                (0.814, 0.009, 0.062, -0.049),
+                (0.84, 0.004, 0.059, -0.047),
+                (0.874, 0.001, 0.051, -0.029),
+            ]
+        )
+        rings.sort()
+
     def lower(i, j, k):
         x, y, z = vs[top[i][j]]
         t, front, tail, side = rings[k]
@@ -178,6 +194,13 @@ def master(c):
         a = max(0, min(1, 1 + (x - start) / 0.48))
         b = max(0, min(1, 1 + (end - x) / 0.48))
         low = c.lower + 0.028 * a + 0.11 * b
+        if suv and 0.68 < t < 0.88:
+            t -= (
+                0.019
+                * min(1, max(0, 1 - x))
+                * max(0, 1 - abs(2.4 * t - 1.88) * 4)
+                * max(0, 1 - abs(x) * 0.77)
+            )
         # Tail and nose follow their own bumper radii across the corner.
         blend = 1 - 0.95 * v**6
         return add(x + (front * a - tail * b) * blend, y + side * v, z * (1 - t) + low * t)

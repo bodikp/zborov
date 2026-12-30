@@ -69,16 +69,16 @@ data = {
         (
             516,
             1,
-            [(246, 198, 162, 235), (413, 169, 141, 197)],
+            [(248, 198, 162, 235), (414, 169, 141, 197)],
             [(299, 36), (169, 30), (272, 91), (121, 77)],
-            [(341, 109), (401, 102), (151, 121), (220, 115), (141, 139), (207, 130), (71, 162)],
+            [(347, 109), (402, 102), (151, 120), (222, 114), (141, 139), (207, 130), (71, 162)],
         ),
         (
-            519,
+            520,
             -1,
             [(420, 166, 137, 192), (261, 200, 164, 235)],
             [(185, 38), (74, 34), (169, 81), (36, 78)],
-            [(356, 109), (289, 109), (130, 106), (222, 99), (157, 118), (214, 125), (81, 118)],
+            [(356, 109), (289, 109), (130, 106), (222, 99), (162, 121), (212, 125), (83, 118)],
         ),
     ],
 }
@@ -160,6 +160,46 @@ def pair(c, rows):
             G = np.array(
                 [(x, k * y, z) for x, y, z in (c.front if s > 0 else c.back) for k in [1, -1]]
             )
+            if c.key == "kodiaq":
+                # Cropped EOS 200D frames, native 6000 px width on 22.3 mm sensor.
+                focal = (41, 36)[i] * 6000 * 920 / (22.3 * (4970, 4889)[i])
+                out.append(np.array([(h * 0.5 / np.tan(np.radians(p[5] / 2)) - focal) / 62]))
+                plate = np.array(
+                    [(97, 302), (197, 315), (96, 332), (197, 346)]
+                    if i == 0
+                    else [(109, 218), (220, 224), (106, 246), (216, 253)]
+                )
+                center = model(t, i)[2]
+                out.append(
+                    (
+                        (
+                            project(
+                                P,
+                                center
+                                + np.array(
+                                    [(0, y, z) for z in [0.055, -0.055] for y in [-0.26, 0.26]]
+                                ),
+                            )
+                            - plate
+                        )
+                        / 5
+                    ).ravel()
+                )
+                # Lamp-free body anchors at the wheel arches, sill, and roof.
+                body = np.array(
+                    [
+                        (c.A, c.w - 0.014, 2 * c.R + 0.068),
+                        (c.D, c.w - 0.014, 2 * c.R + 0.068),
+                        (c.A - 0.43, c.w - 0.037, c.lower),
+                        (c.D + 0.43, c.w - 0.037, c.lower),
+                    ]
+                )
+                target = np.array(
+                    [(499, 258), (832, 227), (573, 373), (778, 317)]
+                    if i == 0
+                    else [(841, 221), (525, 261), (790, 328), (595, 361)]
+                )
+                out.append(((project(P, body) - target) / 10).ravel())
             out.extend(
                 [
                     (p - ps[i]) / [2, 0.5, 2, 9, 6, 9, 0.04, 1.8],
@@ -310,17 +350,90 @@ def main(folder):
                 views.append(
                     dict(h=850, s=s, P=P.tolist(), marks=(np.array(marks) * 2).tolist(), fit=False)
                 )
+
+            # A new, lower independent view. Never include it in the pair solve.
+            extra = (
+                639,
+                1,
+                [(210, 218, 185, 252), (405, 203, 176, 229)],
+                [(269, 77), (176, 77), (239, 123), (116, 121)],
+                [(322, 143), (385, 139), (120, 148), (185, 141), (109, 166), (167, 156), (52, 190)],
+            )
+            pose, P = solve(c, extra)
+            views.append(
+                dict(
+                    h=639,
+                    s=1,
+                    P=P.tolist(),
+                    pose=pose.tolist(),
+                    marks=(np.array(extra[-1]) * 2).tolist(),
+                    fit=False,
+                )
+            )
         (folder / (name + ".json")).write_text(json.dumps(views, indent=1))
     fabia(folder)
-    (folder / "fabia.json").write_text(
-        json.dumps(
-            [
-                dict(h=h, s=(-1) ** i, P=P.tolist(), pose=poses[i], marks=obs.tolist(), fit=i < 2)
-                for i, (h, P, obs) in enumerate(zip(H, cams, observations))
-            ],
-            indent=1,
-        )
+    views = [
+        dict(h=h, s=(-1) ** i, P=P.tolist(), pose=poses[i], marks=obs.tolist(), fit=i < 2)
+        for i, (h, P, obs) in enumerate(zip(H, cams, observations))
+    ]
+    # Grey 2009 pair. Registration is frozen in V3 using wheels and glazing.
+    grey = json.loads(
+        (Path(__file__).resolve().parent.parent / "vehicle-v3" / "validation.json").read_text()
     )
+    checks = [
+        [
+            (383, 116),
+            (426, 94),
+            (329, 190),
+            (395, 158),
+            (421, 138),
+            (317, 151),
+            (348, 94),
+            (159, 181),
+            (245, 163),
+            (143, 209),
+            (221, 198),
+            (136, 179),
+            (119, 211),
+            (37, 194),
+            (41, 159),
+            (106, 221),
+            (104, 242),
+            (37, 206),
+            (37, 225),
+        ],
+        [
+            (382, 129),
+            (326, 137),
+            (411, 159),
+            (376, 172),
+            (334, 195),
+            (422, 127),
+            (413, 93),
+            (250, 125),
+            (282, 130),
+            (210, 195),
+            (259, 185),
+            (160, 161),
+            (158, 184),
+            (79, 151),
+            (78, 173),
+        ],
+    ]
+    for i, pts in enumerate(checks):
+        v = grey["test" + str(i + 1)]
+        h = v["height"]
+        views.append(
+            dict(
+                h=h,
+                s=(-1) ** i,
+                P=camera(v["pose"], h, i).tolist(),
+                pose=v["pose"],
+                marks=(np.array(pts) * 2).tolist(),
+                fit=False,
+            )
+        )
+    (folder / "fabia.json").write_text(json.dumps(views, indent=1))
 
 
 if __name__ == "__main__":

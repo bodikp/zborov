@@ -7,7 +7,7 @@ from specs import cars
 from fit import project, camera
 
 
-def load(path):
+def load(path, opened=False):
     b = path.read_bytes()
     off = 20 + int.from_bytes(b[12:16], "little")
     data = json.loads(b[20:off])
@@ -31,11 +31,18 @@ def load(path):
     for node in data["nodes"]:
         if "mesh" not in node:
             continue
-        assert not {"translation", "matrix", "rotation", "scale"}.intersection(node)
+        assert not {"translation", "rotation", "scale"}.intersection(node)
+        assert opened or "matrix" not in node
         for p in data["meshes"][node["mesh"]]["primitives"]:
             X, N = [
                 get(p["attributes"][i])[:, [0, 2, 1]] * [1, -1, 1] for i in ["POSITION", "NORMAL"]
             ]
+            if "matrix" in node:
+                m = np.array(node["matrix"]).reshape(4, 4).T
+                B = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]])
+                R = B @ m[:3, :3] @ B.T
+                X = X @ R.T + B @ m[:3, 3]
+                N = N @ R.T
             if not any(
                 s in node["name"].lower()
                 for s in ("mirror", "aerial", "repeater", "handle", "bracket")
@@ -54,7 +61,10 @@ def load(path):
             fs.append(get(p["indices"]).astype("i") + k)
             vs.append(np.c_[X, N, np.full(len(X), code)])
             k += len(X)
-    print(path.stem, "body envelope", np.ptp(bounds, axis=0).round(4))
+    if not opened:
+        size = np.ptp(bounds, axis=0)
+        print(path.stem, "body envelope", size.round(4))
+        path.with_suffix(".dimensions.json").write_text(json.dumps(size.tolist()))
     return np.vstack(vs), np.ascontiguousarray(np.vstack(fs), "i")
 
 

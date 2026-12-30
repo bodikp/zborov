@@ -218,17 +218,17 @@ def faces(c, view, tree, hatch):
         )
         intake(
             "Grille",
-            0.397 if golf else 0.372,
-            0.498 if suv else 0.455,
+            0.397 if golf else 0.421 if suv else 0.372,
+            0.56 if suv else 0.455,
             h + 0.074,
-            c.lip - 0.009,
+            c.lip - (0.057 if suv else 0.009),
             3 if golf else 21,
             not golf,
         )
     z = (
         (c.back[1][2] - 0.091 if golf else h + 0.13)
         if back
-        else (c.lip - 0.054 if golf else c.lip + 0.004)
+        else (c.lip - 0.054 if golf else c.lip - 0.024 if suv else c.lip + 0.004)
     )
     if back and not golf:
         z = min(z, c.back[1][2] - 0.04)
@@ -247,8 +247,8 @@ def faces(c, view, tree, hatch):
 
             def aux(u, v, h):
                 w = 0.134 if suv else 0.111
-                y = s * ((0.638 if suv else 0.569) + w * (2 * u - 1) * (0.86 + 0.14 * sin(pi * v)))
-                z = (0.77 if suv else 0.351) + (0.072 if suv else 0.084) * (v - 0.5) + 0.032 * u
+                y = s * ((0.715 if suv else 0.569) + w * (2 * u - 1) * (0.86 + 0.14 * sin(pi * v)))
+                z = (0.711 if suv else 0.351) + (0.072 if suv else 0.084) * (v - 0.5) + 0.032 * u
                 return surface(y, z, h)
 
             patch("Auxiliary lamp surround", "seals", 32, 12, lambda u, v: aux(u, v, 0.009))

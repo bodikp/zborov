@@ -1,0 +1,170 @@
+{
+  "fabia": {
+    "size_mm": [
+      4003.1,
+      1648.1,
+      1496.1
+    ],
+    "target_mm": [
+      4000.0,
+      1642.0,
+      1498.0
+    ],
+    "percent_error": [
+      0.078,
+      0.371,
+      -0.128
+    ],
+    "clearance_mm": 22.37,
+    "contacts": {
+      "Front doors": 0,
+      "Rear doors": 0,
+      "Hatch": 0,
+      "Bonnet": 0
+    },
+    "train": [
+      5.34,
+      4.51
+    ],
+    "checks": [
+      8.6,
+      11.1,
+      12.41,
+      15.77
+    ],
+    "max_landmark": [
+      11.21,
+      11.05,
+      16.17,
+      26.21,
+      26.16,
+      28.92
+    ],
+    "dimensions_pass": true,
+    "motion_sample_pass": true,
+    "photo_pass": false
+  },
+  "golf": {
+    "size_mm": [
+      4214.4,
+      1784.8,
+      1479.5
+    ],
+    "target_mm": [
+      4199.0,
+      1779.0,
+      1479.0
+    ],
+    "percent_error": [
+      0.368,
+      0.328,
+      0.037
+    ],
+    "clearance_mm": 21.76,
+    "contacts": {
+      "Front doors": 0,
+      "Rear doors": 0,
+      "Hatch": 0,
+      "Bonnet": 0
+    },
+    "train": [
+      1.85,
+      1.69
+    ],
+    "checks": [
+      12.91
+    ],
+    "max_landmark": [
+      3.85,
+      4.45,
+      22.19
+    ],
+    "dimensions_pass": true,
+    "motion_sample_pass": true,
+    "photo_pass": false
+  },
+  "octavia": {
+    "size_mm": [
+      4568.2,
+      1774.5,
+      1468.6
+    ],
+    "target_mm": [
+      4569.0,
+      1769.0,
+      1468.0
+    ],
+    "percent_error": [
+      -0.017,
+      0.31,
+      0.037
+    ],
+    "clearance_mm": 28.61,
+    "contacts": {
+      "Front doors": 0,
+      "Rear doors": 0,
+      "Hatch": 0,
+      "Bonnet": 0
+    },
+    "train": [
+      1.67,
+      2.12
+    ],
+    "checks": [
+      28.16,
+      37.09
+    ],
+    "max_landmark": [
+      3.53,
+      7.73,
+      46.82,
+      59.2
+    ],
+    "dimensions_pass": true,
+    "motion_sample_pass": true,
+    "photo_pass": false
+  },
+  "kodiaq": {
+    "size_mm": [
+      4708.7,
+      1886.2,
+      1676.0
+    ],
+    "target_mm": [
+      4697.0,
+      1882.0,
+      1676.0
+    ],
+    "percent_error": [
+      0.25,
+      0.221,
+      -0.0
+    ],
+    "clearance_mm": 43.88,
+    "contacts": {
+      "Front doors": 0,
+      "Rear doors": 0,
+      "Hatch": 0,
+      "Bonnet": 0
+    },
+    "train": [
+      1.36,
+      2.06
+    ],
+    "checks": [
+      51.46,
+      51.68,
+      13.29
+    ],
+    "max_landmark": [
+      3.63,
+      8.95,
+      71.84,
+      92.42,
+      19.46
+    ],
+    "dimensions_pass": true,
+    "motion_sample_pass": true,
+    "photo_pass": false
+  }
+}
