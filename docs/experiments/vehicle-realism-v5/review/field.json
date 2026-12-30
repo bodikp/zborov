@@ -1,0 +1,35 @@
+[
+  {
+    "weight": 0,
+    "min_scale": 1.0,
+    "max_scale": 1.0,
+    "folds": 0,
+    "lamp_means_px": [
+      0.74,
+      52.59,
+      11.26
+    ]
+  },
+  {
+    "weight": 0.5,
+    "min_scale": 0.637,
+    "max_scale": 1.155,
+    "folds": 0,
+    "lamp_means_px": [
+      3.48,
+      37.61,
+      8.89
+    ]
+  },
+  {
+    "weight": 1,
+    "min_scale": 0.279,
+    "max_scale": 1.32,
+    "folds": 0,
+    "lamp_means_px": [
+      6.54,
+      23.3,
+      7.56
+    ]
+  }
+]

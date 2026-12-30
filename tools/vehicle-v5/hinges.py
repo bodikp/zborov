@@ -14,11 +14,11 @@ def pivot(key, c):
         x = c.mid + 0.047
         z = s * (c.w - 0.012)
     if label == "Bonnet":
-        x = c.front[1][0] - 0.02
-        y = c.front[1][2] + 0.046
+        x = c.front[1][0] + (-0.02 if c.key == "fabia" else 0.052)
+        y = c.front[1][2] + (0.046 if c.key == "fabia" else 0.069)
     if label == "Hatch":
         if c.key == "fabia":
-            return "Hatch:z:-1.41:-1.284:1.467:0"
-        x = c.back[0][0] + 0.208
-        y = c.H - 0.02
+            return "Hatch:z:-1.41:-1.307:1.464:0"
+        x = c.back[0][0] + 0.063
+        y = c.back[0][2] + 0.058
     return ":".join(map(str, [label, axis, theta, x, y, z]))

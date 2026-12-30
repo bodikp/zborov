@@ -50,10 +50,60 @@ def pane(faces, field, joint):
     return outside
 
 
+def spokes(c):
+    """Ruled faces with folded sidewalls. Profiles are normalized to tyre radius."""
+    for X, T in ((c.A, c.T), (c.D, c.U)):
+        for s in (1, -1):
+            joint = f"wheel:{X}:{c.R}:{-s*T}"
+            suv = c.key == "kodiaq"
+            count = 5 if suv else 10 if c.key == "golf" else 6
+            for i in range(count):
+                for sign in ((1, -1) if suv else (1,)):
+
+                    def face(u, v):
+                        # The Scout spoke bifurcates, then tapers into the outer rim.
+                        r = 0.212 + 0.385 * u
+                        if suv:
+                            centre = sign * (0.135 + 0.182 * smooth(u * 1.28)) - 0.064 * sin(pi * u)
+                            half = 0.124 - 0.065 * u + 0.043 * u**8
+                        elif c.key == "golf":
+                            centre = 0.025 * sin(pi * u)
+                            half = 0.156 - 0.089 * u + 0.037 * u**9
+                        else:
+                            centre = -0.031 * sin(pi * u)
+                            half = 0.349 - 0.185 * u + 0.108 * u**8
+                        a = 2 * pi * i / count + centre + half * (2 * v - 1)
+                        depth = 0.277 + 0.032 * sin(pi * u) - 0.023 * (2 * v - 1) ** 6
+                        if suv:
+                            depth -= 0.028 * (1 - u) ** 4 + 0.023 * max(0, (2 * v - 1) * sign)
+                        return (X + c.R * r * cos(a), s * (T + c.R * depth), c.R * (1 + r * sin(a)))
+
+                    patch("Cast spoke", "wheel alloy", 16, 8, face, joint)
+                    for edge in (0, 1):
+
+                        def wall(u, v):
+                            x, y, z = face(u, edge)
+                            return (x, y - s * 0.034 * v, z)
+
+                        patch("Spoke return", "steel", 16, 2, wall, joint)
+            for j in range(5):
+                a = 2 * pi * (j + 0.5) / 5
+                oval(
+                    "Hub recess",
+                    "seals",
+                    (X + 0.135 * c.R * cos(a), s * (T + 0.282 * c.R), c.R * (1 + 0.135 * sin(a))),
+                    (0.011, 0.004, 0.011),
+                    joint,
+                )
+
+
 def wheels(c):
     before = set(bpy.context.scene.objects)
     panels.wheels(c.key != "octavia")
     for o in set(bpy.context.scene.objects) - before:
+        if o.name.startswith("Hub cap spoke"):
+            bpy.data.objects.remove(o, do_unlink=True)
+            continue
         _, x, r, y = o["joint"].split(":")
         x = float(x)
         y = -float(y)
@@ -332,6 +382,16 @@ def build(name, folder):
             ),
             hatch,
         )
+
+        # Loft the underside into the actual hatch above the glass.
+        def web(u, v):
+            y = dy * (2 * u - 1) * 0.966
+            z = dz + 0.053 - 0.031 * (y / dy) ** 2
+            skin = tree.ray_cast(Vector((d + 0.008, y, 2)), Vector((0, 0, -1)))[0]
+            edge = Vector((d - 0.068, y, z - 0.01))
+            return edge.lerp(skin, v)
+
+        patch("Spoiler web", "enamel", 52, 8, web, hatch)
         arm = tree.ray_cast(Vector((-3, 0, ez + 0.053)), Vector((1, 0, 0)))[0]
         if arm:
             arm.x -= 0.023
@@ -345,7 +405,11 @@ def build(name, folder):
             box("Backrest", "upholstery", (x - 0.239, y, 0.748), (0.147, 0.474, 0.605), 0.066)
             box("Head restraint", "upholstery", (x - 0.239, y, 1.107), (0.133, 0.282, 0.178), 0.052)
     box("Dashboard", "seals", (b - 0.138, 0, bz - 0.157), (0.414, 1.36, 0.218), 0.079)
+    from structure import structure
+
+    structure(c, tree, hatch, hood)
     wheels(c)
+    spokes(c)
     from hinges import pivot
 
     for obj in bpy.context.scene.objects:

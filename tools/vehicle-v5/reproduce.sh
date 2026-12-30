@@ -28,6 +28,7 @@ for key in "${cars[@]}"; do
   model=$key
   if [[ "$key" == octavia ]]; then model=octavia2; fi
   node "$t/check.mjs" "$d/$key-finish.glb" "$model"
+  node tools/vehicle-v3/open.mjs "$d/$key-finish.glb" "$d/$key-open.glb"
   if [[ "$key" == octavia ]]; then
     TEST_WHEELBASE=2.578 ONLY=$key node tools/vehicle-v2/fleet/clearance.mjs "$d" >"$d/$key-gap.json"
   else
@@ -35,3 +36,4 @@ for key in "${cars[@]}"; do
   fi
 done
 run_blender "$t/motion.py" "$d"/{fabia,golf,octavia,kodiaq}-finish.glb
+python "$t/audit.py" "$d"
