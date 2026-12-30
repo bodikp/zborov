@@ -174,3 +174,16 @@ The comparison saves fabia-wheels.jpg in ALLOY. With oriented 920-wide fabia1.jp
 From the repo root run `bash tools/vehicle-v5/fabia_apron.sh STANDARD TRIAL`. Supply a standard checkpoint 17 or newer build and a fresh directory. The opt-in `--apron` switch applies the subdivision modifier to the working master and edits its vertices before cutting openings. The standard build keeps the original cage. The trial saves the editable result in TRIAL/fabia/review.blend. Its road-plate calibration assumes the original standard display geometry. Do not substitute the showroom preset.
 
 The script also runs a sampled deformation test, a local self-contact audit on exported body triangles and a four-camera section comparison. The section test reads full-vehicle depth and normal buffers, including occlusion, at 920 wide. The comparison's red frame is the horizontally flipped March 14 rear. No photo downloads are needed to repeat the calculations.
+
+### Front wing trials
+
+Use the standard Fabia export as BASE. The following builds three independent opt-in cages and compares all four complete GLBs with fixed front cameras. Use fresh output folders. No images need to be downloaded.
+
+```sh
+for variant in ray forward wrap; do
+    bash tools/vehicle-v5/fabia_nose.sh BASE "$variant" "$variant"
+done
+python tools/vehicle-v5/nose_check.py REPORT BASE ray forward wrap
+```
+
+The Blender option is `--nose ray`, `--nose forward` or `--nose wrap` before the build directory. The camera sensitivity branch uses a badge centre observation plus priors that penalize movement of the original hub projections. The photo comparison uses the unchanged cameras.

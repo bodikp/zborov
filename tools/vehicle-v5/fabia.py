@@ -28,6 +28,10 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 for i, (x, z) in enumerate(panels.handles):
     panels.handles[i] = (x + t[i], z + t[i + 6])
 o = body.master("shell")
+if "--nose" in sys.argv:
+    import nose
+
+    nose.form(o, sys.argv[sys.argv.index("--nose") + 1])
 if "--apron" in sys.argv:
     import bumper
 

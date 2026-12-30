@@ -456,3 +456,28 @@ The comparison shows baseline left and trial right, ordered yellow, silver, grey
 3. The roll introduced 18 body contacts with the towing post. Moved the loop forward and down, centred the post on the loop, and ray-cast its top against the underside. The loop and post are deliberately joined. The [body-only test](apron/fabia-finish.apron.json) checks non-neighbour intersections after welding coincident vertices. It does not evaluate other parts. The smallest sampled deformation determinant was 0.084, positive with strong local compression.
 
 The final [closed audit](apron/fabia-finish.interfaces.json) no longer reports the body touching the loop or post. Other contacts remain. The course completed at 22.21 mm minimum sampled wheel clearance. All five sampled positions per opening group and 22 simultaneous poses reported no moving contacts. The [dimensions](apron/fabia-finish.dimensions.json) remain within 0.5% of the working envelope. In the twelve [clay](apron/fabia-clay.jpg) and [reflection](apron/fabia-stripe.jpg) views the rear still has a heavy spoiler and an uneven transition around the hatch corners. No visual approval.
+
+## Checkpoint 19 · How much of the Fabia lamp error is camera placement?
+
+[Four exports](nose/noses.jpg) · [Point offsets and far lens widths](nose/nose.json) · [Build instructions](../../../tools/vehicle-v5/README.md)
+
+**Keep the standard geometry.** Changing the shape of the front wings improved the near lamp on the red and yellow cars. It also made the grille fit worse and exposed too much of the opposite light. The silver training view alone barely distinguishes these shapes.
+
+The four rows are silver, yellow, grey and March 14 red. Each cell below shows the mean distance of four near lens corners followed by the mean of four radiator corners at width 920. All use the same fixed cameras as checkpoints 17 and 18. We inspected all four views during development. The March 21 pair remains reserved.
+
+| View | Standard | Ray | Forward | Wrap |
+| --- | ---: | ---: | ---: | ---: |
+| Silver | 1.07 / 5.16 | 1.60 / 6.46 | 1.28 / 8.86 | 1.20 / 5.45 |
+| Yellow | 8.21 / 9.94 | 4.07 / 11.96 | 5.06 / 14.03 | 5.33 / 10.55 |
+| Grey | 17.00 / 16.31 | 15.80 / 19.54 | 15.94 / 20.88 | 16.55 / 17.39 |
+| Red | 15.69 / 12.38 | 7.32 / 12.99 | 9.13 / 13.72 | 9.56 / 12.52 |
+
+* [Ray](nose/ray/) displaced the subdivision controls approximately along the silver sight lines. The outer upper corner moved 61 mm forward and 65 mm outboard. The lens looks swollen in the far wing. At y=379 in the red view, visible lens pixels across the leftmost 135 columns increase from 21 to 39. The photograph shows roughly 30 including trim. This is a diagnostic, not a calibrated mask.
+* [Forward](nose/forward/) kept the lateral coordinates and pushed the upper wing forward. The same line measures 27 px. The corner still bulges over a recessed lower bumper. Grille errors increase in every view.
+* [Wrap](nose/wrap/) extended the change down the bumper and tapered it closer to the grille. The far lens reaches 38 px and the upper wing still rolls too sharply. The twelve clay and stripe views per trial show why a separate front section is worth testing.
+
+Using the badge centre to adjust the camera with wheel projection priors lowers red lamp error to 12.51 px on the unchanged model and 4.17 px on Ray. The latter grille error remains 11.84 px. Silver lamp error on the original jumps to 5.52 px. Camera and geometry both influence these scores. The comparison cannot isolate their true contributions.
+
+All three trials completed the course with 22.21 mm sampled minimum wheel clearance and no reported moving contacts across the individual and simultaneous pose samples. Each introduces additional closed contact pairs around the grille. Forward also introduces a body-to-plate-surround contact. No visual or clearance approval.
+
+Next test a separately constructed bonnet leading edge, lamp pockets, grille and bumper joined by shared section curves. The present lamp aperture is still projected from the initial silver view onto every new cage. Stop reshaping the whole wing to move the corners of this projection. Score the far lens and bumper in addition to both sets of corners before opening the reserved pair.

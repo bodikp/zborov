@@ -1,0 +1,42 @@
+[
+ {
+  "part": "Pressed wheel cover",
+  "through_openings_excluding_axle": 6,
+  "vertices": 8364,
+  "triangles": 16752,
+  "bad_edges": 0,
+  "nonadjacent_contacts": 0,
+  "signed_volume_m3": 0.00039689247756872874,
+  "minimum_area_mm2": 1.0487358474012247
+ },
+ {
+  "part": "Pressed wheel cover",
+  "through_openings_excluding_axle": 6,
+  "vertices": 8364,
+  "triangles": 16752,
+  "bad_edges": 0,
+  "nonadjacent_contacts": 0,
+  "signed_volume_m3": 0.00039689247756874,
+  "minimum_area_mm2": 1.0487358474012247
+ },
+ {
+  "part": "Pressed wheel cover",
+  "through_openings_excluding_axle": 6,
+  "vertices": 8364,
+  "triangles": 16752,
+  "bad_edges": 0,
+  "nonadjacent_contacts": 0,
+  "signed_volume_m3": 0.00039689264384473933,
+  "minimum_area_mm2": 1.048759871182534
+ },
+ {
+  "part": "Pressed wheel cover",
+  "through_openings_excluding_axle": 6,
+  "vertices": 8364,
+  "triangles": 16752,
+  "bad_edges": 0,
+  "nonadjacent_contacts": 0,
+  "signed_volume_m3": 0.0003968926438447226,
+  "minimum_area_mm2": 1.048759871182534
+ }
+]
