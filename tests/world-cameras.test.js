@@ -12,6 +12,7 @@ import {at,angle,k} from '../packages/world/atlas.js';
 import {frames,landmarkIds} from '../packages/world/heritage.js';
 import {registerLandmarks} from '../tools/landmark-register.mjs';
 import photo from '../worlds/sk/dlha-luka/2026/cameras.json' with {type:'json'};
+import bardejov from '../worlds/sk/bardejov/2026/cameras.json' with {type:'json'};
 import road from '../worlds/sk/zborov/2026/cameras.json' with {type:'json'};
 
 test('a transferred lens preserves controlled and reserved pixels including shifts',()=>{
@@ -34,6 +35,15 @@ test('assemblies keep their own photos, asset transfers and estimated positions 
   assert(dl.previewUrl.startsWith('https://backend.freemap.sk/'));
   const local=photo['Kostolna-01'];
   assert.deepEqual(fitPose(local),fitPose({...local,checks:[]}));
+  const town=worlds.get('sk.bardejov@2026');
+  for(const name of ['Rhodyho-01','Most-01']){
+    const match=town.rows.find(r=>r.camera===name),local=bardejov[name];
+    assert.equal(match.kind,'world');
+    assert.equal(match.id,local.source);
+    assert.ok(match.fit.count>=6&&match.check.count>=3);
+    assert.match(match.previewUrl,/^https:\/\/upload\.wikimedia\.org\//);
+    assert.deepEqual(fitPose({...local,pose:local.start,checks:[]}),local.pose);
+  }
   const ke=worlds.get('sk.kosice@2026');
   assert(ke.rows.some(r=>r.placement==='cathedral'));
   assert(!ke.rows.some(r=>r.interior));

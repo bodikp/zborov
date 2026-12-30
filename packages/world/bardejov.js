@@ -7,7 +7,10 @@ const ease=t=>clamp(t)**2*(3-2*clamp(t));
 // Relative heights only. Keep the walking deck separate from the moat floor.
 export const level=z=>.005*Math.min(175,z)+.042*Math.max(0,z-295);
 export function grade(x,z){
-  const pit=ease((x+32)/6)*ease((7-x)/6)*ease((z-210)/18)*ease((278-z)/14);
+  // The former amphitheatre opens out south of the bridge, inside
+  // the curved wall. Preserve high ground at the eastern landing.
+  const floorEdge=7+10*ease((z-248)/12);
+  const pit=ease((x+32)/6)*ease((floorEdge-x)/6)*ease((z-210)/18)*ease((278-z)/12);
   const east=ease((x-22)/7)*ease((75-x)/23)*ease((z-204)/15)*ease((274-z)/14);
   const edge=ease((Math.hypot(x+35,z-180)-390)/400);
   return level(Math.min(z,560))-5.9*(pit+east)+edge*(77+31*Math.sin(x*.012)+27*Math.cos(z*.021));

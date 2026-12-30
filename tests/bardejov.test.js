@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {Raycaster,Vector3} from 'three';
+import cameras from '../worlds/sk/bardejov/2026/cameras.json' with {type:'json'};
 import {resolveWorld} from '../tools/reconstruction.mjs';
 import {visitorPlan} from '../tools/visitor-plan.mjs';
 import {compose} from '../assets/scenes/bardejov.js';
@@ -28,6 +30,16 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     assert.equal(ground(51,-26),null);
     assert.equal(ground(-100,0),null);
     assert.ok(ground(-12,245.6)-grade(-12,245.6)>5);
+    // A passing deck test previously hid walls across two arch mouths.
+    model.group.updateMatrixWorld();
+    const eye=new Vector3(...cameras['Most-01'].pose.slice(0,3));
+    assert.ok(eye.z>249&&eye.y-grade(eye.x,eye.z)>1);
+    for(let i=-2;i<=2;i++){
+      const offset=i*6.35;
+      const mouth=new Vector3(-11.905+offset,-2.2,248.51-offset*.02126);
+      const ray=new Raycaster(eye,mouth.clone().sub(eye).normalize(),0,eye.distanceTo(mouth)+.2);
+      assert.equal(ray.intersectObject(model.group).length,0,'Blocked arch '+i);
+    }
     assert.deepEqual(route[0],route.at(-1));
     const body=pedestrian(ground,route[0]);
     for(const [x,z] of [...route,...route.slice().reverse()]){

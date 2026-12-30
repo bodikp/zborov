@@ -82,6 +82,7 @@
     },
     {
       "id": "BJ-WM-198089260",
+      "lab": {"source": true, "preview": "https://upload.wikimedia.org/wikipedia/commons/0/00/Most_pri_hornej_br%C3%A1ne_v_Bardejove_a_b%C3%BDval%C3%BD_amfite%C3%A1ter.jpg"},
       "type": "image",
       "title": "Most pri hornej bráne v Bardejove a bývalý amfiteáter.jpg",
       "source": "https://commons.wikimedia.org/?curid=198089260",
@@ -114,6 +115,7 @@
     },
     {
       "id": "BJ-WM-205186175",
+      "lab": {"source": true, "preview": "https://upload.wikimedia.org/wikipedia/commons/5/59/Bardejov_-_Dom_na_kri%C5%BEovatke_ul%C3%ADc_Rhodyho_a_Franti%C5%A1k%C3%A1nska%2C_2026.jpg"},
       "type": "image",
       "title": "Bardejov - Dom na križovatke ulíc Rhodyho a Františkánska, 2026.jpg",
       "source": "https://commons.wikimedia.org/?curid=205186175",

@@ -117,6 +117,9 @@ function streets(batch){
   for(const {id,points} of survey.walls){
     batch.part(id);
     for(let i=1;i<points.length;i++){
+      // The mapped parapet follows the deck over the eastern openings.
+      // Its upper edge is already in bridge(). A full wall plugs two vaults.
+      if(id==='543109385'&&i<=2)continue;
       const a=points[i-1],b=points[i],len=hypot(...sub(b,a));
       const [x,z]=mix(a,b,.5);
       const wall=flat.at(x,0,z,-Math.atan2(b[1]-a[1],b[0]-a[0]));
@@ -182,6 +185,9 @@ export function compose({textured=true}={}){
   const fronts=gardens(batch,detail,lanes,walks,entries);
   const trees=[];
   function tree(x,z,h){
+    // MP-167 shows mown turf here. Dark grass in the parapet shadow
+    // produced false crown candidates in the automatic vegetation pass.
+    if(x>-31&&x<5&&z>229&&z<249)return;
     if(nearest(x,z).d<1.55)return;
     const id='bj/'+x+'/'+z;
     trees.push(treePlacement(id,x,grade(x,z)-.025,z,h,abs(sin(x*31+z*17))*.98));

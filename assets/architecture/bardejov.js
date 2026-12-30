@@ -111,54 +111,76 @@ function vault(t,span,spring,rise,top,depth,trim){
     const a=pt(i),b=pt(i+1),d=depth/2;
     t.quad('ashlar',sand,[...a,-d],[...b,-d],[...b,d],[...a,d]);
     for(const s of sides){
-      t.quad('courses',pale,[...a,s*d],[...b,s*d],[b[0],top,s*d],[a[0],top,s*d]);
-      face(t).strip('clay',trim,a,b,s*(d+.023),span*.055);
+      t.quad(depth>1?'courses':'limewash',depth>1?0xb2a18a:0xf1e9da,[...a,s*d],[...b,s*d],[b[0],top,s*d],[a[0],top,s*d]);
+      const edge=span*(depth>1?.079:.086);
+      const outer=j=>[-(r+edge)*Math.cos(j*Math.PI/n),spring+(rise+edge)*Math.sin(j*Math.PI/n)];
+      const color=i%3===0?trim:trim+0x0c0b0a;
+      const pt=(v,z)=>[...v,s*(d+z)];
+      t.quad(depth>1?'clay':'render',color,pt(a,.022),pt(b,.022),pt(outer(i+1),.022),pt(outer(i),.022));
+      face(t).strip('skim',sand,a,outer(i),s*(d+.026),.021);
     }
   }
 }
 
+// The three bays look east into Rhodyho. Only one arch returns north.
+// Frame origin is the midpoint of the east edge of way 113553360.
 export function arcade(b,h){
-  const t=frame(b).at(15.15,h,110,.044);
-  t.box('limewash',pale,0,5.94,0,23.2,4.26,11.24);
-  t.box('limewash',pale,0,1.8,1.41,23.2,4.2,8.42);
-  hip(t,'standing',0x765a48,0,0,24.6,12.8,8.07,4.38,11.8);
-  for(const y of [3.94,7.85])t.box('skim',0xefe7cc,0,y,0,23.54,.21,11.65);
-  const front=t.at(5.7,0,-5.31,Math.PI),w=3.6;
-  for(let i=-1;i<=1;i++){
-    vault(front.at(i*w,0,0),2.94,2.09,1.34,3.87,.63,0x877870);
-    sash(face(front.at(0,0,.34)),i*w,5.78,1.12,1.8,pale,0,i+5,0x4c3527);
+  const t=frame(b).at(26.86,h,109.85,Math.PI/2+.036);
+  const trim=0x77717b,plaster=0xf1e9da,wood=0x413431;
+  const body=t.at(0,0,-11.72,Math.PI/2);
+  body.box('limewash',plaster,0,5.45,0,23.44,3.06,11.16);
+  body.box('limewash',plaster,1.46,1.8,0,20.52,4.35,11.16);
+  hip(body,'standing',0x634839,0,0,25.4,13.1,7.05,6.7,16.6);
+  body.box('boards',0x48372c,0,7,0,25.36,.14,13.06);
+  for(const [y,w] of [[4.03,.22],[4.18,.13],[6.9,.19]])
+    body.box('skim',pale,0,y,0,23.74,w,11.48);
+  const wall=face(t);
+  for(const x of [-3.4,0,3.4]){
+    vault(t.at(x,0,-.33),2.74,2.45,1.13,3.98,.66,trim);
+    sash(wall,x,5.65,1.08,1.46,pale,0,4,wood);
   }
-  for(let j=0;j<=3;j++){
-    const x=(j-1.5)*w;
-    front.box('ashlar',0xd9cbaa,x,1.94,0,.67,3.87,.67);
-    for(const y of [.3,1.98])front.box('bandStone',sand,x,y,0,.88,.27,.88);
+  for(const x of [-5.1,-1.7,1.7,5.1]){
+    const [u,,v]=t.point(x,0,-.33);
+    const r=Math.abs(x)>4?.49:.405;
+    turn(b,u,v,[[h,r+.09],[h+.79,r+.09,plaster],[h+.94,r,plaster],
+      [h+1,r+.015,sand],[h+1.09,r-.055,plaster],[h+2.09,r-.055,plaster],
+      [h+2.16,r+.02,trim],[h+2.39,r+.075,trim],[h+2.45,r+.08,pale]],8);
+    t.box('limewash',plaster,x,3.22,-.33,.66,1.55,.66);
   }
-  t.box('limewash',pale,-5.9,1.82,-4.2,11.4,4.1,2.8);
-  const west=face(t.at(0,0,-5.63,Math.PI));
-  for(const u of [2,5.8,9.6]){
-    sash(west,u,5.78,1.12,1.8,pale,0,4,0x4c3527);
-    sash(west,u,1.91,1.06,1.48,sand,0,5,0x4c3527);
+  const side=t.at(5.25,0,-1.79,Math.PI/2);
+  vault(side,2.26,2.45,1.13,3.98,.66,trim);
+  t.box('limewash',plaster,-5.25,1.86,-1.79,.66,4.2,2.26);
+  const north=t.at(5.58,0,0,Math.PI/2);
+  sash(face(north),1.66,5.65,.91,1.38,pale,0,4,wood);
+  for(const u of [5,11,17,21]){
+    sash(face(north),u,5.65,1.04,1.43,pale,0,4,wood);
+    sash(face(north),u,2.1,.83,1.22,sand,0,4,wood);
   }
-  // The short arch turns into Rhodyho and shares the end pier.
-  const side=t.at(11.1,0,-3.99,Math.PI/2);
-  vault(side,1.98,2.09,1.34,3.87,.67,0x877870);
-  side.box('ashlar',sand,-1.32,1.94,0,.67,3.87,.67);
-  const east=face(t.at(11.61,0,0,Math.PI/2));
-  for(const u of [-3,0,3])sash(east,u,5.78,1.14,1.8,pale,0,u+3,0x4c3527);
-  for(const u of [-3,0])sash(east,u,1.91,1.08,1.48,sand,0,5,0x4c3527);
-  for(const u of [-3.6,3.6])sash(face(front.at(0,0,-2.49)),u,1.94,1.2,1.56,sand,0,2,0x4c3527);
-  for(let i=0;i<10;i++){
-    t.box('ashlar',0xbeb7aa,11.58,4.2+i*.37,-5.57,i%2?.48:.23,.33,i%2?.23:.48);
+  for(const end of [t,north]){
+    const x=end===t?5.58:0;
+    for(let i=0;i<9;i++){
+      const y=4.28+i*.28,s=end===t?-1:1;
+      end.polygon('render',trim,[[x,y,.012],[x+s*.54,y+.14,.012],[x,y+.27,.012]]);
+      end.polygon('render',0xb5ada6,[[x+s*.54,y,.016],[x+s*.54,y+.14,.016],[x,y+.27,.016]]);
+    }
   }
-  for(let i=0;i<4;i++)front.box('ashlar',sand,0,.09*i+.05,-1.77-i*.17,2,.17,1.27-i*.27);
-  face(front.at(0,0,-2.49)).arch('boards',0x483123,0,.41,.02,1.75,2.85,.96,.18,sand,false);
+  t.box('courses',0xb3a28c,0,.1,-1.99,10.3,.35,1.96);
+  for(let j=0;j<4;j++)t.box('ashlar',sand,-2.45,.32+j*.11,-2.45-j*.135,2,.14,1.1-j*.27);
+  const inner=face(t.at(0,0,-2.92));
+  inner.arch('boards',wood,-2.45,.63,.05,1.66,2.58,.85,.19,sand,false);
+  sash(inner,3.4,2.16,.94,1.52,sand,0,2,wood);
+  north.box('render',0xac9887,4.45,7,-.32,.81,3.45,.85);
+  north.box('standing',0x504541,4.45,8.76,-.32,.99,.16,1.02);
 }
 
 export function bridge(b,y){
   const t=frame(b).at(-11.905,y,245.585,.02126);
-  const span=37.16/5;
-  for(let j=-2;j<=2;j++)vault(t.at(j*span,0,0),span-1.3,-3.77,2.81,-.27,5.85,0x994e35);
-  for(let i=0;i<6;i++)t.box('courses',0xb2a18a,(i-2.5)*span,-3.5,0,1.32,6.5,5.86);
+  // The mapped 37 m includes solid abutments. Pitch and spring line
+  // are provisional estimates from BJ-WM-198089260.
+  const span=6.35;
+  for(const s of sides)t.box('courses',0xb2a18a,s*17.23,-3.5,0,2.72,6.5,5.86);
+  for(let j=-2;j<=2;j++)vault(t.at(j*span,0,0),span-1.59,-3.35,2.07,-.27,5.85,0x994e35);
+  for(let i=0;i<6;i++)t.box('courses',0xb2a18a,(i-2.5)*span,-3.5,0,1.595,6.5,5.86);
   t.box('court',0xb7a895,0,-.14,0,37.18,.48,6.08);
   for(const s of sides){
     t.box('courses',0xbba788,0,.55,s*2.75,37.14,1.04,.5);

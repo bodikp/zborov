@@ -4,7 +4,7 @@
 
 ## South bridge and arcade
 
-The [shared bridge](../../../../assets/infrastructure/bridge/span/brief.md) supplies a deck precedent. The first pass uses five open vaults and a separate ditch floor. Measure the span independently of the surveyed path length. Compare the five openings from below with [BJ-WM-198089260](https://commons.wikimedia.org/?curid=198089260) and keep the deck clear on the return. Check the corner pier and return arch at Rhodyho 1 against [BJ-WM-205186175](https://commons.wikimedia.org/?curid=205186175).
+The [shared bridge](../../../../assets/infrastructure/bridge/span/brief.md) supplies a deck precedent. [Most-01 and Rhodyho-01](review.md#southern-comparison-pass) now constrain five shorter vaults with end abutments and an east-facing arcade. The window alignment, roof and masonry still need verification. Measure the span independently of the surveyed path length. Compare the five openings from below with [BJ-WM-198089260](https://commons.wikimedia.org/?curid=198089260) and keep the deck clear on the return. Check the corner pier and return arch at Rhodyho 1 against [BJ-WM-205186175](https://commons.wikimedia.org/?curid=205186175).
 
 ## Civic silhouettes
 
@@ -13,6 +13,8 @@ The [first civic models](../../../../assets/architecture/bardejov.js) use the [s
 ## Attached residential plots
 
 The [address fits](../../../../places/sk/localities/bardejov/houses.js) vary the gate, garden, finish and eave. The [district family](../../../../assets/building/modern/house/gable-front/brief.md) needs adjoining wings, gate alignments and individual roof joins on Kpt. Nálepku. Compare 16A between 14 and 16 with MP-167 and the street rhythm with [BJ-FM-674877](https://www.freemap.sk/#map=18/49.288513/21.275148&layers=X~I&show=gallery-viewer/674877). Verify daylight through the west gaps and continuous eaves where the eastern roofs meet.
+
+The first threshold trace found a specific conflict with the [mapped house rows](../../../../places/sk/localities/bardejov/footprints.csv). On the east side all seven selected doors face south along the party walls. On the west the doors at 13, 15 and 17 face north. Check shared entry choices against the actual gaps and street evidence. Trace the path from the threshold through the gate and compare the approach from both sides before closing this need.
 
 ## Merchant house at the exit
 

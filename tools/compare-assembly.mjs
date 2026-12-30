@@ -124,6 +124,10 @@ if(place==='zborov'){
     const {extendHlavna}=await import('../assets/scenes/kosice-hlavna.js');
     model=compose({materials:false,extend:extendHlavna});
     view={eye:[-93,36,-325],target:[-14,7,-170],fov:62};
+  }else if(place==='bardejov'){
+    const {compose}=await import('../assets/scenes/bardejov.js');
+    model=compose({textured:false});
+    view={eye:[-40,630,320],target:[-40,0,177],fov:67};
   }else if(place==='dlha-luka'){
     const {compose}=await import('../assets/scenes/dlha-luka.js');
     model=compose({textured:false});
