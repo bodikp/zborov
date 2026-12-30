@@ -57,3 +57,7 @@ The [basilica section](../../../../places/sk/localities/bardejov/README.md#basil
 ## Northern edge of the square
 
 The [west approach and reverse aerial](review.md#basilica-ridge-and-tower) expose open terrain beside and behind the apse. Compare the northern and eastern backdrop with MP-167 and BJ-OSM-01, including first visible parcels outside the detailed walk. Use shared shells and verified street returns where visible. Keep rear areas outside the visitor path.
+
+## North of the basilica
+
+The [shared townhouse generator](../../../../assets/architecture/townhouse.js) supplies the six merchant ranges, the former gymnasium and both volumes of No. 50. Keep a single placement for that block. Its shallow roofs approximate the aerial outline. Check the setbacks, parapets and windows against a modern view looking north along the east pavement. The [surface survey](../../../../places/sk/localities/bardejov/surface.csv) constrains the roof envelope alone.

@@ -17,8 +17,8 @@ BANDS = [
     (13644000000, 5300000, 11945, 0, 14590368931),
     (14010000000, 2500000, 9193, 0, 14966119852),
 ]
-ROWS, COLUMNS = range(341, 347), range(2600, 2604)
-DIGEST = '7151fb6b7fc67180c03b8ee7ef567e6747656e2fb1fafee89ecbcf44a6ebce45'
+ROWS, COLUMNS = range(340, 347), range(2600, 2604)
+DIGEST = '0f928f7a093737429c6d40083ba67988e4361f4e14766929df47ca7efd46e6f2'
 
 
 def cut(cache):
@@ -39,6 +39,22 @@ def cut(cache):
     return e-520000, 5460000-n, surface[valid], terrain[b[valid], a[valid]]
 
 
+def north_grade(cache):
+    import json
+
+    x, z, _, terrain = cut(cache)
+    # Suppress individual road and wall cells in the off-route backdrop.
+    keep = (z < -96) & (z > -224) & (x > -64) & (x < 144)
+    x, z, terrain = x[keep], z[keep], terrain[keep]
+    def height(i, j):
+        window = (np.abs(x-i) < 3) & (np.abs(z-j) < 3)
+        return round(float(np.median(terrain[window])), 2)
+    rows = [[height(i, j) for i in range(-60, 141, 10)] for j in range(-220, -99, 10)]
+    print('{"x":-60,"z":-220,"step":10,"heights":[')
+    print(',\n'.join(json.dumps(row, allow_nan=False) for row in rows))
+    print(']}')
+
+
 def report(cache, roofs=False):
     import json
     from shapely import Polygon, contains_xy
@@ -47,7 +63,7 @@ def report(cache, roofs=False):
     h = s-t
     root = Path(__file__).resolve().parents[1] / 'places/sk/localities/bardejov'
     survey = json.loads((root / 'survey.json').read_text())
-    lots = survey['lots'] + survey['fronts']
+    lots = survey['lots'] + survey['fronts'] + survey['context']
     if roofs:
         samples = {}
         for lot in lots:
@@ -83,4 +99,7 @@ def report(cache, roofs=False):
 if __name__ == '__main__':
     cache = Path(sys.argv[1])
     cache.mkdir(parents=True, exist_ok=True)
-    report(cache, roofs='--roofs' in sys.argv[2:])
+    if '--north' in sys.argv[2:]:
+        north_grade(cache)
+    else:
+        report(cache, roofs='--roofs' in sys.argv[2:])

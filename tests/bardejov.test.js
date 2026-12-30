@@ -17,6 +17,9 @@ test('Bardejov survey assigns every footprint once and keeps both house runs',()
   const rows=[...survey.fronts,...survey.lots];
   assert.equal(rows.length,250);
   assert.equal(new Set(rows.map(r=>r.id)).size,250);
+  assert.equal(survey.context.length,7);
+  assert.equal(new Set([...rows,...survey.context].map(r=>r.id)).size,257);
+  assert.ok(survey.context.every(r=>r.level==='L1'));
   const custom=rows.filter(r=>r.level==='L2');
   assert.equal(custom.length,17);
   assert.deepEqual(custom.filter(r=>r.street==='Kpt. Nálepku').map(r=>r.no).sort(),Object.keys(houses).sort());
@@ -32,7 +35,7 @@ function surfaceSamples(){
 
 test('Bardejov surface survey covers every lot and agrees on both paving controls',()=>{
   const samples=surfaceSamples();
-  for(const {id,level} of [...survey.fronts,...survey.lots]){
+  for(const {id,level} of [...survey.fronts,...survey.lots,...survey.context]){
     assert.ok(samples.has(id),id);
     if(level!=='L2')continue;
     const [count,ground,top,p10,median,p95]=samples.get(id);
@@ -134,6 +137,16 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     // single sloping road quad once covered most of the west zebra.
     const surface=(x,z)=>new Raycaster(new Vector3(x,40,z),new Vector3(0,-1,0))
       .intersectObject(model.group)[0];
+    for(const {id,line,rearLine,ring,no} of survey.context){
+      const corners=no==='50'?[ring[2],ring[1],ring[18],ring[0]]:[...line,...rearLine];
+      const [x,z]=[0,1].map(i=>corners.reduce((s,p)=>s+p[i]/4,0));
+      const hit=surface(x,z);
+      assert.equal(partAt(hit),id);
+      const [,base,,,median,p95]=samples.get(id),height=hit.point.y+287.75-base;
+      assert.ok(height>=median-1&&height<=p95+1.2,id+' ridge '+height);
+    }
+    assert.equal(partAt(surface(-25,-178)),'113552873');
+    assert.equal(partAt(surface(46,-147)),'113552934');
     for(const [x,z,id,min,max] of [[7.18,186.2,'113553265',26,28],
       [30,205,'1234309544',3.6,3.9],[12,223,'113552842',7.5,9.5]]){
       const hit=surface(x,z);

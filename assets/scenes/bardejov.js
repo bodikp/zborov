@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {townAssembly,residentialFronts} from './town.js';
 import {seats,canopy} from '../architecture/cafe.js';
+import {buildFront} from '../architecture/townhouse.js';
 import {frontageRow,bed} from './urban.js';
 import {vehicle} from '../vehicles/transport.js';
 import {finishes} from '../vehicles/options.js';
@@ -83,15 +84,41 @@ function terrain(town){
   town.group.add(lawn);
 }
 
+// Absolute ground and ridge (Bpv), relative eaves, estimated roof tone.
+// MP-182/183 constrain the envelopes. Openings and finishes are L1.
+const northProfiles={
+  1:[272,9.8,284.2,0xb16753],2:[274.5,9.6,287.5,0xb56745],
+  3:[277.4,10,294.8,0x9f5441],4:[278.2,9.3,293.5,0x795b51],
+  5:[278.6,10.1,294.5,0xc47c56],6:[279,10.3,294.7,0x955942],
+  49:[277.3,9.25,291,0xb05e35],50:[272.6,19,292,0x99988f]
+};
+function northSpec(row,paint){
+  const {id,no,ring}=row,[ground,eave,crest,roof]=northProfiles[no];
+  const block=no==='50',shop=no==='2';
+  const [line,rearLine,depth]=block?[[ring[2],ring[1]],[ring[18],ring[0]],28]:
+    no==='49'?[[[37.81,-139.42],[57.13,-141.65]],[[34.87,-149.54],[52.34,-155.04]],13.5]:
+    [row.line,row.rearLine,row.depth];
+  const pitch=Math.atan((crest-ground-eave)/Math.min(depth/2,7))*180/PI;
+  return {...row,line,rearLine,depth,seed:Number(id),type:block?'plain':'merchant',
+    base:ground-287.75,plinth:3,ground:eave/row.levels,storey:eave/row.levels-.62/(row.levels-1),
+    paint,roof,pitch,bays:Math.round(hypot(...sub(...line))/3.3),shop,groundSashes:!shop,
+    recessed:true,returnWall:no==='2'?1:no==='3'?-1:0};
+}
+function westWing(batch,front,spec,{ring}){
+  buildFront(batch,{...spec,line:[ring[12],ring[3]],rearLine:[ring[13],ring[19]],
+    depth:21,levels:4,bays:15,base:-15.5,ground:3.9,storey:3.3,pitch:2});
+}
+
 function rowSpec(row){
   const {line:[[x,z],[u,v]],no,street,id}=row,w=hypot(x-u,z-v),seed=Number(id);
   const square=street==='Radničné námestie',corner=id==='113553119';
   const palette=[0xe6ba7e,0xd6ccad,0xefddc7,0xe7ab8a,0xf0d295,0xc2d2c3,0xf2deba,0xd9a58d];
+  if(row.rearLine||id==='113552934')return northSpec(row,palette[seed%8]);
   return {...row,seed,base:level((z+v)/2)+.05,plinth:1.45,
     type:square?'merchant':'plain',bays:Math.max(2,Math.round(w/3.35)),
     ground:corner?4.24:3.68+seed%5*.14,storey:3.4+seed%7*.13,pitch:corner?34:29+seed%9,
     depth:corner?22.65:row.depth,siteRoof:corner,
-    rearLine:id==='113553081'?[row.ring[2],row.ring[1]]:undefined,
+    rearLine:id==='113553203'?[[103.39,-104.19],[105,-94.2]]:id==='113553081'?[row.ring[2],row.ring[1]]:undefined,
     roofLights:corner?0:seed%4,roof:corner?0xab5941:[0xa55436,0x963c2b,0xba6941,0xb75c36][seed%4],
     paint:corner?0xe5bc89:palette[seed%8],recessed:true,number:no,
     shop:square&&no!=='16'&&seed%5!==1,groundSashes:!square,
@@ -325,7 +352,20 @@ function streets(batch){
     walks.push(segment(a,b,w/2,'apron'));
   }
   batch.part('square');
-  flat.box('court',0xbaad98,50,.024,-4,90,.097,225);
+  flat.box('court',0xbaad98,50,.024,4.5,90,.097,208);
+  for(let x=6;x<83;x+=2)strip([[x,-99.5],[x,-116.5]],2,.073,'court',0xbaad98);
+  // Continue the paving down the slope on the mapped northern approach.
+  for(const id of ['71907222','368802151']){
+    batch.part(id);
+    const {points}=survey.ways.find(w=>w.id===id);
+    const line=id==='71907222'?points.slice(-4):[...points,[47.57,-217.87]];
+    for(let i=-4;i<=5;i++){
+      const band=line.map(([x,z])=>[x+2*i,z]);
+      strip(band,2.05,.055,'paving',0xc5bba8);
+    }
+    strip(line,8,.088,'court',0xa99e8d);
+  }
+  batch.part('square');
   for(const side of [-1,1]){
     const row=side===1?[[82,-100],[86,14],[80,97]]:[[9,-100],[14,-43],[24,96]];
     strip(row,7.8,.084,'paving',0xc5bba8);
@@ -354,12 +394,15 @@ function streets(batch){
       // Its upper edge is already in bridge(). A full wall plugs two vaults.
       if(id==='543109385'&&i<=2)continue;
       const a=points[i-1],b=points[i],len=hypot(...sub(b,a));
-      const [x,z]=mix(a,b,.5);
-      const wall=flat.at(x,0,z,-Math.atan2(b[1]-a[1],b[0]-a[0]));
+      const north=a[1]<-110,n=north?Math.ceil(len/2):1;
       const tall=id==='542989633'||id==='113560492'&&i>6;
       const h=tall?2.45:1.04;
-      wall.box('courses',0xb5a182,0,h-3.5,0,len+.25,7,.84);
-      wall.box('ashlar',0xc5b598,0,h+.06,0,len+.29,.18,.96);
+      for(let j=0;j<n;j++){
+        const [x,z]=mix(a,b,(j+.5)/n);
+        const wall=(north?t:flat).at(x,0,z,-Math.atan2(b[1]-a[1],b[0]-a[0]));
+        wall.box('courses',0xb5a182,0,h-3.5,0,len/n+.25,7,.84);
+        wall.box('ashlar',0xc5b598,0,h+.06,0,len/n+.29,.18,.96);
+      }
     }
   }
   // The aerial shows three canopies beside the tower.
@@ -437,11 +480,11 @@ export function compose({textured=true}={}){
   for(const [id,build] of Object.entries(civic)){
     batch.part(id);build(batch);
   }
-  for(const row of survey.fronts){
+  for(const row of [...survey.fronts,...survey.context]){
     if(civic[row.id])continue;
     const [x,z]=row.line[0];
-    detail.add(x,level(z),z,b=>frontageRow(b,[row],{resolve:rowSpec,
-      finish:row.id==='113553119'?exitRoof:undefined}));
+    detail.add(x,grade(x,z),z,b=>frontageRow(b,[row],{resolve:rowSpec,
+      finish:row.id==='113553119'?exitRoof:row.id==='113552873'?westWing:undefined}));
   }
   const rows=properties(survey.lots,{year:2026,fits,reserved:Object.keys(civic)});
   const entries=buildProperties(rows,{terrain:grade,detail,
@@ -464,7 +507,7 @@ export function compose({textured=true}={}){
   }
   for(const [x,z,h] of [[2.6,291,11.4],[-7.6,285.5,12],[-15,276,10],
     [3.9,335.6,10.3],[20.6,335.2,10.6],[4.3,343,9.6],[20,344,10.1]])tree(x,z,h,'lime');
-  for(const [x,z] of avenue){
+  for(const [x,z] of [...avenue,[77,-91],[75,-106],[72,-119],[69,-132]]){
     tree(x,z,5.2);
     batch.part('pit/'+x);
     frame(batch,ground).box('verge',0x75834b,x,.089,z,3.5,.032,4.1);

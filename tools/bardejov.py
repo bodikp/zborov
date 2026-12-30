@@ -115,6 +115,26 @@ for row in csv.DictReader((base/'footprints.csv').open()):
         R,G,B=rgb(*at)
         lots.append(dict(**common,at=np.round(at,2).tolist(),width=round(w,2),depth=round(d,2),yaw=round(math.atan2(v[0],v[1]),5),kind=row['building'],levels=levels,tone=0xa35840 if R>G*1.2 else 0x797875))
 
+# Complete the view beyond the working polygon. Endpoint indices in
+# the original BJ-OSM-01 ways preserve the party lines. Indented rear
+# wings are simplified into a first range, not added to the route.
+context=[]
+for key,front,rear in [
+        ('113552963',(0,14),(3,13)), ('113553323',(0,9),(1,8)),
+        ('113553356',(3,1),(4,0)), ('113553089',(6,5),(7,4)),
+        ('113553031',(4,3),(5,2)), ('113552961',(4,3),(0,2)),
+        ('113552873',(12,1),(13,0))]:
+    line,t=ways[key]
+    ring=coords(line)[:-1]
+    a,b=(ring[j] for j in front)
+    c,d=(ring[j] for j in rear)
+    context.append(dict(id=key,street=t['addr:street'],no=t['addr:streetnumber'],
+        level='L1',ring=ring,line=[a,b],rearLine=[c,d],
+        depth=round((math.dist(a,c)+math.dist(b,d))/2,2),levels=int(t['building:levels'])))
+    blocked.append(Polygon(ring))
+for key in ['276173933','276186339','276186342']:
+    walls.append(dict(id=key,points=coords(ways[key][0])))
+
 # Vegetation sample is a canopy candidate, never a claim about species.
 exclusion=unary_union(blocked+[path.buffer(3.2)]+[l.buffer(4.3) for s,l in road])
 trees=[]
@@ -125,6 +145,6 @@ for x in range(-238,161,7):
         R,G,B=rgb(a,b)
         if G>R*1.09 and G>B*1.08 and 30<G<135:
             trees.append([round(a,1),round(b,1),round(5+4*(135-G)/105,1)])
-out=dict(lots=lots,fronts=fronts,ways=streets,walls=walls,trees=trees)
+out=dict(lots=lots,fronts=fronts,ways=streets,walls=walls,trees=trees,context=context)
 (base/'survey.json').write_text('{\n'+',\n'.join('"'+k+'":[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in rows)+'\n]' for k,rows in out.items())+'\n}\n')
 print({k:len(v) for k,v in out.items()})

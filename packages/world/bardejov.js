@@ -1,4 +1,5 @@
 import scene from '../../scenes/locations/bardejov/radnicne/2026/scene.json' with {type:'json'};
+import north from '../../places/sk/localities/bardejov/north.json' with {type:'json'};
 import relief from '../../places/sk/localities/bardejov/relief.json' with {type:'json'};
 import {buildStreetGround} from '../renderer/street-ground.js';
 
@@ -29,10 +30,10 @@ function streetLevel(x,z){
 }
 // MP-100 GLO-30 is a surface model. Use only low-frequency relief
 // beyond the surveyed town, blending out the street profile at its edge.
-function distant(x,z){
-  const {heights:h,step}=relief;
-  const u=Math.max(0,Math.min(h[0].length-1,(x-relief.x)/step));
-  const v=Math.max(0,Math.min(h.length-1,(z-relief.z)/step));
+function sample(grid,x,z){
+  const {heights:h,step}=grid;
+  const u=Math.max(0,Math.min(h[0].length-1,(x-grid.x)/step));
+  const v=Math.max(0,Math.min(h.length-1,(z-grid.z)/step));
   const i=Math.min(h[0].length-2,Math.floor(u)),j=Math.min(h.length-2,Math.floor(v));
   const row=r=>h[r][i]+(u-i)*(h[r][i+1]-h[r][i]);
   return row(j)+(v-j)*(row(j+1)-row(j))-287.75;
@@ -48,8 +49,13 @@ export function grade(x,z){
   const depth=5.2+.25*ease((z-245)/20);
   const east=ease((x-22)/7)*ease((75-x)/23)*ease((z-204)/15)*ease((274-z)/14);
   const edge=ease((Math.hypot(x+35,z-180)-390)/260);
-  const local=streetLevel(x,z)-depth*pit-5.9*east;
-  return edge?local+edge*(distant(x,z)-local):local;
+  let local=streetLevel(x,z)-depth*pit-5.9*east;
+  // MP-182 captures the descent behind the church. Blend beyond the walk.
+  if(z < -100){
+    const weight=ease((-100-z)/24)*ease((z+285)/65)*ease((x+100)/40)*ease((180-x)/40);
+    local+=weight*(sample(north,x,z)-local);
+  }
+  return edge?local+edge*(sample(relief,x,z)-local):local;
 }
 
 const segments=route.slice(1).map((b,i)=>({a:route[i],b,r:i===11?1.94:i>=8&&i<=12?1.28:i>=21&&i<29?1.1:1.7}));
