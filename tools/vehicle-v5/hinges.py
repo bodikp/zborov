@@ -19,6 +19,8 @@ def pivot(key, c):
     if label == "Hatch":
         if c.key == "fabia":
             return "Hatch:z:-1.41:-1.307:1.464:0"
+        if c.key == "golf":
+            return "Hatch:z:-1.28:-1.596:1.423:0"
         x = c.back[0][0] + 0.063
         y = c.back[0][2] + 0.058
     return ":".join(map(str, [label, axis, theta, x, y, z]))

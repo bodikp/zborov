@@ -13,7 +13,11 @@ def bracket(c, tree, key):
     rear = key.startswith("Hatch")
     sign = -1 if rear else 1
     for s in (-1, 1):
-        y = s * (0.339 if rear else 0.504 if c.key == "fabia" else c.front[1][1] * 0.757)
+        y = s * (
+            0.162
+            if rear and c.key == "golf"
+            else 0.339 if rear else 0.504 if c.key == "fabia" else c.front[1][1] * 0.757
+        )
 
         def axle(y):
             return Vector((x, y, z))
@@ -22,7 +26,11 @@ def bracket(c, tree, key):
         for moving in (True, False):
             m = sign if moving else -sign
             xx = x + m * (
-                0.027 if rear else ((0.114 if c.key == "fabia" else 0.062) if moving else 0.017)
+                0.052
+                if rear and c.key == "golf" and moving
+                else (
+                    0.027 if rear else ((0.114 if c.key == "fabia" else 0.062) if moving else 0.017)
+                )
             )
             p = tree.ray_cast(Vector((xx, y, 2)), Vector((0, 0, -1)))[0]
             joint = key if moving else ""
@@ -43,8 +51,8 @@ def bracket(c, tree, key):
                     "Lift arm",
                     "steel",
                     (x + m * 0.006, y, z),
-                    (xx, y, p.z - 0.009),
-                    0.004 if c.key == "fabia" else 0.0021,
+                    (xx, y, p.z - (0.001 if c.key == "fabia" else 0.009)),
+                    0.0021,
                     joint,
                 )
             else:

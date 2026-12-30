@@ -139,7 +139,7 @@ def hatch_width(z):
     return 0.648 + 0.24 * (z - 0.94) - 0.38 * max(0, z - 1.14)
 
 
-def tail(on, hatch):
+def tail(on, hatch, width=hatch_width, mk6=None):
     """Divide a camera trace into two independent lenses at the hatch seam."""
     from functools import lru_cache
 
@@ -149,7 +149,7 @@ def tail(on, hatch):
         for _ in range(16):
             mid = (lo + hi) / 2
             p = on(mid, v, 0)
-            if abs(p.y) < hatch_width(p.z):
+            if abs(p.y) < width(p.z):
                 lo = mid
             else:
                 hi = mid
@@ -184,28 +184,44 @@ def tail(on, hatch):
             patch(
                 "Lens return", "seals", 18, 3, lambda u, v: light(edge, u, 0.005 - 0.007 * v), joint
             )
-        patch(
-            "Reverse lens",
-            "chrome",
-            32,
-            10,
-            lambda u, v: light(
-                0.051 + 0.89 * u if inner else 0.014 + (0.743 - 0.139 * v) * u,
-                0.396 + 0.319 * v,
-                0.007 + 0.001 * sin(v * pi),
-            ),
-            joint,
-        )
-        patch(
-            "Light guide",
-            "indicator",
-            32,
-            5,
-            lambda u, v: light(0.031 + 0.924 * u, 0.256 + 0.067 * v, 0.007 + 0.002 * sin(v * pi)),
-            joint,
-        )
+        if mk6:
+            patch(
+                "Reverse lens",
+                "chrome",
+                42,
+                10,
+                lambda u, v: light(
+                    0.026 + 0.948 * u, 0.712 + 0.219 * v, 0.007 + 0.002 * sin(pi * v)
+                ),
+                joint,
+            )
+            if not inner:
+                mk6.outer(light, joint)
+        else:
+            patch(
+                "Reverse lens",
+                "chrome",
+                32,
+                10,
+                lambda u, v: light(
+                    0.051 + 0.89 * u if inner else 0.014 + (0.743 - 0.139 * v) * u,
+                    0.396 + 0.319 * v,
+                    0.007 + 0.001 * sin(v * pi),
+                ),
+                joint,
+            )
+            patch(
+                "Light guide",
+                "indicator",
+                32,
+                5,
+                lambda u, v: light(
+                    0.031 + 0.924 * u, 0.256 + 0.067 * v, 0.007 + 0.002 * sin(v * pi)
+                ),
+                joint,
+            )
         pts.append(list(light(0 if inner else 1, 0, 0.005)))
-        pts.append(list(light(1, 1, 0.005)))
+        pts.append(list(light(0 if mk6 and inner else 1, 1, 0.005)))
     return [pts[i] for i in [0, 2, 1, 3]]
 
 
@@ -285,7 +301,9 @@ def mirror(c, s, joint):
     from trim import tube
 
     b, _, z = c.front[1]
-    b -= 0.069 if c.key == "kodiaq" else -0.035
+    b -= 0.069 if c.key == "kodiaq" else 0.091 if c.key == "golf" else -0.035
+    if c.key == "golf":
+        z -= 0.046
     tube(
         "Mirror arm",
         "seals",

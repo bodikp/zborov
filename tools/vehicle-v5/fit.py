@@ -167,7 +167,7 @@ def pair(c, rows):
                         if not i
                         else (
                             -c.F
-                            + (0.009 if c.key == "golf" else 0.132 if c.key == "octavia" else 0.086)
+                            + (0.027 if c.key == "golf" else 0.132 if c.key == "octavia" else 0.086)
                         )
                     ),
                     0,
@@ -185,6 +185,20 @@ def pair(c, rows):
             G = np.array(
                 [(x, k * y, z) for x, y, z in (c.front if s > 0 else c.back) for k in [1, -1]]
             )
+            if c.key == "golf":
+                # YCC-207. Estimated slim Victorian number plate, in metres.
+                plate = np.array(
+                    [(105, 414), (185, 430), (102, 442), (182, 461)]
+                    if i == 0
+                    else [(115, 375), (195, 396), (108, 403), (189, 425)]
+                )
+                corners = model(t, i)[2] + np.array(
+                    [(0, y, z) for z in [0.05, -0.05] for y in [-0.186, 0.186]]
+                )
+                out.append(((project(P, corners) - plate) / 5).ravel())
+                # Both photos are uncropped 4272x2856 from the same LX100.
+                focal = 1150 * (49, 50)[i] / 43.267
+                out.append(np.array([(h * 0.5 / np.tan(np.radians(p[5] / 2)) - focal) / 70]))
             if c.key == "octavia":
                 # EX-Z1080 originals are cropped. Unknown prior resampling.
                 fpx = 920 * 57 * 4560 / (43.267 * (2316, 2253)[i])

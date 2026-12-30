@@ -59,6 +59,28 @@ def audit(path):
             names,
         )
 
+    if "--combined" in sys.argv:
+        # Sweep every rigid joint together. Compare moving parts with each
+        # other as well as the stationary group. Screen wipers remain parked.
+        moving = sorted(k for k in parts if k and not k.startswith("Wipers:"))
+        parked = combine(sorted(set(parts) - set(moving)))
+        report = {}
+        for t in [0.01, 0.025] + [i / 20 for i in range(1, 21)]:
+            seen = [("Parked", parked)]
+            counts = Counter()
+            for k in moving:
+                obj, names = combine([k], t)
+                label = k.split(":")[0]
+                for other, (tree, labels) in seen:
+                    counts.update(
+                        f"{label} {names[i]} / {other} {labels[j]}" for i, j in obj.overlap(tree)
+                    )
+                seen.append((label, (obj, names)))
+            report[t] = dict(counts.most_common())
+        path.with_suffix(".combined.json").write_text(json.dumps(report, indent=1) + "\n")
+        print(path.stem, "simultaneous", [sum(v.values()) for v in report.values()], flush=True)
+        return
+
     # Closed position. Keep the complete candidate list, including intended
     # interfaces such as tyre/bead and mounting feet. Do not imply clearance
     # from successful motion alone. Names here are grouped by Blender base name.
@@ -96,4 +118,5 @@ def audit(path):
 
 
 for p in sys.argv[sys.argv.index("--") + 1 :]:
-    audit(Path(p))
+    if p != "--combined":
+        audit(Path(p))

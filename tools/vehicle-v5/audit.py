@@ -22,6 +22,9 @@ def check(folder):
         dims = np.array(get("-finish.dimensions"))
         target = np.array([c.L, c.W, c.H])
         motion = get("-finish.motion")
+        combined = get("-finish.combined")
+        assert len(combined) == 22
+        simultaneous = {t: sum(v.values()) for t, v in combined.items() if v}
         assert set(motion) == {"Front doors", "Rear doors", "Bonnet", "Hatch"}
         hits = {
             k: sum(sum(step.values()) for step in steps.values()) for k, steps in motion.items()
@@ -39,7 +42,8 @@ def check(folder):
             checks=errors[2:],
             max_landmark=[max(row) for row in scores],
             dimensions_pass=bool(np.all(np.abs(dims / target - 1) <= 0.005)),
-            motion_sample_pass=gap > 0 and not any(hits.values()),
+            combined_contacts=simultaneous,
+            motion_sample_pass=gap > 0 and not any(hits.values()) and not simultaneous,
             photo_pass=max(errors[:2]) < 3 and max(errors[2:]) < 5 and max(map(max, scores)) < 5,
         )
         geo = review.load(folder / (name + "-open.glb"), opened=True)

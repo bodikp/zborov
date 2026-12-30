@@ -84,6 +84,34 @@ liftback = {
 }
 
 
+golf = {
+    1: [
+        ("Grille", 1, 0, [78, 335, 281, 411]),
+        ("Badge rim", 1, 0, [135, 347, 177, 402]),
+        ("Display plate", 1, 0, [103, 415, 184, 462]),
+        ("Intake", 1, 0, [65, 435, 393, 531]),
+        ("Clear shell", 1, 1, [266, 326, 452, 416]),
+        ("Mirror shell", 1, 1, [641, 197, 720, 244]),
+    ],
+    2: [
+        ("Display plate", -1, 0, [110, 376, 195, 425]),
+        ("Badge rim", -1, 0, [151, 246, 179, 287]),
+        ("Rear reflector", -1, 1, [325, 478, 425, 494]),
+        ("Gate light", -1, 1, [266, 253, 348, 322]),
+        ("Corner light", -1, 1, [332, 250, 472, 327]),
+        ("Mirror shell", 1, 1, [801, 174, 844, 213]),
+    ],
+    3: [
+        ("Display plate", -1, 0, [126, 294, 216, 323]),
+        ("Badge rim", -1, 0, [165, 177, 196, 213]),
+        ("Rear reflector", -1, 1, [335, 341, 414, 353]),
+        ("Gate light", -1, 1, [279, 165, 347, 220]),
+        ("Corner light", -1, 1, [339, 162, 446, 218]),
+        ("Mirror shell", 1, 1, [770, 157, 814, 194]),
+    ],
+}
+
+
 def check(root, key="kodiaq", observations=regions):
     views = json.loads((root / f"{key}.json").read_text())
     parts = {}
@@ -121,3 +149,4 @@ def check(root, key="kodiaq", observations=regions):
 if __name__ == "__main__":
     check(Path(sys.argv[1]))
     check(Path(sys.argv[1]), "octavia", liftback)
+    check(Path(sys.argv[1]), "golf", golf)

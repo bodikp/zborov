@@ -1,0 +1,46 @@
+{
+ "0.01": {
+  "Bonnet Bonnet return / Parked Bucket ledge": 67,
+  "Bonnet Bonnet return / Parked Opening return": 61,
+  "Bonnet Bonnet return / Parked Body seals": 61,
+  "Bonnet Bonnet side fold / Parked Edge return": 52,
+  "Bonnet Bonnet end fold / Parked Opening return": 44,
+  "Bonnet Bonnet end fold / Parked Edge return": 42,
+  "Bonnet Bonnet side fold / Parked Opening return": 30,
+  "Bonnet Bonnet end fold / Parked Bucket ledge": 29,
+  "Bonnet Bonnet side fold / Parked Bucket ledge": 28,
+  "Bonnet Bonnet end fold / Parked Body enamel": 15,
+  "Bonnet Lift arm / Parked Opening return": 12,
+  "Hatch Lift arm / Parked Opening return": 6,
+  "Bonnet Bonnet side fold / Parked Body seals": 2
+ },
+ "0.025": {
+  "Bonnet Bonnet side fold / Parked Clear shell": 24,
+  "Bonnet Bonnet end fold / Parked Clear shell": 23
+ },
+ "0.05": {},
+ "0.1": {
+  "Front doors Inner door card / Parked Opening return": 52,
+  "Front doors Folded door edge / Parked Body seals": 17,
+  "Front doors Inner door card / Parked Body seals": 9,
+  "Front doors Door cap / Parked Opening return": 4
+ },
+ "0.15": {},
+ "0.2": {},
+ "0.25": {},
+ "0.3": {},
+ "0.35": {},
+ "0.4": {},
+ "0.45": {},
+ "0.5": {},
+ "0.55": {},
+ "0.6": {},
+ "0.65": {},
+ "0.7": {},
+ "0.75": {},
+ "0.8": {},
+ "0.85": {},
+ "0.9": {},
+ "0.95": {},
+ "1.0": {}
+}

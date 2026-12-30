@@ -91,3 +91,32 @@ The [long-lens side frame](https://commons.wikimedia.org/wiki/File:Skoda_Octavia
 5. The [steering sweep](liftback/octavia-gap.json) gives 43.68 mm minimum. The [sampled door, hatch and bonnet poses](liftback/octavia-finish.motion.json) give zero contacts. [Combined access render](liftback/access.jpg). The [closed report](liftback/octavia-finish.interfaces.json) still flags the silencer and floor, the mirror mount and glass, and seat and engine envelopes. It does not establish a collision-free car.
 
 The twelve extra angles show the rear glass, quarter panel and roof now meeting more plausibly. The front still lacks depth at the optics and lower intake. The side windows remain angular and the lower rear corner and tailpipes need refinement. This model fails visual review and withheld-photo targets. Other vehicles retain checkpoint 2 geometry.
+
+## Fourth checkpoint · Golf VI five-door
+
+[Cycles](golf/golf-cycle.png) · [Clay](golf/golf-clay.jpg) · [Reflections](golf/golf-stripe.jpg) · [Measurements](golf/scorecard.json)
+
+Retained the YCC 207 training pair and the silver MY11 rear check. Excluded the [German front](https://commons.wikimedia.org/wiki/File:VW_Golf_(VI)_front_20110115.jpg) and [rear](https://commons.wikimedia.org/wiki/File:VW_Golf_(VI)_rear_20110115.jpg) after inspecting the door count. Those are three-door cars. There is still no independent five-door front result.
+
+| Mean distance at 920 wide | Previous | Revised |
+|---|---:|---:|
+| White front | 1.85 | 1.62 |
+| White rear | 1.69 | 1.39 |
+| Silver rear | 12.91 | 14.16 |
+
+The white views use traced lamp corners and constrained handles and plates. They do not establish accuracy of the body between those points. The [silver camera diagnostic](golf/golf-camera.json) assumes a 4000 × 3000 native TZ10 frame cropped to 3681 × 1936, using the EXIF 158 mm equivalent, visible tyre extents, hubs, spoiler, backlight and body. This changes the error to 13.90 px. The upper lamp points still miss horizontally by approximately 20 px. Retain the primary result and the regression. The silver shot has been inspected during development.
+
+### Interventions
+
+1. Estimated the YCC 207 plate dimensions from its appearance as 372 × 100 mm after trying 372 × 134 mm. Used the 49 and 50 mm equivalent LX100 fields as soft priors, assuming full frames. Reworked bumper sections, shoulder, side glazing and quarter post. Split the tail lights at the moving hatch seam. The lower inner landmark on the Golf follows the inboard extremity. The Scout retains its original seam convention. The first bumper pocket buried the plate and caused 51 mesh crosses at the floor. Tapering the offset above the floor and changing the mount restored visibility and cleared the master test.
+2. Reused the shared wheel section with estimated 15-inch rims, 195 mm tyres and fifteen spokes. Moved the side mirrors back, changed grille sweep and lamp bowls and cut a 36 mm recessed duct into the actual front bumper. Shortened fins after finding crossings with the dividers. [Component report](golf/golf-regions.json) and projections for [front](golf/golf-regions-1.png), [rear](golf/golf-regions-2.png) and [silver](golf/golf-regions-3.png). The fitted front grille went from a 16.9 px worst edge in an early rebuild to 3.0 px. Intake bounds include the hidden recess walls. Their worst edge still misses by 9.7 px. The fitted rear corner lamp misses by 8.6 px.
+3. Replaced the rounded bar over the backlight with a swept, capped spoiler loft and brake strip. The first roof transition exposed the two knuckles. Raising the roof over them caused collisions when opening. Tested candidate pivots, then cut two clearance slots in the roof and its return at the arm locations. The revised pivot is at x −1.596 m and z 1.423 m. [Independent poses](golf/golf-finish.motion.json) and [steering clearance](golf/golf-gap.json). The minimum steering gap fell from 21.76 to 16.46 mm after the wheel change.
+4. Reviewing the extra angles shows a cleaner spoiler transition and a less boxy back door. The side shoulder still has a hard ridge. The headlamps have shallow raised bowls, the hatch lacks a convincing lower return and the bumper has too little curvature around the corners. [Closed mesh candidates](golf/golf-finish.interfaces.json) include lens edges, bonnet and body, seat and wheel housing contacts. Visual and independent photo acceptance remain open.
+
+### Opening tests across the four vehicles
+
+The five independent samples begin at 5% travel. Added a second sweep at 1%, 2.5%, then 5% increments through full travel. All rigid opening groups move together, with wheels straight and wipers parked. Each moving joint is checked against the fixed group and all other moving joints. The first sweep found the rear door pressing crossing the fixed wheel lip at 1% on the Golf (273 triangle pairs), 1Z (262) and Scout (177). Split each lip using the door field and attached the forward portion to the rear door joint. The 22 repeated poses gave zero detected pairs on all three.
+
+The Fabia showed 449 contacts at 1%, 47 at 2.5% and 82 at 10%. Localized the first two to the front corners of the bonnet liner near the lamp buckets and to the lift arms. Retracted the reinforcement over the optics using the master surface to preserve depth. Reduced the lift arm radius and moved its mount closer to the sheet. Trimmed the trailing end of the front door lining where it crossed the centre post at 10%. The repeated synchronized sweep found zero pairs at all 22 positions. These changes concern openings only. The Fabia photo errors remain above target.
+
+[Original contact reports](golf/before/) · [Golf](golf/golf-finish.combined.json) · [Fabia](golf/fabia-finish.combined.json) · [Octavia](golf/octavia-finish.combined.json) · [Kodiaq](golf/kodiaq-finish.combined.json) · [Access render](golf/access.jpg). No continuous sweep, arbitrary independent timing or wiper clearance certification. Closed meshes still have unclassified intersections.

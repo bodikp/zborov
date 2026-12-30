@@ -7,6 +7,7 @@ from body import mesh
 
 
 def master(c):
+    golf = c.key == "golf"
     suv = c.key == "kodiaq"
     sedan = c.key == "octavia"
     F, W, H = c.F, c.w - (0.010 if suv else 0.008), c.H - (0.035 if suv else 0)
@@ -31,8 +32,8 @@ def master(c):
         row(F - 0.148, f + 0.024, -0.339, W * 0.63, f - 0.026, -0.019)
         row(F - 0.286, f + 0.058, -0.257, W * 0.67, f + 0.021, -0.006)
     else:
-        row(F - 0.028, f, -0.327, W * 0.62, f - 0.054, -0.022)
-        row(F - 0.063, f + 0.036, -0.312, W * 0.63, f - 0.036, -0.011)
+        row(F - 0.083, f, -0.272, W * 0.62, f - 0.054, -0.022)
+        row(F - 0.122, f + 0.036, -0.253, W * 0.63, f - 0.036, -0.011)
         row(F - 0.207, f + 0.092, -0.227, W * 0.67, f + 0.036, -0.002)
     row(c.A + 0.13, bz - 0.063, -0.03, W * 0.74, bz - 0.116, 0)
     row(b + 0.296, bz - 0.019, -0.132, by, bz - 0.066, -0.002)
@@ -53,8 +54,8 @@ def master(c):
     row((a + d) * 0.5, H + 0.004, 0, ay + 0.062, (bz + ez) * 0.5 + 0.015, 0, 1)
     row(d + 0.385, H - 0.008, 0.013, dy + 0.044, ez - 0.004, 0, 1)
     row(d + 0.217, H - 0.03, 0.025, dy + 0.038, ez + 0.003, 0, 1)
-    row(d + 0.105, dz + 0.072, 0.049, dy + 0.026, ez + 0.008, 0, 1)
-    row(d - 0.001, dz + 0.025, 0.055, dy + 0.014, ez + 0.009, 0, 1)
+    row(d + 0.105, dz + (0.113 if golf else 0.072), 0.049, dy + 0.026, ez + 0.008, 0, 1)
+    row(d - 0.001, dz + (0.068 if golf else 0.025), 0.055, dy + 0.014, ez + 0.009, 0, 1)
     row(
         (d + e) * 0.5 - 0.085,
         (dz + ez) * 0.5 + 0.023,
@@ -118,6 +119,9 @@ def master(c):
                 z -= 0.031 * (x + 0.394) ** 2
             # Let the luggage deck rise independently of the side glass.
             h = 0.931 - 0.012 * x + 0.021 * max(0, min(1, (-x - 1.64) / 0.38))
+        if golf and d + 0.1 < x <= a + 0.122:
+            z -= 0.016 * (x + 0.58) ** 2
+            h = 0.951 - 0.037 * x
         strip = []
         for j, u in enumerate(us):
             # smooth corners of planform at ends, maintain full width near axles
@@ -165,7 +169,7 @@ def master(c):
             sweep = 0.36 * v * v + 0.64 * v**8
             if sedan and x > c.A + 0.13:
                 sweep = 0.88 * v**2.56 + 0.12 * v**8
-            if suv and x > c.A + 0.13:
+            if (suv or golf) and x > c.A + 0.13:
                 sweep = v**2.85
             if suv and x < d + 0.217:
                 sweep = v**4
@@ -212,6 +216,17 @@ def master(c):
         )
         rings.sort()
 
+    if golf:
+        rings.extend(
+            [
+                (0.527, 0.021, 0.071, -0.004),
+                (0.571, 0.025, 0.074, -0.006),
+                (0.746, 0.019, 0.071, -0.023),
+                (0.801, 0.012, 0.065, -0.031),
+            ]
+        )
+        rings.sort()
+
     def lower(i, j, k):
         x, y, z = vs[top[i][j]]
         t, front, tail, side = rings[k]
@@ -221,6 +236,18 @@ def master(c):
         a = max(0, min(1, 1 + (x - start) / 0.48))
         b = max(0, min(1, 1 + (end - x) / 0.48))
         low = c.lower + 0.028 * a + (0.019 if suv else 0.11) * b
+        if golf:
+            front += 0.058 * min(1, max(0, (t - 0.19) * 6.5))
+            low += 0.023 * a
+            side -= (a + b) * 0.034 * max(0, (t - 0.75) / 0.25) ** 2
+            x += (0.047 * b - 0.031 * a) * max(0, (t - 0.77) / 0.23) ** 2
+            tail -= 0.031 * max(0, min(1, (t - 0.048) * 21, (0.43 - t) * 10)) * max(0, 1 - v**4)
+            tail -= (
+                0.073
+                * max(0, min(1, (t - 0.501) * 22, (0.839 - t) * 21))
+                * max(0, min(1, (0.465 - v) * 9))
+            )
+            tail += 0.012 * min(1, t / 0.61) * min(1, v / 0.45) ** 2 * min(1, (1 - t) * 6)
         if sedan:
             low += 0.036 * a + 0.031 * b
             side -= (a + b) * 0.046 * max(0, (t - 0.75) / 0.25) ** 2

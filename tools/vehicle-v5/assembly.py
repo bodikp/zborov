@@ -35,9 +35,12 @@ def part(name, faces, mat, joint="", depth=0):
     return o
 
 
-def cut(faces, field, gap=0.005):
+def cut(faces, field, gap=0.005, relief_cut=None):
     inside, outside = split(faces, field)
     leaf, line = split(inside, lambda *p: field(*p) - gap)
+    if relief_cut:
+        line = relief_cut(line)
+        outside = relief_cut(outside)
     part("Shut line", line, "seals", "", 0.006)
     return leaf, outside
 
@@ -48,70 +51,6 @@ def pane(faces, field, joint):
     part("Reveal", rubber, "seals", joint, 0.004)
     part("Glazing", glass, "safety glass", joint, 0.013)
     return outside
-
-
-def spokes(c):
-    """Ruled faces with folded sidewalls. Profiles are normalized to tyre radius."""
-    for X, T in ((c.A, c.T), (c.D, c.U)):
-        for s in (1, -1):
-            joint = f"wheel:{X}:{c.R}:{-s*T}"
-            suv = c.key == "kodiaq"
-            count = 5 if suv else 10 if c.key == "golf" else 6
-            for i in range(count):
-                for sign in ((1, -1) if suv else (1,)):
-
-                    def face(u, v):
-                        # The Scout spoke bifurcates, then tapers into the outer rim.
-                        r = 0.212 + 0.385 * u
-                        if suv:
-                            centre = sign * (0.135 + 0.182 * smooth(u * 1.28)) - 0.064 * sin(pi * u)
-                            half = 0.124 - 0.065 * u + 0.043 * u**8
-                        elif c.key == "golf":
-                            centre = 0.025 * sin(pi * u)
-                            half = 0.156 - 0.089 * u + 0.037 * u**9
-                        else:
-                            centre = -0.031 * sin(pi * u)
-                            half = 0.349 - 0.185 * u + 0.108 * u**8
-                        a = 2 * pi * i / count + centre + half * (2 * v - 1)
-                        depth = 0.277 + 0.032 * sin(pi * u) - 0.023 * (2 * v - 1) ** 6
-                        if suv:
-                            depth -= 0.028 * (1 - u) ** 4 + 0.023 * max(0, (2 * v - 1) * sign)
-                        return (X + c.R * r * cos(a), s * (T + c.R * depth), c.R * (1 + r * sin(a)))
-
-                    patch("Cast spoke", "wheel alloy", 16, 8, face, joint)
-                    for edge in (0, 1):
-
-                        def wall(u, v):
-                            x, y, z = face(u, edge)
-                            return (x, y - s * 0.034 * v, z)
-
-                        patch("Spoke return", "steel", 16, 2, wall, joint)
-            for j in range(5):
-                a = 2 * pi * (j + 0.5) / 5
-                oval(
-                    "Hub recess",
-                    "seals",
-                    (X + 0.135 * c.R * cos(a), s * (T + 0.282 * c.R), c.R * (1 + 0.135 * sin(a))),
-                    (0.011, 0.004, 0.011),
-                    joint,
-                )
-
-
-def wheels(c):
-    before = set(bpy.context.scene.objects)
-    panels.wheels(c.key != "octavia")
-    for o in set(bpy.context.scene.objects) - before:
-        if o.name.startswith("Hub cap spoke"):
-            bpy.data.objects.remove(o, do_unlink=True)
-            continue
-        _, x, r, y = o["joint"].split(":")
-        x = float(x)
-        y = -float(y)
-        X, T = (c.A, c.T) if x > 0 else (c.D, c.U)
-        Y = T if y > 0 else -T
-        o["joint"] = f"wheel:{X}:{c.R}:{-Y}"
-        for v in o.data.vertices:
-            v.co = Vector((X, Y, c.R)) + (v.co - Vector((x, y, 0.293))) * (c.R / 0.293)
 
 
 def build(name, folder):
@@ -172,6 +111,15 @@ def build(name, folder):
         belt = liftback.belt_line
         centre = lambda z: c.mid - 0.169 * max(0, z - 0.94) / 0.45
 
+    golf = name == "golf"
+    if golf:
+        import liftback
+        import golf as mk6
+
+        end = mk6.end_line
+        top = mk6.top_line
+        centre = lambda z: c.mid - 0.123 * max(0, z - 0.977) / 0.445
+
     def sides(x, y, z):
         return min(
             abs(y) - (0.57 if not suv else 0.613),
@@ -191,6 +139,8 @@ def build(name, folder):
             ) + f" doors:y:{-s*1.03}:{c.mid if i else b-.048}:0:{-s*(c.w-.072)}"
 
             def window(x, y, z):
+                if golf:
+                    return mk6.side_window(x, y, z, centre, start)
                 if sedan:
                     return liftback.side_window(x, y, z, centre, start)
                 back = end(max(ez, z)) + 0.044
@@ -220,42 +170,22 @@ def build(name, folder):
                     (0.021, 0.021, 0.016),
                     joint,
                 )
-            if i and sedan:
+            if i and (sedan or golf):
 
                 def divider(u, v):
                     z = 0.984 + 0.314 * u
                     x = -0.906 - 0.025 * v - 0.064 * u
+                    if golf:
+                        z = 1.017 + 0.378 * u
+                        x = -1.045 - 0.024 * v - 0.095 * u
                     p, n, *_ = tree.ray_cast(Vector((x, 1.2 * s, z)), Vector((0, -s, 0)))
                     return p + n * 0.001
 
                 patch("Quarter light post", "seals", 28, 5, divider, joint)
-            if not i and (suv or sedan):
+            if not i:
                 from scout import mirror
 
                 mirror(c, s, joint)
-            elif not i:
-                tube(
-                    "Mirror arm",
-                    "seals",
-                    (b - 0.207, s * (c.w - 0.16), bz + 0.043),
-                    (b - 0.199, s * (c.w + 0.036), bz + 0.087),
-                    0.023,
-                    joint,
-                )
-                oval(
-                    "Mirror shell",
-                    "enamel",
-                    (b - 0.189, s * (c.w + 0.048), bz + 0.091),
-                    (0.078, 0.115, 0.057),
-                    joint,
-                )
-                oval(
-                    "Mirror glass",
-                    "chrome",
-                    (b - 0.242, s * (c.w + 0.051), bz + 0.09),
-                    (0.026, 0.089, 0.043),
-                    joint,
-                )
     if suv:
         skin = pane(
             skin,
@@ -272,39 +202,35 @@ def build(name, folder):
     hood = f"Bonnet:z:1.00:{b+.092}:{bz}:0"
     from scout import hatch_width
 
+    if golf:
+        hatch_width = mk6.hatch_width
     lid, skin = cut(
         skin,
         lambda x, y, z: min(
             d + 0.06 - x,
-            z - (0.64 if not suv else 0.694),
+            z - (0.67 if golf else 0.64 if not suv else 0.694),
             (
                 hatch_width(z) - abs(y)
-                if suv
+                if suv or golf
                 else (
-                    (
-                        0.507
-                        + 0.059 * smooth((z - 0.739) / 0.282)
-                        + 0.062 * smooth((z - 1.035) / 0.06)
-                        - abs(y)
-                        - 0.060 * smooth((z - ez) / 0.31)
-                    )
-                    if sedan
-                    else 0.616
-                    + 0.101 * smooth((z - ez + 0.18) / 0.18)
+                    0.507
+                    + 0.059 * smooth((z - 0.739) / 0.282)
+                    + 0.062 * smooth((z - 1.035) / 0.06)
                     - abs(y)
-                    - 0.077 * smooth((z - ez) / 0.41)
+                    - 0.060 * smooth((z - ez) / 0.31)
                 )
             ),
         ),
+        relief_cut=mk6.hinge_slots if golf else None,
     )
     lid = pane(
         lid,
         lambda x, y, z: min(
             d - x,
-            z - ez,
+            z - ez - (0.029 if golf else 0),
             x - e + 0.096 - 0.1 * (y / ey) ** 2 if sedan else 1,
-            dz - z,
-            ey + (dy - ey) * (z - ez) / (dz - ez) - abs(y),
+            dz - z + (0.012 if golf else 0),
+            ey + (dy - ey) * (z - ez) / (dz - ez) - abs(y) + (0.014 if golf else 0),
         ),
         hatch,
     )
@@ -324,7 +250,7 @@ def build(name, folder):
         skin,
         lambda x, y, z: (
             liftback.screen(x, y, z, a, b, ay, by, bz, scuttle)
-            if sedan
+            if sedan or golf
             else min(
                 scuttle(y) - x,
                 x - a - 0.09 + 0.102 * (y / ay) ** 2,
@@ -346,6 +272,8 @@ def build(name, folder):
         wiper = f"Wipers:screen:1.01:{pin.x}:{pin.z}:{-pin.y}"
         patch("Wiper blade", "seals", 44, 4, blade, wiper)
         tube("Wiper arm", "seals", pin, blade(0.55, 0.5), 0.005, wiper)
+    if golf:
+        skin = mk6.duct(skin)
     part("Fixed panels", skin, "enamel")
     from details import faces
 
@@ -383,7 +311,19 @@ def build(name, folder):
                     x + r * cos(t), c.R + 0.008 + r * sin(t), 0.002 + 0.008 * (1 - v) ** 0.55
                 )
 
-            patch("Arch lip", "seals" if suv else "enamel", 84, 6, arch)
+            finish = "seals" if suv else "enamel"
+            lip = patch("Arch lip", finish, 84, 6, arch)
+            if x == c.D:
+                # A rear door carries the forward portion of its wheel arch.
+                # Share the door field and the 5 mm gap with the skin.
+                vertices = [tuple(v.co) + tuple(v.normal) for v in lip.data.vertices]
+                faces = [[vertices[i] for i in f.vertices] for f in lip.data.polygons]
+                bpy.data.objects.remove(lip, do_unlink=True)
+                inside, fixed = split(faces, sides)
+                leaf, _ = split(inside, lambda *p: sides(*p) - 0.005)
+                joint = f"Rear doors:y:{-s*1.03}:{c.mid}:0:{-s*(c.w-.072)}"
+                part("Arch lip", fixed, finish)
+                part("Door arch lip", leaf, finish, joint)
         x1 = c.D + c.R + 0.063
         x2 = c.A - c.R - 0.063
         patch(
@@ -415,28 +355,31 @@ def build(name, folder):
     if sedan:
         liftback.hardware(c, tree)
     if not sedan:
-        patch(
-            "Spoiler",
-            "enamel",
-            52,
-            20,
-            lambda u, v: (
-                d - 0.068 - 0.062 * cos(2 * pi * v) * sin(pi * u) ** 0.26,
-                dy * (2 * u - 1),
-                dz + 0.051 - 0.033 * (2 * u - 1) ** 2 + 0.028 * sin(2 * pi * v),
-            ),
-            hatch,
-        )
+        if golf:
+            mk6.visor(tree, hatch)
+        else:
+            patch(
+                "Spoiler",
+                "enamel",
+                52,
+                20,
+                lambda u, v: (
+                    d - 0.068 - 0.062 * cos(2 * pi * v) * sin(pi * u) ** 0.26,
+                    dy * (2 * u - 1),
+                    dz + 0.051 - 0.033 * (2 * u - 1) ** 2 + 0.028 * sin(2 * pi * v),
+                ),
+                hatch,
+            )
 
-        # Loft the underside into the actual hatch above the glass.
-        def web(u, v):
-            y = dy * (2 * u - 1) * 0.966
-            z = dz + 0.053 - 0.031 * (y / dy) ** 2
-            skin = tree.ray_cast(Vector((d + 0.008, y, 2)), Vector((0, 0, -1)))[0]
-            edge = Vector((d - 0.068, y, z - 0.01))
-            return edge.lerp(skin, v)
+            # Loft the underside into the actual hatch above the glass.
+            def web(u, v):
+                y = dy * (2 * u - 1) * 0.966
+                z = dz + 0.053 - 0.031 * (y / dy) ** 2
+                skin = tree.ray_cast(Vector((d + 0.008, y, 2)), Vector((0, 0, -1)))[0]
+                edge = Vector((d - 0.068, y, z - 0.01))
+                return edge.lerp(skin, v)
 
-        patch("Spoiler web", "enamel", 52, 8, web, hatch)
+            patch("Spoiler web", "enamel", 52, 8, web, hatch)
         arm = tree.ray_cast(Vector((-3, 0, ez + 0.053)), Vector((1, 0, 0)))[0]
         if arm:
             arm.x -= 0.023
@@ -468,16 +411,14 @@ def build(name, folder):
     from structure import structure
 
     structure(c, tree, hatch, hood)
-    if suv or sedan:
-        from running_gear import alloy
+    from running_gear import alloy
 
-        if sedan:
-            alloy(c, 0.2032, 0.205, spokes=6)
-        else:
-            alloy(c, 0.2413, 0.235)
+    if sedan:
+        alloy(c, 0.2032, 0.205, spokes=6)
+    elif suv:
+        alloy(c, 0.2413, 0.235)
     else:
-        wheels(c)
-        spokes(c)
+        alloy(c, 0.1905, 0.195, spokes=15)
     from hinges import pivot
 
     for obj in bpy.context.scene.objects:

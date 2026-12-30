@@ -3,6 +3,7 @@
 import bpy, sys, numpy as np
 from pathlib import Path
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "vehicle-v4"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -26,11 +27,36 @@ trim.accessories(o, t)
 panels.wheels()
 interior.cabin(o)
 interior.structure(o)
+master_tree = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get())
 for part in list(bpy.context.scene.objects):
     name = part.name.split(".")[0]
 
     if "joint" in part:
         part["joint"] = pivot(part["joint"], cars["fabia"])
+    if name in ["Inner door card", "Door cap", "Folded door edge"] and part["joint"].startswith(
+        "Front"
+    ):
+        for v in part.data.vertices:
+            v.co.x += 0.031 * max(0, min(1, (-v.co.x - 0.182) / 0.114))
+    # Retract the liner at both optics, preserving depth below the bonnet.
+    if name in [
+        "Bonnet return",
+        "Bonnet end fold",
+        "Bonnet side fold",
+        "Reinforcement",
+        "Acoustic liner",
+    ]:
+        for v in part.data.vertices:
+            x, y, z = v.co
+            crop = (
+                0.129 * max(0, min(1, (x - 1.41) / 0.26)) * max(0, min(1, (abs(y) - 0.292) / 0.157))
+            )
+            if crop:
+
+                def height(u):
+                    return master_tree.ray_cast(Vector((u, y, 2)), Vector((0, 0, -1)))[0].z
+
+                v.co = Vector((x - crop, y, z + height(x - crop) - height(x)))
     if name == "Front jamb":
         for v in part.data.vertices:
             v.co.x += 0.068
@@ -67,9 +93,7 @@ for part in list(bpy.context.scene.objects):
         if p.center.dot(p.normal) < 0:
             part.data.flip_normals()
 from structure import bracket
-from mathutils.bvhtree import BVHTree
 
-master_tree = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get())
 for key in [panels.hatch, panels.bonnet]:
     bracket(cars["fabia"], master_tree, pivot(key, cars["fabia"]))
 trim.box("Plate backing", "seals", (1.977, 0, 0.488 + delta[1]), (0.035, 0.526, 0.116), 0.008)

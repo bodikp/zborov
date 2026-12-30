@@ -36,7 +36,9 @@ for key in "${cars[@]}"; do
   fi
 done
 run_blender "$t/motion.py" "$d"/{fabia,golf,octavia,kodiaq}-finish.glb
+run_blender "$t/motion.py" --combined "$d"/{fabia,golf,octavia,kodiaq}-finish.glb
 python "$t/audit.py" "$d"
 python "$t/calibration.py" "$d"
 python "$t/regions.py" "$d"
 python "$t/profile_check.py" "$d"
+python "$t/golf_check.py" "$d"
