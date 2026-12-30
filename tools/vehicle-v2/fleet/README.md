@@ -14,7 +14,7 @@ kit.finish(0,0,{paint:'#204c43'});
 drive(12);
 ```
 
-Call drive with elapsed seconds on each frame. Pass {textured:false} as the second argument to fleetStudy to skip the added maps and finish overrides. This leaves the base workshop materials including its stock road film. Use the shared renderer's --clay override to ignore every material, including transparent glass. The rig uses existing simplified opening axes, including a top-hinged rear on the Sprinter. Tests cover transforms and action availability, not exact hinge kinematics or collision clearance.
+Call drive with elapsed seconds on each frame. Pass {textured:false} as the second argument to fleetStudy to skip the added maps and finish overrides. This leaves the base workshop materials including its stock road film. Use the shared renderer's --clay override to ignore every material, including transparent glass. The rig uses simplified opening axes, including paired side hinges for the Sprinter cargo doors. Tests cover transforms and action availability, not exact hinge kinematics or collision clearance.
 
 ## Repeat
 
@@ -174,3 +174,7 @@ fitment.mjs verifies tyre widths, front and rear tracks, axle positions, rolling
 ## E17 · Kodiaq hatch
 
 The default study includes the [Scout hatch and bumper](../../../docs/experiments/vehicle-realism-v2/comparisons/E17/README.md). Use --e16 with raster.mjs to reproduce the previous hatch. Run check.mjs to verify badge clearance and fixed reflectors.
+
+## E18 · Rear access
+
+Run `node tools/vehicle-v2/fleet/access.mjs "$d/final"` after export. It checks the actual Hatch control and writes temporary open GLBs for inspection. Use the existing -back cameras from orbit_views.py. Pass --e17 to raster.mjs to reproduce the older one-piece Sprinter hatch. See [inspection renders](../../../docs/experiments/vehicle-realism-v2/comparisons/E18/README.md).

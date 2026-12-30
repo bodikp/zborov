@@ -159,7 +159,7 @@ export function ends({apron,coach,bare,wrap,focus,key,l,w,y0,waist,d,paint,steel
   box(-l+.012,base+.064,0,.158,.137,w*2-.2,sprinter?black:paint,.059);
 }
 
-export function tailgate({surface,paint,l,d,waist,y0,key,black,bright,rod,oval,material,fixed,panels,hatch=false}){
+export function tailgate({surface,paint,l,d,waist,y0,key,black,bright,rod,oval,material,fixed,panels,hatch=false,rear=false}){
   const edge=d-.094;
   const top=waist-.116;
   const van=key==='t5'||key==='sprinter',scout=key==='kodiaq';
@@ -170,9 +170,10 @@ export function tailgate({surface,paint,l,d,waist,y0,key,black,bright,rod,oval,m
     return [-l-.009*Math.sin(Math.PI*v)-roll-h,y0+(top-y0+.032*(1-r*r))*v,z];
   }
   const revised=scout&&hatch&&panels;
+  const separate=revised||(rear&&panels);
   const seam=revised?.55:split+.046;
-  const stationary=revised?fixed:draw=>draw();
-  if(revised){
+  const stationary=separate?fixed:draw=>draw();
+  if(separate){
     fixed(()=>surface(paint,48,24,(u,v)=>skin((2*u-1)*edge,v*seam)));
     surface(paint,48,20,(u,v)=>skin((2*u-1)*edge,seam+v*(1-seam)));
   }else surface(paint,48,panels?44:18,(u,v)=>skin((2*u-1)*edge,v));
@@ -185,8 +186,15 @@ export function tailgate({surface,paint,l,d,waist,y0,key,black,bright,rod,oval,m
     for(const s of [-1,1]){
       stroke(u=>skin(s*edge*(lip+.084*u),seam+(.993-seam)*u,.003),.0036,black);
     }
+    if(rear&&van)fixed(()=>{
+      const red=material('rear reflector',0x980812,.21,.21);
+      for(const s of [-1,1]){
+        surface(red,12,4,(u,t)=>skin(s*edge*(.694+.194*u),.079+.048*t,.021));
+      }
+    });
     if(scout||key==='sprinter')stationary(()=>{
-      surface(black,48,20,(u,v)=>skin((2*u-1)*edge,v*(split-.019),.006));
+      const bumper=rear&&!scout?material('bumper polymer',0x484950,.62,.03):black;
+      surface(bumper,48,20,(u,v)=>skin((2*u-1)*edge,v*(split-.019),.006));
       if(revised){
         const red=material('rear reflector',0x990d09,.21,.18);
         // Recessed reflector band and the silver rear guard.
@@ -200,11 +208,14 @@ export function tailgate({surface,paint,l,d,waist,y0,key,black,bright,rod,oval,m
         for(const s of [-1,1]){
           surface(black,16,5,(u,t)=>guard(s*(.645+.227*u-.041*t),.2+.385*t,.021));
         }
-      }else stroke(u=>skin((2*u-1)*edge,.13,.012),scout?.016:.007,scout?bright:black);
+      }else if(!rear)stroke(u=>skin((2*u-1)*edge,.13,.012),scout?.016:.007,scout?bright:black);
     });
     if(key==='sprinter'){
       stroke(u=>skin(0,.333+.667*u,.006),.009,black);
-      stroke(u=>skin(.038+.18*u,.694,.02),.019,black);
+      if(rear){
+        stroke(u=>skin(.038+.18*u,.934,.024),.022,black);
+        surface(black,56,4,(u,t)=>skin((2*u-1)*edge,.731+.036*t,.017));
+      }else stroke(u=>skin(.038+.18*u,.694,.02),.019,black);
     }else{
       const v=revised?1.006:scout?.87:.902;
       const [x,y]=skin(0,v,.017);
@@ -213,6 +224,12 @@ export function tailgate({surface,paint,l,d,waist,y0,key,black,bright,rod,oval,m
       if(revised){
         // Liftgate pull below the badge and above the number plate.
         surface(black,48,4,(u,t)=>skin(.82*(u-.5),.889+.04*t,.021));
+      }else if(rear){
+        if(key==='t5'){
+          surface(paint,32,8,(u,t)=>skin(.61*(u-.5),.763+.074*t,.034+.012*Math.sin(t*Math.PI)));
+          stroke(u=>skin(.57*(u-.5),.76,.029),.006,black);
+          surface(paint,48,8,(u,t)=>skin(2*edge*(u-.5),.465+.063*t,.02*Math.sin(t*Math.PI)));
+        }
       }else stroke(u=>skin(.62*(u-.5),v-.089,.012),.012,bright);
     }
   }

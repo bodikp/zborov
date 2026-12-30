@@ -351,3 +351,7 @@ Corrected hub depths and tyre widths across four vehicles. Mean hub error fell f
 ## E17 · Kodiaq hatch and stationary bumper
 
 Fixed the hidden rear badge, split the bumper from the moving hatch and added reflectors and guard geometry. Discarded a cabin and nose change that failed the oblique photos. [Studio checks and measured tradeoffs](comparisons/E17/README.md).
+
+## E18 · Rear access
+
+Separated the remaining bumpers and split the Sprinter cargo doors around independent vertical hinges. [Open and parked comparisons](comparisons/E18/README.md).
