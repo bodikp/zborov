@@ -142,7 +142,14 @@ function junction(batch,t,strip){
   for(let i=0;i<64;i++){
     const a=i*PI/32,b=(i+1)*PI/32;
     const band=(r,y,s,h,m,c)=>island.quad(m,c,radial(a,r,y),radial(b,r,y),radial(b,s,h),radial(a,s,h));
-    band(7.83,.079,13.75,.079,'asphalt',0x646263);
+    // The southern road starts climbing at z=318. A single chord
+    // across the slope change covers the dashes beside the pavement.
+    const rise=angle=>sin(angle)>0?min(13.75,(318-308.72)/sin(angle)):13.75;
+    const road=(angle,r)=>radial(angle,r,.079);
+    const u=rise(a),v=rise(b);
+    island.quad('asphalt',0x646263,road(a,7.83),road(b,7.83),road(b,v),road(a,u));
+    if(u<13.75||v<13.75)
+      island.quad('asphalt',0x646263,road(a,u),road(b,v),road(b,13.75),road(a,13.75));
     band(7.63,.086,7.82,.086,'stripe',0xdad6cb);
     band(7.42,.075,7.42,.175,'bandStone',0xb7afa2);
     band(5.63,.195,7.42,.175,'paving',0xb18270);
@@ -219,6 +226,29 @@ function junction(batch,t,strip){
       const p=add(middle,direction,sign*i);
       strip([add(p,normal,-1.49),add(p,normal,1.49)],.41,.134,'stripe',0xdedbd1);
     }
+  }
+  // The west pavement and carriageway share an edge around the bend
+  // (MP-167 3-8). Join the road fans under the edge, then pick out the
+  // short white dashes. Leave both pedestrian landings flush.
+  const walk=route.slice(19,24);
+  const normals=walk.slice(1).map((b,i)=>perp(unit(sub(walk[i],b))));
+  const parallel=d=>walk.map((p,i)=>{
+    const a=normals[i-1]??normals[i],b=normals[i]??a;
+    return add(p,add(a,b),d/(1+dot(a,b)));
+  });
+  const lane=parallel(2.8),stone=parallel(.97),line=parallel(1.24);
+  for(let i=1;i<walk.length;i++){
+    const id=i<4?'387797069':'1271163190';
+    batch.part(id);
+    const a=lane[i-1],b=lane[i];
+    strip([a,b],4.6,.066,'asphalt',0x646263);
+    paved.push(segment(a,b,2.3,id));
+    const len=hypot(...sub(line[i],line[i-1]));
+    const start=i===1?1.8:i===4?1.6:0,end=i===3?len-1.6:len;
+    const at=(points,d)=>mix(points[i-1],points[i],d/len);
+    strip([at(stone,start),at(stone,end)],.16,.108,'bandStone',0xbab4a6);
+    for(let d=start;d<end;d+=1.6)
+      strip([at(line,d),at(line,min(d+1.15,end))],.115,.098,'stripe',0xe3ded1);
   }
   return paved;
 }

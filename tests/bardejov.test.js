@@ -6,7 +6,7 @@ import cameras from '../worlds/sk/bardejov/2026/cameras.json' with {type:'json'}
 import {resolveWorld} from '../tools/reconstruction.mjs';
 import {visitorPlan} from '../tools/visitor-plan.mjs';
 import {partAt} from '../assets/architecture/batch.js';
-import {distance} from '../assets/architecture/site-plan.js';
+import {distance,add,perp,unit,sub,mix} from '../assets/architecture/site-plan.js';
 import {compose} from '../assets/scenes/bardejov.js';
 import {route,streetGround,grade,level} from '../packages/world/bardejov.js';
 import {pedestrian} from '../packages/renderer/street-ground.js';
@@ -184,6 +184,22 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
         assert.ok(Math.abs(hit.point.y-grade(a,b)-(bed?.17:.12))<.02);
       }
     }
+    // The two fans used to leave grass between the zebra and the houses.
+    for(let i=19;i<23;i++){
+      const a=route[i],b=route[i+1],side=perp(unit(sub(a,b)));
+      for(const f of [.25,.5,.75]){
+        const p=mix(a,b,f);
+        assert.match(surface(...p).object.name,/paving$/);
+        const kerb=surface(...add(p,side,.97));
+        assert.equal(partAt(kerb),i<22?'387797069':'1271163190');
+        assert.match(kerb.object.name,/bandStone$/);
+        for(const d of [1.5,2,2.5,3])
+          assert.match(surface(...add(p,side,d)).object.name,/asphalt$/);
+      }
+    }
+    // The apron turns uphill between these two painted dashes.
+    for(const [x,z] of [[.088,317.414],[1.049,318.693]])
+      assert.match(surface(x,z).object.name,/stripe$/);
     // The former shortcut drew asphalt diagonally through the park.
     // Follow the three mapped zebras and the footway beneath the trees.
     for(const id of ['1268140438','1077217310','1268140444']){
