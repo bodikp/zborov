@@ -54,3 +54,11 @@ Use the [merchant frontage](../../../../assets/building/urban/frontage/merchant/
 | MP-168 ZIP | 224dd9b565e289b163adafdb47feaac38685bbdcdc004310a2391ef2cd713579 |
 | MP-184 ZIP | 15f7303c864af88cf97e7f7a5493d0f4a1a90fad84a9aa1a23cdc6d0fefa386f |
 | MP-100 TIFF | 5a687404bf0bbbc0d3d9c5fc99eafb520a441d42605d856b25da7a1c86e6c185 |
+
+## First assembly
+
+[2026 world](../../../../worlds/sk/bardejov/2026/world.json) · [Street assembly](../../../../assets/scenes/bardejov.js) · [Builder checks](../../../../worlds/sk/bardejov/2026/review.md)
+
+[Survey](survey.json) retains the 250 mapped rings and way IDs. The renderer uses 75 street fronts and 175 other sites, including the three custom buildings. Coordinates in metres use EPSG:32634 easting minus 520000 and 5460000 minus northing. The [compiler](../../../../tools/bardejov.py) takes a directory with BJ-OSM-01 as osm.xml and MP-167 BARDEJOV_3-7.tif and BARDEJOV_3-8.tif. Run `python tools/bardejov.py INPUT_DIRECTORY` at the project root. Keep the original imagery outside Git. The resulting plan includes derived OSM data under ODbL and aerial colour estimates from GKÚ, NLC.
+
+A fitted rectangle or selected front edge simplifies each irregular parcel. The two roof colour classes and vegetation samples are approximate. [House choices](houses.js) record regional interpretations keyed by address. Heights, slope transitions, tree sizes, gate designs, window rhythms, shop colours and lamp placements remain provisional. The route in the scene adjusts the discovery line for walking clearance. The street model uses relative levels and a sculpted ditch pending local elevation controls.

@@ -48,8 +48,10 @@ export function placeInventories(zborov, base = root) {
   const sources = readCollections(base, [...ids.keys(), ...readPairs().map(({en}) => en.id)]);
   const listings = listedScenes(base);
   const folder = join(base, 'places/sk/localities');
-  for (const key of readdirSync(folder).sort()) {
-    const listing = join(folder, key, 'lab.json');
+  for (const locality of readdirSync(folder).sort()) {
+    // Keep the historical district URL and photo selector intact.
+    const key = locality==='bardejov'?'bardejov-town':locality;
+    const listing = join(folder, locality, 'lab.json');
     if (!existsSync(listing)) continue;
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key) || key === 'examples' || key === 'bardejov-district' || places.some(p => p.key === key))
       throw Error('Invalid or duplicate place ' + key);
@@ -68,11 +70,11 @@ export function placeInventories(zborov, base = root) {
       if (!bilingual(title) || !validText(era) || !labLink(href)) throw Error(key + ' invalid study');
       return {title:title.en, sk:title.sk, year:era, href};
     });
-    const images = photos.map(id => photo(id, key, sources, existing));
+    const images = photos.map(id => photo(id, locality, sources, existing));
     // A subset may refer to another collection. Validate the projected rows independently.
     validateImages(images);
     const rows = images.map(image => ({...image, collection:key, review:{use:'Pending', periods:[]}}));
-    places.push({key, name:name.en === name.sk ? name.en : name.en + ' / ' + name.sk,
+    places.push({key, locality, name:name.en === name.sk ? name.en : name.en + ' / ' + name.sk,
       kind:'local', links, era, studies:scenes, file:rows.length ? 'places/' + key + '.json' : null, data:{rows}});
   }
   if (listings.some(s=>s.key==='examples'))
@@ -89,7 +91,7 @@ export function placeInventories(zborov, base = root) {
 
 export function localStudies(places) {
   return places.filter(p => p.studies?.length || p.links?.scene).flatMap(p => {
-    const scope = placeScopes.get(p.key) ?? {id:'sk.' + p.key, name:p.name};
+    const scope = placeScopes.get(p.key) ?? {id:'sk.' + (p.locality??p.key), name:p.name};
     const scenes = p.links?.scene ? [{title:'Local study', sk:'Miestna štúdia', year:p.era, href:p.links.scene}] : p.studies;
     return scenes.map(s => ({...s, scope, group:p.kind==='local'?'Local studies':undefined, detail:s.detail??s.sk}));
   });
@@ -117,7 +119,7 @@ export function placePages(places, source = join(root, 'apps/asset-lab'), assets
   ).join('\n      ');
   const cards = places.filter(p => p.kind === 'local').map(p => {
     const links = Object.entries(p.links).map(([action,url]) => `<a href="${escape(url)}">${labels[action]}</a>`);
-    const library=assetLink(p.key);
+    const library=assetLink(p.locality??p.key);
     if(library)links.push(library);
     if (p.file) links.unshift(`<a href="${href(p)}">Photos / Fotografie (${p.data.rows.length})</a>`);
     const period = p.era ? `<div class="eyebrow">${escape(p.era)}</div>` : '';

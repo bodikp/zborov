@@ -22,6 +22,8 @@ test('Places lists each study under its own extent without exposing project numb
   assert.match(card('zborov'),/production\.html#duklianska/);
   assert.doesNotMatch(card('zborov'),/#walk|#build\/property|life\.html/);
   assert.match(card('bardejov'),/discovery\.html#build\/property/);
+  assert.match(card('bardejov-town'),/bardejov-visit\.html#egidia/);
+  assert.doesNotMatch(card('bardejov'),/bardejov-visit/);
   assert.match(card('examples'),/street-atlas\.html#walk\/0/);
   assert.match(card('examples'),/life\.html#1950/);
   assert.doesNotMatch(html,/\bG\d+\b/i);

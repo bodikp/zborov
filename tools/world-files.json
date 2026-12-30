@@ -241,6 +241,8 @@
     "apps/visitor/kosice.js",
     "apps/visitor/place.js",
     "apps/visitor/street-visit.js",
+    "apps/visitor/bardejov.js",
+    "packages/world/bardejov.js",
     "apps/visitor/dlha-luka.js",
     "packages/world/dlha-luka.js",
     "apps/visitor/streetAtlas.js",

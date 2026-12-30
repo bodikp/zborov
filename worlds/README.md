@@ -6,7 +6,7 @@
 
 ## Bardejov · Old town and southern neighbourhood
 
-[Summer 2026 target](sk/bardejov/2026/target.md) · [Discovery and route](../places/sk/localities/bardejov/README.md) · [Evidence](sk/bardejov/2026/evidence.json). The proposed walk connects Radničné námestie to Sv. Jakuba across the Upper Gate bridge. No playable visit yet.
+[Summer 2026 target](sk/bardejov/2026/target.md) · [Discovery and route](../places/sk/localities/bardejov/README.md) · [Evidence](sk/bardejov/2026/evidence.json). The first playable walk connects Radničné námestie to Sv. Jakuba across the Upper Gate bridge. [World](sk/bardejov/2026/world.json) · [Builder checks](sk/bardejov/2026/review.md).
 
 ## Košice · Staré Mesto / Old Town
 
