@@ -16,17 +16,22 @@ folder = Path(sys.argv[-1]).resolve()
 t = np.load(folder / "controls.npy")
 delta = np.load(folder.parent / "fabia-delta.npy")
 t[12:16] += delta[4:]
+from compact import setup, revise, relief_with_lamps, screen_blades
+
+setup(t)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for i, (x, z) in enumerate(panels.handles):
     panels.handles[i] = (x + t[i], z + t[i + 6])
 o = body.master("shell")
 panels.materials()
-panels.separate(o, base.relief)
+panels.separate(o, relief_with_lamps(o, base.relief))
 fixtures.fittings(o, t)
 trim.accessories(o, t)
 panels.wheels()
 interior.cabin(o)
 interior.structure(o)
+revise(o)
+screen_blades(o)
 master_tree = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get())
 for part in list(bpy.context.scene.objects):
     name = part.name.split(".")[0]
@@ -63,9 +68,12 @@ for part in list(bpy.context.scene.objects):
     if name in ["Fixed centre pillar", "Pillar return"]:
         for v in part.data.vertices:
             v.co.y *= 0.861
+    if name == "Upper brake light":
+        for v in part.data.vertices:
+            v.co.x -= 0.012
     if name == "Spoiler":
         for v in part.data.vertices:
-            v.co.x = -1.452 + 0.48 * (v.co.x + 1.384)
+            v.co.x = -1.445 + 0.48 * (v.co.x + 1.384) + 0.070 * (v.co.y / 0.605) ** 2
             v.co.y *= 0.921
     if name in ["Storage bin", "Storage welt"] and part.data.vertices[0].co.x < 0:
         for v in part.data.vertices:

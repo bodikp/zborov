@@ -120,3 +120,28 @@ The five independent samples begin at 5% travel. Added a second sweep at 1%, 2.5
 The Fabia showed 449 contacts at 1%, 47 at 2.5% and 82 at 10%. Localized the first two to the front corners of the bonnet liner near the lamp buckets and to the lift arms. Retracted the reinforcement over the optics using the master surface to preserve depth. Reduced the lift arm radius and moved its mount closer to the sheet. Trimmed the trailing end of the front door lining where it crossed the centre post at 10%. The repeated synchronized sweep found zero pairs at all 22 positions. These changes concern openings only. The Fabia photo errors remain above target.
 
 [Original contact reports](golf/before/) · [Golf](golf/golf-finish.combined.json) · [Fabia](golf/fabia-finish.combined.json) · [Octavia](golf/octavia-finish.combined.json) · [Kodiaq](golf/kodiaq-finish.combined.json) · [Access render](golf/access.jpg). No continuous sweep, arbitrary independent timing or wiper clearance certification. Closed meshes still have unclassified intersections.
+
+## Checkpoint 5 · Fabia II optics, openings and body fittings
+
+[Same cameras before and after](fabia/fabia-progress.jpg) · [Closed and exposed lamps](fabia/fabia-optics.png) · [Cycles](fabia/fabia-cycle.png) · [Clay](fabia/fabia-clay.jpg) · [Reflection stripes](fabia/fabia-stripe.jpg) · [Scores](fabia/scorecard.json)
+
+| Photo at width 920 | Checkpoint 4 | Checkpoint 5 |
+| --- | ---: | ---: |
+| Silver front, fit | 5.34 | 4.16 |
+| Yellow rear, fit | 4.51 | 4.22 |
+| Yellow front | 8.60 | 7.27 |
+| Silver rear | 11.10 | 10.76 |
+| Grey front | 12.41 | 11.91 |
+| Grey rear | 15.77 | 15.65 |
+
+These means measure sparse landmark distances in pixels. All six cameras and observations stayed fixed. All six still exceed the requested limits. The four check views were inspected during development, including when rejecting a candidate. They are outside the objective function but no longer blind.
+
+1. Ran a bounded two-photo least-squares trial on the previous export. Freeing both training poses and moving plates predicted 4.27 and 3.07 px but regressed the grey pair to 12.57 and 16.90. Even the locked-pose variant predicted 16.86 for the grey rear. Kept the old mounts and cameras. Applied a subset of offsets to the handles, rub strips, repeaters and grille. The table uses rebuilt geometry.
+2. Traced the silver lamp perimeter again. Its four landmark errors fell from 3.4, 5.5, 2.2 and 4.8 to 0.6, 1.4, 0.5 and 1.8 px. Split the reflector bowls, removed crossing ribs and added separate bulb shields, upper flutes and a divider. The closed clay cover obscures these. The removed-cover view checks construction only. The grey car has different optics and the yellow and grey cars have auxiliary lamps and different wheels.
+3. The revised bonnet intersected the grille during the first 1% of opening. The fixed edge also crossed the upper reflector. Cut the edge against the same aperture before extruding the return and raised the centre of the bonnet. Changed the hatch seam around the rear lights and curved the lower corners. Replaced the intersecting rear signal lattice with two embossed bands.
+4. Replaced the generic spokes with pressed covers and built the mirror shell and bezel from one shared edge. Repositioned the parked blades after finding bonnet hardware contacts and a floating rear wiper in profile. Sampled the master at each blade and added couplings.
+5. The first surface-conforming rear blade overshot its training endpoint by 31.2 px. Shortened its lateral span from 431 to 376 mm, lowered the end and shortened the arm. Worst measured edge now 5.4 px in yellow and 15.5 px in grey. Swept the spoiler ends forward over the curved backlight. The [rear projection](fabia/fabia-regions-2.png) still shows a narrower plate recess, rounded bumper shoulder, thick emblem, missing filler door and a gap in the hatch line. The twelve views and stripes show smooth but overly soft sides and a blunt lower tail. The bonnet hinge ends are visible by the cowl. The grille corner gap is too large. Visual acceptance remains open.
+
+[Front projection](fabia/fabia-regions-1.png) · [All measured parts](fabia/fabia-regions.json) · [Scout fifth projection](fabia/kodiaq-regions-5.png) · [Scout measurements](fabia/regions.json). Added the missing Scout view and integrated named component extents into the scorecard. The worst measured edge across the six Fabia views is 27.8 px on the grey lower intake. No car passes the box checks.
+
+[Independent motion](fabia/fabia-finish.motion.json) · [Simultaneous motion](fabia/fabia-finish.combined.json) · [Open poses](fabia/access.jpg) · [Steering](fabia/fabia-gap.json) · [Closed interfaces](fabia/fabia-finish.interfaces.json). No moving contact detected at the sampled opening positions. The Fabia steering envelope retains 22.37 mm clearance. Wheel cover and rim, lamp bucket and sheet, and hatch and spoiler remain among the closed pairs requiring inspection. Wiper articulation has no certified sweep.

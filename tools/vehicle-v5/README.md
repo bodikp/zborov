@@ -34,7 +34,7 @@ python tools/vehicle-v5/field.py /tmp/vehicle-v5
 
 ## Local checks
 
-* `regions.py` reads actual GLB vertices grouped by part name. It compares the left, top, right and bottom of selected Scout, 1Z and Golf components to manual observations at width 920. Amber rectangles mark observations, cyan marks projections. A positive delta means right or down. These boxes reveal gross placement and scale errors. They cannot measure curvature, partial occlusion or lens internals.
+* `regions.py` reads actual GLB vertices grouped by part name. It compares the left, top, right and bottom of selected Scout, 1Z, Fabia and Golf components to manual observations at width 920. Amber rectangles mark observations, cyan marks projections. A positive delta means right or down. These boxes reveal gross placement and scale errors. They cannot measure curvature, partial occlusion or lens internals.
 * `calibration.py` keeps the original camera and annotations intact and writes a separate sensitivity test to `studio-diagnostic.json`. It compares the hatch seam to the corresponding seam, then allows camera pitch and uses the plate as an extra anchor. The latter results are in-sample for the plate. Do not substitute them for the original checks.
 * `motion.py` also emits `*-finish.interfaces.json`. This is a list of intersecting triangle pairs across distinct object base names with everything closed. It includes intentional joints and shared boundaries, omits pairs with identical base names, and cannot distinguish contact from penetration. Review each candidate. Empty motion reports alone cannot certify a collision-free assembly.
 * `running_gear.py` builds a separate five-pair wheel assembly from the tyre radius, bead radius, tyre width, track and bolt circle. The Scout uses an estimated 19-inch rim and 235 mm tyre. The liftback and Golf use the same section generator with six and fifteen spokes respectively. The Fabia retains its earlier generator.
@@ -49,3 +49,17 @@ The fifth frame is the Chilean front, mirrored after resizing to 920 × 690. Sup
 Run `python tools/vehicle-v5/profile_check.py NEW_DIR OLD_DIR` to render both meshes through the side camera and project the revised landmarks through the old and revised camera matrices. Use the checkpoint 2 output for OLD_DIR. The standard build omits OLD_DIR. The older set has four views, the new set five. The diagnostic keeps the original red rear handle marks and reports a separate corrected mean. `regions.py` now also checks named 1Z components. The alloy generator supports a simple single-spoke pattern as well as the Scout split pairs.
 
 Use `motion.py --combined` after the Blender argument separator to test 22 synchronized positions. `reproduce.sh` runs both motion checks. The scorecard now requires both files and includes combined contacts by fraction of travel. No sample set proves continuous clearance or covers arbitrary combinations of hinge angles.
+
+## Fabia diagnostics
+
+Use a saved build from e4091056 for OLD and the updated build for NEW.
+
+```sh
+python tools/vehicle-v5/compact_fit.py OLD
+python tools/vehicle-v5/optics.py NEW OLD
+python tools/vehicle-v5/compare.py OLD NEW fabia
+```
+
+The first command explores bounded changes to the checkpoint 4 landmarks. It prints the shape parameters scaled by 1000 (mm and milliradians), pose deltas and predicted errors. It does not modify a build. The accepted, rounded subset is in compact.py. Use the post-export measurements for scoring. The second command hides the outer lamp covers in the lower row for geometry inspection. Omit OLD for a single column. The standard regions.py report now includes the Fabia in all six frames. The blade is omitted on the mirrored silver rear because it parks on the opposite side.
+
+Run regions.py before audit.py. Each view now has measured boxes, including Scout view 5. The scorecard reports the worst measured edge in each frame. A missing frame, missing named part or box file older than the GLB prevents photo acceptance. This check is limited to listed parts. Changes to observations or cameras require a fresh build.

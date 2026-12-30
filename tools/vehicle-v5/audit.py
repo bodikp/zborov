@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import review
+import regions
 from fit import camera
 from specs import cars
 
@@ -32,7 +33,28 @@ def check(folder):
         gaps = get("-gap")[name]
         gap = min(p["radialGapMm"] for p in gaps)
         errors = [round(float(np.mean(row)), 2) for row in scores]
+        path = folder / ("regions.json" if name == "kodiaq" else f"{name}-regions.json")
+        boxes = (
+            json.loads(path.read_text())
+            if path.exists()
+            and path.stat().st_mtime_ns >= (folder / (name + "-finish.glb")).stat().st_mtime_ns
+            else {}
+        )
+        worst = [
+            max((b["worst_px"] for b in boxes.get(str(j + 1), {}).values()), default=None)
+            for j in range(len(scores))
+        ]
+        expected = dict(
+            fabia=regions.fabia, golf=regions.golf, octavia=regions.liftback, kodiaq=regions.regions
+        )[name]
+        complete = all(
+            set(boxes.get(str(frame), {})) == {obs[0] for obs in observations}
+            for frame, observations in expected.items()
+        )
+        box_pass = complete and all(value is not None and value < 5 for value in worst)
         summary[name] = dict(
+            worst_box_edge_px=worst,
+            sampled_boxes_pass=box_pass,
             size_mm=np.round(dims * 1000, 1).tolist(),
             target_mm=np.round(target * 1000, 1).tolist(),
             percent_error=np.round((dims / target - 1) * 100, 3).tolist(),
@@ -44,7 +66,10 @@ def check(folder):
             dimensions_pass=bool(np.all(np.abs(dims / target - 1) <= 0.005)),
             combined_contacts=simultaneous,
             motion_sample_pass=gap > 0 and not any(hits.values()) and not simultaneous,
-            photo_pass=max(errors[:2]) < 3 and max(errors[2:]) < 5 and max(map(max, scores)) < 5,
+            photo_pass=box_pass
+            and max(errors[:2]) < 3
+            and max(errors[2:]) < 5
+            and max(map(max, scores)) < 5,
         )
         geo = review.load(folder / (name + "-open.glb"), opened=True)
         ImageDraw.Draw(access).text(

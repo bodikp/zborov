@@ -42,6 +42,15 @@ regions = {
         ("Skid plate", -1, 0, [106, 581, 835, 650]),
         ("Corner light", -1, 1, [777, 278, 862, 365]),
     ],
+    5: [
+        ("Grille", 1, 0, [49, 296, 225, 351]),
+        ("Display plate", 1, 0, [62, 364, 147, 395]),
+        ("Badge rim", 1, 0, [116, 279, 137, 300]),
+        ("Auxiliary lamp surround", 1, 1, [219, 327, 330, 354]),
+        ("Mirror shell", 1, 1, [527, 205, 594, 244]),
+        ("Intake", 1, 0, [40, 381, 315, 430]),
+        ("Skid plate", 1, 0, [33, 422, 313, 466]),
+    ],
 }
 
 
@@ -112,6 +121,50 @@ golf = {
 }
 
 
+# Boxes in normalized photographs. The mirrored silver rear parks the
+# blade in the opposite direction, so it has no same-side blade target.
+fabia = {
+    1: [
+        ("Radiator", 1, 0, [38, 307, 170, 407]),
+        ("Clear shell", 1, 1, [183, 318, 382, 409]),
+        ("Mirror housing", 1, 1, [593, 154, 674, 201]),
+        ("Display plate", 1, 0, [31, 391, 121, 467]),
+        ("Lower radiator", 1, 0, [35, 435, 152, 512]),
+    ],
+    2: [
+        ("Tail housing", -1, 1, [294, 228, 447, 360]),
+        ("Mirror housing", 1, 1, [795, 133, 841, 173]),
+        ("Display plate", -1, 0, [96, 272, 219, 338]),
+        ("Hatch blade", -1, 0, [182, 174, 299, 192]),
+    ],
+    3: [
+        ("Radiator", 1, 0, [52, 336, 233, 446]),
+        ("Clear shell", 1, 1, [250, 340, 463, 442]),
+        ("Mirror housing", 1, 1, [645, 163, 728, 212]),
+        ("Display plate", 1, 0, [45, 431, 179, 522]),
+        ("Lower radiator", 1, 0, [50, 473, 212, 558]),
+    ],
+    4: [
+        ("Tail housing", -1, 1, [276, 230, 437, 367]),
+        ("Mirror housing", 1, 1, [805, 131, 851, 169]),
+        ("Display plate", -1, 0, [89, 274, 202, 341]),
+    ],
+    5: [
+        ("Radiator", 1, 0, [73, 318, 272, 421]),
+        ("Clear shell", 1, 1, [286, 320, 493, 418]),
+        ("Mirror housing", 1, 1, [658, 162, 736, 210]),
+        ("Display plate", 1, 0, [72, 412, 215, 487]),
+        ("Lower radiator", 1, 0, [72, 449, 247, 531]),
+    ],
+    6: [
+        ("Tail housing", -1, 1, [419, 249, 566, 390]),
+        ("Mirror housing", 1, 1, [804, 165, 849, 203]),
+        ("Display plate", -1, 0, [156, 302, 321, 366]),
+        ("Hatch blade", -1, 0, [260, 194, 407, 211]),
+    ],
+}
+
+
 def check(root, key="kodiaq", observations=regions):
     views = json.loads((root / f"{key}.json").read_text())
     parts = {}
@@ -150,3 +203,4 @@ if __name__ == "__main__":
     check(Path(sys.argv[1]))
     check(Path(sys.argv[1]), "octavia", liftback)
     check(Path(sys.argv[1]), "golf", golf)
+    check(Path(sys.argv[1]), "fabia", fabia)
