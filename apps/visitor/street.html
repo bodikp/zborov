@@ -22,6 +22,10 @@ footer{bottom:var(--base);padding:7px 12px;gap:10px;font-size:11px;white-space:n
 #motion{bottom:var(--base);padding:4px;gap:2px;border-radius:32px}
 #motion button{border:0;background:transparent;padding:0 18px;font-weight:600}
 #motion button[aria-pressed=true]{background:#fff3d7}
+#motion #guide{display:grid;place-items:center;width:44px;padding:0}
+#guide svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#guide[aria-expanded=true] .slash{display:none}
+body.unguided :is(header,#map,#help){display:none}
 #message,#status{top:48%;padding:10px 16px;pointer-events:none}
 #pad{width:var(--pad);height:var(--pad);bottom:var(--edge);border-radius:50%;display:grid;place-items:center;touch-action:none;background:#14272099}
 #pad span{border-radius:50%;background:#fff9;width:40%;height:40%;pointer-events:none}
@@ -52,9 +56,12 @@ footer{bottom:var(--base);padding:7px 12px;gap:10px;font-size:11px;white-space:n
 </style>%%STYLE%%
 <canvas tabindex="0" id="view" aria-label="%%ROUTE%%"></canvas>
 <canvas id="map" width="320" height="320" aria-hidden="true"></canvas>
-<header>%%PICKER%%
+<header id="tools">%%PICKER%%
 <select id="destination"></select>%%OVERVIEW%%<button id="reset"></button><button id="light" aria-pressed="false"></button><button id="language"></button></header>
-<div id="motion" role="group"><button id="fly">Fly</button><button id="walk" aria-pressed="true">Walk</button></div>
+<div id="motion" role="group"><button id="fly">Fly</button><button id="walk" aria-pressed="true">Walk</button>
+<button id="guide" aria-controls="tools map help" aria-expanded="true" aria-keyshortcuts="H" aria-label="Hide guide">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg>
+</button></div>
 <button id="run" aria-pressed="false">Fast</button>
 <div id="heightButtons" hidden><button id="rise" aria-label="Fly up">↑</button><button id="sink" aria-label="Fly down">↓</button></div>
 <div id="message" role="status" hidden></div>

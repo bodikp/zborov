@@ -46,10 +46,30 @@ export function streetVisit({routes,routeMap,compose,walker,overview,fov,back=['
       'Pohyb WASD alebo šípkami · Pohľad IJKL alebo Ctrl+šípky · Shift zrýchli · '+(fly?'E hore / Q dole':'Q / E otočenie'):
       'WASD or arrows to move · IJKL or Ctrl+arrows to look · Shift for speed · '+(fly?'E up / Q down':'Q / E to turn');
   }
+  const guide=$('guide');
+  function showGuide(show){
+    document.body.classList.toggle('unguided',!show);
+    guide.setAttribute('aria-expanded',String(show));
+    const label=sk?(show?'Skryť ponuku a mapu':'Zobraziť ponuku a mapu'):
+      (show?'Hide menu and map':'Show menu and map');
+    guide.setAttribute('aria-label',label);
+    guide.title=label+' (H)';
+  }
+  guide.onclick=()=>showGuide(guide.getAttribute('aria-expanded')!=='true');
+  window.addEventListener('keydown',e=>{
+    if(!walk||guide.parentElement.hidden||e.repeat||e.ctrlKey||e.altKey||e.metaKey||
+      e.target?.matches?.('input,select,textarea,[contenteditable]'))return;
+    if(e.code==='KeyH'){
+      e.preventDefault();
+      guide.click();
+      canvas.focus({preventScroll:true});
+    }else if(e.code==='Escape')showGuide(true);
+  });
   function translate(){
     const t=(en,local)=>sk?local:en;
     document.documentElement.lang=sk?'sk':'en';
     $('language').textContent=sk?'EN':'SK';
+    showGuide(guide.getAttribute('aria-expanded')==='true');
     if(overview)$('overview').textContent=t('Overview','Prehľad');
     $('reset').textContent=t('Reset','Späť na bod');
     $('light').textContent=t('Afternoon','Popoludnie');
@@ -105,7 +125,7 @@ export function streetVisit({routes,routeMap,compose,walker,overview,fov,back=['
         $('motion').hidden=wide;
         $('run').hidden=wide;
         $('pad').style.display=wide?'none':'';
-        if(wide){live.stand(overview);return}
+        if(wide){showGuide(true);live.stand(overview);return}
       }
       const stop=stops.find(s=>s.id===location.hash.slice(1))??stops[0];
       menu.value=stop.id;

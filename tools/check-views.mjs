@@ -88,6 +88,23 @@ try{
       if(visitor){
         assert.equal(await page.locator('#visitPlace').inputValue(),place);
         assert.equal(await page.locator('#era .selected').textContent(),String(era));
+        // An unmarked walk keeps movement and credits. The guide must
+        // reopen without resetting the selected destination or language.
+        const guide=page.locator('#guide');
+        const destination=await page.locator('#destination').inputValue();
+        const lang=await page.locator('html').getAttribute('lang');
+        await page.keyboard.press('h');
+        assert.equal(await guide.getAttribute('aria-expanded'),'false');
+        for(const selector of ['header','#map','#help'])assert(await page.locator(selector).isHidden());
+        for(const selector of ['#pad','#run','#walk','footer'])assert(await page.locator(selector).isVisible());
+        await page.keyboard.press('Escape');
+        assert(await page.locator('header').isVisible());
+        await guide.click();
+        assert(await page.locator('header').isHidden());
+        await guide.click();
+        assert.equal(await guide.getAttribute('aria-expanded'),'true');
+        assert.equal(await page.locator('#destination').inputValue(),destination);
+        assert.equal(await page.locator('html').getAttribute('lang'),lang);
       }
       await page.waitForFunction(()=>document.getElementById('view').presented);
       await page.locator('#view').evaluate(canvas=>{canvas.presented=false});
