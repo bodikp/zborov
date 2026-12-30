@@ -1,0 +1,218 @@
+{
+ "fabia1": {
+  "front": {
+   "trace": [
+    256,
+    247
+   ],
+   "projected": [
+    263.39,
+    249.56
+   ],
+   "error": 7.82
+  },
+  "rear": {
+   "trace": [
+    447,
+    162
+   ],
+   "projected": [
+    445.76,
+    165.18
+   ],
+   "error": 3.42
+  }
+ },
+ "fabia2": {
+  "front": {
+   "trace": [
+    448,
+    166
+   ],
+   "projected": [
+    453.84,
+    169.35
+   ],
+   "error": 6.73
+  },
+  "rear": {
+   "trace": [
+    269,
+    257
+   ],
+   "projected": [
+    277.98,
+    254.53
+   ],
+   "error": 9.32
+  }
+ },
+ "kodiaq1": {
+  "front": {
+   "trace": [
+    178,
+    142
+   ],
+   "projected": [
+    183.2,
+    143.54
+   ],
+   "error": 5.43
+  },
+  "rear": {
+   "trace": [
+    296,
+    123
+   ],
+   "projected": [
+    295.76,
+    119.5
+   ],
+   "error": 3.51
+  }
+ },
+ "kodiaq2": {
+  "front": {
+   "trace": [
+    28,
+    115
+   ],
+   "projected": [
+    27.49,
+    119.32
+   ],
+   "error": 4.35
+  },
+  "rear": {
+   "trace": [
+    144,
+    143
+   ],
+   "projected": [
+    137.2,
+    143.42
+   ],
+   "error": 6.82
+  }
+ },
+ "kodiaq3": {
+  "front": {
+   "trace": [
+    139,
+    131
+   ],
+   "projected": [
+    141.14,
+    132.64
+   ],
+   "error": 2.69
+  },
+  "rear": {
+   "trace": [
+    289,
+    123
+   ],
+   "projected": [
+    287.59,
+    119.18
+   ],
+   "error": 4.08
+  }
+ },
+ "sprinter1": {
+  "front": {
+   "trace": [
+    224,
+    263
+   ],
+   "projected": [
+    232.45,
+    261.51
+   ],
+   "error": 8.58
+  },
+  "rear": {
+   "trace": [
+    364,
+    199
+   ],
+   "projected": [
+    366,
+    198.47
+   ],
+   "error": 2.07
+  }
+ },
+ "sprinter2": {
+  "front": {
+   "trace": [
+    23,
+    205
+   ],
+   "projected": [
+    22.47,
+    206.7
+   ],
+   "error": 1.78
+  },
+  "rear": {
+   "trace": [
+    153,
+    264
+   ],
+   "projected": [
+    144.41,
+    260.87
+   ],
+   "error": 9.15
+  }
+ },
+ "t51": {
+  "front": {
+   "trace": [
+    209,
+    257
+   ],
+   "projected": [
+    204.41,
+    258.02
+   ],
+   "error": 4.71
+  },
+  "rear": {
+   "trace": [
+    44,
+    183
+   ],
+   "projected": [
+    41.5,
+    183.83
+   ],
+   "error": 2.64
+  }
+ },
+ "t52": {
+  "front": {
+   "trace": [
+    438,
+    195
+   ],
+   "projected": [
+    438.79,
+    201.67
+   ],
+   "error": 6.71
+  },
+  "rear": {
+   "trace": [
+    289,
+    253
+   ],
+   "projected": [
+    293.59,
+    256.7
+   ],
+   "error": 5.89
+  }
+ }
+}

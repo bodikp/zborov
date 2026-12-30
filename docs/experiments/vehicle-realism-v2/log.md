@@ -339,3 +339,7 @@ Corrected the Kodiaq plate mark for the second stage, restrained its cabin defor
 ## E14 · Lower bumpers and inlet geometry
 
 Kept E13 cameras fixed and built separate intake inserts against the final body pressing. All four front views improved in mean RGB error. The Sprinter's intake region got worse and average silhouette overlap slipped 0.06 points. [Measurements and inspection views](comparisons/E14/README.md).
+
+## E15 · Wheel wells and steering clearance
+
+Split the body at the arch tangents and added rolled returns, splash shields and recessed wheel faces. A triangle sweep across the front steering range found at least 20 mm radial clearance at the sampled positions. Local colour error improved slightly overall, with remaining offsets at the Fabia and Sprinter hubs. [Measurements and steering renders](comparisons/E15/README.md).

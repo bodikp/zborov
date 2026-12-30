@@ -123,16 +123,33 @@ python "$t/colour.py" "$d" paired/final detail/final --parts
 
 ## E14 · Bumper sections and intake inserts
 
-The opt-in study now defaults to [E14](../../../docs/experiments/vehicle-realism-v2/comparisons/E14/README.md). Use --e13 in raster.mjs to reproduce the previous model. The last stage of paired.sh builds the apron directory using the E13 cameras. To run just this comparison from the repository root, start with a fresh directory.
+Pass {rolled:false} for [E14](../../../docs/experiments/vehicle-realism-v2/comparisons/E14/README.md). Use --e13 in raster.mjs to reproduce the previous model. The apron stage of paired.sh builds the apron directory using the E13 cameras. To run just this comparison from the repository root, start with a fresh directory.
 
 ```sh
 t=tools/vehicle-v2/fleet
 d=$(mktemp -d)
 cp docs/experiments/vehicle-realism-v2/comparisons/E13/poses.json "$d"
-node "$t/raster.mjs" "$d" final --check --finish --export
+node "$t/raster.mjs" "$d" final --e14 --check --finish --export
 python "$t/intakes.py" "$d"
 node "$t/sections.mjs" "$d/final"
 node "$t/verify-apron.mjs" "$d/final"
 ```
 
 The outer skin is sampled after the coarse and fine shape adjustments. The mesh must be in vehicle coordinates. The new lower trim is attached before material finishing and rigging. Its dark backing covers intact metal, so it does not model an open passage to the engine bay.
+
+## E15 · Wheel arches and steering clearance
+
+The opt-in study now defaults to [E15](../../../docs/experiments/vehicle-realism-v2/comparisons/E15/README.md). The regular vehicle factory is unchanged unless supplied the arches callbacks. Use the same E13 poses for both E14 and E15.
+
+```sh
+t=tools/vehicle-v2/fleet
+d=$(mktemp -d)
+cp docs/experiments/vehicle-realism-v2/comparisons/E13/poses.json "$d"
+node "$t/raster.mjs" "$d" final --check --finish --export
+node "$t/verify-apron.mjs" "$d/final"
+node "$t/clearance.mjs" "$d/final"
+node "$t/hubs.mjs" "$d"
+bash "$t/steering.sh" "$d/final" "$HDRI"
+```
+
+The steering script makes two inspection copies of each GLB. Wheel groups turn about the exported pivots at the curvature extrema of the course. The test keeps the tyres at ride height. It uses one-degree steps and excludes central axle triangles inside a 90 mm hub radius. It does not simulate suspension travel. The photo hub diagnostic uses a nominal cap face 126 mm outboard of the wheel pivot. Use the reported pixel discrepancies to inspect registration before changing the track.

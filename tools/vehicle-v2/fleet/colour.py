@@ -26,6 +26,12 @@ for k in obs:
             errors.append(abs(rgba[:,:,:3]-photo).mean(2))
         areas={name:common}
         if '--parts' in sys.argv:
+            yy,xx=np.ogrid[:h,:w]
+            for end,(x,y,radius) in zip(('front','rear'),obs[k][i][3:5]):
+                # Bound both the wheel and adjacent pressing in the original photo.
+                rho=np.hypot((xx-x)/.85,yy-y)/radius
+                areas[name+'-'+end+'-wheel']=common&(rho<.92)
+                areas[name+'-'+end+'-arch']=common&(rho>=.92)&(rho<=1.42)&(yy<=y)
             screen,lens=rear[k][::-1] if i else regions[k][:2]
             areas[name+'-lamp']=common&region_mask(lens)
             if screen:areas[name+'-glass']=common&region_mask(screen)

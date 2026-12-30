@@ -505,7 +505,7 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
           });
           ring(.76*a,.0018,.102,tyre);
           if(study.coach){
-            study.wheel({key,a,x,z,s,disc,ring,rod,face,black,bright,steel,alloy});
+            study.wheel({key,a,x,z,s,disc,ring,rod,face,surface,black,bright,steel,alloy});
             joint='';
             continue;
           }
@@ -1302,6 +1302,10 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
       // boundaries. Triangle averages there create ripples in grazing light.
       const normal=(x,y)=>V([s*(shoulder(x+.001,y)-shoulder(x-.001,y)),
         s*(shoulder(x,y+.001)-shoulder(x,y-.001)),-.002]);
+      if(study?.arches){
+        study.arches.skin({s,x0,x1,top,paint,surface,shoulder,normal,y0,f,b,r});
+        return;
+      }
       const tip=estate&&x1===l;
       const limit=tip?2.257:x1;
       surface(paint,Math.ceil(45*(limit-x0)),estate?32:18,(u,v)=>{
@@ -1460,6 +1464,10 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
       for(const [start,end,ax] of [[-l,tail,b],[head,l,f]]){
         const top=u=>waist-(estate&&u<0?.047:.116)*(Math.max(0,Math.abs(u)-l+.521)/.521)**2;
         skin(s,start,end,top);
+        if(study?.arches){
+          study.arches.rim({key,ax,s,r,w,y0,shoulder,surface,black,paint});
+          continue;
+        }
         // Rolled lip, dark liner and the return into the wheel well.
         surface(black,44,2,(u,v)=>[ax+(opening(ax)-.001)*Math.cos(pi*u),r+(opening(ax)-.001)*Math.sin(pi*u),s*(d+.018-.239*v)]);
         surface(suv?black:paint,48,6,(u,v)=>{
@@ -1542,7 +1550,7 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
         if(!estate)for(let i=0;i<4;i++)rod(quarter[i],quarter[(i+1)%4],.025,paint);
         if(suv){
           box((b+f)/2,.264,s*(w-.04),B-2*(r+.082),.119,.076,black,.032);
-          for(const cx of [f,b])for(const q of sides){
+          if(!study?.arches)for(const cx of [f,b])for(const q of sides){
             box(cx+q*(r+.069),r-.044,s*(w-.013),.096,.199,.049,black,.02);
           }
           if(key==='duster'){

@@ -1,0 +1,138 @@
+{
+ "fabia": [
+  {
+   "x": 1.1800000000000002,
+   "z": -0.696,
+   "lock": 30,
+   "at": 25,
+   "part": "enamel",
+   "radialGapMm": 23.77
+  },
+  {
+   "x": 1.1800000000000002,
+   "z": 0.696,
+   "lock": 30,
+   "at": -25,
+   "part": "enamel",
+   "radialGapMm": 23.77
+  },
+  {
+   "x": -1.2799999999999998,
+   "z": -0.696,
+   "lock": 0,
+   "at": 0,
+   "part": "enamel",
+   "radialGapMm": 36.67
+  },
+  {
+   "x": -1.2799999999999998,
+   "z": 0.696,
+   "lock": 0,
+   "at": 0,
+   "part": "enamel",
+   "radialGapMm": 36.67
+  }
+ ],
+ "kodiaq": [
+  {
+   "x": 1.4485000000000001,
+   "z": -0.816,
+   "lock": 30,
+   "at": -9,
+   "part": "seals",
+   "radialGapMm": 23.73
+  },
+  {
+   "x": 1.4485000000000001,
+   "z": 0.816,
+   "lock": 30,
+   "at": 9,
+   "part": "seals",
+   "radialGapMm": 23.73
+  },
+  {
+   "x": -1.3424999999999998,
+   "z": -0.816,
+   "lock": 0,
+   "at": 0,
+   "part": "seals",
+   "radialGapMm": 34.43
+  },
+  {
+   "x": -1.3424999999999998,
+   "z": 0.816,
+   "lock": 0,
+   "at": 0,
+   "part": "seals",
+   "radialGapMm": 34.43
+  }
+ ],
+ "sprinter": [
+  {
+   "x": 1.9449999999999998,
+   "z": -0.885,
+   "lock": 30,
+   "at": 19,
+   "part": "upholstery",
+   "radialGapMm": 20.02
+  },
+  {
+   "x": 1.9449999999999998,
+   "z": 0.885,
+   "lock": 30,
+   "at": -19,
+   "part": "upholstery",
+   "radialGapMm": 20.02
+  },
+  {
+   "x": -1.7200000000000002,
+   "z": -0.885,
+   "lock": 0,
+   "at": 0,
+   "part": "enamel",
+   "radialGapMm": 36.64
+  },
+  {
+   "x": -1.7200000000000002,
+   "z": 0.885,
+   "lock": 0,
+   "at": 0,
+   "part": "enamel",
+   "radialGapMm": 36.64
+  }
+ ],
+ "t5": [
+  {
+   "x": 1.536,
+   "z": -0.827,
+   "lock": 30,
+   "at": 22,
+   "part": "seals",
+   "radialGapMm": 20.91
+  },
+  {
+   "x": 1.536,
+   "z": 0.827,
+   "lock": 30,
+   "at": -22,
+   "part": "seals",
+   "radialGapMm": 20.91
+  },
+  {
+   "x": -1.464,
+   "z": -0.827,
+   "lock": 0,
+   "at": 0,
+   "part": "enamel",
+   "radialGapMm": 35.8
+  },
+  {
+   "x": -1.464,
+   "z": 0.827,
+   "lock": 0,
+   "at": 0,
+   "part": "enamel",
+   "radialGapMm": 35.8
+  }
+ ]
+}
