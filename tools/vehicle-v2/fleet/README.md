@@ -156,7 +156,7 @@ The steering script makes two inspection copies of each GLB. Wheel groups turn a
 
 ## E16 · Wheel dimensions
 
-The default study uses [E16](../../../docs/experiments/vehicle-realism-v2/comparisons/E16/README.md). See the [source and variant notes](../../../docs/experiments/vehicle-realism-v2/comparisons/E16/sources.md) before changing the dimensions. The running gear stage replaces only wheels, keeping the scene's nominal radius, wheelbase and steering rig. Pivot metadata follows the front and rear tracks. Use --e15 for the older factory and also for hubs.mjs when measuring that version.
+The wheel dimensions follow [E16](../../../docs/experiments/vehicle-realism-v2/comparisons/E16/README.md). See the [source and variant notes](../../../docs/experiments/vehicle-realism-v2/comparisons/E16/sources.md) before changing the dimensions. The running gear stage replaces only wheels, keeping the scene's nominal radius, wheelbase and steering rig. Pivot metadata follows the front and rear tracks. Use --e15 for the older factory and also for hubs.mjs when measuring that version.
 
 ```sh
 t=tools/vehicle-v2/fleet
@@ -170,3 +170,7 @@ node "$t/clearance.mjs" "$d/final"
 ```
 
 fitment.mjs verifies tyre widths, front and rear tracks, axle positions, rolling envelope and contact height on the exported GLBs. It also compares the old and proposed cap positions at the original and revised tracks. clearance.mjs reports both the 30-degree test and the course range rounded up to whole degrees, per wheel.
+
+## E17 · Kodiaq hatch
+
+The default study includes the [Scout hatch and bumper](../../../docs/experiments/vehicle-realism-v2/comparisons/E17/README.md). Use --e16 with raster.mjs to reproduce the previous hatch. Run check.mjs to verify badge clearance and fixed reflectors.

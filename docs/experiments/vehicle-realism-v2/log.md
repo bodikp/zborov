@@ -347,3 +347,7 @@ Split the body at the arch tangents and added rolled returns, splash shields and
 ## E16 · Tyre sections and wheel fitment
 
 Corrected hub depths and tyre widths across four vehicles. Mean hub error fell from 5.56 to 4.21 px. Arch colour error rose slightly and the Kodiaq has little spare clearance at full lock. [Comparisons and sources](comparisons/E16/README.md).
+
+## E17 · Kodiaq hatch and stationary bumper
+
+Fixed the hidden rear badge, split the bumper from the moving hatch and added reflectors and guard geometry. Discarded a cabin and nose change that failed the oblique photos. [Studio checks and measured tradeoffs](comparisons/E17/README.md).

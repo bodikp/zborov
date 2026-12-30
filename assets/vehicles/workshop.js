@@ -1831,7 +1831,14 @@ export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHa
           const z=v*2-1;
           return [-l+u*stern,waist-.116*(1-u)**3+.032*(1-z*z),z*(d-inset(-l+u*stern))];
         });
-        if(profile&&study.tailgate)study.tailgate({surface,paint,l,d,waist,y0,key,black,bright,rod,oval,panels:study.panels});
+        if(profile&&study.tailgate){
+          const fixed=draw=>{
+            const previous=joint;
+            joint='';
+            try{draw()}finally{joint=previous}
+          };
+          study.tailgate({surface,paint,l,d,waist,y0,key,black,bright,material,fixed,rod,oval,panels:study.panels});
+        }
         else box(-l+.055,(waist+y0-.116)/2,0,.123,waist-y0-.116,2*d-.164,paint,.06);
       }
       if(!classic){

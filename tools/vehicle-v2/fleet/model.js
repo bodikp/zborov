@@ -15,19 +15,19 @@ import {fields} from './fields.js';
 import {refine,envelope} from './field.js';
 import {optics,plates} from './optics.js';
 
-export function shell(key,{bare=false,panels=false,coach=false,apron=false,rolled=false,formed=false}={}){
+export function shell(key,{bare=false,panels=false,coach=false,apron=false,rolled=false,formed=false,hatch=false}={}){
   if(!Object.hasOwn(offsets,key))throw Error('Unknown E09 vehicle '+key);
   const grid=panels?offsets[key].map(([x,y,z],i)=>{
     const scale=i>=8&&i<32?.17:1;
     return [x*scale,y*scale,z*scale];
   }):offsets[key];
-  const study={...geometry,ends:args=>geometry.ends({...args,apron}),bare,panels,coach,arches:rolled?arches:null,wheel:rolled?args=>arches.wheel(args,formed):wheel,offsets:grid,wrap:true,focus:true,
+  const study={...geometry,tailgate:args=>geometry.tailgate({...args,hatch}),ends:args=>geometry.ends({...args,apron}),bare,panels,coach,arches:rolled?arches:null,wheel:rolled?args=>arches.wheel(args,formed):wheel,offsets:grid,wrap:true,focus:true,
     shape:(g,t)=>geometry.sections(g,t,true)};
   return vehicle(key,true,{study});
 }
 
-export function fleetStudy(key,{textured=true,coach=true,paired=coach,sculpt=paired,apron=sculpt,rolled=apron,fitment=rolled}={}){
-  const car=shell(key,{bare:true,panels:true,coach,apron,rolled,formed:fitment});
+export function fleetStudy(key,{textured=true,coach=true,paired=coach,sculpt=paired,apron=sculpt,rolled=apron,fitment=rolled,hatch=fitment}={}){
+  const car=shell(key,{bare:true,panels:true,coach,apron,rolled,formed:fitment,hatch});
   for(const stage of fields)refine(car,stage[key],true);
   optics(car,sculpt);
   plates(car,coach);
