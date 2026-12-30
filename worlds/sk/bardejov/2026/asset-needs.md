@@ -50,6 +50,6 @@ The [square and oriel comparisons](review.md#civic-camera-comparisons) now use a
 
 ## Height corrections from MP-183
 
-Use the [inset surfaces and roof strips](../../../../places/sk/localities/bardejov/README.md#surface-survey) before another camera adjustment. Keep the shared roof and house builders. Check plot grade separately from eave height and roof slope. At the custom houses prioritise 15, 17, 23 and 16A, then compare the Puškinova pair at 6 and 6A with the higher eastern group. Check the number of floors from dated elevations before adding upper openings.
+Use the [inset surfaces and roof strips](../../../../places/sk/localities/bardejov/README.md#surface-survey) before another camera adjustment. Keep the shared roof and house builders. Check plot grade separately from eave height and roof slope. The [first residential profiles](review.md#residential-roof-profiles) now include the separate return roofs at 15. Verify the tall blank side above 13 and the inferred upper windows on 15, 17, 19, 21, 23, 22 and 24. Confirm the balcony positions on 15, 21 and 24 or remove them. Compare the Puškinova pair at 6 and 6A with the higher eastern group before changing the floor count there.
 
 Resolve the near-level ridges over the nave and choir against the east and south photographs. Verify the offset of each spire separately. The upper gate tower has a smaller discrepancy of the opposite sign. Check the 2022 surface against the 2026 bridge and stair evidence before inferring any change in walking level.

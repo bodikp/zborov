@@ -173,3 +173,23 @@ The 17 L2 rays, three gate-area buildings and 13 return houses hit their own IDs
 ### Rhodyho in the visitor
 
 In the local visitor at #rhodyho (Slovak, Chromium SwiftShader, 560 × 350, map hidden at this height), turn down the lane and use Shift + W. The steps emerge behind the piers and the lamp stands clear of the line of travel. A thin broken horizontal line cuts across the right-hand wall and columns near eye level. Check the same geometry on another GPU. With O to reverse and W back into the square the tower returns left of the hall, partly screened by a tree. The two sides of the square are too evenly spaced and the trees sit in conspicuous rectangular cutouts. Controls obscure much of the upper view in short landscape mode. Software rendering here took seconds per frame. This short control check cannot establish walking-speed appearance or the full two-way route.
+
+## Residential roof profiles
+
+Builder pass following ece53cc. The [profile comparison](../../../../places/sk/localities/bardejov/README.md#fitting-the-first-residential-run) uses 1,306 inset DMP cells over all 13 Kpt. Nálepku L2 roofs. The shared surveyed roof builder supplies the planes. A separate ray check on the assembled meshes samples 14, 15, 17 and 19. All seven selected points lie within 1 m of the corresponding raster surface and hit the expected ID. The 13 new site datums are within 0.5 m of their respective inset terrain medians.
+
+| Assembly | Mean absolute error on 974 fitting cells | Mean absolute error on 332 interleaved cells |
+| --- | --- | --- |
+| ece53cc | 2.553 m | 2.580 m |
+| Grade and individual profiles | 0.467 m | 0.471 m |
+| Separate rear roof slopes at 15 | 0.376 m | 0.382 m |
+
+The largest remaining interleaved mean is 0.595 m at 17. This measures agreement with a first-cycle surface grid. All cells contributed to inspection and interpretation. The later orthophoto includes different finishes and possibly alterations. The results do not validate 2026 openings.
+
+In the Lab renderer at 480 × 300, 60° vertical, I compared the first revision with the initial assembly looking south from (7.28, 5.72, 369.72) to (17, 7.3, 405) and north from (8.51, 8.35, 434.38) to (13, 6, 352). Above the west fences the second row of windows now rises into the view behind the trees. Opposite, the parallel roof slopes on the first three attached houses replace the street-facing gable. Looking east from (6, 6.35, 390) at (32, 9, 389), the parked car and crown still screen the middle doors. From (1.9, 7.48, 417) towards (33, 9, 417) the switch to taller frontages is clear. Looking west from (1.45, 8, 434) towards (−14, 9, 430) the gap between houses remains open. The high blank return and similar plaster treatments stand out.
+
+The first fit left one continuous return on 15. After separating the roof slopes, the overhead view from (−18, 34, 407) towards (−18, 6, 393) shows the lower far end. The join looks abrupt and the rear covering is too uniformly red compared with MP-167. From (6, 6.35, 385) towards (−10, 8, 401) the red gable towers above 13. From (4.95, 6.52, 394) towards (−11, 8.5, 397) both steps and garden approaches remain visible. The balcony and upper openings are template inferences.
+
+Looking west from (2.55, 7.53, 421) to (−9, 9.5, 410), the pair of tall cream fronts has conspicuously repetitive glazing. Looking east from (6, 6.35, 389) to (32, 9, 401), crowns and the parked car partly obscure the taller eaves. The north-up view from (9, 102, 406) to (9, 0, 405.95) confirms the street-parallel ranges but shows too little rear garden detail compared with sheet 3-8.
+
+I reopened Nalepku-01 beside BJ-FM-674877 in Lab World photos after the roof changes. The route and camera controls are unchanged. Lab reports 2.6 px mean on 13 marks and 9.9 px on the four separate checks. The verge crowns are brighter and thinner than the photograph and the eastern façades and church are too exposed. The wires break up into dashes at this scale. The photograph does not identify the seven inferred upper floors. Keep the house elevation and street realism checks open.

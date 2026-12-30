@@ -65,7 +65,7 @@ At Radničné námestie 27 compare the MP-167 sheet 3-8 crop at local east 12 to
 
 On Kpt. Nálepku the thirteen [address fits](houses.js) retain the BJ-OSM-01 wall rings. Compare the north-up crop of MP-167 sheet 3-8 (12 August 2025) at local east −38 to 56 m and south 355 to 451 m. A change from red to pale metal and then dark grey separates 14, 16A and 16. Cross wings on the east and the deeper western ranges inform the ridge bands. Shadow and canopy leave joins, stacks and entrances uncertain. BJ-FM-674877 supports the tree-lined verge and parking in summer 2019. It cannot resolve the individual façades.
 
-Elsewhere a fitted rectangle or selected front edge simplifies most irregular parcels. The two roof colour classes and vegetation samples are approximate. [House choices](houses.js) record regional interpretations keyed by address. Heights, slope transitions, tree sizes, gate designs, window rhythms, shop colours and lamp placements remain provisional. The route in the scene adjusts the discovery line for walking clearance. The street model uses relative levels and a sculpted ditch pending local elevation controls.
+Elsewhere a fitted rectangle or selected front edge simplifies most irregular parcels. The two roof colour classes and vegetation samples are approximate. [House choices](houses.js) record regional interpretations keyed by address. Heights, slope transitions, tree sizes, gate designs, window rhythms, shop colours and lamp placements remain provisional. The route in the scene adjusts the discovery line for walking clearance. The [grade model](#ground-survey) uses local terrain sections and a sculpted ditch.
 
 ### Horná brána and the roundabout
 
@@ -128,3 +128,17 @@ The two paving windows west and east of the town hall give median differences of
 Along the basilica axis the two 2 m wide strips exclude the main tower and little spire. The nave and choir reach 312.85 and 312.87 m Bpv. Median heights above terrain are 34.29 and 34.33 m. The tower sample reaches 347.66 m Bpv at (11.27, −107.38), the small spire 322.87 m at (37.62, −120.71). A raster peak may miss a finial or fall beside it. Resolve the profile against the photographs before changing camera controls.
 
 On Kpt. Nálepku the inset 95th percentiles run from 6.64 m at 13 to 11.00 m at 15. The median at 17 alone is 9.41 m. On Puškinova the pair 6 and 6A reach 9.73 and 10.16 m at the 95th percentile. Test for upper floors and roof changes against MP-167 and street sources. Trees, extensions and stacks can affect even the inset. Do not equate any percentile with an eave or a storey count.
+
+### Fitting the first residential run
+
+Compare [the 13 house specifications](houses.js) with MP-167 sheet 3-8 and the [surface survey](#surface-survey). On the 1 m grid the bright ridge lines run roughly north–south above the principal street ranges. No. 13 has a crosswise lower rear wing. At 15, peak heights fall twice towards the west. Two overlapping planes on the long return represent those steps approximately. At 19 the top changes by less than a metre across much of the width. Check its later hipped form and the changes in covering at 15 and 17 against newer elevations. Retain the BJ-OSM-01 single-storey tags for 14, 16A, 16 and 18. The upper openings on 15, 17, 19, 21, 23, 22 and 24 are inferred from the available wall height. The raster cannot identify windows, entrances or balconies.
+
+In the MP-182 section at z = 405 m, medians within ±1.2 m in x and ±2 m in z of each station are about 295.0 m Bpv at x = −14, 292.3 m at x = 4 and 291.7 m at x = 33. The [town grade](../../../../packages/world/bardejov.js) adds a bank behind the west pavement and a smaller fall on the east. The centre of each fitted lot is within 0.5 m of its inset terrain median. Individual approaches and retaining faces need closer checks.
+
+To repeat the roof comparison run the following from the repository root.
+
+```sh
+python3 tools/extract-bardejov-surface.py /tmp/bjdmr --roofs | node tools/check-bardejov-roofs.mjs
+```
+
+The [comparison](../../../../tools/check-bardejov-roofs.mjs) evaluates the shared surveyed roof planes in the street-edge frame. Add the lot centre grade and 287.75 m to compare each roof with the absolute DMP elevation. The comparison omits chimneys and other objects above the covering. In each inset polygon, every fourth cell in row-major order, starting with the first, is reported separately. These cells were visible in the inspection plots and the summary statistics. Their errors are useful for checking the fit across the whole lot but do not constitute independent validation.

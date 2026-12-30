@@ -61,7 +61,7 @@ const fits=Object.fromEntries(plots.map(l=>{
     return [l.id,{template:narrow?'loft':'triple',eave:3.62+seed%4*.16,surveyed}];
   }
   const {template,eave,paint}=houses[l.no];
-  return [l.id,{template,eave,paint,surveyed:houses[l.no],source:'Regional inference · MP-167 plan'}];
+  return [l.id,{template,eave,paint,surveyed:houses[l.no],source:'Regional finish · MP-167 plan · MP-182 and MP-183 roof profile'}];
 }));
 const civic={'188074579':b=>basilica(b,level(-108)),'42146740':b=>hall(b,level(-26.5)),'113553360':b=>arcade(b,level(110)),
   '113552842':b=>terraceHouse(b,level(223)+.095),'113553265':b=>powderTower(b,level(186)+.095),'1234309544':b=>stairEnclosure(b,level(202)+.095,survey.lots.find(l=>l.id==='1234309544').ring)};

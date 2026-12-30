@@ -1,6 +1,7 @@
 """Compare 1 m MP-183 surface and MP-182 terrain in Bardejov, metres Bpv.
 
 python3 tools/extract-bardejov-surface.py CACHE > surface.csv
+python3 tools/extract-bardejov-surface.py CACHE --roofs | node tools/check-bardejov-roofs.mjs
 Requires NumPy, Pillow with libtiff, pyproj and Shapely 2.
 """
 import runpy
@@ -38,7 +39,7 @@ def cut(cache):
     return e-520000, 5460000-n, surface[valid], terrain[b[valid], a[valid]]
 
 
-def report(cache):
+def report(cache, roofs=False):
     import json
     from shapely import Polygon, contains_xy
 
@@ -47,6 +48,14 @@ def report(cache):
     root = Path(__file__).resolve().parents[1] / 'places/sk/localities/bardejov'
     survey = json.loads((root / 'survey.json').read_text())
     lots = survey['lots'] + survey['fronts']
+    if roofs:
+        samples = {}
+        for lot in lots:
+            if lot['street'] == 'Kpt. Nálepku' and lot['level'] == 'L2':
+                k = contains_xy(Polygon(lot['ring']).buffer(-.75), x, z)
+                samples[lot['id']] = np.column_stack((x[k], z[k], s[k])).tolist()
+        print(json.dumps(samples))
+        return
     print('sample,cells,ground_median_bpv,surface_max_bpv,height_p10,height_median,height_p95,peak_x,peak_z')
     regions = [(lot['id'], Polygon(lot['ring']).buffer(-.75)) for lot in lots]
     for name, west, east, north, south in [
@@ -74,4 +83,4 @@ def report(cache):
 if __name__ == '__main__':
     cache = Path(sys.argv[1])
     cache.mkdir(parents=True, exist_ok=True)
-    report(cache)
+    report(cache, roofs='--roofs' in sys.argv[2:])

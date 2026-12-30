@@ -38,6 +38,12 @@ test('Bardejov surface survey covers every lot and agrees on both paving control
     const [count,ground,top,p10,median,p95]=samples.get(id);
     assert.ok(count>50&&ground<top&&0<p10&&p10<=median&&median<=p95,id);
   }
+  for(const {street,level,id,at} of survey.lots){
+    if(street==='Kpt. Nálepku'&&level==='L2'){
+      const [,terrain]=samples.get(id);
+      assert.ok(Math.abs(grade(...at)+287.75-terrain)<.5,'lot datum '+id);
+    }
+  }
   for(const id of ['west','east']){
     const [count,,,,median]=samples.get(id);
     assert.ok(count>=150&&Math.abs(median)<.1,id);
@@ -89,6 +95,18 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       const hit=new Raycaster(new Vector3(x,100,z),new Vector3(0,-1,0)).intersectObject(model.group)[0];
       assert.ok(hit,id);
       assert.equal(partAt(hit),id,'surface peak over '+id);
+    }
+    // MP-183 cell centres in the two fitted rows. Sample both
+    // sections of the return at 15 and the main span over its entry.
+    for(const [no,x,z,bpv] of [
+      ['15',-27.63,394.99,300.04],['15',-15.60,395.39,303.47],['15',-8.56,396.03,304.72],
+      ['14',37.11,368.72,299.47],['14',31.12,369.02,296.07],
+      ['17',-9.95,408.11,303.75],['19',-12.4,419.25,302.60]
+    ]){
+      const hit=new Raycaster(new Vector3(x,40,z),new Vector3(0,-1,0)).intersectObject(model.group)[0];
+      assert.equal(partAt(hit),survey.lots.find(l=>l.street==='Kpt. Nálepku'&&l.no===no).id);
+      const delta=hit.point.y+287.75-bpv;
+      assert.ok(Math.abs(delta)<1,'Nálepku '+no+' at '+x+','+z+' residual '+delta);
     }
     // No. 27 narrows behind the square. Its return has a roof to the
     // west and leaves the eastern part of the courtyard open.
