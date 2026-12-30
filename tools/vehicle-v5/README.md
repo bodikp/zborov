@@ -131,3 +131,14 @@ blender -b --python-exit-code 1 -P tools/vehicle-v5/motion.py -- --rear NEW_WINT
 ```
 
 The warp check samples local orientation of the rear quarter displacement field. It cannot rule out all self-intersections. Each rear contact histogram counts overlapping triangle pairs sharing zero, one, two or three identical vertex positions in the export. A shared edge is expected between adjoining patches. The complete interface count remains available separately.
+
+### Wheel casting checks
+
+The standard Golf and Octavia and the winter Scout use casting.py. Their builds run the exported topology check automatically. To repeat it and compare complete models in the same poses, place the three current GLBs and registers together in NEW. Use checkpoint 14 for the earlier exports. OLD_STANDARD may be supplied twice when both earlier passenger cars are in one directory.
+
+```sh
+blender -b --python-exit-code 1 -P tools/vehicle-v5/motion.py -- --wheels NEW/{kodiaq,golf,octavia}-finish.glb
+python tools/vehicle-v5/wheel_review.py OLD_WINTER OLD_STANDARD OLD_STANDARD NEW
+```
+
+The audit welds identical positions at split normals, counts unpaired directed edges, checks winding by signed volume and tests nonadjacent triangles for contact. It requires four castings per car. Separate inter-part checks are in the ordinary motion report. The photo comparison tests one ellipse through the Kodiaq spokes in frame 16 and produces unscored clay comparisons for the Golf and Octavia.

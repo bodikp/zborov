@@ -497,7 +497,7 @@ def build(name, folder, winter=False):
     if sedan:
         alloy(c, 0.2032, 0.205, spokes=6)
     elif suv:
-        alloy(c, 0.2413, 0.235, spokes=10 if winter else None)
+        alloy(c, 0.2413, 0.235, spokes=15 if winter else None)
     else:
         alloy(c, 0.1905, 0.195, spokes=15)
     from hinges import pivot

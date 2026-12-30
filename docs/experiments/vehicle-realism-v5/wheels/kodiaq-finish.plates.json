@@ -1,0 +1,22 @@
+{
+  "front": {
+    "plate_body": 0,
+    "mount_body": 0,
+    "plate_mount": 16,
+    "boss_pairs": [
+      {
+        "body": 20,
+        "plinth": 24
+      },
+      {
+        "body": 21,
+        "plinth": 26
+      }
+    ]
+  },
+  "rear": {
+    "plate_body": 0,
+    "mount_body": 169,
+    "plate_mount": 16
+  }
+}

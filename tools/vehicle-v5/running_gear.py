@@ -62,6 +62,82 @@ def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
                 "tyres",
                 [(r, -h) for r, h in wall] + tread + wall[::-1] + [(bead + 0.001, -0.82 * w)],
             )
+            if spokes:
+                from casting import casting
+
+                scout = c.key == "kodiaq"
+                phase = (
+                    (116 if x == c.A else 90) * pi / 180
+                    if scout
+                    else (pi / 6 if spokes == 6 and x == c.A else 0)
+                )
+                face = casting(point, joint, bead, w, bolt_circle, spokes, phase, scout)
+                ring(
+                    "Brake disc",
+                    "steel",
+                    [
+                        (0.029, 0.012),
+                        (0.086, 0.012),
+                        (0.092, 0.016),
+                        (bead * 0.708, 0.016),
+                        (bead * 0.708, 0.029),
+                        (0.092, 0.029),
+                        (0.083, 0.0379),
+                        (0.029, 0.0379),
+                        (0.029, 0.012),
+                    ],
+                )
+                ring(
+                    "Centre cap",
+                    "emblem",
+                    [
+                        (0.0001, face - 0.002),
+                        (0.029, face - 0.002),
+                        (0.029, face + 0.002),
+                        (0.027, face + 0.004),
+                        (0.0001, face + 0.005),
+                        (0.0001, face - 0.002),
+                    ],
+                )
+                if not scout:
+                    # The photographed Golf and Octavia have covered studs.
+                    ring(
+                        "Hub trim",
+                        "wheel alloy",
+                        [
+                            (0.0315, face + 0.0022),
+                            (0.076, face + 0.0022),
+                            (0.076, face + 0.006),
+                            (0.074, face + 0.007),
+                            (0.070, face + 0.007),
+                            (0.069, face + 0.006),
+                            (0.062, face + 0.007),
+                            (0.047, face + 0.006),
+                            (0.035, face + 0.004),
+                            (0.0315, face + 0.004),
+                            (0.0315, face + 0.0022),
+                        ],
+                    )
+                for i in range(5):
+                    phi = phase + i * 2 * pi / 5
+                    verts = []
+                    for h, r in [(-0.0159, 0.011), (-0.007, 0.011), (-0.005, 0.009)]:
+                        for j in range(6):
+                            a = phi + j * pi / 3
+                            p = point(bolt_circle / 2, phi, face + h)
+                            verts.append((p[0] + r * cos(a), p[1], p[2] + r * sin(a)))
+                    faces = [
+                        (k + j, k + (j + 1) % 6, k + 6 + (j + 1) % 6, k + 6 + j)
+                        for k in (0, 6)
+                        for j in range(6)
+                    ]
+                    faces += [tuple(range(5, -1, -1)), tuple(range(12, 18))]
+                    tag(
+                        mesh("Wheel bolt", verts, faces if s < 0 else [f[::-1] for f in faces]),
+                        "steel",
+                        joint,
+                    )
+                continue
             ring(
                 "Rim barrel",
                 "wheel alloy",
@@ -127,24 +203,14 @@ def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
                     (0.006, 0.003, 0.006),
                     joint,
                 )
-            for i in range(spokes or 5):
-                phi = 2 * pi * i / (spokes or 5)
-                for hand in ((0,) if spokes else (-1, 1)):
+            for i in range(5):
+                phi = 2 * pi * i / 5
+                for hand in (-1, 1):
 
                     def blade(u, v):
                         r = 0.072 + (bead - 0.085) * u
-                        bend = 0.159 + 0.156 * u + 0.036 * sin(pi * u)
-                        half = 0.129 - 0.076 * u + 0.052 * u**6
-                        if spokes == 15:
-                            half = 0.159 - 0.073 * u + 0.069 * u**6
-                        elif spokes == 10:
-                            half = 0.22 - 0.138 * u + 0.088 * u**5
-                        elif spokes:
-                            half = 0.265 - 0.154 * u + 0.123 * u**6
-                        if not spokes:
-                            # Each Scout pair fans outward from one narrow fork.
-                            bend = 0.155 + 0.231 * u**1.65
-                            half = 0.146 - 0.064 * sin(pi * u) + 0.011 * u**6
+                        bend = 0.155 + 0.231 * u**1.65
+                        half = 0.146 - 0.064 * sin(pi * u) + 0.011 * u**6
                         a = phi + hand * bend + (2 * v - 1) * half
                         h = (
                             0.073
@@ -152,12 +218,8 @@ def alloy(c, bead, width, bolt_circle=0.112, spokes=None):
                             + 0.012 * sin(pi * u)
                             - 0.006 * abs(2 * v - 1) ** 3
                         )
-                        if not spokes:
-                            h -= 0.012 * sin(pi * v) ** 2 * (0.42 + 0.58 * u)
-                            h += 0.003 * hand * (2 * v - 1)
-                        if spokes == 10:
-                            h -= 0.021 * sin(pi * v) ** 5 * (0.42 + 0.58 * u)
-                            h += 0.005 * sin(pi * u)
+                        h -= 0.012 * sin(pi * v) ** 2 * (0.42 + 0.58 * u)
+                        h += 0.003 * hand * (2 * v - 1)
                         return r, a, h
 
                     patch(
