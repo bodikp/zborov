@@ -25,7 +25,8 @@ Allow roughly 750 m outbound and 1.72 km for the circuit, combining the mapped c
 
 ## Property treatment
 
-- **L3** · Two dedicated exteriors. The basilica closes the north view. Preserve the tower's position against the nave and the scale of the approach. The historic town hall divides the square. Preserve its steep triangular gables, projecting stair and the different views along either side. Both need local briefs and independent reference views.
+- **L3** · None in this pass.
+- **L2** · Two custom civic exteriors built from shared components. The basilica closes the north view. Preserve the tower's position against the nave and the scale of the approach. The historic town hall divides the square. Preserve its steep triangular gables, projecting stair and the different views along either side. Check both from the square and the side approaches using local evidence. Record inferred heights and openings.
 - **L2** · Fit the two corner buildings framing the exit (Rhodyho 1 and Radničné námestie 27), the surviving upper gate and barbican complex with the adjoining wall and changes in level, and the two opposing runs at Kpt. Nálepku 13–23 odd and 14–24 even including 16A. Check address assignments before placement. Fit the sequence of setbacks, roof directions, gates, driveways and visible rear wings individually. Document any gaps or non-residential uses.
 - **L1** · All remaining properties. Fit shared frontage components to individual bay widths, rooflines, shop openings and colours around the square. Use residential plots on Puškinova and the remaining stretches of Kpt. Nálepku, including fences, planting, utility boxes and outbuildings where documented. Keep the denser eastern row and more open western plots distinct. Give institutions and mixed uses their actual massing.
 
