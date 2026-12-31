@@ -13,6 +13,17 @@ target:
 
 [Inventory](../evidence.md) · [How to update](../../../../../landmarks.md) · Parish church and churchyard
 
+<details>
+<summary>Compare ten photographs with the untextured Blender model</summary>
+
+[Open the full camera grid](camera-grid.webp) to inspect the square turret study. Nine cameras are fitted and the chandelier camera is estimated. Each row pairs the full photographic frame with the same view of one experimental mesh. The fit figures measure mean and worst point errors. Visual acceptance remains open. The production geometry is unchanged.
+
+![St Margaret’s church, seven exterior and three interior photo and render pairs](camera-grid.webp)
+
+Photographs resized for comparison. M01–M03 © Obec Zborov. LM-MARG-31 © Viliam Mazanec, pamiatkynaslovensku.sk. Other photographs by Jozef Kotulič via Wikimedia Commons, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See the [source inventory](../evidence.md) for individual credits and links.
+
+</details>
+
 The modern study combines observations from different visits. The municipal series M01–03 has no verified capture year. The interior follows the 5 August 2011 photographs. LM-MARG-20 lists a measured 2024 survey whose report is still needed. The filename retains the village model key `2026` so fitted cameras and existing links remain stable.
 
 The [modern relief](../../../../../../../packages/world/parishFinish.js), [tower and roofs](../../../../../../../packages/world/heritage.js), [church interior](../../../../../../../packages/world/parishInterior.js) and [approach](../../../../../../../packages/world/precincts.js) meet at local frame 2. Preserve the separate chapel and its route. Check shared geometry in the village and the isolated study. The evidence below is specific to the modern model.
