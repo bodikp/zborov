@@ -16,9 +16,9 @@ target:
 <details>
 <summary>Compare ten photographs with the untextured Blender model</summary>
 
-[Open the full camera grid](camera-grid.webp) to compare twelve photographs with untextured Blender renders from one experimental mesh. Eleven views have trial fits and the chandelier pose is estimated. Three fits meet both point limits, M02, LM-153 and LM-MARG-08. Visual acceptance remains open. The two sculpture close-ups show failed registrations. The distant view and reserved street photograph are pending. The production geometry is unchanged.
+[Open the full camera grid](camera-grid.webp) to compare thirteen photographs with untextured Blender renders from one experimental mesh. Twelve views have trial fits and the chandelier pose is estimated. Four views meet both fit limits (M02, LM-153, LM-MARG-01 and LM-MARG-08). The separate checks use additional points in the same photograph. In [the distant view](https://commons.wikimedia.org/wiki/File:AZborov11Slovakia.jpg), the tower fits but the near eave is 25 pixels low. Both sculpture close-ups fail registration. Visual acceptance remains open. The reserved street photograph stays closed for independent validation. Production geometry is unchanged.
 
-![St Margaret’s church, seven exterior and five interior photo and render pairs](camera-grid.webp)
+![St Margaret’s church, eight exterior and five interior photo and render pairs](camera-grid.webp)
 
 Photographs resized for comparison. M01–M03 © Obec Zborov. LM-MARG-31 © Viliam Mazanec, pamiatkynaslovensku.sk. Other photographs by Jozef Kotulič via Wikimedia Commons, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See the [source inventory](../evidence.md) for individual credits and links.
 
