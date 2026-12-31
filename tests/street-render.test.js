@@ -21,6 +21,23 @@ function fixture(){
  const mesh=group.children[0]
  return {mesh,faces:selectFaces([mesh],pilot)}
 }
+test('streamed paving keeps its slope normal for shadow bias through both refinement rings',()=>{
+ const geometry=new T.BufferGeometry()
+ geometry.setAttribute('position',new T.Float32BufferAttribute([-1,-.2,1, 1,.2,1, 1,.2,-1, -1,-.2,-1],3))
+ geometry.setAttribute('color',new T.Float32BufferAttribute(new Array(12).fill(1),3))
+ const source=panelSource([{geometry,key:'asphalt',quads:[0]}])
+ const draw=panelDraw(source,{asphalt:new T.MeshStandardMaterial({flatShading:true})},()=>{},0)
+ const camera=new T.PerspectiveCamera(60,1,.05,100)
+ camera.position.set(0,2,5);camera.lookAt(0,0,0);camera.updateMatrixWorld()
+ const {normal}=draw.root.children[0].geometry.attributes
+ const slope=new T.Vector3(-.2,1,0).normalize()
+ for(const [full,vertices] of [[false,4],[true,12]]){
+   const stats=draw.update(camera,{full,pixels:1,focal:500})
+   assert.equal(normal.updateRanges[0].count,vertices*3)
+   assert.equal(stats.uploaded,vertices*(8*4+3)+stats.triangles*3*4)
+   for(let i=0;i<vertices;i++)assert(new T.Vector3().fromBufferAttribute(normal,i).distanceTo(slope)<.008)
+ }
+})
 test('five registered fronts, thirty houses and continuous stationing',()=>{
  assert.equal(houses.filter(([n])=>pilot(n)).length,5)
  assert.equal(new Set(houses.map(q=>q[0])).size,30)

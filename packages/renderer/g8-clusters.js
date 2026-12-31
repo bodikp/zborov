@@ -104,7 +104,7 @@ function batch(key,count,material){
   return {mesh,buffer,index,data,verts:0,indices:0};
 }
 
-export function clusters(base,pages,materials){
+export function clusters(base,pages,materials,{shadowNormals=false}={}){
   const root=new T.Group(),batches={},frustum=new T.Frustum(),matrix=new T.Matrix4(),counts={};
   for(const page of pages){
     for(const node of [page,...page.nodes]){
@@ -115,6 +115,10 @@ export function clusters(base,pages,materials){
   }
   for(const [key,n] of Object.entries(counts)){
     const b=batch(key,n,materials[key]);
+    if(shadowNormals){
+      b.normal=new T.Int8BufferAttribute(3*b.buffer.count,3,true).setUsage(T.DynamicDrawUsage);
+      b.mesh.geometry.setAttribute('normal',b.normal);
+    }
     batches[key]=b;root.add(b.mesh);
   }
   // Optional source UVs are ordered once during partitioning. Both child
@@ -127,6 +131,7 @@ export function clusters(base,pages,materials){
       b.mesh.geometry.setAttribute('chart',b.chart);
     }
   }
+  const anchor=new T.Vector3(),along=new T.Vector3(),normal=new T.Vector3();
   function emit(b,id,local,detail,a,c,debug){
     const level=c>0?2:a>0?1:0,first=b.verts,d=b.data;
     let o=first*stride;
@@ -145,6 +150,21 @@ export function clusters(base,pages,materials){
       }
     }
     b.verts+=4*(1+level);
+    // Flat shading supplies a fragment normal, but the shadow pass offsets
+    // receivers in the vertex shader. Keep the same face normal as the
+    // parent when detail rings appear. No extra bytes in the page format.
+    if(b.normal){
+      const p=id*panel;
+      anchor.fromArray(base,p);
+      along.fromArray(base,p+stride).sub(anchor);
+      normal.fromArray(base,p+3*stride).sub(anchor);
+      normal.crossVectors(along,normal).normalize();
+      if(normal.y<-.55)normal.negate();
+      const x=Math.round(127*normal.x),y=Math.round(127*normal.y),z=Math.round(127*normal.z);
+      for(let v=first*3;v<b.verts*3;v+=3){
+        b.normal.array[v]=x;b.normal.array[v+1]=y;b.normal.array[v+2]=z;
+      }
+    }
     if(debug)for(let i=first;i<b.verts;i++)d.set(palette[level],i*stride+5);
     for(const v of faces[level])b.index.array[b.indices++]=first+v;
   }
@@ -183,13 +203,14 @@ export function clusters(base,pages,materials){
         }
       }
     }
-    for(const {buffer,index,mesh,indices,verts,chart} of Object.values(batches)){
+    for(const {buffer,index,mesh,indices,verts,chart,normal} of Object.values(batches)){
       mesh.visible=!!indices;
       mesh.geometry.setDrawRange(0,indices);
       triangles+=indices/3;
       if(!indices)continue;
       buffer.clearUpdateRanges();buffer.addUpdateRange(0,verts*stride);buffer.needsUpdate=true;
       if(chart){chart.clearUpdateRanges();chart.addUpdateRange(0,verts*2);chart.needsUpdate=true}
+      if(normal){normal.clearUpdateRanges();normal.addUpdateRange(0,verts*3);normal.needsUpdate=true}
       index.clearUpdateRanges();index.addUpdateRange(0,indices);index.needsUpdate=true;
     }
     return {clusters,tiers,triangles,total,missing,morphing,visible:visible.length,wanted:wanted.length};

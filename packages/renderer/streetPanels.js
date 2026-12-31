@@ -69,7 +69,7 @@ export function panelSource(records,finish){
 // retains its parent, and one visible root is never dependent on its neighbour.
 export function panelDraw(source,materials,notify,limit=6*1024*1024){
  const {base,pages,page}=source
- const cut=clusters(base,pages,materials)
+ const cut=clusters(base,pages,materials,{shadowNormals:true})
  const cache=new PageCache(async i=>page(i),0,6,notify)
  const update=cache.update.bind(cache)
  let reserved=0
@@ -82,7 +82,8 @@ export function panelDraw(source,materials,notify,limit=6*1024*1024){
    }
    update([...keep],now)
  }
- let allocation=cut.root.children.reduce((a,m)=>a+m.geometry.attributes.position.data.array.byteLength+m.geometry.index.array.byteLength,base.byteLength)
+ let allocation=cut.root.children.reduce((a,m)=>a+m.geometry.attributes.position.data.array.byteLength+
+   m.geometry.attributes.normal.array.byteLength+m.geometry.index.array.byteLength,base.byteLength)
  let last='',report
  function light({atlas,mode},plain){
    const coordinates=new Uint16Array(source.count*8)
@@ -108,7 +109,12 @@ export function panelDraw(source,materials,notify,limit=6*1024*1024){
    if(key===last&&!report.morphing&&!report.pending&&report.items===cache.items.size)return {...report,uploaded:0}
    last=key
    const stats=cut.update(camera,{...opts,cache:opts.full?null:cache,referencePage:opts.full?page:null,now:performance.now(),all:false})
-   const uploaded=cut.root.children.reduce((a,m)=>a+(m.visible?m.geometry.attributes.position.data.updateRanges[0].count*4+(m.geometry.attributes.chart?.updateRanges[0].count??0)*2+m.geometry.drawRange.count*4:0),0)
+   const uploaded=cut.root.children.reduce((a,m)=>{
+     if(!m.visible)return a
+     const {position,normal,chart}=m.geometry.attributes
+     return a+position.data.updateRanges[0].count*4+normal.updateRanges[0].count+
+       (chart?.updateRanges[0].count??0)*2+m.geometry.drawRange.count*4
+   },0)
    report={...stats,uploaded,allocated:allocation,reserved,items:cache.items.size,pending:cache.pending.size,pages:pages.length}
    if(stats.morphing)queueMicrotask(notify)
    return report
