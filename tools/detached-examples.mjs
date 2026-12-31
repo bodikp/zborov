@@ -7,6 +7,7 @@ import dl from '../places/sk/localities/dlha-luka/survey.json' with {type:'json'
 import village from '../places/sk/localities/zborov/geo/source.json' with {type:'json'};
 import candidates from '../places/sk/localities/dlha-luka/inferred-frontages.json' with {type:'json'};
 import {puskinova} from '../places/sk/localities/bardejov/houses.js';
+import {houses as duklianska} from '../packages/world/duklianska.js';
 import {grade as bardejov} from '../packages/world/bardejov.js';
 import {grade as dlhaLuka} from '../packages/world/dlha-luka.js';
 import {frontageFrame} from '../assets/architecture/detached-layout.js';
@@ -76,6 +77,17 @@ export function studyExamples(){
   const {key,name,town,inputs,appearance}=rows.find(r=>r.key===id);
   return {key,name,town,inputs,appearance};
  });
+ // Replay the same map with the registered street interpretation. The notes
+ // identify a side entrance, but do not identify its exact position.
+ const mapped=examples.find(r=>r.key==='51103389');
+ const [,,,,,,,eave,rise,wall,roof,plinth]=duklianska.find(([n])=>n===26);
+ const source='SV-023 · Duklianska 26 · existing street interpretation';
+ const dims='Duklianska 26 · estimated from the street model';
+ examples.splice(examples.indexOf(mapped)+1,0,{...mapped,key:mapped.key+'-street',street:true,
+  name:'Duklianska 26 · Street notes',sk:'Duklianska 26 · Terénny záznam',
+  inputs:{...mapped.inputs,entrySide:'side',bays:3,roof:'hip',axis:'z',threshold:plinth,eave,height:eave+rise,
+    sources:{...mapped.inputs.sources,entrySide:source,bays:source,roof:source,axis:dims,threshold:dims,eave:dims,height:dims}},
+  appearance:{finishes:{wall:{key:'skim',color:wall},roof:{key:'standing',color:roof},frame:'white'},canopy:false}});
  const synthetic=[
   ['empty','No observations','Bez pozorovaní',{}],
   ['garage','Garage court','Dvor s garážou',{width:9.2,depth:12,plotWidth:21,garage:{x:7.6,z:-4.2},

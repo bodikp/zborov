@@ -1,3 +1,5 @@
+import {stepPoint} from './assets/architecture/detached-layout.js';
+
 // A measured plan is usable without WebGL. The same route sections are
 // rendered by the street view, including the non-parallel ends.
 export function drawPlan(svg,p,tr){
@@ -43,15 +45,15 @@ export function drawPlan(svg,p,tr){
   if(p.fence)line(a[1],b[1],'#b25532',3.5);
  }
  const e=p.entrance;
- shape([[-.74,0],[.74,0],[.74,e.run],[-.74,e.run]].map(([x,z])=>[e.x+x,z]),earth,outline);
+ shape([[-.74,0],[.74,0],[.74,e.run],[-.74,e.run]].map(([x,z])=>stepPoint(e,x,z)),earth,outline);
  for(let i=1;i<e.steps;i++){
-  const z=.88+(i-1)*.295;
-  line([e.x-.74,z],[e.x+.74,z],outline,.8);
+  const z=e.landing+(i-1)*.295;
+  line(stepPoint(e,-.74,z),stepPoint(e,.74,z),outline,.8);
  }
  shape(p.footprint,'#42665e',outline);
  for(const x of p.windows)line([x-.64,0],[x+.64,0],'#f3ecd4',3);
- circle([e.x,0],.27,'#ce6842','#fff8ea');
- label([0,-p.depth*.5],p.width.toFixed(1)+' m','#fffdf3',Math.min(14,p.width*scale/4));
+ circle(e.door,.27,'#ce6842','#fff8ea');
+ label([0,-Math.min(2.2,p.depth*.4)],p.width.toFixed(1)+' m','#fffdf3',Math.min(14,p.width*scale/4));
  if(p.garage){
   const g=p.garage;
   shape(g.ring,'#b99c75','#7e6a52');

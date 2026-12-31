@@ -39,7 +39,8 @@ Use metres relative to the middle of the street wall. X increases to the right a
 | `road`, `roadWidth`, `setback` | Near carriageway edge as a left-to-right segment, road depth along Z, and distance from the house to the front boundary at X = 0. |
 | `slope`, `crossfall` | Ground rises by `slope*z + crossfall*x`. Use 0.04 for 4%. |
 | `height`, `eave`, `pitch`, `roof`, `axis`, `levels` | Roof top and eaves above datum, pitch in degrees, gable/hip/flat, ridge parallel to x or z, one or two floors. |
-| `doorX`, `threshold`, `bays`, `windows` | Door centre, absolute sill elevation, ground-floor front opening count including the door, window centres in X. |
+| `entrySide`, `entryInset` | Use `front`, `left`, `right` or `side` to let the planner choose either side. The optional side door inset is measured back along the wall from the front corner. Side steps descend parallel to the wall. |
+| `doorX`, `threshold`, `bays`, `windows` | Front door centre, absolute sill elevation, front opening count including any front door, front window centres in X. |
 | `fence`, `fenceHeight`, `gate`, `driveGate` | Boolean or left-to-right fence segment, height, pedestrian and vehicle opening centres in X. A vehicle gate can serve an open drive. |
 | `garage`, `tree` | Each accepts true to require one or false to exclude it. Alternatively specify any of `{x,z,width,depth}` for the garage at its door centre, or a tree point. |
 
@@ -56,6 +57,8 @@ Run `node tests/detached.test.js` from the repository root. The [survey adapter]
 | [Zborov](../../../places/sk/localities/zborov/survey.md) · mapped detached buildings, flat ground assumption | 42/42 | 37/42 |
 
 The road-based wall selection agreed with all nine Puškinova wall indices when those indices were withheld. The full-input run reported eight access conflicts, one incompatible front boundary and one site conflict. The test prints the exact source IDs. The 116 solutions include 109 outside the seven mapped Lab examples. These numbers measure geometric feasibility. Door positions, roof details, yard limits and surface choices still need independent photo checks.
+
+**Duklianska 26** has two examples using the same footprint and road. The map alone led to a gable and a front door. The [street notes](../../../packages/world/duklianska.js) associated with [SV-023](../../../research/streets/README.md) describe a pale hip roof, three white-framed windows and a side entrance. The second example keeps the existing estimates of eave and roof rise and uses the plinth height as a threshold estimate. It leaves the choice of side and exact door position open. This is a replay of the recorded interpretation. The photograph was not independently matched.
 
 The Lab also includes a short setback, a raised entrance, a narrow lot, skew street and fence lines, an open driveway, a garage court, an empty input and a deliberate height contradiction. Check the whole plan and front view before judging small details. The planner currently assumes one main street wall, straight approaches, a planar grade and one primary roof. It cannot solve a shared wall, switchback, multi-road corner or complex roof assembly. The study renders a local ground patch for inspection. A town must reconcile neighbouring parcels, roads and terrain before adopting these placements.
 

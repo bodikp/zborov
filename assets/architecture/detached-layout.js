@@ -73,8 +73,8 @@ export function groundLevel(plan,x,z){
 }
 const failure=(problem,...fields)=>({ok:false,problem,fields});
 const numbers=['width','depth','plotWidth','plotDepth','plotCenter','setback','roadWidth','levels',
- 'height','eave','pitch','doorX','threshold','gate','driveGate','fenceHeight','slope','crossfall','bays'];
-const fields=new Set([...numbers,'id','footprint','parcel','road','fence','garage','roof','axis','tree','obstacles','windows','sources']);
+ 'height','eave','pitch','doorX','entryInset','threshold','gate','driveGate','fenceHeight','slope','crossfall','bays'];
+const fields=new Set([...numbers,'id','footprint','parcel','road','fence','garage','roof','axis','tree','obstacles','windows','sources','entrySide']);
 const line=l=>Array.isArray(l)&&l.length===2&&l.every(point)&&l[1][0]-l[0][0]>.1;
 
 function envelope(s,footprint,terrain){
@@ -100,7 +100,8 @@ function envelope(s,footprint,terrain){
  return {ok:true,axis,roof,levels,eave,height,pitch,base};
 }
 
-function windowGrid(plan,sill,bays,windows){
+function windowGrid(plan,entry,bays,windows){
+ const {sill}=entry;
  const storey=(plan.eave-sill-.16)/plan.levels,h=min(1.42,storey-.89);
  return edges(plan.footprint).map(([a,b],i)=>{
   const len=mag(sub(a,b)),wall=[];
@@ -109,12 +110,35 @@ function windowGrid(plan,sill,bays,windows){
    const xs=i===0&&!k?windows:Array.from({length:count},(_,j)=>len*((j+.5)/count-.5));
    const y=sill+k*storey+min(1.48,storey-.28-h/2);
    for(const [j,x] of xs.entries()){
+    if(!k&&i===entry.wall&&abs(x-entry.wallX)<1.5)continue;
     if(y-h/2<groundLevel(plan,...mix(a,b,.5+x/len))+.17)continue;
     wall.push({x,y,w:i?1.13:1.28,h,bayKey:k+'/'+j});
    }
   }
   return wall;
  });
+}
+
+// A side door opens onto the side of the top landing. The flight then
+// follows that wall towards the road. Keep all stations in the site frame.
+function sideDoors(ring,side,inset,windows){
+ const wall=side>0?1:ring.length-1;
+ const corner=ring[side>0?1:0],back=ring[side>0?2:ring.length-1];
+ const axis=unit(sub(corner,back)),out=[side*axis[1],-side*axis[0]];
+ const len=mag(sub(corner,back)),options=[];
+ if(axis[1]<.85)return options;
+ for(const d of inset!=null?[inset]:[1.25,len*.36,len*.62]){
+  if(d<.86||d>len-.86)continue;
+  const door=add(corner,axis,-d);
+  const landing=1.32;
+  const [x,z]=add(add(door,out,.74),axis,-landing/2);
+  options.push({wall,side,door,axis,x,z,landing,wallX:side*(d-len/2),windows});
+ }
+ return options;
+}
+
+export function stepPoint({x,z,axis:[u,v]},across,along){
+ return [x+across*v+along*u,z-across*u+along*v];
 }
 
 // Try only arrangements that can fit. Test walking and vehicle corridors
@@ -256,16 +280,21 @@ export function layoutDetached(s={}){
  if(required&&!parking.length)return failure('garage','garage','driveGate','parcel','road');
  if(!required)parking.push({garage:null,drive:null});
 
+ const entrySide=s.entrySide??(s.entryInset!=null?'side':'front'),isFront=entrySide==='front';
+ if(!['side','left','right','front'].includes(entrySide)||isFront&&s.entryInset!=null||!isFront&&s.doorX!=null)
+   return failure('entrance','entrySide','entryInset','doorX');
+ const doorCount=isFront?1:0;
  if(s.windows!=null&&(!Array.isArray(s.windows)||!s.windows.every(Number.isFinite)||
     s.windows.some((x,i)=>abs(x)>width/2-.85||s.windows.some((u,j)=>i!==j&&abs(x-u)<1.62))||
-    s.bays!=null&&s.windows.length+1!==s.bays))return failure('bays','windows');
- const bays=s.bays??(s.windows?s.windows.length+1:clamp(Math.round(width/2.9),width<3.5?1:2,6));
+    s.bays!=null&&s.windows.length+doorCount!==s.bays))return failure('bays','windows');
+ const bays=s.bays??(s.windows?s.windows.length+doorCount:clamp(Math.round(width/2.9),width<3.5?1:2,6));
  if(!Number.isInteger(bays)||bays<1||width/bays<1.75)return failure('bays','bays','width');
  const positions=Array.from({length:bays},(_,i)=>width*((i+.5)/bays-.5));
- const doors=s.doorX!=null?[s.doorX]:s.windows?[...positions,0,-width/2+.96,width/2-.96,
+ const doors=!isFront?[]:s.doorX!=null?[s.doorX]:s.windows?[...positions,0,-width/2+.96,width/2-.96,
    ...s.windows.flatMap(x=>[x-1.62,x+1.62])]:positions;
  const preferred=min(profile.base,profile.eave-2.48-(profile.levels-1)*2.56);
- const flights=[];
+ const sides=isFront?[]:entrySide==='side'?[-1,1]:[entrySide==='left'?-1:1];
+ const candidates=sides.flatMap(side=>sideDoors(footprint,side,s.entryInset,s.windows??positions));
  for(const x of doors){
   if(abs(x)>width/2-.84||s.windows?.some(u=>abs(x-u)<1.5))continue;
   const available=[width/2+x-.78,width/2-x-.78];
@@ -276,18 +305,24 @@ export function layoutDetached(s={}){
    const count=i?bays-1-leftCount:leftCount;
    return Array.from({length:count},(_,k)=>(i?x+.78:-width/2)+space*(k+.5)/count);
   });
+  candidates.push({wall:0,side:0,door:[x,0],axis:[0,1],x,z:0,landing:.88,wallX:x,windows});
+ }
+ const flights=[];
+ for(const candidate of candidates){
+  const {wall,side,door,x,z,landing}=candidate;
   for(let steps=0;steps<=18;steps++){
-   const run=steps?.88+.295*(steps-1):.14;
-   const ground=!steps&&s.threshold!=null&&abs(s.threshold-terrain(x,run))<.05?s.threshold:terrain(x,run)+.045;
+   const run=steps?landing+.295*(steps-1):side?landing:.14;
+   const toe=stepPoint(candidate,0,run),level=terrain(...toe);
+   const ground=!steps&&s.threshold!=null&&abs(s.threshold-level)<.05?s.threshold:level+.045;
    const sill=s.threshold??clamp(preferred,ground+.095*steps,ground+.175*steps);
    const rise=steps?(sill-ground)/steps:0;
    if(!steps&&abs(ground-sill)>eps||steps&&(rise<.085||rise>.18)||
-      sill<terrain(x,0)-.01||sill+2.32+(profile.levels-1)*2.56>profile.eave)continue;
-   const stairs=rectangle(x,run,1.48,run);
-   if(!inPlot(stairs)||blocked(stairs,obstacles)||point(s.tree)&&!separate(stairs,s.tree,s.tree,2.05)||edges(footprint).slice(1).some(([a,b])=>
-      clearance(a,b,[x,0],[x,run])<.76))continue;
+      sill<terrain(...door)-.01||sill+2.32+(profile.levels-1)*2.56>profile.eave)continue;
+   const stairs=rectangle(0,run,1.48,run).map(([u,v])=>stepPoint(candidate,u,v));
+   if(!inPlot(stairs)||blocked(stairs,obstacles)||point(s.tree)&&!separate(stairs,s.tree,s.tree,2.05)||edges(footprint).some(([a,b],i)=>
+      i!==wall&&clearance(a,b,[x,z],toe)<(side?.74-eps:.76)))continue;
    const cost=abs(preferred-sill)*12+abs(rise-.158)*steps+steps*.008;
-   flights.push({x,run,steps,sill,rise,ground,cost,windows});
+   flights.push({...candidate,run,steps,sill,rise,ground,toe,stairs,cost});
   }
  }
  if(!flights.length)return failure('entrance','doorX','threshold','slope','height');
@@ -295,15 +330,15 @@ export function layoutDetached(s={}){
  for(const {garage,drive} of parking){
   const avoid=garage?[...obstacles,garage.ring]:obstacles;
   for(const flight of flights){
-   const {x,run}=flight;
+   const {x,z,toe,side}=flight;
    const minGate=max(front[0][0]+.8,road[0][0]+.56),maxGate=min(front[1][0]-.8,road[1][0]-.56);
-   const gx=s.gate??clamp(x,minGate,maxGate);
-   const walk=route(x,run,gx,1.12,avoid);
+   const gx=s.gate??clamp(toe[0],minGate,maxGate);
+   const walk=route(...toe,gx,1.12,avoid);
    if(!walk)continue;
-   if(edges(footprint).slice(1).some(([a,b])=>clearance(a,b,...walk.path.slice(0,2))<.6))continue;
+   if(edges(footprint).slice(side?0:1).some(([a,b])=>clearance(a,b,...walk.path.slice(0,2))<.6))continue;
    if(drive){
     const [start,end]=drive.path;
-    if(clearance(start,end,[x,0],[x,run])<driveWidth/2+.83||
+    if(garage&&blocked(flight.stairs,[garage.ring])||clearance(start,end,[x,z],toe)<driveWidth/2+.83||
        clearance(start,end,walk.path[0],walk.gate)<driveWidth/2+.77||
        abs(end[0]-gx)<driveWidth/2+1.2)continue;
    }
@@ -313,10 +348,10 @@ export function layoutDetached(s={}){
  }
  if(!best)return failure('access','gate','doorX','threshold','garage','fence');
  const {walk,garage,drive,flight}=best;
- const {x,run,sill,steps,ground,rise}=flight;
- const entrance={x,run,sill,steps,ground,rise,width:1.48};
+ const {cost,windows:frontWindows,stairs,...flightData}=flight;
+ const entrance={...flightData,width:1.48};
  const paths=drive?[walk,drive]:[walk];
- const fixed=[...gardenOnly,rectangle(x,run,1.48,run),...(garage?[garage.ring]:[])];
+ const fixed=[...gardenOnly,stairs,...(garage?[garage.ring]:[])];
  const free=(p,r)=>inside(...p,r)&&fixed.every(ring=>separate(ring,p,p,r))&&
    paths.every(({path:[a,b],width})=>distance(p,a,b)>r+width/2+.1);
  let tree=null;
@@ -332,8 +367,8 @@ export function layoutDetached(s={}){
   const p=[x,heightAt(front,x)-1.28];
   if(free(p,.91)&&(!tree||mag(sub(p,tree))>2.6))beds.push(p);
  }
- const openings=windowGrid(plan,sill,bays,flight.windows);
+ const openings=windowGrid(plan,entrance,bays,frontWindows);
  const windows=openings[0].filter(h=>h.bayKey.startsWith('0/')).map(h=>h.x);
- if((s.windows||s.bays!=null)&&windows.length!==bays-1)return failure('bays','windows','bays','crossfall','threshold');
+ if((s.windows||s.bays!=null)&&windows.length!==bays-doorCount)return failure('bays','windows','bays','crossfall','threshold');
  return {...plan,entrance,bays,windows,openings,walk,drive,garage,tree,beds};
 }

@@ -34,8 +34,8 @@ export function propertyView(canvas){
   const p=last,depth=p.depth;
   const distance=street?Math.max(1.95*p.height,2*p.width/camera.aspect,16):
     Math.max(1.58*(p.setback-p.rear),1.77*(p.right-p.left+depth*.48)/camera.aspect);
-  controls.target.set(0,p.height*(street?.38:.27),street?0:-depth*.29);
-  const dir=street?new T.Vector3(0,.015,1):new T.Vector3(.53,.86,1);
+  controls.target.set(0,p.height*(street?.38:.18),street?0:-depth*.12);
+  const dir=street?new T.Vector3(0,.015,1):new T.Vector3(.53*(p.entrance.side||1),.86,1);
   camera.position.copy(controls.target).addScaledVector(dir.normalize(),distance);
   controls.update();
   render();

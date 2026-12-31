@@ -14,8 +14,8 @@ function check(p){
  assert.ok(!e.steps||e.rise>=.085&&e.rise<=.18);
  assert.equal(p.openings.length,p.footprint.length);
  assert.deepEqual(p.windows,p.openings[0].filter(h=>h.bayKey.startsWith('0/')).map(h=>h.x));
- assert.ok(p.windows.length<=p.bays-1);
- assert.deepEqual(p.walk.path[0],[e.x,e.run]);
+ assert.ok(p.windows.length<=p.bays-(e.side?0:1));
+ assert.deepEqual(p.walk.path[0],e.toe);
  const onLine=([[x,z],[u,v]],[a,b])=>near(b,z+(v-z)*(a-x)/(u-x));
  for(const route of [p.walk,p.drive].filter(Boolean)){
   for(const [a,b,c] of route.sides){onLine(p.front,b);onLine(p.road,c);assert.ok(a[1]<b[1]&&b[1]<=c[1]+1e-6)}
@@ -63,7 +63,7 @@ test('detached layout accepts every single field and every subset of ten compati
  }
  for(const [k,v] of Object.entries({
   id:'empty',plotWidth:22,plotDepth:10,plotCenter:-2,setback:4,roadWidth:7,levels:2,eave:3.4,
-  driveGate:-7,fenceHeight:1.1,bays:3,parcel:[[-4,4],[5,5],[5,-8],[-5,-8]],road:[[-10,7],[10,8]],
+  driveGate:-7,entrySide:'left',entryInset:2.1,fenceHeight:1.1,bays:3,parcel:[[-4,4],[5,5],[5,-8],[-5,-8]],road:[[-10,7],[10,8]],
   fence:[[-4,4],[4,4]],footprint:[[-4,0],[4,0],[4,-9],[-4,-9]],roof:'hip',axis:'x',tree:[7.5,-6],
   windows:[-3,1.3],obstacles:[[[3,4],[5,4],[5,3],[3,3]]],sources:{}
  }))check(layoutDetached({[k]:v}));
@@ -110,6 +110,25 @@ test('site details survive a JSON round trip, incompatible observations stay unr
   assert.equal(fail.ok,false,JSON.stringify(bad));assert.ok(fail.problem&&fail.fields.length);
   assert.throws(()=>bindDetached(fail));
  }
+});
+
+test('side doors turn onto the flight, keep front windows and can switch sides around obstacles',()=>{
+ for(const [entrySide,sign] of [['left',-1],['right',1]]){
+  const p=layoutDetached({entrySide,entryInset:2.7,threshold:.92,windows:[-3,0,3]});
+  check(p);near(p.entrance.door[0],sign*p.width/2);near(p.entrance.door[1],-2.7);
+  assert.equal(p.entrance.side,sign);
+  assert.deepEqual(p.windows,[-3,0,3]);geometry(p);
+ }
+ const inputs={entrySide:'side',obstacles:[[[-8,2],[-5.1,2],[-5.1,-14],[-8,-14]]]};
+ const p=layoutDetached(inputs);
+ check(p);assert.equal(p.entrance.side,1);
+ assert.equal(layoutDetached({...inputs,entrySide:'left'}).ok,false);
+ assert.equal(layoutDetached({entryInset:2,doorX:1}).ok,false);
+ const rows=studyExamples(),survey=rows.find(r=>r.street);
+ const sparse=layoutDetached(rows.find(r=>r.key===survey.inputs.id).inputs);
+ const full=layoutDetached(survey.inputs);
+ check(full);assert.deepEqual(sparse.footprint,full.footprint);assert.deepEqual(sparse.road,full.road);
+ assert.equal(full.roof,'hip');assert.equal(full.windows.length,3);assert.ok(full.entrance.side);
 });
 
 test('changing shared components and finishes regenerates geometry with one fixed plan',()=>{

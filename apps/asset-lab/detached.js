@@ -104,13 +104,19 @@ function solve(invalid=false){
  plan=invalid?{ok:false,problem:'json',fields:['JSON']}:layoutDetached(inputs);
  const real=row.town&&!edited&&$('detail').value!=='none';
  $('basis').textContent=edited?tr('Local edits · preview only','Lokálne úpravy · iba náhľad'):
-  real?({bardejov:'Bardejov','dlha-luka':'Dlhá Lúka',zborov:'Zborov'})[row.town]+' · '+row.key:tr('Fictional study','Modelový príklad');
+  real?({bardejov:'Bardejov','dlha-luka':'Dlhá Lúka',zborov:'Zborov'})[row.town]+' · '+row.inputs.id:tr('Fictional study','Modelový príklad');
  $('limits').textContent=real?tr(
   'OpenStreetMap footprint. Street widths, grade and roof profiles are estimates. Boundaries, entrances and planting are inferred.',
   'Obrys budovy je z OpenStreetMap. Šírka cesty, sklon a tvar strechy sú odhady. Hranice, vstupy a výsadba sú odvodené.'):
   tr('Missing dimensions are inferred. Editing this study has no effect on a town.','Chýbajúce rozmery sú odvodené. Úpravy nemenia obec.');
  $('source').hidden=!real;
  if(real)$('source').href='https://github.com/bodikp/zborov/tree/main/places/sk/localities/'+row.town;
+ if(real&&row.street&&$('detail').value==='full'){
+  $('limits').textContent=tr(
+   'SV-023 · Same map, with the existing street study’s pale hip roof, three front windows and side entry. The exact side, door position, heights and yard remain estimates.',
+   'SV-023 · Rovnaká mapa so svetlou valbovou strechou, tromi čelnými oknami a bočným vstupom podľa štúdie ulice. Strana domu, poloha dverí, výšky a dvor sú odhady.');
+  $('source').href='https://github.com/bodikp/zborov/blob/main/packages/world/duklianska.js';
+ }
  summary();show();
 }
 function select(){

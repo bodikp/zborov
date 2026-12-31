@@ -11,7 +11,7 @@ import {residentialFinish} from '../materials/residential.js';
 import {gardenTree} from '../vegetation/study-tree.js';
 import {gardenShrub,gardenForms} from '../vegetation/garden.js';
 import {fence} from './exterior.js';
-import {groundLevel} from '../architecture/detached-layout.js';
+import {groundLevel,stepPoint} from '../architecture/detached-layout.js';
 
 const {min,max,abs,hypot}=Math;
 export const detachedChoices={
@@ -58,10 +58,11 @@ function shell(t,p,{model,palette:f,choice}){
   const ground=k=>{const [x,,z]=wall.point(k,0,0);return grade(x,z)};
   const low=min(ground(-len/2),ground(len/2))-.4;
   const holes=[];
-  if(i===0){
-   holes.push({kind:'door',x:entry.x,y:entry.sill+1.04,w:1.02,h:2.08,frame:0x754632,depth:.13,
+  if(i===entry.wall){
+   holes.push({kind:'door',x:entry.wallX,y:entry.sill+1.04,w:1.02,h:2.08,frame:0x754632,depth:.13,
      entryStyle:entryStyle(id,model.parts)});
-   if(choice.canopy)entryCanopy(wall.at(entry.x,entry.sill+2.08,0),
+   wall.box('ashlar',0xb8aa96,entry.wallX,entry.sill-.046,.04,1.19,.092,.31);
+   if(choice.canopy)entryCanopy(wall.at(entry.wallX,entry.sill+2.08,0),
      {span:1.64,depth:min(1.14,p.setback*.88),clearance:eave-entry.sill-2.22,tone:f.metal.color});
   }
   for(const opening of p.openings[i])holes.push({kind:'window',...opening,sash:f.frame,
@@ -73,7 +74,7 @@ function shell(t,p,{model,palette:f,choice}){
   if(gutter&&len>3&&p.roof!=='flat'){
    wall.box(f.metal.key,f.metal.color,0,eave-.18,.085,len,.11,.16);
    const x=len/2-.18,g=ground(x);
-   downpipe(wall.at(0,g,0),x,eave-.18-g,.12,f.metal.color);
+   if(i!==entry.wall||!entry.side||entry.side>0)downpipe(wall.at(0,g,0),x,eave-.18-g,.12,f.metal.color);
   }
  }
  // Keep the stack on the roof surface, including asymmetric surveyed wings.
@@ -84,19 +85,22 @@ function shell(t,p,{model,palette:f,choice}){
  }
 }
 
-function stair(t,p,f){
- const {x,run,sill,steps,ground,rise,width:w}=p.entrance;
+function stair(parent,p,f){
+ const {x,z,axis,run,landing,sill,steps,ground,rise,width:w,side:entrySide}=p.entrance;
+ const t=parent.at(x,0,z,Math.atan2(...axis));
+ const grade=k=>groundLevel(p,...stepPoint(p.entrance,0,k));
  t.batch.part(p.id+'/steps');
- t.box('ashlar',0xb8aa96,x,sill-.046,.04,1.19,.092,.31);
+ if(!steps&&entrySide)t.box(f.paving.key,f.paving.color,0,sill-.055,run/2,w,.11,run);
  for(let i=0;i<steps;i++){
-  const end=run-(steps-i-1)*.295,depth=i?.295:.88;
-  const top=sill-rise*i,bottom=min(ground,groundLevel(p,x,end),groundLevel(p,x,end-depth))-.18;
-  t.box(f.plinth.key,f.plinth.color,x,(top+bottom)/2-.025,end-depth/2,w,top-bottom-.05,depth);
-  t.box('ashlar',0xbeb5a6,x,top-.025,end-depth/2+.008,w+.04,.05,depth+.016);
+  const end=run-(steps-i-1)*.295,depth=i?.295:landing;
+  const top=sill-rise*i,bottom=min(ground,grade(end),grade(end-depth))-.18;
+  t.box(f.plinth.key,f.plinth.color,0,(top+bottom)/2-.025,end-depth/2,w,top-bottom-.05,depth);
+  t.box('ashlar',0xbeb5a6,0,top-.025,end-depth/2+.008,w+.04,.05,depth+.016);
  }
  if(steps>2)for(const sign of [-1,1]){
-  const side=x+sign*(w/2-.045);
-  const line=[[.14,sill],[.8,sill],[run-.08,ground+rise]];
+  if(sign===-entrySide)continue;
+  const side=sign*(w/2-.045);
+  const line=[[.14,sill],[landing-.08,sill],[run-.08,ground+rise]];
   for(const [i,[z,y]] of line.entries()){
    t.box(f.metal.key,f.metal.color,side,y+.45,z,.042,.9,.042);
    if(i)for(const h of [.24,.9])t.pipe(f.metal.key,f.metal.color,[side,line[i-1][1]+h,line[i-1][0]],[side,y+h,z],.025);
