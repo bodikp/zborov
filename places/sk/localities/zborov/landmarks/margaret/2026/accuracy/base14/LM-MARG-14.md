@@ -1,0 +1,5 @@
+Camera A1 C1
+
+V05 A1 C1 | V05.01, V05.03, V05.05–V05.06, V05.08–V05.11, V05.14–V05.15 | Fail, major. Prayer pose recognizable, lifted gaze lost. Two fingerless wedges separate above cuffs. Straight sash strips replace curled ends, deep slit interrupts right folds, bracket cropped left with angular waist. V05.04 null/null fail major, no rock under feet at y1850–2030. V05.07 and V05.12–V05.13 A1 C1 partial medium, broad planar hood and two domes displaced right under level hem. V05.02 open, no distinct halo in source.
+
+Camera fail. First impression angular arms and cropped support. Ten fitted points mean 65.02 px (5.993%), worst 133.14 px (12.271%) at veil crown (593,88). Two withheld checks mean 87.24 px (8.041%), worst 103.48 px (9.537%) right sash (670,1385). Both fail. Reviewer portal_width previously reviewed fig trial. Zborov 5 August 2011, target A2 C2 R deferred. Blender LM-MARG-14-clay.png, LM-MARG-14.jpg, blend and native details. Baseline14 mesh.json.gz cd50a4019d0912989793417ce82c6f5a94c1f2c8b27dc19d8d9f29511088eed9, camera sorted compact JSON 01ee5c1477bf28d2a61c9f558c9bc69f823828ec9ec20c4a1ba0dd9bc12831c0.

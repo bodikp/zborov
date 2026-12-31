@@ -14,13 +14,15 @@ target:
 [Inventory](../evidence.md) · [How to update](../../../../../landmarks.md) · Parish church and churchyard
 
 <details>
-<summary>Compare ten photographs with the untextured Blender model</summary>
+<summary>Compare fourteen photographs with the untextured Blender model</summary>
 
-[Open the full camera grid](camera-grid.webp) to compare thirteen photographs with untextured Blender renders from one experimental mesh. Twelve views have trial fits and the chandelier pose is estimated. Four views meet both fit limits (M02, LM-153, LM-MARG-01 and LM-MARG-08). The separate checks use additional points in the same photograph. In [the distant view](https://commons.wikimedia.org/wiki/File:AZborov11Slovakia.jpg), the tower fits but the near eave is 25 pixels low. Both sculpture close-ups fail registration. Visual acceptance remains open. The reserved street photograph stays closed for independent validation. Production geometry is unchanged.
+[Open the full camera grid](camera-grid.webp) · [Camera and feature scores](accuracy/base14/README.md)
 
-![St Margaret’s church, eight exterior and five interior photo and render pairs](camera-grid.webp)
+All fourteen photos have trial camera fits and independent visual reviews on one frozen, untextured Blender model. Four meet both registration limits (M02, LM-153, LM-MARG-01 and LM-MARG-08). Only the west portal close-up reaches A2 C2 overall. Its sculptural details and threshold still need work. The previously reserved LM-MARG-05 street photo was released for this baseline. Production geometry is unchanged.
 
-Photographs resized for comparison. M01–M03 © Obec Zborov. LM-MARG-31 © Viliam Mazanec, pamiatkynaslovensku.sk. Other photographs by Jozef Kotulič via Wikimedia Commons, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See the [source inventory](../evidence.md) for individual credits and links.
+![St Margaret’s church, nine exterior and five interior photo and render pairs](camera-grid.webp)
+
+Photographs resized for comparison. M01–M03 © Obec Zborov. LM-MARG-31 © Viliam Mazanec, pamiatkynaslovensku.sk. [LM-MARG-01](https://commons.wikimedia.org/wiki/File:AZborov11Slovakia.jpg) © Jozef Kotulič [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Other photographs by Jozef Kotulič via Wikimedia Commons, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See the [source inventory](../evidence.md) for individual credits and links.
 
 </details>
 

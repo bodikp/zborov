@@ -1,0 +1,506 @@
+Camera,Local ID,Subject
+M01,T02.01,W
+M01,T02.02,S
+M01,T03.01,W lower 1
+M01,T03.02,S lower 1
+M01,T04.01,W lower 1
+M01,T04.02,W upper 2
+M01,T04.03,S lower 1
+M01,T04.04,S upper 2
+M01,T05.01,W clock
+M01,T05.02,S clock
+M01,T05.03,W gable
+M01,T05.04,S gable
+M01,T06.01,spire W plane
+M01,T06.02,spire S plane
+M01,T06.03,W dormer
+M01,T06.04,S dormer
+M01,T06.05,ball
+M01,T06.06,cross
+M01,E01.01,tower junction
+M01,E01.02,ridge
+M01,E01.03,S slope
+M01,E01.04,S eave
+M01,E01.05,choir join
+M01,E02.01,turret stage
+M01,E02.02,cap
+M01,E02.03,finial
+M01,E03.01,S polygonal hip
+M01,E03.02,S wing attachment
+M01,E03.03,low annex
+M01,E06.01,octagon
+M01,E06.02,roof
+M01,E06.03,lantern
+M01,E06.04,cross and ball
+M01,E06.05,overlap
+M02,T01.01,left
+M02,T01.02,right
+M02,T02.01,west lower course
+M02,T02.02,west middle course
+M02,T02.03,west upper course
+M02,T02.04,west left quoins
+M02,T02.05,west right quoins
+M02,T02.06,south lower course
+M02,T02.07,south middle course
+M02,T02.08,south upper course
+M02,T02.09,south corner courses
+M02,T03.01,west 1
+M02,T03.02,west 2
+M02,T04.01,west 1
+M02,T04.02,west 2
+M02,T04.03,south 1
+M02,T04.04,south 2
+M02,T05.01,west clock
+M02,T05.02,west gable
+M02,T05.03,south clock
+M02,T05.04,south gable
+M02,T06.01,main planes
+M02,T06.02,west dormer
+M02,T06.03,south dormer
+M02,T06.04,ball
+M02,T06.05,terminal cross
+M02,E02.01,ridge turret
+M02,E03.01,near projection
+M02,E03.02,far polygon
+M02,E04.01,near square light
+M02,E04.02,near buttress and drip
+M02,E04.03,far buttress 1
+M02,E04.04,far narrow light 1
+M02,E05.01,annex roof
+M02,E05.02,porch opening and fanlight
+M02,E05.03,windows and threshold
+M02,E06.01,octagon and overlap
+M02,E06.02,roof
+M02,E06.03,lantern
+M02,P01.01,left rake
+M02,P01.02,right rake
+M02,P01.03,finial
+M02,P01.04,base moulding
+M02,P02.01,arch orders
+M02,P02.02,left jamb and impost
+M02,P02.03,right impost
+M02,P02.04,right jamb
+M02,P02.05,left plinth
+M02,P02.06,right plinth
+M02,P03.01,left leaf
+M02,P03.02,right leaf
+M03,T01.01,L support
+M03,T01.02,right support
+M03,T02.01,W
+M03,T02.02,L
+M03,T03.01,W1
+M03,T03.02,W2
+M03,T04.01,W1
+M03,T04.02,W2
+M03,T04.03,L1
+M03,T04.04,L2
+M03,T05.01,W
+M03,T05.02,L
+M03,T06.01,planes
+M03,T06.02,W dormer
+M03,T06.03,L dormer
+M03,T06.04,ball
+M03,T06.05,cross
+M03,E01.01,ridge and slope
+M03,E01.02,eave and tower join
+M03,E01.03,choir join
+M03,E02.01,turret stage
+M03,E02.02,cap
+M03,E02.03,finial
+M03,E03.01,L wing 1
+M03,E03.02,L far hip
+M03,E04.01,L buttress 1
+M03,E04.02,L windows
+M03,P01.01,left slope
+M03,P01.02,right slope
+M03,P01.03,finial
+M03,P01.04,moulding
+M03,P02.01,arch orders
+M03,P02.02,L jamb and impost
+M03,P02.03,right jamb and impost
+M03,P02.04,L plinth
+M03,P02.05,right plinth
+LM-MARG-01,E01.01,ridge
+LM-MARG-01,E01.02,slope
+LM-MARG-01,E01.03,eaves
+LM-MARG-01,E02.01,stage
+LM-MARG-01,E02.02,cap
+LM-MARG-01,E02.03,finial
+LM-MARG-01,E03.01,projection
+LM-MARG-01,E03.02,hip
+LM-MARG-01,E03.03,attachment
+LM-MARG-01,T05.01,left clock
+LM-MARG-01,T05.02,left gable
+LM-MARG-01,T05.03,right clock
+LM-MARG-01,T05.04,right gable
+LM-MARG-01,T06.01,spire
+LM-MARG-01,T06.02,ball
+LM-MARG-01,T06.03,cross
+LM-MARG-05,T02.01,stages
+LM-MARG-05,T02.02,cornices
+LM-MARG-05,T02.03,quoins
+LM-MARG-05,T03.01,slits
+LM-MARG-05,T03.02,reveals
+LM-MARG-05,T03.03,sills
+LM-MARG-05,T04.01,belfry openings
+LM-MARG-05,T04.02,louvres
+LM-MARG-05,T05.01,clock
+LM-MARG-05,T05.02,gable
+LM-MARG-05,T06.01,spire
+LM-MARG-05,T06.02,dormers
+LM-MARG-05,T06.03,ball
+LM-MARG-05,T06.04,cross
+LM-MARG-05,E06.01,octagon
+LM-MARG-05,E06.02,roof
+LM-MARG-05,E06.03,lantern
+LM-MARG-05,E06.04,overlap
+LM-MARG-06,E01.01,nave slope
+LM-MARG-06,E01.02,eave
+LM-MARG-06,E01.03,projection join
+LM-MARG-06,E01.04,"ridge, tower and far choir junctions"
+LM-MARG-06,E02.01,turret base
+LM-MARG-06,E02.02,stage left
+LM-MARG-06,E02.03,stage right
+LM-MARG-06,E02.04,cap
+LM-MARG-06,E02.05,ball
+LM-MARG-06,E02.06,terminal cross
+LM-MARG-06,E03.01,projecting bay body
+LM-MARG-06,E03.02,front hip
+LM-MARG-06,E03.03,oblique hip
+LM-MARG-06,E03.04,far hip
+LM-MARG-06,E03.05,attachment
+LM-MARG-06,E03.06,other wings
+LM-MARG-06,E04.01,nave light 1
+LM-MARG-06,E04.02,nave light 2
+LM-MARG-06,E04.03,nave light 3
+LM-MARG-06,E04.04,nave support at left edge
+LM-MARG-06,E04.05,nave support 1
+LM-MARG-06,E04.06,nave support 2
+LM-MARG-06,E04.07,polygon light
+LM-MARG-06,E04.08,polygon support 1
+LM-MARG-06,E04.09,polygon support 2
+LM-MARG-06,E04.10,polygon support 3
+LM-MARG-06,E05.01,annex front hip
+LM-MARG-06,E05.02,annex corner hip
+LM-MARG-06,E05.03,annex side roof
+LM-MARG-06,E05.04,portal reveal
+LM-MARG-06,E05.05,left leaf
+LM-MARG-06,E05.06,right leaf
+LM-MARG-06,E05.07,left fanlight
+LM-MARG-06,E05.08,right fanlight
+LM-MARG-06,E05.09,threshold
+LM-MARG-06,E05.10,annex light 1
+LM-MARG-06,E05.11,annex light 2
+LM-MARG-06,E05.12,annex light 3
+LM-MARG-31,E01.01,nave eave
+LM-MARG-31,E01.02,nave to eastern roof join
+LM-MARG-31,E01.03,"ridge, upper slope, tower and hidden choir joins"
+LM-MARG-31,E01.04,near nave drain
+LM-MARG-31,E01.05,nave–polygon drain
+LM-MARG-31,E02.01,drum
+LM-MARG-31,E02.02,broad stage face
+LM-MARG-31,E02.03,narrow stage face
+LM-MARG-31,E02.04,cap
+LM-MARG-31,E02.05,ball
+LM-MARG-31,E02.06,terminal cross
+LM-MARG-31,E03.01,near wing at left
+LM-MARG-31,E03.02,polygon body and attachment
+LM-MARG-31,E03.03,near hip
+LM-MARG-31,E03.04,middle hip
+LM-MARG-31,E03.05,far hip
+LM-MARG-31,E04.01,nave light 1
+LM-MARG-31,E04.02,nave light 2
+LM-MARG-31,E04.03,nave light 3
+LM-MARG-31,E04.04,nave buttress 1 and cap
+LM-MARG-31,E04.05,nave buttress 2 and cap
+LM-MARG-31,E04.06,polygon light
+LM-MARG-31,E04.07,polygon buttress 1 and cap
+LM-MARG-31,E04.08,polygon buttress 2 and drip
+LM-MARG-31,E04.09,polygon buttress 3 and drip
+LM-MARG-31,E05.01,annex body
+LM-MARG-31,E05.02,roof front pitch
+LM-MARG-31,E05.03,roof side pitch and gutter
+LM-MARG-31,E05.04,porch recess
+LM-MARG-31,E05.05,left leaf
+LM-MARG-31,E05.06,right leaf
+LM-MARG-31,E05.07,fanlight
+LM-MARG-31,E05.08,threshold
+LM-MARG-31,E05.09,side light 1
+LM-MARG-31,E05.10,side light 2
+LM-MARG-31,E05.11,side light 3
+LM-MARG-31,E05.12,end downpipe
+LM-MARG-07,T02.01,S upper course
+LM-MARG-07,T02.02,S middle course
+LM-MARG-07,T02.03,S lower course
+LM-MARG-07,T02.04,S corner courses
+LM-MARG-07,T02.05,E upper course
+LM-MARG-07,T02.06,E middle course
+LM-MARG-07,T02.07,E lower course
+LM-MARG-07,T02.08,E corner courses
+LM-MARG-07,T03.01,S upper visible slit
+LM-MARG-07,T03.02,S lower slit
+LM-MARG-07,T03.03,E lower stage
+LM-MARG-07,T04.01,S upper opening
+LM-MARG-07,T04.02,E upper opening
+LM-MARG-07,T05.01,S clock panel and hands
+LM-MARG-07,T05.02,E clock panel and hands
+LM-MARG-07,T05.03,S gable
+LM-MARG-07,T05.04,E gable
+LM-MARG-07,T06.01,spire planes
+LM-MARG-07,T06.02,S dormer
+LM-MARG-07,T06.03,E dormer
+LM-MARG-07,T06.04,orb
+LM-MARG-07,T06.05,cross
+LM-MARG-07,E01.01,S nave eave
+LM-MARG-07,E01.02,S nave slope and tower join
+LM-MARG-07,E01.03,ridge and choir join
+LM-MARG-07,E02.01,turret shaft
+LM-MARG-07,E02.02,turret open stage
+LM-MARG-07,E02.03,cap
+LM-MARG-07,E02.04,finial orb
+LM-MARG-07,E02.05,finial cross
+LM-MARG-07,E03.01,S projection west return
+LM-MARG-07,E03.02,S projection front
+LM-MARG-07,E03.03,S projection east return
+LM-MARG-07,E03.04,S west roof hip
+LM-MARG-07,E03.05,S front roof hip
+LM-MARG-07,E03.06,S wing attachment
+LM-MARG-07,E03.07,east roof fragment
+LM-MARG-07,E04.01,S nave light 1
+LM-MARG-07,E04.02,S nave buttress 1 and cap
+LM-MARG-07,E04.03,S nave light 2
+LM-MARG-07,E04.04,S nave buttress 2 and drip
+LM-MARG-07,E04.05,S projection light 1
+LM-MARG-07,E04.06,S projection buttress 1
+LM-MARG-07,E04.07,S projection drip 1
+LM-MARG-07,E04.08,S projection light 2
+LM-MARG-07,E04.09,S projection buttress 2
+LM-MARG-07,E04.10,S projection drip 2
+LM-MARG-07,E04.11,S projection light 3
+LM-MARG-08,P01.01,left rake
+LM-MARG-08,P01.02,right rake
+LM-MARG-08,P01.03,horizontal base
+LM-MARG-08,P01.04,central pedestal
+LM-MARG-08,P01.05,finial and cross
+LM-MARG-08,P01.06,left scroll
+LM-MARG-08,P01.07,right scroll
+LM-MARG-08,P02.01,outer order
+LM-MARG-08,P02.02,outer roll
+LM-MARG-08,P02.03,middle roll
+LM-MARG-08,P02.04,inner roll
+LM-MARG-08,P02.05,keystone
+LM-MARG-08,P02.06,left jamb
+LM-MARG-08,P02.07,left impost
+LM-MARG-08,P02.08,left plinth
+LM-MARG-08,P02.09,right jamb
+LM-MARG-08,P02.10,right impost
+LM-MARG-08,P02.11,right plinth
+LM-MARG-08,P03.01,left leaf state
+LM-MARG-08,P03.02,left panels
+LM-MARG-08,P03.03,left hardware
+LM-MARG-08,P03.04,right leaf
+LM-MARG-08,P03.05,right arched upper light y1290–1710
+LM-MARG-08,P03.06,right rectangular middle light y1780–2200
+LM-MARG-08,P03.07,right six-board lower panel y2280–2690
+LM-MARG-08,P03.08,right hardware
+LM-MARG-08,P04.01,opening
+LM-MARG-08,P04.02,wall depth
+LM-MARG-08,P04.03,threshold
+LM-MARG-08,P04.04,exterior step
+LM-MARG-08,P04.05,interior rise
+LM-MARG-08,P04.06,walking clearance
+LM-153,N01.01,soffit
+LM-153,N01.02,boss
+LM-153,N01.03,gallery arch
+LM-153,N01.04,L support
+LM-153,N01.05,R support
+LM-153,N02.01,L run
+LM-153,N02.02,R run
+LM-153,N02.03,L01
+LM-153,N02.04,L02
+LM-153,N02.05,L03
+LM-153,N02.06,L04
+LM-153,N02.07,L05
+LM-153,N02.08,L06
+LM-153,N02.09,L07
+LM-153,N02.10,L08
+LM-153,N02.11,L09
+LM-153,N02.12,L10
+LM-153,N02.13,L11
+LM-153,N02.14,L12
+LM-153,N02.15,L13
+LM-153,N02.16,L14
+LM-153,N02.17,R01
+LM-153,N02.18,R02
+LM-153,N02.19,R03
+LM-153,N02.20,R04
+LM-153,N02.21,R05
+LM-153,N02.22,R06
+LM-153,N02.23,R07
+LM-153,N02.24,R08
+LM-153,N02.25,R09
+LM-153,N02.26,R10
+LM-153,N03.01,aisle
+LM-153,N03.02,floor
+LM-153,N03.03,runner
+LM-153,N03.04,level change
+LM-153,N04.01,L wall and pier
+LM-153,N04.02,R wall and pier
+LM-153,N04.03,L opening
+LM-153,N04.04,R opening
+LM-153,N04.05,L vault intersection
+LM-153,N04.06,R vault intersection
+LM-153,N05.01,cross
+LM-153,N05.02,corpus
+LM-153,N05.03,L frame
+LM-153,N05.04,L image
+LM-153,N05.05,inner L frame
+LM-153,N05.06,inner L image
+LM-153,N05.07,R flame relief
+LM-153,N05.08,pulpit
+LM-153,S01.01,arch face and depth
+LM-153,S01.02,L spring
+LM-153,S01.03,R spring
+LM-153,S01.04,upper step
+LM-153,S01.05,lower step
+LM-153,S02.01,L outer rib
+LM-153,S02.02,L inner rib
+LM-153,S02.03,L central rib
+LM-153,S02.04,R central rib
+LM-153,S02.05,R inner rib
+LM-153,S02.06,R outer rib
+LM-153,S02.07,L junction and web
+LM-153,S02.08,central web
+LM-153,S02.09,R junction and web
+LM-153,S02.10,L light
+LM-153,S02.11,R light
+LM-153,S03.01,lower tier
+LM-153,S03.02,lower L upper niche and figure
+LM-153,S03.03,lower L lower niche and figure
+LM-153,S03.04,lower centre and figure
+LM-153,S03.05,lower R upper niche and figure
+LM-153,S03.06,lower R lower niche and figure
+LM-153,S03.07,middle tier
+LM-153,S03.08,middle L niche and figure
+LM-153,S03.09,middle centre and figure
+LM-153,S03.10,middle R niche and figure
+LM-153,S03.11,top tier and image
+LM-153,S03.12,L tracery
+LM-153,S03.13,R tracery
+LM-153,S03.14,crest
+LM-153,S03.15,lower apron
+LM-153,S04.01,slab
+LM-153,S04.02,base
+LM-153,S04.03,table axis and levels
+LM-153,S05.01,L stalls
+LM-153,S05.02,R stalls
+LM-153,S05.03,L ambo
+LM-153,S05.04,L inner fitting
+LM-153,S05.05,R hanging lamp
+LM-155,P04.01,shared opening
+LM-155,P04.02,wall depth
+LM-155,P04.03,threshold
+LM-155,P04.04,visible step
+LM-155,P04.05,walking clearance
+LM-155,V01.01,vault
+LM-155,V01.02,front arch
+LM-155,V01.03,left return
+LM-155,V01.04,right return
+LM-155,V01.05,overhead support
+LM-155,V02.01,stone arch
+LM-155,V02.02,left jamb
+LM-155,V02.03,right jamb
+LM-155,V02.04,left glazed leaf
+LM-155,V02.05,right glazed leaf
+LM-155,V02.06,left fanlight
+LM-155,V02.07,right fanlight
+LM-155,V02.08,left upright mullion
+LM-155,V02.09,centre meeting stiles
+LM-155,V02.10,right upright mullion
+LM-155,V02.11,left transom
+LM-155,V02.12,right transom
+LM-155,V02.13,left push rail
+LM-155,V02.14,right push rail
+LM-155,V02.15,right lever
+LM-155,V03.01,cross
+LM-155,V03.02,floor
+LM-155,V03.03,mat clearance
+LM-155,V03.04,left side shelf
+LM-155,V03.05,right side shelf
+LM-155,V04.01,adult
+LM-155,V04.02,child
+LM-155,V04.03,adult supporting hand
+LM-155,V04.04,adult free hand
+LM-155,V04.05,"child hands, image left"
+LM-155,V04.06,"child hands, image right"
+LM-155,V04.07,adult drapery
+LM-155,V04.08,child drapery
+LM-155,V04.09,base
+LM-155,V04.10,wall attachment
+LM-155,V05.01,Marian figure
+LM-155,V05.02,halo
+LM-155,V05.03,robe folds
+LM-155,V05.04,base
+LM-155,V05.05,bracket
+LM-154,V01.01,vault
+LM-154,V01.02,left return
+LM-154,V01.03,right return
+LM-154,V01.04,arch
+LM-154,V01.05,overhead supports
+LM-154,V06.01,suspension
+LM-154,V06.02,core
+LM-154,V06.03,centre pendant
+LM-154,V06.04,outer tier
+LM-154,V06.05,inner tier
+LM-154,V06.06,O1
+LM-154,V06.07,O2
+LM-154,V06.08,O3
+LM-154,V06.09,O4
+LM-154,V06.10,O5
+LM-154,V06.11,O6
+LM-154,V06.12,O7
+LM-154,V06.13,O8
+LM-154,V06.14,O9
+LM-154,V06.15,O10
+LM-154,V06.16,O11
+LM-154,V06.17,O12
+LM-154,V06.18,inner left flank
+LM-154,V06.19,inner right flank
+LM-154,V06.20,inner front left
+LM-154,V06.21,inner front right
+LM-154,V06.22,inner rear left
+LM-154,V06.23,inner rear right
+LM-MARG-14,V05.01,Marian figure
+LM-MARG-14,V05.02,halo
+LM-MARG-14,V05.03,robe folds
+LM-MARG-14,V05.04,base
+LM-MARG-14,V05.05,bracket
+LM-MARG-14,V05.06,face
+LM-MARG-14,V05.07,veil
+LM-MARG-14,V05.08,left hand
+LM-MARG-14,V05.09,right hand
+LM-MARG-14,V05.10,left sash
+LM-MARG-14,V05.11,right sash
+LM-MARG-14,V05.12,left foot
+LM-MARG-14,V05.13,right foot
+LM-MARG-14,V05.14,wrist and cuff gaps
+LM-MARG-14,V05.15,drapery gaps
+LM-MARG-15,V04.01,adult
+LM-MARG-15,V04.02,child
+LM-MARG-15,V04.03,adult supporting hand
+LM-MARG-15,V04.04,adult free hand
+LM-MARG-15,V04.05,child left hand
+LM-MARG-15,V04.06,child right hand
+LM-MARG-15,V04.07,adult drapery
+LM-MARG-15,V04.08,child drapery
+LM-MARG-15,V04.09,base
+LM-MARG-15,V04.10,wall attachment
+LM-MARG-15,V04.11,globe
+LM-MARG-15,V04.12,adult head
+LM-MARG-15,V04.13,child head
+LM-MARG-15,V04.14,beard
+LM-MARG-15,V04.15,child visible foot
+LM-MARG-15,V04.16,adult left foot
+LM-MARG-15,V04.17,adult right foot
+LM-MARG-15,V04.18,head gap
+LM-MARG-15,V04.19,sleeve and mantle gaps

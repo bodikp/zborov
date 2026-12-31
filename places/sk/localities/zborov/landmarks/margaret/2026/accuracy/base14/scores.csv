@@ -1,0 +1,104 @@
+Camera,Scope,Subject,A,C,R
+M01,Camera,Full frame,A1,C2,deferred
+M01,T02,"Stage heights, projecting cornices and corner courses by face",A2,C2,deferred
+M01,T03,"Lower slit windows, arches, sill depths and spacing",A2,C2,deferred
+M01,T04,"Upper belfry openings, pointed reveals and louvres",A2,C2,deferred
+M01,T05,"Clock recesses, faces, hands and gables",A1,C2,deferred
+M01,T06,"Spire planes, dormers, ball and terminal cross",A1,C2,deferred
+M01,E01,"Nave ridge, eaves, slopes and junctions with tower and choir",A1,C2,deferred
+M01,E02,"Ridge turret, open stage, cap and finial",A2,C2,deferred
+M01,E03,"Polygonal projections, wings, roof hips and attachment depths",A2,C2,deferred
+M01,E06,"St Anne’s octagon, roof, lantern and overlap with the church",A1,C2,deferred
+M02,Camera,Full frame,A1,C2,deferred
+M02,T01,"Two west tower supports, slopes, widths, caps and joins",A1,C2,deferred
+M02,T02,"Stage heights, projecting cornices and corner courses by face",A1,C2,deferred
+M02,T03,"Lower slit windows, arches, sill depths and spacing",A2,C2,deferred
+M02,T04,"Upper belfry openings, pointed reveals and louvres",A2,C2,deferred
+M02,T05,"Clock recesses, faces, hands and gables",A1,C2,deferred
+M02,T06,"Spire planes, dormers, ball and terminal cross",A1,C2,deferred
+M02,E02,"Ridge turret, open stage, cap and finial",null,null,deferred
+M02,E03,"Polygonal projections, wings, roof hips and attachment depths",A1,C2,deferred
+M02,E04,"Window heads, lights, buttresses and drip edges by bay",A1,C1,deferred
+M02,E05,"Low annex roof, porch door, fanlight, windows and threshold",A1,C2,deferred
+M02,E06,"St Anne’s octagon, roof, lantern and overlap with the church",A1,C2,deferred
+M02,P01,"Broken pediment, finial and base moulding",A2,C2,deferred
+M02,P02,"Arch orders, jambs, imposts and plinths",A2,C2,deferred
+M02,P03,"Outer timber leaves, panel layout and hardware",A1,C1,deferred
+M03,Camera,Full frame,A1,C2,deferred
+M03,T01,"Two west tower supports, slopes, widths, caps and joins",A1,C2,deferred
+M03,T02,"Stage heights, projecting cornices and corner courses by face",A2,C2,deferred
+M03,T03,"Lower slit windows, arches, sill depths and spacing",A1,C2,deferred
+M03,T04,"Upper belfry openings, pointed reveals and louvres",A2,C2,deferred
+M03,T05,"Clock recesses, faces, hands and gables",A1,C2,deferred
+M03,T06,"Spire planes, dormers, ball and terminal cross",A1,C2,deferred
+M03,E01,"Nave ridge, eaves, slopes and junctions with tower and choir",A1,C1,deferred
+M03,E02,"Ridge turret, open stage, cap and finial",A1,C2,deferred
+M03,E03,"Polygonal projections, wings, roof hips and attachment depths",A1,C1,deferred
+M03,E04,"Window heads, lights, buttresses and drip edges by bay",A1,C1,deferred
+M03,P01,"Broken pediment, finial and base moulding",A2,C2,deferred
+M03,P02,"Arch orders, jambs, imposts and plinths",A1,C1,deferred
+LM-MARG-01,Camera,Full frame,A1,C2,deferred
+LM-MARG-01,E01,"Nave ridge, eaves, slopes and junctions with tower and choir",A1,C2,deferred
+LM-MARG-01,E02,"Ridge turret, open stage, cap and finial",A1,C2,deferred
+LM-MARG-01,E03,"Polygonal projections, wings, roof hips and attachment depths",A1,C2,deferred
+LM-MARG-01,T05,"Clock recesses, faces, hands and gables",A2,C2,deferred
+LM-MARG-01,T06,"Spire planes, dormers, ball and terminal cross",A1,C2,deferred
+LM-MARG-05,Camera,Full frame,A1,C2,deferred
+LM-MARG-05,T02,"Stage heights, projecting cornices and corner courses by face",A1,C2,deferred
+LM-MARG-05,T03,"Lower slit windows, arches, sill depths and spacing",A2,C2,deferred
+LM-MARG-05,T04,"Upper belfry openings, pointed reveals and louvres",A2,C2,deferred
+LM-MARG-05,T05,"Clock recesses, faces, hands and gables",A1,C2,deferred
+LM-MARG-05,T06,"Spire planes, dormers, ball and terminal cross",A1,C2,deferred
+LM-MARG-05,E06,"St Anne’s octagon, roof, lantern and overlap with the church",A1,C2,deferred
+LM-MARG-06,Camera,Full frame,A1,C2,deferred
+LM-MARG-06,E01,"Nave ridge, eaves, slopes and junctions with tower and choir",A1,C2,deferred
+LM-MARG-06,E02,"Ridge turret, open stage, cap and finial",A1,C2,deferred
+LM-MARG-06,E03,"Polygonal projections, wings, roof hips and attachment depths",A1,C2,deferred
+LM-MARG-06,E04,"Window heads, lights, buttresses and drip edges by bay",A1,C2,deferred
+LM-MARG-06,E05,"Low annex roof, porch door, fanlight, windows and threshold",A1,C2,deferred
+LM-MARG-31,Camera,Full frame,A1,C2,deferred
+LM-MARG-31,E01,"Nave ridge, eaves, slopes and junctions with tower and choir",A1,C2,deferred
+LM-MARG-31,E02,"Ridge turret, open stage, cap and finial",A1,C2,deferred
+LM-MARG-31,E03,"Polygonal projections, wings, roof hips and attachment depths",A1,C2,deferred
+LM-MARG-31,E04,"Window heads, lights, buttresses and drip edges by bay",A1,C2,deferred
+LM-MARG-31,E05,"Low annex roof, porch door, fanlight, windows and threshold",A1,C2,deferred
+LM-MARG-07,Camera,Full frame,A1,C2,deferred
+LM-MARG-07,T02,"Stage heights, projecting cornices and corner courses by face",A1,C2,deferred
+LM-MARG-07,T03,"Lower slit windows, arches, sill depths and spacing",A1,C2,deferred
+LM-MARG-07,T04,"Upper belfry openings, pointed reveals and louvres",A2,C2,deferred
+LM-MARG-07,T05,"Clock recesses, faces, hands and gables",A1,C2,deferred
+LM-MARG-07,T06,"Spire planes, dormers, ball and terminal cross",A1,C2,deferred
+LM-MARG-07,E01,"Nave ridge, eaves, slopes and junctions with tower and choir",A1,C2,deferred
+LM-MARG-07,E02,"Ridge turret, open stage, cap and finial",A1,C2,deferred
+LM-MARG-07,E03,"Polygonal projections, wings, roof hips and attachment depths",A1,C2,deferred
+LM-MARG-07,E04,"Window heads, lights, buttresses and drip edges by bay",A1,C1,deferred
+LM-MARG-08,Camera,Full frame,A2,C2,deferred
+LM-MARG-08,P01,"Broken pediment, finial and base moulding",A1,C2,deferred
+LM-MARG-08,P02,"Arch orders, jambs, imposts and plinths",A2,C2,deferred
+LM-MARG-08,P03,"Outer timber leaves, panel layout and hardware",A2,C2,deferred
+LM-MARG-08,P04,"Shared opening, wall depth, threshold, steps and walking clearance",A1,C2,deferred
+LM-153,Camera,Full frame,A1,C2,deferred
+LM-153,N01,"Gallery soffit, ceiling boss, arch profile and supports",A1,C2,deferred
+LM-153,N02,"Left and right pew runs, counts, ends, seats and spacing",A1,C2,deferred
+LM-153,N03,"Centre aisle, floor, runner width, alignment and level changes",A1,C2,deferred
+LM-153,N04,"Nave walls, piers, openings and vault intersections",A1,C1,deferred
+LM-153,N05,"Wall crucifix, corpus, side reliefs, frames and pulpit",A1,C1,deferred
+LM-153,S01,"Sanctuary arch, springing, depth and step heights",A1,C2,deferred
+LM-153,S02,"Ribs, vault webs, junctions and tall lights",A1,C1,deferred
+LM-153,S03,"Retable tiers, niches, figures, tracery and crest",A1,C1,deferred
+LM-153,S04,"Table slab, base, relative heights and aisle alignment",A1,C2,deferred
+LM-153,S05,Fixed seating and side fittings on both sides of the altar,A1,C2,deferred
+LM-155,Camera,Full frame,A1,C2,deferred
+LM-155,P04,"Shared opening, wall depth, threshold, steps and walking clearance",A1,C2,deferred
+LM-155,V01,"Entrance vault, returns, arch and overhead supports",A1,C2,deferred
+LM-155,V02,"Stone surround, inner glazed leaves, fanlight, mullions and handles",A1,C1,deferred
+LM-155,V03,"Cross, floor level, mat clearance and side shelves",A1,C2,deferred
+LM-155,V04,"Adult, child, hands, drapery, base and wall attachment",A1,C2,deferred
+LM-155,V05,"Marian figure, halo, robe folds, base and bracket",A1,C1,deferred
+LM-154,Camera,Full frame,A1,C1,deferred
+LM-154,V01,"Entrance vault, returns, arch and overhead supports",A1,C1,deferred
+LM-154,V06,"Chandelier suspension, core, both tiers, arms, cups and pendants",A1,C1,deferred
+LM-MARG-14,Camera,Full frame,A1,C1,deferred
+LM-MARG-14,V05,"Marian figure, halo, robe folds, base and bracket",A1,C1,deferred
+LM-MARG-15,Camera,Full frame,A1,C1,deferred
+LM-MARG-15,V04,"Adult, child, hands, drapery, base and wall attachment",A1,C1,deferred
