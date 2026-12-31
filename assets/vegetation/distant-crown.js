@@ -29,6 +29,28 @@ export function distantCrown(g,blade,stride=5){
   return result;
 }
 
+// One oversized leaf can leave large gaps and triangular patches of colour.
+// Spend the same triangles on more distinct attachments. Keep the base,
+// widest margins and tip, conserving projected area as in the near crown.
+export function streetClusters(blocks,part){
+  const p=part.attributes.position.array;
+  let base=0,left=0,tip=0,right=0;
+  for(let i=0;i<p.length;i+=3){
+    if(p[i+1]<p[base+1])base=i;
+    if(p[i+1]>p[tip+1])tip=i;
+    if(p[i]<p[left])left=i;
+    if(p[i]>p[right])right=i;
+  }
+  const area=(i,j,k)=>(p[j]-p[i])*(p[k+1]-p[i+1])-(p[k]-p[i])*(p[j+1]-p[i+1]);
+  let sum=0;
+  for(let i=0;i<part.index.length;i+=3)
+    sum+=area(3*part.index[i],3*part.index[i+1],3*part.index[i+2]);
+  const stretch=sum/(area(base,right,tip)+area(base,tip,left));
+  const blade={keep:[base/3,right/3,tip/3,left/3],index:[0,1,2,0,2,3],stretch};
+  // Two triangles per blade, still at most 10,800 per middle-distance tree.
+  return clusterCrown(blocks,part,blade,Math.max(3,Math.ceil(blocks.count/5400)));
+}
+
 // Expand one reduced blade per group of spatially ordered leaf attachments.
 // This is a static instancing buffer shared by every mid-distance root of
 // the same specimen. No new branch skeleton or alternate tree is authored.

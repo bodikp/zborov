@@ -78,8 +78,16 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
   assert.deepEqual(model.access.filter(e=>!e.drive).map(e=>e.id),model.margins.map(p=>p.id));
   assert(model.access.some(e=>e.drive&&e.line));
   assert(built.size>100);
+  // An obstructed flight must not silently move a raised door down to the lawn.
+  const raised=model.access.find(e=>e.id==='70825150'&&!e.drive);
+  assert(raised.steps>0&&raised.sill-raised.ground>.5);
   for(const e of model.access){
     assert.equal(built.has(e.id+(e.drive?'.drive':'.path')),!!e.line,e.id);
+    if(e.line&&!e.drive){
+      down.origin.set(e.toe[0],e.ground+3,e.toe[1]);
+      const y=ground.raycastFirst(down,DoubleSide).point.y;
+      assert(Math.abs(e.ground-y-.048)<.01,e.id+' stair misses the graded approach');
+    }
     if(e.line)assert.deepEqual(e.line.at(-1),e.gate.end);
     else assert(e.reason,e.id);
   }

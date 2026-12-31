@@ -102,11 +102,17 @@ export function streetPlot(row,ground,inside,{streetEdge,entrance}={}){
       gardenShrub(frame(batch,(i,y,k)=>point(plant.p+i,y-.08,k-.96)),plant.id,plant.form,plant);
     }
   }
-  return {id,plan,point,landing,driveLanding,edge,pattern,planted,build,cover(X,Z){
+  // Invert the same skew that lays the gate crossing against the street.
+  // The paved section extends inside the fence too. Returning no decision
+  // there would let the surrounding lawn seed grass through the driveway.
+  const verge={x:(x+u)/2,z:(z+v)/2,w:width,d:2*Math.max(depth(-width/2),depth(width/2),4.6),sample(X,Z){
     const i=(X-x)*a+(Z-z)*b,q=side*((Z-z)*a-(X-x)*b);
+    if(i<0||i>width)return;
     const p=side*(i-width/2);
-    return i>.2&&i<width-.2&&q>.22&&q<depth(p)+.12&&plan.clear(p,q*roadZ/depth(p),.27);
+    if(!plan.clear(p,q>0?q*roadZ/depth(p):q,.27))return 'paving';
+    if(i>.2&&i<width-.2&&q>.22&&q<depth(p)+.12)return 'verge';
   }};
+  return {id,plan,point,landing,driveLanding,edge,pattern,planted,build,verge};
 }
 
 // Two-sided roadside marker. Face the pedestrian approach, with the

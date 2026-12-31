@@ -8,6 +8,7 @@ import {station,curbHeight as curb} from './roads.js'
 import {at} from './atlas.js'
 import {H,hash} from './land.js'
 import {painter} from './villageCraft.js'
+import {sealedWalk} from '../../assets/ground/settlement.js'
 const {ceil,max,sin,cos,hypot,atan2,PI}=Math
 function surface(u,v,y=0){let [x,z]=at(u,v);return [x,H(x,z)+y,z]}
 export function detailStreet(maps,group,fences,tree){
@@ -26,10 +27,15 @@ export function detailStreet(maps,group,fences,tree){
  }
  // Sloping pavers. The verge stays green in front of the orchard.
  const walk=(s,d,h)=>surface(...station(s,d),h)
+ // PX-df813eef shows a continuous pale pavement, with a separate kerb.
+ // Leave the survey receiver order and the two levels of the walk intact.
+ const footway={kind:'footway',finish:sealedWalk.material}
  for(let s=7;s<678;s++){
    let a=curb(s),b=curb(s+1)
    for(let [l,r,m,c]of [[3.54,3.7,'plain',0xb5afa7],[3.7,4.48,'paving',0xbcb3a5],[4.48,5.17,'paving',0xb7ae9e]]){
-    P.quad(m,c,walk(s,l,a),walk(s,r,a),walk(s+1,r,b),walk(s+1,l,b),.993)
+    if(fitted&&m==='paving')P.part(footway)
+    P.quad(m,fitted&&m==='paving'?sealedWalk.color:c,walk(s,l,a),walk(s,r,a),walk(s+1,r,b),walk(s+1,l,b),.993)
+    if(fitted&&m==='paving')P.part(null)
    }
    for(let d of [3.54,5.17])P.quad('plain',0x928979,walk(s,d,-.09),walk(s+1,d,-.09),walk(s+1,d,b),walk(s,d,a),.6)
    if(s%22===2)strip(station(s,3.44),station(s+.49,3.44),.19,'plain',0x514f49,.028)

@@ -24,7 +24,7 @@ export function surface(type,part,p,n,color,i){
  if(part?.kind==='plinth')key=type==='stone'?'ashlar':'mosaic'
  else if(type==='wall')key='render'
  else if(type==='ceramic')key=color.getX(i)>1.6*color.getZ(i)?'clay':'concreteTile'
- else if(type==='paving')key='crossing'
+ else if(type==='paving')key=part?.finish??'crossing'
  else if(type==='gridStone')key='grid'
  else if(type==='metal'&&part?.kind==='gate')key='enamel'
  else if(type==='metal'&&Math.abs(n.y)>.4&&p[0].distanceTo(p[1])*p[0].distanceTo(p[3])>1)key='zinc'

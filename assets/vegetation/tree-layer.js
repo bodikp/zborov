@@ -4,8 +4,7 @@ import {packCrown} from './crown.js'
 import {Surface,v} from './geometry.js'
 import {canopy} from './canopy.js'
 import {specimen} from './catalog.js'
-import {clusterCrown} from './distant-crown.js'
-import {screenBladeLevels} from './screen-blades.js'
+import {streetClusters} from './distant-crown.js'
 import {blockSize,selectLevel} from './leaf-clusters.js'
 
 // The Lab specimen carries 88 individually modelled needles per shoot.
@@ -38,5 +37,5 @@ export function packStreetCrown(info){
 
 // Bind the shared renderer to the library without coupling it to a world.
 export function treeLayer(list,refresh){
- return createTreeLayer(list,refresh,{specimen,packCrown:packStreetCrown,canopy,bladeLevels:screenBladeLevels,clusterCrown,thinLeaf,blockSize,selectLevel})
+ return createTreeLayer(list,refresh,{specimen,packCrown:packStreetCrown,canopy,streetClusters,thinLeaf,blockSize,selectLevel})
 }

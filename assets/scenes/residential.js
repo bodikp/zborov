@@ -65,12 +65,30 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
    }
    return result??spare??eligible[0]
  }
+ // For lots built before paths, leave space at the toe to step off the
+ // flight. Test candidate runs against nearby returns and public paving
+ // without reserving a path until the actual door has been emitted.
+ function fitEntrance(id,point,args){
+   const origin=gridPoint(args.x,args.z)
+   const edges=nearWalls(origin,7),lanes=nearRoads(origin,7)
+   function gridPoint(x,z){
+     const [u,,v]=point(x,0,z)
+     return grid(u,v)
+   }
+   return threshold(id,false,point,{...args,clear(x,w,run){
+     if(!args.clear(x,w,run))return false
+     const end=gridPoint(x,run)
+     const flight=segment(origin,end,w/2)
+     return !edges.some(edge=>edge.id!==id&&intersects(flight,edge))&&
+       !lanes.some(road=>distance(end,road.a,road.b)<road.r+.32)
+   }})
+ }
  // Survey corners describe the wall, not the foot of an external stair.
  // Evaluate each feasible run on the approach surface. Prefer the existing
  // floor datum, then the shortest stair with a comfortable rise.
  function threshold(id,publicFront,point,{x,z,width,drive,base,limit,treadEnd,clear}){
    let best
-   for(let steps=0;steps<=(drive?0:9);steps++){
+   for(let steps=0;steps<=(drive?0:14);steps++){
      const run=z+treadEnd(steps)
      if(steps&&!clear(x,width+.45,run))continue
      const [u,y,v]=point(x,0,run)
@@ -450,6 +468,6 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
    for(const {a,b,r} of borders)shade(a,b,.86+1.42*r,r<.25?.55:.88)
    for(const {a,b,r} of paths)shade(a,b,.72+r,.38)
  }
- return {front,threshold,opening,connectPlots,assemble,shadeGround,plant,yardCover,frontGardens,blocked,
+ return {front,threshold,fitEntrance,opening,connectPlots,assemble,shadeGround,plant,yardCover,frontGardens,blocked,
    access,paths,borders,beds3D,planted,local}
 }

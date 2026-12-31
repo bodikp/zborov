@@ -2,12 +2,13 @@ import {Group} from 'three';
 
 // Keep the large surfaces of every placement in the static batch. Replay the
 // same builder for fine work in nearby cells. No alternate property models.
-export function architecturalDetail(group,create,finish){
+export function architecturalDetail(group,create,finish,placed){
   const structural=new Set(['skim','limewash','roughcast','ashlar','standing','ribbed','clay','courses','glass','glazing']);
   const cells=new Map(),span=42;
   const squared=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
   function subset(batch,fine){
-    return {part:batch.part,exposeRoof:batch.exposeRoof,quad(m,c,a,b,d,e,...args){
+    // Emit a placement once. Streaming detail replays the same builder.
+    return {placed:fine?undefined:placed,part:batch.part,exposeRoof:batch.exposeRoof,quad(m,c,a,b,d,e,...args){
       // Render is also used for narrow window reveals. Keep the wall
       // strips, including the interpolated weathering bands.
       const surface=structural.has(m)||m==='render'&&(Array.isArray(args[0])||args[0]===.96);

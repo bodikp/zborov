@@ -48,12 +48,12 @@ export function lotFrame(x,z,yaw,level){
   return (u,y,v)=>[x+u*c+v*s,level+y,z-u*s+v*c];
 }
 
-export function placeHouse(batch,house,{point,height,terrain,floor=-2,clear,onEntrance,thresholdTerrain}){
+export function placeHouse(batch,house,{point,height,terrain,floor=-2,clear,onEntrance,thresholdTerrain,fitThreshold}){
   const relative=sample=>(x,y,z)=>{
     const [u,base,v]=point(x,0,z);
     return sample(u,v)-base;
   };
-  return buildHouse(batch,house,{point,grade:relative(terrain),height,floor,clear,onEntrance,
+  return buildHouse(batch,house,{point,grade:relative(terrain),height,floor,clear,onEntrance,fitThreshold,
     thresholdGrade:thresholdTerrain&&relative(thresholdTerrain)});
 }
 
@@ -75,7 +75,7 @@ export function* properties(lots,{year,fits={},reserved=[],custom=[]}){
 
 // Batch ordinary buildings by detail region. Keep exceptional geometry in
 // the caller's frame and return the built thresholds for paths and gardens.
-export function buildProperties(rows,{terrain,detail,secondary,custom,decorate}){
+export function buildProperties(rows,{terrain,detail,secondary,custom,decorate,frontage}){
   const entrances=new Map();
   for(const row of rows){
     const {lot,house,eave,local}=row;
@@ -88,11 +88,24 @@ export function buildProperties(rows,{terrain,detail,secondary,custom,decorate})
     detail.add(x,y,z,b=>{
       b.part(lot.id);
       if(!house)return secondary(b,point,lot,eave);
+      b.placed?.({id:lot.id,builder:'buildHouse',key:house.template,roofKey:house.parts.material,
+        transform:row.surveyed?{ring:lot.ring,edge:row.surveyed.edge}:{at:lot.at,yaw:lot.yaw}});
       // A side entrance can face away from the street. Route from the
       // outermost tread of the selected door, never its wall centre.
       let garage;
-      const entrance=row.surveyed?surveyedResidence(b,row,row.surveyed,terrain):
-        placeHouse(b,house,{point,height:eave,terrain,
+      // The network that will pave the path also sets the foot of the
+      // flight. Keep studies and lots without a path on their own datum.
+      const fronts=frontage?.(lot);
+      const fitThreshold=fronts?(wall,args)=>{
+        const fit=fronts.fitEntrance(lot.id,wall,args);
+        // A neighbouring wall can rule out every flight. A zero-step
+        // result there is no evidence for removing a raised floor. Keep
+        // the template opening and let the planner flag the obstruction.
+        if(!args.drive&&fit?.steps===0&&args.base-fit.sill>.175)return;
+        return fit;
+      }:undefined;
+      const entrance=row.surveyed?surveyedResidence(b,row,row.surveyed,terrain,fitThreshold):
+        placeHouse(b,house,{point,height:eave,terrain,fitThreshold,
           onEntrance:opening=>{if(opening.drive)garage??=opening}}).entrance;
       if(entrance){
         if(!entrances.has(lot.id))entrances.set(lot.id,{...entrance,garage});
@@ -105,19 +118,19 @@ export function buildProperties(rows,{terrain,detail,secondary,custom,decorate})
 
 // Use the surveyed street edge as the local X axis. The outward normal
 // is (-dz, dx) in east/south metres. The house and the approach planner share the emitted doorway.
-function surveyedResidence(batch,{house,lot,eave},fit,terrain){
+function surveyedResidence(batch,{house,lot,eave},fit,terrain,fitThreshold){
   const {ring,at:[x,z]}=lot;
   const {edge,entry,bays,ridge,rise,tone,stack}=fit;
   const [a,b]=ring[edge],[u,v]=ring[(edge+1)%ring.length];
   const yaw=Math.atan2(b-v,u-a),c=Math.cos(yaw),s=Math.sin(yaw);
   const local=([i,j])=>[(i-x)*c-(j-z)*s,(i-x)*s+(j-z)*c];
   const floor=terrain(x,z),point=lotFrame(x,z,yaw,floor);
-  const {wall}=house.parts;
+  const {wall,material}=house.parts;
   const shell={...house,parts:{...house.parts,entry,bays}};
   const t=frame(batch,point);
-  batch.exposeRoof?.('standing');
+  batch.exposeRoof?.(material);
   const level=surveyedRoof((m,...args)=>t.quad(m==='wall'?wall:m==='oak'?'joinery':m,...args),
-    ring.map(local),{eave,rise,ridge,material:'standing',tone,wall:house.wallTone});
+    ring.map(local),{eave,rise,ridge,material,tone,wall:house.wallTone});
   if(stack){
     const [i,j]=local(stack),h=level([i,j]);
     t.box('render',0xc1aa94,i,h+.25,j,.49,1.65,.55);
@@ -133,6 +146,7 @@ function surveyedResidence(batch,{house,lot,eave},fit,terrain){
     const facing=i===edge,back=Math.abs((right-left)*c-(bottom-top)*s)>length*.9;
     if(facing||(back&&length>3)){
       const door=elevation(batch,shell,{point:at,length,eave,terrain:grades,wallBottom:low,
+        fitThreshold:facing&&fitThreshold?(args)=>fitThreshold(at,args):undefined,
         role:facing?'front':'rear',gutter:ridge[0]==='x'});
       if(facing)entrance=door;
     }else{

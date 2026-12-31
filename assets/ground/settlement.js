@@ -4,6 +4,37 @@ import {lawnSampler,marginWear} from './lawn.js';
 import {clamp,patchNoise} from './catalog.js';
 
 const {abs,hypot,max,min}=Math;
+// A continuous, weathered footway can be lighter than the carriageway.
+// Use the common road finish where the evidence shows no regular joints.
+export const sealedWalk={material:'asphalt',color:0x938f85};
+
+// Use both sides of the built strip, including bends and changes of
+// width. A centreline buffer would cover the gap between wheel tracks.
+export function pavingEdges(sections){
+  return sections.slice(1).flatMap((row,i)=>row.map((b,j)=>({a:sections[i][j],b,r:0})));
+}
+
+// Three's PlaneGeometry splits each cell from (0,1) to (1,0). Follow
+// those triangles even where a refined survey grid changes its spacing.
+export function terrainSampler(xs,zs,points){
+  function cell(axis,x){
+    let lo=0,hi=axis.length-1;
+    while(hi-lo>1){
+      const i=(lo+hi)>>1;
+      if(axis[i]<=x)lo=i;
+      else hi=i;
+    }
+    return lo;
+  }
+  const w=xs.length,h=i=>points.getY(i);
+  return (x,z)=>{
+    const i=cell(xs,x),j=cell(zs,z),k=j*w+i;
+    const a=(x-xs[i])/(xs[i+1]-xs[i]),b=(z-zs[j])/(zs[j+1]-zs[j]);
+    return a+b<=1?h(k)*(1-a-b)+a*h(k+1)+b*h(k+w)
+      :h(k+1+w)*(a+b-1)+(1-a)*h(k+w)+(1-b)*h(k+1);
+  };
+}
+
 function strips(lines,pad){
   return spatial(lines.map(({a,b,r=0})=>({a,b,r,
     x:(a[0]+b[0])/2,z:(a[1]+b[1])/2,
@@ -121,7 +152,13 @@ export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNois
     }
     base.wear=marginWear(x,z,min(road-.22,trunk-.28));
     work.hit(box,(_,site)=>{base.wear=max(base.wear,apronWear(site,u,v));return false});
-    if(margins.hit(box,(_,m)=>m.cover(u,v)))return {...base,cover:'verge',cut:.67};
+    let verge=false;
+    if(margins.hit(box,(_,m)=>{
+      const kind=m.sample(u,v);
+      if(kind==='verge')verge=true;
+      return kind==='paving';
+    }))return {height:y};
+    if(verge)return {...base,cover:'verge',cut:.67};
     const lawn=park?.(u,v);
     if(lawn?.cover)
       return {...base,cover:'lawn',wear:max(base.wear,lawn.wear),density:.25+.66*patch,cut:.54+.19*wet};

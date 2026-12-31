@@ -17,7 +17,8 @@ import {basilica,hall,arcade,bridge,exitRoof,powderTower,stairEnclosure,terraceH
 import {civicLibrary} from '../materials/civic.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
-import {settlementCover} from '../ground/settlement.js';
+import {settlementCover,terrainSampler} from '../ground/settlement.js';
+import {settlementVisibility} from '../materials/ground-visibility.js';
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {grade,level,lowerWalk,nearest,avenue,route} from '../../packages/world/bardejov.js';
 import vergeTrees from '../../places/sk/localities/bardejov/avenue.json' with {type:'json'};
@@ -86,6 +87,7 @@ function terrain(town){
   const lawn=new T.Mesh(mesh,new T.MeshStandardMaterial({vertexColors:true}));
   lawn.name='Bardejov · turf';lawn.receiveShadow=true;
   town.group.add(lawn);
+  return {height:terrainSampler(xs,zs,position),lawn};
 }
 
 // Absolute ground and ridge (Bpv), relative eaves, estimated roof tone.
@@ -591,17 +593,21 @@ function streets(batch){
   return {lanes,walks,apron};
 }
 
-function gardens(batch,detail,lanes,walks,entries){
+function gardens(batch,detail,lanes,walks,rows,height){
   const walls=plots.flatMap(l=>l.ring.map((a,i)=>segment(a,l.ring[(i+1)%l.ring.length],.06,l.id)));
-  const network={batch,identifyFronts:true,pavedHeight:grade,walls,lots:survey.lots.filter(l=>!fits[l.id])};
+  const network={batch,identifyFronts:true,pavedHeight:height,walls,lots:survey.lots.filter(l=>!fits[l.id])};
   const pavements=walks.filter(l=>['eastWalk','1271163190','1271163191','1271163192'].includes(l.id));
   const fronts=residentialFronts({...network,roads:pavements});
   const yard=residentialFronts({...network,roads:walks.filter(l=>l.id==='yard')});
+  const privateYard=l=>l.street==='Puškinova'&&(l.no==='31'||l.no==='32');
+  const entries=buildProperties(rows,{terrain:grade,detail,
+    frontage:lot=>fits[lot.id]&&(privateYard(lot)?yard:fronts),
+    secondary:(b,p,l,h)=>secondary(frame(b,p),l,h)});
   const edge=streetEdges(lanes,[]),margins=[];
   for(const lot of survey.lots){
     const {id,street,at,width,yaw}=lot;
     if(street==='Puškinova'&&fits[id]&&!gated(lot)){
-      if(lot.no==='31'||lot.no==='32'){
+      if(privateYard(lot)){
         const entry=yard.opening(lot,entries.get(id),false);
         entry.privateYard=true;
       }else{
@@ -626,7 +632,7 @@ function gardens(batch,detail,lanes,walks,entries){
     const anchor=add(project(at,lane.a,lane.b),perp(axis),-(lane.r+4.8));
     const w=max(8.6,min(11.7,width-.25));
     const row=[id,...add(anchor,axis,-w/2),...add(anchor,axis,w/2),1,'steel','hedge',1.5-w/2];
-    const plot=streetPlot(row,ground,()=>false,{streetEdge:edge,entrance:entries.get(id)});
+    const plot=streetPlot(row,(x,y,z)=>[x,height(x,z)+y,z],()=>false,{streetEdge:edge,entrance:entries.get(id)});
     detail.add(anchor[0],grade(...anchor),anchor[1],plot.build);
     margins.push(plot);
   }
@@ -634,14 +640,15 @@ function gardens(batch,detail,lanes,walks,entries){
   fronts.assemble();
   yard.assemble();
   return {access:[...fronts.access,...yard.access],paths:[...fronts.paths,...yard.paths],
+    networks:[fronts,yard],margins,
     blocked:(p,r)=>fronts.blocked(p,r)||yard.blocked(p,r)};
 }
 
-export function compose({textured=true}={}){
+export function compose({textured=true,placed}={}){
   const town=townAssembly(),{group}=town,batch=construction(),finishes=town.retain(textured?civicLibrary():null);
   const finish=(b,g)=>b.finish(g,finishes?.regular,{label:'Bardejov'});
-  const detail=architecturalDetail(group,construction,finish);
-  terrain(town);
+  const detail=architecturalDetail(group,construction,finish,placed);
+  const {height,lawn}=terrain(town);
   parking(town);
   const {lanes,walks,apron}=streets(batch);
   for(const [id,build] of Object.entries(civic)){
@@ -654,9 +661,7 @@ export function compose({textured=true}={}){
       finish:row.id==='113553119'?exitRoof:row.id==='113552873'?westWing:undefined}));
   }
   const rows=properties(survey.lots,{year:2026,fits,reserved:Object.keys(civic)});
-  const entries=buildProperties(rows,{terrain:grade,detail,
-    secondary:(b,p,l,h)=>secondary(frame(b,p),l,h)});
-  const fronts=gardens(batch,detail,lanes,walks,entries);
+  const fronts=gardens(batch,detail,lanes,walks,rows,height);
   const trees=[];
   function tree(x,z,h,kind){
     // MP-167 shows mown turf here. Dark grass in the parapet shadow
@@ -692,11 +697,16 @@ export function compose({textured=true}={}){
   detail.seal();finish(batch,group);
   // Preserve the existing plinths that also have a civic finish key.
   finishes?.apply({children:group.children.filter(m=>m.name.endsWith(' · graniteSetts'))});
-  const cover=settlementCover({height:grade,trees,roads:[...lanes,...apron,...walks,...fronts.paths],lots:survey.lots});
+  if(textured){
+    const grid={width:1536,height:2048,x0:-384,z0:-320,scaleX:2,scaleZ:2};
+    town.retain(settlementVisibility(lawn,grid,survey.lots,trees,fronts.networks));
+  }
+  const cover=settlementCover({height,trees,roads:[...lanes,...apron,...walks,...fronts.paths],lots:survey.lots,
+    verges:fronts.margins.map(plot=>plot.verge),blocked:({x,z})=>fronts.blocked([x,z],.19)});
   const groundCover={parent:group,sample(x,z){
     if(x>3&&x<97&&z>-118&&z<112||x>8&&x<40&&z>=112&&z<213||nearest(x,z).d<2.2)return {height:grade(x,z)};
     return cover(x,z);
   }};
-  return {group,detail,access:fronts.access,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),
+  return {group,detail,access:fronts.access,margins:fronts.margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),
     parts:town.parts,dispose:town.dispose};
 }

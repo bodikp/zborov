@@ -38,7 +38,7 @@ function silhouettes(trees,load,root){
  }
 }
 function template({kind,size},load,uniforms,root,capacity,library){
- const {specimen,packCrown,canopy,bladeLevels,clusterCrown,thinLeaf}=library
+ const {specimen,packCrown,canopy,streetClusters,thinLeaf}=library
  const info=specimen(kind,size),{packet:p}=packCrown(info)
  const solids=[]
  let crown,leaves,bark
@@ -57,9 +57,7 @@ function template({kind,size},load,uniforms,root,capacity,library){
    mesh.castShadow=mesh.receiveShadow=true;mesh.name=part.material;solids.push(mesh)
    if(part.material==='bark')bark=mesh
  }
- const {position,uv}=leaves.attributes
- const blade=bladeLevels(position.array,uv.array,leaves.index)[0]
- const coarse=clusterCrown(p.blocks,leaves,blade,Math.max(7,Math.ceil(p.blocks.count/1800)))
+ const coarse=streetClusters(p.blocks,leaves)
  const leafMat=new T.MeshStandardMaterial({vertexColors:true,color:info.color,side:T.DoubleSide,roughness:.78})
  leafMat.onBeforeCompile=thinLeaf
  const instances=[new T.InstancedMesh(bark.geometry,bark.material,capacity),new T.InstancedMesh(coarse,leafMat,capacity)]

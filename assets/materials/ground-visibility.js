@@ -46,3 +46,20 @@ export function applyVisibility(mesh,map,{width,height,x0,z0,scaleX=1,scaleZ=1,s
   mesh.material.aoMap=map;
   mesh.material.aoMapIntensity=1;
 }
+
+// Keep contact beneath walls, crowns, paths and boundaries on the same
+// physical scale. The settlement supplies the projected area of its turf.
+export function settlementVisibility(mesh,grid,lots,trees,networks){
+  const {map,path,shade}=groundVisibility(grid);
+  for(const {ring} of lots){
+    path(ring,6,.45);
+    path(ring,1.6,.86);
+  }
+  for(const {x,z,h} of trees){
+    shade([x,z],[x,z],h*.52,.55);
+    shade([x,z],[x,z],1.35,.84);
+  }
+  for(const network of networks)network.shadeGround(shade);
+  applyVisibility(mesh,map,grid);
+  return map;
+}

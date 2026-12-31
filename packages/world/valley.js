@@ -32,7 +32,7 @@ import {properties,construct,lotPoint,streetBuildings,coveredBy} from './duklian
 import {byId,renderHouse} from './duklianska.js'
 import {wagonTrack} from '../../assets/vehicles/types.js'
 import {roadField} from './roads.js'
-import {obstructs} from './streetAccess.js'
+import {accessEdges,obstructs} from './streetAccess.js'
 import {detailStreet} from './streetCraft.js'
 import samples from '../../places/sk/localities/zborov/geo/roof25.json' with {type:'json'}
 export const roofTones={red:0xb95743,rust:0x976353,silver:0xbdc1bf,zinc:0x84888b,graphite:0x54575a,coal:0x36383c}
@@ -612,6 +612,7 @@ export function groundPaint(){
    // The same indirect contact belongs beneath modern boundary walls
    // and low plants. Distance to the axis avoids seams between sections.
    network?.shadeGround(shade)
+   if(currentStreet)for(const {a,b} of accessEdges())shade(a,b,.94,.46)
    const plan=g.getImageData(0,0,width,height),light=visibility.image.data
    for(let i=0;i<light.length;i++)plan.data[i*4+1]=Math.max(plan.data[i*4+1],255-light[i])
    g.putImageData(plan,0,0);visibility.dispose()

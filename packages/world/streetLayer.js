@@ -97,7 +97,7 @@ function materialSet(keys,upgrade,maps,library){
      n.roughnessMap=load(key+'-ormh');n.roughness=1
      n.metalness={sheet:.38,glass:.19,metal:.42}[key]||0
      n.normalScale.setScalar(.67);varyFinish(n,key)
-   }else if(library&&['render','ashlar','mosaic','clay','concreteTile','crossing','grid','joinery','enamel','zinc'].includes(key)){
+   }else if(library&&['render','ashlar','mosaic','clay','concreteTile','crossing','asphalt','grid','joinery','enamel','zinc'].includes(key)){
      // Cluster buffers are streamed every frame with metric UVs already set.
      const settings=key==='crossing'?{gain:.79,wear:.46,bump:.22}:{}
      library.apply({material:n,geometry:{userData:{metric:true}}},key,settings)

@@ -4,6 +4,7 @@ import {construction} from '../assets/architecture/batch.js';
 import {segment,intersects,nearby,segmentSearch,streetEdges,distance} from '../assets/architecture/site-plan.js';
 import {residentialFronts} from '../assets/scenes/town.js';
 import {streetPlot} from '../assets/scenes/neighbourhood.js';
+import {settlementCover} from '../assets/ground/settlement.js';
 
 const height=(x,z)=>.08*x+.015*z;
 const door={point:[0,.46,0],toe:[0,.09,1],out:[0,.09,2],width:1.02,steps:3};
@@ -100,8 +101,15 @@ test('the same skew kerb sets the verge and both crossing lengths, without movin
   assert.equal(fitted.edge.way,'high-street');
   assert.deepEqual(fitted.landing,standard.landing);
   assert.deepEqual(fitted.planted,standard.planted);
+  const cover=settlementCover({height:()=>0,verges:[fitted.verge],beds:[[0,0]]});
+  assert.equal(cover(0,1).cover,'verge');
+  assert.ok(cover(0,-1).cover);
   for(const {path,width} of fitted.plan.roads){
     const [x,y,z]=path.at(-1);
+    for(const q of [-1,0,.75*z]){
+      const [u,,v]=fitted.point(x,0,q);
+      assert.equal(cover(u,v).cover,undefined,'grass on a gate crossing');
+    }
     for(const side of [-1,1]){
       const [u,,v]=fitted.point(x+side*width/2,y,z);
       assert(Math.abs(distance([u,v],road.a,road.b)-road.r)<1e-6);

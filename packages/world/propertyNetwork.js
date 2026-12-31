@@ -12,7 +12,7 @@ import beds from '../../places/sk/localities/zborov/geo/yard25.json' with {type:
 import water from '../../places/sk/localities/zborov/geo/water.json' with {type:'json'}
 import {at,grid} from './atlas.js'
 import {station} from './roads.js'
-import {obstructs} from './streetAccess.js'
+import {accessEdges,obstructs} from './streetAccess.js'
 import {H,pavedHeight,surveySurface,surveyIntrusion,noise} from './land.js'
 import {data} from './geo/district.js'
 import {residentialFronts} from '../../assets/scenes/town.js'
@@ -231,7 +231,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      return elevations.get(key)
    }
    return settlementCover({
-     grid,noise,roads,lawns,height:(x,z)=>surveySurface(x,z,elevation),
+     grid,noise,roads:[...roads,...accessEdges()],lawns,height:(x,z)=>surveySurface(x,z,elevation),
      // An uncovered house with no resolved flower bed is still in a yard.
      // Use the same oriented envelopes as the other settlement ground layers.
      lots:[...lots,...homes.filter(p=>local.has(p.id)).map(({x,z,w,d,a})=>

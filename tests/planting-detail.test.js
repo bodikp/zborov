@@ -8,7 +8,7 @@ import {streetSpecies} from '../tools/orchard-maps.mjs';
 import ground from '../worlds/sk/zborov/2026/ground.json' with {type:'json'};
 import {specimen} from '../assets/vegetation/catalog.js';
 import {screenBladeLevels} from '../assets/vegetation/screen-blades.js';
-import {clusterCrown} from '../assets/vegetation/distant-crown.js';
+import {clusterCrown,streetClusters} from '../assets/vegetation/distant-crown.js';
 import {crownCut,planting,woodlandPlacement} from '../packages/world/streetTrees.js';
 
 test('scattered maps remain registered and preserve track orientation',()=>{
@@ -93,6 +93,11 @@ test('middle crowns retain finite clustered leaf geometry for each village speci
     const mesh=clusterCrown(packet.blocks,part,blade);
     assert(mesh.index.count>0);
     assert.equal(mesh.index.count,Math.ceil(packet.blocks.count/7)*blade.index.length);
+    const middle=streetClusters(packet.blocks,part);
+    assert(middle.index.count<=mesh.index.count);
+    assert(middle.attributes.position.count/4>mesh.attributes.position.count/blade.keep.length);
+    for(const a of Object.values(middle.attributes))assert(a.array.every(Number.isFinite));
+    middle.dispose();
     for(const a of Object.values(mesh.attributes))assert(a.array.every(Number.isFinite));
     assert(mesh.index.array.every(v=>v<mesh.attributes.position.count));
     mesh.dispose();

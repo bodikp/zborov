@@ -5,6 +5,7 @@ import {at,grid} from './atlas.js'
 import {H,pavedHeight,surveySurface} from './land.js'
 import {pavingLayout} from '../../assets/materials/paving-layout.js'
 import {station,curbHeight} from './roads.js'
+import {pavingEdges} from '../../assets/ground/settlement.js'
 import {nearest} from './streetRoute.js'
 import {properties,apron,lotPoint} from './duklianska2026.js'
 import {flights,houses} from './duklianska.js'
@@ -200,6 +201,8 @@ function currentAccess(){
  }
  return runs
 }
+// Keep wear and contact on the same paving as the registered gates.
+export const accessEdges=()=>currentAccess().flatMap(({sections})=>pavingEdges(sections))
 function sidewalk(s){
  const j=Math.floor(s)
  const sample=i=>{
@@ -251,7 +254,12 @@ export function accessRecords(accept,residential=true){
          if(positive&&!previous&&!link)return sidewalk(start+t*width)
          const [x,z]=at(...mix(mix(...a,t),mix(...b,t),j/steps))
          let y=(residential?pavedHeight(x,z):H(x,z))+.036
-         if(!previous&&!link)y-=.016
+         // Ease the last section out against the rendered road, as for
+         // the network approaches. Keep the opposite raised walk intact.
+         if(residential&&!link&&!positive&&k===1){
+           const road=surveySurface(x,z)+.009
+           y=road+(y-road)*j/steps
+         }else if(!previous&&!link)y-=.016
          if(foot&&k===sections.length-1)y+=(Math.max(level,y)-y)*j/steps
          return [x,y,z]
        })

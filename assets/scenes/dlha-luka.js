@@ -8,8 +8,8 @@ import {shelter,fence} from './exterior.js';
 import {gardenShrub} from '../vegetation/garden.js';
 import inferred from '../../places/sk/localities/dlha-luka/inferred-frontages.json' with {type:'json'};
 import frontage from '../../places/sk/localities/dlha-luka/frontage.json' with {type:'json'};
-import {settlementCover} from '../ground/settlement.js';
-import {groundVisibility,applyVisibility} from '../materials/ground-visibility.js';
+import {sealedWalk,settlementCover,terrainSampler} from '../ground/settlement.js';
+import {settlementVisibility} from '../materials/ground-visibility.js';
 import * as T from 'three';
 import {construction,toolsFor} from '../architecture/batch.js';
 import {finishLibrary} from '../materials/architecture.js';
@@ -53,17 +53,7 @@ function terrain(group,library){
   grass.name='Terrain · turf';
   library?.apply(grass,'verge');
   grass.receiveShadow=true;group.add(grass);
-  // Invert the fine grid and its coarser outer ring before sampling the
-  // emitted triangles. All draped geometry must use the same diagonal.
-  const index=d=>Math.sign(d)*(Math.min(188,Math.abs(d))/2+Math.max(0,Math.abs(d)-188)/38);
-  const sample=(x,z)=>{
-    const u=index(x-40)+192,v=index(z+10)+157,i=Math.floor(u),j=Math.floor(v);
-    const a=u-i,b=v-j,k=j*xs.length+i;
-    const h=idx=>points.getY(idx);
-    return a+b<=1 ? h(k)*(1-a-b)+a*h(k+1)+b*h(k+xs.length)
-      : h(k+1+xs.length)*(a+b-1)+(1-a)*h(k+xs.length)+(1-b)*h(k+1);
-  };
-  return {height:sample,grass};
+  return {height:terrainSampler(xs,zs,points),grass};
 }
 
 const wayWidth=kind=>({stream:9.6,primary:7.2,service:3.3,footway:1.7,track:2.6,cycleway:2.3}[kind]??5.3);
@@ -163,6 +153,13 @@ function streets(batch,plots,detail,height){
       }else if(id==='1447721672'||id==='1447721674'){
         const ramp=toolsFor(batch,(x,y,z)=>[x,approachHeight(x,z,height),z]);
         strip(points,width,0,0xb3b0a3,0,'paving',ramp.quad,id==='1447721672'?points[0]:points.at(-1));
+      }else if(id===frontage.footway.way){
+        // Keep the same mitres and support at both surveyed joins. Only
+        // the section visible in DL-FM-511738 has a known continuous finish.
+        const {from,to}=frontage.footway;
+        strip(points,width,.094,0xb3b0a3,0,'paving',
+          (m,c,...points)=>points.every(([,,z])=>z>=from&&z<=to)
+            ?quad(sealedWalk.material,sealedWalk.color,...points):quad(m,c,...points));
       }else strip(points,width,.094,0xb3b0a3,0,'paving');
     }else{
       const y=kind==='primary'?.05:kind==='service'?.029:.041;
@@ -297,15 +294,18 @@ function streetSurface(meshes,height){
   };
 }
 
-export function compose({textured=true}={}){
+export function compose({textured=true,placed}={}){
   const town=townAssembly(),{group}=town,batch=construction(),library=town.retain(textured?finishLibrary():null);
   const {height,grass}=terrain(group,library),ground=drape(height);
   const finish=(b,g)=>b.finish(g,library,{label:'Dlhá Lúka'});
-  const detail=architecturalDetail(group,construction,finish);
+  const detail=architecturalDetail(group,construction,finish,placed);
   const {x,z,yaw}=scene.instances[0].transform;
   batch.part('anna');buildAnna(batch,frame(x,z,yaw,height(x,z)));
+  const fronts=residentialFronts({batch,pavedHeight:height,lots:survey.lots});
+  const gardens=new Set([...frontage.plots,...inferred].map(([id])=>id));
   const entrances=buildProperties(properties(),{
     terrain:height,detail,
+    frontage:lot=>gardens.has(lot.id)&&fronts,
     custom({lot},point){
       batch.part(lot.id);
       springPavilion(local(batch,point),frontage.spring);
@@ -317,7 +317,6 @@ export function compose({textured=true}={}){
     }
   });
   const {paved,water,margins,bankHeight}=streets(batch,plotPlans(height,entrances),detail,height);
-  const fronts=residentialFronts({batch,pavedHeight:height,lots:survey.lots});
   fronts.connectPlots(margins,entrances);
   fronts.assemble();
   paved.push(...fronts.paths);
@@ -334,10 +333,7 @@ export function compose({textured=true}={}){
   const trees=planting(height);
   const sample=settlementCover({height,trees,roads:paved,water,lots:survey.lots,
     beds:frontage.churchyard.shrubs,lawns:[frontage.springLawn],
-    verges:margins.map(({point,plan,cover})=>{
-      const [x,,z]=point(0,0,0);
-      return {x,z,w:plan.width,d:2*plan.roadZ,cover};
-    })});
+    verges:margins.map(plot=>plot.verge),blocked:({x,z})=>fronts.blocked([x,z],.19)});
   const groundCover={parent:group,sample(x,z){
     // The lofted reach has surveyed banks below the bridge. Its waterline
     // replaces the generic terrain and channel margins here.
@@ -352,17 +348,7 @@ export function compose({textured=true}={}){
   }};
   if(textured){
     const grid={width:1536,height:3072,x0:-768,z0:-1536};
-    const {map,path,shade}=groundVisibility(grid);
-    for(const {ring} of survey.lots){
-      path(ring,6,.45);
-      path(ring,1.6,.86);
-    }
-    for(const {x,z,h} of trees){
-      shade([x,z],[x,z],h*.52,.55);
-      shade([x,z],[x,z],1.35,.84);
-    }
-    fronts.shadeGround(shade);
-    applyVisibility(grass,town.retain(map),grid);
+    town.retain(settlementVisibility(grass,grid,survey.lots,trees,[fronts]));
   }
   return {group,detail,walkingHeight,access:fronts.access,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:town.parts,dispose:town.dispose};
 }

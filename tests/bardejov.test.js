@@ -1,7 +1,8 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Raycaster,Vector3} from 'three';
+import {Raycaster,Vector3,Ray,DoubleSide} from 'three';
+import {MeshBVH} from 'three-mesh-bvh';
 import cameras from '../worlds/sk/bardejov/2026/cameras.json' with {type:'json'};
 import {resolveWorld} from '../tools/reconstruction.mjs';
 import {visitorPlan} from '../tools/visitor-plan.mjs';
@@ -346,6 +347,10 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
     assert.equal(above(-20,335),undefined,'Nálepku 3 fills the yard');
     assert.ok(above(-11,335)>6,'Nálepku 3 missing street range');
     for(const [x,z] of [[32,348],[32,359]])assert.ok(above(x,z)-grade(x,z)>6,'lost upper storey at '+z);
+    // Intersect the emitted paths and lawn independently. A smooth survey
+    // sample missed the last exposed strip below Nos. 21 and 23.
+    const turf=new MeshBVH(model.group.children[0].geometry,{indirect:true});
+    const paths=model.group.children.filter(o=>o.geometry?.userData.parts?.some(p=>p.id.endsWith('.path')));
     for(const {id,ring,no,at} of survey.lots.filter(l=>l.street==='Kpt. Nálepku'&&l.level==='L2')){
       const openings=model.access.filter(e=>e.id===id);
       assert.equal(openings.length,1,no);
@@ -361,6 +366,21 @@ test('Bardejov connects both sides of the square, bridge and residential loop in
       const hits=new Raycaster(new Vector3(x,grade(x,z)+.7,z),new Vector3(0,-1,0),0,1)
         .intersectObject(model.group);
       assert.ok(hits.some(hit=>partAt(hit)===id+'.path'),no+' lost path identity');
+      if(['15','17','19','21','23'].includes(no)){
+        const [a,b]=line,L=Math.hypot(...sub(a,b));
+        const surface=d=>{
+          const [x,z]=mix(a,b,d/L),p=new Vector3(x,grade(x,z)+1,z),down=new Vector3(0,-1,0);
+          const ray=new Raycaster(p,down,0,2);
+          const paving=ray.intersectObjects(paths).find(hit=>partAt(hit)===id+'.path');
+          const lawn=turf.raycastFirst(new Ray(p,down),DoubleSide);
+          assert.ok(paving?.point.y>lawn.point.y,no+' path buried at '+d);
+          return paving.point.y;
+        };
+        const start=surface(.04);
+        assert.ok(Math.abs(start-openings[0].ground)<.02,no+' landing');
+        assert.ok(Math.abs(start-surface(1.04))<.22,no+' steep ramp below stairs');
+        for(let d=L-.12;d>Math.max(0,L-2);d-=.16)surface(d);
+      }
       const walk=at[0]>0?east:west;
       const radius=at[0]>0?.98:.9;
       assert.ok(walk.slice(1).some((b,i)=>distance(line.at(-1),walk[i],b)<=radius+.01),no+' misses pavement');

@@ -49,7 +49,7 @@ function boardedEnd(t,house,half,e,rise){
 
 // Rectangular placements (regional studies and historic hypotheses). A
 // surveyed polygon uses these same opening components on its actual edges.
-export function buildHouse(batch,house,{point=(...v)=>v,floor=-.46,grade=()=>0,thresholdGrade,clear=()=>true,onEntrance,height}={}){
+export function buildHouse(batch,house,{point=(...v)=>v,floor=-.46,grade=()=>0,thresholdGrade,fitThreshold,clear=()=>true,onEntrance,height}={}){
   const p=house.parts,{width:w,depth:d}=house;
   const e=height??(p.service?2.78:p.levels*2.96+p.base+.39);
   batch.exposeRoof?.(p.material);
@@ -96,6 +96,7 @@ export function buildHouse(batch,house,{point=(...v)=>v,floor=-.46,grade=()=>0,t
       }
     }
     const door=elevation(batch,house,{point:local,onEntrance,role,length,eave:e,wallBottom:floor,courseBase,
+      fitThreshold:fitThreshold&&((options)=>fitThreshold(local,options)),
       thresholdGrade:thresholdGrade&&((x,z)=>thresholdGrade(...transform(x,0,z))),
       terrain:[-half,half].map(x=>grade(...transform(x,0,0))),
       clear:(x,width,depth)=>clear(transform,x,width,depth)});
