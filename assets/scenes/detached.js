@@ -1,0 +1,178 @@
+// The adapter binds shared 2026 components to the frozen metre plan. It
+// creates no new access routes, plot boundaries or building footprints.
+import {Group} from 'three';
+import {construction} from '../architecture/batch.js';
+import {frame,facade,downpipe} from '../architecture/components.js';
+import {surveyedRoof} from '../architecture/footprint.js';
+import {resolveHouse,entryStyle,sample} from '../architecture/resolve.js';
+import {entryCanopy} from '../architecture/entry-canopy.js';
+import {resolveBuilding,buildResidential} from '../architecture/residential.js';
+import {residentialFinish} from '../materials/residential.js';
+import {gardenTree} from '../vegetation/study-tree.js';
+import {gardenShrub,gardenForms} from '../vegetation/garden.js';
+import {fence} from './exterior.js';
+import {groundLevel} from '../architecture/detached-layout.js';
+
+const {min,max,abs,hypot}=Math;
+export const detachedChoices={
+ house:['loft','triple','veranda','corner','garden','planters','paired'],
+ fence:['slat','wire','picket','arch','solid','ribbed'],
+ shrub:gardenForms.map(f=>f.id),tree:['apple','cherry','pear','lime','birch','oak']
+};
+export function bindDetached(plan,overrides={}){
+ if(!plan.ok)throw RangeError('Unresolved property layout');
+ const {id,width,depth}=plan;
+ for(const k of Object.keys(overrides))if(![...Object.keys(detachedChoices),'finishes','canopy','variant','garageFinishes'].includes(k))
+   throw RangeError('Unknown property override '+k);
+ const choice={house:plan.entrance.sill>.72?'veranda':plan.axis==='z'?'loft':'triple',
+   fence:'slat',tree:'apple',shrub:'bank',variant:1,...overrides};
+ for(const [k,values] of Object.entries(detachedChoices))if(!values.includes(choice[k]))throw RangeError('Invalid '+k);
+ if(!Number.isInteger(choice.variant)||choice.variant<1||choice.variant>5||
+    choice.canopy!=null&&typeof choice.canopy!=='boolean')throw RangeError('Invalid appearance');
+ const model=resolveHouse({template:choice.house,width,depth},{id,year:2026});
+ const {parts}=model;
+ const finishes={wall:['render','skim','roughcast'].includes(parts.wall)?parts.wall:'skim',
+   roof:parts.material,frame:parts.frame==='oak'?'oak':'white',metal:'enamel',plinth:'stone',
+   paving:'pavers',ground:'lawn',road:'asphalt',...choice.finishes};
+ const palette={};
+ for(const [slot,value] of Object.entries(finishes)){
+  const {key,color}=typeof value==='string'?{key:value}:value;
+  palette[slot]=residentialFinish(slot,key,{color});
+ }
+ const garage=plan.garage?resolveBuilding({id:id+'/garage',family:'garage',
+   width:plan.garage.width,depth:plan.garage.depth,finishes:choice.garageFinishes}):null;
+ return {model,garage,palette,finishes,choice:{...choice,canopy:choice.canopy??!!parts.canopy}};
+}
+
+function shell(t,p,{model,palette:f,choice}){
+ const {footprint:ring,eave,height,entrance:entry,id}=p;
+ const grade=(x,z)=>groundLevel(p,x,z);
+ const hip=p.roof==='hip'?28:0;
+ t.batch.part(id+'/house');
+ t.batch.exposeRoof(f.roof.key);
+ const level=surveyedRoof((key,...args)=>t.quad(key==='wall'?f.wall.key:key==='oak'?'joinery':key,...args),
+   ring,{eave,rise:height-eave,ridge:[p.axis,hip,hip,50],material:f.roof.key,tone:f.roof.color,wall:f.wall.color});
+ for(const [i,[x,z]] of ring.entries()){
+  const [u,v]=ring[(i+1)%ring.length],len=hypot(u-x,v-z);
+  const wall=t.at((u+x)/2,0,(v+z)/2,Math.atan2(z-v,u-x));
+  const ground=k=>{const [x,,z]=wall.point(k,0,0);return grade(x,z)};
+  const low=min(ground(-len/2),ground(len/2))-.4;
+  const holes=[];
+  if(i===0){
+   holes.push({kind:'door',x:entry.x,y:entry.sill+1.04,w:1.02,h:2.08,frame:0x754632,depth:.13,
+     entryStyle:entryStyle(id,model.parts)});
+   if(choice.canopy)entryCanopy(wall.at(entry.x,entry.sill+2.08,0),
+     {span:1.64,depth:min(1.14,p.setback*.88),clearance:eave-entry.sill-2.22,tone:f.metal.color});
+  }
+  for(const opening of p.openings[i])holes.push({kind:'window',...opening,sash:f.frame,
+    frame:model.parts.frame,depth:.13,doubleGlazed:true});
+  const gutter=p.roof==='hip'||(p.axis==='x'?abs(u-x)>abs(v-z):abs(v-z)>abs(u-x));
+  facade(wall,len,low,eave-.122,holes,{wall:f.wall.key,color:f.wall.color,base:entry.sill-.05,
+    skirt:f.plinth.key,foot:f.plinth.color,exterior:true,detail:true,grade:ground,rake:!gutter,
+    weatherSpacing:.42,surround:model.parts.surround,seed:id+'/wall/'+i});
+  if(gutter&&len>3&&p.roof!=='flat'){
+   wall.box(f.metal.key,f.metal.color,0,eave-.18,.085,len,.11,.16);
+   const x=len/2-.18,g=ground(x);
+   downpipe(wall.at(0,g,0),x,eave-.18-g,.12,f.metal.color);
+  }
+ }
+ // Keep the stack on the roof surface, including asymmetric surveyed wings.
+ const x=p.width*.21,z=-p.depth*.42,y=level([x,z]);
+ if(p.roof!=='flat'&&Number.isFinite(y)&&y>eave){
+  t.box(f.wall.key,0xc2aca0,x,y+.38,z,.54,1.78,.55);
+  t.box('zinc',0x666160,x,y+1.29,z,.63,.09,.64);
+ }
+}
+
+function stair(t,p,f){
+ const {x,run,sill,steps,ground,rise,width:w}=p.entrance;
+ t.batch.part(p.id+'/steps');
+ t.box('ashlar',0xb8aa96,x,sill-.046,.04,1.19,.092,.31);
+ for(let i=0;i<steps;i++){
+  const end=run-(steps-i-1)*.295,depth=i?.295:.88;
+  const top=sill-rise*i,bottom=min(ground,groundLevel(p,x,end),groundLevel(p,x,end-depth))-.18;
+  t.box(f.plinth.key,f.plinth.color,x,(top+bottom)/2-.025,end-depth/2,w,top-bottom-.05,depth);
+  t.box('ashlar',0xbeb5a6,x,top-.025,end-depth/2+.008,w+.04,.05,depth+.016);
+ }
+ if(steps>2)for(const sign of [-1,1]){
+  const side=x+sign*(w/2-.045);
+  const line=[[.14,sill],[.8,sill],[run-.08,ground+rise]];
+  for(const [i,[z,y]] of line.entries()){
+   t.box(f.metal.key,f.metal.color,side,y+.45,z,.042,.9,.042);
+   if(i)for(const h of [.24,.9])t.pipe(f.metal.key,f.metal.color,[side,line[i-1][1]+h,line[i-1][0]],[side,y+h,z],.025);
+  }
+ }
+}
+
+function yard(t,p,{palette:f,choice,garage}){
+ const grade=(x,z)=>groundLevel(p,x,z);
+ const at=([x,z],lift=0)=>[x,grade(x,z)+lift,z];
+ const across=([[a,b],[c,d]],x)=>b+(x-a)*(d-b)/(c-a);
+ const {id,front,road,left,right,rear}=p;
+ t.batch.part(id+'/ground');
+ // The ground patch is useful in a standalone study. Worlds supply their own.
+ const street=x=>across(road,x);
+ const point=(x,z,lift=0)=>at([x,z],lift);
+ const edge=(x,offset=0)=>point(x,street(x)+offset);
+ const l=left-1,r=right+1;
+ t.quad(f.ground.key,f.ground.color,point(l,rear-1),edge(l),edge(r),point(r,rear-1));
+ t.quad(f.road.key,f.road.color,edge(l),edge(l,p.roadWidth),edge(r,p.roadWidth),edge(r));
+ const routes=p.drive?[p.walk,p.drive]:[p.walk];
+ if(garage){
+  const {x,z,depth,width}=p.garage;
+  t.batch.part(id+'/garage');
+  const base=grade(x,z)+.045;
+  const bottom=min(...p.garage.ring.map(q=>grade(...q)))-.05;
+  const level=t.at(x,base,z-depth/2);
+  level.box('masonryBase',0x998877,0,(bottom-base)/2,0,width,base-bottom,depth);
+  buildResidential(level,garage);
+ }
+ for(const [i,{sides:[a,b]}] of routes.entries()){
+  t.batch.part(id+(i?'/drive':'/path'));
+  const area=(q,k)=>{
+   const v=at(q,k===2?.012:.045);
+   if(!k&&!i)v[1]=p.entrance.ground;
+   if(!k&&i&&garage)v[1]=grade(p.garage.x,p.garage.z)+.045;
+   return v;
+  };
+  for(let j=0;j<2;j++){
+   const face=[area(a[j],j),area(a[j+1],j+1),area(b[j+1],j+1),area(b[j],j)];
+   t.quad(f.paving.key,f.paving.color,...face);
+   for(const side of [a,b]){
+    t.quad('masonryBase',0x9b978c,area(side[j],j),area(side[j+1],j+1),at(side[j+1],-.07),at(side[j],-.07));
+   }
+  }
+ }
+ if(p.fence){
+  t.batch.part(id+'/fence');
+  const [[u,v],[x,z]]=front;
+  const length=hypot(x-u,z-v),scale=length/(x-u),mid=(u+x)/2;
+  const face=t.at(mid,0,(v+z)/2,Math.atan2(v-z,x-u));
+  const gaps=routes.map(({gate,width})=>({x:(gate[0]-mid)*scale,width:(width+.32)*scale,open:true}));
+  fence(face,length,{height:p.fenceHeight,pattern:choice.fence,color:f.metal.color,gaps,
+   grade:k=>{const [x,,z]=face.point(k,0,0);return grade(x,z)}});
+ }
+ t.batch.part(id+'/planting');
+ for(const [i,[x,z]] of p.beds.entries()){
+  const key=id+'/bed/'+i;
+  const bed=t.at(x,grade(x,z),z);
+  gardenShrub(bed,key,choice.shrub,{width:1.42,depth:.83,height:.43+.48*sample(key,'height')});
+ }
+}
+
+export function buildDetached(plan,overrides={},library){
+ const assets=bindDetached(plan,overrides);
+ const batch=construction(),t=frame(batch),group=new Group();
+ shell(t,plan,assets);
+ stair(t,plan,assets.palette);
+ yard(t,plan,assets);
+ batch.finish(group,library,{label:plan.id});
+ if(plan.tree){
+  const [x,z]=plan.tree;
+  const tree=gardenTree(assets.choice.tree,assets.choice.variant,x,z,6.2);
+  tree.position.y=groundLevel(plan,x,z);
+  group.add(tree);
+ }
+ group.name=plan.id;
+ return {group,assets,plan};
+}

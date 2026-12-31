@@ -1,0 +1,56 @@
+{
+  "id": "sk.bardejov-district.detached-property",
+  "place": "bardejov",
+  "version": "2026",
+  "entry": "assets/scenes/detached.js#buildDetached",
+  "frame": {
+    "units": "m",
+    "origin": "Centre of the street wall",
+    "axes": "X across, Y up, Z towards street",
+    "datum": "Ground at origin"
+  },
+  "extent": "One property at a time from tools/detached-examples.mjs#studyExamples",
+  "instances": [
+    {
+      "id": "house/gable",
+      "asset": "building.modern.house.narrow-loft-cottage",
+      "transform": "assets/scenes/detached.js#bindDetached loft details on planned envelope"
+    },
+    {
+      "id": "house/wide",
+      "asset": "building.modern.house.three-window-hip-roof",
+      "transform": "assets/scenes/detached.js#bindDetached triple details on planned envelope"
+    },
+    {
+      "id": "house/raised",
+      "asset": "building.modern.house.raised-veranda",
+      "transform": "assets/scenes/detached.js#bindDetached veranda details on planned envelope"
+    },
+    {
+      "id": "garage",
+      "asset": "building.modern.garage.single",
+      "transform": "assets/architecture/detached-layout.js#layoutDetached garage"
+    },
+    {
+      "id": "tree",
+      "asset": "vegetation.tree.apple",
+      "transform": "assets/architecture/detached-layout.js#layoutDetached tree"
+    },
+    {
+      "id": "planting",
+      "asset": "vegetation.shrub.bank",
+      "transform": "assets/architecture/detached-layout.js#layoutDetached beds"
+    }
+  ],
+  "views": [
+    {"id": "plan", "definition": "apps/asset-lab/detached-plan.js#drawPlan"},
+    {"id": "orbit", "definition": "apps/asset-lab/detached-view.js#propertyView orbit"},
+    {"id": "street", "definition": "apps/asset-lab/detached-view.js#propertyView street"}
+  ],
+  "lab": {
+    "title": {"en": "Detached property", "sk": "Samostatný dom"},
+    "detail": "From site plan to house, garage and garden",
+    "href": "detached.html",
+    "order": 5
+  }
+}

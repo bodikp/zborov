@@ -35,7 +35,11 @@ test('scope and era separate surveyed streets, regional examples and fictional s
   const local=inScope(zborov,'2026');
   for(const href of ['street-atlas.html#map','production.html#duklianska','duklianska.html','production.html#river-walk-2026'])assert(local.some(r=>r.href===href),href);
   assert(local.every(r=>scopeTitle(r)==='Zborov · 2026'));
-  assert.equal(inScope(district,'2026').length,2);
+  const region=inScope(district,'2026');
+  assert.equal(region.filter(s=>s.href==='detached.html').length,1);
+  assert.ok(region.some(s=>s.href==='detached.html'&&!s.photos&&!s.cycles));
+  for(const href of ['discovery.html#build/property','discovery.html#build/row'])
+    assert.ok(region.some(s=>s.href===href&&s.photos&&s.cycles));
   assert.equal(inScope(district,'','Duklianska').length,0);
   assert.equal(inScope(zborov,'','SV-026')[0].href,streetLink(26));
   const surveyed=inScope(zborov,'','SNP');

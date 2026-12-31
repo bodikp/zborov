@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detached property · Asset Lab</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="houses.css">
+<link rel="stylesheet" href="detached.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header>
+ <a class="brand" href="./"><img src="mark.svg" width="29" height="29" alt="">Asset Lab</a>
+ <a href="./#scenes" data-sk="Štúdie">Studies</a>
+ <a href="houses.html" data-sk="Domy">Houses</a>
+ <a id="language" href="?lang=sk" lang="sk">SK</a>
+</header>
+<main>
+ <div class="mast">
+  <div><small data-sk="Okres Bardejov · 2026">Bardejov district · 2026</small>
+   <h1 data-sk="Samostatný dom">Detached property</h1></div>
+  <div class="selector"><button id="prev" aria-label="Previous">←</button>
+   <select id="example" aria-label="Property"></select>
+   <button id="next" aria-label="Next">→</button></div>
+ </div>
+ <div class="layout">
+  <section>
+   <div id="frame">
+    <canvas id="view" hidden></canvas>
+    <svg id="plan" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+    <nav id="modes"><button id="map" data-sk="Pôdorys">Plan</button><button id="orbit">3D</button><button id="street" data-sk="Priečelie">Front</button></nav>
+    <div id="problem" role="alert" hidden></div>
+   </div>
+   <div class="caption"><span id="caption"></span><span id="size"></span></div>
+   <div id="summary"></div>
+   <div id="evidence"><small id="basis"></small><p id="limits"></p>
+    <a id="source" target="_blank" rel="noopener" data-sk="Zdrojové údaje ↗">Survey notes ↗</a>
+   </div>
+  </section>
+  <aside>
+   <div class="row"><h2 data-sk="Podklady">Site inputs</h2><button id="reset" data-sk="Obnoviť">Reset</button></div>
+   <select id="detail" aria-label="Inputs">
+    <option value="full" data-sk="Všetky podklady">All available inputs</option>
+    <option value="street" data-sk="Len obrys a cesta">Footprint and road only</option>
+    <option value="outline" data-sk="Len obrys">Footprint only</option>
+    <option value="none" data-sk="Bez pozorovaní">No observations</option>
+   </select>
+   <details id="editor"><summary data-sk="Upraviť vstupy · JSON">Edit inputs · JSON</summary>
+    <p data-sk="Metre od stredu priečelia. Kladný smer Z vedie k ceste.">Metres from the centre of the front wall. Positive Z points towards the road.</p>
+    <textarea id="json" rows="9" spellcheck="false" aria-label="JSON"></textarea>
+    <div class="row"><button id="apply" data-sk="Použiť">Apply</button><a href="https://github.com/bodikp/zborov/tree/main/docs/experiments/detached-property" target="_blank" rel="noopener" data-sk="Parametre ↗">Input guide ↗</a></div>
+   </details>
+   <div class="adoption"><h2 data-sk="Vyhotovenie">Appearance</h2>
+    <p data-sk="Zmeny povrchov a výsadby zachovajú rozmiestnenie.">Changing finishes or planting keeps the layout fixed.</p>
+    <div id="choices"></div>
+   </div>
+   <details><summary data-sk="Výsledný plán · JSON">Resolved plan · JSON</summary>
+    <pre id="output"></pre>
+   </details>
+  </aside>
+ </div>
+ <footer>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> ·
+ <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · © ÚGKK SR, GKÚ Bratislava, NLC ·
+ <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</main>
+<script type="module" src="detached.js"></script>
+</body></html>
