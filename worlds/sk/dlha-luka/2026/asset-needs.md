@@ -8,7 +8,7 @@ The [L3 exterior](../../../../assets/architecture/dlha-luka.js) now includes hip
 
 ## Street edges and planting
 
-The [frontage check](review.md#shared-frontage-check--2026) leaves 23 walks and one garage connection unresolved. Check both approaches at 70825150 against the [surveyed footprints](../../../../places/sk/localities/dlha-luka/survey.json) before changing the shared gate or doorway. Use [DL-FM-511738](https://www.freemap.sk/#map=17/49.331394/21.292793&layers=X~I&show=gallery-viewer/511738) for the wire fence beside the public footpath. Seek a closer view of 70825350 to establish the actual gates, paving and planting. Keep inferred positions distinct from observed ones.
+The [frontage check](review.md#residential-approaches) leaves 22 walks and one garage connection unresolved. Check both approaches at 70825150 against the [surveyed footprints](../../../../places/sk/localities/dlha-luka/survey.json) before changing the shared gate or doorway. Use [DL-FM-511738](https://www.freemap.sk/#map=17/49.331394/21.292793&layers=X~I&show=gallery-viewer/511738) for the wire fence beside the public footpath. Seek a closer view of 70825350 to establish the actual gates, paving and planting. Keep inferred positions distinct from observed ones.
 
 The [spring comparison](review.md#spring-and-church-verges) shows a shallow hedge angle in [Mineralna-01](https://www.freemap.sk/#map=17/49.336243/21.294964&layers=X~I&show=gallery-viewer/409444) even after shortening the grass. Check the entrance, hedge endpoints and the birch in a second view before moving them. At [Kostolna-01](https://www.freemap.sk/#map=17/49.331394/21.292793&layers=X~I&show=gallery-viewer/511738), investigate the worn curb and thin growth in pavement joints independently of the broad grass verge. Keep the walking line clear.
 
@@ -19,3 +19,7 @@ The [shared assembly](../../../../assets/scenes/dlha-luka.js) now uses open fenc
 ## Ordinary footprints at the settlement edge
 
 Recheck ways 70825148 and 1447721671, then 70825233 and 70825645, against the [survey overlap report](../../../../places/sk/localities/dlha-luka/README.md#l1-assembly). Their L1 rectangles overlap despite distinct source rings. Look for shared solutions for adjoining footprints. Check the western apron and offset of the southern industrial roof 1234309509 against MP-167. Its full ring now survives selection. The gate reference points on all 135 frontages agree with the terrain, while the driveway widths and actual entrances remain inferred.
+
+## Footway edge at the shop
+
+[DL-FM-511738](evidence.json) shows a worn strip with scattered weeds tight to the road on [way 436930810](../../../../places/sk/localities/dlha-luka/frontage.json). The [return view](review.md#residential-approaches) shows a clean green band. Check lateral offsets of the wire fence, pole, walk and road in a second view before changing the shared verge. Use the same view to separate gaps in mapped garden planting from missing distant terrain.

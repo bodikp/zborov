@@ -413,3 +413,11 @@ encloses every mapped building. The offline trial reduces terrace
 peak differences above half a metre from 22 to two. The visitor
 still uses the earlier ground. Adopting the grid requires rebuilding
 connected street levels and checking the resulting approaches.
+
+### Residential approaches
+
+[Focused comparison on Duklianska](../../../../docs/experiments/residential-approaches/README.md). At No. 28 the two apron ends have less of a bright lip. A dark side remains visible along the narrow walk. At 17 open road contacts, modeled clearance over the street decreased from 20–21 to 9 mm. Separately, the village centre audit found three of 678 road connections with more than 50 mm of lift. See [worn drives](asset-needs.md#worn-drives-road-repairs-and-planted-margins).
+
+[Duklianska-02](cameras.json) and [PX-df813eef](evidence.json) agree on the side of the public walk. The August 2024 photo has a red roof and screening tree at left, a more continuous boundary and much darker wooded hills. These are larger discrepancies than the gate seam. The camera and weather differ. This check leaves the world scores unchanged.
+
+The first pass with a continuous finish left diagonal bands along the walk in both directions. Independent reviewer residential_eyes flagged these in the stills and checked the updated views at 31bca5b1. The shared street renderer now supplies a surface normal for shadowing. The heavy ribs are gone and the gate pavers remain legible. A thin dark lip and softer fence masonry are visible in the fitted view. Check for motion shimmer during the next device walk.

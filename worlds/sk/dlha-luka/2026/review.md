@@ -77,3 +77,9 @@ Run `node tools/compare-assembly.mjs exports/check dlha-luka --frontages` for th
 Of 123 previous walks, 67 had paving triangle centres more than 3 cm inside a modeled footprint. The shared builder retained the other 56, rerouted 55 and added one. The same sample found no intrusions on the 112 current walks or 17 connected garage drives. Of 23 unresolved walks, 12 are obstructed, three exceed the reach limit, three have insufficient setback, four have no modeled door and one has only a vehicle entrance. One garage approach is obstructed. Gate positions inferred from templates still need street evidence. The public route and scores remain unchanged.
 
 Independent focused review of both 70825350 views recommended keeping the change. No new obstruction or floating edge was apparent. The broad, uniform verge still looks sparse beside the more enclosed and planted frontage visible in 2023.
+
+### Residential approaches
+
+[Focused check of cd804869 against c42ff0ea](../../../../docs/experiments/residential-approaches/README.md). The shared stair and path fit connects 70825285. It keeps all 112 previously connected walks and 17 drives. A trial moved 12 blocked doors down by 36–91 cm. The retained build keeps those thresholds and leaves 22 walks and one drive unresolved.
+
+In [Kostolna-01](cameras.json) and the reverse view, replacing the slab grid on part of way 436930810 gives a closer match to the continuous footway in [DL-FM-511738](evidence.json). Across the road, the gate and the tree shade survive. In the garden view, the fence still sits on the ground. Independent reviewer residential_eyes also found the verge too continuous and the far skyline too open. Check the wire fence, scrub, crossing wires and wooded rise against another view. The July 2023 image does not establish all 2026 conditions. Scores unchanged.

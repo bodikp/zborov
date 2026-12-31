@@ -300,3 +300,9 @@ Builder checks after f8fa0c7. The thirteen Kpt. Nálepku paths all reported 1234
 ### East parking apron
 
 Compared [MP-167 sheet 3-8](../../../../places/sk/localities/bardejov/README.md#parking-south-of-no-24) with the Lab assembly from (8, 62, 427) looking down. At 60° vertical from (1.94, 7.2, 439) towards (18, 6.2, 441), the old layout showed two thin pads and a pole on the southern lawn. From (19.9, 7.3, 441) towards (2, 5.9, 433) the strip of turf between the two spaces was especially clear. Repeated both views. The apron now meets the footway across the full width, the pole clears the south edge and the road marking stays visible. The blocks form a regular diagonal pattern in the reverse view. The paving finish and the pole position need a current photo. Looking west at 17 and 19 the paired approaches still rise steeply below their stairs. At 21 a tree trunk nearly touches the return fence.
+
+### Residential approaches
+
+[Focused check of cd804869 against c42ff0ea](../../../../docs/experiments/residential-approaches/README.md). At walking height on Kpt. Nálepku, the raised doors at Nos. 15, 17, 19, 21 and 23 retain their heights. The paths below their stairs now follow the bank. The paving at 21 and 23 reaches the public walk above the grass. Looking both ways on Puškinova, planting stays beside the gate and off the drive. All 48 walks remain connected. The inferred threshold at Nálepku 20 is 386 mm lower and needs a close view.
+
+At [Nalepku-01](cameras.json), the smaller leaf shapes help, but [BJ-FM-674877](evidence.json) shows fuller, joined crowns screening the doors and a less uniform boundary. It cannot verify stair counts. Independent reviewer residential_eyes saw the same remaining canopy gap and flagged breaks in the Puškinova kerb. This supplements the earlier review without rescoring the world.

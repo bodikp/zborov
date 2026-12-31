@@ -75,3 +75,7 @@ The terrace and southern lane use the [granite setts](../../../../assets/materia
 ## Residential paths and parking south of No. 24
 
 [MP-167](../../../../places/sk/localities/bardejov/README.md#parking-south-of-no-24) supports a continuous apron reaching the pavement. The shared court blocks approximate its surface. Check its joints, permit markings and pole location from street level. Reuse the [residential frontage assembly](../../../../assets/scenes/residential.js) for individual paths and boundary returns. Their picking IDs identify the associated model property. Coverage of the actual gates, pipes, paving and hedge ends still needs dated views from both sides.
+
+## Residential steps, verges and canopy
+
+For the [residential rows](target.md) use [BJ-FM-674877](evidence.json) for the overlapping summer crowns and uneven hedge line. Check a second summer view from across the road before changing shared crown density. At Kpt. Nálepku 20 and Puškinova 32 check the [surveyed setbacks](../../../../places/sk/localities/bardejov/survey.json) against a close oblique view of the floor, risers and any turn at the landing. The [approach check](review.md#residential-approaches) shows where a straight stair lowers the inferred threshold. Verify openings in the kerb against actual drive crossings before filling gaps.
