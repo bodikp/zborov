@@ -8,6 +8,7 @@ import {records} from './reconstruction.mjs';
 import {trees} from '../assets/vegetation/catalog.js';
 import {houses} from '../places/sk/localities/kosice/fronts.js';
 import {fronts as presovFronts} from '../assets/scenes/presov.js';
+import {visitFronts} from '../assets/scenes/presov-fronts.js';
 import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {cathedralId} from '../assets/architecture/ke-elisabeth-parts.js';
 
@@ -40,13 +41,30 @@ for(const [year,{total,assigned,selected}] of Object.entries(regional.coverage))
 const byRole=role=>data.uses.filter(u=>u.role===role);
 const named=byRole('scene').filter(r=>r.line);
 assert.deepEqual(data.index,read('reviews'));
-for(const h of [...houses,...presovFronts]){
+for(const h of [...houses,...visitFronts(presovFronts)]){
   const r=named.find(r=>r.id===h.id);
   assert.deepEqual(r.line,h.mainLine??h.line);
   assert.equal(api.get(r.asset).entry.key,h.type);
 }
 for(const row of named)assert(api.usedBy(row.roof).some(r=>r.parent===row.parent&&r.id===row.id));
 assert.equal(new Set(named.map(r=>r.parent+'/'+r.id)).size,named.length);
+// Use the visitor's fitted roof, including replacements on a study front.
+for(const h of visitFronts(presovFronts).filter(h=>h.sheet))
+  assert.equal(named.find(r=>r.id===h.id).roof,'material.roof.metal.standing-seam',h.id);
+for(const [place,street] of [['dlha-luka','kostolna'],['bardejov','radnicne']]){
+  const parent='scene:sk.'+place+'.'+street+'@2026',rows=api.occurrences(parent);
+  const roofs=new Map(rows.filter(r=>r.role==='roof').map(r=>[r.id,r]));
+  const homes=rows.filter(r=>r.role==='scene'&&r.transform&&r.roof);
+  assert(homes.length&&rows.some(r=>r.asset==='infrastructure.gate.driveway'),parent);
+  for(const {id,asset,roof} of homes){
+    assert.equal(roofs.get(id)?.asset,roof,id);
+    assert.equal(roofs.get(id)?.building,asset,id);
+  }
+  const roots=rows.filter(r=>r.role==='tree');
+  assert(roots.length&&new Set(ids(roots)).size===roots.length,parent);
+  for(const {asset,preset} of roots)assert(Object.hasOwn(api.presets(asset),preset),preset);
+  assert(api.containing(roots[0].asset).includes('world:sk.'+place+'@2026'));
+}
 const config=read('views'),coverage={native:0,study:0,record:0};
 const landmarks=data.index.assets.filter(a=>a.kind==='Landmarks');
 assert.deepEqual(landmarkRows(data.index.assets).map(r=>r.key).sort(),ids(landmarks));

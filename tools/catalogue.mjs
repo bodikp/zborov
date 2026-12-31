@@ -19,7 +19,8 @@ import {buildFront} from '../assets/architecture/townhouse.js';
 import {studies,buildStudy} from '../assets/scenes/heritage.js';
 import {compose} from '../assets/scenes/kosice.js';
 import {extensionScene} from '../assets/scenes/kosice-hlavna.js';
-import {properties as dlhaLukaProperties,plotPlans as dlhaLukaPlots} from '../assets/scenes/dlha-luka.js';
+import {compose as dlhaLukaScene} from '../assets/scenes/dlha-luka.js';
+import {compose as bardejovScene} from '../assets/scenes/bardejov.js';
 import {compose as presovScene} from '../assets/scenes/presov.js';
 import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {examples,assemble} from '../assets/scenes/property-studies.js';
@@ -73,21 +74,6 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     const id='world:'+key;
     contexts.push({id,dir:relative('.',folder)});
     for(const s of w.scenes)contexts.find(c=>c.id===parentScene(s.id+'@'+s.version)).worlds.push(id);
-  }
-
-  for(const {lot,house} of dlhaLukaProperties()){
-    if(!house)continue;
-    const {id,at,yaw}=lot;
-    uses.push({parent:parentScene('sk.dlha-luka.kostolna@2026'),asset:select('buildHouse',house.template),
-      role:'scene',id,transform:{at,yaw}});
-  }
-
-  for(const {id,pattern,plan,planted} of dlhaLukaPlots()){
-    const parent=parentScene('sk.dlha-luka.kostolna@2026');
-    uses.push({parent,id:id+'.edge',asset:'infrastructure.gate.driveway',role:'scene',
-      parameters:{pattern,mechanism:plan.mechanism}});
-    for(const {id,form,width,depth,height} of planted)
-      uses.push({parent,id,asset:select('gardenShrub',form),role:'garden',parameters:{width,depth,height}});
   }
 
   // Read actual batch names after the builders have culled empty faces.
@@ -165,9 +151,9 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     const parent=s.id==='rakoczi'?parentScene('sk.zborov.rakoczi@1910'):select('buildStudy',s.id);
     surfaces(parent,g);disposeAsset(g);
   }
-  function urbanScene(parent,make){
+  function streetScene(parent,make){
     const ids=new Set(uses.filter(r=>r.parent===parent).map(r=>r.id));
-    function placed({id,builder,key,front,transform,variant}){
+    function placed({id,builder,key,front,transform,variant,roofKey}){
       assert(id&&!ids.has(id),'Duplicate placement '+parent+'/'+id);
       ids.add(id);
       const asset=select(builder,key);
@@ -176,11 +162,31 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
         const roof=select('finishMaps',front.sheet?'standing':'clay');
         uses.push({parent,asset,id,parameters,role:'scene',line:front.line,roof},
           {parent,id,asset:roof,role:'roof',building:asset});
+      }else if(builder==='buildHouse'){
+        const roof=roofKey&&select('finishMaps',roofKey);
+        uses.push({parent,asset,id,transform,role:'scene',roof});
+        if(roof)uses.push({parent,id,asset:roof,role:'roof',building:asset});
       }else if(builder==='buildTree'){
         uses.push({parent,asset,id,transform,role:'tree',preset:specimen(key,'small',variant).id});
       }else uses.push({parent,asset,id,transform,role:'shrub'});
     }
-    const composition=make({materials:false,placed});
+    const composition=make({materials:false,textured:false,placed});
+    // Gate pairs and planting depend on the actual door and garage toes.
+    // Read the finished plan, including rejections by the clearance pass.
+    for(const {id,pattern,plan,planted} of composition.margins??[]){
+      uses.push({parent,id:id+'.edge',asset:'infrastructure.gate.driveway',role:'scene',
+        parameters:{pattern,mechanism:plan.mechanism}});
+      for(const {id,form,width,depth,height} of planted)
+        uses.push({parent,id,asset:select('gardenShrub',form),role:'garden',parameters:{width,depth,height}});
+    }
+    for(const {id,kind,asset:preset,x,y,z,turn,h,width} of composition.trees??[]){
+      uses.push({parent,id,asset:select('buildTree',kind),preset,role:'tree',
+        transform:{position:[x,y,z],yaw:turn,height:h,width}});
+    }
+    composition.group.traverse(({userData:{placement,assetId},position,quaternion})=>{
+      if(placement&&assetId)uses.push({parent,id:placement,asset:assetId,role:'scene',
+        transform:{position:position.toArray(),quaternion:quaternion.toArray()}});
+    });
     for(const [slot,group] of Object.entries(composition.parts)) {
       const owner=group.userData.assetId;
       if(owner)assert(uses.some(u=>u.parent===parent && u.asset===owner),owner+' missing from '+parent);
@@ -188,9 +194,11 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     }
     composition.dispose();
   }
-  urbanScene(parentScene('sk.kosice.cathedral-square@2026'),compose);
-  urbanScene(parentScene('sk.kosice.hlavna@2026'),extensionScene);
-  urbanScene(parentScene('sk.presov.hlavna@2026'),presovScene);
+  streetScene(parentScene('sk.kosice.cathedral-square@2026'),compose);
+  streetScene(parentScene('sk.kosice.hlavna@2026'),extensionScene);
+  streetScene(parentScene('sk.presov.hlavna@2026'),options=>presovScene({...options,survey:true}));
+  streetScene(parentScene('sk.dlha-luka.kostolna@2026'),dlhaLukaScene);
+  streetScene(parentScene('sk.bardejov.radnicne@2026'),bardejovScene);
   for(const {id,assetId,partId,points} of cathedralViews()){
     const part=parts[assetId].components.find(p=>p.id===partId);
     assert(part,'Missing model part for '+id+' · '+partId);
