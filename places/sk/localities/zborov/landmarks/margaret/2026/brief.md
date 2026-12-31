@@ -16,9 +16,9 @@ target:
 <details>
 <summary>Compare ten photographs with the untextured Blender model</summary>
 
-[Open the full camera grid](camera-grid.webp) to inspect the square turret study. Nine cameras are fitted and the chandelier camera is estimated. Each row pairs the full photographic frame with the same view of one experimental mesh. The fit figures measure mean and worst point errors. Visual acceptance remains open. The production geometry is unchanged.
+[Open the full camera grid](camera-grid.webp) to compare twelve photographs with untextured Blender renders from one experimental mesh. Eleven views have trial fits and the chandelier pose is estimated. Three fits meet both point limits, M02, LM-153 and LM-MARG-08. Visual acceptance remains open. The two sculpture close-ups show failed registrations. The distant view and reserved street photograph are pending. The production geometry is unchanged.
 
-![St Margaret’s church, seven exterior and three interior photo and render pairs](camera-grid.webp)
+![St Margaret’s church, seven exterior and five interior photo and render pairs](camera-grid.webp)
 
 Photographs resized for comparison. M01–M03 © Obec Zborov. LM-MARG-31 © Viliam Mazanec, pamiatkynaslovensku.sk. Other photographs by Jozef Kotulič via Wikimedia Commons, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See the [source inventory](../evidence.md) for individual credits and links.
 
