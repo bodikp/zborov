@@ -13,8 +13,60 @@ if(sk){
  for(const [id,label] of Object.entries({prev:'Predchádzajúci',next:'Nasledujúci',example:'Pozemok',detail:'Podklady'}))
   $(id).setAttribute('aria-label',label);
 }
-const rows=await fetch('detached.json').then(r=>r.json());
-for(const r of rows)$('example').add(new Option(sk&&r.sk?r.sk:r.name,r.key));
+const survey=url.searchParams.get('set')==='survey';
+const all=await fetch(survey?'detached-survey.json':'detached.json').then(r=>r.json());
+const collections={
+ all:[tr('All properties','Všetky pozemky'),()=>true],
+ bardejov:['Bardejov',r=>r.town==='bardejov'],
+ 'dlha-luka':['Dlhá Lúka',r=>r.town==='dlha-luka'],
+ zborov:['Zborov',r=>r.town==='zborov'],
+ extra:[tr('Additional sample','Nová vzorka'),r=>!r.original],
+ blocked:[tr('Blocked','Bez riešenia'),r=>r.problem],
+ yards:[tr('Overlapping yards','Prekryv dvorov'),r=>r.neighbours],
+ access:[tr('Long approaches','Dlhé prístupy'),r=>r.gap||r.steps],
+ roofs:[tr('Uncertain imagery','Nejasné podklady'),r=>r.state],
+ wings:[tr('Roof wings','Krídla strechy'),r=>r.inputs.ridge?.[4]]
+};
+const filter=$('filter');
+let rows;
+function list(){
+ rows=survey?all.filter(collections[filter.value][1]):all;
+ $('example').replaceChildren();
+ for(const r of rows)$('example').add(new Option(sk&&r.sk?r.sk:r.name,r.key));
+}
+if(survey){
+ $('collection').textContent=tr('Examples','Príklady');
+ $('collection').href=sk?'?lang=sk':'?';
+ filter.hidden=false;
+ filter.setAttribute('aria-label',tr('Filter survey','Filtrovať pozemky'));
+ for(const [id,[label,test]] of Object.entries(collections)){
+  const n=all.filter(test).length;
+  if(n)filter.add(new Option(label+' · '+n,id));
+ }
+ filter.onchange=()=>{list();select()};
+ const count=all.filter(r=>!r.problem).length;
+ $('totals').textContent=count+' / '+all.length+tr(' layouts fit · 2025 aerial',' rozložení · ortofoto 2025');
+}else $('collection').href='?set=survey'+(sk?'&lang=sk':'');
+function notes(){
+ const panel=$('notes');
+ panel.replaceChildren();panel.hidden=true;
+ if(edited||$('detail').value!=='full')return;
+ const text=[];
+ if(row.state==='absent')text.push(tr('No house visible in the 2025 flight.','Na snímke z roku 2025 dom nie je viditeľný.'));
+ if(row.state==='incomplete')text.push(tr('Construction or an incomplete roof in 2025.','V roku 2025 stavba alebo neúplná strecha.'));
+ if(row.state==='unclear')text.push(tr('Roof form uncertain.','Tvar strechy je neistý.'));
+ if(row.gap)text.push(tr('Inferred gate to road','Odhad od brány k ceste')+' '+row.gap+' m.');
+ if(row.steps)text.push(row.steps+tr(' steps. Verify the slope.',' schodov. Overte sklon.'));
+ if(row.neighbours)text.push(tr('Estimated yard overlaps','Odhadovaný dvor sa prekrýva s'));
+ if(!text.length)return;
+ panel.hidden=false;panel.append(text.join(' '));
+ for(const key of row.neighbours??[]){
+  const a=document.createElement('a');
+  a.textContent=all.find(r=>r.key===key).name;
+  const link=new URL(location.href);link.searchParams.delete('filter');link.hash=key;
+  a.href=link;panel.append(a);
+ }
+}
 const menu={
  wall:tr('Walls','Steny'),roof:tr('Roof','Strecha'),frame:tr('Frames','Rámy'),
  paving:tr('Paving','Dlažba'),plinth:tr('Plinth','Sokel'),ground:tr('Ground','Terén'),
@@ -60,6 +112,8 @@ function message(text){
 function updateUrl(){
  const link=new URL(location.href);
  link.hash=row.key;
+ if(survey&&filter.value!=='all')link.searchParams.set('filter',filter.value);
+ else link.searchParams.delete('filter');
  for(const [k,v] of [['mode',mode],['inputs',$('detail').value],...Object.keys(menu).map(k=>[k,picker(k).value])]){
   if(v&&v!=='full'&&v!=='map')link.searchParams.set(k,v);else link.searchParams.delete(k);
  }
@@ -70,7 +124,8 @@ function updateUrl(){
 async function show(){
  const n=++sequence;
  updateUrl();
- for(const k of ['map','orbit','street'])$(k).setAttribute('aria-pressed',String(k===mode));
+ notes();
+ for(const k of ['map','orbit','street','above'])$(k).setAttribute('aria-pressed',String(k===mode));
  $('problem').hidden=true;
  $('output').textContent=JSON.stringify({plan,appearance:appearance()},null,2);
  picker('fence').disabled=!plan.fence;picker('tree').disabled=!plan.tree;
@@ -78,6 +133,10 @@ async function show(){
  if(!plan.ok){
   const issue=plan.problem==='json'?tr('Check JSON syntax.','Skontrolujte zápis JSON.'):
    plan.problem==='profile'?tr('Roof and height inputs disagree.','Výška a strecha si odporujú.'):
+   plan.problem==='access'?tr('No clear walk to this road segment.','K tomuto úseku cesty chýba voľný priechod.'):
+   plan.problem==='site'?tr('The house conflicts with the plot or a neighbour.','Dom zasahuje za hranicu alebo do susednej stavby.'):
+   plan.problem==='boundary'?tr('The inferred frontage crosses the road.','Odhadnutá hranica pozemku pretína cestu.'):
+   plan.problem==='footprint'?tr('Check the footprint depth and street wall.','Skontrolujte hĺbku domu a priečelie.'):
    tr('The supplied constraints do not fit.','Zadané obmedzenia nie sú zlučiteľné.');
   message(issue+'\n'+plan.fields.join(' · '));
   return;
@@ -94,7 +153,8 @@ async function show(){
   if(n!==sequence)return;
   viewer??=propertyView($('view'));
   viewer.update(plan,appearance(),mode);
-  $('caption').textContent=tr('Drag to orbit · Pinch to zoom','Otáčajte ťahom · Priblížte prstami');
+  $('caption').textContent=mode==='above'?tr('Overhead · Street below','Pohľad zhora · Cesta je dole'):
+    tr('Drag to orbit · Pinch to zoom','Otáčajte ťahom · Priblížte prstami');
  }catch(err){
   message(tr('3D unavailable. Select Plan.','3D nie je k dispozícii. Vyberte Pôdorys.'));
   console.error(err);
@@ -111,6 +171,12 @@ function solve(invalid=false){
   tr('Missing dimensions are inferred. Editing this study has no effect on a town.','Chýbajúce rozmery sú odvodené. Úpravy nemenia obec.');
  $('source').hidden=!real;
  if(real)$('source').href='https://github.com/bodikp/zborov/tree/main/places/sk/localities/'+row.town;
+ if(real&&row.sheet&&$('detail').value==='full'){
+  const sheet=row.sheet==='village'?'Zborov':'BARDEJOV '+row.sheet;
+  $('limits').textContent='MP-167 · '+sheet+tr(
+   ' · 2025 orthophoto and OpenStreetMap. Roof planes and surface cover are interpretations. Gate positions, boundaries, materials and heights remain estimates.',
+   ' · Ortofoto 2025 a OpenStreetMap. Strešné roviny a povrchy sú odvodené. Polohy brán, hranice, materiály a výšky sú odhady.');
+ }
  if(real&&row.street&&$('detail').value==='full'){
   $('limits').textContent=tr(
    'SV-023 · Same map, with the existing street study’s pale hip roof, three front windows and side entry. The exact side, door position, heights and yard remain estimates.',
@@ -131,14 +197,16 @@ function select(){
 }
 function init(){
  const u=new URL(location.href);
+ if(survey)filter.value=[...filter.options].find(o=>o.value===u.searchParams.get('filter'))?.value??'all';
+ list();
  $('example').value=rows.find(r=>r.key===u.hash.slice(1))?.key??rows[0].key;
  const read=(el,v)=>el.value=Array.from(el.options).some(o=>o.value===v)?v:el.options[0].value;
  read($('detail'),u.searchParams.get('inputs'));
- mode=['orbit','street'].includes(u.searchParams.get('mode'))?u.searchParams.get('mode'):'map';
+ mode=['orbit','street','above'].includes(u.searchParams.get('mode'))?u.searchParams.get('mode'):'map';
  for(const key of Object.keys(menu))read(picker(key),u.searchParams.get(key));
  select();
 }
-for(const key of ['map','street','orbit'])$(key).onclick=()=>{mode=key;show()};
+for(const key of ['map','street','orbit','above'])$(key).onclick=()=>{mode=key;show()};
 $('apply').onclick=()=>{
  edited=true;
  try{inputs=JSON.parse($('json').value)}

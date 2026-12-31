@@ -1,6 +1,7 @@
 // Geometry only. Metres in the frontage frame, +Z towards the road. The
 // centre of the street wall is (0,0). Elevations are relative to that datum.
 import {add,sub,dot,perp,mag,mix,project,distance,clearance,unit} from './site-plan.js';
+import {fitRing} from './sites.js';
 
 const {abs,min,max,atan,tan,PI}=Math;
 const eps=1e-6;
@@ -71,22 +72,75 @@ export function frontageFrame(ring,road,edge){
 export function groundLevel(plan,x,z){
  return plan.slope*z+plan.crossfall*x;
 }
+
+// The aerial sampler and orthographic camera share this exact metric frame.
+export function overheadFrame(footprint){
+ const centre=i=>range(footprint,i).reduce((a,b)=>(a+b)/2);
+ const cx=centre(0),cz=centre(1)+2;
+ const size=Math.ceil(max(36,...footprint.map(([x,z])=>2*max(abs(x-cx),abs(z-cz))+9)));
+ return {cx,cz,size};
+}
+
+// Offset each wall by a constant distance. Reject collapsed pockets,
+// acute mitres and projections onto a neighbouring building or parcel.
+export function detachedEaves(p){
+ const ring=p.footprint;
+ const normals=edges(ring).map(([a,b])=>unit(perp(sub(b,a))));
+ for(const width of p.roof==='flat'?[.09]:[.38,.24,.12]){
+  const rim=ring.map((q,i)=>{
+   const a=normals[(i+ring.length-1)%ring.length],b=normals[i];
+   return add(q,add(a,b),width/max(.05,1+dot(a,b)));
+  });
+  if(validRing(rim)&&edges(rim).every(([a,b],i)=>mag(sub(a,ring[i]))<2.4*width&&
+    dot(sub(b,a),sub(ring[(i+1)%ring.length],ring[i]))>0&&enclosed(p.parcel,a,b)&&
+    p.obstacles.every(o=>separate(o,a,b,.06))&&(!p.garage||separate(p.garage.ring,a,b,.06))))
+   return {rim,width};
+ }
+ return {rim:ring,width:0};
+}
 const failure=(problem,...fields)=>({ok:false,problem,fields});
 const numbers=['width','depth','plotWidth','plotDepth','plotCenter','setback','roadWidth','levels',
  'height','eave','pitch','doorX','entryInset','threshold','gate','driveGate','fenceHeight','slope','crossfall','bays'];
-const fields=new Set([...numbers,'id','footprint','parcel','road','fence','garage','roof','axis','tree','obstacles','windows','sources','entrySide']);
+const fields=new Set([...numbers,'id','footprint','parcel','road','fence','garage','roof','axis','tree','obstacles','windows','sources','entrySide','ridge','cover','outbuildings']);
 const line=l=>Array.isArray(l)&&l.length===2&&l.every(point)&&l[1][0]-l[0][0]>.1;
+
+// Same percentages as the shared surveyed-roof builder. A band narrows
+// the main volume, with transverse roofs above the remaining wings.
+function validRidge(r){
+ if(!Array.isArray(r)||r.length<4||r.length>5||!['x','z'].includes(r[0]))return false;
+ const [,a,b,offset,extra]=r;
+ if(![a,b,offset].every(Number.isFinite)||a<0||b<0||a+b>100||offset<=0||offset>=100)return false;
+ if(r.length===4)return true;
+ if(!extra||typeof extra!=='object'||Object.keys(extra).some(k=>!['band','wings'].includes(k)))return false;
+ const {band=[0,100],wings}=extra;
+ return point(band)&&0<=band[0]&&band[0]<band[1]&&band[1]<=100&&Array.isArray(wings)&&
+   wings.length>0&&wings.length<=8&&wings.every(w=>{
+    if(!Array.isArray(w)||w.length!==7||!w.every(Number.isFinite))return false;
+    const [l,r,u,v,near,far,height]=w;
+    return l>=0&&r<=100&&r>l&&u>=0&&v<=100&&v>u&&near>=0&&far>=0&&near+far<=v-u&&height>0&&height<=100;
+   });
+}
+
+// Optional metre cells classify visible cover, not ownership or access.
+export function coverAt(cover,x,z){
+ if(!cover)return '?';
+ return cover.rows[Math.floor(z-cover.origin[1])]?.[Math.floor(x-cover.origin[0])]??'?';
+}
 
 function envelope(s,footprint,terrain){
  const [l,r]=range(footprint,0),[back,front]=range(footprint,1);
- const axis=s.axis??(r-l>front-back?'x':'z');
- const half=(axis==='x'?front-back:r-l)/2;
+ if(s.ridge!=null&&(!validRidge(s.ridge)||s.axis&&s.axis!==s.ridge[0]))return failure('profile','axis','ridge');
+ const axis=s.axis??s.ridge?.[0]??(r-l>front-back?'x':'z');
+ const band=s.ridge?.[4]?.band??[0,100];
+ const half=(axis==='x'?front-back:r-l)*(band[1]-band[0])/200;
  const high=max(...footprint.map(p=>terrain(...p)));
  const riseGuess=s.pitch!=null?half*tan(s.pitch*PI/180):s.roof==='flat'?0:min(3.8,half*.66);
  const levels=s.levels??((s.eave??(s.height??0)-riseGuess)>=5.65?2:1);
  const base=max(.42,high+.16,s.threshold??0);
  const preferred=base+levels*3.03;
- const roof=s.roof??(s.pitch===0||s.height!=null&&s.eave!=null&&s.height===s.eave?'flat':'gable');
+ const ends=s.ridge&&(s.ridge[1]||s.ridge[2]?'hip':'gable');
+ const roof=s.roof??ends??(s.pitch===0||s.height!=null&&s.eave!=null&&s.height===s.eave?'flat':'gable');
+ if(ends&&ends!==roof)return failure('profile','ridge','roof');
  if(!['gable','hip','flat'].includes(roof)||!['x','z'].includes(axis)||![1,2].includes(levels))return failure('form','roof','axis','levels');
  if(s.pitch!=null&&(s.pitch<0||s.pitch>70))return failure('profile','pitch');
  // Solve the two independent dimensions. A third observation is a check.
@@ -97,7 +151,7 @@ function envelope(s,footprint,terrain){
  if(eave<high+1.7||eave<levels*2.42+max(0,s.threshold??0)||height>30||
     pitch<0||pitch>70||roof==='flat'&&abs(height-eave)>eps||roof!=='flat'&&height-eave<.25||
     fixed!=null&&abs(height-eave-fixed)>eps)return failure('profile','eave','height','pitch','levels','threshold');
- return {ok:true,axis,roof,levels,eave,height,pitch,base};
+ return {ok:true,axis,roof,levels,eave,height,pitch,base,...(s.ridge?{ridge:s.ridge}:{})};
 }
 
 function windowGrid(plan,entry,bays,windows){
@@ -149,7 +203,17 @@ export function layoutDetached(s={}){
  if(s.sources!=null&&(typeof s.sources!=='object'||Array.isArray(s.sources)||Object.entries(s.sources).some(
     ([k,v])=>!Object.hasOwn(s,k)||typeof v!=='string'||!v.trim())))return failure('source','sources');
  for(const k of numbers)if(k in s&&!Number.isFinite(s[k]))return failure('number',k);
- const {id='detached',slope=0,crossfall=0,roadWidth=5.6,obstacles=[]}=s;
+ const {id='detached',slope=0,crossfall=0,roadWidth=5.6,outbuildings=[]}=s;
+ if(!Array.isArray(outbuildings)||outbuildings.some(b=>!b||typeof b.id!=='string'||!b.id.trim()||
+   !['garage','shed','farm_auxiliary'].includes(b.kind)||!validRing(b.ring)||
+   !edges(b.ring).some(([a,c])=>mag(sub(a,c))>=.5)))return failure('geometry','outbuildings');
+ if(s.obstacles!==undefined&&!Array.isArray(s.obstacles))return failure('geometry','obstacles');
+ const obstacles=[...(s.obstacles??[]),...outbuildings.map(b=>b.ring)];
+ const {cover}=s;
+ if(cover!=null&&(!point(cover.origin)||!Array.isArray(cover.rows)||!cover.rows.length||
+    cover.rows.some(r=>typeof r!=='string'||r.length!==cover.rows[0].length||!/^[?gpb]+$/.test(r))))
+   return failure('geometry','cover');
+ if(s.ridge!=null&&!validRidge(s.ridge))return failure('profile','ridge');
  if(typeof id!=='string'||!id.trim()||!Array.isArray(obstacles)||!obstacles.every(validRing)||
     s.parcel!=null&&!validRing(s.parcel)||s.footprint!=null&&!validRing(s.footprint))return failure('geometry','id','parcel','footprint','obstacles');
  if(s.road!=null&&!line(s.road)||s.fence!=null&&typeof s.fence!=='boolean'&&!line(s.fence)||
@@ -167,8 +231,11 @@ export function layoutDetached(s={}){
  const parcelFront=s.parcel&&edges(s.parcel).map(([a,b])=>a[0]<b[0]?[a,b]:[b,a])
    .filter(([a,b])=>a[0]<=0&&b[0]>0).sort((a,b)=>heightAt(b,0)-heightAt(a,0))[0];
  const fixedLine=knownFence??parcelFront;
+ // Recessed entrances may sit behind a forward wing. With no front edge
+ // evidence leave space beyond the furthest projection of the building.
+ const projection=s.footprint?range(s.footprint,1)[1]:0;
  const setback=s.setback??(fixedLine?heightAt(fixedLine,0):s.road?min(7,max(.5,heightAt(s.road,0)-2.4)):
-   clamp((s.plotDepth??26)-6,.8,5.5));
+   max(projection+1,clamp((s.plotDepth??26)-6,.8,5.5)));
  const bounds=s.parcel&&range(s.parcel,0);
  const available=s.plotWidth??(bounds?bounds[1]-bounds[0]:knownFence?knownFence[1][0]-knownFence[0][0]:undefined);
  const extent=s.parcel?range(s.parcel,1)[0]:s.plotDepth!=null?setback-s.plotDepth:undefined;
@@ -177,12 +244,19 @@ export function layoutDetached(s={}){
  const room=fixedLine?2*min(-fixedLine[0][0],fixedLine[1][0])-1.2:Infinity;
  // Incomplete vertical surveys can constrain the missing horizontal span.
  const gradient=s.pitch>0?tan(s.pitch*PI/180):0;
+ const band=s.ridge?.[4]?.band??[0,100];
  const spanLimit=gradient&&s.height!=null?
-   2*(s.height-(s.eave??((s.levels??1)*2.6+max(.35,s.threshold??0))))/gradient:Infinity;
+   200*(s.height-(s.eave??((s.levels??1)*2.6+max(.35,s.threshold??0))))/(gradient*(band[1]-band[0])):Infinity;
  const spanKnown=gradient&&s.height!=null&&s.eave!=null;
  const depthGuess=min(12,-(extent??-13)-1);
- const widthGuess=clamp(min(space,room),3.6,10);
- const ridge=s.axis??(spanKnown&&s.width!=null&&s.depth==null&&abs(s.width-spanLimit)>eps?'x':
+ // A known parking position constrains an inferred house on either side.
+ // Never shrink a surveyed footprint or a supplied wall to make it fit.
+ const driveWidth=min(gw-.44,2.9);
+ const parkingLimit=garageSpec.x!=null&&(garageSpec.z??0)<gd?
+   2*abs(garageSpec.x)-gw-.4:s.driveGate!=null?
+   2*abs(s.driveGate)-(s.garage?gw:driveWidth)-.4:Infinity;
+ const widthGuess=clamp(min(space,room,parkingLimit),3.6,10);
+ const ridge=s.axis??s.ridge?.[0]??(spanKnown&&s.width!=null&&s.depth==null&&abs(s.width-spanLimit)>eps?'x':
    spanKnown&&s.depth!=null&&s.width==null&&abs(s.depth-spanLimit)>eps?'z':
    (s.width??widthGuess)>(s.depth??depthGuess)?'x':'z');
  const infer=(preferred,axis)=>ridge!==axis?preferred:spanKnown?spanLimit:min(preferred,spanLimit);
@@ -216,6 +290,23 @@ export function layoutDetached(s={}){
  // Follow a skew kerb where an assumed square garden would cross it.
  // An observed fence, parcel or setback remains binding.
  const skew=s.road?(s.road[1][1]-s.road[0][1])/(s.road[1][0]-s.road[0][0]):0;
+ // Two rotated houses can each take the same sliver when the side yards
+ // are estimated in their own frames. Split the clear gap on their common
+ // street axis, allowing for the full depth of both inferred side lines.
+ // Preserve explicit lots, parking, planting and entrance observations.
+ if(s.road&&available==null&&centre==null&&s.gate==null&&!required&&!point(s.tree)&&
+    s.entrySide==null&&s.entryInset==null&&abs(skew)<.65){
+  const station=([x,z])=>x+skew*z;
+  const along=footprint.map(station),start=min(...along),end=max(...along);
+  const cut=u=>[(u-skew*setback)/(1+skew*skew),u-skew*rear];
+  for(const ring of obstacles){
+   const [b,f]=range(ring,1);
+   if(f< -depth||b>0)continue;
+   const stations=ring.map(station),a=min(...stations),z=max(...stations);
+   if(z<start)left=max(left,min(lo-.36,max(...cut((start+z)/2))));
+   if(a>end)right=min(right,max(hi+.36,min(...cut((end+a)/2))));
+  }
+ }
  const front=fixedLine??[left,right].map(x=>[x,setback+skew*x]);
  const road=s.road??front.map(([x,z])=>[x,z+2.5]);
  const parcel=s.parcel??[...front,[right,rear],[left,rear]];
@@ -236,8 +327,13 @@ export function layoutDetached(s={}){
    edges(ring).some(([a,b])=>!separate(other,a,b,.06)));
  if(!inPlot(footprint)||blocked(footprint,obstacles))return failure('site','footprint','parcel','obstacles');
  const plan={id,footprint,width,depth,parcel,obstacles,road,roadWidth,left,right,rear,front,setback,
+   outbuildings:outbuildings.map(b=>{
+    const {x,z,w,d,a}=fitRing(b.ring);
+    const yaw=w>d?a+PI/2:a;
+    return {...b,x,z,width:min(w,d),depth:max(w,d),yaw:Math.cos(yaw)<0?yaw+PI:yaw};
+   }),
    fence,fenceHeight,slope,crossfall,...profile,observed:Object.keys(s).filter(k=>!['id','sources'].includes(k)).sort(),
-   sources:{...s.sources}};
+   sources:{...s.sources},...(cover?{cover}:{})};
  const gardenOnly=[footprint,...obstacles];
  const treeSpace=(a,b,r)=>!point(s.tree)||distance(s.tree,a,b)>=r+2.05;
  const inside=(x,z,r)=>contains(parcel,[x,z])&&edges(parcel).every(([u,v])=>distance([x,z],u,v)>=r);
@@ -255,13 +351,23 @@ export function layoutDetached(s={}){
   return {width,path,gate,sides};
  }
  const parking=[];
- const driveWidth=min(gw-.44,2.9);
  // A vehicle gate may serve an open yard. Reserve the approach separately.
  if(s.driveGate!=null&&!s.garage){
   const x=s.driveGate;
   const z=max(rear+.3,min(-1,heightAt(front,x)-5));
   const drive=route(x,z,x,driveWidth,gardenOnly);
   if(drive)parking.push({garage:null,drive});
+  else if(s.setback!=null||fixedLine||s.road){
+   // A car may stop in a deep forecourt rather than passing the house.
+   // Use the shorter edge on an angled frontage. Test the entire rectangle
+   // against projecting wings, without a round end cap inside the wall.
+   const near=min(...[-1,1].map(d=>heightAt(front,x+d*driveWidth/2)));
+   const pad=route(x,near-4.8,x,driveWidth,obstacles);
+   if(pad){
+    const [a,b]=pad.sides;
+    if(!blocked([...a,...b.slice().reverse()],[footprint]))parking.push({garage:null,drive:pad});
+   }
+  }
  }
  // Unknown parcel extents are not evidence of space for a second building.
  if((s.garage||!required&&available!=null&&s.garage!==false)&&abs(slope)<=.19&&abs(crossfall)<=.1){
@@ -278,6 +384,23 @@ export function layoutDetached(s={}){
   }
  }
  if(required&&!parking.length)return failure('garage','garage','driveGate','parcel','road');
+ // A broad hard strip running from the yard to the road is a candidate
+ // for open parking. A small isolated patio never triggers this rule.
+ if(cover&&!required&&s.fence!==false&&abs(slope)<.15){
+  let bestDrive;
+  for(let x=left+1.8;x<right-1.8;x+=.5){
+   const end=heightAt(front,x),z=end-4.9;
+   let support=0;
+   for(const dx of [-1,0,1])for(let dz=0;dz<=6;dz++)
+    if(coverAt(cover,x+dx,z+dz)==='p')support++;
+   if(support<16||support<=(bestDrive?.support??0))continue;
+   const drive=route(x,z,x,driveWidth,obstacles);
+   if(!drive)continue;
+   const [a,b]=drive.sides;
+   if(!blocked([...a,...b.slice().reverse()],[footprint]))bestDrive={garage:null,drive,support};
+  }
+  if(bestDrive)parking.push(bestDrive);
+ }
  if(!required)parking.push({garage:null,drive:null});
 
  const entrySide=s.entrySide??(s.entryInset!=null?'side':'front'),isFront=entrySide==='front';
@@ -293,7 +416,11 @@ export function layoutDetached(s={}){
  const doors=!isFront?[]:s.doorX!=null?[s.doorX]:s.windows?[...positions,0,-width/2+.96,width/2-.96,
    ...s.windows.flatMap(x=>[x-1.62,x+1.62])]:positions;
  const preferred=min(profile.base,profile.eave-2.48-(profile.levels-1)*2.56);
- const sides=isFront?[]:entrySide==='side'?[-1,1]:[entrySide==='left'?-1:1];
+ // On a long, narrow plan try a side entrance so the street gable can
+ // carry windows. Keep front alternatives when a side yard is obstructed.
+ const trySide=s.entrySide==null&&s.entryInset==null&&s.doorX==null&&s.windows==null&&
+   s.bays==null&&profile.axis==='z'&&depth>=1.45*width&&width<=10;
+ const sides=trySide||entrySide==='side'?[-1,1]:isFront?[]:[entrySide==='left'?-1:1];
  const candidates=sides.flatMap(side=>sideDoors(footprint,side,s.entryInset,s.windows??positions));
  for(const x of doors){
   if(abs(x)>width/2-.84||s.windows?.some(u=>abs(x-u)<1.5))continue;
@@ -342,7 +469,9 @@ export function layoutDetached(s={}){
        clearance(start,end,walk.path[0],walk.gate)<driveWidth/2+.77||
        abs(end[0]-gx)<driveWidth/2+1.2)continue;
    }
-   const cost=flight.cost+abs(x-gx)*.15+abs(x)/width*.15+(garage?0:.6);
+   const paved=coverAt(cover,gx,walk.gate[1]-.5)==='p';
+   const cost=flight.cost+abs(x-gx)*.15+abs(x)/width*.15+(garage?0:drive ? .1 : .6)+
+     (trySide&&!side ? .25 : 0)-(paved ? .35 : 0);
    if(!best||cost<best.cost)best={cost,flight,walk,garage,drive};
   }
  }
@@ -359,13 +488,20 @@ export function layoutDetached(s={}){
   const candidates=point(s.tree)?[s.tree]:[
    [left+2.45,rear+2.6],[right-2.45,rear+2.6],[(left+right)/2,rear+2.5],
    [left+2.5,setback-2.5],[right-2.5,setback-2.5]];
+  if(cover&&s.tree==null){
+   candidates.length=0;
+   for(let x=left+2.1;x<right-2;x++)for(let z=rear+2.1;z<setback-2;z++){
+    if(coverAt(cover,x,z)==='b'&&coverAt(cover,x+1,z)==='b'&&coverAt(cover,x,z+1)==='b')
+     candidates.push([x,z]);
+   }
+  }
   tree=candidates.find(p=>free(p,2.05))??null;
   if(s.tree&&!tree)return failure('tree','tree','parcel','garage');
  }
  const beds=[];
  for(let x=left+1.05;x<=right-.95;x+=1.7){
   const p=[x,heightAt(front,x)-1.28];
-  if(free(p,.91)&&(!tree||mag(sub(p,tree))>2.6))beds.push(p);
+  if(coverAt(cover,...p)!=='p'&&free(p,.91)&&(!tree||mag(sub(p,tree))>2.6))beds.push(p);
  }
  const openings=windowGrid(plan,entrance,bays,frontWindows);
  const windows=openings[0].filter(h=>h.bayKey.startsWith('0/')).map(h=>h.x);

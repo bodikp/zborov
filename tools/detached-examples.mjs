@@ -5,54 +5,82 @@ import {writeFileSync} from 'node:fs';
 import bj from '../places/sk/localities/bardejov/survey.json' with {type:'json'};
 import dl from '../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
 import village from '../places/sk/localities/zborov/geo/source.json' with {type:'json'};
+import tones from '../places/sk/localities/zborov/geo/roof25.json' with {type:'json'};
+import drives from '../places/sk/localities/zborov/geo/drives25.json' with {type:'json'};
+import roofs from '../scenes/studies/detached-property/2026/roofs.json' with {type:'json'};
+import surfaces from '../scenes/studies/detached-property/2026/surfaces.json' with {type:'json'};
 import candidates from '../places/sk/localities/dlha-luka/inferred-frontages.json' with {type:'json'};
 import {puskinova} from '../places/sk/localities/bardejov/houses.js';
 import {houses as duklianska} from '../packages/world/duklianska.js';
 import {grade as bardejov} from '../packages/world/bardejov.js';
 import {grade as dlhaLuka} from '../packages/world/dlha-luka.js';
-import {frontageFrame} from '../assets/architecture/detached-layout.js';
+import {frontageFrame,layoutDetached} from '../assets/architecture/detached-layout.js';
 import {add,sub,perp,unit,distance,dot} from '../assets/architecture/site-plan.js';
 
-const streets=dl.ways.filter(w=>['residential','tertiary','primary','secondary'].includes(w.kind));
-const segments=ways=>ways.flatMap(({id,points,kind})=>points.slice(1).map((b,i)=>({id,kind,a:points[i],b})));
-const rural=segments(streets);
+const drivable=['residential','tertiary','primary','secondary','service'];
+const segments=ways=>ways.flatMap(({id,points,kind})=>points.slice(1).map((b,i)=>({id,kind,a:points[i],b,i})));
+const rural=segments(dl.ways.filter(w=>drivable.includes(w.kind)));
 const selected=new Set(candidates.map(([id])=>id));
 const urban=segments(bj.ways.filter(w=>w.id==='241746959'));
+const city=segments(bj.ways.filter(w=>['residential','tertiary'].includes(w.kind)));
 const zb={lots:Object.entries(village.lots).map(([id,[ring,street,no,kind]])=>({
  id,ring,street,no,kind,at:ring.reduce((a,p)=>add(a,p,1/ring.length),[0,0])
 }))};
-const named=segments(village.roads.filter(([,kind])=>['primary','secondary','tertiary','residential'].includes(kind))
+const named=segments(village.roads.filter(([,kind])=>drivable.includes(kind))
  .map(([id,kind,,,points])=>({id,kind,points})));
 const sharesWall=(lot,others)=>others.some(q=>q.id!==lot.id&&
   q.ring.filter(([x,z])=>lot.ring.some(([u,v])=>u===x&&v===z)).length>=2);
 
-export function* surveyCases(){
+export function* surveyCases({extended=false}={}){
  for(const [survey,grade,roads,source,town] of [[bj,bardejov,urban,'BJ-OSM-01','bardejov'],
    [dl,dlhaLuka,rural,'DL-OSM-01','dlha-luka'],[zb,null,named,'Zborov · OSM','zborov']]){
   for(const lot of survey.lots){
    const {id,no,ring,at}=lot;
-   if(survey===bj&&(lot.street!=='Puškinova'||!puskinova[no])||
-      survey===dl&&!selected.has(id)||survey===zb&&lot.kind!=='detached')continue;
+   const original=survey===bj?lot.street==='Puškinova'&&!!puskinova[no]:survey===dl?selected.has(id):lot.kind==='detached';
+   if(!original&&(!extended||!['detached','house'].includes(lot.kind)))continue;
    if(sharesWall(lot,survey.lots))continue;
-   const near=r=>distance(at,r.a,r.b);
-   const way=roads.reduce((a,b)=>near(a)<near(b)?a:b);
-   const width=survey===bj?5.6:way.kind==='primary'?7.2:5.3;
+   // Prefer the through street over an equally close service lane. A visible
+   // driveway strip, where available, is a stronger clue than the centroid.
+   const strip=survey===zb&&drives[id];
+   const near=r=>distance(strip||at,r.a,r.b)+(r.kind==='service'?4:0);
+   const network=survey===bj&&!original?city:roads;
+   const way=network.reduce((a,b)=>near(a)<near(b)?a:b);
+   const width=survey===bj?5.6:way.kind==='primary'?7.2:way.kind==='service'?3.3:5.3;
    const normal=perp(unit(sub(way.b,way.a)));
    const offset=Math.sign(dot(sub(at,way.a),normal))*width/2;
    const road=[way.a,way.b].map(p=>add(p,normal,offset));
-   const fit=survey===bj?puskinova[no]:null;
+   const fit=survey===bj&&original?puskinova[no]:null;
    const {local,footprint,road:edge,map}=frontageFrame(ring,road,fit?.[0]);
-   const obstacles=survey.lots.filter(q=>q.id!==id&&q.ring.some(p=>{
-    const [x,z]=local(p);return Math.abs(x)<15&&z>-24&&z<22;
-   })).map(q=>q.ring.map(local));
+   // Include long walls that span the search window without a vertex in it.
+   // Follow the access corridor all the way out to the street.
+   const left=Math.min(-15,...footprint.map(p=>p[0]-6)),right=Math.max(15,...footprint.map(p=>p[0]+6));
+   const back=Math.min(-24,...footprint.map(p=>p[1]-7)),front=Math.max(22,...edge.map(p=>p[1]+1));
+   const nearby=survey.lots.filter(q=>q.id!==id);
+   const shapes=nearby.map(q=>q.ring.map(local));
+   const obstacles=shapes
+    .filter(poly=>poly.some(([x])=>x>left)&&poly.some(([x])=>x<right)&&
+      poly.some(([,z])=>z>back)&&poly.some(([,z])=>z<front));
+   const service=shapes.flatMap((ring,i)=>{
+    const {id,kind}=nearby[i];
+    return ['garage','shed','farm_auxiliary'].includes(kind)&&obstacles.includes(ring)&&
+     ring.some(([x,z])=>Math.hypot(x,z+6)<14)?[{id,kind,ring}]:[];
+   });
    const sources={footprint:source+' · '+id,road:source+' · '+way.id+' · estimated edge'};
    const inputs={id,footprint,road:edge,roadWidth:width,obstacles,sources};
+   if(strip){
+    inputs.driveGate=local(strip)[0];
+    sources.driveGate='MP-167 · drives25/'+id+' · projected strip centre';
+   }
    if(grade){
     const sample=(x,z)=>grade(...map([x,z]));
     inputs.crossfall=(sample(3,0)-sample(-3,0))/6;inputs.slope=(sample(0,3)-sample(0,-3))/6;
     sources.slope=sources.crossfall='MP-182 · terrain model';
    }
    let appearance={};
+   if(survey===zb&&tones[id]){
+    const [,r,g,b]=tones[id];
+    appearance={finishes:{roof:{key:'standing',color:(r<<16)+(g<<8)+b}}};
+   }
    if(fit){
     const [,color,[axis,l]]=fit;
     inputs.axis=axis;inputs.roof=l?'hip':'gable';
@@ -62,10 +90,44 @@ export function* surveyCases(){
     if(lot.levels){inputs.levels=lot.levels;sources.levels=source+' · '+id}
     if(lot.peak){inputs.height=lot.peak;sources.height='MP-183 / MP-182 · estimated peak'}
    }
-   yield {key:id,name:survey===dl?'Dlhá Lúka · '+id:lot.street&&no?lot.street+' '+no:'Zborov · '+id,town,
-     inputs,appearance,ring,map};
+   const name=lot.street&&no?lot.street+' '+no:({bardejov:'Bardejov','dlha-luka':'Dlhá Lúka',zborov:'Zborov'})[town]+' · '+id;
+   yield {key:id,name,town,original,inputs,appearance,ring,map,way,service};
   }
  }
+}
+
+// Interpretations are in the street-wall frame. Older roof notes use a
+// different frame in places. Don't treat those as independent matches.
+function overhead({key,name,town,original,inputs,appearance,way,service}){
+ const {ridge,roof,state}=roofs[key]??{};
+ const {sheet,cover,tone}=surfaces[key]??{};
+ const source='MP-167 · '+(sheet==='village'?'Zborov':('BARDEJOV_'+sheet))+' · '+key;
+ const sources={...inputs.sources};
+ inputs={...inputs,sources};
+ if(service.length){
+  inputs.outbuildings=service;
+  inputs.obstacles=inputs.obstacles.filter(ring=>!service.some(b=>b.ring===ring));
+  sources.outbuildings='OSM · '+service.map(b=>b.id).join(', ')+' · nearby buildings';
+ }
+ if(ridge||roof){
+  if(ridge){
+   inputs.ridge=ridge;inputs.axis=ridge[0];
+   sources.ridge=sources.axis=source;
+  }
+  inputs.roof=roof??(ridge[1]||ridge[2]?'hip':'gable');
+  sources.roof=source;
+ }
+ if(cover&&state!=='absent'&&state!=='incomplete'){
+  inputs.cover=cover;sources.cover=source+' · inferred cover';
+  if(tone){
+   const [r,g,b]=tone;
+   // A broad colour family, not a measurement of albedo or roofing type.
+   const channel=v=>Math.max(45,Math.round(v*.84));
+   const color=(channel(r)<<16)+(channel(g)<<8)+channel(b);
+   appearance={finishes:{roof:{key:r>g+28?'clay':'standing',color}}};
+  }
+ }
+ return {key,name,town,original,inputs,appearance,roadKind:way.kind,state,sheet};
 }
 
 // No test-only fixtures enter real worlds. The Lab reads the same inputs
@@ -74,7 +136,9 @@ export function studyExamples(){
  const rows=Array.from(surveyCases());
  const ids=['118630633','118630657','118630842','70825486','70825874','51103389','51103040'];
  const examples=ids.map(id=>{
-  const {key,name,town,inputs,appearance}=rows.find(r=>r.key===id);
+  const row=rows.find(r=>r.key===id);
+  if(row.town!=='zborov')return overhead(row);
+  const {key,name,town,inputs,appearance}=row;
   return {key,name,town,inputs,appearance};
  });
  // Replay the same map with the registered street interpretation. The notes
@@ -106,6 +170,40 @@ export function studyExamples(){
  ];
  return [...examples,...synthetic.map(([key,name,sk,inputs])=>({key,name,sk,inputs:{id:key,...inputs}}))];
 }
+// These inferred lots are convex trapezoids. Project both onto every edge
+// normal so shared boundaries and survey rounding don't count as overlap.
+function overlap(a,b){
+ return [a,b].every(ring=>ring.every((p,i)=>{
+  const axis=unit(perp(sub(p,ring[(i+1)%ring.length])));
+  const u=a.map(q=>dot(q,axis)),v=b.map(q=>dot(q,axis));
+  return Math.min(Math.max(...u),Math.max(...v))-Math.max(Math.min(...u),Math.min(...v))>.1;
+ }));
+}
+
+// Evaluate each house independently, then put its yard back in the source
+// map. A plausible isolated property can still take its neighbour's land.
+export function surveyReport(){
+ const rows=[],placed=[];
+ for(const site of surveyCases({extended:true})){
+  const {key,town,map}=site;
+  const row=overhead(site);
+  rows.push(row);
+  const p=layoutDetached(row.inputs);
+  if(!p.ok){row.problem=p.problem;continue}
+  const gap=p.walk.path[2][1]-p.walk.gate[1];
+  if(gap>6.25)row.gap=+gap.toFixed(1);
+  if(p.entrance.steps>=10)row.steps=p.entrance.steps;
+  const lot=p.parcel.map(map);
+  for(const {parcel,other} of placed){
+   if(other.town!==town||!overlap(lot,parcel))continue;
+   (row.neighbours??=[]).push(other.key);
+   (other.neighbours??=[]).push(row.key);
+  }
+  placed.push({parcel:lot,other:row});
+ }
+ return rows;
+}
 export function publishDetached(out){
  writeFileSync(out+'/detached.json',JSON.stringify(studyExamples()));
+ writeFileSync(out+'/detached-survey.json',JSON.stringify(surveyReport()));
 }

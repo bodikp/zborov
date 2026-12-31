@@ -21,6 +21,14 @@ textarea,pre{font:13px/1.35 monospace;background:#fffef8;display:block;border:1p
 textarea{margin:0 0 10px;resize:vertical}
 footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0;color:#53685a}
 #example{flex:1}
+.collection{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px;margin-bottom:14px}
+.collection a{font-size:15px;font-weight:600}
+#filter{width:auto;max-width:100%;height:36px;font-size:14px}
+#totals{letter-spacing:.05em}
+#notes{border-left:3px solid #bf7c4c;padding:7px 10px;background:#f4ede0;font-size:14px;line-height:1.5}
+#notes a{margin-left:6px}
+#modes button{padding:0 10px}
+@media(max-width:400px){#modes button{font-size:13px;padding:0 6px}#modes{left:6px}}
 @media(max-width:720px){
  #frame{min-height:330px}
  #evidence{order:4;margin-top:4px}

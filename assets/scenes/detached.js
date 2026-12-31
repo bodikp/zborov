@@ -2,16 +2,19 @@
 // creates no new access routes, plot boundaries or building footprints.
 import {Group} from 'three';
 import {construction} from '../architecture/batch.js';
-import {frame,facade,downpipe} from '../architecture/components.js';
+import {frame,facade,downpipe,opening} from '../architecture/components.js';
 import {surveyedRoof} from '../architecture/footprint.js';
-import {resolveHouse,entryStyle,sample} from '../architecture/resolve.js';
+import {resolveHouse,entryStyle,sample,inferredWallTone} from '../architecture/resolve.js';
 import {entryCanopy} from '../architecture/entry-canopy.js';
 import {resolveBuilding,buildResidential} from '../architecture/residential.js';
+import {secondary} from '../architecture/secondary.js';
 import {residentialFinish} from '../materials/residential.js';
 import {gardenTree} from '../vegetation/study-tree.js';
+import {variants} from '../vegetation/catalog.js';
 import {gardenShrub,gardenForms} from '../vegetation/garden.js';
 import {fence} from './exterior.js';
-import {groundLevel,stepPoint} from '../architecture/detached-layout.js';
+import {groundLevel,stepPoint,detachedEaves} from '../architecture/detached-layout.js';
+import {propertyGround} from '../ground/property.js';
 
 const {min,max,abs,hypot}=Math;
 export const detachedChoices={
@@ -24,16 +27,25 @@ export function bindDetached(plan,overrides={}){
  const {id,width,depth}=plan;
  for(const k of Object.keys(overrides))if(![...Object.keys(detachedChoices),'finishes','canopy','variant','garageFinishes'].includes(k))
    throw RangeError('Unknown property override '+k);
- const choice={house:plan.entrance.sill>.72?'veranda':plan.axis==='z'?'loft':'triple',
-   fence:'slat',tree:'apple',shrub:'bank',variant:1,...overrides};
+ // Separate stable streams let one observed finish replace an estimate
+ // without redrawing the rest of the lot. No lot IDs select special cases.
+ const pick=(slot,items)=>items[Math.floor(sample(id,slot)*items.length)];
+ const options=plan.entrance.sill>.72?['veranda','corner']:
+   plan.axis==='z'&&width<9?['loft','garden']:['triple','paired','planters'];
+ const choice={house:pick('house',options),fence:pick('fence',['slat','wire','picket','arch']),
+   tree:pick('fruit',['apple','cherry','pear']),shrub:pick('border',['bank','hedge','round','spread']),
+   variant:Math.floor(sample(id,'specimen')*variants.length),...overrides};
  for(const [k,values] of Object.entries(detachedChoices))if(!values.includes(choice[k]))throw RangeError('Invalid '+k);
- if(!Number.isInteger(choice.variant)||choice.variant<1||choice.variant>5||
+ if(!Number.isInteger(choice.variant)||choice.variant<0||choice.variant>=variants.length||
     choice.canopy!=null&&typeof choice.canopy!=='boolean')throw RangeError('Invalid appearance');
  const model=resolveHouse({template:choice.house,width,depth},{id,year:2026});
  const {parts}=model;
- const finishes={wall:['render','skim','roughcast'].includes(parts.wall)?parts.wall:'skim',
-   roof:parts.material,frame:parts.frame==='oak'?'oak':'white',metal:'enamel',plinth:'stone',
-   paving:'pavers',ground:'lawn',road:'asphalt',...choice.finishes};
+ const wall=['render','skim','roughcast'].includes(parts.wall)?parts.wall:pick('wall',['skim','render']);
+ const finishes={wall:{key:wall,color:inferredWallTone(id,2026,wall)},
+   roof:parts.material,frame:parts.frame==='oak'?'oak':parts.frame==='six-light'?'painted':'white',
+   metal:'enamel',plinth:pick('plinth',['stone','concrete','mosaic']),
+   paving:pick('paving',['pavers','slab','concrete']),ground:{key:'lawn',color:pick('grass',[0x74814c,0x6c7d4a,0x76864c])},
+   road:'asphalt',...choice.finishes};
  const palette={};
  for(const [slot,value] of Object.entries(finishes)){
   const {key,color}=typeof value==='string'?{key:value}:value;
@@ -48,10 +60,12 @@ function shell(t,p,{model,palette:f,choice}){
  const {footprint:ring,eave,height,entrance:entry,id}=p;
  const grade=(x,z)=>groundLevel(p,x,z);
  const hip=p.roof==='hip'?28:0;
+ const {rim,width:overhang}=detachedEaves(p);
  t.batch.part(id+'/house');
  t.batch.exposeRoof(f.roof.key);
  const level=surveyedRoof((key,...args)=>t.quad(key==='wall'?f.wall.key:key==='oak'?'joinery':key,...args),
-   ring,{eave,rise:height-eave,ridge:[p.axis,hip,hip,50],material:f.roof.key,tone:f.roof.color,wall:f.wall.color});
+   ring,{eave,rise:height-eave,ridge:p.ridge??[p.axis,hip,hip,50],eaves:rim,
+    material:f.roof.key,tone:f.roof.color,wall:f.wall.color});
  for(const [i,[x,z]] of ring.entries()){
   const [u,v]=ring[(i+1)%ring.length],len=hypot(u-x,v-z);
   const wall=t.at((u+x)/2,0,(v+z)/2,Math.atan2(z-v,u-x));
@@ -71,10 +85,20 @@ function shell(t,p,{model,palette:f,choice}){
   facade(wall,len,low,eave-.122,holes,{wall:f.wall.key,color:f.wall.color,base:entry.sill-.05,
     skirt:f.plinth.key,foot:f.plinth.color,exterior:true,detail:true,grade:ground,rake:!gutter,
     weatherSpacing:.42,surround:model.parts.surround,seed:id+'/wall/'+i});
-  if(gutter&&len>3&&p.roof!=='flat'){
-   wall.box(f.metal.key,f.metal.color,0,eave-.18,.085,len,.11,.16);
-   const x=len/2-.18,g=ground(x);
-   if(i!==entry.wall||!entry.side||entry.side>0)downpipe(wall.at(0,g,0),x,eave-.18-g,.12,f.metal.color);
+  const at=k=>level([x+(u-x)*k,z+(v-z)*k])-eave;
+  if(p.roof!=='flat'&&len>3&&Math.min(at(.4),at(.6))>1.38){
+   // A louvred vent in a projecting surround under a high gable.
+   const vent=wall.at(0,eave+.72,.09);
+   vent.box('render',0xe9dfcf,0,0,-.051,.82,.64,.09);
+   opening(vent,{kind:'vent',w:.66,h:.46,depth:.05});
+  }
+  if(gutter&&len>3&&p.roof!=='flat'&&Math.max(at(.2),at(.5),at(.8))<.7){
+   wall.box(f.metal.key,f.metal.color,0,eave-.14,overhang+.065,len,.12,.14);
+   const pipeX=len/2-.18,g=ground(pipeX);
+   if(i!==entry.wall||!entry.side||entry.side>0){
+    downpipe(wall.at(0,g,0),pipeX,eave-.32-g,.12,f.metal.color);
+    wall.pipe(f.metal.key,f.metal.color,[pipeX,eave-.32,.12],[pipeX,eave-.14,overhang+.065],.052);
+   }
   }
  }
  // Keep the stack on the roof surface, including asymmetric surveyed wings.
@@ -117,10 +141,22 @@ function yard(t,p,{palette:f,choice,garage}){
  // The ground patch is useful in a standalone study. Worlds supply their own.
  const street=x=>across(road,x);
  const point=(x,z,lift=0)=>at([x,z],lift);
- const edge=(x,offset=0)=>point(x,street(x)+offset);
- const l=left-1,r=right+1;
- t.quad(f.ground.key,f.ground.color,point(l,rear-1),edge(l),edge(r),point(r,rear-1));
- t.quad(f.road.key,f.road.color,edge(l),edge(l,p.roadWidth),edge(r,p.roadWidth),edge(r));
+ const context=p.outbuildings.flatMap(b=>b.ring);
+ const l=min(left,...context.map(q=>q[0]))-1,r=max(right,...context.map(q=>q[0]))+1;
+ propertyGround(t,p,f,point,street,l,r,min(rear,...context.map(q=>q[1]))-1);
+ // A mapped neighbouring structure is a physical obstruction. It never
+ // implies permission to build a drive to it through this property.
+ for(const b of p.outbuildings){
+  const {width,depth,x,z,yaw,kind}=b;
+  t.batch.part('context/'+b.id);
+  const base=grade(x,z),building=t.at(x,base,z,yaw);
+  const family=kind==='garage'?'garage':'barn';
+  if(kind!=='shed'&&width>=(family==='garage'?3.4:5.6)&&depth>=4&&width<=22&&depth<=24){
+   const bottom=min(...b.ring.map(q=>grade(...q)))-base-.08;
+   building.box('masonryBase',0x90867c,0,bottom/2,0,width,-bottom,depth);
+   buildResidential(building,resolveBuilding({id:b.id,family,width,depth}));
+  }else secondary(building,b,kind==='shed'?2.25:2.62);
+ }
  const routes=p.drive?[p.walk,p.drive]:[p.walk];
  if(garage){
   const {x,z,depth,width}=p.garage;
@@ -170,7 +206,11 @@ export function buildDetached(plan,overrides={},library){
  shell(t,plan,assets);
  stair(t,plan,assets.palette);
  yard(t,plan,assets);
- batch.finish(group,library,{label:plan.id});
+ const finishes=library&&{apply(mesh,key){
+  // Keep mowing stripes subordinate to the non-repeating moisture field.
+  library.apply(mesh,key,key==='turf'?{contrast:.18,bump:.35,ao:.23}:undefined);
+ }};
+ batch.finish(group,finishes,{label:plan.id});
  if(plan.tree){
   const [x,z]=plan.tree;
   const tree=gardenTree(assets.choice.tree,assets.choice.variant,x,z,6.2);

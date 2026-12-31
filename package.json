@@ -11,6 +11,7 @@
     "render:survey": "node tools/render-survey.mjs",
     "discover": "node tools/build-discovery.mjs",
     "test": "node --test tests/*.test.js",
+    "check:detached": "node tools/check-detached.mjs",
     "check:views": "node tools/check-views.mjs",
     "review:light": "python3 tools/build-zborov.py --baseline --cycles",
     "review:planting": "node tools/review-planting.mjs",

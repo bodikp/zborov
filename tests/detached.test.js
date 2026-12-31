@@ -1,15 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {frontageFrame,layoutDetached,groundLevel} from '../assets/architecture/detached-layout.js';
+import {frontageFrame,layoutDetached,groundLevel,coverAt,overheadFrame,detachedEaves} from '../assets/architecture/detached-layout.js';
 import {bindDetached,buildDetached,detachedChoices} from '../assets/scenes/detached.js';
 import {clearance} from '../assets/architecture/site-plan.js';
 import {studyExamples,surveyCases} from '../tools/detached-examples.mjs';
+import {variants} from '../assets/vegetation/catalog.js';
 
 function near(a,b){assert.ok(Math.abs(a-b)<1e-6,a+' != '+b)}
 function check(p){
  assert.ok(p.ok,p.id??JSON.stringify(p));
  const e=p.entrance;
- near(Math.tan(p.pitch*Math.PI/180)*.5*extent(p.footprint,p.axis==='x'?1:0),p.height-p.eave);
+ const [start,end]=p.ridge?.[4]?.band??[0,100];
+ near(Math.tan(p.pitch*Math.PI/180)*.5*extent(p.footprint,p.axis==='x'?1:0)*(end-start)/100,p.height-p.eave);
  near(e.sill,e.ground+e.steps*e.rise);
  assert.ok(!e.steps||e.rise>=.085&&e.rise<=.18);
  assert.equal(p.openings.length,p.footprint.length);
@@ -141,8 +143,55 @@ test('changing shared components and finishes regenerates geometry with one fixe
  for(const key of ['brick','clay','flags','meadow','joinery','ribbed'])assert.ok(names.has(key),key);
  assert.equal(bindDetached(p,look).palette.roof.color,0xa0210f);
  assert.deepEqual(p,copy);
- for(const bad of [{doorX:0},{house:'unknown'},{finishes:{roof:'brick'}},{tree:'unknown'},{variant:0}])
+ for(const bad of [{doorX:0},{house:'unknown'},{finishes:{roof:'brick'}},{tree:'unknown'},{variant:-1},{variant:3}])
   assert.throws(()=>bindDetached(p,bad));
+});
+
+test('an open drive can stop before the house, with space on both edges and no guessed garage',()=>{
+ for(const sign of [-1,1]){
+  const site={width:10,depth:12,driveGate:3*sign,doorX:-2*sign,setback:5.5,garage:false};
+  const p=layoutDetached(site);
+  check(p);assert.ok(p.drive&&!p.garage);
+  for(const [a,b] of p.drive.sides){assert.ok(a[1]>.06);near(b[1]-a[1],4.8)}
+  assert.equal(layoutDetached({...site,setback:4.75}).ok,false);
+  assert.equal(layoutDetached({...site,obstacles:[[[2*sign,.6],[3*sign,.6],[3*sign,1],[2*sign,1]]]}).ok,false);
+  assert.equal(layoutDetached({...site,garage:{x:3*sign,z:-3}}).ok,false);
+  const sparse=layoutDetached({driveGate:sign*6.3,garage:{x:sign*6.3,z:-3}});
+  check(sparse);assert.ok(sparse.width<9);
+ }
+});
+
+test('every offered tree specimen builds on the same site',()=>{
+ const p=layoutDetached({tree:true});
+ for(const tree of detachedChoices.tree)for(const variant of variants.keys())geometry(p,{tree,variant});
+});
+
+test('aerial measurements keep roof bands, grade, surface samples and ancillary footprints separate',()=>{
+ const ridge=['z',0,20,50,{band:[36,100],wings:[[57,100,0,95,20,0,92]]}];
+ const footprint=[[-6,0],[6,0],[6,-20],[-2,-20],[-2,-8],[-6,-8]];
+ const cover={origin:[-5,1],rows:['ggp','gb?']};
+ const garage={id:'survey',kind:'garage',ring:[[7,0],[11,0],[11,-6],[7,-6]]};
+ const p=layoutDetached({footprint,ridge,cover,outbuildings:[garage],garage:false});
+ check(p);geometry(p);assert.equal(p.garage,null);assert.deepEqual(p.obstacles,[garage.ring]);
+ assert.deepEqual(overheadFrame(p.footprint),{cx:0,cz:-8,size:36});
+ near(p.outbuildings[0].width,4);assert.equal(coverAt(p.cover,-2.6,1.5),'p');
+ assert.equal(coverAt(p.cover,1,1),'?');
+ assert.equal(p.roof,'hip');assert.equal(p.axis,'z');
+ assert.ok(detachedEaves(p).width>0);
+ for(const bad of [{ridge,axis:'x'},{ridge,roof:'gable'},{ridge:['z',10,95,42]},
+   {ridge:['x',0,0,50,{wings:[[1,1,1,1,2,3,4]]}]},{cover:{origin:[0,0],rows:['gg','x']}},
+   {outbuildings:[{...garage,kind:'unknown'}]}])assert.equal(layoutDetached(bad).ok,false);
+});
+
+test('an apparent driveway cannot force a garage, override a measured gate or cross a wing',()=>{
+ const cover={origin:[-10,-1],rows:Array(12).fill('ggggggggggggggggpppp')};
+ const s={width:8,depth:12,setback:5.5,garage:false,cover};
+ const inferred=layoutDetached(s);check(inferred);
+ assert.ok(inferred.drive&&!inferred.garage);
+ const given=layoutDetached({...s,driveGate:-7.3,gate:1.4});
+ check(given);near(given.drive.gate[0],-7.3);near(given.walk.gate[0],1.4);
+ const noRoom=layoutDetached({...s,plotWidth:10});
+ check(noRoom);assert.equal(noRoom.drive,null);
 });
 
 test('all Lab examples build, apart from the deliberate contradiction',()=>{
@@ -170,7 +219,7 @@ test('out-of-sample sites keep mapped footprints, measured values and road conta
   }
   const p=layoutDetached(s);
   if(!p.ok){
-   assert.ok(['access','boundary','site','entrance','profile'].includes(p.problem));
+   assert.ok(['access','boundary','site','entrance','profile'].includes(p.problem),key+' '+p.problem);
    (issues[p.problem]??=[]).push(key);
    continue;
   }

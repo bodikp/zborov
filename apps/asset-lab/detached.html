@@ -24,14 +24,20 @@
    <select id="example" aria-label="Property"></select>
    <button id="next" aria-label="Next">→</button></div>
  </div>
+ <div class="collection">
+  <a id="collection" href="?set=survey" data-sk="Porovnať pozemky">Survey check</a>
+  <select id="filter" hidden aria-label="Filter survey"></select>
+  <small id="totals"></small>
+ </div>
  <div class="layout">
   <section>
    <div id="frame">
     <canvas id="view" hidden></canvas>
     <svg id="plan" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
-    <nav id="modes"><button id="map" data-sk="Pôdorys">Plan</button><button id="orbit">3D</button><button id="street" data-sk="Priečelie">Front</button></nav>
+    <nav id="modes"><button id="map" data-sk="Pôdorys">Plan</button><button id="orbit">3D</button><button id="street" data-sk="Priečelie">Front</button><button id="above" data-sk="Zhora">Above</button></nav>
     <div id="problem" role="alert" hidden></div>
    </div>
+   <div id="notes" hidden aria-live="polite"></div>
    <div class="caption"><span id="caption"></span><span id="size"></span></div>
    <div id="summary"></div>
    <div id="evidence"><small id="basis"></small><p id="limits"></p>
