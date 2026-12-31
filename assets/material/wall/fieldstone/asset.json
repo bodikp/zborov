@@ -1,0 +1,10 @@
+{
+  "id": "material.wall.fieldstone",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../materials/architecture.js",
+    "export": "finishMaps",
+    "key": "fieldstone"
+  },
+  "parameters": "profile"
+}

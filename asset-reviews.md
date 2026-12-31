@@ -2,7 +2,7 @@
 
 [Explore in the Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)
 
-**292 assets** · **58 meet all goals** · **100 of 103 matched cameras scored** (100 WebGL, 73 Cycles)
+**293 assets** · **58 meet all goals** · **100 of 103 matched cameras scored** (100 WebGL, 73 Cycles)
 
 [Activities](#activities) · [Animals](#animals) · [Buildings](#buildings) · [Components](#components) · [Infrastructure](#infrastructure) · [Landmarks](#landmarks) · [Materials](#materials) · [Objects](#objects) · [People](#people) · [Vegetation](#vegetation) · [Camera scores](#camera-scores)
 
@@ -172,6 +172,7 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 | Slovakia | [End grain texture](assets/material/tile/timber/endgrain/review.md)<br>[`material.tile.timber.endgrain`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=material.tile.timber.endgrain) | [shared](assets/material/tile/timber/endgrain/brief.md) | [1 · 0 · 0](assets/material/tile/timber/endgrain/evidence.json) | 🟠 1 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
 | Slovakia | [Exposed brickwork texture](assets/material/tile/lime/spall/review.md)<br>[`material.tile.lime.spall`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=material.tile.lime.spall) | [shared](assets/material/tile/lime/spall/brief.md) | [1 · 0 · 0](assets/material/tile/lime/spall/evidence.json) | 🟢 2 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
 | Slovakia | [Fibre cement diamonds texture](assets/material/tile/roof/diamond/review.md)<br>[`material.tile.roof.diamond`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=material.tile.roof.diamond) | [shared](assets/material/tile/roof/diamond/brief.md) | [1 · 0 · 0](assets/material/tile/roof/diamond/evidence.json) | 🟠 1 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
+| Slovakia | [Fieldstone masonry](assets/material/wall/fieldstone/review.md)<br>[`material.wall.fieldstone`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=material.wall.fieldstone) | [shared](assets/material/wall/fieldstone/brief.md) | [1 · 0 · 0](assets/material/wall/fieldstone/evidence.json) | ⚪ — | 2 | ⚪ — | 2 | ⚪ — | 1 |
 | Slovakia | [Fieldstone wall texture](assets/material/tile/masonry/fieldstone/review.md)<br>[`material.tile.masonry.fieldstone`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=material.tile.masonry.fieldstone) | [shared](assets/material/tile/masonry/fieldstone/brief.md) | [1 · 0 · 0](assets/material/tile/masonry/fieldstone/evidence.json) | 🟠 1 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
 | Slovakia | [Fired brick](assets/material/wall/brick/review.md)<br>[`material.wall.brick`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=material.wall.brick) | [shared](assets/material/wall/brick/brief.md) | [2 · 0 · 0](assets/material/wall/brick/evidence.json) | 🟢 2 | 2 | 🟢 2 | 2 | 🟢 2 | 1 |
 | Slovakia | [Fresh asphalt texture](assets/material/tile/road/new/review.md)<br>[`material.tile.road.new`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=material.tile.road.new) | [shared](assets/material/tile/road/new/brief.md) | [1 · 0 · 0](assets/material/tile/road/new/evidence.json) | 🟢 2 | 2 | 🟢 2 | 2 | 🟢 2 | 1 |
