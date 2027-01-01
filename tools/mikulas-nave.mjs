@@ -43,6 +43,7 @@ const save=await writeNeutralJob(output,[...groups.values()],stations);
 const diagnostics={};
 for(const [id,{pose,size:[w,h],fit,exposed}] of Object.entries(controls)){
   function errors(marks){
+    if(!marks||Object.keys(marks).length===0)return null;
     const offsetsPx={};
     let sum=0,max=-1,worst;
     for(const [key,point] of Object.entries(marks)){
