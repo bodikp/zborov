@@ -1,6 +1,14 @@
 # Visitor walk-through before texture work
 
-**Decision pending for all three churches.** Start textures once every church passes a fresh independent walk-through in neutral geometry. The question at each stop is whether the place looks and connects correctly from where a visitor can stand. Work across all three buildings before polishing individual carvings.
+**Geometry paused for realism after the Prešov review.** The detailed models are on main. None has a full accuracy sign-off. Carry these findings into future geometry work. The first finish pass can proceed across all three by decision of the project owner. Keep the unchanged references below as controls.
+
+| Church and geometry commit | Outstanding issues and status |
+| --- | --- |
+| Košice · `da77606` | Triage only. The crypt web count, missing stair approaches, nave diamonds and bell framing remain open. Recheck the choir sightline from closer to the dais. |
+| Prešov · `a21186c` | [Independent walk, 66 views and 43 sources](localities/presov/landmarks/mikulas/2026/accuracy/route/visit/README.md). Three areas cleared. Hold the north panel sightline and upper stair turn for geometry follow-up. |
+| Zborov · `3979b2e` | Triage only. Check the lectern projections, window heads, last polygonal bay and the closed door state. |
+
+## Original geometry plan and baseline
 
 | Church | Street, overview and interior references | Decision |
 | --- | ---: | --- |

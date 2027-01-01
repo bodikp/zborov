@@ -1,0 +1,2630 @@
+{
+  "scope": "Visitor geometry. Provisional views and free inspections. No accuracy or realism scores. Original frames resized and EXIF-oriented where permitted. Linked photographs omitted from public composites.",
+  "commit": "a21186ca7439326f5badad1f37c0af33fb941b1a",
+  "mesh": "16815f2706f07eb110b86f4a55dbe781d688b67a1e2b66b9be174eb6d5e16ae3",
+  "stations": "61210f105351e546ecf073134456b07486c27645a2f84114bce1d02259b54cea",
+  "sources": {
+    "PO-S": {
+      "credit": "Palickap",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=62103685",
+      "date": "2017-08-12",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "178ab91a3ef6d22dad0277ace45cedbbab9c27a05daa006de6c555a7b744396e"
+    },
+    "E01": {
+      "credit": "Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=186115445",
+      "date": "2026-03-14",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "published": true,
+      "photoSha256": "bbe9737ba3aa650be746494c9aea942eb36e43bdb9cc56da547041f1c521de42"
+    },
+    "E02": {
+      "credit": "Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=186115449",
+      "date": "2026-03-14",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "published": true,
+      "photoSha256": "8d03821fc2f6759f6447707fbc08f67c5c20521caabcb11d8c2a96b95ba751d0"
+    },
+    "E05": {
+      "credit": "Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=116626982",
+      "date": "2022-04-03",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "31e8251f06d0c6b39ea9ff9744cda13e027f7bef77dd06102e345a6fa7e55125"
+    },
+    "E10": {
+      "credit": "Anna Regelsberger",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=538480",
+      "date": "2005-11-12",
+      "license": "GFDL",
+      "licenseUrl": null,
+      "published": false,
+      "photoSha256": "bbccafcc99dcfc4057132b5874798d6b2b87994ef128f99f5dd81609325d1670"
+    },
+    "E11": {
+      "credit": "*Martin*",
+      "sourceUrl": "https://www.freemap.sk/#map=18/48.997787/21.239725&layers=X~I&show=gallery-viewer/547040",
+      "date": "2023-11-16",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "760e118fdd43a82f029dcf31e1b3438460e8bb7b06404206006143dd9ae62dac"
+    },
+    "E06": {
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=148252323",
+      "date": "11 May 2024",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "published": true,
+      "photoSha256": "ec7275b880a07d393d10b3529f8378ec74ff63d6cfc5ad8dec0e1c0a30675d76"
+    },
+    "E07": {
+      "credit": "*Martin*",
+      "sourceUrl": "https://www.freemap.sk/#map=18/48.998329/21.240219&layers=X~I&show=gallery-viewer/547013",
+      "date": "2023-11-16",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "b0d61b9fdc2733c8a2c159cd7068765cdf0642da58183d5fef562d083790d8b1"
+    },
+    "E08": {
+      "credit": "Alderamín",
+      "sourceUrl": "https://www.freemap.sk/#map=18/48.998358333333336/21.23973888888889&layers=X~I&show=gallery-viewer/730944",
+      "date": "2026-04-25",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "39178f2d11e20e06b2aebe3944791bddb8007333d26ebf61fed2d22927ba2532"
+    },
+    "E15": {
+      "credit": "Filip009",
+      "sourceUrl": "https://www.freemap.sk/#map=18/48.998287/21.240225&layers=X~I&show=gallery-viewer/565836",
+      "date": "2023-11-16",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "de793409066ed59ce1f5db249bc0f42bfef739debbba00e6ef5953ac3a40b5b7"
+    },
+    "E12": {
+      "credit": "Civertan",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=1038445",
+      "date": "undated",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "published": true,
+      "photoSha256": "295adac3f5efa02e1f5bdbc59c94a24b4581c640ebaa03a5b22253553c8e29a5"
+    },
+    "E14": {
+      "credit": "Martin Baran",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=1156952",
+      "date": "23 October 2003",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "published": true,
+      "photoSha256": "c8552d35c363fb43f55c11d7ec7bd9d89ee0ba08711f082da5821956c7f551aa"
+    },
+    "E16": {
+      "sourceUrl": "https://www.pamiatkynaslovensku.sk/presov-konkatedrala-sv-mikulasa-26-foto-viliam-mazanec-6-2014",
+      "photoSha256": "c25a3f4a7686e1708a0cf56ed48ef0f7815a9059d5384d1a2b8cdac66f718c26",
+      "published": false,
+      "credit": "Viliam Mazanec",
+      "date": "2014-06"
+    },
+    "E09": {
+      "credit": "Alderamín",
+      "sourceUrl": "https://www.freemap.sk/#map=18/48.998203/21.240145&layers=X~I&show=gallery-viewer/677967",
+      "date": "2025-08-14",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "9ce8467dea526c8b949d8b83deb7fa4c43c13c1d57efc3c0f2a95b6104bbb9e0"
+    },
+    "E17": {
+      "sourceUrl": "https://www.freemap.sk/#map=18/48.998299/21.239788&layers=X~I&show=gallery-viewer/685164",
+      "photoSha256": "53f245b19e346da53d4176c51643f15ea986f49cde249e13d001373ae252c0de",
+      "published": false,
+      "credit": "Freemap 685164",
+      "date": "2025-09-18"
+    },
+    "H03": {
+      "credit": "Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=186117501",
+      "date": "14 March 2026",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "published": true,
+      "photoSha256": "27d16be1d75246c6fb42e2a51abc26067c6209a1b4be25512c8c414a588eddee"
+    },
+    "D01": {
+      "credit": "Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=186117495",
+      "date": "14 March 2026",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "published": true,
+      "photoSha256": "04b4b028a41024e934b5e56102c5d71481fff97330a38700984d4224b68e156e"
+    },
+    "H05": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=16524824",
+      "date": "16 September 2011",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "published": true,
+      "photoSha256": "2410ea96d89379f195d7a0465ce1d47edfbf5886bc25e547625480e6c7e9953a"
+    },
+    "H06": {
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=145820025",
+      "date": "25 February 2024",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "published": true,
+      "photoSha256": "dd828a12cf50dbb78120ac69ee9004e0ba198ffd0d5f954ca489263c06f17f67"
+    },
+    "D03": {
+      "credit": "Vasi84",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=6105818",
+      "date": "undated",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "published": true,
+      "photoSha256": "f43df522a1ba65723af767c64aa6b244200ea754c26180f77d6bd6122777d793"
+    },
+    "H01": {
+      "credit": "Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=186117494",
+      "date": "14 March 2026",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "published": true,
+      "photoSha256": "64fff4847699eee3542b52900d33d58a34353f75944aede8e65198508701da77"
+    },
+    "H02": {
+      "credit": "Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=186117493",
+      "date": "14 March 2026",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "published": true,
+      "photoSha256": "e762503842ff6fe078ca3c9b6c2ed654c9ec9a9ca780dad61a3146eee3867da0"
+    },
+    "H07": {
+      "credit": "Palickap",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=62118556",
+      "date": "12 August 2017",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "08bc705b162669a53666586f328e3220161b40e7ed0617b93ebcd7c923c565e3"
+    },
+    "H08": {
+      "credit": "Juraj76",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=95264421",
+      "date": "21 August 2020",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "e9bbc321ed31a3088bf4eb87c4d411e3eb10acde4dc6c0a945ac6d6f18912d13"
+    },
+    "H09": {
+      "credit": "Blazej Polacko",
+      "sourceUrl": "https://www.freemap.sk/#map=18/48.997944/21.239746&layers=X~I&show=gallery-viewer/579248",
+      "date": "2024-04-18",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "86ee4f907e943bbdc8e812260872bea106241ec7aa46eb0a158415ec7d62987d"
+    },
+    "H04": {
+      "credit": "Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=153985172",
+      "date": "16 October 2024",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "published": true,
+      "photoSha256": "c2b37b81ab1072d2827db00d824231d54a670f69e6b5d08a1fdfa76f668cae70"
+    },
+    "D04": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=70324987",
+      "date": "28 June 2018",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "4e76a4590558fd169cd4d318cb75da954ff735188d21ffde8bf2b5116ec98536"
+    },
+    "D18": {
+      "credit": "Blazej Polacko",
+      "sourceUrl": "https://www.freemap.sk/#map=18/48.997963/21.239891&layers=X~I&show=gallery-viewer/579250",
+      "date": "2024-04-18",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "161cf64772cdfd724843c8256548b5e7a82c1c12305c1cfbcf0fd432cd2c875b"
+    },
+    "D11": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=33997875",
+      "date": "14 July 2014",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "published": true,
+      "photoSha256": "de931b2be988ae99bd81e6cdc23568fc880f09ffa7ebb9aaf0bb4b2594453d74"
+    },
+    "D13": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=79578776",
+      "date": "9 June 2019",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "012506f104e768156db360c53d2b5c1f2566326f9df01e493a186eebdd183c64"
+    },
+    "D08": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=71664726",
+      "date": "16 August 2018",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "26a0637398afe107f89b53139e2602217b36fedff0c3c7ff3962df0b0b471f8c"
+    },
+    "D09": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=71664723",
+      "date": "16 August 2018",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "3a66959f0f50745503dcacc201a563c71354033139b1eab39f45ab1ab62ad0ec"
+    },
+    "D15": {
+      "credit": "Blazej Polacko",
+      "sourceUrl": "https://www.freemap.sk/#map=18/48.99807/21.239817&layers=X~I&show=gallery-viewer/579253",
+      "date": "2024-04-18",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "2c689af118dbe13f93a65c6f8758d3ccc525760d206449e39a22eb9bd86b44b9"
+    },
+    "D16": {
+      "credit": "Blazej Polacko",
+      "sourceUrl": "https://www.freemap.sk/#map=18/48.998146/21.239822&layers=X~I&show=gallery-viewer/579254",
+      "date": "2024-04-18",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "cd8c17e3a82a147457ff1ad43cb40d3b0562448592ca1d135645037cccbce64e"
+    },
+    "T01": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=34545921",
+      "date": "30 July 2014",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "fe3625a8ac76d4d70065c815d1e2a54770e8c76fa208fd1930fd657b5a99bda4"
+    },
+    "T03": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=34546082",
+      "date": "30 July 2014",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "587653dfad8fb1ef8d21713ef19a474229d38a82672b0c85c4fe863c307b9802"
+    },
+    "T04": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=34341324",
+      "date": "30 July 2014",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "95074b135757fd85e1984c2f860a9ff4d61697a8b88cceb0765949265bdef0d2"
+    },
+    "T06": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=34546450",
+      "date": "30 July 2014",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "86a82324764e998420df59323dcf94781e85268e0fae53db2543527a76d8da67"
+    },
+    "T07": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=34341311",
+      "date": "30 July 2014",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "eb0784ed929ff857c8a55693cc43849e532d29a2cecb743520b3c911f974f9b5"
+    },
+    "T08": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=34365740",
+      "date": "30 July 2014",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "eea767a10acf45032b2e71d56424029b146211812f0f0a9897618acd3767928e"
+    },
+    "T10": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=34341318",
+      "date": "30 July 2014",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "b94ee7da46865b02b3c5b39ba39f161ced9414fd1a436d01a4bf5fec443bbc02"
+    },
+    "T11": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=34341312",
+      "date": "30 July 2014",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "5bdcaf54808127dcb7c1fecd2ae3b2b20822476c7fceca22f618dcd828c744cd"
+    },
+    "T12": {
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=34546619",
+      "date": "30 July 2014",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "published": true,
+      "photoSha256": "dfb1bef02dca2b803f4ced129e1f4019cfb30e18c99708c57e1688c76b830f7a"
+    }
+  },
+  "views": {
+    "PO-S": {
+      "width": 692,
+      "height": 519,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -1.336627580347506,
+          1.4,
+          66.43444243040334
+        ],
+        "target": [
+          -1.4121153988953148,
+          1.723818654688881,
+          65.49133953669217
+        ],
+        "fov": 54.5978526,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.3333333333333333,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "7050203a526340816c41cefc57ff2253e3409cafcc90ed126ac6ba6572fa87ec",
+      "cyclesSha256": "d9af9a306b1b874eb8017ff67a94b563e8bd5f6af116e8e55f486cc7dd215b8c"
+    },
+    "E01": {
+      "width": 517,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -32.6203978,
+          1.6713664,
+          82.8879586
+        ],
+        "target": [
+          -32.18202553245993,
+          1.7658400564758188,
+          81.99414403126448
+        ],
+        "fov": 79.0646592,
+        "roll": -7.9237316,
+        "shift": 0.0375685,
+        "aspect": 0.7471098265895953,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "c6884da2f26dd8b837f6883a8272a461c7ffbaac72d13b546dfea8db1682afbc",
+      "cyclesSha256": "b623c9b28558977ce55aff56b322419ba6c186c1dc125bacbd3fa743bdcfb6a4"
+    },
+    "E02": {
+      "width": 335,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -48.1686193,
+          1.6809531,
+          -61.7778879
+        ],
+        "target": [
+          -47.722892256734305,
+          2.0421240663701363,
+          -60.95881346140918
+        ],
+        "fov": 50.9873037,
+        "roll": -1.4618942,
+        "shift": 0.0001662,
+        "aspect": 0.4841040462427746,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "b4e1d486a8db53eb19a45b817ead5270ede07ef70eed9c70f65fae93a760cff6",
+      "cyclesSha256": "6ad768daa23e44f018a13406a8cdec22d31f811e04b38a9d473574c66b1d3f72"
+    },
+    "E05": {
+      "width": 692,
+      "height": 519,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          66.568408,
+          1.5816815,
+          54.2771924
+        ],
+        "target": [
+          65.84320131546443,
+          1.8163441264660016,
+          53.62988357382427
+        ],
+        "fov": 43.7385392,
+        "roll": -2.1269356,
+        "shift": 0.0467816,
+        "aspect": 1.3333333333333333,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "ff309fd834fe19c8593595886d4b549ce24dcb6b64f85392da52fa4df9998309",
+      "cyclesSha256": "9621edbcafd7d57e11f268cd0f023a3554eff5ad144d58ee1986e5fadfc61605"
+    },
+    "E10": {
+      "width": 519,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -110.6947654,
+          1.6640545,
+          3.6264441
+        ],
+        "target": [
+          -109.72983160805894,
+          1.9244361819557916,
+          3.659672956016093
+        ],
+        "fov": 47.861186,
+        "roll": -0.4832341,
+        "shift": 0.0180023,
+        "aspect": 0.75,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "c0f4575f5365b743f8e6a82dd25729dace0d36b0bf4ccc2ddcf05fb35e2a1cad",
+      "cyclesSha256": "3b7c6245cb9c16098dac3c7f9b750ec643f66304c18fe4fc6c04cfdf97c98ee0"
+    },
+    "E11": {
+      "width": 692,
+      "height": 520,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -14.0836589,
+          1.3995661,
+          27.1674005
+        ],
+        "target": [
+          -13.702376919557185,
+          1.631700202294327,
+          26.272560955756667
+        ],
+        "fov": 96.2138286,
+        "roll": -4.5363879,
+        "shift": 0.1256441,
+        "aspect": 1.3307692307692307,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "9c06358f1c881b97ca82fa83fec075c40da57490420fc790635dc26f861a86c8",
+      "cyclesSha256": "cbc2239c68f4c69b45923ba024036ed94d1f99950a1e0006277c5159c3de1bae"
+    },
+    "E06": {
+      "width": 519,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          49.3901471,
+          1.6454936,
+          -12.7831256
+        ],
+        "target": [
+          48.47332257438445,
+          1.866047280749515,
+          -12.450275989608672
+        ],
+        "fov": 66.8510975,
+        "roll": 1.714089,
+        "shift": 0.0332456,
+        "aspect": 0.75,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "5e341d0a5d852198736a3db31273da34eca0a63eb4692c2694da2c87ac39b8d1",
+      "cyclesSha256": "30d937368f709a23a703ed3668aa7a55c43ffa86f7a2b251c9a2bed6c0aed800"
+    },
+    "E07": {
+      "width": 692,
+      "height": 520,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          21.3287033,
+          1.5711796,
+          -25.5080287
+        ],
+        "target": [
+          20.83415116725771,
+          1.8756497082756773,
+          -24.693954906559476
+        ],
+        "fov": 82.5597599,
+        "roll": -1.5917428,
+        "shift": 0.0965781,
+        "aspect": 1.3307692307692307,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "bff4b9e94cb80eee690b6a90a2751bc44026dd6dc06bc026708eedbc00118d8d",
+      "cyclesSha256": "b64493571105f8af7db908c67d19a0ddc1f4375647cf22cb2f29b767b4076e80"
+    },
+    "E08": {
+      "width": 692,
+      "height": 389,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -4.5796736,
+          1.6653228,
+          -30.5576495
+        ],
+        "target": [
+          -4.065217181407615,
+          1.9779574884682831,
+          -29.759154575197446
+        ],
+        "fov": 51.2414652,
+        "roll": -2.2813975,
+        "shift": 0.0302971,
+        "aspect": 1.7789203084832905,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "c0cbc38dcf8845b3a829e708fded15d84fe8c1c22d8e25f8219a3c976152d8c7",
+      "cyclesSha256": "e3c7f3a74442c96ce3073e2eaebd617778dfc8f1f2389e01dfa80fd0e6509a2b"
+    },
+    "E15": {
+      "width": 519,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          20.0696597,
+          1.6658538,
+          -25.3557336
+        ],
+        "target": [
+          19.260973819661988,
+          1.9508278811676503,
+          -24.84112994668554
+        ],
+        "fov": 74.4375726,
+        "roll": 0.0241378,
+        "shift": 0.0685618,
+        "aspect": 0.75,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "25c75045ff31877ed729495efd6b8297505fc85ebf39611e851df6db5990cf49",
+      "cyclesSha256": "36e8f36d38cc9cb84f3a3ba760d94a8e4f831e849a63def742aeac2620da3e1f"
+    },
+    "E12": {
+      "width": 692,
+      "height": 487,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -3.8427855,
+          214.0825697,
+          97.9094911
+        ],
+        "target": [
+          -3.923135996808418,
+          213.21168957860087,
+          97.42460800912704
+        ],
+        "fov": 21.3337953,
+        "roll": -2.772108,
+        "shift": -0.0064776,
+        "aspect": 1.4209445585215605,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "3c395f248148176a7ca7263384c9c19c23cf07991d53bd80baa0a829b52d0a35",
+      "cyclesSha256": "78718d4ba09f5c7fd7142ca64914a6a5848ebcd252f60135a1ce511a089791ad"
+    },
+    "E14": {
+      "width": 519,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          56.3675033,
+          1.6569847,
+          28.5706115
+        ],
+        "target": [
+          55.48434923880359,
+          1.8657836698692798,
+          28.150561628706352
+        ],
+        "fov": 52.8282602,
+        "roll": 0.5973304,
+        "shift": 0.097919,
+        "aspect": 0.75,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "f302babd52414f1cd52946b45786bb273f81113b9c88438e3dd785af87565451",
+      "cyclesSha256": "632913a985c7fd1c57e38b630743357734dfdb0d857c598c86149907da16a1b2"
+    },
+    "north-landing": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          8.5,
+          1.61,
+          -22.8
+        ],
+        "target": [
+          8.5,
+          3.1,
+          -15.7
+        ],
+        "fov": 58,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "677ecd919ed7a90ded9c3c86efc9e52fff22d29563dbf75b1cd14a5bee6a8073",
+      "cyclesSha256": "7186fea23568cb7b72f1c39641a9e1ebb10d0d969a4389749484689a923f06a1"
+    },
+    "north-gate": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          8.55,
+          1.84,
+          -15.97
+        ],
+        "target": [
+          8.5,
+          1.87,
+          -13.5
+        ],
+        "fov": 80,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "97aa1962a0d81f949d047fee9a5bebc4c76a84d387aa11eaa1ea1f959f1c08fa",
+      "cyclesSha256": "d6fb05d0c5bc5cce7828fe7a987fb1288484d9a88e5601fe98b118a145044382"
+    },
+    "arcade-west": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          3.4,
+          1.61,
+          -15.05
+        ],
+        "target": [
+          9.6,
+          2.43,
+          -14.88
+        ],
+        "fov": 68,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "813142ddc3d91d2c6d59fb5c932fbfffec35b8130da1eb819e54926c0f0a205e",
+      "cyclesSha256": "74f76b69e6fc2e4ef724486607e000b36237e42794e67c595dbdf539631351c9"
+    },
+    "arcade-east": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          13.1,
+          1.61,
+          -14.92
+        ],
+        "target": [
+          6.1,
+          2.4,
+          -14.92
+        ],
+        "fov": 70,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "e6e0a927ba4b15076658ec0b471e466cb2d0dde3e06b8429391eb44176fcf748",
+      "cyclesSha256": "72812723e3051d763a184eb961f35de147556459b12b496443a9a2f2587cec0d"
+    },
+    "small-east": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -0.6,
+          1.62,
+          -18.75
+        ],
+        "target": [
+          -5.56,
+          2.14,
+          -14.81
+        ],
+        "fov": 63,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "989b97f78b2faaa472787b346a540fc819a89c1bcf5dbddcc965f650fa76cc65",
+      "cyclesSha256": "b8127015c8fb7aeaa41d24f591828417d90c346facb586dbe0828b6d98691dc6"
+    },
+    "small-west": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -10.43,
+          1.61,
+          -18.49
+        ],
+        "target": [
+          -5.56,
+          2.14,
+          -14.81
+        ],
+        "fov": 63,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "bd72538ce0f071b0d3ed2d228436001a9365e2809349b9a6ba694e99905bf9d8",
+      "cyclesSha256": "a13de8fea94db6fe21e5de8dfecbd82e27509b7fc4f70dcbe4742831d3656300"
+    },
+    "roof-return": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          29,
+          25,
+          -31
+        ],
+        "target": [
+          10.85,
+          13.54,
+          -7.67
+        ],
+        "fov": 57,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "0f43841dd561f7094373e0db68618a0ea96d9eb686c708749b4291e97da95091",
+      "cyclesSha256": "8a896b19c9d86b51405226b1f09c81f9fca6b4cdbedd6b98efd0a11976e2030e"
+    },
+    "north-aisle": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -5.56,
+          1.82,
+          -10.38
+        ],
+        "target": [
+          -5.56,
+          2.06,
+          -13.46
+        ],
+        "fov": 77,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "1588eae5742ac524133ee5e90fe007719590e6495552f477e282d9afdc64fdab",
+      "cyclesSha256": "8becc30e25fb576a2534999164d702e22897273aa762ab4c5f39474f0a79a844"
+    },
+    "west-approach": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -32,
+          1.64,
+          0.5
+        ],
+        "target": [
+          -25.6,
+          2.56,
+          0
+        ],
+        "fov": 63,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "657e68f81d724367f4156807b798568155269503d4e76c29f2f362cf9e6bc5f7",
+      "cyclesSha256": "f8925c8acc6ec03ebfdc50e16ae1d0d1449017f1242de979f54b1cc5f5e941a6"
+    },
+    "west-in": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -12.41,
+          1.81,
+          0.05
+        ],
+        "target": [
+          -19.99,
+          2.85,
+          0
+        ],
+        "fov": 81,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "0bd8c033df836f1e64f613811e0f5b6279d6f9ece18646d40a6c508132ac33ac",
+      "cyclesSha256": "08425d85385accad47cf6c7430abd560540c1949561daf11062e97a1dd8fb82e"
+    },
+    "passage": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -23.89,
+          1.81,
+          0.22
+        ],
+        "target": [
+          -14.11,
+          2.16,
+          0
+        ],
+        "fov": 71,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "8cef6280f590a1b437bec37dafdcc65f616fd798c940af0b28de5331acd6dda1",
+      "cyclesSha256": "1d38577e77499f3c92805b7b604d0bbfd77b3670015f0549d72c492a9fe9b4cc"
+    },
+    "H03": {
+      "width": 692,
+      "height": 356,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -15.2210781,
+          1.8434862,
+          2.2884754
+        ],
+        "target": [
+          -14.310358016232065,
+          1.8195031013007816,
+          2.7008026244207386
+        ],
+        "fov": 53.2229888,
+        "roll": 0.0416462,
+        "shift": -0.0026671,
+        "aspect": 1.9438202247191012,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "d4b41e0f56296304d9aea1eb1983bcccf78b61d3cb50e9c7ee083c625ab58f4f",
+      "cyclesSha256": "0a830c30f54b30ef2a99e31b604c8a7049b9132f6cfe37c457ff3827c9c4a175"
+    },
+    "D01": {
+      "width": 409,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -15.2293751,
+          1.7989225,
+          2.0234331
+        ],
+        "target": [
+          -14.549993217342593,
+          1.8626735250475668,
+          2.7544434038413756
+        ],
+        "fov": 54.5854874,
+        "roll": 0.0272668,
+        "shift": 0.0037928,
+        "aspect": 0.5910404624277457,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "ff464d8aafe16eb47a3049fb2361e4d60c55c81dc105e83763afe0ce723919de",
+      "cyclesSha256": "22ecc209531a7d5e19c4a26be5a2dbf5942bd979e314d2394b53c507bc242ebd"
+    },
+    "H05": {
+      "width": 519,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -6.7719882,
+          1.6721666,
+          -12
+        ],
+        "target": [
+          -6.692900752776042,
+          1.8905622881222675,
+          -11.027349754998644
+        ],
+        "fov": 46.9738306,
+        "roll": -0.2221817,
+        "shift": 0.0004673,
+        "aspect": 0.75,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "9b4fb3f07701dcd557e0b77c924e23562a7020c71c918ca45ccb94b57efc5210",
+      "cyclesSha256": "935edd3a3849ceac879fa29523b09db1399bc59545cbbbedc67d69dcf9f681b2"
+    },
+    "west-jambs": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -12.66,
+          1.82,
+          0.07
+        ],
+        "target": [
+          -16.51,
+          2.18,
+          0
+        ],
+        "fov": 72,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "11cd868038d6b6ffeebf716d6034a901d70282768423cae21a31a926a0c2708e",
+      "cyclesSha256": "4c017d9c6dd70929b84cd25a1df30405c9eefe72293e40b72cb738fa9b0574ce"
+    },
+    "organ": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -3.43,
+          1.82,
+          0.35
+        ],
+        "target": [
+          -13.54,
+          7.14,
+          0
+        ],
+        "fov": 76,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "406456bafd3fa711972feec72467410927862d5792dc73dd2d23797fd68bc792",
+      "cyclesSha256": "f8e041285a2eacec9824a1c021f87cf98c1e6b35962d9c742b81a534bc6fbb40"
+    },
+    "gallery": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -13.84,
+          7.11,
+          3.86
+        ],
+        "target": [
+          8.79,
+          4.61,
+          0
+        ],
+        "fov": 73,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "b99e8e106cfcde4e719ba8bd4f95f241cf264a45f5039d3fab2f7ad9469f309c",
+      "cyclesSha256": "ff332748cc7a444cc7aa1000bbbfd3f654f365d4157f367fefbd56b4207464c6"
+    },
+    "outer-door": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -5.91,
+          1.61,
+          23.91
+        ],
+        "target": [
+          -5.27,
+          2.94,
+          17.77
+        ],
+        "fov": 68,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "e94debfd54bb7624eccfba53226c64d8743adc4a2f6f2238f453382f57a2bb5e",
+      "cyclesSha256": "6102aaf10c961604ce435064de3de52fc1b8ba6ea8ffb8df4878118f02655778"
+    },
+    "porch-return": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -6.11,
+          1.82,
+          16.36
+        ],
+        "target": [
+          -5.74,
+          1.82,
+          12.4
+        ],
+        "fov": 76,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "34ffd3ab50da0bbed81c4b9d15bc3b89ff4dedbb214c91d7104767068b874ec3",
+      "cyclesSha256": "703103f720e9b221b5ab77c693f9858ec11058452e7ae8fd36f4e9bfd3609403"
+    },
+    "sill": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -4.93,
+          0.64,
+          15.2
+        ],
+        "target": [
+          -6.11,
+          0.24,
+          13.45
+        ],
+        "fov": 63,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "47c706ed427de5069d55bf7317d45c0e8e6ae3dd72e23a71018c70e6569edcde",
+      "cyclesSha256": "3842203da5e059028e31461dcc8b941a0997bc8896c37fdf658b694dbd63b8ae"
+    },
+    "porch-out": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -5.39,
+          1.82,
+          13.94
+        ],
+        "target": [
+          -5.27,
+          2.18,
+          17.61
+        ],
+        "fov": 72,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "a47ea6e43f585e43ef2249545d20c819a0f037234c64121558e22ff051c5df51",
+      "cyclesSha256": "e43d7d4ec81a7a6c450b9b310b08548ff772f661224a3a922b4c2c6dc1df0598"
+    },
+    "inner-door": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -6.11,
+          1.82,
+          12.14
+        ],
+        "target": [
+          -6.11,
+          1.43,
+          16.42
+        ],
+        "fov": 78,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "cf282e0347309e872442bf27a25c9de4592555a38cd4561ca2a338b634bb8b1b",
+      "cyclesSha256": "3337fb82c7ac546d64d0c9d2ce2903cd7dff6a98f32a5ed14f0b12e242e02fa3"
+    },
+    "gallery-return": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -14.81,
+          1.81,
+          0.18
+        ],
+        "target": [
+          -11.39,
+          2.21,
+          5.11
+        ],
+        "fov": 71,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "ad47f3ff016f6951d80b3ee2f66d3751f17fcfbdf36e30aa8ceebc8181f2b2e5",
+      "cyclesSha256": "d5d32b696576095de6f986094d6b90e72765454217bc8567911b970268ae2d6c"
+    },
+    "turn-south": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -5.94,
+          1.82,
+          0.03
+        ],
+        "target": [
+          -5.27,
+          4.53,
+          12.58
+        ],
+        "fov": 75,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "675e00a7f25ac222f8860448bff7c569f0e90a8428af21e4c09317ee4efd01d7",
+      "cyclesSha256": "9206d5ce94d639e771bbe4eb9638ef4b7b6d268599cac90d59f9a0dc8a5295d2"
+    },
+    "south-aisle": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -6.01,
+          1.82,
+          8.76
+        ],
+        "target": [
+          -5.52,
+          2.46,
+          13.58
+        ],
+        "fov": 86,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "382ad1c15a428799a316306cb08d48e0acf018f46d48939c808295306b000c64",
+      "cyclesSha256": "e12ca0f304576461272ea8aea851a3b8d33b9dfe89c6aa7a39bf217efcc1edbb"
+    },
+    "H01": {
+      "width": 384,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -14.05217904,
+          1.79898367,
+          0.00454907
+        ],
+        "target": [
+          -13.059766019036548,
+          1.9131484416015978,
+          0.0501867818987153
+        ],
+        "fov": 84.62868096,
+        "roll": -0.73896515,
+        "shift": 0.03128213,
+        "aspect": 0.5549132947976878,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "f08f20913332ce7a3ceef65c381bc36c22fd0008c56418eae372f16cd4e361c9",
+      "cyclesSha256": "ee41cac8ab375876a7ef74ad05f1d08493458e46edfe07e43ce553fb567991d5"
+    },
+    "H02": {
+      "width": 692,
+      "height": 369,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -13.8994236,
+          1.6996845,
+          -1.6207371
+        ],
+        "target": [
+          -12.91602849108712,
+          1.6708379547917118,
+          -1.7999072331019506
+        ],
+        "fov": 54.396708,
+        "roll": 0.6649731,
+        "shift": 0.0036718,
+        "aspect": 1.8753387533875339,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "cb7cb47e42ef82093fdfbbf5db7b14b5b59b78b0ab88ec623e7727c4d8eb871a",
+      "cyclesSha256": "ef1997bb1f21aee67cbaa7dd3f3f302b0c9ab42e83c75ff5311d6b9f5c428a90"
+    },
+    "H07": {
+      "width": 491,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -15.21995974,
+          2.10917989,
+          -0.22590897
+        ],
+        "target": [
+          -14.240354384706166,
+          2.308458566055284,
+          -0.2001921049248352
+        ],
+        "fov": 66.51219453,
+        "roll": -0.93608067,
+        "shift": 0.00478814,
+        "aspect": 0.7095375722543352,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "0e9254c10de7b524d26b26e4142b4266a2dc679756062c2f71dca7f0b776ff77",
+      "cyclesSha256": "9468deb068bad890205097536b853cebf2292d4c80745ce0f4caa4cff8700bb9"
+    },
+    "choir-steps": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          2.01,
+          1.81,
+          0.05
+        ],
+        "target": [
+          16.7,
+          5.84,
+          0
+        ],
+        "fov": 79,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "b965399c2ae59f056a76a05da70fc52ce244a39a0c2f8823cb9b2cabd028551f",
+      "cyclesSha256": "ccad92a6ddb4976bed86a27c2c38cc01835d06c42007890dcf641cf6814144f8"
+    },
+    "H09": {
+      "width": 519,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -11.69173303,
+          1.6,
+          -1.06454597
+        ],
+        "target": [
+          -10.711320378248574,
+          1.7923443457373993,
+          -1.0221822479186067
+        ],
+        "fov": 62.15894887,
+        "roll": 0.08681553,
+        "shift": -0.02764801,
+        "aspect": 0.75,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "ce17200366c519a9786beda64b08ef9835ed80981506095a9be662b715c799ad",
+      "cyclesSha256": "677171aaa7c8e43c15503fd7dded753cf6e6b58a3b64bd1da7731c9733466b2d"
+    },
+    "choir-back": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          16.61,
+          2.16,
+          1.32
+        ],
+        "target": [
+          -14.51,
+          6.82,
+          0
+        ],
+        "fov": 69,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "3bda45b74bbd251260db46d7529281b5b184b606893449e71e0860a243b04593",
+      "cyclesSha256": "d18e8384fe4fe0ee939e226bed4d2e695b5aea3ecf99b1b0cea340e6c04bd0a6"
+    },
+    "H04": {
+      "width": 387,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -1.6986667,
+          1.7110992,
+          7.8587163
+        ],
+        "target": [
+          -0.8207195990073731,
+          2.051490259308627,
+          8.195380546098978
+        ],
+        "fov": 89.979282,
+        "roll": -0.9748294,
+        "shift": 0.0053956,
+        "aspect": 0.5592485549132948,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "3c1c71d0149d92a607b8acdf5e039c759f0d47ea052144150a0ef9f1226956dc",
+      "cyclesSha256": "6b491d76d9b8252eb561b3a5a4b78c014e0099d18a1bf75f831f236f13a15599"
+    },
+    "tribune": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          10.11,
+          2.2,
+          3.16
+        ],
+        "target": [
+          10.41,
+          5.63,
+          -4.32
+        ],
+        "fov": 69,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "b214836a141970fe9853c89d5df4bfce0067360f6e0da4ccf87fa6fdb6f52fc2",
+      "cyclesSha256": "539990e72c9e6a03b23a57075365ff451c9475859b486d73bce33a165ee94388"
+    },
+    "choir-north": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          4.27,
+          1.84,
+          1.26
+        ],
+        "target": [
+          10.65,
+          5.88,
+          -3.97
+        ],
+        "fov": 74,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "c89e2defb9284e98a5157d1af28c4ea8930eced41adb9803ead2d8996ba735ad",
+      "cyclesSha256": "ce2f7923dc65295b61d8a980396e13c7bdb8558e58ed558eeb932424cbc996d6"
+    },
+    "D11": {
+      "width": 519,
+      "height": 692,
+      "roles": [
+        "church"
+      ],
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          7.4981064,
+          1.6870988,
+          6.5743037
+        ],
+        "target": [
+          8.394992498611737,
+          2.0912384354050038,
+          6.753932431587485
+        ],
+        "fov": 58.6193985,
+        "roll": -1.0532538,
+        "shift": -0.0048155,
+        "aspect": 0.75,
+        "span": 0,
+        "yaw": 0
+      },
+      "webglSha256": "ff9101d158a1fed83bc8718f6d74188176b3c8cde12d742f15fe17afe3ee97cb",
+      "cyclesSha256": "c5b34e6e780598a716d4dd2b8c4753e405d4528346bf49eb6d4a38d73414f39f"
+    },
+    "panels": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -2.21,
+          1.84,
+          -8.52
+        ],
+        "target": [
+          4.47,
+          3.59,
+          -8.95
+        ],
+        "fov": 67,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "fdd5de71fcb47625697a2baa7e96ab0e78ebd13a785426a24d35546b9b70a20d",
+      "cyclesSha256": "b5fec6947f8106e1266e89a4f82852ed657962e57ab6caff2c8be1ea41c6a486"
+    },
+    "south-stalls": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          4.34,
+          1.84,
+          6.59
+        ],
+        "target": [
+          13.51,
+          3.02,
+          10.01
+        ],
+        "fov": 69,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "d8420dd9145479b5d0849c998eaa755f950465e0d5267c2e5975203b49664741",
+      "cyclesSha256": "30a85b3efad87761035cb0fde7f9a2d0114087c59b5a8536fc27f361ea4783f3"
+    },
+    "rear-north": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -8.14,
+          1.84,
+          -7.23
+        ],
+        "target": [
+          -13.58,
+          1.86,
+          -7.33
+        ],
+        "fov": 62,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "1a9496365580b66942c3b43b100f9de242fb394350339cdc21ce24251270d589",
+      "cyclesSha256": "77b3ec5e828e8c3b566c802f83127e4b13a464799b41d07da340eb5f1fa781e6"
+    },
+    "shrine-west": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -9.19,
+          1.8,
+          -7.12
+        ],
+        "target": [
+          -9.31,
+          3.05,
+          -12.58
+        ],
+        "fov": 62,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "03966e7e263fa676fbaaa20b4d686a58697dcbfb5ec0b8e1c5438ce721f502e0",
+      "cyclesSha256": "4094673f6e819742166642232421583237c432b96b384b9896266ced0e0b672b"
+    },
+    "shrine-east": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -1.22,
+          1.8,
+          -7.12
+        ],
+        "target": [
+          -1.47,
+          3.05,
+          -12.58
+        ],
+        "fov": 62,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "67978767e1e790a98f42945b19223644cd36f8597d6b0ce7ade933359249d1f3",
+      "cyclesSha256": "84c74081cbc7c32d6d105a637efe5319bfcebba67ce4aea27d8f135944a31896"
+    },
+    "north-east": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -11.49,
+          1.84,
+          -7.96
+        ],
+        "target": [
+          4.65,
+          4.63,
+          -8.8
+        ],
+        "fov": 74,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "51efed9a5aef00180ebe4b6a3e612c3b8999b9da566701b5eeea51435c8b8ba8",
+      "cyclesSha256": "47fea34e9a6e7273455ecc42255e63e11f5b94bdbddee8a824a40a91bdb22a39"
+    },
+    "north-west": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -4.84,
+          1.84,
+          -7.34
+        ],
+        "target": [
+          -16.4,
+          4.51,
+          -8.35
+        ],
+        "fov": 70,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "d574365c79d1acb2fa2df8458f9d386c38155f69d2f6f21dfa14282826d08040",
+      "cyclesSha256": "3c5b14031a21a75e7c549b0639bd68abe1086811326655ab89fe193a1cfa8fd5"
+    },
+    "south-west": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          11.32,
+          1.85,
+          7.44
+        ],
+        "target": [
+          -9,
+          5.7,
+          8.71
+        ],
+        "fov": 69,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "19e0b13b3a27581610ecf72da8e6753d328eafe38f5dbb4a372476498f484313",
+      "cyclesSha256": "baca31f3076cfa01b741094fae453a635950510591bfac298505b3e579a74067"
+    },
+    "tower-base": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -20.31,
+          1.59,
+          10.46
+        ],
+        "target": [
+          -20.15,
+          1.82,
+          6.04
+        ],
+        "fov": 68,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "2ec651478a9263db75acd5e414cabc4beac9d730d70ac91c21f534aa1bc11b53",
+      "cyclesSha256": "c24f8b83262c26ebac92462d957121c0e77f6709c5784a9d117b4b36914e17b2"
+    },
+    "spiral": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -20.85,
+          1.98,
+          5.35
+        ],
+        "target": [
+          -20.06,
+          0.41,
+          5.81
+        ],
+        "fov": 94,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "9e00c21023e8a8d65084624e2ba3867c01ead6870f5c2c24407cdd3335b1cabd",
+      "cyclesSha256": "937fa859129d90d8c5061ed1ea220f73b7b2c230f5e55f94aabfece45e56431d"
+    },
+    "spiral-out": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -20.48,
+          12.41,
+          4.61
+        ],
+        "target": [
+          -20.36,
+          11.82,
+          3.02
+        ],
+        "fov": 85,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "6db5ef5d9d6d5cdc44345adab60218eb20bf9eab238745a1bafd2ffea3ba2036",
+      "cyclesSha256": "6e22015e5578d02b55cc86fa8bd456309efd5115f353332451e9dcfc7d7d86c6"
+    },
+    "platform-1": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -23.05,
+          12.51,
+          3.45
+        ],
+        "target": [
+          -18.04,
+          14.52,
+          0.21
+        ],
+        "fov": 71,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "db3b5b79988c6d013497acfe5c0ef416690c6a23004d0638bd362e67d964f490",
+      "cyclesSha256": "0ac704b3c14f1242015f790d5d749f55034db40c37338692bcaffac72eb97578"
+    },
+    "platform-2": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -19.46,
+          18.73,
+          -0.98
+        ],
+        "target": [
+          -24.1,
+          19.98,
+          0
+        ],
+        "fov": 77,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "e921b2502789213f003de64cfa3812cfb20692d8c99cf12d43215500ba998be0",
+      "cyclesSha256": "c347449173662952d65f8e2846a6226a6426777004d3f3b8cdfd338097790c98"
+    },
+    "platform-3": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -19.76,
+          24.57,
+          -3.04
+        ],
+        "target": [
+          -23.1,
+          25.48,
+          3.07
+        ],
+        "fov": 76,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "4497c0197bb2a4855b831b4c4e94296736d3e4baf826f43620c2a07c21f0f1ac",
+      "cyclesSha256": "7b46478752e943d65a8a4b33c88677bc485b3f80ec310314f49bf8ca62667638"
+    },
+    "platform-4": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -20.51,
+          30.69,
+          3.68
+        ],
+        "target": [
+          -20.66,
+          31.13,
+          0.11
+        ],
+        "fov": 74,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "65f146990a530f811d14aac692fc20ebaec5b2cda9bf1054654ffc6784fae56a",
+      "cyclesSha256": "499149f4e4bdb86679f1702166512bd7ee35a82590743e2bc50c69509cd5624d"
+    },
+    "bell-return": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -20.98,
+          30.64,
+          -3.51
+        ],
+        "target": [
+          -20.74,
+          31.45,
+          -0.33
+        ],
+        "fov": 72,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "f6d18d4f7b12cc74d4c0a93421a384fce1c2c7f4f0cce2b8484153c6d20108ca",
+      "cyclesSha256": "b9a5e00b95bf711f931fb2834c20241ed689181e447e666fea366b8770401e9c"
+    },
+    "platform-5": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -23.12,
+          37.77,
+          3.47
+        ],
+        "target": [
+          -18.04,
+          39.33,
+          0.8
+        ],
+        "fov": 77,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "f3ff52d85363bf5eae24ae4ad885cd940343fc7b1d59cc167ef7cac1ba16fb65",
+      "cyclesSha256": "fe5dc56e85651d5ed64c63bf64d1a57081442f220a40579d9d87f2ad8e3243ed"
+    },
+    "platform-6": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -17.12,
+          44.28,
+          -2.56
+        ],
+        "target": [
+          -24.62,
+          43.87,
+          4.38
+        ],
+        "fov": 68,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "521a1c61b5acb07c5224378356a9bee6e9405ea85431d86ee796bbe57f0cc313",
+      "cyclesSha256": "606e8e82bd0b7d5ea6e69fc03e90404f2f80cebd12173d2abd7981c91c2369a4"
+    },
+    "upper-down": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          -18.04,
+          44.27,
+          -2.69
+        ],
+        "target": [
+          -18.04,
+          40.21,
+          -0.74
+        ],
+        "fov": 78,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.199306759098787,
+        "span": 0,
+        "yaw": 0
+      },
+      "width": 692,
+      "height": 577,
+      "roles": [
+        "church"
+      ],
+      "inspection": true,
+      "webglSha256": "80842c6841cb142e4053ee82038bec581e49532216f530006f20271e26a162fd",
+      "cyclesSha256": "cf27254684d75e47e459fa5117ded978a35ad77d38e342d0ec6447689637e10b"
+    }
+  },
+  "sheets": {
+    "street": {
+      "title": "South and tower",
+      "sha256": "ae7bd003e25c80667d62c48fd1eca5567cad020ec7f4f11f1b2beea9365a5304",
+      "rows": [
+        {
+          "view": "PO-S",
+          "source": "PO-S"
+        },
+        {
+          "view": "E01",
+          "source": "E01"
+        },
+        {
+          "view": "E02",
+          "source": "E02"
+        },
+        {
+          "view": "E05",
+          "source": "E05"
+        },
+        {
+          "view": "E10",
+          "source": "E10"
+        },
+        {
+          "view": "E11",
+          "source": "E11"
+        }
+      ]
+    },
+    "roof": {
+      "title": "Choir and overview",
+      "sha256": "87f93c5c2b9bb53206fd76905af27de3170da02fbb9ad5bc9862ae9e2626e1fa",
+      "rows": [
+        {
+          "view": "E06",
+          "source": "E06"
+        },
+        {
+          "view": "E07",
+          "source": "E07"
+        },
+        {
+          "view": "E08",
+          "source": "E08"
+        },
+        {
+          "view": "E15",
+          "source": "E15"
+        },
+        {
+          "view": "E12",
+          "source": "E12"
+        },
+        {
+          "view": "E14",
+          "source": "E14"
+        }
+      ]
+    },
+    "north": {
+      "title": "North entrances",
+      "sha256": "16463e27066e0ad0e6a966e7c89eabba41d5eadbad49f6784f401a11babdb85c",
+      "rows": [
+        {
+          "view": "north-landing",
+          "source": "E16"
+        },
+        {
+          "view": "north-gate",
+          "source": null
+        },
+        {
+          "view": "arcade-west",
+          "source": "E09"
+        },
+        {
+          "view": "arcade-east",
+          "source": null
+        },
+        {
+          "view": "small-east",
+          "source": "E17"
+        },
+        {
+          "view": "small-west",
+          "source": null
+        }
+      ]
+    },
+    "returns": {
+      "title": "Outside and inside",
+      "sha256": "57944abe71da8ea96ba28766ba9ea07d6fca233767026736097479037634055a",
+      "rows": [
+        {
+          "view": "roof-return",
+          "source": null
+        },
+        {
+          "view": "north-aisle",
+          "source": null
+        },
+        {
+          "view": "west-approach",
+          "source": null
+        },
+        {
+          "view": "west-in",
+          "source": null
+        },
+        {
+          "view": "passage",
+          "source": null
+        }
+      ]
+    },
+    "aisle": {
+      "title": "South, west and gallery",
+      "sha256": "a2b91ec669107730e3b865553b66851c34082b25e35cadbbfcc1c13cbfca4469",
+      "rows": [
+        {
+          "view": "H03",
+          "source": "H03"
+        },
+        {
+          "view": "D01",
+          "source": "D01"
+        },
+        {
+          "view": "H05",
+          "source": "H05"
+        },
+        {
+          "view": "west-jambs",
+          "source": "H06"
+        },
+        {
+          "view": "organ",
+          "source": "D03"
+        },
+        {
+          "view": "gallery",
+          "source": null
+        }
+      ]
+    },
+    "sill": {
+      "title": "South entrance",
+      "sha256": "e51e4b32d69636f77ed8f79484effa65e4e46cc9efac91d903e1c55a98b9a917",
+      "rows": [
+        {
+          "view": "outer-door",
+          "source": null
+        },
+        {
+          "view": "porch-return",
+          "source": null
+        },
+        {
+          "view": "sill",
+          "source": null
+        },
+        {
+          "view": "porch-out",
+          "source": null
+        },
+        {
+          "view": "inner-door",
+          "source": null
+        }
+      ]
+    },
+    "turn": {
+      "title": "Turn to the south",
+      "sha256": "69fb2733ab0a6ce62ef65a8730c0f0722e2c93e866124a4df11e564d899f7e0c",
+      "rows": [
+        {
+          "view": "gallery-return",
+          "source": null
+        },
+        {
+          "view": "turn-south",
+          "source": null
+        },
+        {
+          "view": "south-aisle",
+          "source": null
+        }
+      ]
+    },
+    "choir": {
+      "title": "Sanctuary and return",
+      "sha256": "1e2707de6e488c3d8c0f92a778c8e0a44032f182a858bbe596777d50e6b2777b",
+      "rows": [
+        {
+          "view": "H01",
+          "source": "H01"
+        },
+        {
+          "view": "H02",
+          "source": "H02"
+        },
+        {
+          "view": "H07",
+          "source": "H07"
+        },
+        {
+          "view": "choir-steps",
+          "source": "H08"
+        },
+        {
+          "view": "H09",
+          "source": "H09"
+        },
+        {
+          "view": "choir-back",
+          "source": null
+        }
+      ]
+    },
+    "sides": {
+      "title": "Side aisles and tribune",
+      "sha256": "f78adbec5e199cc04f51a331cacd6e8093e84e529cb37faefaefe1f8afcd8075",
+      "rows": [
+        {
+          "view": "H04",
+          "source": "H04"
+        },
+        {
+          "view": "tribune",
+          "source": "D04"
+        },
+        {
+          "view": "choir-north",
+          "source": "D18"
+        },
+        {
+          "view": "D11",
+          "source": "D11"
+        },
+        {
+          "view": "panels",
+          "source": "D13"
+        }
+      ]
+    },
+    "cases": {
+      "title": "Stalls and rear bays",
+      "sha256": "b9008354304ebc4ad9ea8cc45bc271c7492eeba831caf30948ffdfc9c65c44b8",
+      "rows": [
+        {
+          "view": "south-stalls",
+          "source": "D08"
+        },
+        {
+          "view": "rear-north",
+          "source": "D09"
+        },
+        {
+          "view": "shrine-west",
+          "source": "D15"
+        },
+        {
+          "view": "shrine-east",
+          "source": "D16"
+        }
+      ]
+    },
+    "reverse": {
+      "title": "Along the side vessels",
+      "sha256": "a59c5bd3773c499eb01a157465d66341e034404a71446c6c049d6f3ea321a95a",
+      "rows": [
+        {
+          "view": "north-east",
+          "source": null
+        },
+        {
+          "view": "north-west",
+          "source": null
+        },
+        {
+          "view": "south-west",
+          "source": null
+        }
+      ]
+    },
+    "lower": {
+      "title": "Spiral and lower flights",
+      "sha256": "dbebf01b836d38c0aefc94bafe9a7570dfe36bdfc5aa43f90d6978fd3c0f4556",
+      "rows": [
+        {
+          "view": "tower-base",
+          "source": null
+        },
+        {
+          "view": "spiral",
+          "source": "T01"
+        },
+        {
+          "view": "spiral-out",
+          "source": null
+        },
+        {
+          "view": "platform-1",
+          "source": "T03"
+        },
+        {
+          "view": "platform-2",
+          "source": "T04"
+        },
+        {
+          "view": "platform-3",
+          "source": "T06"
+        }
+      ]
+    },
+    "upper": {
+      "title": "Bells and upper flights",
+      "sha256": "dbfb0ea8a73ff00541945f24358311ffd6aca39fa1c0965c8f29c56e31ebf66d",
+      "rows": [
+        {
+          "view": "platform-4",
+          "source": "T07"
+        },
+        {
+          "view": "bell-return",
+          "source": "T08"
+        },
+        {
+          "view": "platform-5",
+          "source": "T10"
+        },
+        {
+          "view": "platform-6",
+          "source": "T11"
+        },
+        {
+          "view": "upper-down",
+          "source": "T12"
+        }
+      ]
+    }
+  }
+}
