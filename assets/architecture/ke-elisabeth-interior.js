@@ -345,6 +345,7 @@ function sanctuary(batch){
 
 // Approximate silhouettes within the retable, never painted reproductions.
 function figure(batch,f,u,y,z,h,c){
+  if(batch.drapery&&h>=.65)return batch.drapery(f,u,y,z,h,c);
   const [x,base,v]=f.point(u,y,z);
   const size=f.point(0,h,0)[1]-f.point(0,0,0)[1];
   const lean=Math.sin(u*8.7+y)*.045;

@@ -105,7 +105,7 @@ function bells(b){
   for(let i=0;i<=12;i++)f.box('metal',iron,axis,y+.06+i*.1,2.43,3.71,.021,.021);
 }
 
-export function tower(b){
+export function tower(b,finishes=false){
   const f=elevation(b);
   b.part(prefix+'passage');
   f.box('bandStone',stone,axis-1.67,.12,0,6.66,.24,9);
@@ -155,6 +155,9 @@ export function tower(b){
     else flight(b,i);
     for(let j=0;j<4;j++){
       const d=elevation(b,wall(axis,0,j*pi/2));
+      // Finish returns against the inside of the perpendicular wall. The
+      // ends of two overlapping boxes otherwise occupy the same outer face.
+      const half=finishes&&j%2?4.1:5;
       const opening=i===0&&j===0;
       const gallery=i===5&&j<2;
       // The upper stages cut across the exterior recesses. T04, T06 and
@@ -164,7 +167,7 @@ export function tower(b){
         const section=elevation(b,wall(axis-5*Math.sin(j*pi/2),5*Math.cos(j*pi/2),j*pi/2));
         const u=opening?.31:0,r=opening?.91:gallery?.53:.725;
         const base=sill||y,head=sill?sill+3.52:y+2.19;
-        for(const [l,h] of [[-5,u-r],[u+r,5]])section.box('render',stone,(l+h)/2,(top+y)/2,-.45,h-l,top-y,.9);
+        for(const [l,h] of [[-half,u-r],[u+r,half]])section.box('render',stone,(l+h)/2,(top+y)/2,-.45,h-l,top-y,.9);
         if(base>y)section.box('render',stone,u,(base+y)/2,-.45,r*2,base-y,.9);
         section.box('render',stone,u,(top+head)/2,-.45,r*2,top-head,.9);
         if(sill){
@@ -176,7 +179,7 @@ export function tower(b){
           section.box('boards',wood,0,y+1.095,-.15,2*r,2.19,.08);
           for(const v of [.54,1.54])section.box('boards',wood,0,y+v,-.23,.85,.8,.09);
         }
-      }else d.box('render',0xf4ead3,0,(top+y)/2,4.55,10,top-y,.9);
+      }else d.box('render',0xf4ead3,0,(top+y)/2,4.55,2*half,top-y,.9);
     }
     if(i===1||i===2){
       // Displayed carving by the wall. Leave the stair and landing clear.

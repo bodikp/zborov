@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {floorLight} from './church-floor.js';
 import {applyView,displayProfile} from '../packages/renderer/shot.js';
 
 // All views reuse this model. The second pass samples actual view-space
@@ -15,7 +16,7 @@ const frame=new T.WebGLRenderTarget(1,1,{
 const post=new T.ShaderMaterial({
   uniforms:{
     colour:{value:frame.texture},depth:{value:frame.depthTexture},
-    inv:{value:camera.projectionMatrixInverse},pixel:{value:new T.Vector2()}
+    toWorld:{value:camera.matrixWorld},inv:{value:camera.projectionMatrixInverse},pixel:{value:new T.Vector2()}
   },
   vertexShader:`varying vec2 st;
     void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}`,
@@ -23,7 +24,30 @@ const post=new T.ShaderMaterial({
     varying vec2 st;
     uniform sampler2D colour,depth;
     uniform vec2 pixel;
-    uniform mat4 inv;
+    uniform mat4 inv,toWorld,reflection;
+    uniform sampler2D mirror,contact;
+    uniform vec2 floorCentre;
+    uniform float span,polish,level;
+    uniform bool indoors;
+    vec3 litFloor(vec3 base,vec3 p,vec3 normal){
+      vec3 q=(toWorld*vec4(p,1.)).xyz;
+      float up=abs((mat3(toWorld)*normal).y);
+      bool raised=abs(q.y-.66)<.011&&level>.2;
+      if(up<.92||(!raised&&abs(q.y-level)>.022))return base;
+      vec2 uv=(q.xz-floorCentre)/span+.5;
+      vec2 weight=textureLod(contact,uv,1.15).rg*.81+
+        textureLod(contact,uv,2.5).rg*.53+textureLod(contact,uv,4.).rg*.56;
+      float shade=exp(-1.47*(raised?weight.g:weight.r));
+      if(polish>0.&&!raised){
+        vec4 at=reflection*vec4(q,1.);
+        vec2 coord=at.xy/at.w*.5+.5;
+        float wave=.002*sin(19.*q.z+sin(q.x*3.))+.003*sin(q.z*13.+q.x*7.);
+        vec3 glint=textureLod(mirror,coord+vec2(.4*wave,wave),2.35).rgb;
+        float fresnel=pow(1.-abs(dot(normal,normalize(p))),3.);
+        base=mix(base,min(glint,vec3(3.)),polish*(.19+.79*fresnel));
+      }
+      return base*shade;
+    }
     vec3 point(vec2 p){
       vec4 v=inv*vec4(2.*p-1.,2.*texture2D(depth,p).x-1.,1.);
       return v.xyz/v.w;
@@ -45,7 +69,8 @@ const post=new T.ShaderMaterial({
           ao+=max(0.,dot(n,v)/r-.067)/(1.+r*2.3);
           d=mat2(-.73737,.67549,-.67549,-.73737)*d;
         }
-        light*=max(.31,1.-ao*.143);
+        if(indoors)light=litFloor(light,p,n);
+        light*=max(.24,1.-ao*.203);
       }
       gl_FragColor=vec4(light,1.);
       #include <tonemapping_fragment>
@@ -142,6 +167,7 @@ async function build(){
     scene.add(light);
     return light;
   });
+  const floor=floorLight(scene,camera,objects,job,post.uniforms);
   const ids=Object.keys(job.views);
   let index=0,late=false;
   function draw(id){
@@ -152,7 +178,7 @@ async function build(){
     for(const p of panes)p.visible=inside;
     scene.environmentIntensity=inside?.099:.84;
     scene.backgroundIntensity=inside?1.4:1.06;
-    ambient.intensity=inside?.218:.69;
+    ambient.intensity=inside?.202:job.site==='kosice'?1.12:.69;
     sun.position.fromArray(late?[-.84,.36,-.61]:job.sun).normalize().multiplyScalar(100).add(sun.target.position);
     sun.intensity=inside?0:4.15;
     sun.castShadow=!inside;
@@ -160,6 +186,7 @@ async function build(){
     renderer.setSize(w,h,false);frame.setSize(w,h);
     post.uniforms.pixel.value.set(1/w,1/h);
     applyView(camera,pose,w,h);
+    floor(renderer,inside,w,h);
     renderer.setRenderTarget(frame);renderer.render(scene,camera);
     renderer.setRenderTarget(null);renderer.render(screen,camera);
     document.title=job.site+' · '+id;

@@ -163,10 +163,10 @@ function vestibuleCarving(P,x,carrier){
 }
 
 // Smaller retable carvings use fewer rings at the nave's viewing distance.
-function figure(P,x,y,z,h,robe,cloak){
+function figure(P,x,y,z,h,robe,cloak,pose=0){
  const {cloth,bead,limb}=carving(P,x,y,z,h,1)
- const lean=.036*sin(x*3.3+y*1.89)
- const liftArm=cos(x*4.1-y)
+ const lean=.036*sin(x*3.3+y*1.89)+pose*.032
+ const liftArm=cos(x*4.1-y)+pose*.56
  cloth(robe,[[0,.177,.081],[.112,.146,.087,0,0,0,.07],[.43,.095,.054,lean,0,0,.226],
   [.677,.133,.083],[.769,.126,.067],[.832,.042,.041]],.205,0,16)
  cloth(cloak,[[.071,.182,.116,0,0,lean*2],[.377,.136,.107,lean,0,.077,.09],
@@ -176,7 +176,7 @@ function figure(P,x,y,z,h,robe,cloak){
  for(const s of pair)bead(0x5e3927,lean+s*.026,.912,.084,.016,.005,.006)
  bead(0x473128,lean,.918,-.013,.083,.101,.082)
  for(const s of pair){
-  const lift=s*liftArm*.094,reach=.054+.044*sin(y*4+x*s)
+  const lift=s*liftArm*.094,reach=.054+.044*sin(y*4+x*s)+.062*Math.max(0,s*pose)
   limb(s<0?robe:cloak,[[s*.101,.734,0,.054],[s*.144,.559+lift,.062,.046],[s*reach,.628+lift,.116,.031]])
   bead(0xc99465,s*reach,.642+lift,.13,.028,.046,.024)
   limb(0x4c2e26,[[lean,.952,.035,.033],[lean+s*.062,.91,0,.025],[lean+s*.065,.812,.011,.021]])
@@ -743,7 +743,14 @@ function retable(P,study){
    }
    B('gilt',brass,x,lo,z+.333,r*2+.132,.063,.093)
    const paint=x?(lo>3?0x905030:0x99643f):large?0x963e2b:0x704834
-   figure(P,x,lo+.04,z+.331,hi-lo-.11,paint,x?brass:0x3c5952)
+   if(study?.pigments){
+    // The distinct garments in the niches are legible from the aisle.
+    // Palette and poses are suggestions, not identified iconography.
+    const [robe,mantle,pose]=x
+     ? (x>0?[0x5a4140,lo>3?0xb78456:0x708279,.74]:[0x5b6874,lo>3?0x955d39:0x88523c,-.8])
+     : (lo>3?[0x426056,0x9c6b42,-1]:[0x893726,0x354963,1])
+    figure(P,x,lo+.04,z+.331,hi-lo-.11,robe,mantle,pose)
+   }else figure(P,x,lo+.04,z+.331,hi-lo-.11,paint,x?brass:0x3c5952)
   }
   if(study&&!large){
    // The upper field is framed and flat. Its painted subject is deferred.

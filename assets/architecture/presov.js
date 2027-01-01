@@ -371,7 +371,7 @@ export function buildMikulas(batch,study=null){
   // round oculus and single door are visible together in PO-WM-153985168.
   const bay=elevation(b,wall(-5.27,17.63));
   if(study){
-    for(const sign of [-1,1])bay.box('render',chalk,sign*3.33,8.86,-2.15,.78,17.72,4.3);
+    for(const sign of [-1,1])bay.box('render',chalk,sign*3.33,8.86,-2.15,study.finishes?.726:.78,17.72,4.3);
     // Meet the inlaid nave pavement at z=13.45. A 120 mm overlap
     // between coplanar top faces made a black line across the sill.
     bay.box('bandStone',stone,0,.12,-2.09,6,.24,4.18);

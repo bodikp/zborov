@@ -63,7 +63,9 @@ function portrait(P,nose,size,yaw,pitch,lean,kind){
   return [nose[0]+size*(X*cos(lean)+Y*sin(lean)),nose[1]+size*(Y*cos(lean)-X*sin(lean)),
    nose[2]+size*(Z*cos(yaw)-x*sin(yaw))]
  }
- const sweep=(n,m,point)=>P.sweep('plain',P.paint(0xbd8056),n,m,(j,i)=>at(...point(j,i*tau/m)))
+ const skin=0xd49b71,hair=child?0x906240:0x513126
+ let pigment=skin
+ const sweep=(n,m,point)=>P.sweep('plain',P.paint(pigment),n,m,(j,i)=>at(...point(j,i*tau/m)))
  function oval(x,y,z,w,h,d,twist=0){
   sweep(7,12,(j,t)=>{
    const a=(j/7-.5)*3.09,A=w*cos(a)*sin(t),B=h*sin(a)
@@ -87,13 +89,21 @@ function portrait(P,nose,size,yaw,pitch,lean,kind){
  for(const s of pair){
   oval(s*.802,-.13,0,.095,.216,.147)
   oval(s*.117,-.163,.864,.073,.056,.073)
+  pigment=0xe2bc94
   oval(s*.299,.12,.731,.205,.079,.052,-s*.095)
+  pigment=0x342928
   oval(s*.306,.116,.777,.052,.053,.014)
+  pigment=skin
   oval(s*.286,.184,.733,.219,.026,.045,s*.014)
+  pigment=hair
   oval(s*.306,.3,.714,.232,.035,.05,-s*.154)
+  pigment=0x984d3e
   oval(s*.081,-.387,.76,.108,.037,.051,-s*.17)
+  pigment=skin
  }
+ pigment=0xa75b49
  oval(0,-.449,.755,.161,.041,.059)
+ pigment=hair
  if(!adult&&!child){
   // Hair sweeps diagonally across the forehead under the cowl.
   for(let i=0;i<5;i++){

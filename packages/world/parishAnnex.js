@@ -14,6 +14,21 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
   const plan=[[left,front],[right,front],[outer,corner],[outer,back],[left,back]];
   const peak=[left+.49,h+1.86,front-1.08];
   const secondary=[left+.45,h+1.54,back+.4];
+  if(pigments){
+    // Each pan terminates under a folded cover along its true intersection
+    // with the next facet. The folded sides return below the sheet.
+    const cover=(a,b)=>{
+      const dx=b[0]-a[0],dz=b[2]-a[2],w=Math.hypot(dx,dz);
+      const at=([x,y,z],[s,t])=>[x+s*dz/w,y+t,z-s*dx/w];
+      const folds=[[-.066,-.035],[-.055,.021],[0,.062],[.055,.021],[.066,-.035]];
+      for(let j=1;j<folds.length;j++){
+        const l=folds[j-1],r=folds[j];
+        P.face('hipCap',0x803723,at(a,l),at(a,r),at(b,r),at(b,l));
+      }
+    };
+    plan.forEach(([x,z],i)=>cover([x,h,z],i<3?peak:secondary));
+    cover(peak,secondary);
+  }
   for(let i=0;i<plan.length;i++){
     const [x,z]=plan[i],[X,Z]=plan[(i+1)%plan.length];
     const w=Math.hypot(X-x,Z-z),{B,Q,f}=P.turned((x+X)/2,(z+Z)/2,Math.atan2(z-Z,X-x));
@@ -50,7 +65,7 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
       const c=door-(x+X)/2-.124;
       wall(start,c-.73,-.63,h-.08);
       wall(c+.73,w/2+.04,-.63,h-.08);
-      porchDoor({B,Q},c,h-.08,axis.head);
+      porchDoor({B,Q},c,h-.08,axis.head,pigments);
       continue;
     }
     const openings=i===2?[0,1,2].map(j=>(z+Z)/2-lights[0]+lights[1]*j):[];
@@ -95,7 +110,8 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
 
 // Section through the door in LM-MARG-06 and -31. The buried ends
 // of the returns and the concealed back of the frame are estimates.
-function porchDoor({B,Q},c,top,head){
+function porchDoor({B,Q},c,top,head,pigments){
+  const pane=pigments?'glass':'plain',tint=pigments?0x57646a:0x494747;
   const plaster=0xeee8d9,oak=0x63361e,lead=0x494747;
   const t=head-.6,r=.608,b=.08;
   const point=(i,w,h,d)=>[c+w*Math.sin(i*Math.PI/24),t+h*Math.cos(i*Math.PI/24),d];
@@ -107,12 +123,13 @@ function porchDoor({B,Q},c,top,head){
     Q('wall',plaster,p,q,[q[0],top,-.12],[p[0],top,-.12]);
     Q('wall',plaster,p,back(i),back(i+1),q);
     Q('oak',oak,back(i),light(i),light(i+1),back(i+1));
-    Q('plain',lead,light(i),[c,t,-.753],[c,t,-.753],light(i+1));
+    const d=pigments?-.722:-.753;
+    Q(pane,tint,light(i),[c,t,d],[c,t,d],light(i+1));
   }
   for(const side of [-1,1]){
     const x=c+side*r/2;
     Q('wall',plaster,outer(side*12),[c+side*.73,b,-.12],[c+side*r,b,-.719],back(side*12));
-    B('plain',lead,x,(b+t)/2,-.761,r,t-b,.045);
+    B(pane,tint,x,(b+t)/2,-.761,r,t-b,.045);
     B('oak',oak,x,(b+.716)/2,-.712,r,.716-b,.081);
     for(const sign of [-1,1])
       B('oak',oak,x+sign*(r/2-.052),(b+t)/2,-.683,.104,t-b,.092);

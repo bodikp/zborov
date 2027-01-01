@@ -81,7 +81,13 @@ def material(part):
         n.inputs['Strength'].default_value = part['bump']
         connect(texture('normal'), n.inputs['Color'])
         connect(n.outputs[0], bs['Normal'])
-    connect(base, bs['Base Color'])
+    if 'inner leaves · glass' in part['name']:
+        # Thin glazed leaves. Mix the reflected nave with the view beyond.
+        bs['Base Color'].default_value = (.85, .89, .92, 1)
+        bs['Metallic'].default_value = 1
+        bs['Roughness'].default_value = .09
+    else:
+        connect(base, bs['Base Color'])
     if any(part['glow']):
         bs['Emission Color'].default_value = (*part['glow'], 1)
         if part['glowMap']:
@@ -163,7 +169,7 @@ for name in ids or job['views']:
     camera.data.shift_x = spec.get('shiftX', 0)
     scene.render.resolution_x = view['width']
     scene.render.resolution_y = view['height']
-    scene.view_settings.exposure = 1.19 if view['inside'] else .35
+    scene.view_settings.exposure = 1.19 if view['inside'] else (.83 if job['site'] == 'kosice' else .35)
     scene.render.filepath = str(out / (name + '-cycles.png'))
     if external:
         output_guides(scene, name, out)

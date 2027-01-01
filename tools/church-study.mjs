@@ -72,7 +72,7 @@ if(parish){
   const batch=construction({exteriorFinishes:(key,id)=>cathedral&&
     (key==='dressedCourse'||key==='carvedStone'||(key==='glass'&&id.endsWith('.exterior.apse')))});
   if(cathedral)buildElisabeth(elisabethSurfaces(batch));
-  else buildMikulasStudy(mikulasSurfaces(batch));
+  else buildMikulasStudy(mikulasSurfaces(batch),{finishes:true});
   batch.finish(group,null,{label:group.name});
   if(!cathedral)for(const {geometry:g} of group.children)g.translate(0,0,2.95).rotateY(-.096);
   const ground=construction();

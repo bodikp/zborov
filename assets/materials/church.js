@@ -1,6 +1,7 @@
 // Surface recipes for the three detailed studies. Positions stay in metres.
 // Reuse the town tiles, including their physical repeats and tangent direction.
 import * as T from 'three';
+import {drapery,medallionGroup} from '../architecture/church-carving.js';
 import {makeTile} from './tile.js';
 import {surfaceMaps} from './mesh.js';
 import {span} from './catalog.js';
@@ -80,16 +81,36 @@ function parishTones(mesh,key){
     m.roughness=.67;
   }
   if(key==='glass'&&mesh.name.includes('outer leaf')){
-    m.opacity=.63;
+    m.opacity=.946;
     m.transparent=true;
-    m.roughness=.29;
+    m.roughness=.34;
+    m.emissive.setScalar(.005);
+  }
+  if(key==='glass'&&mesh.name.includes('side entrance')){
+    m.roughness=.16;
+    m.metalness=.27;
+    for(let i=0;i<p.count;i++){
+      const t=Math.max(0,Math.min(1,(p.getY(i)-.77)/1.65));
+      color.setXYZ(i,.021+.065*t,.025+.084*t,.031+.12*t);
+    }
   }
   if(key==='glass'&&mesh.name.includes('inner leaves')){
-    m.opacity=.23;
+    m.opacity=.27;
     m.transparent=true;
     m.roughness=.19;
     m.metalness=.035;
-    m.emissive.setRGB(.068,.083,.103);
+    m.emissive.setScalar(.007);
+  }
+  if(key==='wall'){
+    // Mellow the lime render on the tight curvature of the vestibule.
+    m.normalScale.multiplyScalar(.48);
+    for(let i=0;i<p.count;i++){
+      uv.setXY(i,uv.getX(i)*.68,uv.getY(i)*.68);
+      if(mesh.name.includes('side entrance')){
+        const damp=Math.max(0,Math.min(.36,(.47-p.getY(i))*.68));
+        color.setXYZ(i,color.getX(i)*(1-damp),color.getY(i)*(1-damp),color.getZ(i)*(1-damp));
+      }
+    }
   }
   if(key==='oak'||key==='wood'){
     // Long grain rises on stiles and runs along the rail on crosspieces.
@@ -103,8 +124,8 @@ function parishTones(mesh,key){
       for(let i=start;i<start+4;i++){
         if(rise>width)uv.setXY(i,uv.getY(i),-uv.getX(i));
         const pew=p.getZ(i)<-3&&p.getZ(i)>-19&&p.getY(i)<1.5;
-        const f=variant*(pew?1.47+.44*Math.abs(normal.getY(i)):1.12);
-        color.setXYZ(i,color.getX(i)*f,color.getY(i)*f,color.getZ(i)*f);
+        const f=variant*(pew?1.24+.115*Math.cos(3.17*p.getZ(i))+.14*Math.abs(normal.getY(i)):1.12);
+        color.setXYZ(i,color.getX(i)*f*(pew?.81:1),color.getY(i)*f,color.getZ(i)*f*(pew?1.23:1));
       }
     }
   }
@@ -123,6 +144,27 @@ export function scagliola(n=512){
     const t=cloud*45+calcite*83+grain(x,y)*7;
     rgb.set([42+t,76+t,69+t*.86,255],i);
     ormh[i+1]=177+37*cloud-39*calcite;
+  }
+  return tile;
+}
+
+// Small interlocking tiles in half bond. Each course has a lip, dark return
+// and worn shoulder. The fired tone changes over groups of tiles.
+export function firedClay(n=512){
+  const tile=makeTile('smooth',{n,seed:249});
+  const {rgb,normal,ormh}=tile;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const i=(y*n+x)*4,u=(x+.5)/n,v=(y+.5)/n;
+    const row=Math.floor(12*v),a=u*14+.5*(row%2),j=Math.floor(a);
+    const t=a-j,b=v*12-row,k=Math.min(t,1-t);
+    const lip=b-.143*(2*t-1)**2;
+    const r=(lip+1)%1,edge=Math.min(1-r,r);
+    const irregular=grain(j%14,row)-.5,stain=field(u,v,6,4);
+    const clay=1+irregular*.29+.39*stain+(grain(x,y)-.5)*.21;
+    const relief=clay*(edge<.06?.46:r>.83?.74:k<.044?.68:r<.156?1.12:1);
+    rgb.set([166*relief,(71+27*irregular)*relief,(50+16*irregular)*relief,255],i);
+    normal.set([128+24*(2*t-1)+(k<.045?(t>.5?38:-38):0),r<.13?61:r>.87?167:135,243,255],i);
+    ormh.set([edge<.06?142:246,195+39*irregular,Math.round(177-69*r),255],i);
   }
   return tile;
 }
@@ -146,7 +188,9 @@ const gain={wall:3.35,stone:1.62,metal:2.05,wood:1.25,oak:1.65};
 const timber={wear:.16,contrast:.77,roughness:.65,bump:.42};
 const byName={
   standing:['standing'],clay:['clay'],skim:['skim'],joinery:['joinery',timber],
-  wall:['limewash',{contrast:.33,wear:.25,bump:.28}],
+  polychrome:['skim',{roughness:.55,bump:.18,contrast:.14}],
+  hipCap:['enamel',{roughness:.68,metalness:.32,contrast:.26}],
+  wall:['limewash',{contrast:.22,wear:.2,bump:.19}],
   stone:['ashlar',{contrast:.59,bump:.54}],wood:['joinery',timber],oak:['joinery',timber],
   marble:['flags',{roughness:.63}],boards:['joinery',timber],
   gilt:['enamel',{roughness:.49,metalness:.62,contrast:.35}],
@@ -158,16 +202,22 @@ export function churchFinishes(site,group){
   const library=civicLibrary();
   if(site==='kosice')cathedralStone(group);
   const green=site==='presov'?surfaceMaps(scagliola()):null;
+  const tiles=green?surfaceMaps(firedClay()):null;
   const seams=site==='zborov'?seamFinish():null;
   const carpet=site==='zborov'?surfaceMaps(runnerTile()):null;
   for(const mesh of group.children){
     const key=mesh.name.split(' · ').at(-1),m=mesh.material;
     if(site==='zborov'&&gain[key])m.color.setScalar(1/(gain[key]??1));
-    if(green&&key==='marbledWood'){
+    if(tiles&&key==='clay'){
+      Object.assign(m,tiles);
+      m.roughness=.96;m.normalScale.setScalar(.76);
+      const {uv}=mesh.geometry.attributes;
+      for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2.42,uv.getY(i)/2.42);
+    }else if(green&&key==='marbledWood'){
       Object.assign(m,green);
       m.roughness=.53;
     }else if(key==='sanctuaryFloor'){
-      library.regular.apply(mesh,'flags',{contrast:.28,wear:.15,roughness:.45,bump:.1});
+      library.regular.apply(mesh,'skim',{contrast:.17,wear:.12,roughness:.51,bump:.12});
     }else if(key==='honed'){
       library.regular.apply(mesh,'skim',{contrast:.17,wear:.08,roughness:.38,bump:.07});
     }else if(key==='sandstone'){
@@ -199,14 +249,59 @@ export function churchFinishes(site,group){
     }
   }
   library.apply(group);
+  if(site==='kosice')for(const mesh of group.children){
+    const key=mesh.name.split(' · ').at(-1),m=mesh.material;
+    if(key==='diagonalFlags'){
+      m.color.setRGB(1.21,1.16,1.08);
+      m.roughness=.91;
+    }
+    if(key==='varnishedWood'){
+      m.color.setRGB(1.5,1.34,1.24);
+      m.roughness=.57;
+    }
+    if(key==='glazedScale')m.color.setRGB(.63,.65,.66);
+    if(key==='paintedLight')m.emissiveIntensity=1.84;
+    if(key==='burnishedSheet'){
+      m.roughness=.56;
+      m.metalness=.48;
+    }
+    if(key==='bandStone'||key==='dressedCourse'){
+      m.normalScale.multiplyScalar(.53);
+      const uv=mesh.geometry.attributes.uv;
+      for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*.79,uv.getY(i)*.79);
+    }
+  }
   if(green)for(const mesh of group.children){
     const key=mesh.name.split(' · ').at(-1),m=mesh.material;
-    if(key==='patinatedSheet')m.color.multiplyScalar(1.43);
-    if(key==='clay')m.color.setRGB(.77,.94,.94);
+    const {uv}=mesh.geometry.attributes;
+    if(key==='patinatedSheet'){
+      m.color.multiplyScalar(1.26);
+      m.roughness=.87;
+      m.metalness=.29;
+      m.normalScale.setScalar(.26);
+    }
+    if(key==='glass'){
+      m.roughness=.19;
+      m.normalScale.setScalar(.036);
+      m.metalness=.19;
+    }
+    if(key==='burnishedSheet'){
+      m.metalness=.57;
+      m.roughness=.59;
+    }
+    if(key==='bandStone'||key==='carvedStone'){
+      for(let i=0;i<uv.count;i++)uv.setXY(i,.57*uv.getX(i),.57*uv.getY(i));
+      m.normalScale.multiplyScalar(.58);
+    }
+    if(key==='leadedLight'){
+      m.emissive.setRGB(.61,.73,1);
+      m.emissiveIntensity=1.18;
+      for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*.86,uv.getY(i)*.56);
+    }
   }
   return ()=>{
     library.dispose();
-    for(const tile of [carpet,seams,green])if(tile)for(const t of new Set(Object.values(tile)))t.dispose();
+    for(const tile of [carpet,seams,green,tiles])if(tile)for(const t of new Set(Object.values(tile)))t.dispose();
   };
 }
 
@@ -218,7 +313,7 @@ function aisleStone(x,z){
   const u=(x+10.93)%1.56-.78;
   if(x>=-10.93&&x<4.67&&Math.abs(u)<.2&&Math.abs(z)<.2&&
       (Math.abs(u)<1/15)===(Math.abs(z)<1/15))return 0x33363a;
-  return 0xd9cbb6;
+  return 0xb49a82;
 }
 
 // H07 and H09. Assign finishes while semantic part names and the dimensions
@@ -245,15 +340,31 @@ export function mikulasSurfaces(batch){
       }
     }
     if(picture)return batch.quad(key,colour,A,B,C,D,...rest);
-    if(part.endsWith('.north.arcade')||part.endsWith('.north.gate')){
+    if(key==='clay'){
+      colour=0xffffff;
+    }else if(key==='patinatedSheet'&&part.endsWith('.spire')){
+      // The top courses carry a darker oxide, with no sharp paint boundary.
+      const row=(A[1]+C[1])/2;
+      const bloom=.49+.15*Math.cos(A[2]*18+row*2)+.13*Math.sin(A[0]*4+row);
+      const density=Math.max(.12,Math.min(.94,bloom+.027*(row-50)));
+      colour=new T.Color(0x89988a).lerp(new T.Color(0x414943),density).toArray();
+    }else if(part.endsWith('.north.arcade')||part.endsWith('.north.gate')){
       if(key==='bandStone'){
-        key='carvedStone';colour=y<.46?0x99856e:0xbda98f;
+        key='carvedStone';
+        const dx=A[0]-8.5*c-16.32*s;
+        const soil=.36+.13*Math.sin(3.7*dx)+.23*Math.cos(13*dx+5*A[2]);
+        const mix=y<.46?.46+soil*.63:soil;
+        colour=new T.Color(0xd7c7ae).lerp(new T.Color(0x78614e),mix).toArray();
       }else if(key==='render'&&y<4.6)colour=0xd1bd9c;
-      else if(key==='metal')colour=rise>0&&rise<1.25?0x787068:0x392f2a;
+      else if(key==='metal')colour=rise>0&&rise<1.25?0x998f7b:0x392f2a;
+    }else if(part.endsWith('.north.pediment')&&key==='render'){
+      const v1=new T.Vector3().fromArray(B).sub(new T.Vector3().fromArray(A));
+      const v2=new T.Vector3().fromArray(D).sub(new T.Vector3().fromArray(A));
+      if(Math.abs(v1.cross(v2).normalize().y)>.18)colour=0x908878;
     }else if(part.endsWith('.porch')&&key==='dressedCourse'){
       key='sandstone';colour=0xcba985;
     }else if(key==='glass'&&colour===0x61727a){
-      key='leadedLight';colour=0xdce7ea;
+      key='leadedLight';colour=0x90bddd;
     }else if(part.endsWith('.pavement')){
       const u=(A[0]+C[0])/2,v=(A[2]+C[2])/2+2.95;
       const x=c*u-s*v,z=s*u+c*v;
@@ -266,7 +377,7 @@ export function mikulasSurfaces(batch){
       if(key==='boards'){
         // Gilded fillets alternate with dark painted wood on the reredos.
         if(rise>.001&&rise<.132&&y>1.22){
-          key='burnishedSheet';colour=0xffc554;
+          key='burnishedSheet';colour=0xd3a665;
         }else{
           if(y<1.98||south||part.endsWith('.pulpit')){
             key='marbledWood';colour=0xffffff;
@@ -275,17 +386,24 @@ export function mikulasSurfaces(batch){
           }
         }
       }else if(key==='bandStone'||colour===0x70432a){
-        key='burnishedSheet';colour=0xeeb457;
+        key='burnishedSheet';colour=y>5?0xd1ac71:0xd79e47;
       }else if(key==='carvedStone'){
-        colour=y>4?0xd4ae61:0xbe9260;
+        const base=0.5+0.5*Math.sin(A[2]*4.8);
+        colour=new T.Color(0xa67945).lerp(new T.Color(0xe2cca8),base).toArray();
       }
     }else if(part.endsWith('.calvary')){
-      colour=key==='boards'?0x261915:0x4d3520;
+      if(key==='boards')colour=0x39241e;
+      else{
+        const u=(A[2]+2.95)*c+A[0]*s;
+        colour=y>9.88||Math.abs(u)<.59?0xb39172:u>0?0x7a443a:0x46535d;
+        key='polychrome';
+      }
     }else if(key==='boards'&&/\.(pews|chairs|stalls)$/.test(part)){
       key='boards';colour=rise<.12&&y>1?0x925b36:0x693727;
     }else if(part.includes('.vault.')&&key==='render'){
       colour=0xc9b59f;
     }else if(part.includes('.pier.')){
+      key='carvedStone';
       colour=0xc4b5a6;
     }
     batch.quad(key,colour,A,B,C,D,...rest);
@@ -297,13 +415,30 @@ export function mikulasSurfaces(batch){
 // Coordinates measured on the 620 × 412 proof, from the top left. Physical
 // frames, figures, background, gilding and open space remain separate.
 export function elisabethSurfaces(batch){
-  let altar=false;
+  let altar=false,portal=false,doors=false,pews=false;
   const columns=[[98,148],[157,206],[474,522],[534,581]];
   const rows=[[278,328],[196,245],[111,162]];
-  return {...batch,part(id){
+  const tint=new T.Color();
+  return {...batch,drapery,medallionGroup,part(id){
+    portal=id.includes('.exterior.transept.north.portal');
+    doors=portal&&id.endsWith('.doors');
+    pews=id.includes('.interior.nave.pews');
     altar=id.endsWith('.interior.choir.high-altar');
     batch.part(id);
   },quad(key,colour,A,B,C,D,shade,along,metric,...rest){
+    // The portal blocks are already separate solids with recessed joints.
+    // Keep mineral structure in the faces without a second masonry grid.
+    if(portal&&key==='bandStone'){
+      key='carvedStone';
+      const h=(A[1]+C[1])/2;
+      const v=.94+.092*Math.cos(.98*A[0]+2.71*h);
+      colour=tint.set(colour).lerp(new T.Color(0xbbaa99),.19).multiplyScalar(v).toArray();
+    }else if(doors&&key==='joinery'){
+      key='varnishedWood';
+      colour=tint.set(colour).multiplyScalar(1.51).toArray();
+    }else if(pews&&key==='varnishedWood'){
+      colour=tint.set(colour).multiplyScalar(1.29+.16*Math.sin(4*A[0])).toArray();
+    }else if(key==='skim'&&colour===0xe7b65d)colour=0xe4c580;
     if(altar&&key==='boards'&&(colour===0x963d22||colour===0x51291b)){
       const x=(A[2]+C[2])/2+9.5;
       const [l,r]=columns[x< -3.3?0:x<0?1:x<3.3?2:3];

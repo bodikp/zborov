@@ -7,7 +7,10 @@ export function naveLights(site){
   });
   if(site==='zborov'){
     for(const z of [-5.2,-11,-17,-21]){
-      for(const sign of [-1,1])add([sign*4.22,4.81,z],[0,2.15,z+.5],3.4,z===-11?70:49);
+      for(const sign of [-1,1]){
+        const power=z===-11?61:z===-21?32:46;
+        add([sign*3.67,4.52,z],[0,2.15,z+.5],4.45,power*(1+.21*sign));
+      }
     }
     add([2.42,3.45,-13.22],[1,1,-13.5],2.8,29,true);
     add([-.68,4.44,-21.55],[-.68,3,-25],2.5,39,true);
@@ -20,6 +23,11 @@ export function naveLights(site){
     add([21.7,10.9,.05],[9,4,0],5,340);
     add([-5.95,4.7,2.7],[-4,.2,0],3.27,83,true);
     add([.84,5.8,-1.43],[3.69,2.4,-4.1],2.5,74,true);
+    // Cool diffuse spill from the choir windows and a warm reflected band
+    // below the east gallery. Keep the light locations fixed for all views.
+    lights.push({at:[13.8,5.9,10.2],target:[11.9,.67,1],size:3.8,power:142,rgb:[1,.65,.37]});
+    lights.push({at:[14.9,5.8,-8.4],target:[12.4,.67,-1],size:3.5,power:163,rgb:[.54,.68,1]});
+    add([1.4,10.5,1.39],[4.43,9.3,0],2.4,69,true);
     add([7,8.2,.3],[19,5.9,0],5,195,true);
   }else{
     for(const x of [26.2,31,39,47,53,59]){

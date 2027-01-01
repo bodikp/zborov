@@ -5,6 +5,7 @@ import {north} from './mikulas-north.js';
 import {tower} from './mikulas-tower.js';
 import {hall,piercedWall,furnishings} from './mikulas-interior.js';
 
-export function buildMikulasStudy(batch,{southDoorOpen=false}={}){
-  buildMikulas(batch,{tower,north,hall,piercedWall,furnishings:b=>furnishings(b,southDoorOpen)});
+export function buildMikulasStudy(batch,{southDoorOpen=false,finishes=false}={}){
+  buildMikulas(batch,{finishes,tower:b=>tower(b,finishes),
+    north:(b,polygon,light)=>north(b,polygon,light,finishes),hall,piercedWall,furnishings:b=>furnishings(b,southDoorOpen)});
 }

@@ -133,6 +133,7 @@ function medallion(batch){
       }
     }
   }
+  if(batch.medallionGroup)return batch.medallionGroup(f,y);
   turn(batch,x,axis,[[y-1.24,0],[y-1.16,.201,0x263548,metal],[y-.98,.274,0x36475b,metal],[y-.78,.23,gold,metal],
     [y-.73,.33,0x902618,'joinery'],[y+.05,.17,0xbf3820,'joinery'],[y+.47,.32,gold,metal],
     [y+.57,.11,bronze,'joinery'],[y+.74,.173,0xefbd89,'joinery'],[y+.91,.1,bronze,'joinery'],

@@ -142,7 +142,7 @@ function buttress(f,x,height,width,projection){
 
 // The central choir retains its high north wall. The lower choir leans
 // against it, leaving a second, much lower lean-to in the eastern angle.
-function returns(b,polygon,light){
+function returns(b,polygon,light,finishes){
   const f=elevation(b),h=17.7;
   const facet=(p,q)=>{
     const dx=q[0]-p[0],dz=q[1]-p[1];
@@ -198,17 +198,29 @@ function returns(b,polygon,light){
     v=[17.82,cornice,-9.59],t=[17.82,cornice,-6.51],peak=[14.18,14.92,-6.51],
     shoulder=[4.6,14.92,-6.51],start=[4.6,h,-6.51],finish=[22.81,h,-6.51],
     a=[4.6,29,0],c=[11.88,29.02,0],d=[18.83,25.82,-1.05];
+  // E08 and E15. The central choir joins the high tiled roof above the
+  // lower lean-to. The precise concealed valley line remains inferred.
+  const pitches=finishes?[[start,c,d]]:[[start,a,c],[start,c,d]];
   for(const [i,j,k] of [[p,shoulder,peak],[p,peak,q],[q,peak,u],[u,peak,v],[v,peak,t],
-      [start,a,c],[start,c,d],[start,d,finish]])f.quad('clay',clay,i,j,k,k);
+      ...pitches,[start,d,finish]])f.quad('clay',clay,i,j,k,k);
   // Terminate the lower volume against the central choir. D04 and D18
   // look over the organ loft into a much lower ribbed ceiling.
   f.box('render',shell,19.445,8.55,-4.31,5.21,17.1,.67);
   // Wall to the west of the lower choir and the end of the main slope.
   f.box('render',shell,4.84,14.7,-9.975,.48,6,6.95);
-  f.quad('render',shell,[4.6,h,-14],a,start,start);
+  if(finishes){
+    const end=[4.6,h,-14];
+    f.quad('clay',clay,end,a,c,c);
+    f.quad('clay',clay,end,c,start,start);
+    for(const [y,w,t] of [[17.77,.21,.18],[17.52,.25,.29],[17.32,.19,.1]])
+      f.box(y>17.7?'metal':'render',y>17.7?0x423938:0xd1b997,4.65,y,-10.24,w,t,7.62);
+    f.box('metal',0x443936,8.79,11.78,-13.53,8.42,.16,.15);
+  }else{
+    f.quad('render',shell,[4.6,h,-14],a,start,start);
+  }
 }
 
-export function north(b,polygon,light){
+export function north(b,polygon,light,finishes=false){
   b.part(prefix+'wall');
   const f=elevation(b,wall(0,-13.5,pi));
   // One light between the two projections. The low west vestibule
@@ -229,5 +241,5 @@ export function north(b,polygon,light){
   for(const [x,w] of [[-8.5,1.24],[5.56,2.13]])f.box('bandStone',stone,x,.12,-.025,w,.24,.05);
   portico(b);
   vestibule(b);
-  returns(b,polygon,light);
+  returns(b,polygon,light,finishes);
 }

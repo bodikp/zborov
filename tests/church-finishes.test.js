@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {runnerTile,scagliola,mikulasSurfaces,elisabethSurfaces} from '../assets/materials/church.js';
+import {runnerTile,scagliola,firedClay,mikulasSurfaces,elisabethSurfaces} from '../assets/materials/church.js';
 import {naveLights} from '../assets/lighting/church.js';
 import {buildMikulasStudy} from '../assets/architecture/mikulas-study.js';
 import {wall} from '../assets/architecture/stonework.js';
@@ -37,8 +37,8 @@ test('finish study keeps its 15 photo stations and 5 adjacent views distinct',()
   }
 });
 
-test('woven and marbled finishes are deterministic complete PBR tiles',()=>{
-  for(const make of [runnerTile,scagliola]){
+test('woven, marbled and fired clay finishes are deterministic complete PBR tiles',()=>{
+  for(const make of [runnerTile,scagliola,firedClay]){
     const tile=make(128);
     assert.deepEqual(tile.rgb,make(128).rgb);
     for(const name of ['rgb','normal','ormh']){
@@ -87,4 +87,38 @@ test('Košice selects twelve separate painted fields only on the high altar',()=
         frame(x+.495,y+.74,.26),frame(x-.495,y+.74,.26));
     assert.equal(fields.size,name.startsWith('aisle')?0:12);
   }
+});
+
+
+test('painted carving has finite relief on both sides of the medallion',()=>{
+  const materials=new Set(),bounds=[Infinity,-Infinity];
+  const b=elisabethSurfaces({part(){},quad(){}});
+  const f={ring(){},box(){},quad(k,col,...corners){
+    materials.add(k);
+    assert.ok(Number.isInteger(col));
+    assert.equal(corners.length,4);
+    for(const p of corners){
+      assert.ok(p.every(Number.isFinite));
+      bounds[0]=Math.min(bounds[0],p[2]);
+      bounds[1]=Math.max(bounds[1],p[2]);
+    }
+  }};
+  b.medallionGroup(f,6);
+  assert.deepEqual(materials,new Set(['polychrome','burnishedSheet']));
+  assert.ok(bounds[0]<-.3&&bounds[1]>.3);
+});
+
+test('the Prešov finish study covers the north return with pitched tiles',()=>{
+  const corner=wall(0,-2.95,-.096)(4.6,17.7,-14);
+  const sample=finishes=>{
+    let part,count=0;
+    buildMikulasStudy(mikulasSurfaces({part(id){part=id},quad(key,c,a,b,d,e){
+      if(!part.includes('.north.')||key!=='clay')return;
+      assert.ok([a,b,d,e].flat().every(Number.isFinite));
+      if([a,b,d,e].some(v=>v.every((x,i)=>Math.abs(x-corner[i])<1e-6)))count++;
+    }}),{finishes});
+    return count;
+  };
+  assert.equal(sample(false),0);
+  assert.equal(sample(true),2);
 });
