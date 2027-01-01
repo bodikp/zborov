@@ -12,7 +12,7 @@ A contributor should be able to find a source, see which decision it supports, i
 | Collection | `evidence/{collections,maps,surveys}/<collection>/` | `sources.json` and `README.md` with scope, findings, conflicts and gaps. Keep only authorized, redistributable files in `files/`. |
 | Thematic research | `research/<theme>/` | Cross-place findings and source IDs. Preserve existing [collection formats](discovery.md#existing-inventories). |
 | Reusable asset | `assets/<dotted/id/as/path>/` | One record for each selectable material, component, building, object, plant, person, animal, activity or infrastructure model. |
-| Landmark | `places/sk/localities/<key>/landmarks/<subject>/<state-if-distinct>/` | Same asset records, scoped to a site. A shared crossing can live under `places/sk/areas/<key>/landmarks/` and link from both banks. |
+| Landmark | `places/sk/localities/<key>/landmarks/<subject>/<state-if-distinct>/` | Site-specific asset records and a [landmark target](landmark.md#give-every-requirement-a-visible-test). A shared crossing can live under `places/sk/areas/<key>/landmarks/` and link from both banks. |
 | Lab study | `scenes/studies/<id>/<state>/` | A repeatable test composition in `scene.json`. Attribute findings to the asset or visit. |
 | Location scene | `scenes/locations/<place>/<id>/<state>/` | A place-specific group of placements and views in `scene.json`. Worlds reference these records by ID and version. |
 | Visitor world | `worlds/sk/<place>/<era>/` | One target and dated composition per place and era. Link working visits and limits from `worlds/README.md`. |
@@ -60,6 +60,8 @@ Use [the three quality axes](SKILL.md#quality-goals). The subject ID, physical p
 The catalogue takes the two display names from the first heading after the YAML. Use `# English name · Slovak name` even if both names are identical. Describe the actual model and keep the era in the YAML.
 
 Identify the asset, period, geographic applicability, supported parameters, viewing conditions and quality goals. Describe the intended result, inclusions, context, exclusions, evidence limits and tests. Link decisions to the selected sources. For a landmark be precise about accessible interiors, adjoining structures, fixed objects and surroundings. For example, specify whether a chapel, its boundary wall and the interior are individually in scope.
+
+For a landmark, link the agreed [`target.md`](landmark.md#give-every-requirement-a-visible-test) from the brief. Keep the asset’s overall goals in the brief and the milestone, camera and feature requirements in the target. Reference existing source and camera IDs. Keep achieved levels in [the review](review.md#asset-review-record).
 
 ### World target
 

@@ -94,7 +94,7 @@ A level 2 game goal can be met while photographic realism remains out of reach. 
 
 ### Landmark judge v2
 
-Read the supplied parity brief first. Keep the requested era, viewing distance and scope. Identify any contradiction that prevents a decision. Do not edit the model.
+Read the brief and [landmark target](landmark.md#give-every-requirement-a-visible-test) first. Keep the requested era, viewing distance and scope. Identify any contradiction that prevents a decision. Do not edit the model.
 
 - **Focused.** Inspect the question at the scale supplied, from a material sample or joint to a façade or room. Use the relevant subset of views. Say exactly what you tested and which larger conclusions remain open. Give no whole-asset scores.
 - **Final.** Inspect the entire brief at the frozen revision. Check every required photograph, including partial, support and reserved evidence within its limits. For a brief requiring the full inventory, account for every candidate. Open each required camera and output pair. An estimated view can inform a finding. Keep it out of fitted-camera scores. Identify missing, inaccessible or obscured evidence and what it prevents you judging.
@@ -104,9 +104,9 @@ For a landmark with a camera and feature register, use **one independent review 
 - **During development**, select the cameras that show the change and likely regressions. Score those cameras and their assigned features as needed. Record the revision and scope. Leave unreviewed views open.
 - **For final acceptance**, freeze the shared model and camera poses. Render and independently review every camera required by the agreed target, including reserved checks at their scheduled release. Require fresh scores at this revision. Development scores cannot fill gaps. Record missing, estimated or unreviewable required matches as open and block acceptance until resolved.
 
-Return one overall camera assessment and one explicit ARC score per assigned feature in that view. A camera with ten assigned features gets ten feature scores in the same report. Identify the instances covered by each shared verdict and record exceptions individually with evidence, severity and score or reason left open. An unseen instance stays open. A missing required element fails. A group cannot pass while a required instance fails or remains open. Defer R during accuracy-only work. Reconcile repeated features across cameras before independent whole-model approval.
+Return one overall camera assessment and one explicit ARC score per assigned feature in that view. A camera with ten assigned features gets ten feature scores in the same report. Identify the instances covered by each shared verdict and record exceptions individually with evidence, severity and score or reason left open. An unseen instance stays open. A missing required element fails. A group cannot pass while a required instance fails or remains open. Defer R during accuracy-only work. Reconcile repeated features across cameras before independent whole-model approval. Keep camera and instance coverage findings in the review body or a linked table. The [asset review header](#asset-review-record) records overall coverage. Leave deferred realism scores `null`.
 
-Assess **realism** first on unmarked output at intended size, then inspect decisive native details. Where does it first look synthetic, or what makes it credible? Distinguish shape and workmanship, surface scale and condition, illumination and rendering. Look for contact, thickness, repetition, shadows, reflections and transmission where relevant. Test another light, distance or side when it can separate causes.
+When **realism** is in scope, assess it first on unmarked output at intended size, then inspect decisive native details. Where does it first look synthetic, or what makes it credible? Distinguish shape and workmanship, surface scale and condition, illumination and rendering. Look for contact, thickness, repetition, shadows, reflections and transmission where relevant. Test another light, distance or side when it can separate causes.
 
 Assess **resemblance** against the actual sources. Check date, crop, state and masks. Look at silhouettes and negative spaces, counts and exceptions, relative levels, depth and joins. Compare a feature away from camera controls. Distinguish a framing error from a wrong structure and a hidden feature from a missing one. Use another angle when possible. Check the two sides of a shared threshold. Keep fit and withheld errors separate.
 
@@ -118,7 +118,7 @@ Lead with the discrepancies that most affect the brief. Locate each one in a vie
 
 For example, “In WM-192132 the lower window next to Matthias tower has two lights. The model shows three. The adjacent bay really does have three. Compare both in WM-25282218 before changing the shared window.”
 
-A focused critique can be a few sentences. For a final review use the [existing verdict meanings](#visual-verdicts) for realism and resemblance per view and renderer. Keep reasons, evidence IDs and explicit gaps traceable. Group supporting observations when the same finding applies. Explain the [overall and camera levels](#asset-review-record) separately. No averaging, automatic conversion or promotion of a local result.
+A focused critique can be a few sentences. For a final review use the [existing verdict meanings](#visual-verdicts) for resemblance and, when in scope, realism per view and renderer. Keep reasons, evidence IDs and explicit gaps traceable. Group supporting observations when the same finding applies. Explain the [overall and camera levels](#asset-review-record) separately. No averaging, automatic conversion or promotion of a local result.
 
 ### Template Judge v1
 

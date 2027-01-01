@@ -1,6 +1,6 @@
 # Assets and landmarks
 
-[World building](SKILL.md) · [Asset identity and controls](layout.md#asset-identity) · [Vehicles](#vehicles) · [Landmarks](#landmarks) · [Rendering](rendering.md) · [Judging the result](review.md)
+[World building](SKILL.md) · [Asset identity and controls](layout.md#asset-identity) · [Vehicles](#vehicles) · [Landmarks](landmark.md) · [Rendering](rendering.md) · [Judging the result](review.md)
 
 An asset should work in the hands of a second builder. A garage should fit a plot at the resolved dimensions, a finish should hold across a return, and a person carrying a load should keep their grip throughout the action. Define success at the scale in the [brief](layout.md#asset-brief).
 
@@ -62,11 +62,11 @@ Use [Template Judge v1](review.md#template-judge-v1). Record where selection is 
 
 ## Landmarks
 
-Make this particular place recognisable from a distance and convincing up to the nearest promised detail. Start from its history and defining relationships. Look for departures from repetition, traces of alteration and elements that no longer survive. Shared craft can support very different buildings.
+Use the [landmark goals and proposed techniques](landmark.md) to define what the model must demonstrate. Start from its history and defining relationships. Look for departures from repetition, traces of alteration and elements that no longer survive. Shared craft can support very different buildings.
 
 ### Scope and decisions
 
-Read the brief, inventory, assignments, camera records and prior decisions for each affected state. Specify exterior, interior, access, fixed fittings, surroundings, light and stop conditions. Separate included features, context, exclusions and concealed areas. Dates refer to the physical state. A restoration, lost wing or changed plan may need a sibling reconstruction. Preserve compatible states and keep earlier decisions tied to their revisions.
+Read the [landmark target](landmark.md#give-every-requirement-a-visible-test), brief, inventory, assignments, camera records and prior decisions for each affected state. Specify exterior, interior, access, fixed fittings, surroundings, light and stop conditions. Separate included features, context, exclusions and concealed areas. Dates refer to the physical state. A restoration, lost wing or changed plan may need a sibling reconstruction. Preserve compatible states and keep earlier decisions tied to their revisions.
 
 For example, at St Margaret the tower crosses, wall crucifix and St Anne's exterior matter. The roadside crucifix and fence are context. A photographer's flash and temporary decorations fall outside the daylight goal. A view that establishes the tower may still disprove the chapel overlap. State exactly which object and surface each view can test.
 
@@ -93,7 +93,7 @@ Iterate on the most consequential visible differences. Verify gains from a secon
 
 ### Existing landmark tables
 
-Some landmark records use a curated inventory and period tables read by `tools/landmark-evidence.mjs`. Preserve site keys, headings, columns and links. New assets need only the common deliverables.
+Some landmark records use a curated inventory and period tables read by `tools/landmark-evidence.mjs`. Preserve site keys, headings, columns and links. New landmarks can use the common asset records and the landmark target without adopting these tables.
 
 - Give every curated ID an observation and a disposition for every affected state. This obligation applies to the curated set, not the entire source archive. Group IDs only when limits agree. Distinguish absent camera records from unplaced entries.
 - Preserve **Compare**, **Partial**, **Support**, **Context**, **Exclude** and **Pending**. For Partial explicitly say “Ignore …” or “Exclude …” in Limits and mask the excluded regions. Cite only Compare, Partial or Support in Decisions. Distinguish visible, inferred and artistic choices. Include confidence and contradictory evidence.

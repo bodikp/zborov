@@ -1,6 +1,6 @@
 # Discovery
 
-[World building](SKILL.md) · [Record layout](layout.md) · [Assigned evidence](#selection-for-an-asset-or-world) · [Camera calibration](#camera-calibration)
+[World building](SKILL.md) · [Record layout](layout.md) · [Landmark discovery](landmark.md#know-what-the-evidence-can-establish) · [Assigned evidence](#selection-for-an-asset-or-world) · [Camera calibration](#camera-calibration)
 
 Establish what existed, where, when and how we could check a reconstruction. Start with the question that could change a decision. Reuse reliable work, inspect original evidence where possible and make the boundary between observation and inference clear.
 

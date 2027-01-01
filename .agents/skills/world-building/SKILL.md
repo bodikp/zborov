@@ -18,8 +18,9 @@ Start at any goal. A research note, an improved material, a camera fit or a crit
 | Goal | Complete when |
 | --- | --- |
 | [Discover a place or era](discovery.md) | The locality findings and indexed sources establish what can be reconstructed, what remains uncertain and a feasible scope for a requested visit. |
-| [Define a target](layout.md#goals) | The asset brief or place × era target makes scope, exclusions, quality and validation evidence specific enough for someone else to judge. |
-| [Build an asset](assets.md), [vehicle](assets.md#vehicles) or [landmark](assets.md#landmarks) | The intended state and controls work in the Lab, decisions trace to selected evidence and the promised use can be inspected. |
+| [Define a target](layout.md#goals) | The asset brief, landmark target or place × era target makes scope, exclusions, quality and validation evidence specific enough for someone else to judge. |
+| [Build an asset](assets.md) or [vehicle](assets.md#vehicles) | The intended state and controls work in the Lab, decisions trace to selected evidence and the promised use can be inspected. |
+| [Reconstruct a landmark](landmark.md) | One shared model meets the agreed goals for its physical state, required views and feature instances. Independent review confirms the result at the intended distances. |
 | [Improve material realism](photorealism.md) | The finish holds up on the intended asset as the light, distance and viewing angle change. |
 | [Match a photo](discovery.md#camera-calibration) | The exact source and model state can be compared again, discrepancies are measured and the applicable Lab view works. |
 | [Assemble a scene or visit](assembly.md) | The composition demonstrates the intended relationships. A world supports the experience in its target and has current, evidence-linked asset needs. |
