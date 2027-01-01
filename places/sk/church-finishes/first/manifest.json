@@ -1,0 +1,394 @@
+{
+  "kosice": {
+    "mesh": "29ee7161e0456ffb9f58024f8c56bff64f2baf0eb98a005a23184a99dc3ecc5f",
+    "scene": "f7143296447473de199a21e4576a617b7bd2f4b48f7b32193b4349b10301de2b",
+    "viewer": "e3773b9700e2c3093c0db9c4fa7371f948b59182b5475e62a31dcf2a008c3f93",
+    "sources": {
+      "KE-WM-192132": {
+        "author": "Maros M r a z (:sk:user:Maros)",
+        "date": "2004-08",
+        "url": "https://commons.wikimedia.org/wiki/File:Kosice_-_St._Elisabeth_Cathedral_1.JPG",
+        "licence": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "included": true,
+        "sha256": "9d54dec024769562dfbac74ca77b8902a8ca54405f4855b9fffe9937623baeae"
+      },
+      "KE-WM-11083245": {
+        "author": "Of",
+        "date": "2010-07-31",
+        "url": "https://commons.wikimedia.org/wiki/File:SevernyPortal.jpg",
+        "licence": "Public domain",
+        "terms": null,
+        "included": true,
+        "sha256": "48f80d32a79efdf4975f0641f886c1f9067d4649174abae7e25b9bf8ba7f254a"
+      },
+      "KE-WM-43591043": {
+        "author": "Ladislav Luppa",
+        "date": "2015-09-23",
+        "url": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_(3).jpg",
+        "licence": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "included": true,
+        "sha256": "e71f37f180f924888a2204335962d05efc47be8c773d9ab79d53bb380d5049ac"
+      },
+      "KE-FM-335231": {
+        "author": "!!! Juraj Zermegh !!!",
+        "date": "2021-09-01",
+        "url": "https://www.freemap.sk/#map=17/48.720333/21.258177&layers=X~I&show=gallery-viewer/335231",
+        "licence": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "included": true,
+        "sha256": "db040aa6dd277e2f78e664fa64d046b867c8075c315a8152fd7824e448824991"
+      },
+      "KE-WM-43587403": {
+        "author": "Ladislav Luppa",
+        "date": "2015-09-23",
+        "url": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_(1).jpg",
+        "licence": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "included": true,
+        "sha256": "cd5e5630f4938ba585a880bfb2aeee2f22e34ec92479ba61324bc78265633a9a"
+      }
+    },
+    "frames": {
+      "KE-WM-192132": {
+        "photo": "KE-WM-192132",
+        "inside": false,
+        "pixels": [
+          772,
+          579
+        ],
+        "webgl": "702e59f43e8a94e56bb46e3712d43900bc21b30b01e218afd0b71e670a8b4e35",
+        "cycles": "216b6a7743db7585c29947e9d7ed348e57ec6e2840b077ae6076b67d867b4672"
+      },
+      "KE-WM-11083245": {
+        "photo": "KE-WM-11083245",
+        "inside": false,
+        "pixels": [
+          579,
+          772
+        ],
+        "webgl": "527566bad55382a501718afc7d37074b5aef005743d356f86451a16a7558adbe",
+        "cycles": "4bb09da493c0edde8ad6d25e56c993fbe431757e1e9a5e49f1148583d7f54600"
+      },
+      "north-east": {
+        "photo": null,
+        "inside": false,
+        "pixels": [
+          772,
+          643
+        ],
+        "webgl": "8d1504b87f29a888599a22eff96a7c407fe08f23e12af858aa045902e36db104",
+        "cycles": "3826500e217030034cc5e3c1d76f147fdc007461d20b0cedbe0b6bae9fb4c68f"
+      },
+      "KE-WM-43591043": {
+        "photo": "KE-WM-43591043",
+        "inside": true,
+        "pixels": [
+          515,
+          772
+        ],
+        "webgl": "5f3aa4c2c2bd3a40e1b68f43dae5b21125083c2f7eb8ae6455aa6e5e0faf1467",
+        "cycles": "0369a94d205e78b5be2d57df4e49af39bf21e35305cebd3c590f454eb46fe649"
+      },
+      "KE-FM-335231": {
+        "photo": "KE-FM-335231",
+        "inside": true,
+        "pixels": [
+          515,
+          772
+        ],
+        "webgl": "7372f93af0b1178065b8731f2b34f8a1057ae5974e91ab105794dc7b3600dc44",
+        "cycles": "3a69508e2c5b961d215255238c66d6544d0c6b5b6f16911a7b5f29b7c5b8f985"
+      },
+      "KE-WM-43587403": {
+        "photo": "KE-WM-43587403",
+        "inside": true,
+        "pixels": [
+          772,
+          515
+        ],
+        "webgl": "cf82f64afc852d335da653d422e1e8e3a32a8c43af1ebe3466f45859858a9a1e",
+        "cycles": "42382befe73f3e27741207b7f33a4bbcd6e8cf8d821321d54990f9969b262605"
+      },
+      "KE-WM-11083245-late": {
+        "photo": "KE-WM-11083245",
+        "inside": false,
+        "pixels": [
+          579,
+          772
+        ],
+        "webgl": "d51d3265ab779727dc9a8bc2e4c691b3445b0ea3aa191aca1133a377e1fa3a52",
+        "cycles": "8eae0bdb5341cbc79fecec41bd08bf6e1ed93a13e5ced900d49e7a2221e7722c"
+      }
+    }
+  },
+  "presov": {
+    "mesh": "ffc2233b59168c7cfcf36d6199089cd61a20a6610538a038db6702ba04c87ae7",
+    "scene": "d854e1e89c0b322c35a6f2bad905ab71f16eb6d88195694a7c75411a6211f30c",
+    "viewer": "e3773b9700e2c3093c0db9c4fa7371f948b59182b5475e62a31dcf2a008c3f93",
+    "sources": {
+      "E01": {
+        "author": "Jozef Kotulič",
+        "date": "2026-03-14",
+        "url": "https://commons.wikimedia.org/?curid=186115445",
+        "licence": "CC BY 4.0",
+        "terms": "https://creativecommons.org/licenses/by/4.0/",
+        "included": true,
+        "sha256": "bbe9737ba3aa650be746494c9aea942eb36e43bdb9cc56da547041f1c521de42"
+      },
+      "E11": {
+        "author": "*Martin*",
+        "date": "2023-11-16",
+        "url": "https://www.freemap.sk/#map=18/48.997787/21.239725&layers=X~I&show=gallery-viewer/547040",
+        "licence": "CC-BY-SA-4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "included": true,
+        "sha256": "760e118fdd43a82f029dcf31e1b3438460e8bb7b06404206006143dd9ae62dac"
+      },
+      "E15": {
+        "author": "Filip009",
+        "date": "2023-11-16",
+        "url": "https://www.freemap.sk/#map=18/48.998287/21.240225&layers=X~I&show=gallery-viewer/565836",
+        "licence": "CC-BY-SA-4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "included": true,
+        "sha256": "de793409066ed59ce1f5db249bc0f42bfef739debbba00e6ef5953ac3a40b5b7"
+      },
+      "H07": {
+        "author": "Palickap",
+        "date": "12 August 2017",
+        "url": "https://commons.wikimedia.org/?curid=62118556",
+        "licence": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "included": true,
+        "sha256": "08bc705b162669a53666586f328e3220161b40e7ed0617b93ebcd7c923c565e3"
+      },
+      "H09": {
+        "author": "Blazej Polacko",
+        "date": "2024-04-18",
+        "url": "https://www.freemap.sk/#map=18/48.997944/21.239746&layers=X~I&show=gallery-viewer/579248",
+        "licence": "CC-BY-SA-4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "included": true,
+        "sha256": "86ee4f907e943bbdc8e812260872bea106241ec7aa46eb0a158415ec7d62987d"
+      }
+    },
+    "frames": {
+      "E01": {
+        "photo": "E01",
+        "inside": false,
+        "pixels": [
+          562,
+          752
+        ],
+        "webgl": "dd67496ea48083cf85b155c2b431a86be22d669c3eb4a68faecf465608757b0b",
+        "cycles": "7b33af9c1e5b55bda808a02eefaeec7cd9fdc217accfd2b9d2d462c172cf8e69"
+      },
+      "E11": {
+        "photo": "E11",
+        "inside": false,
+        "pixels": [
+          752,
+          565
+        ],
+        "webgl": "0eb743074f19a90ec6d4a8e74715c8404957693b61ff0007b5c44b93fb6e6c3a",
+        "cycles": "4fa20b5516db9d5a36320f3bdcafa84b75c67acd3f7abd9988b5205e7c91d56b"
+      },
+      "E15": {
+        "photo": "E15",
+        "inside": false,
+        "pixels": [
+          564,
+          752
+        ],
+        "webgl": "d4bf71300a89bb8fa66654d935a09505e78342c03c3498cb6098d409288236f1",
+        "cycles": "bb71c181a7725234c2a681a586ee83914e2621e8881ca1575696f0dc9138916e"
+      },
+      "north-landing": {
+        "photo": null,
+        "inside": false,
+        "pixels": [
+          752,
+          627
+        ],
+        "webgl": "f781d1e9a10a8d6318933261e415558e0dc606c2ecc7b561ddfca8e9ab9e3bba",
+        "cycles": "de04ecf71741fdc18084c6843656c1d3e6b6ddec0568b28199a15bc9a9e4eb07"
+      },
+      "H07": {
+        "photo": "H07",
+        "inside": true,
+        "pixels": [
+          534,
+          752
+        ],
+        "webgl": "e59cfd302d2cf64df2ef0cf420ada942c6b008d66bc0f42e4c6837e4753be863",
+        "cycles": "7593d41a1eb74a8659cdfe0d308c41cf760515b6446e0699158e7bad09aa29f9"
+      },
+      "H09": {
+        "photo": "H09",
+        "inside": true,
+        "pixels": [
+          564,
+          752
+        ],
+        "webgl": "233260462787f35eab50e4118ebfb1b4b80fc388f7e57a1fc4ede1f447c33f38",
+        "cycles": "6408ceb633c408da1b27f8ca79fce3f6da9a6530e30bc125bef0918d42c2a3c7"
+      },
+      "choir-steps": {
+        "photo": null,
+        "inside": true,
+        "pixels": [
+          752,
+          627
+        ],
+        "webgl": "e57c37a90ed12197ab6e2a79f26571bab0a4864bb1a3c5e806c5f93c29a31068",
+        "cycles": "bcd8acdc098c9fe929cdb4d310635ffac862c2f14015c9d1a792b2b4960388f3"
+      },
+      "E11-late": {
+        "photo": "E11",
+        "inside": false,
+        "pixels": [
+          752,
+          565
+        ],
+        "webgl": "ad83e0f78ddd0874289400bf6abd0553da9f2e7936f7d137f8b0366fc0d62de4",
+        "cycles": "4eb00138be660d55a1c9be2d6dc1ff56a84b80b320de181dbfbd8ae5b8b3f8b9"
+      }
+    }
+  },
+  "zborov": {
+    "mesh": "e158095f89e4a419a4b1010db7a8156f22187949e9f4829aad4aa3f86e88f803",
+    "scene": "cd30780bc0768cf0edfee3f7fbcba112800f335f080298f44f1732aa9dc7cc8f",
+    "viewer": "e3773b9700e2c3093c0db9c4fa7371f948b59182b5475e62a31dcf2a008c3f93",
+    "sources": {
+      "M02": {
+        "author": "Obec Zborov",
+        "date": null,
+        "url": "https://www.zborov.sk/evt_image.php?img=8965&v=1779428873",
+        "licence": "Link only. No redistribution licence identified.",
+        "terms": null,
+        "included": false,
+        "sha256": "f69eaaf977d6880ae81239f719bbb4dae94545842bbce037846c4f4aa45cc35f"
+      },
+      "LM-MARG-06": {
+        "author": "Ing. Mgr. Jozef Kotulič",
+        "date": "2011-08-05",
+        "url": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia53.JPG",
+        "licence": "CC BY 3.0",
+        "terms": "https://creativecommons.org/licenses/by/3.0/",
+        "included": true,
+        "sha256": "041ccd397b267e38ba84a040747b86a0ccd71fa1de9ef0de622058b9ba3086bb"
+      },
+      "LM-MARG-08": {
+        "author": "Ing. Mgr. Jozef Kotulič",
+        "date": "2011-08-05",
+        "url": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia55.JPG",
+        "licence": "CC BY 3.0",
+        "terms": "https://creativecommons.org/licenses/by/3.0/",
+        "included": true,
+        "sha256": "687aa49de6a38bd4cc9c3c9fb081559cc76cbc019233516e09b6a7b47b7a6d0d"
+      },
+      "LM-153": {
+        "author": "Ing. Mgr. Jozef Kotulič",
+        "date": "2011-08-05",
+        "url": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia49.JPG",
+        "licence": "CC BY 3.0",
+        "terms": "https://creativecommons.org/licenses/by/3.0/",
+        "included": true,
+        "sha256": "f293594a36b345f525dcdd49694ef9ee309b42d87d435931fdb7e2e711ffe9b4"
+      },
+      "LM-155": {
+        "author": "Ing. Mgr. Jozef Kotulič",
+        "date": "2011-08-05",
+        "url": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia47.JPG",
+        "licence": "CC BY 3.0",
+        "terms": "https://creativecommons.org/licenses/by/3.0/",
+        "included": true,
+        "sha256": "54216c4c7894e95b5a1947e6533e00f2372b8423a84d8ff012327352c636baba"
+      }
+    },
+    "frames": {
+      "M02": {
+        "photo": "M02",
+        "inside": false,
+        "pixels": [
+          564,
+          752
+        ],
+        "webgl": "cd13726642d8cfb5a760c4f9a1a7dede74d26e4d559de6f5b972b0d4101d728d",
+        "cycles": "d69783e0c2299af9723ec831b1641dcd943593c98355daefa780856a8d853a93"
+      },
+      "LM-MARG-06": {
+        "photo": "LM-MARG-06",
+        "inside": false,
+        "pixels": [
+          551,
+          752
+        ],
+        "webgl": "65962f3915f58c3d9d42840d9453d353fda6b704b27d99bdd528577565fd9f59",
+        "cycles": "ba1c2e8de41f9c597809c284984973a89bbd09fb257691c6b309d863408f52ef"
+      },
+      "LM-MARG-08": {
+        "photo": "LM-MARG-08",
+        "inside": false,
+        "pixels": [
+          564,
+          752
+        ],
+        "webgl": "7041efde7e7cfbc9a3cbf7667efd9d26e0bfa6fe96d10d90571f5fe40ab700f2",
+        "cycles": "71426bc73adec94bb26fb1103d309bd9a393b54c8c7e6ee948ff3dde687c77f1"
+      },
+      "side-door": {
+        "photo": null,
+        "inside": false,
+        "pixels": [
+          752,
+          564
+        ],
+        "webgl": "717f66562319b3700caba5b41777312157edbc5b135ca72232f2821927287464",
+        "cycles": "6c6718e0dcf279d1dc950d10fd16c7790e2cf46178de15e3448fb99f739c50b4"
+      },
+      "LM-153": {
+        "photo": "LM-153",
+        "inside": true,
+        "pixels": [
+          564,
+          752
+        ],
+        "webgl": "fbf70e8b61b53112be7b4006aee7d235824e22749af2a8de0fd15d3d6e74addc",
+        "cycles": "0e720da47515d4940f4008c1b8940619f1acac79e316a48c7fb47cb5d45c32e8"
+      },
+      "aisle": {
+        "photo": null,
+        "inside": true,
+        "pixels": [
+          752,
+          564
+        ],
+        "webgl": "16b30bdbb4c676a89ad070a2fa98b1d075ca4d0dacf347d85629c7ba4246b534",
+        "cycles": "be08a9d79938b9035c9fb942878bcfe79b592675aecd7bad781edaaffa9614bc"
+      },
+      "LM-155": {
+        "photo": "LM-155",
+        "inside": true,
+        "pixels": [
+          752,
+          714
+        ],
+        "webgl": "4f277a5d50376075c993b62ff14213516f71642873d4f4e5f385d212912234aa",
+        "cycles": "fe8365b64b89f543049a9075ebede77995ed1f84763703d259a073ed10fa2ec6"
+      },
+      "LM-MARG-06-late": {
+        "photo": "LM-MARG-06",
+        "inside": false,
+        "pixels": [
+          551,
+          752
+        ],
+        "webgl": "e485f90077d75750dc785883e551566ac033c8efad58d6c3c5b586743ada4429",
+        "cycles": "72f4dbe582b6981957a5413063e4e53b95bb22c063fd6b9201e40ec6149bc0a4"
+      }
+    }
+  }
+}

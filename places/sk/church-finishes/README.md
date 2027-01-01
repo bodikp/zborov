@@ -4,6 +4,8 @@
 
 The [geometry review](../landmark-walkthrough.md) and its outstanding issues stay on record. The full 151-camera accuracy review with 889 feature assignments is a separate task. Its neutral controls, photo registrations, evidence and scores stay in place. The finish study cannot confer an accuracy or coverage score.
 
+[First complete review, per-view verdicts and six comparison sheets](first/README.md)
+
 ## Required evidence
 
 Use the exact poses and roles in the linked station files. Each carries a digest of the parent neutral model and station file. Each church has five photo views. The other views inspect a nearby angle or repeat a camera with a lower sun.
@@ -52,3 +54,9 @@ node --test tests/church-finishes.test.js
 The local export includes the mesh, per-vertex linear pigments, surface maps, lights and camera records. Both renderers consume the same mesh and UVs. The church views use the existing metric material library and sky, plus new woven, folded-metal and painted marble finishes. The Zborov finish variant replaces overlapping seam strips with continuous folds and adds entrance paving. The parish and its cameras undergo the same rigid change of coordinates. The original unpainted export remains available through tools/parish-walk.mjs.
 
 Window lights approximate daylight entering the building. WebGL uses a shadow map, environment light, local sources and screen-space occlusion. Cycles uses broad area lights and diffuse bounces. Compare their results separately. These images do not measure historical light levels or establish exact pigments.
+
+To produce comparison sheets after rendering, put the authorised originals in a separate directory as ID.jpg. The script checks their SHA-256 values against the existing evidence ledgers, omits the unlicensed M02 photo and reports the individual render hashes. Use a new output directory to preserve the evidence for earlier verdicts.
+
+```sh
+python3 tools/church-compare.py exports/finish exports/church-photos exports/comparisons
+```
