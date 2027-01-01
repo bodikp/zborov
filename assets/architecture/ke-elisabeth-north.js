@@ -106,13 +106,15 @@ function northEntrance(batch,f,figure){
     f.box('boards',0x48261a,u,1.361,1.826,.41,2.104,.063);
     for(const y of [.781,1.811])f.box('joinery',0x36221b,u,y,1.88,.337,.929,.054);
   }
-  for(const s of [-1,1])f.box('joinery',oak,1.971+s*.565,1.272,.536,.145,2.366,.461);
-  f.box('joinery',oak,1.971,.737,.491,1.126,1.32,.211);
-  f.box('joinery',iron,1.971,2.509,.518,1.461,.138,.555);
-  f.box('glass',0x862827,1.971,1.841,.571,.901,.786,.047);
+  // The grille stands on the nave pavement past the raised inner sill.
+  f.box('joinery',oak,1.971,.086,.621,1.296,.075,.271);
+  for(const s of [-1,1])f.box('joinery',oak,1.971+s*.565,1.252,.666,.145,2.406,.461);
+  f.box('joinery',oak,1.971,.737,.621,1.126,1.32,.211);
+  f.box('joinery',iron,1.971,2.509,.648,1.461,.138,.555);
+  f.box('glass',0x862827,1.971,1.841,.701,.901,.786,.047);
   for(let i=-3;i<=3;i++){
-    f.box('metal',iron,1.971+i*.14,1.843,.637,.037,.843,.036);
-    f.ring('metal',iron,1.971+i*.139,1.967,.656,.11,.02,9);
+    f.box('metal',iron,1.971+i*.14,1.843,.767,.037,.843,.036);
+    f.ring('metal',iron,1.971+i*.139,1.967,.786,.11,.02,9);
   }
   identify(batch,portal+'.seats');
   for(let i=0;i<4;i++){

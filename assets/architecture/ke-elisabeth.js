@@ -283,8 +283,10 @@ function portal(batch,f,kind){
   }
   if(kind==='north'){
     for(const s of [-1,1]){
-      f.box(stone,base,1.027*s,.062,.282,1.63,.124,.756);
-      f.box(stone,pale,1.027*s,.139,.314,1.63,.03,.623);
+      // Continue the outer sill through the reveal to the inner step
+      // at z = -24.66. The two door faces stay in their closed positions.
+      f.box(stone,base,1.027*s,.062,-.04,1.63,.124,1.4);
+      f.box(stone,pale,1.027*s,.139,-.05725,1.63,.03,1.3655);
     }
   }else for(let i=0;i<3;i++)f.box(stone,base,0,.045+i*.038,.59,6.8-i*.45,.088,2.2-i*.48);
 }
@@ -294,8 +296,8 @@ function finial(batch,x,z,y,size=1){
   turn(batch,x,z,[[y,.32*h],[y+.36*h,.37*h,pale],[y+.5*h,.27*h,trim],
     [y+2.62*h,.043*h,base],[y+2.69*h,.12*h,trim],[y+3.08*h,0,pale]],4,pi/4);
 }
-function buttress(batch,f,x,h,depth,sill=.08){
-  for(const [lo,hi,z] of [[.08,1.3,depth+.28],[1.3,h*.42,depth],[h*.42,h*.8,depth*.76],[h*.8,h,.49]]){
+function buttress(batch,f,x,h,depth,sill=0){
+  for(const [lo,hi,z] of [[0,1.3,depth+.28],[1.3,h*.42,depth],[h*.42,h*.8,depth*.76],[h*.8,h,.49]]){
     // The clerestory buttress starts above the aisle. A full-height
     // ground course here would hang through the aisle vault.
     if(hi<=sill)continue;
@@ -738,7 +740,7 @@ function front(batch,f,w,kind){
       const x=4.27*side;
       buttress(batch,f,x,h+1.627,1.732);
       // A second narrow margin at the foot screens the near statues.
-      for(const [lo,hi,d] of [[.116,.723,2.24],[.723,4.722,2.031],[4.722,9.311,1.887]]){
+      for(const [lo,hi,d] of [[0,.723,2.24],[.723,4.722,2.031],[4.722,9.311,1.887]]){
         const u=side*3.984;
         f.box('bandStone',lo<1?base:pale,u,(lo+hi)/2,d/2,.326,hi-lo,d);
         f.box('bandStone',trim,u,hi,d/2,.387,.104,d+.126);
@@ -749,7 +751,7 @@ function front(batch,f,w,kind){
       }
       // The outer shoulders recede above the portal, leaving a cluster
       // of separate shafts visible from the side (KE-WM-41185511).
-      for(const [lo,hi,d] of [[.09,1.26,1.834],[1.26,5.83,1.635],[5.83,9.37,1.39],[9.37,13.02,1.156]]){
+      for(const [lo,hi,d] of [[0,1.26,1.834],[1.26,5.83,1.635],[5.83,9.37,1.39],[9.37,13.02,1.156]]){
         const u=side*4.851;
         f.box('bandStone',pale,u,(lo+hi)/2,d/2,.629,hi-lo,d);
         f.box('bandStone',base,u,hi,d/2,.717,.133,d+.124);
@@ -1180,7 +1182,7 @@ function bay(batch,f,w,upper,paired=false,decoratedPier=false){
   else lancet(f,0,y+(upper?1.87:2.14),.08,Math.min(3.2,w*.57),upper?7.8:8.06,3);
   const top=upper?23.6:12.53;
   if(decoratedPier)northAislePier(batch,f,w*.5);
-  else buttress(batch,f,w*.5,top,upper?.65:1.26,upper?12.02:.08);
+  else buttress(batch,f,w*.5,top,upper?.65:1.26,upper?12.02:0);
   rail(f,w,upper?23.848:12.536,.108,Math.max(3,Math.round(w/1.13)),upper?.858:1.026);
   for(let i=0;i<6;i++){
     const u=w*((i+.5)/6-.5);

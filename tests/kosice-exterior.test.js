@@ -339,12 +339,30 @@ test('the western entry has recessed doors, a projecting relief and three lights
 test('the north portal has a stone pier and two closed doors with no masonry behind them',()=>{
   const rays=[-1.03,0,1.03].map(x=>new Ray(new Vector3(38.7+x,1.61,-26.7),new Vector3(0,0,1)));
   const hits=rays.map(()=>new Set()),point=new Vector3();
+  const samples=[];
+  const below=(x,z,height,kind)=>samples.push({
+    ray:new Ray(new Vector3(x,-.16,z),new Vector3(0,1,0)),height,kind,actual:Infinity
+  });
+  for(const side of [-1,1]){
+    below(38.7+side*4.01,-27.58,0,'buttresses');
+    below(38.7+side*4.29,-27.003,0,'buttresses');
+    below(38.7+side*4.85,-27.11,0,'buttresses');
+    for(const z of [-25.53,-25.22,-24.81])below(38.7+side*1.11,z,0,'portal.surround');
+    below(38.7+1.971+side*.565,-24,.049,'portal.vestibule');
+  }
   let part;
   // Intersect both sides of the raw triangles. A nearest-hit check would
   // miss plaster or stone hidden between the two visible door faces.
   buildElisabeth({
     part(id){part=id},
     quad(material,colour,a,b,c,d){
+      if(part?.includes('.transept.north.')&&Math.min(a[1],b[1],c[1],d[1])<.21){
+        const [A,B,C,D]=[a,b,c,d].map(v=>new Vector3(...v));
+        for(const p of samples)if(part.endsWith(p.kind)){
+          if(p.ray.intersectTriangle(A,B,C,false,point)||p.ray.intersectTriangle(A,C,D,false,point))
+            p.actual=Math.min(p.actual,point.y);
+        }
+      }
       if(Math.min(a[2],b[2],c[2],d[2])>-24.45||Math.max(a[2],b[2],c[2],d[2])<-26.7||
          Math.min(a[1],b[1],c[1],d[1])>1.61||Math.max(a[1],b[1],c[1],d[1])<1.61)return;
       const [A,B,C,D]=[a,b,c,d].map(v=>new Vector3(...v));
@@ -358,4 +376,6 @@ test('the north portal has a stone pier and two closed doors with no masonry beh
   const doors=new Set(['interior','exterior'].map(side=>north(side)+'.doors joinery'));
   for(const i of [0,2])assert.deepEqual(hits[i],doors);
   assert(hits[1].has(north('exterior')+' dressedCourse'));
+  for(const {actual,height,kind,ray} of samples)
+    assert(Math.abs(actual-height)<.001,kind+' at '+ray.origin.toArray()+' begins at '+actual);
 });
