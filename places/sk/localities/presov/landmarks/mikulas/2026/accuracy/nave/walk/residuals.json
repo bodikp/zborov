@@ -1,0 +1,300 @@
+{
+  "H01": {
+    "status": "estimate",
+    "fit": {
+      "meanPct": 1.5523,
+      "maxPct": 4.4015,
+      "worst": "pulpit",
+      "offsetsPx": {
+        "beamN": [
+          6.46,
+          -1.8
+        ],
+        "beamS": [
+          -6.16,
+          -0.06
+        ],
+        "innerSpringN": [
+          20.31,
+          -2.08
+        ],
+        "innerSpringS": [
+          -1.76,
+          1.93
+        ],
+        "outerSpringN": [
+          -20.5,
+          -4.81
+        ],
+        "outerSpringS": [
+          1.74,
+          1.53
+        ],
+        "pierFootN": [
+          -8.2,
+          -8.36
+        ],
+        "pierFootS": [
+          21.25,
+          -18.11
+        ],
+        "nearPierN": [
+          -56.74,
+          8.32
+        ],
+        "nearPierS": [
+          18,
+          -10.35
+        ],
+        "courseN": [
+          -11.31,
+          19.84
+        ],
+        "courseS": [
+          8.65,
+          9.46
+        ],
+        "lamp": [
+          0.65,
+          23.44
+        ],
+        "table": [
+          2.98,
+          -53.39
+        ],
+        "startN": [
+          -4.52,
+          13.72
+        ],
+        "startS": [
+          1.37,
+          -3.45
+        ],
+        "endN": [
+          16.68,
+          -23.66
+        ],
+        "endS": [
+          -29.66,
+          -29.58
+        ],
+        "arch": [
+          -1.45,
+          23.19
+        ],
+        "pulpit": [
+          40.82,
+          52.33
+        ]
+      }
+    },
+    "exposed": {
+      "meanPct": 3.0298,
+      "maxPct": 3.3216,
+      "worst": "crest",
+      "offsetsPx": {
+        "crest": [
+          4.66,
+          49.87
+        ],
+        "base": [
+          8.35,
+          -40.44
+        ]
+      }
+    },
+    "withheld": null
+  },
+  "H07": {
+    "status": "estimate",
+    "fit": {
+      "meanPct": 1.3876,
+      "maxPct": 4.2427,
+      "worst": "table",
+      "offsetsPx": {
+        "beamN": [
+          15.23,
+          -4.88
+        ],
+        "beamS": [
+          2.74,
+          1.56
+        ],
+        "innerSpringN": [
+          11.86,
+          -0.18
+        ],
+        "innerSpringS": [
+          6.3,
+          8.15
+        ],
+        "outerSpringN": [
+          -59.08,
+          -1.21
+        ],
+        "outerSpringS": [
+          -26.55,
+          3.93
+        ],
+        "pierFootN": [
+          -33.62,
+          -2.3
+        ],
+        "pierFootS": [
+          61.52,
+          -22.12
+        ],
+        "nearPierN": [
+          -50.21,
+          7.98
+        ],
+        "nearPierS": [
+          -18.36,
+          -24.62
+        ],
+        "courseN": [
+          -9.24,
+          18.62
+        ],
+        "courseS": [
+          11.69,
+          9.07
+        ],
+        "lamp": [
+          22.76,
+          -63.16
+        ],
+        "table": [
+          27,
+          -108.13
+        ],
+        "endN": [
+          13.06,
+          -12.93
+        ],
+        "endS": [
+          -4.65,
+          -17.97
+        ],
+        "arch": [
+          -3.93,
+          -2.22
+        ],
+        "pulpit": [
+          29.8,
+          87.74
+        ]
+      }
+    },
+    "exposed": {
+      "meanPct": 1.6166,
+      "maxPct": 2.7139,
+      "worst": "base",
+      "offsetsPx": {
+        "crest": [
+          0.05,
+          13.64
+        ],
+        "base": [
+          11.09,
+          -70.43
+        ]
+      }
+    },
+    "withheld": null
+  },
+  "H09": {
+    "status": "estimate",
+    "fit": {
+      "meanPct": 2.0315,
+      "maxPct": 6.4363,
+      "worst": "table",
+      "offsetsPx": {
+        "beamN": [
+          11.43,
+          -7.83
+        ],
+        "beamS": [
+          -4.61,
+          1.92
+        ],
+        "innerSpringN": [
+          -7.61,
+          14.21
+        ],
+        "innerSpringS": [
+          11.99,
+          -0.41
+        ],
+        "outerSpringN": [
+          -5.87,
+          1.44
+        ],
+        "outerSpringS": [
+          -26.64,
+          -5.51
+        ],
+        "pierFootN": [
+          -25.55,
+          -6.79
+        ],
+        "pierFootS": [
+          66.32,
+          -0.32
+        ],
+        "nearPierN": [
+          -55.38,
+          67.64
+        ],
+        "courseN": [
+          1.12,
+          -26.78
+        ],
+        "courseS": [
+          -5.61,
+          -29.38
+        ],
+        "lamp": [
+          63.14,
+          106.39
+        ],
+        "table": [
+          52.13,
+          -187.52
+        ],
+        "endN": [
+          -91.95,
+          -44.56
+        ],
+        "endS": [
+          -79.78,
+          -45.63
+        ],
+        "arch": [
+          12.59,
+          -73.13
+        ],
+        "pulpit": [
+          26.95,
+          138.04
+        ]
+      }
+    },
+    "exposed": {
+      "meanPct": 2.0943,
+      "maxPct": 3.137,
+      "worst": "base",
+      "offsetsPx": {
+        "crest": [
+          0.13,
+          -31.8
+        ],
+        "base": [
+          -3.99,
+          -94.78
+        ]
+      }
+    },
+    "withheld": null
+  }
+}

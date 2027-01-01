@@ -25,7 +25,7 @@ buildMikulasStudy({
   }
 });
 const output=resolve(process.argv[2]??'exports/mikulas');
-const file=process.argv[3]??'places/sk/localities/presov/landmarks/mikulas/2026/accuracy/nave/controls.json';
+const file=process.argv[3]??'places/sk/localities/presov/landmarks/mikulas/2026/accuracy/nave/walk/controls.json';
 const controls=JSON.parse(readFileSync(file,'utf8'));
 const stations={};
 for(const [id,{size,pose}] of Object.entries(controls)){

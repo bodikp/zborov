@@ -5,7 +5,7 @@
 | Church | Street, overview and interior references | Decision |
 | --- | ---: | --- |
 | [St Elisabeth, Košice](localities/kosice/landmarks/ke-elisabeth/2026/target.md) | 33 | Open |
-| [St Nicholas, Prešov](localities/presov/landmarks/mikulas/2026/target.md) | 31 | Open · [development comparison](localities/presov/landmarks/mikulas/2026/accuracy/nave/README.md) |
+| [St Nicholas, Prešov](localities/presov/landmarks/mikulas/2026/target.md) | 31 | Open · [development comparison](localities/presov/landmarks/mikulas/2026/accuracy/nave/walk/README.md) |
 | [St Margaret, Zborov](localities/zborov/landmarks/margaret/2026/target.md) | 8 | Open · [earlier vestibule work](localities/zborov/landmarks/margaret/2026/accuracy/sculpture/README.md) |
 
 ## What stops texture work

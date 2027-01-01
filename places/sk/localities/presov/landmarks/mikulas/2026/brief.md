@@ -13,7 +13,7 @@ target:
 
 [Geometry target](target.md) · A2/C2 overall with [A1/C2 for smaller features](target.md#accuracy-at-visitor-scale) in this pass. Realism is deferred. The target adds the worship space and photographed tower route to the exterior study below.
 
-[Nave comparison and open findings](accuracy/nave/README.md) · [Three trial poses](accuracy/nave/controls.json) · [Photo and clay grid](accuracy/nave/grid.webp). This study uses a separate interior build. The two exterior camera records and the public street scene retain their original scope.
+[Nave comparison and open findings](accuracy/nave/walk/README.md) · [Three trial poses](accuracy/nave/walk/controls.json) · [Photo and clay grid](accuracy/nave/walk/grid.webp). This study uses a separate interior build. The two exterior camera records and the public street scene retain their original scope.
 
 ## Parity brief
 

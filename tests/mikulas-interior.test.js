@@ -74,3 +74,26 @@ test('The nave has two rows of seating framing a continuous aisle',()=>{
     assert.equal(first([x,1.9,z],[x,.31,z]),'pews');
   assert.equal(first([-4.26,4.9,0],[-4.26,8,0]),'lamps');
 });
+
+test('A visitor sees the St Joseph roundel separately from the pulpit',()=>{
+  for(const eye of [[-14.05,1.8,0],[-15.22,2.11,-.226],[-11.69,1.6,-1.065]]){
+    for(const dz of [-.29,0,.29])
+      assert.equal(first(eye,[3.7,4.96,-4.32+dz]),'joseph');
+    assert.equal(first(eye,[3.59,2.56,-2.797]),'pulpit');
+  }
+  // Count both flanks of the sanctuary seating and check aisle clearance.
+  for(const sign of [-1,1])for(let j=0;j<4;j++)for(let i=0;i<3;i++){
+    const x=2.37+.892*j,z=sign*(1.318+.54*i);
+    assert.equal(first([x,1.65,z],[x,.496,z]),'chairs');
+    assert.equal(first([x,.85,sign*.91],[x,.85,0]),undefined);
+  }
+});
+
+test('The aisle inlays and cross band stay level with adjacent paving',()=>{
+  for(const x of [-11.28,-11.02,-10.15,-8.59,3.891]){
+    for(const z of [-.68,-.132,0,.132,.68]){
+      assert.equal(first([x,.261,z],[x,.236,z]),'pavement',x+' / '+z);
+      assert.equal(first([x,.268,z],[x,.241,z]),undefined);
+    }
+  }
+});
