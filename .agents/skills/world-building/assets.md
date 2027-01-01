@@ -62,7 +62,7 @@ Use [Template Judge v1](review.md#template-judge-v1). Record where selection is 
 
 ## Landmarks
 
-Use the [landmark goals and proposed techniques](landmark.md) to define what the model must demonstrate. Start from its history and defining relationships. Look for departures from repetition, traces of alteration and elements that no longer survive. Shared craft can support very different buildings.
+Use the [landmark goals and proposed techniques](landmark.md) to define what the model must demonstrate. Consider its history and defining relationships. Look for departures from repetition, traces of alteration and elements that no longer survive. Shared craft can support very different buildings.
 
 ### Scope and decisions
 
@@ -89,7 +89,7 @@ When a surface looks painted, compare neutral geometry, unlit colour, normals, d
 | Košice | `npm run render:square -- --registered KE-WM-192132 KE-WM-25282218` for comparisons. `npm run render:square -- south nave` uses design views. |
 | Prešov | `npm run render:presov -- PO-B attic` to contrast a fitted and an estimated view. Check the local register. |
 
-Iterate on the most consequential visible differences. Verify gains from a second viewpoint, check for regressions and change approach when results stall. Use [Landmark judge v2](review.md#landmark-judge-v2) for a focused critique or independent final assessment.
+Possible development checks include inspecting a second viewpoint, comparing regressions and trying a different approach when results stall. Use [Landmark judge v2](review.md#landmark-judge-v2) for a focused critique or independent final assessment.
 
 ### Existing landmark tables
 

@@ -11,7 +11,7 @@ Make a real place recognisable at a particular time. Decide what someone should 
 
 Start at any goal. A research note, an improved material, a camera fit or a critique can stand alone. Keep useful work by other contributors. Choose the approach, order, sample and number of iterations that suit the request. The brief or target, record formats, evidence limits and review criteria define success. Recipes illustrate ways to get there.
 
-**Judge the whole result at the intended distance.** Work on the largest visible discrepancy first. Establish the overall form, proportions and relationships before polishing details. If a measurement improves but the same defect dominates the view, reconsider the evidence, model or rendering technique.
+**Judge the whole result at the intended distance.** A useful starting point is to check overall form, proportions and relationships alongside the largest visible discrepancy. If a measurement improves but the same defect dominates the view, reconsider the evidence, model or rendering technique.
 
 **Start with the existing tools.** Reuse the applicable reader, solver, renderer, Lab view and checks. When a capability is missing, extend the common tool or add a specialized tool that reads or writes the same records. Explain the gap and verify an existing example alongside the new one. A new subject should need no separate viewer for an existing interaction.
 
@@ -20,7 +20,7 @@ Start at any goal. A research note, an improved material, a camera fit or a crit
 | [Discover a place or era](discovery.md) | The locality findings and indexed sources establish what can be reconstructed, what remains uncertain and a feasible scope for a requested visit. |
 | [Define a target](layout.md#goals) | The asset brief, landmark target or place × era target makes scope, exclusions, quality and validation evidence specific enough for someone else to judge. |
 | [Build an asset](assets.md) or [vehicle](assets.md#vehicles) | The intended state and controls work in the Lab, decisions trace to selected evidence and the promised use can be inspected. |
-| [Reconstruct a landmark](landmark.md) | One shared model meets the agreed goals for its physical state, required views and feature instances. Independent review confirms the result at the intended distances. |
+| [Reconstruct a landmark](landmark.md) | Choose any modelling order. Independent final review confirms that one shared model meets the agreed ARC targets for its physical state, required cameras and feature instances. |
 | [Improve material realism](photorealism.md) | The finish holds up on the intended asset as the light, distance and viewing angle change. |
 | [Match a photo](discovery.md#camera-calibration) | The exact source and model state can be compared again, discrepancies are measured and the applicable Lab view works. |
 | [Assemble a scene or visit](assembly.md) | The composition demonstrates the intended relationships. A world supports the experience in its target and has current, evidence-linked asset needs. |
