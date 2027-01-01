@@ -3,6 +3,8 @@
 import {settlementCover} from '../../assets/ground/settlement.js'
 import {groundSupport} from './ground-support.js'
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'}
+import {propertyGenerator} from '../../assets/architecture/property-generator.js'
+import plans from '../../worlds/sk/zborov/2026/properties.json' with {type:'json'}
 import parking from '../../worlds/sk/zborov/2026/access.json' with {type:'json'}
 import driveEnds from '../../places/sk/localities/zborov/geo/drives25.json' with {type:'json'}
 import crossings from '../../places/sk/localities/zborov/geo/crossings25.json' with {type:'json'}
@@ -45,9 +47,25 @@ export function paintCourts(g){
  }
  g.restore()
 }
-export function propertyNetwork(layout,batch,fences,recordPaving){
+// Four existing landmark models replace survey buildings. A site omitted
+// from the polygon builder for any other reason is a coverage failure.
+const landmarks=new Set(['50952056','50952090','51103422','51103425'])
+export function villageProperties(){
+ const survey=Object.entries(source.lots).map(([id,[,street,number]])=>({
+   id,street,number,ring:data[id][0],
+   level:landmarks.has(id)?'L3':street==='Duklianska'||centreStreets.includes(street)?'L2':'L1'
+ }))
+ const assembly=propertyGenerator(plans,survey,{opening:parking})
+ for(const id of landmarks)assembly.built(id,'landmark')
+ return assembly
+}
+
+export function propertyNetwork(layout,batch,fences,recordPaving,assembly){
+ const {sites}=assembly
+ const parking={}
+ for(const [id,site] of sites)if(site.opening)parking[id]=site.opening
  function includes(id){
-   const [,street,number,tag]=source.lots[id]??[]
+   const {source:{street,number},model:{tag}}=sites.get(id)
    return centreStreets.includes(street)||!!number||['house','detached','bungalow'].includes(tag)
  }
  const roads=[],walls=[]
@@ -55,8 +73,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    const half=(widths?.[i-1]??width)/2
    if(half>=.85)roads.push(segment(pts[i-1],pts[i],half,index))
  }
- for(const id of Object.keys(data)){
-   const ring=data[id][0]
+ for(const [id,{source:{ring}}] of sites){
    for(let i=0;i<ring.length;i++)walls.push(segment(ring[i],ring[(i+1)%ring.length],.06,id))
  }
  for(let i=1;i<water.length;i++)walls.push(segment(water[i-1],water[i],3.1,'river'))
@@ -66,7 +83,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  for(let i=7;i<678;i++)walks.push(segment(station(i,4.35),station(i+1,4.35),.96))
  const {top,height:walkingHeight}=groundSupport()
 
- const fronts=residentialFronts({batch,roads,walls,walks,fences,at,grid,pavedHeight,
+ const fronts=residentialFronts({batch,sites,roads,walls,walks,fences,at,grid,pavedHeight,
    surveySurface,surveyIntrusion,driveEnds,parking,beds,bedSource:'yard25',onCourt,obstructs,top,recordPaving})
  const {access,paths,borders,blocked,beds3D,local}=fronts
  // The archived canopy is a thinned sample. Recover observed crowns near
@@ -235,7 +252,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      grid,noise,roads:[...roads,...accessEdges()],lawns,height:(x,z)=>surveySurface(x,z,elevation),
      // An uncovered house with no resolved flower bed is still in a yard.
      // Use the same oriented envelopes as the other settlement ground layers.
-     lots:[...lots,...homes.filter(p=>local.has(p.id)).map(({x,z,w,d,a})=>
+     lots:[...lots,...homes.filter(p=>local.has(p.id)||sites.get(p.id)?.model.parent||sites.get(p.id)?.model.gate).map(({x,z,w,d,a})=>
        ({at:[x,z],width:w,depth:d,yaw:a}))],
      beds:[...beds3D.map(b=>grid(b.x,b.z)),...Object.values(beds).flat()],
      trees:groves.map(([x,z,h])=>({x,z,h})),
@@ -244,7 +261,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      blocked:box=>collides(box)||blocked([box.x,box.z],.19)||obstructs([box.x,box.z],.19)
    })
  }
- return {...fronts,walkingHeight,includes,recover,assemble,footways,groundCover}
+ return {...fronts,sites,walkingHeight,includes,recover,assemble,footways,groundCover}
 }
 
 // Inspection cameras are derived from the same access geometry as the walk.

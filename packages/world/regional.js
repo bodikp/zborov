@@ -75,10 +75,16 @@ export function regionalBuilder(batch,records,roads,P,free,network){
         return true;
       }};
     }
-    const [,street,,tag]=source.lots[id]??[];
+    const [,street,,originalTag]=source.lots[id]??[];
+    const site=network?.sites?.get(id);
+    const model=site?.level==='L1'?site.model:null;
+    const tag=model?.tag??originalTag;
     const selected=network?.includes(id);
     if(!selected&&F?.s?.length)return;
-    const direction=F?.t??entranceBearing(p,roads);
+    // Keep fitted doors. On unsurveyed wings use the numeric frontage
+    // instead of orienting toward the nearest road behind the property.
+    const target=!selected&&model?.front;
+    const direction=F?.t??(target?Math.atan2(target[0]-x,target[1]-z)-a:entranceBearing(p,roads));
     const eligible=axes.map((q,i)=>({...q,i,score:cos(q.t-direction)+min(q.l,10)*.049}))
       .filter(q=>!shared.includes(q.i)&&q.l>=2.5).sort((a,b)=>b.score-a.score);
     // Check clearance at the lower end of the candidate wall. On

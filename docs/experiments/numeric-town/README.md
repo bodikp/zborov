@@ -1,6 +1,35 @@
 # L1 streets from survey data and local observations
 
-The [numeric generator](../../../tools/generate-town.py) accepts optional 2026 frontage profiles. It can still reproduce the original three survey layouts byte for byte with `--numeric-only`. The existing 2026 worlds consume a small set of access proposals from these plans. Their own geometry, terrain, doors, constraints and authored sites take priority.
+## Coverage in the three 2026 worlds
+
+The [numeric generator](../../../tools/generate-town.py) fits the street network and each mapped building. The [exporter](../../../tools/town-access.py) writes a complete `properties.json` per world. The [shared property generator](../../../assets/architecture/property-generator.js) combines that plan with local survey rings and fitted components before construction. Keep the survey, the optional frontage observations and the authored fits as the inputs. Regenerate the JSON instead of hand-editing it.
+
+| World | Primary L1 | Service L1 | L1 assembled / in scope | L2 | L3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Zborov | 799 | 760 | 1,559 / 1,559 | 155 | 4 |
+| Dlhá Lúka | 624 | 406 | 1,030 / 1,030 | 0 | 1 |
+| Bardejov | 190 | 50 | 240 / 240 | 17 | 0 |
+| Total | 1,613 | 1,216 | 2,829 / 2,829 | 172 | 5 |
+
+Count one survey footprint per ID, including mapped wings, garages and sheds. A parent is an inferred relationship. Several footprints can describe a single household. The denominator excludes standalone garden boundaries, bridges and monuments without a building record. L2 and L3 here count only records within the 3,006 footprints.
+
+- **Zborov** keeps the registered polygon frames, survey roof profiles, party walls, joined roofs, fitted streets and door network. The plans supply building use, frontage direction where unconstrained, yard extents and service associations. The five named custom streets and four landmark replacements retain their separate treatment. The 1955 assembly and frozen reference views are unchanged.
+- **Dlhá Lúka** resolves template orientation and eaves, fits substantial mapped returns, keeps the pavilion and protects authored gardens and the church. The additional yard pass connected 186 of 322 candidate approaches and added 49 parking strips.
+- **Bardejov** retains measured frontage lines and uses 157 template lots, 80 street rows and three whole-building overrides within the L1 inventory. Count provisional survey rows as L1 by default, including context. The additional yard pass connected one of six candidates. Most of this scope is a tight urban core or already fitted.
+
+Those candidate counts are separate from existing entrance networks. A footprint can have no exterior door, a shared entrance or a blocked approach. The [yard pass](../../../assets/scenes/property-yards.js) tests the built threshold against walls, trees, protected routes and prior work. It leaves unresolved connections open rather than cutting through a neighbour.
+
+### Independent aerial check
+
+![Aerial and assembled plans of Zborov, Dlhá Lúka and Bardejov](assembled.jpg)
+
+Cropped and aligned 2025 [MP-167](../../../research/maps/README.md) aerials © GKÚ Bratislava, NLC. Terrain and surface heights © ÚGKK SR, GKÚ Bratislava. Both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Overlaid with the assembled 2026 wall and access plans derived from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+The reviewer compared the assembled footprints and access strips with ten MP-167 crops at 96 × 76.8 m. Centres in local metres were (−266,−119), (−431,−14), (−390,−106) in Zborov, (−169,−570), (34,−849), (137,−673), (0,−52) in Dlhá Lúka and (−120,390), (42,334), (−65,30) in Bardejov. These are development views, including previously inspected streets.
+
+After correcting the fitted frontage on 70825135 the walk fell from 63.4 m to 8.1 m. Clipping aprons against oblique walls and checking the width of the paving reduced the four flagged Dlhá Lúka driveway intersections to at most 0.041 m². Across all exported routes the reviewer found no overlap with another building above 0.01 m². Small own-threshold overlaps remain, up to 0.46 m². The test uses 2D strips and wall envelopes. It cannot establish 3D clearance, actual vehicle use or exact parcel boundaries.
+
+The missing Bardejov west wing at 118630900, Dlhá Lúka rear extension at 70825759 and covered bay near Zborov 50952009 need further evidence. Some drives still cross apparent grass. Keep these gaps visible when reviewing the next revision.
 
 ## Local profiles and access
 
@@ -39,7 +68,7 @@ On the first pass the reviewer preferred the new layout on three views, the orig
 
 All 3,006 footprint rings survived. Building, water and fence checks passed. Other cross-property contacts fell from six to four. Unresolved fronts stayed at 159. Against the previous numeric revision, development hits fell from 27 to 26 of 36. On the five marked verges hits stayed at 14 of 20 and grass crossings fell from five to four of 19. Estimated paving over visible green fell from 17,355 to 16,361 m², but increased in Bardejov from 267 to 302 m². Losing a real footpath would also reduce this metric.
 
-### Transfer to the 2026 worlds
+### Reproduce the assembly audit
 
 Run the commands below from the repository root with the dependencies and inputs under [Run](#run). The two generation commands each take the same three [public survey grids](../../../research/maps/property-lidar.md).
 
@@ -51,9 +80,16 @@ node tools/check-town-approaches.mjs /tmp/profiles
 python3 tools/check-town-verges.py /tmp/baseline /tmp/profiles
 python3 tools/town-access.py /tmp/profiles
 node tools/check-world-access.mjs /tmp/assembled
+python3 tools/town-access.py /tmp/profiles --assembled /tmp/assembled
 ```
 
-The [exporter](../../../tools/town-access.py) checks the small, generated `access.json` files by default. Pass `--write` to refresh them after reviewing the plans. Review the Zborov public file and refresh its fingerprint in `tools/world-files.json` when it changes. The [world check](../../../tools/check-world-access.mjs) exports the actual strip coordinates and widths on adapted properties for comparison, including original walks. Its output excludes unrelated sites. Gate coordinates are derived from the composed template after fitting. Report the numbers accepted separately from the numbers proposed.
+By default the exporter verifies both generated files against the current plans. Use `--write` to refresh them and review any change to the public Zborov data before updating the fingerprints in `tools/world-files.json`. The [world check](../../../tools/check-world-access.mjs) builds each world, derives the expected IDs independently from its source survey and checks level, generator placement and construction. Missing or duplicate builds fail. Inspect `<place>-sites.json` for footprints, selected builders and approach strips. To limit memory, pass a place as the second argument and run one process per world.
+
+The optional `--assembled` audit measures the exported strips at nominal width with square-cut ends. It flags intersections over 0.5 m² at the owning building and over 0.01 m² elsewhere. Inspect any flagged site against the actual wall and threshold.
+
+### Reviewed entrance overrides
+
+The smaller `access.json` files cover selected openings only. The 57 accepted sites below count these specific adaptations. The audit still exports `<place>.json` for comparing that subset with earlier experiments.
 
 | World | Eligible proposals | In access.json | Properties adapted in world | Connected entrances |
 | --- | ---: | ---: | ---: | ---: |
@@ -61,7 +97,7 @@ The [exporter](../../../tools/town-access.py) checks the small, generated `acces
 | Dlhá Lúka | 105 | 103 | 44 | 130 / 153 |
 | Zborov | 236 | 11 | 11 | 765 / 765 |
 
-The three worlds retain their own streets, sidewalks, building positions, authored routes and fitted garages. Only selected L1 access crosses over. The survey counts above describe alternative full layouts, not 3,006 replacements in the visitor worlds. Door counts cover the existing approach networks and do not count new open parking as a door.
+The three worlds retain their own streets, sidewalks, building positions, authored routes and fitted garages. Door counts here cover the original approach networks. They exclude the additional yard pass and open parking.
 
 - In Bardejov, use the existing L1 street plots on Puškinova. Two accept the proposed entrance. This small sample does not establish a pattern across Bardejov.
 - In Dlhá Lúka, use inferred boundaries. Two rejected proposals remain in the profile as negative observations. Two fitted plots share a drive and walk opening. The same 22 walks and one garage remain unresolved as before, including 13 obstructions and four missing doors.

@@ -67,15 +67,15 @@ export function* properties(lots,{year,fits={},reserved=[],custom=[]}){
       const {x,z,w,d,a}=fitRing(item.ring);
       lot={...item,at:[x,z],width:w,depth:d,yaw:a};
     }
-    const {house,eave}=rectangularProperty(lot,year,fits[lot.id]);
+    const {house,eave,service}=rectangularProperty(lot,year,fits[lot.id]);
     const local=overrides.has(lot.id);
-    yield {lot,house:local?null:house,eave,local,surveyed:fits[lot.id]?.surveyed};
+    yield {lot,house:local?null:house,eave,service,local,surveyed:fits[lot.id]?.surveyed};
   }
 }
 
 // Batch ordinary buildings by detail region. Keep exceptional geometry in
 // the caller's frame and return the built thresholds for paths and gardens.
-export function buildProperties(rows,{terrain,detail,secondary,custom,decorate,frontage}){
+export function buildProperties(rows,{terrain,detail,secondary,custom,decorate,frontage,assembly}){
   const entrances=new Map();
   for(const row of rows){
     const {lot,house,eave,local}=row;
@@ -83,6 +83,7 @@ export function buildProperties(rows,{terrain,detail,secondary,custom,decorate,f
     const point=lotFrame(x,z,lot.yaw,y);
     if(local){
       custom(row,point);
+      assembly?.built(lot.id,'pavilion');
       continue;
     }
     detail.add(x,y,z,b=>{
@@ -112,6 +113,13 @@ export function buildProperties(rows,{terrain,detail,secondary,custom,decorate,f
         decorate?.(b,point,lot,entrance);
       }
     });
+    if(assembly){
+      const ring=row.surveyed?lot.ring:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{
+        const [x,,z]=point(u*lot.width/2,0,v*lot.depth/2);
+        return [x,z];
+      });
+      assembly.built(lot.id,house?.template??'secondary',ring);
+    }
   }
   return entrances;
 }

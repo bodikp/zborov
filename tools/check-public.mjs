@@ -48,7 +48,7 @@ export function checkPublic(){
    }
  }
  for(const source of ['places/sk/localities/zborov/survey.md','worlds/sk/presov/2026/ground.json','worlds/sk/presov/2026/world.json',
-   'worlds/sk/zborov/1955/placements.json','worlds/sk/zborov/2026/access.json','worlds/sk/zborov/2026/ground.json']){
+   'worlds/sk/zborov/1955/placements.json','worlds/sk/zborov/2026/properties.json','worlds/sk/zborov/2026/access.json','worlds/sk/zborov/2026/ground.json']){
    checkEntry(source,readFileSync(file(source),'utf8'));seen.add(source);
  }
  assert.deepEqual(seen,allowed);

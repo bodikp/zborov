@@ -1,7 +1,7 @@
-// Inspect selected approaches in the composed 2026 worlds, not the solver's cache.
+// Check full property coverage and selected approaches in the composed 2026 worlds.
 // Optional output contains plan coordinates only for overlay on MP-167.
 import assert from 'node:assert/strict';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {intersects,segment} from '../assets/architecture/site-plan.js';
 
@@ -21,10 +21,61 @@ async function assemble(place){
   return estates[2026].network;
 }
 
+// Derive the denominator independently from each original survey. Never
+// count the generated file as proof that the builders used its properties.
+function checkSites(place,model){
+  const local=path=>JSON.parse(readFileSync('places/sk/localities/'+place+'/'+path+'.json','utf8'));
+  const expected=new Map();
+  if(place==='zborov'){
+    const custom=new Set(['Námestie Čsl. Arm.','SNP','Šarišská','Osloboditeľov','Duklianska']);
+    const audit=local('geo/release/audit').buildings;
+    for(const [id,[,street]] of Object.entries(local('geo/source').lots))
+      expected.set(id,audit[id].why==='landmark'?'L3':custom.has(street)?'L2':'L1');
+  }else{
+    const survey=local('survey');
+    const church=place==='dlha-luka'&&JSON.parse(readFileSync('scenes/locations/dlha-luka/kostolna/2026/scene.json')).instances[0].transform.way;
+    for(const row of [...survey.lots,...survey.fronts??[],...survey.context??[]]){
+      assert(!expected.has(row.id));
+      expected.set(row.id,row.id===church?'L3':row.level==='L2'?'L2':'L1');
+    }
+  }
+  const {sites}=model;
+  assert.deepEqual(new Set(sites.keys()),new Set(expected.keys()));
+  const rows=[],counts={L1:0,L2:0,L3:0},network=model.yards??model;
+  for(const [id,level] of expected){
+    const site=sites.get(id);
+    assert.equal(site.level,level,id);
+    assert(site.builder&&site.ring.length>=3&&site.ring.flat().every(Number.isFinite),id);
+    if(level==='L1')assert(site.mode,'No shared generator placement for '+id);
+    counts[level]++;
+    rows.push({id,level,mode:site.mode,builder:site.builder,ring:site.ring,type:site.model.type,
+      parent:site.model.parent,children:site.children});
+  }
+  const lines=[];
+  for(const n of new Set([model,network])){
+    for(const e of [...n.access,...n.pads??[]])if(e.line){
+      const id=e.id.split('/')[0];
+      assert(sites.has(id)&&e.w>0&&e.line.flat().every(Number.isFinite),e.id);
+      lines.push({id,points:e.line,width:e.w,kind:e.drive?'drive':'walk'});
+    }
+  }
+  for(const {id,point,plan} of model.margins??[]){
+    for(const r of plan.roads)lines.push({id,kind:r.role,width:r.width,points:r.path.map(([x,y,z])=>{
+      const [u,,v]=point(x,y,z);return [u,v];
+    })});
+  }
+  const edges=network.borders.map(({id,a,b,r})=>({id,a,b,r}));
+  const yards=network.access.filter(e=>e.line);
+  console.log(place,'assembled',counts,'primary L1',rows.filter(r=>r.level==='L1'&&r.type==='main').length,
+    'yard links',yards.length,'of',network.access.length,'pads',network.pads.length,'borders',edges.length);
+  if(out)writeFileSync(join(out,place+'-sites.json'),JSON.stringify({rows,lines,edges,entrances:model.access.map(e=>[e.id,!!e.drive,!!e.line])}));
+}
+
 const places=['bardejov','dlha-luka','zborov'];
 if(only)assert(places.includes(only));
 for(const place of only?[only]:places){
   const model=await assemble(place);
+  checkSites(place,model);
   const strips=[],owners=new Set();
   function record(id,kind,points,width){
     assert(points.flat().every(Number.isFinite)&&width>0);
@@ -55,7 +106,7 @@ for(const place of only?[only]:places){
   }
   assert(owners.size>0,place+' did not consume any proposals');
   if(out)writeFileSync(join(out,place+'.json'),JSON.stringify(strips));
-  console.log(place,owners.size,'adapted sites,',model.access.filter(e=>e.line).length,
+  console.log(place,owners.size,'reviewed opening overrides,',model.access.filter(e=>e.line).length,
     'connected of',model.access.length,'entrances,',
     model.margins?.filter(m=>m.plan.shared).length??0,'shared gates');
   model.dispose?.();

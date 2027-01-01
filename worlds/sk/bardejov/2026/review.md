@@ -312,3 +312,9 @@ At [Nalepku-01](cameras.json), the smaller leaf shapes help, but [BJ-FM-674877](
 Two of nine proposals fit the existing L1 plots on Puškinova (118630657 and 118630420). All 48 registered entrances connect. The aerial near (−113,376) supports compact hardstandings. It cannot locate every gate. Both early blind comparisons tied. Further residential streets need independent samples.
 
 [Local profile](frontage.json) · [Access proposals](access.json) · [Aerial comparisons and limitations](../../../../docs/experiments/numeric-town/README.md). These changes concern inferred layout only. World scores have not been reassessed.
+
+## Shared L1 property assembly
+
+All 240 L1 footprints resolve through the shared generator, including 80 street rows and three complete civic overrides. The 17 L2 fits remain separate. Existing entrances stayed at 48/48. One of six additional approaches fitted. The independent MP-167 comparison found that the square frontages hold the street line but the rear offsets and the west wing at 118630900 remain incomplete.
+
+See the [generated plans](properties.json) and [assembly audit](../../../../docs/experiments/numeric-town/README.md) for the counting method and comparison locations. This checks layout and leaves the world scores unchanged.

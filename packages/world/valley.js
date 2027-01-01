@@ -14,7 +14,7 @@ import {site as memorial} from './geo/gardens.js'
 import planting from '../../worlds/sk/zborov/2026/ground.json' with {type:'json'}
 import {construction,toolsFor} from '../../assets/architecture/batch.js'
 import {familyById,coverings} from '../../assets/architecture/catalog.js'
-import {propertyNetwork,paintCourts} from './propertyNetwork.js'
+import {propertyNetwork,paintCourts,villageProperties} from './propertyNetwork.js'
 import {regionalBuilder} from './regional.js'
 import {streetLayer} from './streetLayer.js'
 import {streetTrees,drawTrees} from './streetTrees.js'
@@ -176,9 +176,10 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   // Resolve the current street before clearance, placement and collision.
   // Frozen study exports have their own registered cameras and receiver layout.
   const currentStreet=now&&!maps.study&&!maps.atlasReference
-  if(currentStreet)layout={...layout,b:layout.b.map(row=>{
-    const p=properties.get(row[0])
-    return p?[p.id,p.x,p.z,p.w,p.d,p.a,p.eave+p.rise]:row
+  const plans=currentStreet&&villageProperties()
+  if(currentStreet)layout={...layout,b:plans.polygons(layout.b,id=>{
+    const p=properties.get(id)
+    if(p)return [id,p.x,p.z,p.w,p.d,p.a,p.eave+p.rise]
   })}
   const exclusion=now?noBuild:[...noBuild,...roadSegments([[2*channelRadius/.85,channel]])]
   const {lots,collides,free,reduced}=settleSites(layout.b,{
@@ -187,7 +188,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   })
   const orient=now?null:entrySide(lots,exclusion)
   const doors=[],architecture=[],regionalBatch=construction(),streetNumbers=new Set()
-  const network=currentStreet?propertyNetwork(layout,regionalBatch,fences,maps.recordPaving):null
+  const network=currentStreet?propertyNetwork(layout,regionalBatch,fences,maps.recordPaving,plans):null
   const regional=maps.study?null:regionalBuilder(regionalBatch,architecture,roads,building,free,network)
   // Resolve height independently of footprint order. A roof continuing
   // across a party wall uses the same two slopes even when the smaller
@@ -218,7 +219,8 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     return shared.length?[{id,ring,shared,angle,depth}]:[]
   }))
   function surveyed(p,id,party){
-    const [ring,eaves,shared]=traced[id]
+    const [,eaves,shared]=traced[id]
+    const ring=p.ring
     return {...p,id,party,ring,eaves,shared}
   }
   const site={building,fine,dress,terrainAt:(x,z)=>H(...at(x,z)),clear:r=>!collides(r),regional}
@@ -229,7 +231,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     if(now){
       const lot=currentStreet&&properties.get(id)
       p.ring=lot?.house?[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>lotPoint(lot,i*w/2,j*d/2)):
-        lot?.ring??traced[id][0]
+        lot?.ring??(currentStreet?plans.sites.get(id).source.ring:traced[id][0])
     }
     if(!fronts[id]&&joinedRoofs.get(id)?.main)p.attachedTo=joinedRoofs.get(id).main.id
     if(currentStreet&&coveredBy.has(id))p.coveredBy=coveredBy.get(id)
@@ -261,6 +263,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
         sampledTone:roofTones[samples[id]?.[0]],shellOnly:true
       }):null
       sarHouse(building,q,base,maps.study?.variant(id),fine,skin)
+      if(currentStreet)plans.built(id,'street-fit',p.ring)
       continue
     }
     if(now&&byId.has(id)){
@@ -286,15 +289,19 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
           regionalBatch.quad(m,c,A,B,C,D,...rest)
         }}:regionalBatch
         const result=construct(lot,batch,base)
+        plans.built(id,'house-fit',p.ring)
         streetNumbers.add(lot.number)
         if(lot.house?.template)architecture.push({...lot.house,street:'Duklianska',tag:lot.tag,
           entrance:result.entrance.point,camera:propertyPose(streetBuildings.get(id))})
         continue
       }
-      building.zone(q[0]);renderHouse(building,q,base);building.zone(0);continue
+      building.zone(q[0]);renderHouse(building,q,base);building.zone(0)
+      if(currentStreet)plans.built(id,'street-fit',p.ring)
+      continue
     }
     const booth=now&&id==="1574826700"
     if(booth){
+      if(currentStreet)plans.built(id,'booth',p.ring)
       // The small roof on the parcel boundary is distinct from house 8.
       // Use the mapped height and pale zinc tone. Side cladding is uncertain.
       b('wall',0xe5d4be,0,(2.52+base)/2,0,w,2.52-base,d,0,true)
@@ -336,9 +343,11 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
       })
       if(p.coveredBy){
         building.reserve(()=>fine.reserve(()=>draw(null)))
+        plans.built(id,'shared-roof',p.ring)
         continue
       }
       const skin=draw(regional)
+      if(currentStreet)plans.built(id,skin?.house?.template??'polygon',p.ring)
       if(skin?.pitchedSoffit)maps.recordSoffit?.(id)
       if(party)maps.recordParty?.(id,party)
       if(skin?.entry)maps.recordEave?.(id,e,skin.entry.required,skin.entry.fit.sill)
@@ -361,6 +370,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   }
   if(now&&!network)sidewalks(fine,(x,z,h)=>{let [X,Z]=at(x,z);return [X,H(X,Z)+h,Z]},p=>!collides(p))
   if(now){forecourts(fine);sophiaYard(fine)}
+  if(currentStreet)plans.finish()
   network?.assemble(fine)
   network?.yardCover(p=>!collides(p))
   // BEL-01 and the public canopy survey describe the approach only.

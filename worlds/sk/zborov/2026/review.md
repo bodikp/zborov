@@ -427,3 +427,9 @@ The first pass with a continuous finish left diagonal bands along the walk in bo
 11 open parking strips passed the aerial selection from 66 physically feasible candidates outside excluded streets. Check (−431,−14) and (−107,725) for examples. The other sites retain their previous treatment. All 765 existing entrances connect. The fresh comparison split evenly. The survey model sometimes omits a credible field-side footpath. Existing world sidewalks remain in place.
 
 [Local profile](frontage.json) · [Access proposals](access.json) · [Aerial comparisons and limitations](../../../../docs/experiments/numeric-town/README.md). These changes concern inferred layout only. World scores have not been reassessed.
+
+## Shared L1 property assembly
+
+All 1,559 L1 footprints resolve through the shared generator with polygon, street and roof fits retained. The other survey records cover 155 custom street buildings and four landmark replacements. Existing entrances stayed at 765/765. The independent MP-167 comparison flagged a missing covered bay near 50952009. The long diagonal at 1160409535 was present in the prior assembly and still needs evidence.
+
+See the [generated plans](properties.json) and [assembly audit](../../../../docs/experiments/numeric-town/README.md) for the counting method and comparison locations. This checks layout and leaves the world scores unchanged.
