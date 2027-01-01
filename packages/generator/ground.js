@@ -47,8 +47,26 @@ export function ground(scene,plan,center,height,radius,overview){
   for(const w of plan.water){
     line(w,'#5a713d',4);line(w,'#887e5e',1);line(w,'#426c6b');
   }
-  for(const r of plan.roads)line(r,'#a09774',1.28);
+  // Fill only closed stone squares, including the public apron between
+  // peripheral streets and the street wall. Separate paving from asphalt.
+  for(const points of plan.squares??[]){
+    line({points,width:24},'#b8b2a3');ctx.fillStyle='#aca395';ctx.fill();
+    line({points,width:9.7},'#989181');
+  }
+  for(const r of plan.roads)line(r,r.surface==='sett'?'#a59f92':'#a09774',1.28);
   for(const p of plan.paths){
+    if(p.surface==='trail'){
+      line(p,'#928864');line({...p,width:.52},'#a09672');continue;
+    }
+    if(p.surface==='tracks'){
+      const [[x,z],[u,v]]=p.points;
+      const d=hypot(u-x,v-z);
+      for(const offset of [-.79,.79]){
+        const points=p.points.map(([a,b])=>[a+(v-z)/d*offset,b-(u-x)/d*offset]);
+        line({points,width:.68},'#9f946e');line({points,width:.51},'#b3aa91');
+      }
+      continue;
+    }
     line(p,'#746c56',.18);line(p,p.width>2?'#a49e8d':'#bebaae');
     if(p.width>2)line({...p,width:.82},'#979478');
   }
@@ -56,11 +74,15 @@ export function ground(scene,plan,center,height,radius,overview){
   for(const r of [...plan.sidewalks,...plan.roads.filter(foot)]){
     line(r,'#736f60',.24);line(r,'#bcb7a8');
   }
-  for(const p of plan.paths)if(p.width>2)line(p,'#9d998f');
+  for(const p of plan.paths)if(p.width>2&&p.surface!=='tracks')line(p,'#9d998f');
   const roads=plan.roads.filter(r=>!foot(r));
   for(const r of roads)line(r,'#878274',.38);
-  for(const r of roads)line(r,r.kind==='track'?'#998c74':r.kind==='service'?'#76736b':'#60605e');
+  for(const r of roads)line(r,r.surface==='sett'?'#a69e91':r.kind==='track'?'#998c74':r.kind==='service'?'#76736b':'#60605e');
   ctx.lineCap='butt';
+  for(const r of roads)if(r.kind==='primary'){
+    line({...r,width:r.width-.42},'#c7c2b0');
+    line({...r,width:r.width-.65},'#696967');
+  }
   for(const r of roads)if(['primary','secondary'].includes(r.kind)){
     ctx.setLineDash([4,6]);line({...r,width:.14},'#ddd8c3');ctx.setLineDash([]);
   }
@@ -74,8 +96,23 @@ export function ground(scene,plan,center,height,radius,overview){
     for(const b of plan.buildings)if(hypot(b.center[0]-x,b.center[1]-z)<radius){
       for(const width of [2.3,1.35,.62,.28])line({points:[...b.ring,b.ring[0]],width},'rgba(45,35,26,.135)');
     }
+    for(const [u,v,h] of plan.shrubs??[])if(hypot(u-x,v-z)<radius)shadow(u,v,h*.86,.55);
     for(const [u,v,h] of plan.trees)if(hypot(u-x,v-z)<radius)shadow(u,v,h*.35,.62);
     for(const f of plan.fences)line({...f,width:.44},'rgba(39,33,24,.18)');
+  }
+  if(!overview){
+    // Patchy low growth along fence bases. Keep this in
+    // the terrain layer so it cannot float or obstruct walking.
+    for(const f of plan.fences){
+      const [a,b]=f.points;
+      if(hypot(a[0]-x,a[1]-z)>radius)continue;
+      const count=ceil(hypot(b[0]-a[0],b[1]-a[1])*3);
+      for(let i=0;i<count;i++){
+        const t=i/count,r=.12+.18*(.5+.5*cos(i*32+a[1]));
+        ctx.fillStyle='rgba(68,79,34,.36)';ctx.beginPath();
+        ctx.arc(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),r,0,Math.PI*2);ctx.fill();
+      }
+    }
   }
   const protectedWalls=new Set(plan.roads.flatMap(r=>r.cutouts??[]));
   for(const b of plan.buildings)if(protectedWalls.has(b.id)){
@@ -107,7 +144,20 @@ export function ground(scene,plan,center,height,radius,overview){
   mesh.material.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>', `
       #include <map_fragment>
-      vec2 xy = vMapUv * 17100.;
+      vec2 plane=vMapUv*vec2(${w*step}.0,${h*step}.0);
+      vec2 xy = plane*48.;
+      // Staggered stone courses, in metres. Only the square paving and
+      // warm flagstone tones receive joints, never lawns or asphalt.
+      vec3 color=diffuseColor.rgb;
+      float stone=smoothstep(.275,.33,color.r)*smoothstep(.03,.065,color.r-color.b)
+        *(1.-smoothstep(.11,.17,color.r-color.b));
+      vec2 cell=plane/vec2(.275,.185);
+      cell.x+=mod(floor(cell.y),2.)*.5;
+      vec2 joint=abs(fract(cell)-.5);
+      float edge=smoothstep(.425,.5,max(joint.x,joint.y));
+      float variation=fract(52.982*fract(dot(floor(cell),vec2(.06711,.005837))));
+      diffuseColor.rgb*=1.+stone*(1.-smoothstep(.28,.9,length(fwidth(cell))))*(.28*(variation-.5)-.21*edge);
+
       float fine=fract(52.982*fract(dot(floor(xy),vec2(0.06711,0.005837))));
       float detail=1.-smoothstep(0.6,3.,length(fwidth(xy)));
       diffuseColor.rgb *= 1.+(fine-.5)*.5*detail;

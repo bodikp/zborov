@@ -5,7 +5,9 @@ from hashlib import blake2b
 import numpy as np
 from shapely import LineString, Point, STRtree, total_bounds, get_parts
 
-from frontages import arrange, line_points
+from shapely.ops import polygonize, unary_union
+from frontages import arrange
+from access import line_points
 from survey import Terrain, geometry, read_grid
 
 WIDTH = dict(primary=7.3, secondary=6.7, tertiary=5.9, residential=5.25, service=3.4,
@@ -23,11 +25,11 @@ def xy(p):
 
 
 def network(ways):
-    water = [dict(id=k, points=list(line.coords), width=min(10, 1.5+line.length/300))
-             for k,kind,line,_ in ways if kind=='stream']
-    lines = [line for _,kind,line,_ in ways if kind=='stream']
+    water = [dict(id=k, points=list(line.coords), width=min(5, 1.3+line.length/700))
+             for k,kind,line,*_ in ways if kind=='stream']
+    lines = [line for _,kind,line,*_ in ways if kind=='stream']
     roads = []
-    for k,kind,line,tag in ways:
+    for k,kind,line,tag,name,surface in ways:
         if kind=='stream' or line.length<.1:
             continue
         bridges = []
@@ -42,7 +44,39 @@ def network(ways):
                         bridges.append([max(0,s-r), min(s+r,line.length)])
         roads.append(dict(id=k, kind=kind, width=WIDTH[kind], points=list(line.coords),
                           bridges=bridges))
+        if surface:
+            roads[-1]['surface']=surface
     return roads,water
+
+
+def paved_squares(ways):
+    # A closed ring of streets sharing a square name and stone surface gives
+    # evidence of a plaza. Do not fill ordinary residential blocks or parks.
+    by_name={}
+    for _,kind,line,_,name,surface in ways:
+        if name and 'námestie' in name.casefold() and surface in ('sett','paving_stones','cobblestone'):
+            by_name.setdefault(name,[]).append(line)
+    return [p for group in by_name.values() for p in polygonize(unary_union(group))
+            if 220<p.area<40000]
+
+
+def shared_fronts(buildings,polys):
+    """Separate probable attached rear wings from independent street doors."""
+    by_id={b['id']:i for i,b in enumerate(buildings)}
+    for b,p in zip(buildings,polys):
+        if 'front' in b or b['type']!='main' or b['tag']!='yes' or b['address']:
+            continue
+        links=[]
+        for key in b.get('joins',[]):
+            i=by_id[key]
+            host=buildings[i]
+            if host['type']!='main' or 'front' not in host:
+                continue
+            length=p.boundary.intersection(polys[i].boundary).length
+            if length>2.4 and p.area<polys[i].area*1.6:
+                links.append((-length,key))
+        if links:
+            b['sharedFront']=min(links)[1]
 
 
 def envelope(lot):
@@ -62,9 +96,13 @@ def envelope(lot):
         angle += ((float(h['ridge_deg'])-90-angle+90)%180-90)
     pitch = float(h['pitch_deg'] or (17 if service else 32))
     rise = max(.1,min(width*.5*math.tan(math.radians(pitch)),peak-(2.4 if service else 2.85),4.6))
-    if width>18 or (trusted and peak-float(h['height_median'])<.38):
+    if trusted and not service and peak>8 and not fitted:
+        # Multi-storey townhouses often have a steep roof and high ceilings.
+        # Bound the estimated eave by the lower measured roof returns.
+        rise=max(rise,min(peak-float(h['height_p10']),peak*.46,8.5))
+    if (width>18 and rise<5) or (trusted and peak-float(h['height_median'])<.38):
         rise = .1
-    return dict(id=key, scope=scope, tag=tag, ring=list(poly.exterior.coords[:-1]),
+    return dict(id=key, scope=scope, tag=tag, address=address, ring=list(poly.exterior.coords[:-1]),
                 type='service' if service else 'main', center=xy(poly.centroid),
                 angle=round(angle,3), peak=round(peak,2), rise=round(rise,2),
                 floors=floors or max(1,round((peak-rise)/3)), seed=seed(key),
@@ -78,9 +116,9 @@ def nearby(index, shape, radius):
 def frontage(poly, index, lines, roads):
     # Compare actual wall normals with several street candidates at a corner.
     options = []
-    for j in nearby(index,poly,29):
+    for j in nearby(index,poly,45):
         road, line = roads[j], lines[j]
-        if road['kind'] not in MOTOR | {'pedestrian','track','footway'}:
+        if road['kind'] not in MOTOR | {'pedestrian','track','footway','path'}:
             continue
         for i,(a,b) in enumerate(zip(poly.exterior.coords, list(poly.exterior.coords)[1:])):
             w = math.dist(a,b)
@@ -95,7 +133,7 @@ def frontage(poly, index, lines, roads):
                 continue
             score = d+8*(1-facing)-.25*min(10,w)+(4 if road['kind'] in ('track','service') else 0)
             # Use a public path when the building has no clear street approach.
-            if road['kind']=='footway':
+            if road['kind'] in ('footway','path'):
                 score+=12
             options.append((score,i,j,Point(x,z),target))
     return sorted(options,key=lambda opt:opt[:3])
@@ -117,6 +155,10 @@ def plan(place, folder):
         if conflicts:
             road['cutouts']=conflicts
     streams = STRtree([LineString(w['points']).buffer(w['width']/2+.1) for w in water])
+    plazas=paved_squares(ways)
+    for b,poly in zip(buildings,polys):
+        if any(poly.distance(p)<15 for p in plazas):
+            b['square']=True
     paths = []
     for n,(b,poly) in enumerate(zip(buildings,polys)):
         adjacent = nearby(walls,poly,8)
@@ -135,10 +177,21 @@ def plan(place, folder):
         garage = b['tag']=='garage'
         if b['type']=='service' and not garage:
             continue
-        # Anchor a short landing perpendicular to the wall before turning.
-        # Retry a different approach when the apparent front is obstructed.
+        # Fronts facing a blocked projection can still reach an offset
+        # gate. Try the direct options first and avoid lengthy detours.
+        def routes():
+            for _,i,j,door,target in fits:
+                yield i,j,door,target,False
+            if garage or (b.get('joins') and not b['address'] and b['tag']=='yes'):
+                return
+            for _,i,j,door,target in fits[:6]:
+                line=lines[j]
+                s=line.project(target)
+                for offset in (4,-4,8,-8,12,-12):
+                    if 0<s+offset<line.length and abs(offset)<door.distance(target):
+                        yield i,j,door,line.interpolate(s+offset),True
         flush=None
-        for _,i,j,door,target in fits:
+        for i,j,door,target,offset in routes():
             if garage and roads[j]['kind'] not in MOTOR:
                 continue
             reach = door.distance(target)-roads[j]['width']/2
@@ -148,13 +201,19 @@ def plan(place, folder):
                 if flush and roads[j]['kind'] in ('pedestrian','footway'):
                     break
                 continue
-            if reach>24:
+            if reach>40 or (reach>24 and (garage or b.get("joins") and not b["address"])):
                 continue
             a=b['ring'][i]
             c=b['ring'][(i+1)%len(b['ring'])]
             length=min(.9,reach*.65)/math.dist(a,c)
             landing=(door.x+(a[1]-c[1])*length,door.y+(c[0]-a[0])*length)
             gate=LineString([door,target]).interpolate(reach+.07)
+            if offset:
+                # End at the real kerb even with an oblique approach.
+                cut=LineString([landing,target]).difference(lines[j].buffer(roads[j]['width']/2-.04))
+                if cut.geom_type!='LineString' or cut.is_empty or cut.length<1.2:
+                    continue
+                gate=Point(cut.coords[-1])
             path=LineString([door,landing,gate])
             width=2.65 if garage else 1.15
             strip=path.buffer(width/2,cap_style=2)
@@ -164,21 +223,22 @@ def plan(place, folder):
                 continue
             if abs(terrain.at(*landing)-terrain.at(gate.x,gate.y))>reach*(.2 if garage else .35)+.25:
                 continue
+            if (offset or reach>24) and terrain.clearance(landing,gate.coords[0],width)>.165:
+                continue
             b.update(street=roads[j]['id'],front=i)
             paths.append(dict(id=b['id'],points=line_points(path),width=width))
             break
         if flush and 'front' not in b:
             b.update(street=flush[0],front=flush[1],flush=True)
+    shared_fronts(buildings,polys)
     sidewalks,fences,zones = arrange(buildings,polys,roads,lines,water,paths,terrain)
     avoid = STRtree(zones)
-    trees = []
-    for x,z,h in terrain.peaks():
-        p = Point(x,z)
-        if nearby(walls,p,2.2) or nearby(avoid,p,.4):
-            continue
-        trees.append([x,z,h])
-    return dict(place=place,terrain=terrain.record(),roads=roads,water=water,buildings=buildings,
-                paths=paths,trees=trees,fences=fences,sidewalks=sidewalks)
+    # A peak can lie over a stream, driveway or hedge even when the
+    # trunk stands beside it. Search the measured crown for free ground.
+    trees=terrain.plant(avoid,walls)
+    return dict(place=place,squares=[line_points(p.exterior) for p in plazas],terrain=terrain.record(),roads=roads,water=water,buildings=buildings,
+                paths=paths,trees=trees,fences=fences,sidewalks=sidewalks,
+                shrubs=list(terrain.undergrowth(avoid,trees)))
 
 
 def summary(data):

@@ -29,10 +29,10 @@ function building(t,b,height,d){
   const {ring,seed,center:[x,z]}=b,base=height(x,z),e=base+b.peak-b.rise;
   const a=b.angle*Math.PI/180,c=cos(a),s=sin(a);
   const local=ring.map(([u,v])=>[(u-x)*c+(v-z)*s,(v-z)*c-(u-x)*s]);
-  const roof=t.at(x,0,z,-a),hip=b.estimate!=='profile'&&seed%3===0?27:0;
-  const tone=colors[seed%colors.length],paint=inferredWallTone(b.id,2026,'render');
-  const covering=seed%3===0?'clay':seed%3===1?'concreteTile':'standing';
-  const wallFinish=seed%3===1?'roughcast':'render';
+  const roof=t.at(x,0,z,-a),hip=b.square?16:b.estimate!=='profile'&&seed%3===0?27:0;
+  const tone=b.square?[0xa35f45,0xae6746,0x874933,0xb17650][seed%4]:colors[seed%colors.length],paint=inferredWallTone(b.id,2026,'render');
+  const covering=b.square||seed%3===0?'clay':seed%3===1?'concreteTile':'standing';
+  const wallFinish=b.square?'limewash':seed%3===1?'roughcast':'render';
   const level=surveyedRoof((key,...p)=>roof.quad(key==='wall'?'render':key,...p),local,
     {eave:e,rise:b.rise,ridge:['x',hip,hip,50],material:covering,tone,wall:paint});
   if(d<85&&b.rise>1.3&&b.type==='main'&&seed%5){
@@ -40,6 +40,7 @@ function building(t,b,height,d){
     roof.box('brick',0xa77759,0,top+.42,0,.64,1.38,.47);
     roof.box('concreteTile',0x645448,0,top+1.14,0,.74,.1,.57);
   }
+  const near=d<125;
   for(let i=0;i<ring.length;i++){
     const A=ring[i],B=ring[(i+1)%ring.length],w=dist(A,B),[u,v]=interpolate(A,B,.5);
     if(w<.02)continue;
@@ -47,6 +48,9 @@ function building(t,b,height,d){
     const low=min(height(...A),height(...B),height(u,v),base)-1;
     const sill=min(height(u,v)+(b.flush?.055:.2+(seed%3)*.11),e-2.35);
     const grade=k=>{const [x,,z]=wall.point(k,0,0);return height(x,z)};
+    const levels=max(1,min(b.floors,floor((e-sill)/2.36)));
+    const storey=min(b.square?5:3.7,(e-sill)/levels);
+    const windowY=k=>sill+storey*(k+.54);
     const gutter=abs((B[0]-A[0])*c+(B[1]-A[1])*s)>.88*w;
     if(w>1.5&&d<68&&gutter){
       wall.box('joinery',0x574939,0,e-.1,.1,w,.19,.32);
@@ -56,12 +60,26 @@ function building(t,b,height,d){
         downpipe(wall.at(0,grade(end),0),end,e-grade(end),.3,0x62594c);
       }
     }
-    if(d>55||w<1.95){
-      wall.pane('render',paint,0,(e+low)/2,0,w,e-low);continue;
+    if(d>65||w<1.95){
+      wall.pane('render',paint,0,(e+low)/2,0,w,e-low);
+      if(near&&w>2.8&&b.type==='main'){
+        const bays=floor(w/2.8);
+        for(let j=0;j<bays;j++)for(let k=0;k<levels&&windowY(k)+.7<e;k++){
+          wall.pane('plain',0x565456,w*((j+.5)/bays-.5),windowY(k),.06,1.24,1.35);
+        }
+      }
+      continue;
     }
     const service=b.type==='service',door=i===b.front;
+    if(b.square&&w>3.5){
+      const cornice=0xe8d9bc;
+      wall.box('render',cornice,0,e-.2,.12,w,.29,.3);
+      wall.box('render',cornice,0,e-.39,.07,w,.11,.15);
+      for(const x of [-w/2+.23,w/2-.23])wall.box('render',cornice,x,(e+sill)/2,.055,.36,e-sill,.13);
+      if(e-sill>5.1)wall.box('render',cornice,0,sill+storey,.08,w,.17,.19);
+    }
     const holes=[];
-    if(door&&b.tag!=='garage'&&w>2.5&&b.connected){
+    if(door&&b.tag!=='garage'&&w>2.5&&b.connected&&!b.square){
       const steps=max(1,ceil((sill-height(u,v))/.17));
       for(let j=0;j<steps;j++){
         const y=sill-j*.16;
@@ -78,13 +96,17 @@ function building(t,b,height,d){
         wall.box('plain',0xe1d4b9,0,e+.54,.14,.055,.68,.04);
       }
     }
-    if(door&&b.flush)wall.box('slab',0xb9ad96,0,sill-.11,.11,1.23,.21,.23);
+    if(door&&(b.flush||b.square))wall.box('slab',0xb9ad96,0,sill-.11,.11,1.23,.21,.23);
     if(door)holes.push({kind:b.tag==='garage'?'garage':'door',x:0,y:sill+1.025,w:b.tag==='garage'?min(2.5,w-.4):1.03,h:2.05,frame:0x67412b});
-    const count=max(1,floor(w/2.65)),levels=max(1,min(b.floors,floor((e-sill)/2.36)));
+    const count=max(1,floor(w/(b.square?3.0:2.65)));
     if(!service)for(let j=0;j<count;j++)for(let k=0;k<levels;k++){
-      const wx=w*((j+.5)/count-.5),y=sill+1.49+2.75*k;
+      const wx=w*((j+.5)/count-.5),y=windowY(k);
       if((door&&k===0&&abs(wx)<1.42)||y+.8>e-.08)continue;
-      holes.push({x:wx,y,w:min(w/count-.48,1.23+seed%3*.19),h:1.38,frame:seed%4?'white':'oak',kind:'window',depth:.13,doubleGlazed:true});
+      if(b.square){
+        wall.box('render',0xe6d7bb,wx,y+.99,.12,1.64,.14,.26);
+        for(const side of [-1,1])wall.box('render',0xeddcc4,wx+side*.68,y,.045,.16,1.87,.11);
+      }
+      holes.push({x:wx,y,w:min(w/count-.48,b.square?1.18:1.23+seed%3*.19),h:b.square?1.62:1.38,frame:seed%4?'white':'oak',kind:'window',depth:.13,doubleGlazed:true});
     }
     facade(wall,w,low,e,holes,{wall:wallFinish,color:paint,base:sill,grade,exterior:d<33,detail:d<32,seed:b.id+'/'+i,weatherSpacing:.6});
   }
@@ -201,11 +223,20 @@ async function start(){
   function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(scene)render()}
   resize();onresize=resize;
   function show(i){
-    const {center,eye:[x,y,z],target:[u,v],overview}=poses[i];
+    const {center,eye:[x,y,z],target:[u,v],overview,span}=poses[i];
     if(scene)scene.traverse(m=>{m.geometry?.dispose();if(m.name==="terrain")m.material.map.dispose();m.material?.dispose();m.isInstancedMesh&&m.dispose();m.shadow?.dispose()});
     scene=draw(plan,center,height,overview);current=i;
     camera.position.set(x,height(x,z)+y,z);
-    camera.lookAt(u,height(u,v)+(overview?0:2.25),v);render();
+    camera.lookAt(u,height(u,v)+(overview?0:2.25),v);
+    if(span){
+      // Registered plan view, north up, one local metre per span/width.
+      const w=span/2,h=w/camera.aspect;
+      scene.fog=null;
+      const ortho=new T.OrthographicCamera(-w,w,h,-h,.1,1000);
+      ortho.position.set(x,250,z);
+      ortho.up.set(0,0,-1);ortho.lookAt(x,0,z);
+      renderer.render(scene,ortho);
+    }else render();
     document.querySelector('#caption').textContent=label+'   /   '+plan.buildings.length+' buildings';
     hint.textContent=overview?'Tap the map to visit a nearby street':'Drag to look · WASD to move · scroll to fly';
   }

@@ -23,10 +23,15 @@ def check(path, town):
         assert b['peak']>b['rise']>0, key
         if 'parent' in b:
             assert records[b['parent']]['type']=='main'
+        if 'sharedFront' in b:
+            assert b['sharedFront'] in b['joins'] and 'front' in records[b['sharedFront']]
+            assert 'front' not in b
     ids=list(records)
     walls=STRtree([inventory[k][1] for k in ids])
     water=STRtree([LineString(w['points']).buffer(w['width']/2) for w in data['water']])
     strips=[]
+    paths={}
+    road={r['id']:LineString(r['points']).buffer(r['width']/2+.55) for r in data['roads']}
     for row in data['paths']:
         base=row['id'].split('/')[0]
         strip=LineString(row['points']).buffer(row['width']/2,cap_style=2)
@@ -34,18 +39,40 @@ def check(path, town):
         for j in walls.query(strip,predicate='intersects'):
             # A rounded threshold can overlap its own wall by a fraction of a cell.
             assert base==ids[j] and strip.intersection(inventory[base][1]).area<.02, row
+        assert row['id'] not in paths
+        b=records[base]
+        if '/' not in row['id']:
+            line=LineString(row['points'])
+            assert line.is_simple, row
+            if 'via' in b:
+                assert b['via'] in paths and strip.intersects(paths[b['via']]), row
+            elif row.get('surface')=='trail':
+                assert strip.intersects(road[b['street']]), row
+        paths[row['id']]=strip
         strips.append(strip)
     routes=STRtree(strips)
-    overlaps=sum(len(routes.query(s,predicate='intersects'))>1 for s in strips)
+    contacts=0
+    for j,strip in enumerate(strips):
+        row=data['paths'][j]
+        owner=row['id'].split('/')[0]
+        for i in routes.query(strip,predicate='intersects'):
+            if i>=j:
+                continue
+            other=data['paths'][i]['id']
+            if other.split('/')[0]!=owner and records[owner].get('via')!=other:
+                contacts+=1
     segments=[LineString(f['points']) for f in data['fences']]
     fences=STRtree(segments)
     for f in segments:
         assert not len(walls.query(f,predicate='intersects')), f
         assert not len(routes.query(f,predicate='intersects')), f
         assert len(fences.query(f,predicate='intersects'))==1, f
+    shared=sum('sharedFront' in b for b in records.values())
+    trails=sum(p.get('surface')=='trail' for p in data['paths'])
     missing=sum(b['type']=='main' and 'front' not in b for b in records.values())
     print(f'{town} · {len(records)} rings, {len(strips)} approaches, {len(segments)} fence runs, '
-          f'{missing} main buildings without front, {overlaps} approaches touching another')
+          f'{missing} main buildings without front (including {shared} attached candidates), '
+          f'{trails} inferred rear walks, {contacts} other cross-property contacts')
 
 
 if __name__=='__main__':
