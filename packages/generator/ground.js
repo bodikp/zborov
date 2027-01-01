@@ -1,6 +1,54 @@
 import * as T from 'three';
+import {grasses,patchNoise,random,tau} from '../../assets/ground/catalog.js';
 
 const {min,max,floor,ceil,sin,cos,hypot}=Math;
+
+// Reuse the grass palette and metre-scale cover fields from property studies.
+// The terrain is split on a diagonal. Interpolate the actual rendered triangles
+// rather than rooting a blade in a nearby sample of the original height map.
+function closeGrass(scene,center,g,mask){
+  const {left,top,w,h,step,height}=g;
+  const tufts=[],colors=[],tint=new T.Color(),straw=new T.Color(0xb39e4d);
+  function elevation(x,z){
+    const x0=left+step*floor((x-left)/step),z0=top+step*floor((z-top)/step);
+    const u=(x-x0)/step,v=(z-z0)/step;
+    const a=height(x0+step,z0),b=height(x0,z0+step);
+    return u+v<1?a*u+b*v+height(x0,z0)*(1-u-v):
+      a*(1-v)+b*(1-u)+height(x0+step,z0+step)*(u+v-1);
+  }
+  const [cx,cz]=center;
+  for(let i=floor(cx)-17;i<=floor(cx)+17;i++)for(let j=floor(cz)-17;j<=floor(cz)+17;j++){
+    const distance=hypot(i+.5-cx,j+.5-cz);
+    if(distance>17)continue;
+    const rng=random(Math.imul(i,73856093)^Math.imul(j,19349663));
+    for(let k=0;k<50;k++){
+      const x=i+rng(),z=j+rng();
+      const u=floor((x-left)*mask.width/(w*step)),v=floor((z-top)*mask.height/(h*step));
+      if(u<0||v<0||u>=mask.width||v>=mask.height)continue;
+      const pixel=4*(u+v*mask.width);
+      const r=mask.data[pixel],green=mask.data[pixel+1],blue=mask.data[pixel+2];
+      if(green-r<7||green-blue<27)continue;
+      const patch=patchNoise(x,z,1.5,28);
+      const species=grasses[patch>.69?2:patch>.43?1:0];
+      const size=(.55+.45*rng())*min(.25,species.height)*(.44+patch)*min(1,(17-distance)/5);
+      const y=elevation(x,z)-.012,angle=rng()*tau;
+      tint.set(species.color).lerp(straw,rng()*.58);
+      for(let b=0;b<5;b++){
+        const a=angle+2.4*b,dx=cos(a),dz=sin(a),l=size*(1-.09*b);
+        const half=.005+species.width;
+        tufts.push(x-half*dz,y,z+half*dx,x+half*dz,y,z-half*dx,x+dx*l*.6,y+l,z+dz*l*.6);
+        for(const f of [.43,.5,1.12])colors.push(tint.r*f,tint.g*f,tint.b*f);
+      }
+    }
+  }
+  if(!tufts.length)return;
+  const geom=new T.BufferGeometry();
+  geom.setAttribute('position',new T.Float32BufferAttribute(tufts,3));
+  geom.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  geom.computeVertexNormals();
+  const blades=new T.Mesh(geom,new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true}));
+  blades.receiveShadow=true;scene.add(blades);
+}
 
 // Paint all surfaces in one projection on the terrain. Every crossing shares
 // the same triangles, including on steep side slopes.
@@ -121,6 +169,7 @@ export function ground(scene,plan,center,height,radius,overview){
     ctx.fillStyle='#998f7c';ctx.fill();
   }
   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+  if(!overview)closeGrass(scene,center,{left,top,w,h,step,height},pixels);
   let seed=35;
   for(let i=0;i<pixels.data.length;i+=4){
     seed=Math.imul(seed,1664525)+1013904223|0;
@@ -136,19 +185,37 @@ export function ground(scene,plan,center,height,radius,overview){
   for(let i=0;i<pos.count;i++){
     const u=pos.getX(i),v=pos.getZ(i);
     pos.setY(i,height(u,v));
-    const k=.95+.045*sin(1.77*u+v)*cos(1.52*v)+.12*cos(u*.18)*sin(v*.4);
+    const k=.77+.25*patchNoise(u,v,8,11)+.14*patchNoise(u,v,3,12);
     shade.set([k,k,k],3*i);
   }
   geom.setAttribute('color',new T.BufferAttribute(shade,3));geom.computeVertexNormals();
   const mesh=new T.Mesh(geom,new T.MeshStandardMaterial({map,vertexColors:true,roughness:1}));
   mesh.material.onBeforeCompile=shader=>{
+    shader.uniforms.fieldOrigin={value:new T.Vector2(left,top+h*step)};
+    shader.uniforms.fieldSize={value:new T.Vector2(w*step,h*step)};
+    shader.fragmentShader='uniform vec2 fieldOrigin,fieldSize;\n'+shader.fragmentShader;
     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>', `
       #include <map_fragment>
-      vec2 plane=vMapUv*vec2(${w*step}.0,${h*step}.0);
+      vec2 plane=vMapUv*fieldSize;
+      // Anchor the grain across camera moves and changes of tile size.
+      plane=fieldOrigin+vec2(plane.x,-plane.y);
       vec2 xy = plane*48.;
       // Staggered stone courses, in metres. Only the square paving and
       // warm flagstone tones receive joints, never lawns or asphalt.
       vec3 color=diffuseColor.rgb;
+      float lawn=smoothstep(.012,.041,color.g-color.r)*smoothstep(.03,.10,color.g-color.b);
+      vec2 coarse=plane*2.65;
+      vec2 f=fract(coarse);
+      f=f*f*(3.-2.*f);
+      // Hash the four corners independently. Linear offsets in the
+      // high-frequency grain form a visible lattice from above.
+      vec2 baseCell=floor(coarse);
+      vec4 ax=baseCell.x+vec4(0.,1.,0.,1.);
+      vec4 az=baseCell.y+vec4(0.,0.,1.,1.);
+      vec4 n=fract(ax*.1031+az*.11369);
+      n=fract(n*(n+33.33)*(n+17.71));
+      float growth=mix(mix(n.x,n.y,f.x),mix(n.z,n.w,f.x),f.y)-.5;
+      diffuseColor.rgb*=1.+growth*mix(.058,.29,lawn)*(1.-smoothstep(.46,1.2,length(fwidth(coarse))));
       float stone=smoothstep(.275,.33,color.r)*smoothstep(.03,.065,color.r-color.b)
         *(1.-smoothstep(.11,.17,color.r-color.b));
       vec2 cell=plane/vec2(.275,.185);

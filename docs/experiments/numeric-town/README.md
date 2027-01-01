@@ -2,9 +2,48 @@
 
 Can we reconstruct a plausible street using only public geometry and laser heights? This experiment builds three separate L1 layouts. It leaves the existing worlds, scene manifests, visitor and Lab untouched.
 
-[Current street comparisons](streets-2.jpg) · [First pass at street level](street.jpg) · [First pass from above](above.jpg) · [Elevation sources and checks](../../../research/maps/property-lidar.md)
+[Current street comparisons](verges.jpg) · [Previous street comparisons](streets-2.jpg) · [First pass at street level](street.jpg) · [First pass from above](above.jpg) · [Elevation sources and checks](../../../research/maps/property-lidar.md)
 
-## Aerial review of the second generator
+## Current result · street access and verges
+
+**27 of 36 development approaches now match. On five additional aerial sections, the generator found 14 of 20 visible access strips and crossed 5 of 19 marked grass intervals.** These additional checks are small, manually selected examples. They include misses and false positives. Never use the marks to place a gate.
+
+| Survey | Original 36, first → previous → current | Fresh access hits, first → previous → current | Fresh grass crossings, first → previous → current | Current unresolved fronts |
+| --- | ---: | ---: | ---: | ---: |
+| Bardejov | 4 → 5 → 6 of 6 | 2 → 1 → 2 of 2 | 0 → 0 → 0 of 2 | 17 |
+| Dlhá Lúka | 12 → 14 → 15 of 21 | 3 → 6 → 6 of 10 | 5 → 2 → 2 of 9 | 70 |
+| Zborov | 2 → 6 → 6 of 9 | 3 → 7 → 6 of 8 | 3 → 3 → 3 of 8 | 72 |
+
+The [first pass](https://github.com/bodikp/zborov/tree/16413a54/docs/experiments/numeric-town) and [previous revision](https://github.com/bodikp/zborov/tree/6400f52a/docs/experiments/numeric-town) used the same three modern survey extracts. The new rule searches side clearances in finer steps and favours a short walk from the house to a side lane over occupying the lawn with a forecourt. Several alternatives were compared using the original 36 marks. Two reached 27. The retained version preserved the lane width. The fresh test was scored after choosing it. Its total is unchanged from the previous pass. **The model still chooses the wrong side of some homes.** Door positions and access rights remain unknown.
+
+All 3,006 footprints survive. The 159 unresolved fronts include 65 attached candidates. The other buildings include 152 tentative rear walks. There are still six other cross-property contacts, three in each village. Neither water nor another building intersects an access strip in the checks, and the fence checks pass. The new close vegetation uses shared grass species and the actual terrain triangles. Its ground grain stays in local metres across camera moves. The sparse context near the survey edge still exposes missing buildings and makes some high returns look like trees.
+
+| Survey | High green probes without a nearby tree, first → current | Estimated hard surface on visible green, first → current | Green fraction of sampled hard surface, first → current |
+| --- | ---: | ---: | ---: |
+| Bardejov | 435 → 203 of 981 | 437 → 267 m² | 16.1% → 14.3% |
+| Dlhá Lúka | 8,344 → 3,993 of 13,188 | 9,893 → 5,935 m² | 35.5% → 36.6% |
+| Zborov | 9,711 → 4,604 of 16,493 | 17,620 → 11,153 m² | 43.7% → 45.2% |
+
+The first-to-current improvements reflect fewer invented sidewalks, more permeable wheel tracks and better canopy continuity. The remaining hard surface is slightly more likely to overlap green in both villages. Some streets are still too bare. In particular, a model can miss a sidewalk without incurring a grass crossing. The checks do not establish photorealism.
+
+### Recheck a fresh section
+
+The [new intervals](../../../tests/fixtures/town-verges.json) use [MP-167](../../../research/maps/README.md) imagery © GKÚ Bratislava, NLC, CC BY 4.0. Each pair of endpoints is in the same 800 × 640 frame as the camera register below, measured from its upper left. Each pixel is 0.12 m. Project the 15 cm aerial as described in [the existing sampler](../../../tools/sample-detached.mjs) with a north-up 96 m span. Use the centre in the fixture. The road ID labels the view, with no role in generation.
+
+Run `python3 tools/check-town-verges.py exports/numeric-town --maps /tmp/verges` to reproduce the counts and five SVG plans without a photo download. Supply earlier output directories first to compare revisions. Black lines show generated walks and drives. A centreline within 0.75 m of an entrance mark can match once (green). Orange shows a miss. A centreline through a visibly closed interval turns it red. Blue shows a clear interval. Unmarked ground is unknown. This is a test of assigned access locations, not a measurement of total driveway precision.
+
+Additional perspective poses use the same centre and directions below. The main walking controls are independent of these review views.
+
+| Place | Map way | Centre | Street direction |
+| --- | --- | --- | --- |
+| bardejov | 483642615 | -66, 500 | 0.994, 0.1 |
+| bardejov | 814520474 | 5.055, 531.935 | -0.070205, -0.997533 |
+| zborov | 57744251 | 270.54, 567.785 | 0.556753, 0.830678 |
+| zborov | 785890979 | -58.995, -205.33 | 0.999779, 0.021008 |
+| dlha-luka | 57744269 | -92.565, -429.525 | -0.511124, -0.859507 |
+| dlha-luka | 57744238 | 213.55, -238.26 | -0.478359, -0.878164 |
+
+## Aerial review at 6400f52a
 
 **The strongest gain is in the layout of public space and canopy. Property access remains uncertain.** All measurements below compare the same three surveys against [the first generator](https://github.com/bodikp/zborov/tree/16413a54/docs/experiments/numeric-town). Neither generator reads photographs or masks. The 2025 imagery was used for review during development, including visual checks of nine registered areas in three towns. No address-specific corrections enter the generator.
 

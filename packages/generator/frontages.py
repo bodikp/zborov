@@ -90,11 +90,15 @@ def arrange(buildings, polys, roads, lines, water, paths, terrain):
             # A deep setback can fit a short hardstand in front, including
             # narrow plots where neither side gap is wide enough.
             setback=poly.distance(lines[j])-edge
+            # Sample the 2.65 m lane at roughly half-metre intervals,
+            # from 32 cm wall clearance to just under 2 m. A forecourt
+            # occupies open garden and should lose a close tie to a side lane.
+            # Its 7 is a cost weight, not a physical offset.
             trials=[(base+sign*gap,gap,setback+3.1)
                     for sign,base in [(-1,min(along)),(1,max(along))]
-                    for gap in (1.65,2.5,3.5)]
+                    for gap in (1.65,2.1,2.65,3.3)]
             if setback>6 and not b.get('joins'):
-                trials.extend((off,5,setback-.65) for off in (min(along)+.85,max(along)-.85)
+                trials.extend((off,7,setback-.65) for off in (min(along)+.85,max(along)-.85)
                               if abs(off)>2.1)
             for off,gap,run in trials:
                 if not left-.45<off<right+.45 or b['tag'] not in ('yes','house','detached','bungalow'):
@@ -119,7 +123,7 @@ def arrange(buildings, polys, roads, lines, water, paths, terrain):
                 if clutter>.36:
                     continue
                 encroach=max(0,left+1.35-off,off+1.35-right)
-                candidates.append((clutter+.011*encroach+.006*gap,off,link,pad))
+                candidates.append((clutter+.011*encroach+.012*gap,off,link,pad))
             if candidates:
                 _,_,link,pad=min(candidates,key=lambda row:row[:2])
                 paths.append(dict(id=key+'/parking',points=line_points(link),width=2.65,
