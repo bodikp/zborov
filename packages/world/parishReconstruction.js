@@ -11,7 +11,7 @@ import {sideAnnex} from './parishAnnex.js'
 
 export const entrance={halfWidth:1.30,spring:2.12,crown:3.47,front:1.08,floor:.116}
 const dimensions={
- entrance,
+ entrance,vaultX,
  local:[0.7152556524279747,0.9235694881335965,0.6328914298911898],
  factor:0.8639186717046872,
  shift:-0.9577815571590649,
@@ -68,6 +68,19 @@ function towerShift(x,y){
  const {factor,shift,local:[portal]}=dimensions
  const door=ramp((3.5-Math.abs(x))/1.9)*ramp((6.25-y)/.85)
  return shift+x*(factor-1+door*(portal-factor))
+}
+
+// Section widths were inferred in the frame of the opening. Invert
+// the smooth blend into the broader tower at the sides of the web.
+function vaultX(x,y){
+ const target=dimensions.local[0]*x+dimensions.shift
+ let lo=-3,hi=3
+ for(let i=0;i<30;i++){
+  const u=(lo+hi)/2
+  if(u+towerShift(u,y)<target)lo=u
+  else hi=u
+ }
+ return (lo+hi)/2
 }
 
 function align(vertices,annex){
@@ -192,8 +205,8 @@ export function portalMarks(){
 // development profile check. At the crown the tower scale changes.
 export function vaultProfiles(){
  return [1,-1].map(side=>Array.from({length:vaultSegments+1},(_,i)=>
-  westVault(side,Math.sin(i*Math.PI/(2*vaultSegments))).map(([x,y,z])=>{
-   const [ ,depth,offset]=dimensions.local
+  westVault(side,Math.sin(i*Math.PI/(2*vaultSegments)),dimensions).map(([x,y,z])=>{
+   const [,depth,offset]=dimensions.local
    return [x+towerShift(x,y),towerLevel(y),z+offset+z*(depth-1)]
   })
  ))

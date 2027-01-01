@@ -5,8 +5,8 @@ import {Box3,PerspectiveCamera,Ray,Triangle,Vector3} from 'three';
 import {applyView} from '../packages/renderer/shot.js';
 import {at,k,angle} from '../packages/world/atlas.js';
 import {frames} from '../packages/world/heritage.js';
-import {entranceMarks,parishGeometry} from '../packages/world/parishReconstruction.js';
-import {parishCameras,portalChecks,site} from '../tools/parish-cameras.mjs';
+import {entranceMarks,parishGeometry,vaultProfiles} from '../packages/world/parishReconstruction.js';
+import {parishCameras,portalChecks,site,vaultChecks} from '../tools/parish-cameras.mjs';
 
 const cameras=parishCameras();
 const [u,v,h,a]=frames[2],[X,Z]=at(u,v);
@@ -138,6 +138,37 @@ test('portal audit excludes repeated imposts and keeps the declared corners dist
     assert.ok(Math.abs(set.mean-errors.reduce((a,b)=>a+b)/errors.length)<.0001);
     assert.equal(set.pass,set.mean<=.5&&set.max<=1);
   }
-  assert.ok(declared.mean>.5&&declared.max<1&&!declared.pass);
-  assert.ok(visibleLipDiagnostic.pass);
+  // The historical audit failed the mean alone. Later geometry should
+  // be free to improve without having to reproduce that failure.
+  const audit=JSON.parse(readFileSync(new URL('accuracy/vestibule/portal-checks.json',site)));
+  assert.ok(audit.declared.mean>.5&&audit.declared.max<1&&!audit.declared.pass);
+  assert.ok(audit.visibleLipDiagnostic.pass);
+});
+
+test('the vault edges share a crown and follow mesh vertices in both photo projections',()=>{
+  const profiles=vaultProfiles();
+  assert.deepEqual(profiles[0][0],profiles[1][0]);
+  const controls=profiles.flat(2).map(p=>new Vector3(...p));
+  const nearest=controls.map(()=>Infinity);
+  for(const {role,name,vertices} of parishGeometry()){
+    if(role!=='church'||!name.endsWith('· wall'))continue;
+    for(let j=0;j<vertices.length;j+=3){
+      const point=survey(vertices[j],vertices[j+1],vertices[j+2]);
+      if(point.y>1.95&&point.y<4.2&&point.z>0&&point.z<2){
+        for(let i=0;i<controls.length;i++)nearest[i]=Math.min(nearest[i],point.distanceToSquared(controls[i]));
+      }
+    }
+  }
+  // World coordinates in these vertex buffers are float32.
+  const worst=Math.sqrt(Math.max(...nearest));
+  assert.ok(worst<.0002,'Furthest vault point from a plaster vertex '+worst);
+  const checks=vaultChecks(cameras);
+  assert.equal(checks.length,39);
+  for(const {id,edge,photo,model:[x,y],pixels} of checks){
+    const {width,height}=cameras[id];
+    assert.ok(x>=0&&x<=width&&y>=0&&y<=height);
+    assert.ok(Math.abs(Math.hypot(photo[0]-x,photo[1]-y)-pixels)<.02);
+    // A development guard on local shape, separate from pose validation.
+    assert.ok(pixels<width*.01,id+' '+edge+' at '+photo+' misses by '+pixels+' px');
+  }
 });

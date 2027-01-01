@@ -21,8 +21,8 @@ function archBand(P,m,c,x,y,z,r,h,w,d=0,n=20,side=0){
   if(d)P.face(m,c,at(i,0,0),at(i+1,0,0),at(i+1,0,d),at(i,0,d),.8)
  }
 }
-function portal(P,z,w,y,h,top,depth){
- const edge=(j,t)=>[w*cos(PI*j/40),y+h*sin(PI*j/40),z+t]
+function portal(P,z,w,y,h,top,depth,rear=w){
+ const edge=(j,t)=>[(t?rear:w)*cos(PI*j/40),y+h*sin(PI*j/40),z+t]
  P.strip('wall',shell,40,(j,s)=>{
   const q=edge(j,0)
   return s?[q[0],top,z]:q
@@ -294,6 +294,18 @@ function flower(P,t,r,y,radius){
  oval(0,0,.01,radius*.36,radius*.36,.014)
 }
 
+// Measured from the intervening spans, separate from the rim centres.
+// Twelve arms are cast on a shared profile with slight changes in sag.
+const bend=[.006,.023,.018,.017,.01,-.009,-.04,-.013,-.047,-.042,-.022,-.044]
+function outerArm(i,reach,level){
+ const sag=bend[i]
+ return [[.056,3.656],[.109,3.539],[.199,3.432],[.315,3.378],[.482,3.336],
+  [.612,3.343],[.719,3.377],[.778,3.406],[.809,3.453]].map(([r,h])=>{
+  const f=r/.81
+  return [reach*f,h+(level-3.68)*f+sag*sin(PI*f)]
+ })
+}
+
 function lampHead(P,t,r,y){
  const {point,oval}=ornament(P,t,r,y)
  const profile=[
@@ -339,11 +351,11 @@ function lampCup(P,t,r,y,i,high){
  turn(P,'gilt',gilt,x,y,z,profile.map(([v,w])=>[v*scale,w*scale]),24)
  // Slightly different inclinations, especially the two outer diagonals.
  // The offsets describe the tips in the casting frame, before its tilt.
- const [dx,dz]=high?[0,0]:[
+ const [dx,dz]=high?[[0,.06],[0,0],[0,0],[-.012,.049],[.036,.033],[-.01,.036]][i]:[
   [-.021,.013],[-.015,.007],[0,0],[0,0],[-.004,0],[-.034,0],
   [-.012,0],[.073,-.012],[-.004,.01],[-.002,-.006],[-.043,.004],[.019,-.018],
  ][i]
- const height=high?.394:.462,base=y+.082*scale
+ const height=high?.405:.462,base=y+.082*scale
  function stem(m,colour,rows){
   P.sweep(m,colour,rows.length-1,14,(j,k)=>{
    const [h,w]=rows[j],s=(h-.082*scale)/(height-.082*scale),a=k*PI/7
@@ -389,8 +401,7 @@ function chandelier(P,study){
     const rod=high?
      [[.053,3.791],[.15,3.854],[.247,3.846],[.334,3.796],[.416,3.785],
       [reach-.012,level-.115],[reach,level-.045]]:
-     [[.056,3.66],[.115,3.546],[.215,3.467],[.32,3.429],[.48,3.371],[.62,3.34],
-      [.733,3.344],[.795,3.38],[.81,3.432]].map(([r,h])=>[r*reach/.81,h+(level-3.68)*r/.81])
+     outerArm(i,reach,level)
     arm(P,t,rod,high?.01:.015,!high)
     // Binding bands and the curling ornament under each outer arm.
     if(!high){
@@ -511,7 +522,10 @@ export function glazedDoor(P,leaf=0){
 function doorJamb(P,s){
  const profiles=[
   [.116,.304,.34],[.456,.304,.34],[.492,.276,.308],[.524,.276,.312],
-  [.553,.228,.276],[.612,.214,.269],[.677,.205,.254],[.735,.246,.312],
+  // The right return has a flatter lower course, without the bulbous
+  // intermediate collar on the left.
+  ...(s<0?[[.562,.221,.272],[.735,.218,.273]]:
+   [[.553,.228,.276],[.612,.214,.269],[.677,.205,.254],[.735,.246,.312]]),
   [.771,.237,.302],[.788,.209,.27],[.936,.209,.27],[.957,.239,.30],
   [.98,.223,.276],[2.128,.223,.276],[2.153,.24,.293],[2.165,.271,.323],
   [2.185,.247,.303],[2.201,.275,.313],[2.277,.306,.328],[2.294,.337,.356],
@@ -547,20 +561,20 @@ function arcRelief(P){
 // LM-154 constrains both groins. The lower edge also enters the top two
 // corners of LM-155. Heights and offsets are estimates in the painter frame.
 export const vaultSegments=64
-export function westVault(side,t){
+export function westVault(side,t,study){
  const x=side*t*(1.981-.0035*side),arc=sqrt(Math.max(0,1-t*t)),bow=t*(1-t)
  const ridge=2.9+2.72*arc-bow*(.969-.571*t+1.165*t*t-.133*side)
  const lower=2.9+1.952*arc+bow*(-.015+.318*t+side*(-.077+.588*t))
- return [[x,ridge,t*(.557+.095*(1-t))],[x,lower,1.08]]
+ return [[study.vaultX(x,ridge),ridge,t*(.557+.095*(1-t))],[study.vaultX(x,lower),lower,1.08]]
 }
 
-function entranceVault(P){
+function entranceVault(P,study){
  for(const side of pair){
   // Sample more densely at the spring. Keep the groin shared by both webs.
   const count=vaultSegments
   const edge=(i,j)=>{
    const angle=(side>0?i:count-i)*PI/(2*count)
-   const [a,b]=westVault(side,sin(angle))
+   const [a,b]=westVault(side,sin(angle),study)
    return j===0?[a[0],a[1],-3.96]:j===1?a:b
   }
   P.strip('wall',shell,count,(i,t)=>edge(i,t))
@@ -571,7 +585,7 @@ function entranceVault(P){
    return a.map((v,k)=>v+(b[k]-v)*f)
   },false)
   // Close the run from the side spring to the return below it.
-  const [[x,y]]=westVault(side,1)
+  const [[x,y]]=westVault(side,1,study)
   P.face('wall',shell,[x,y,-3.96],[x,0,-3.96],[x,0,1.08],[x,y,1.08])
  }
 }
@@ -581,7 +595,9 @@ function vestibule(P,study){
  const B=P.block
  // Opening viewed from inside, looking along +Z. Leave a full clear aisle.
  const {halfWidth,spring,crown,front}=study?.entrance??{halfWidth:1.24,spring:2.17,crown:3.52,front:1.08}
- portal(P,front,halfWidth,spring,crown-spring,study?5.14:5.51,1.6)
+ // The opening narrows behind the front arch to meet the stone jambs.
+ const rear=study?1.153:halfWidth
+ portal(P,front,halfWidth,spring,crown-spring,study?5.14:5.51,1.6,rear)
  for(const s of pair){
   if(study){
    // Return into the passage from either spring without a coplanar seam.
@@ -589,8 +605,8 @@ function vestibule(P,study){
    // Terminate the reveal at the spring. A full-height internal face
    // here casts a false vertical joint up the flat plaster.
    P.face('wall',shell,[l,0,front],[r,0,front],[r,5.14,front],[l,5.14,front])
-   P.face('wall',shell,[l,0,back],[r,0,back],[r,5.14,back],[l,5.14,back])
-   P.face('wall',shell,[l,0,front],[l,spring,front],[l,spring,back],[l,0,back])
+   P.face('wall',shell,[rear*s,0,back],[r,0,back],[r,5.14,back],[rear*s,5.14,back])
+   P.face('wall',shell,[l,0,front],[l,spring,front],[rear*s,spring,back],[rear*s,0,back])
   }else B('wall',shell,s*2.24,2.57,1.88,2,5.14,1.6,0,true)
   if(study){
    B('wall',warm,s*1.19,1.115,2.826,.166,2.23,.254)
@@ -641,9 +657,8 @@ function vestibule(P,study){
    B('wall',0xb79c7b,1.032*s,.524,2.751,.319,.033,.281)
   }
   if(study){
-   // Turn the skirting in to meet the plinth on each side.
-   B('oak',walnut,s*(halfWidth-.02),.204,1.865,.064,.157,1.57)
-   B('oak',walnut,s*1.201,.204,2.619,.098,.157,.062)
+   const tilt=Math.atan((halfWidth-rear)/1.6)
+   B('oak',walnut,s*((halfWidth+rear)/2-.014),.204,front+.8,.045,.157,1.6/cos(tilt),-s*tilt)
   }else B('oak',walnut,s*(halfWidth-.02),.204,1.89,.064,.157,1.6)
  }
  portal(P,2.663,1.161,2.23,1.179,4.013,.308)
@@ -653,16 +668,17 @@ function vestibule(P,study){
  if(study){
   // The floor in front, pale stone rise and darker sill are distinct.
   B('marble',0x9e806a,0,.163,2.88,1.707,.114,.54)
+  B('stone',0xb29b81,0,.137,2.485,1.644,.055,.257)
   B('stone',0xb29b81,0,.205,2.632,1.708,.031,.044)
   B('oak',walnut,0,.24,2.926,1.784,.04,.433)
  }else B('marble',0x9e806a,0,.19,2.87,2.12,.14,.5)
- B('plain',0x382725,study?-.391:-.366,.129,study?2.131:2.23,study?.926:.975,.012,study?.593:.44)
- turn(P,'plain',0x352625,-1.114,1.21,1.92,[[0,.046],[.045,.116],[.108,.157],[.134,.156]])
+ B('plain',0x382725,study?-.391:-.366,.129,study?2.076:2.23,study?.926:.975,.012,study?.547:.44)
+ turn(P,'plain',0x352625,-1.114,study?1.155:1.21,1.92,[[0,.046],[.045,.116],[.108,.157],[.134,.156]])
  if(study){
   B('plain',dark,-.113,3.879,.992,.124,1.322,.12)
   B('plain',dark,-.113,4.28,1.02,.683,.093,.12)
   crucifix(P,-.113,3.512,.893,.857,-1)
-  entranceVault(P)
+  entranceVault(P,study)
  }else{
   B('plain',dark,-.1,3.85,.992,.124,1.111,.12)
   B('plain',dark,-.1,4.139,1.02,.704,.085,.12)
