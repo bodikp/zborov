@@ -16,7 +16,7 @@ const none=()=>false
 // only when its town supplies a walking surface callback.
 export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fences=[],lots=[],
   at=identity,grid=identity,identifyFronts=false,pavedHeight,surveySurface=pavedHeight,surveyIntrusion=()=>0,
-  driveEnds={},beds={},bedSource='survey',onCourt=none,obstructs=none,top=()=>{},recordPaving}){
+  driveEnds={},parking={},beds={},bedSource='survey',onCourt=none,obstructs=none,top=()=>{},recordPaving}){
  const paths=[],access=[],borders=[],walls=outlines.slice()
  const point=([x,,z])=>grid(x,z)
  const grade=.35,pavingLift=.048
@@ -443,11 +443,52 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
  const {pave,meetWalk,acrossCourt,sections,finish}=approachPaving({
    batch,at,pavedHeight,surveySurface,surveyIntrusion,onCourt,roads,walks,paths,local,top,recordPaving,grade,pavingLift
  })
+ // A numeric parking proposal has no door of its own. Refit its road
+ // end in the finished world, keeping every existing threshold and route.
+ const pads=[]
+ function openParking(){
+   const garages=new Set(access.filter(e=>e.drive).map(e=>e.id))
+   for(const {id,publicFront,gate,line} of access){
+     const proposal=parking[id]
+     if(!proposal||!line||gate||publicFront||garages.has(id)||driveEnds[id])continue
+     const {drive:[mouth,tip],width:w}=proposal
+     const {lanes,edges}=local.get(id)
+     const lane=lanes.filter(l=>l.r>=1.6).sort((a,b)=>
+       distance(mouth,a.a,a.b)-distance(mouth,b.a,b.b))[0]
+     if(!lane)continue
+     const centre=project(mouth,lane.a,lane.b),normal=unit(sub(centre,tip))
+     const end=add(centre,normal,.12-lane.r)
+     if(mag(sub(end,mouth))>1||mag(sub(tip,end))<5.1||mag(sub(line.at(-1),end))>13)continue
+     const laneAxis=unit(sub(lane.a,lane.b))
+     if(abs(dot(laneAxis,normal))>.2)continue
+     // The road may be chopped into very short segments. Check the
+     // entire mouth against the carriageway, including adjoining spans.
+     if([-1,-.5,0,.5,1].some(s=>{
+       const p=add(end,perp(normal),s*w/2)
+       return !lanes.some(l=>l.r>=1.6&&distance(p,l.a,l.b)<l.r-.02)
+     }))continue
+     const reservation=segment(tip,end,w/2,id)
+     if([paths,borders,edges,walks].some(list=>list.some(q=>intersects(q,reservation))))continue
+     if(crossesCourt(tip,end,w/2))continue
+     let last,ok=true
+     for(let i=0;i<=12;i++){
+       const p=mix(tip,end,i/12),h=surveySurface(...at(...p))
+       if(obstructs(p,w/2)||i&&abs(h-last)>.15*mag(sub(tip,end))/12)ok=false
+       last=h
+     }
+     if(!ok)continue
+     const pad={id:id+'/parking',drive:true,w,width:w,roadWidth:lane.r*2,normal,centre,line:[tip,end],
+       ground:surveySurface(...at(...tip))+pavingLift}
+     pads.push(pad)
+     paths.push(reservation)
+   }
+ }
  function assemble(publicWays){
    for(const e of access){
      link(e)
      if(!e.line)e.reason??='obstructed'
    }
+   openParking()
    // Fit kerbs after reserving all paths but before cutting their aprons.
    publicWays?.()
    for(const e of [...access].sort((a,b)=>b.w-a.w)){
@@ -457,6 +498,7 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
      if(e.gate||identifyFronts)batch.part(e.id+(e.drive?'.drive':'.path'))
      pave(e)
    }
+   for(const pad of pads)pave(pad)
    finish()
    for(const e of access)if(!e.gate){
      if(identifyFronts)batch.part(e.id+'.garden')
@@ -469,5 +511,5 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
    for(const {a,b,r} of paths)shade(a,b,.72+r,.38)
  }
  return {front,threshold,fitEntrance,opening,connectPlots,assemble,shadeGround,plant,yardCover,frontGardens,blocked,
-   access,paths,borders,beds3D,planted,local}
+   access,paths,pads,borders,beds3D,planted,local}
 }

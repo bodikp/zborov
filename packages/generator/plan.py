@@ -1,5 +1,6 @@
 """Independent spatial plans for numeric L1 experiments. All distances in metres."""
 import math
+import json
 from hashlib import blake2b
 
 import numpy as np
@@ -8,7 +9,7 @@ from shapely import LineString, Point, STRtree, total_bounds, get_parts
 from shapely.ops import polygonize, unary_union
 from frontages import arrange
 from access import line_points
-from survey import Terrain, geometry, read_grid
+from survey import ROOT, Terrain, geometry, read_grid
 
 WIDTH = dict(primary=7.3, secondary=6.7, tertiary=5.9, residential=5.25, service=3.4,
              track=2.8, footway=1.55, cycleway=2, path=1.1, steps=1.7, pedestrian=6)
@@ -139,7 +140,18 @@ def frontage(poly, index, lines, roads):
     return sorted(options,key=lambda opt:opt[:3])
 
 
-def plan(place, folder):
+def plan(place, folder, *, profiles=True):
+    profile_path = ROOT/'worlds/sk'/place/'2026/frontage.json'
+    profile = json.loads(profile_path.read_text()) if profiles and profile_path.exists() else {}
+
+    # Address observations are applied only in the existing worlds. Keep
+    # them out of the statistical comparison, including the plan metadata.
+    profile.pop('accessObservations',None)
+    profile.pop('reviewedOpenings',None)
+    if profile:
+        for key in ('sharedEntry','trackShare','courtShare'):
+            if not 0<=profile[key]<=1:
+                raise ValueError(f'{key} must be a fraction')
     lots,ways = geometry(place)
     polys = [l[1] for l in lots]
     terrain = Terrain(place, read_grid(folder,place),total_bounds(polys))
@@ -231,12 +243,12 @@ def plan(place, folder):
         if flush and 'front' not in b:
             b.update(street=flush[0],front=flush[1],flush=True)
     shared_fronts(buildings,polys)
-    sidewalks,fences,zones = arrange(buildings,polys,roads,lines,water,paths,terrain)
+    sidewalks,fences,zones = arrange(buildings,polys,roads,lines,water,paths,terrain,profile)
     avoid = STRtree(zones)
     # A peak can lie over a stream, driveway or hedge even when the
     # trunk stands beside it. Search the measured crown for free ground.
     trees=terrain.plant(avoid,walls)
-    return dict(place=place,squares=[line_points(p.exterior) for p in plazas],terrain=terrain.record(),roads=roads,water=water,buildings=buildings,
+    return dict(place=place,**({"profile":profile} if profile else {}),squares=[line_points(p.exterior) for p in plazas],terrain=terrain.record(),roads=roads,water=water,buildings=buildings,
                 paths=paths,trees=trees,fences=fences,sidewalks=sidewalks,
                 shrubs=list(terrain.undergrowth(avoid,trees)))
 

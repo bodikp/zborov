@@ -1,3 +1,4 @@
+import accessPlans from '../../worlds/sk/bardejov/2026/access.json' with {type:'json'};
 import * as T from 'three';
 import {townAssembly,residentialFronts} from './town.js';
 import {seats,canopy} from '../architecture/cafe.js';
@@ -632,7 +633,7 @@ function gardens(batch,detail,lanes,walks,rows,height){
     const anchor=add(project(at,lane.a,lane.b),perp(axis),-(lane.r+4.8));
     const w=max(8.6,min(11.7,width-.25));
     const row=[id,...add(anchor,axis,-w/2),...add(anchor,axis,w/2),1,'steel','hedge',1.5-w/2];
-    const plot=streetPlot(row,(x,y,z)=>[x,height(x,z)+y,z],()=>false,{streetEdge:edge,entrance:entries.get(id)});
+    const plot=streetPlot(row,(x,y,z)=>[x,height(x,z)+y,z],()=>false,{streetEdge:edge,entrance:entries.get(id),proposal:accessPlans[id]});
     detail.add(anchor[0],grade(...anchor),anchor[1],plot.build);
     margins.push(plot);
   }

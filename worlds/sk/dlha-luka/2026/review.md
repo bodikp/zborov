@@ -83,3 +83,9 @@ Independent focused review of both 70825350 views recommended keeping the change
 [Focused check of cd804869 against c42ff0ea](../../../../docs/experiments/residential-approaches/README.md). The shared stair and path fit connects 70825285. It keeps all 112 previously connected walks and 17 drives. A trial moved 12 blocked doors down by 36–91 cm. The retained build keeps those thresholds and leaves 22 walks and one drive unresolved.
 
 In [Kostolna-01](cameras.json) and the reverse view, replacing the slab grid on part of way 436930810 gives a closer match to the continuous footway in [DL-FM-511738](evidence.json). Across the road, the gate and the tree shade survive. In the garden view, the fence still sits on the ground. Independent reviewer residential_eyes also found the verge too continuous and the far skyline too open. Check the wire fence, scrub, crossing wires and wooded rise against another view. The July 2023 image does not establish all 2026 conditions. Scores unchanged.
+
+## L1 access · MP-167
+
+44 plots accepted access changes from 103 proposals. Walks and drives share a single opening at 70825186 and 70825588. Two proposals (70825268 and 80058916) were withheld after aerial inspection near (−61,−356). Compare the placement against the grey paving beside each house. The same 130 of 153 entrances connect. Of the remaining 23, 13 are obstructed, four lack doors, three are too far, two have short setbacks and one permits vehicles only. The fresh comparison split evenly. The quieter road still needs better evidence on paired tracks.
+
+[Local profile](frontage.json) · [Access proposals](access.json) · [Aerial comparisons and limitations](../../../../docs/experiments/numeric-town/README.md). These changes concern inferred layout only. World scores have not been reassessed.

@@ -71,7 +71,7 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     geography=Path('places/sk/localities/zborov')
     for part in ['geo','terrain']:
         shutil.copytree(root/geography/part,stage/geography/part)
-    for name in ['1955/placements.json','2026/ground.json']:
+    for name in ['1955/placements.json','2026/ground.json','2026/access.json']:
         placements=Path('worlds/sk/zborov')/name
         (stage/placements).parent.mkdir(parents=True,exist_ok=True)
         copy(root/placements,stage/placements)

@@ -50,6 +50,10 @@ def check(path, town):
                 assert strip.intersects(road[b['street']]), row
         paths[row['id']]=strip
         strips.append(strip)
+    for row in data['paths']:
+        if 'viaDrive' in row:
+            assert row['viaDrive']==row['id']+'/parking'
+            assert paths[row['viaDrive']].covers(LineString(row['points']).interpolate(0.99,normalized=True)), row
     routes=STRtree(strips)
     contacts=0
     for j,strip in enumerate(strips):

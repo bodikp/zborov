@@ -421,3 +421,9 @@ connected street levels and checking the resulting approaches.
 [Duklianska-02](cameras.json) and [PX-df813eef](evidence.json) agree on the side of the public walk. The August 2024 photo has a red roof and screening tree at left, a more continuous boundary and much darker wooded hills. These are larger discrepancies than the gate seam. The camera and weather differ. This check leaves the world scores unchanged.
 
 The first pass with a continuous finish left diagonal bands along the walk in both directions. Independent reviewer residential_eyes flagged these in the stills and checked the updated views at 31bca5b1. The shared street renderer now supplies a surface normal for shadowing. The heavy ribs are gone and the gate pavers remain legible. A thin dark lip and softer fence masonry are visible in the fitted view. Check for motion shimmer during the next device walk.
+
+## L1 access · MP-167
+
+11 open parking strips passed the aerial selection from 66 physically feasible candidates outside excluded streets. Check (−431,−14) and (−107,725) for examples. The other sites retain their previous treatment. All 765 existing entrances connect. The fresh comparison split evenly. The survey model sometimes omits a credible field-side footpath. Existing world sidewalks remain in place.
+
+[Local profile](frontage.json) · [Access proposals](access.json) · [Aerial comparisons and limitations](../../../../docs/experiments/numeric-town/README.md). These changes concern inferred layout only. World scores have not been reassessed.

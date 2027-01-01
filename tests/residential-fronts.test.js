@@ -137,3 +137,42 @@ test('inferred gate widths follow the actual garage and steps, even with the gar
   entrance.garage=opening(3,true);
   assert(!make().driveLanding);
 });
+
+test('a shared L1 entrance reserves one slab, while fixed walks and garages take precedence',()=>{
+  const row=['one',-8,11,8,11,1,'steel','hedge'];
+  const proposal={drive:[[3,14],[3,3]],width:3.6,shared:true,tracks:false};
+  const make=(data,entrance)=>streetPlot(data,(x,y,z)=>[x,y,z],()=>false,{entrance,proposal});
+  const merged=make(row,door);
+  assert.equal(merged.plan.shared,true);
+  assert.equal(merged.plan.roads.length,1);
+  assert.equal(merged.plan.roads[0].width,3.6);
+  const f=network({});
+  f.connectPlots([merged],new Map([['one',door]]));
+  f.assemble();
+  assert.deepEqual(f.access[0].line.at(-1),[3,6.4]);
+  const fixed=make([...row,-3],door);
+  assert.deepEqual(fixed.plan.roads.map(r=>r.x),[-3,3]);
+  const garage={...door,toe:[-4,0,1],out:[-4,0,2],drive:true};
+  const paired=make(row,{...door,garage});
+  assert.equal(paired.plan.roads[1].x,-4);
+  assert.equal(paired.plan.shared,false);
+});
+
+test('open parking is optional, checks the actual lane and never creates an extra door',()=>{
+  const resolve=(x,options={})=>{
+    const f=network({parking:{one:{drive:[[x,13],[x,5]],width:2.65}},...options});
+    f.opening({id:'one'},door,false);
+    f.assemble();
+    assert.equal(f.access.length,1);
+    assert.deepEqual(f.access[0].centre,[0,15]);
+    return f.pads;
+  };
+  assert.equal(resolve(4).length,1);
+  const half=segment([-30,15],[4,15],2,'a');
+  assert.equal(resolve(4,{roads:[half,segment([4,15],[30,15],2,'b')]}).length,1);
+  assert.equal(resolve(4,{roads:[half]}).length,0);
+  assert.equal(resolve(0).length,0);
+  assert.equal(resolve(4,{driveEnds:{one:[4,13]}}).length,0);
+  assert.equal(resolve(4,{walls:[segment([2,7],[6,7],.1,'shed')]}).length,0);
+  assert.equal(resolve(4,{obstructs:()=>true}).length,0);
+});

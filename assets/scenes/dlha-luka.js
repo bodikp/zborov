@@ -1,3 +1,4 @@
+import accessPlans from '../../worlds/sk/dlha-luka/2026/access.json' with {type:'json'};
 import {groundSupport} from '../../packages/world/ground-support.js';
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {frame as local} from '../architecture/components.js';
@@ -74,7 +75,7 @@ export function plotPlans(height=grade,entrances){
   });
   // Survey-derived additions already exclude occupied footprints.
   return [...frontage.plots.map(row=>streetPlot(row,ground,inside,options(row))),
-    ...inferred.map(row=>streetPlot(row,ground,()=>false,options(row)))];
+    ...inferred.map(row=>streetPlot(row,ground,()=>false,{...options(row),proposal:accessPlans[row[0]]}))];
 }
 
 function streets(batch,plots,detail,height){

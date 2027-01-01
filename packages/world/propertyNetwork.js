@@ -3,6 +3,7 @@
 import {settlementCover} from '../../assets/ground/settlement.js'
 import {groundSupport} from './ground-support.js'
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'}
+import parking from '../../worlds/sk/zborov/2026/access.json' with {type:'json'}
 import driveEnds from '../../places/sk/localities/zborov/geo/drives25.json' with {type:'json'}
 import crossings from '../../places/sk/localities/zborov/geo/crossings25.json' with {type:'json'}
 import courts from '../../places/sk/localities/zborov/geo/forecourts25.json' with {type:'json'}
@@ -66,7 +67,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  const {top,height:walkingHeight}=groundSupport()
 
  const fronts=residentialFronts({batch,roads,walls,walks,fences,at,grid,pavedHeight,
-   surveySurface,surveyIntrusion,driveEnds,beds,bedSource:'yard25',onCourt,obstructs,top,recordPaving})
+   surveySurface,surveyIntrusion,driveEnds,parking,beds,bedSource:'yard25',onCourt,obstructs,top,recordPaving})
  const {access,paths,borders,blocked,beds3D,local}=fronts
  // The archived canopy is a thinned sample. Recover observed crowns near
  // buildings where the original sample leaves a gap. A canopy centre is

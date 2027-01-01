@@ -1,0 +1,34 @@
+{
+  "evidence": "MP-167",
+  "inference": "Detached plots with green strips, side lanes and a mix of separate walks and common entries. On the southern fringe the grass runs to the road.",
+  "sharedEntry": 0.48,
+  "residentialWalks": "one",
+  "walksByWay": {
+    "60335223": "none",
+    "51132293": "one",
+    "51132297": "one"
+  },
+  "trackShare": 0.55,
+  "courtShare": 0.26,
+  "adapter": "open",
+  "exclude": [
+    "Duklianska",
+    "Námestie Čsl. Arm.",
+    "SNP",
+    "Šarišská",
+    "Osloboditeľov"
+  ],
+  "reviewedOpenings": [
+    "50952009",
+    "50952014",
+    "50952098",
+    "50952147",
+    "50952187",
+    "50952215",
+    "50952337",
+    "51102909",
+    "50951828",
+    "50951973",
+    "813095836"
+  ]
+}

@@ -22,7 +22,7 @@ const stripes=new Set()
 // The surface at a drive/path crossing should have one owner.
 const emitted=new Map(),cells=new Map()
 function sample(grid,id,P,Q,R){
- if(id.includes('/'))return
+ if(id.includes('/')&&!id.endsWith('/parking'))return
  const [x,,z]=P,[u,,v]=Q,[a,,b]=R
  const cross=(u-x)*(b-z)-(a-x)*(v-z)
  if(Math.abs(cross)<1e-12)return
@@ -101,7 +101,10 @@ assert(edges>0)
 assert.equal(stripes.size,7)
 world.setup(2026)
 const town=estates[2026],{access,borders}=town.network
-for(const id of graded)assert(access.some(e=>e.id===id&&e.apron),id+' graded outside a road approach')
+// Open pads have no doorway. Apply the same surface, apron and route
+// checks while retaining the exact original threshold and marker checks.
+const approaches=[...access,...town.network.pads]
+for(const id of graded)assert(approaches.some(e=>e.id===id&&e.apron),id+' graded outside a road approach')
 const offsets=[],errors=[]
 for(const e of access){
  assert(Number.isInteger(e.steps)&&e.steps>=0&&(!e.drive||!e.steps),e.id)
@@ -141,7 +144,7 @@ for(const [id,f] of Object.entries(fronts)){
 // Measure the top visible surface, even where another drive owns the
 // shared paving. Include the corners on skewed and tapered approaches.
 const lips=[]
-for(const {id,apron} of access)if(apron){
+for(const {id,apron} of approaches)if(apron){
  const profile=Array.from({length:21},(_,i)=>{
    const [x,z]=at(...apron[0].map((v,j)=>v+(apron[1][j]-v)*i/20))
    const lip=supportAt(x,z)-surveySurface(x,z)
@@ -155,11 +158,12 @@ for(const {id,apron} of access)if(apron){
 lips.sort((a,b)=>a-b)
 console.log('Road connections',lips.length,'p95',lips[Math.floor(.95*lips.length)],
   'over 5 cm',lips.filter(v=>v>.05).length,'highest',lips.at(-1))
-assert.equal(lips.length,678)
+assert.equal(access.filter(e=>e.apron).length,678)
+assert.equal(lips.length,678+town.network.pads.filter(e=>e.apron).length)
 assert(lips[Math.floor(.95*lips.length)]<.02)
 assert(lips.at(-1)<.07,'raised edge above road')
 surfaces.clear()
-for(const {id,paving} of access)if(paving){
+for(const {id,paving} of approaches)if(paving){
  for(let i=1;i<paving.length;i++){
    const [a,b,c,d]=[...paving[i-1],...paving[i].slice().reverse()].map(p=>{
      const [x,z]=at(...p)
@@ -241,7 +245,7 @@ for(const {id} of villageLots){
 // Sample across the actual last cut in survey coordinates, independently
 // of the route test. The closest road segment can change at a junction.
 let mouths=0
-for(const e of access){
+for(const e of approaches){
  if(!e.sidewalk&&!e.forecourt){
    mouths++
    const [[x,z],[u,v]]=e.apron

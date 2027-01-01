@@ -1,0 +1,18 @@
+{
+  "evidence": "MP-167",
+  "inference": "Narrow approaches across short gardens. Many side yards have one broad opening. On the sampled lanes grass or private parking often meets the road.",
+  "sharedEntry": 0.63,
+  "residentialWalks": "none",
+  "walksByWay": {
+    "70825884": "none",
+    "57744240": "none",
+    "57744256": "none"
+  },
+  "trackShare": 0.34,
+  "courtShare": 0.42,
+  "adapter": "plots",
+  "accessObservations": {
+    "70825268": null,
+    "80058916": null
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "evidence": "MP-167",
+  "inference": "Compact front gardens on the approach to Sv. Jakuba, pavement along through streets, side access and occasional hard forecourts.",
+  "sharedEntry": 0.35,
+  "residentialWalks": "both",
+  "walksByWay": {},
+  "trackShare": 0.06,
+  "courtShare": 0.64,
+  "adapter": "street",
+  "streets": [
+    "Puškinova"
+  ]
+}

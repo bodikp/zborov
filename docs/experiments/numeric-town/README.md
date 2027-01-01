@@ -1,10 +1,83 @@
-# Three settlements from numbers alone
+# L1 streets from survey data and local observations
 
-Can we reconstruct a plausible street using only public geometry and laser heights? This experiment builds three separate L1 layouts. It leaves the existing worlds, scene manifests, visitor and Lab untouched.
+The [numeric generator](../../../tools/generate-town.py) accepts optional 2026 frontage profiles. It can still reproduce the original three survey layouts byte for byte with `--numeric-only`. The existing 2026 worlds consume a small set of access proposals from these plans. Their own geometry, terrain, doors, constraints and authored sites take priority.
+
+## Local profiles and access
+
+**Can someone reach the house, and does the street have a credible mix of entrances, gardens, paving and side access?** Retain every known building. Treat a visible contradiction as a reason to reconsider the proposal. Where the evidence is inconclusive, judge use of space and street character. This experiment does not score photorealism.
+
+A profile in `worlds/sk/<place>/2026/frontage.json` gives the shared solver local preferences. These are estimates based on [MP-167](../../../research/maps/README.md), the 2025 aerial orthophotography © GKÚ Bratislava, NLC, CC BY 4.0. A small visual sample cannot establish population frequencies. The numbers are conditional preferences, never quotas. The generator has no image input.
+
+- `residentialWalks` and optional `walksByWay` constrain additional inferred sidewalks. For one side, prefer more frontages. Retain mapped footways. An observation along a long way may be too broad for its entire length.
+- `trackShare` limits the use of wheel tracks on rough strips. `courtShare` allows a wider opening where a vehicle fits. Quieter roads have lower odds and narrower limits. The layout can continue toward a nearby mapped outbuilding. Compact closed road loops do not receive speculative parking.
+- `sharedEntry` favours joining a viable drive over breaking the boundary twice. Test grade, other approaches, width, obstructions and the distance saved. A paved drive supports a walking route. A track needs one widened walking strip. The three draws use separate bits from the stable building seed.
+- `accessObservations` is optional and belongs to the final placement pass only. A property key with a pair of points supplies a visible crossing in local metres, road end first. A null rejects that proposal, leaving the existing assembly in charge. The physical checks can still reject a visible alignment. Neither a drive nor a gate establishes parcel rights.
+
+### Review frames
+
+All centres are x,z in each local survey frame. Read 96 × 76.8 m north up at 800 × 640. The [sampler](../../../tools/sample-detached.mjs) and [aerial checks](../../../tools/check-town-aerial.py) give the MP-167 projections. Use the same centre in both output plans. The coordinate conversion to screen pixels is `[400+(u-x)/.12,320+(v-z)/.12]`. The data contain no aerial pixels.
+
+| Survey | Profile observations | Initial blind review, then iteration | Fresh comparison after revision |
+| --- | --- | --- | --- |
+| Bardejov | −111.63,478.42 | −131.43,394.24 · 40.72,320.97 | No further independent residential block in this narrow cut |
+| Zborov | −296.39,875.13 · −262.89,25.28 · 133.48,−104.29 · −450.1,922.6 | −682.15,973.75 · −390.37,−105.86 | −265.94,−119.11 · 29.59,−390.74 |
+| Dlhá Lúka | 137.74,−673.18 · 42.65,333.47 · 81.8,−253.45 · 37.01,−550.25 | 34.99,−848.61 · 38.77,137 | −168.93,−569.83 · 0.28,−52.01 |
+
+A separate reviewer read the six aerials before seeing the plans, then compared unlabelled alternatives in varying order. Look for a credible hierarchy of roads and verges, room for a car, repeated openings, clear connections to doors and usable garden space. Report ties and the largest contradiction in each view.
+
+On the first pass the reviewer preferred the new layout on three views, the original on one, and tied both Bardejov views. The review exposed a driveway onto a roundabout, urban wheel tracks, and too many thin strips. After fixing the loop and varying surface, width and depth, the same reviewer preferred the second pass in five of those six. These are **development results**. Wide pads then looked repetitive on quiet streets, so we limited them further.
+
+**The four fresh comparisons split evenly.** The revised plans better preserved interrupted grass margins on one Zborov street and consolidated paving at a bend in Dlhá Lúka. The baseline retained an apparent field-side footpath and paired tracks in the other two views. Both layouts missed some deep yard access. Some sections share a road with earlier samples. This is a small test of transfer to different sections within the same towns.
+
+### What changed across the full surveys
+
+| Survey | Twin tracks, before → after | Wider pads now | Walks newly joined to drives | Extensions toward service buildings | Inferred sidewalk length, before → after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bardejov | 20 → 1 | 3 | 2 | 0 | 0 → 0 m |
+| Zborov | 345 → 189 | 19 | 64 | 19 | 7,537 → 4,860 m |
+| Dlhá Lúka | 226 → 75 | 35 | 69 | 11 | 3,957 → 745 m |
+
+All 3,006 footprint rings survived. Building, water and fence checks passed. Other cross-property contacts fell from six to four. Unresolved fronts stayed at 159. Against the previous numeric revision, development hits fell from 27 to 26 of 36. On the five marked verges hits stayed at 14 of 20 and grass crossings fell from five to four of 19. Estimated paving over visible green fell from 17,355 to 16,361 m², but increased in Bardejov from 267 to 302 m². Losing a real footpath would also reduce this metric.
+
+### Transfer to the 2026 worlds
+
+Run the commands below from the repository root with the dependencies and inputs under [Run](#run). The two generation commands each take the same three [public survey grids](../../../research/maps/property-lidar.md).
+
+```sh
+python3 tools/generate-town.py /tmp/lls-output /tmp/baseline --numeric-only --plan-only
+python3 tools/generate-town.py /tmp/lls-output /tmp/profiles
+python3 tools/check-town-layout.py /tmp/profiles
+node tools/check-town-approaches.mjs /tmp/profiles
+python3 tools/check-town-verges.py /tmp/baseline /tmp/profiles
+python3 tools/town-access.py /tmp/profiles
+node tools/check-world-access.mjs /tmp/assembled
+```
+
+The [exporter](../../../tools/town-access.py) checks the small, generated `access.json` files by default. Pass `--write` to refresh them after reviewing the plans. Review the Zborov public file and refresh its fingerprint in `tools/world-files.json` when it changes. The [world check](../../../tools/check-world-access.mjs) exports the actual strip coordinates and widths on adapted properties for comparison, including original walks. Its output excludes unrelated sites. Gate coordinates are derived from the composed template after fitting. Report the numbers accepted separately from the numbers proposed.
+
+| World | Eligible proposals | In access.json | Properties adapted in world | Connected entrances |
+| --- | ---: | ---: | ---: | ---: |
+| Bardejov | 9 | 9 | 2 | 48 / 48 |
+| Dlhá Lúka | 105 | 103 | 44 | 130 / 153 |
+| Zborov | 236 | 11 | 11 | 765 / 765 |
+
+The three worlds retain their own streets, sidewalks, building positions, authored routes and fitted garages. Only selected L1 access crosses over. The survey counts above describe alternative full layouts, not 3,006 replacements in the visitor worlds. Door counts cover the existing approach networks and do not count new open parking as a door.
+
+- In Bardejov, use the existing L1 street plots on Puškinova. Two accept the proposed entrance. This small sample does not establish a pattern across Bardejov.
+- In Dlhá Lúka, use inferred boundaries. Two rejected proposals remain in the profile as negative observations. Two fitted plots share a drive and walk opening. The same 22 walks and one garage remain unresolved as before, including 13 obstructions and four missing doors.
+- Zborov already has extensive paving. Exclude authored corridors, then test openings against existing paths, lane width across short road segments, obstacles and slope. Of 236 candidates, 66 passed the physical checks. After reading their aerial crops, retain 11 in `reviewedOpenings`. Leave uncertain sites, vegetation conflicts and potential duplicates alone. This is a conservative selection of plausible parking strips. Actual parking use is unknown.
+
+For visual spot checks of **assembled** access use 48 × 38.4 m crops centred on Bardejov (−113,376), Dlhá Lúka (201,68) and (−61,−356), and Zborov (−431,−14) and (−107,725). Draw the exported centre lines at their stated widths over MP-167. A footprint aligned with a roof may still miss a gate. The narrow grass strip, gate side and termination at a garage or outbuilding are particularly worth checking.
+
+A separate reviewer also checked these five overlays after filtering the proposals. None of the displayed vehicle strips clearly contradicted the aerial. At (201,68) the proposed drive sits slightly north of the apparent wheel tracks. At (−431,−14) the eastern drive appears to reach a carport roof. Its 2.65 m strip clears the nearest model footprint by 1.59 m. This check cannot establish actual roof overhang or headroom. Retained pedestrian paths also remain uncertain near shrubs in Bardejov and beside parked cars in Zborov.
+
+## Numeric-only baseline before world integration
+
+Can we reconstruct a plausible street using only public geometry and laser heights? This experiment builds three separate L1 layouts. This baseline was separate from the visitor worlds.
 
 [Current street comparisons](verges.jpg) · [Previous street comparisons](streets-2.jpg) · [First pass at street level](street.jpg) · [First pass from above](above.jpg) · [Elevation sources and checks](../../../research/maps/property-lidar.md)
 
-## Current result · street access and verges
+### Previous numeric result · street access and verges
 
 **27 of 36 development approaches now match. On five additional aerial sections, the generator found 14 of 20 visible access strips and crossed 5 of 19 marked grass intervals.** These additional checks are small, manually selected examples. They include misses and false positives. Never use the marks to place a gate.
 
@@ -105,7 +178,7 @@ From the repository root, use Node 24 with the locked dependencies, Python 3 wit
 
 ```sh
 python3 tools/extract-property-lidar.py /tmp/lls-cache /tmp/lls-output
-python3 tools/generate-town.py /tmp/lls-output exports/numeric-town
+python3 tools/generate-town.py /tmp/lls-output exports/numeric-town --numeric-only
 python3 tools/check-town-layout.py exports/numeric-town
 node tools/check-town-approaches.mjs exports/numeric-town
 ```

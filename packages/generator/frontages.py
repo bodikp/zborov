@@ -25,7 +25,143 @@ def cells(shape):
             yield u,v
 
 
-def arrange(buildings, polys, roads, lines, water, paths, terrain):
+def inferred_walk(profile, road, side, counts):
+    """Choose a continuous side per way. Surveyed footways remain independent."""
+    default = profile.get('residentialWalks','both') if road['kind']=='residential' else 'both'
+    rule = profile.get('walksByWay',{}).get(road['id'],default)
+    if rule not in ('none','one','both'):
+        raise ValueError(f'Unknown sidewalk treatment {rule}')
+    return rule=='both' or (rule=='one' and side==(1 if counts[1]>=counts[-1] else -1))
+
+
+def fit_parking(buildings, paths, public_index, terrain, profile, roads):
+    """Choose the usable width within each setback after accepting all routes.
+
+    A clear side yard can reach a nearby service wing. A shallow or obstructed
+    yard keeps the original narrow drive. Never widen into a neighbour's route.
+    """
+    kinds = {r['id']:r['kind'] for r in roads}
+    owners = {b['id']:b for b in buildings}
+    wings = defaultdict(list)
+    for b in buildings:
+        if 'parent' in b:
+            wings[b['parent']].append(Point(b['center']))
+    occupied = STRtree([LineString(p['points']).buffer(p['width']/2,cap_style=2) for p in paths])
+    placed = defaultdict(list)
+    for p in paths:
+        if '/' not in p['id']:
+            continue
+        key = p['id'].split('/')[0]
+        b = owners[key]
+        line = LineString(p['points'])
+        a,c = line.coords
+        # Independent repeatable draws for finish, layout and gate choice.
+        if (b['seed'] & 1023)/1024 >= profile['trackShare']:
+            p['surface']='paved'
+        def free(test,width):
+            # Ignore the centimetres laid into the kerb for the seam.
+            strip=LineString([test.interpolate(.35),test.coords[-1]]).buffer(width/2+.04,cap_style=2)
+            if any(k>=len(roads) or roads[k]['kind']!='footway'
+                   for k in public_index.query(strip,predicate='intersects')):
+                return False
+            if any(paths[i]['id'].split('/')[0]!=key for i in occupied.query(strip,predicate='intersects')):
+                return False
+            return not any(strip.intersects(q) for cell in cells(strip) for q in placed[cell])
+        # Extend only toward a measured outbuilding, never for variation alone.
+        axis=unit(a,c)
+        for extra in (8,5,3):
+            end=shift(c,axis,extra)
+            test=LineString([a,end])
+            if not any(w.distance(Point(end))<6 and w.distance(Point(c))>extra for w in wings[key]):
+                continue
+            if (free(test,2.65) and abs(terrain.at(*end)-terrain.at(*c))<.15*extra
+                    and terrain.clearance(c,end,2.65)<.18):
+                p.update(points=line_points(test),extended=True)
+                line=test
+                break
+        # Wide aprons are more plausible on a through road. On quieter
+        # lanes prefer a single bay and reserve more of the garden.
+        quiet = kinds[b['street']] in ('residential','service')
+        chance = profile['courtShare'] * (.45 if quiet else 1)
+        if (p['surface']=='paved' and (b['seed']>>10 & 1023)/1024 < chance
+                and 6<line.length<16):
+            for width in ((3.6,) if quiet else (4.8,3.6)):
+                if free(line,width) and terrain.clearance(*line.coords,width)<.23:
+                    p.update(width=width)
+                    break
+        if p.get('extended') or p['width']>3:
+            strip=line.buffer(p['width']/2+.03,cap_style=2)
+            for cell in cells(strip):
+                placed[cell].append(strip)
+
+
+def join_driveways(buildings, paths, public_index, terrain, share):
+    """Compare two gates with a single access into a side yard.
+
+    Reconsider only accepted pads. A rejected pad must never leave a walk
+    stranded in the garden. Keep the full approach to the original door.
+    """
+    owners = {b['id']:b for b in buildings}
+    parking = {p['id'].split('/')[0]:p for p in paths if '/' in p['id']}
+    areas = [LineString(p['points']).buffer(p['width']/2,cap_style=2) for p in paths]
+    occupied = STRtree(areas)
+    changed = defaultdict(list)
+    for walk in paths:
+        key = walk['id']
+        if key not in parking or 'via' in owners[key]:
+            continue
+        pad = parking[key]
+        drive = LineString(pad['points'])
+        door, landing = walk['points'][:2]
+        old = LineString(walk['points'][1:])
+        # Use solid paving directly. On wheel tracks widen the nearer
+        # ribbon for walking, leaving a green centre between the wheels.
+        if drive.length<5.35:
+            continue
+        separation = math.dist(old.coords[-1],drive.coords[0])
+        preference = share + .2*(separation<3.5) + .12*(drive.distance(Point(landing))<old.length)
+        if (owners[key]['seed']>>20)/4096 >= preference:
+            continue
+        wheel = pad['surface']=='tracks'
+        if wheel:
+            drive = min((drive.offset_curve(d) for d in (-.79,.79)),key=lambda l:l.distance(Point(landing)))
+        limit = min(drive.length-.65,drive.project(Point(landing)))
+        sight = terrain.clearance(landing,old.coords[-1],walk['width'])
+        fits = []
+        # Join at a right angle where clear, or step away from the
+        # foundation first. Protect a continuous 3 m private landing.
+        for station in (limit,limit-1.6,limit-3.2):
+            if station<3:
+                continue
+            end = drive.interpolate(station).coords[0]
+            run = math.dist(landing,end)
+            if run<1.4 or run>min(10,old.length*1.35+1.5):
+                continue
+            if abs(terrain.at(*landing)-terrain.at(*end))>.18*run:
+                continue
+            cost = terrain.clearance(landing,end,walk['width'])
+            if cost>min(.245,sight+.095):
+                continue
+            points = [door,landing,end]
+            if wheel:
+                points.append(drive.coords[0])
+            line = LineString(points)
+            strip = LineString([landing,end]).buffer(.61,cap_style=2)
+            if not line.is_simple or len(public_index.query(strip,predicate='intersects')):
+                continue
+            if any(paths[k]['id'] not in (key,pad['id']) for k in occupied.query(strip,predicate='intersects')):
+                continue
+            if any(strip.intersects(q) for cell in cells(strip) for q in changed[cell]):
+                continue
+            fits.append((cost+.014*run,line))
+        if fits:
+            walk.update(points=line_points(min(fits,key=lambda f:f[0])[1]),viaDrive=pad['id'])
+            strip=LineString(walk['points']).buffer(walk['width']/2,cap_style=2)
+            for cell in cells(strip):
+                changed[cell].append(strip)
+
+
+def arrange(buildings, polys, roads, lines, water, paths, terrain, profile):
     reserved = [line.buffer(r['width']/2+.12) for line,r in zip(lines,roads)]
     streams = [LineString(w['points']).buffer(w['width']/2+.55) for w in water]
     public = reserved+streams+[p.buffer(.18) for p in polys]
@@ -58,7 +194,9 @@ def arrange(buildings, polys, roads, lines, water, paths, terrain):
         group.sort()
         stations=[s for s,*_ in group]
         # A dense frontage on a through street is a candidate for an unrecorded walk.
-        if len(group)>=4 and roads[j]['kind'] in ('primary','secondary','tertiary','residential'):
+        counts={s:len(groups.get((j,s),())) for s in (-1,1)}
+        if (len(group)>=4 and roads[j]['kind'] in ('primary','secondary','tertiary','residential')
+                and inferred_walk(profile,roads[j],side,counts)):
             line=lines[j]
             parallels = line.offset_curve(side*(roads[j]['width']/2+1))
             for segment in get_parts(parallels):
@@ -100,6 +238,10 @@ def arrange(buildings, polys, roads, lines, water, paths, terrain):
             if setback>6 and not b.get('joins'):
                 trials.extend((off,7,setback-.65) for off in (min(along)+.85,max(along)-.85)
                               if abs(off)>2.1)
+            # A compact closed road loop is a traffic island, not a kerb
+            # to back a car onto. Leave mapped garage approaches intact.
+            if profile and lines[j].is_ring and lines[j].length<120:
+                trials=[]
             for off,gap,run in trials:
                 if not left-.45<off<right+.45 or b['tag'] not in ('yes','house','detached','bungalow'):
                     continue
@@ -194,6 +336,9 @@ def arrange(buildings, polys, roads, lines, water, paths, terrain):
             if paths[j]['id'].split('/')[0]!=path['id'].split('/')[0]:
                 blocked.add(i)
     paths[:]=[p for i,p in enumerate(paths) if i not in blocked]
+    if profile:
+        fit_parking(buildings,paths,public_index,terrain,profile,roads)
+        join_driveways(buildings,paths,public_index,terrain,profile['sharedEntry'])
     rear_paths(buildings,polys,paths,public,roads,terrain)
     # Cut all the openings at once, including approaches belonging to other houses.
     excluded = public+[LineString(r['points']).buffer(r['width']/2+.2) for r in sidewalks+paths]

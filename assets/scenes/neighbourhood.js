@@ -41,7 +41,7 @@ export function utilityLine(batch,poles,ground,height){
   }
 }
 
-export function streetPlot(row,ground,inside,{streetEdge,entrance}={}){
+export function streetPlot(row,ground,inside,{streetEdge,entrance,proposal}={}){
   const [id,x,z,u,v,side,pattern,form,walk]=row;
   const width=Math.hypot(u-x,v-z),a=(u-x)/width,b=(v-z)/width;
   // Keep the measured fence, interior and opening widths fixed. Fit the
@@ -72,7 +72,37 @@ export function streetPlot(row,ground,inside,{streetEdge,entrance}={}){
       catch(error){if(!(error instanceof RangeError))throw error} // Insufficient fence returns.
     }
   }
-  const plan=paired??accessPlan({...defaults,start:[start,0,-1.65],drive:[drive,0,-4.6]});
+  // Reproject the inferred car lane onto the actual boundary. A template
+  // may have moved the entrance or added a garage since the survey plan.
+  // Surveyed walk offsets, door access and paired garages take priority.
+  function fitLane(){
+    if(!proposal||entrance?.garage||entrance?.drive)return;
+    const [[X,Z],[U,V]]=proposal.drive;
+    const along=(X,Z)=>side*((X-(x+u)/2)*a+(Z-(z+v)/2)*b);
+    const normal=(X,Z)=>side*((Z-(z+v)/2)*a-(X-(x+u)/2)*b);
+    const near=normal(X,Z),far=normal(U,V);
+    if(near<-.3||near>8||far>-.6||near-far<.85*Math.hypot(U-X,V-Z))return;
+    const offset=along(X,Z)+(along(U,V)-along(X,Z))*near/(near-far);
+    const foot=entrance&&projected(entrance);
+    const shared=walk==null&&foot&&proposal.shared&&Math.abs(foot[0]-offset)<7&&
+      normal(entrance.toe[0],entrance.toe[2])<-6;
+    for(const w of new Set([Math.max(2.86,proposal.width),2.86])){
+      const limit=width/2-w/2-.72;
+      const pos=Math.max(-limit,Math.min(limit,offset));
+      if(limit<0||Math.abs(pos-offset)>3)continue;
+      const targets=walk!=null?[walk]:[foot?.[0],start,-start];
+      for(const px of targets){
+        if(px==null)continue;
+        try{
+          const candidate=accessPlan({...defaults,start:[px,0,-1.65],drive:[pos,0,-4.6],
+            driveWidth:w,tracks:proposal.tracks&&defaults.drainage!=='grass'&&!shared,shared:!!shared});
+          candidate.inferred=true;
+          return candidate;
+        }catch(error){if(!(error instanceof RangeError))throw error}
+      }
+    }
+  }
+  const plan=paired??fitLane()??accessPlan({...defaults,start:[start,0,-1.65],drive:[drive,0,-4.6]});
   const palette={metal:residentialFinish('metal','enamel',{color:pattern==='wire'?0x7b8851:0x394944}),
     paving:residentialFinish('paving',pattern==='wire'?'concrete':'pavers')};
   const planted=[];
@@ -93,7 +123,10 @@ export function streetPlot(row,ground,inside,{streetEdge,entrance}={}){
     const [px,py,pz,pw]=plan.roads.find(r=>r.role===role).path[0];
     return [-1,1].map(s=>edgePoint(px+s*pw/2,py,pz));
   }
-  const landing=corners('walk'),driveLanding=paired&&corners('drive');
+  // A shared opening has one vehicle slab. The door path meets a
+  // pedestrian-width section at its inner edge, never a second gate.
+  const landing=plan.shared?[-.56,.56].map(s=>edgePoint(plan.roads[0].x+s,.012,-4.6)):corners('walk');
+  const driveLanding=paired&&corners('drive');
   function build(batch){
     batch.part(id+'.edge');
     buildEdge(frame(batch,edgePoint),plan,{id,pattern,palette});

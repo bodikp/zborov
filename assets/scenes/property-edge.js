@@ -12,13 +12,16 @@ const granite=0x989082;
 
 // X follows the kerb, local Z runs from the plot line towards the road.
 // The same sections drive surfacing, gate clearances and planting masks.
-export function accessPlan({width,gateZ,roadZ,start,drive,bays=[],tracks=false,drainage='channel',mechanism='swing'}){
+export function accessPlan({width,gateZ,roadZ,start,drive,driveWidth=2.86,shared=false,bays=[],tracks=false,drainage='channel',mechanism='swing'}){
   const verge=roadZ-gateZ;
-  if(![width,gateZ,roadZ,...start,...drive].every(Number.isFinite)||verge<2||width<=0||
+  if(!(driveWidth>=2.6&&driveWidth<=4.8)||shared&&(tracks||bays.length||mechanism==='slide')||
+    ![width,gateZ,roadZ,...start,...drive].every(Number.isFinite)||verge<2||width<=0||
     !Object.hasOwn(mechanisms,mechanism)||!['ditch','channel','grass'].includes(drainage))
     throw RangeError('Invalid frontage');
   const roads=[];
-  for(const [role,[x,y,z],w] of [['walk',start,1.12],['drive',drive,2.86]]){
+  const openings=shared?[]:[['walk',start,1.12]];
+  openings.push(['drive',drive,driveWidth]);
+  for(const [role,[x,y,z],w] of openings){
     if(z>gateZ-.45)throw RangeError('No approach to gate');
     const path=[[x,y+.012,z,w],[x,.012,gateZ-.24,w],[x,.012,gateZ,w],[x,.012,gateZ+.24,w],
       [x,-.08,roadZ,w]];
@@ -26,7 +29,7 @@ export function accessPlan({width,gateZ,roadZ,start,drive,bays=[],tracks=false,d
   }
   // Two bays share a centred approach. Keep a full-width forecourt in
   // front of both doors, then taper gradually to the single gate.
-  const vehicle=roads[1];
+  const vehicle=roads.at(-1);
   if(bays.length===2){
     const [[a,,z],[b,,face]]=bays;
     const span=b-a+vehicle.width;
@@ -46,7 +49,7 @@ export function accessPlan({width,gateZ,roadZ,start,drive,bays=[],tracks=false,d
   spans.push([left,width/2]);
   if(mechanism==='slide'&&spans[1][1]-spans[1][0]<roads[1].gap+.55)throw RangeError('No room to slide');
   const grade=z=>.012-.092*max(0,z-gateZ-.24)/(verge-.24);
-  return {roads,spans,gateZ,roadZ,width,mechanism,drainage,grade,
+  return {roads,spans,shared,gateZ,roadZ,width,mechanism,drainage,grade,
     clear(x,z,margin=0){
       return roads.every(r=>{
         if(r.court&&z>=r.court[0][2]-margin&&z<=r.path[0][2]+margin){

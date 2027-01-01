@@ -306,3 +306,9 @@ Compared [MP-167 sheet 3-8](../../../../places/sk/localities/bardejov/README.md#
 [Focused check of cd804869 against c42ff0ea](../../../../docs/experiments/residential-approaches/README.md). At walking height on Kpt. Nálepku, the raised doors at Nos. 15, 17, 19, 21 and 23 retain their heights. The paths below their stairs now follow the bank. The paving at 21 and 23 reaches the public walk above the grass. Looking both ways on Puškinova, planting stays beside the gate and off the drive. All 48 walks remain connected. The inferred threshold at Nálepku 20 is 386 mm lower and needs a close view.
 
 At [Nalepku-01](cameras.json), the smaller leaf shapes help, but [BJ-FM-674877](evidence.json) shows fuller, joined crowns screening the doors and a less uniform boundary. It cannot verify stair counts. Independent reviewer residential_eyes saw the same remaining canopy gap and flagged breaks in the Puškinova kerb. This supplements the earlier review without rescoring the world.
+
+## L1 access · MP-167
+
+Two of nine proposals fit the existing L1 plots on Puškinova (118630657 and 118630420). All 48 registered entrances connect. The aerial near (−113,376) supports compact hardstandings. It cannot locate every gate. Both early blind comparisons tied. Further residential streets need independent samples.
+
+[Local profile](frontage.json) · [Access proposals](access.json) · [Aerial comparisons and limitations](../../../../docs/experiments/numeric-town/README.md). These changes concern inferred layout only. World scores have not been reassessed.
