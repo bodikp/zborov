@@ -1,6 +1,10 @@
 # St Margaret · West doors, nave and sanctuary
 
-**Hold for geometry.** The latest independent route review found a clear path through the west doors and along the aisle in both renderers. From the position of the original photograph the gallery still hides too much of the sanctuary arch. The photographed view remains A1/C2. Check the gallery depth and lens height together before moving the sanctuary. The other exterior approaches and the full church still need a fresh check on one revision.
+**Hold for geometry.** See the [newer west wings, gallery and side approach](returns/README.md) for trials 18 and 19. The eastward view reached A2/C2 in trial 18. Check the side windows and sanctuary walls from the new oblique views before release.
+
+## Earlier trial 15
+
+The trial 15 route review found a clear path through the west doors and along the aisle in both renderers. From the position of the original photograph the gallery still hides too much of the sanctuary arch. The photographed view remains A1/C2. Check the gallery depth and lens height together before moving the sanctuary. The other exterior approaches and the full church still need a fresh check on one revision.
 
 [Original, WebGL and Cycles at the same camera](grid.webp) · [13 stops in both renderers](route.webp) · [Camera, model and render records](manifest.json) · [Visitor route](../../../../../../../landmark-walkthrough.md)
 

@@ -1,0 +1,96 @@
+{
+  "status": "Rough visual review. Mixed development revisions. No final scores.",
+  "sheetSha256": "67ec8506ed57f30baa2b28fe6917bb8ba49026226544446e702a8093b442502b",
+  "rows": [
+    {
+      "camera": "KE-WM-43591043",
+      "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_(3).jpg",
+      "credit": "Ladislav Luppa",
+      "license": "CC BY-SA 4.0",
+      "date": "2015-09-23",
+      "trial": "R3",
+      "mesh": "f1f9d185d16b9e4c19d8b3a50298761fcd3554446efff1423e8765ee4cfad1c7",
+      "stations": "cd05fdbeb7d2c866674d1acc9437cf6970b4ab875918423e1424839771bf70a9",
+      "sha256": {
+        "photo": "e71f37f180f924888a2204335962d05efc47be8c773d9ab79d53bb380d5049ac",
+        "webgl": "2fb6e444f3f241699353ddfe44260c94eabe1711440e0d593cb090a53b54d3aa",
+        "cycles": "7ef82a1619a67054dc4d881901e13b1fea0c9f24590fb08fb8514503089b9117"
+      }
+    },
+    {
+      "camera": "KE-WM-81303443",
+      "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_R%C3%A1kocziho_krypta.jpg",
+      "credit": "Ladislav Luppa",
+      "license": "CC BY-SA 4.0",
+      "date": "2019-07-18",
+      "trial": "R2",
+      "mesh": "2365965f6d2c637d3ecfe38a3772ea8b316ffc722a59101154475c28d4218286",
+      "stations": "68bd75407666c930f93e611013d676640e54e9e94fd3ad1660cee00692c47be5",
+      "sha256": {
+        "photo": "3943059aab3d6beba87c87cc3815daad0b20400445d967ead298e1427b60450e",
+        "webgl": "7354ed796fdf57631164343ba68cf22c3e71552a0c639b0ba419d28ccb2e4c4e",
+        "cycles": "087ad06a3d569890edcc2bb148fb95e6ab313b18a13702b24daf24d9d178774c"
+      }
+    },
+    {
+      "camera": "E08",
+      "source": "https://www.freemap.sk/#map=18/48.998358333333336/21.23973888888889&layers=X~I&show=gallery-viewer/730944",
+      "credit": "Alderamín",
+      "license": "CC BY-SA 4.0",
+      "date": "2026-04-25",
+      "trial": "Exterior study",
+      "mesh": "1535b85dae3355119a4b314bd494264216f30d7a37cf0596d1504a0e18f49593",
+      "stations": "acbb9ce756f12b1bba6529d899e4d6e5f7f0554adc911b1c691dcfc50c3dd68f",
+      "sha256": {
+        "photo": "39178f2d11e20e06b2aebe3944791bddb8007333d26ebf61fed2d22927ba2532",
+        "webgl": "8e7f2a087a959836c7f5fc9f542a553b65a097372c765e2ed0569e47413bda5e",
+        "cycles": "c4c61a5f33b733a4e8bd998486765d724614b149116e8677774c864d8e160464"
+      }
+    },
+    {
+      "camera": "H07",
+      "source": "https://commons.wikimedia.org/?curid=62118556",
+      "credit": "Palickap",
+      "license": "CC BY-SA 4.0",
+      "date": "12 August 2017",
+      "trial": "Nave study",
+      "mesh": "1535b85dae3355119a4b314bd494264216f30d7a37cf0596d1504a0e18f49593",
+      "stations": "c5cd106643e77ebe5cd09811f260e56265c2944b19a203fdcc605cbd239b0847",
+      "sha256": {
+        "photo": "08bc705b162669a53666586f328e3220161b40e7ed0617b93ebcd7c923c565e3",
+        "webgl": "1bd229d21128b6110b97b874cbecf379d6e2248487d543ef24de71a7d9923359",
+        "cycles": "d9460997f5584951aac291c4ebfe0c87147cbf9f6975415bc2d31a3ce59a7d09"
+      }
+    },
+    {
+      "camera": "LM-MARG-06",
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia53.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "license": "CC BY 3.0",
+      "date": "2011-08-05",
+      "trial": "Trial 19",
+      "mesh": "33962d109605a2115794cb38ec8c3756eef74dffb72ba2db1ec1cb73c615aa67",
+      "stations": "287da4640e68dcd9feebf7ce1b054e9fca7af0f272bfd2be8977d764581a17fb",
+      "sha256": {
+        "photo": "041ccd397b267e38ba84a040747b86a0ccd71fa1de9ef0de622058b9ba3086bb",
+        "webgl": "26923e16475fd14e3cf8a3bbc2fe3a968a1bea36f38f950020b889bc68f74e89",
+        "cycles": "813cb82d05c2c921e4162374ffe5a506670f6a75d1f3d24d17e294702caf6c0e"
+      }
+    },
+    {
+      "camera": "LM-153",
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia49.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "license": "CC BY 3.0",
+      "date": "2011-08-05",
+      "trial": "Trial 19",
+      "mesh": "33962d109605a2115794cb38ec8c3756eef74dffb72ba2db1ec1cb73c615aa67",
+      "stations": "287da4640e68dcd9feebf7ce1b054e9fca7af0f272bfd2be8977d764581a17fb",
+      "sha256": {
+        "photo": "f293594a36b345f525dcdd49694ef9ee309b42d87d435931fdb7e2e711ffe9b4",
+        "webgl": "b03bab0317fbf9165a3a08b992152f39f2edb093f33a081b696237e58d1c1f4f",
+        "cycles": "9d0ca792f11dc03a0d62f58e667fcd87e564cfd3c913c15fcf5194d620b9c15c"
+      }
+    }
+  ]
+}

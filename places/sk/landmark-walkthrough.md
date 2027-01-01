@@ -8,6 +8,27 @@
 | [St Nicholas, Prešov](localities/presov/landmarks/mikulas/2026/target.md) | 31 | Open · [south entrance](localities/presov/landmarks/mikulas/2026/accuracy/route/south/README.md) · [exterior and side aisles](localities/presov/landmarks/mikulas/2026/accuracy/route/README.md) · [nave](localities/presov/landmarks/mikulas/2026/accuracy/nave/walk/README.md) |
 | [St Margaret, Zborov](localities/zborov/landmarks/margaret/2026/target.md) | 8 | Open · [14 views and west entrance](localities/zborov/landmarks/margaret/2026/accuracy/walk/README.md) · [earlier vestibule work](localities/zborov/landmarks/margaret/2026/accuracy/sculpture/README.md) |
 
+## Rough review and order of work
+
+[Six photo comparisons with WebGL and Cycles](landmark-walkthrough.webp) · [Credits, source links and revision hashes](landmark-walkthrough.json) · [Zborov roof and interior checks](localities/zborov/landmarks/margaret/2026/accuracy/walk/returns/README.md)
+
+**Hold all three for now.** Three independent reviewers inspected the existing development views, one reviewer per church. The sheets span several revisions. These findings set priorities. They confer no new building score. Only a visible error large enough to change the visitor experience or force substantial surface work belongs in this round of repairs.
+
+| Priority | Repair first | Check before changing more geometry |
+| --- | --- | --- |
+| 1 · Prešov | E08 and E15 show a second low north doorway and a deep arcaded porch with paired supports. In the trial a tall window takes the doorway's place. E06 and E07 also need the lower choir roof, blind opening and smaller lights. Check H01, H07 and H09 together for the diamond ribs and full altar crown. | The revised south porch connects. H03 and D01 hide the aisle and a tall side light in projection. Check the camera pair against the same posts before moving pews or supports. Inspect the west passage, organ, north interior, tower flights and bells. |
+| 2 · Košice | Trace one complete ribbed bay from below before repeating it. KE-FM-335227 and KE-WM-43591043 lose the deep diamond pattern. In KE-WM-81303443 and KE-WM-11243155 two rear fields meet above the central tomb. The model has three. KE-FM-335215 needs a crossbeam and bracing under the bells. | Confirm whether pews actually crowd the choir in KE-WM-43587403 by moving a step forward and checking eye height. The paired north openings and spires are present. Verify open clearance, crypt stairs and the tower route. |
+| 3 · Zborov | Inspect the two triangular projections behind the lectern and the tall nave window frames against the vault. Check the inside and outside of a single bay in section, then correct any impossible connections. | The west openings, roof joins, porch and gallery have changed. Check the last polygonal bay in LM-MARG-07 against the other obliques. Confirm the closed entrance state as well as the open walk. The north and east returns have sparse photo coverage. |
+
+**Stopping rule.** Fix confirmed large errors in shared geometry, then recheck them from nearby positions. Freeze each church once and have a fresh independent reviewer walk every area below in both renderers. Record a short decision for each area. Reopen only for a major visible defect or an area that could not be judged. Keep numerical refinement, fine sculpture and ornament, small profile differences and individual score upgrades for the later accuracy review. The register stays intact.
+
+**First realism pilot after clearance.** Use the Zborov side entrance and nave. The exterior tests plaster, metal, plinths and glazing together. The interior tests wood, floor and stone relief. Keep the neutral cameras as controls so material effects can be distinguished from geometry changes.
+
+The comparison uses full, resized photographs. The first four are [CC BY-SA 4.0][sa] and the Zborov pair are [CC BY 3.0][by]. Original links, dates, authors, licences and file hashes are in the comparison record. The terrain under Zborov uses the [local survey](localities/zborov/survey.md). The Košice crypt and Prešov comparison rows precede the latest entrance work. Confirm the same faults on current geometry before editing.
+
+[sa]: https://creativecommons.org/licenses/by-sa/4.0/
+[by]: https://creativecommons.org/licenses/by/3.0/
+
 ## What stops texture work
 
 - **Major visible error.** An important part is absent, miscounted, in the wrong place or visibly the wrong size or shape. Examples include a missing pair of portal spires, the wrong vault pattern, a pulpit hiding its neighbouring altar, a statue group with a different defining gesture, or a gallery cutting through an opening.

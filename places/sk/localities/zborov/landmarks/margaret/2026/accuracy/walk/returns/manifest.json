@@ -1,0 +1,1799 @@
+{
+  "scope": "Development only. Previous scores apply to their named revision. R deferred. Ground in trials 18 and 19 is diagnostic, absent in 15.",
+  "trials": {
+    "15": {
+      "mesh": "b1ae8447fd90b06fbe12897eb5d522cec3225bfc459a603b763b50ab6d09ab63",
+      "stations": "01e88aa91eae7ce11c60a4c06185b4d18cc12a2b60048fa99ec730cb2d8f8ef3",
+      "geometryCommit": "6c90fd9a3101a2db9609b9f7648742d8af39bcb1",
+      "reports": [
+        "M03-15.md",
+        "LM-MARG-06-15.md",
+        "LM-MARG-31-15.md"
+      ],
+      "views": {
+        "LM-MARG-06": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              758.4317291,
+              -144.005076,
+              -1905.8528838
+            ],
+            "target": [
+              764.6077561,
+              -141.5811529,
+              -1910.3229271
+            ],
+            "fov": 51.81059445443831,
+            "roll": 2.1250055269206176,
+            "shift": -0.04663783424888635,
+            "aspect": 0.7326362957430919,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded"
+          ],
+          "width": 1962,
+          "height": 2678,
+          "renders": {
+            "webgl": "78a54895ccfe3790ace729b4fc2b1981ebddf7bcad1608957136fd4c1fd7eeb2",
+            "clay": "c4f76274ff7d15a38974511427707ad3ee58dbcd29f92591639091d36c1c627a"
+          }
+        },
+        "LM-MARG-31": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              758.0831394,
+              -143.997121,
+              -1904.8697192
+            ],
+            "target": [
+              764.4233951,
+              -141.4946062,
+              -1909.0576277
+            ],
+            "fov": 61.4949038953017,
+            "roll": -0.8426135980686678,
+            "shift": -0.07486810238758641,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded"
+          ],
+          "width": 600,
+          "height": 800,
+          "renders": {
+            "webgl": "886dc6efc0ff6e8ac564615003030fe61baa7f64c687030c8e010ee05d3490aa",
+            "clay": "5afe3a5993d4570e9fbb5b2fc580ca54cd4c94322d8749405f963e390ddafd27"
+          }
+        },
+        "M02": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              739.2474828,
+              -144.3957211,
+              -1908.6372779
+            ],
+            "target": [
+              745.2670466,
+              -140.1129407,
+              -1911.7069103
+            ],
+            "fov": 67.90288976824024,
+            "roll": -0.74669595718549,
+            "shift": -0.04265379536852198,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded"
+          ],
+          "width": 768,
+          "height": 1024,
+          "renders": {
+            "webgl": "b3ff90ab72dbafce305d26e9ce7ad4f57c760ff39660b4590958e22c44fab0a8",
+            "clay": "a41ab86fe4140fad8a2ef338e106febb1be22f5955560b3c83c0292d14bd5d7f"
+          }
+        },
+        "M03": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              739.2926804,
+              -144.4391409,
+              -1929.8179447
+            ],
+            "target": [
+              745.4710871,
+              -139.8719645,
+              -1927.5890009
+            ],
+            "fov": 64.9631416997446,
+            "roll": 0.5922941746943647,
+            "shift": -0.08548737865393335,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded"
+          ],
+          "width": 768,
+          "height": 1024,
+          "renders": {
+            "webgl": "d338735af7b6461a19186dde329192c8e84a2d9f886c4a01083474d846e5420a",
+            "clay": "bfa8ffac8f578098a21b65247fd07e171bce0c1120d6448416bcfcdb5b537727"
+          }
+        },
+        "LM-153": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              759.8393217,
+              -144.77702,
+              -1920.9658716
+            ],
+            "target": [
+              767.6458636,
+              -144.3653126,
+              -1922.6654012
+            ],
+            "fov": 34.61052,
+            "roll": 0.42227,
+            "shift": -0.00666,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded"
+          ],
+          "width": 2304,
+          "height": 3072,
+          "renders": {
+            "webgl": "836a0ff3e03b43f02f865843610b1ba02c4dccd5622cce751e044554cf0c38ac",
+            "clay": "45bc6b784db4137058a6428c0165ce48ffcc468a6e539c30b67c53aabdcd5217"
+          }
+        }
+      }
+    },
+    "18": {
+      "mesh": "9989603234261aaf702167d431c38af399c1cb8ddc66b6b802022567818b0583",
+      "stations": "287da4640e68dcd9feebf7ce1b054e9fca7af0f272bfd2be8977d764581a17fb",
+      "geometryCommit": "51f54847c7042fcabf7a4cabe2b675acdd41c2e2",
+      "reports": [
+        "M02-18.md",
+        "M03-18.md",
+        "LM-MARG-31-18.md",
+        "LM-153-18.md"
+      ],
+      "views": {
+        "LM-MARG-06": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              758.4317291,
+              -144.005076,
+              -1905.8528838
+            ],
+            "target": [
+              764.6077561,
+              -141.5811529,
+              -1910.3229271
+            ],
+            "fov": 51.81059445443831,
+            "roll": 2.1250055269206176,
+            "shift": -0.04663783424888635,
+            "aspect": 0.7326362957430919,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1962,
+          "height": 2678,
+          "renders": {
+            "webgl": "10b47a3575f46e5e0ae9605c64b1fc4af40dd0b6fd8a53e466212ca13c9e616e",
+            "clay": "bd40fb80e62b1de1ead0be02e7e7d961259e5aed6572d277451a873f570819d0"
+          }
+        },
+        "LM-MARG-31": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              758.0831394,
+              -143.997121,
+              -1904.8697192
+            ],
+            "target": [
+              764.4233951,
+              -141.4946062,
+              -1909.0576277
+            ],
+            "fov": 61.4949038953017,
+            "roll": -0.8426135980686678,
+            "shift": -0.07486810238758641,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 600,
+          "height": 800,
+          "renders": {
+            "webgl": "1471fa915c0ec679427602407e88d318c5a1ddfc1345de53e07cc31188ba8275",
+            "clay": "a8b148c25de64bdb77a56611e8b1c47187f115737b64a8b8e15f267688a1226f"
+          }
+        },
+        "M02": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              739.2474828,
+              -144.3957211,
+              -1908.6372779
+            ],
+            "target": [
+              745.2670466,
+              -140.1129407,
+              -1911.7069103
+            ],
+            "fov": 67.90288976824024,
+            "roll": -0.74669595718549,
+            "shift": -0.04265379536852198,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 768,
+          "height": 1024,
+          "renders": {
+            "webgl": "678575294b5de4a12934f0f2a20d2fd104a83e002f65dab5cede4401d4ea65ca",
+            "clay": "1a8bef1bc3133b8b0e457f14a85eda170cffdf729aff51d73a05d1cb4390f01b"
+          }
+        },
+        "M03": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              739.2926804,
+              -144.4391409,
+              -1929.8179447
+            ],
+            "target": [
+              745.4710871,
+              -139.8719645,
+              -1927.5890009
+            ],
+            "fov": 64.9631416997446,
+            "roll": 0.5922941746943647,
+            "shift": -0.08548737865393335,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 768,
+          "height": 1024,
+          "renders": {
+            "webgl": "efb461abb8ee406de09206027e10bccc721fc711c981b29a4cd1b41694958467",
+            "clay": "d5da7bd8c18ae24b6890e3ddcc951c2feaf9783c29c7699869af04e51c779072"
+          }
+        },
+        "LM-153": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              759.8393217,
+              -144.77702,
+              -1920.9658716
+            ],
+            "target": [
+              767.6458636,
+              -144.3653126,
+              -1922.6654012
+            ],
+            "fov": 34.61052,
+            "roll": 0.42227,
+            "shift": -0.00666,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 2304,
+          "height": 3072,
+          "renders": {
+            "webgl": "b03bab0317fbf9165a3a08b992152f39f2edb093f33a081b696237e58d1c1f4f",
+            "clay": "56caa2e735883d28dd1828562a321e60d62cccc63c5244c0772647265e4d0f3d"
+          }
+        }
+      }
+    },
+    "19": {
+      "mesh": "33962d109605a2115794cb38ec8c3756eef74dffb72ba2db1ec1cb73c615aa67",
+      "stations": "287da4640e68dcd9feebf7ce1b054e9fca7af0f272bfd2be8977d764581a17fb",
+      "geometryCommit": "3979b2e41ac3b7ea0483257e49c36e43fc53ec2f",
+      "reports": [],
+      "views": {
+        "LM-MARG-06": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              758.4317291,
+              -144.005076,
+              -1905.8528838
+            ],
+            "target": [
+              764.6077561,
+              -141.5811529,
+              -1910.3229271
+            ],
+            "fov": 51.81059445443831,
+            "roll": 2.1250055269206176,
+            "shift": -0.04663783424888635,
+            "aspect": 0.7326362957430919,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1962,
+          "height": 2678,
+          "renders": {
+            "webgl": "26923e16475fd14e3cf8a3bbc2fe3a968a1bea36f38f950020b889bc68f74e89",
+            "clay": "813cb82d05c2c921e4162374ffe5a506670f6a75d1f3d24d17e294702caf6c0e"
+          }
+        },
+        "LM-MARG-31": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              758.0831394,
+              -143.997121,
+              -1904.8697192
+            ],
+            "target": [
+              764.4233951,
+              -141.4946062,
+              -1909.0576277
+            ],
+            "fov": 61.4949038953017,
+            "roll": -0.8426135980686678,
+            "shift": -0.07486810238758641,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 600,
+          "height": 800,
+          "renders": {
+            "webgl": "f2beaa449f5f31969d9c121251f8e65c863d49b7146447c0cf8de84328d37a2e",
+            "clay": "2f0b38ebc164df997074fd1b59b17c75a77b0b6853181baf703b8bc2d1ffd9a3"
+          }
+        },
+        "M01": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              740.4023838,
+              -144.5538669,
+              -1887.071462
+            ],
+            "target": [
+              744.8973476,
+              -141.7610188,
+              -1893.0710703
+            ],
+            "fov": 60.00972315763453,
+            "roll": -2.227536651089125,
+            "shift": -0.02294578238259458,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 768,
+          "height": 1024,
+          "renders": {
+            "webgl": "e0ceedbf3179c3cd7ff47936d671120a4986e16736eecb93dbecb392eede6c70"
+          }
+        },
+        "M02": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              739.2474828,
+              -144.3957211,
+              -1908.6372779
+            ],
+            "target": [
+              745.2670466,
+              -140.1129407,
+              -1911.7069103
+            ],
+            "fov": 67.90288976824024,
+            "roll": -0.74669595718549,
+            "shift": -0.04265379536852198,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 768,
+          "height": 1024,
+          "renders": {
+            "webgl": "a0c1afd6e1d130a58daa235ef7d97bb3e6512156cfff2ca53e54d2bfeb77d9fe",
+            "clay": "779d99de5a47d16a00e3277bd476bba0806af282a38ff0f205c55a558215aec4"
+          }
+        },
+        "M03": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              739.2926804,
+              -144.4391409,
+              -1929.8179447
+            ],
+            "target": [
+              745.4710871,
+              -139.8719645,
+              -1927.5890009
+            ],
+            "fov": 64.9631416997446,
+            "roll": 0.5922941746943647,
+            "shift": -0.08548737865393335,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 768,
+          "height": 1024,
+          "renders": {
+            "webgl": "14713e52ddf6d81262a615206f2b32d538829d4eca7561865355c8140d89422c",
+            "clay": "b242a80d66a6ec491d3684dea62cfaafb1f206939d8355cae16437b9ae145eec"
+          }
+        },
+        "LM-MARG-07": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              790.8059618,
+              -144.4754268,
+              -1908.1108379
+            ],
+            "target": [
+              784.9071397,
+              -140.6645732,
+              -1911.9424553
+            ],
+            "fov": 50.31612597404487,
+            "roll": 1.350020883376841,
+            "shift": 0.03944693370303512,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 2304,
+          "height": 3072,
+          "renders": {
+            "webgl": "f8cff48827f0d9702d459882ac1278f4893a3802548747930404e4d184752f09"
+          }
+        },
+        "LM-153": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              759.8393217,
+              -144.77702,
+              -1920.9658716
+            ],
+            "target": [
+              767.6458636,
+              -144.3653126,
+              -1922.6654012
+            ],
+            "fov": 34.61052,
+            "roll": 0.42227,
+            "shift": -0.00666,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 2304,
+          "height": 3072,
+          "renders": {
+            "webgl": "b03bab0317fbf9165a3a08b992152f39f2edb093f33a081b696237e58d1c1f4f",
+            "clay": "9d0ca792f11dc03a0d62f58e667fcd87e564cfd3c913c15fcf5194d620b9c15c"
+          }
+        },
+        "entry": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              754.2094375705012,
+              -144.45,
+              -1919.6922526083138
+            ],
+            "target": [
+              761.7530445281591,
+              -144.65,
+              -1921.3517241708842
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "ce5015fd788ecb14b940a391b35d1d84970251f2e3d60d3bf1fb58b2c9eab3bd"
+          }
+        },
+        "threshold": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              756.3868510011441,
+              -144.42,
+              -1920.205863969219
+            ],
+            "target": [
+              763.8715172956195,
+              -144.65,
+              -1921.6915323644012
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "483f96401d0e469ce7f9de24b3f91066684f3c27ab63a4d941b6a7a66f61138c"
+          }
+        },
+        "under-gallery": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              761.4261651918517,
+              -144.42,
+              -1921.25463189048
+            ],
+            "target": [
+              776.9940582941878,
+              -143.82,
+              -1924.527058142022
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "18f9118a4042b982cb7c59ba365349c24e59c77e59f75acd8e6ff893f5d4b430"
+          }
+        },
+        "aisle": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              769.4048147114024,
+              -144.42,
+              -1922.8068529476311
+            ],
+            "target": [
+              781.7789268881975,
+              -143.47,
+              -1925.4258632357087
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "55dcc635679ef29d247ca0ddf16290967b2ddb7921af11230b3cdda2665725f1"
+          }
+        },
+        "front-pews": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              775.4632641333035,
+              -144.42,
+              -1924.0260596090725
+            ],
+            "target": [
+              783.7147586359617,
+              -143.43,
+              -1925.6926085270081
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "0470538fccf6f4eab3759bb2074a0271e72e28f6a156e1a8fbe0524b46532a71"
+          }
+        },
+        "sanctuary": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              778.5105736493598,
+              -144.42,
+              -1924.6649132092664
+            ],
+            "target": [
+              784.6614601275456,
+              -142.95,
+              -1925.9159178143584
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "ff3aec9c2822ec2fca7b3bfcd1158119e7bedf161b10cc5847ebedeb0ceeb0ee"
+          }
+        },
+        "return": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              776.8170472662683,
+              -144.42,
+              -1924.3453918899834
+            ],
+            "target": [
+              763.6375151398327,
+              -144.01,
+              -1921.836210805248
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "4f34b70a30d02d9b8e320266206ef1d4777ec84eadd47abe67824b65969d467a"
+          }
+        },
+        "return-left": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              776.7388890156957,
+              -144.42,
+              -1924.6767374120377
+            ],
+            "target": [
+              763.6375151398327,
+              -144.01,
+              -1921.836210805248
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "f9c705c90e3c74a3e58614fa5b6edeb3407aad8ad9b4cca25183f3e28d4e1de6"
+          }
+        },
+        "west-door": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              765.3460440104307,
+              -144.42,
+              -1922.2192334926465
+            ],
+            "target": [
+              756.8223336872727,
+              -144.67,
+              -1920.3085862414002
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "2ff7c86a6fe6e208adac41119bb8222764fccbd1558c6b800c638b9627d06e2f"
+          }
+        },
+        "east-wall": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              797.5375131332524,
+              -144.47,
+              -1928.313538774605
+            ],
+            "target": [
+              787.7244012937165,
+              -142.82,
+              -1926.4885023101413
+            ],
+            "fov": 52,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "9a2325c422f7a12acb6618844d8fd3b28c2859e715e9dd7ece9b6c769550ce78"
+          }
+        },
+        "west-south": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              750.0266591714606,
+              -144.41,
+              -1911.7499559455478
+            ],
+            "target": [
+              761.8871599873502,
+              -142.07,
+              -1916.5463796642682
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "b6f4980dd81964bdf02eb5db36c90eff6033b963f1cb5e9f7cd590d886b2bcef",
+            "clay": "6aa7c85a87a561f377ad7bb63eaa0dde7b5a6a244576969a28ab2016ffbe9f7d"
+          }
+        },
+        "west-north": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              748.1238042696749,
+              -144.41,
+              -1928.2904998771737
+            ],
+            "target": [
+              764.1642652844173,
+              -142.07,
+              -1928.0766425084414
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "84ce613f224b4e757d4e4608985d12dbb18271673fb277b42f2a497cef4dc61a"
+          }
+        },
+        "north-approach": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              756.6441176939295,
+              -144.42,
+              -1930.3002834633253
+            ],
+            "target": [
+              763.1059091491583,
+              -143.23,
+              -1928.3266839668831
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "2c63e0865edcea6ab85475709a2e39b24ff850713c50e9a3bdeaed3340e66eb4",
+            "clay": "b3e9c81cf9073a99b4cfc60c983811b9105b77a1a57972f17a834efdb6e45453"
+          }
+        },
+        "north-door": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              758.9841392517976,
+              -144.43,
+              -1928.8534990548583
+            ],
+            "target": [
+              763.9128060381828,
+              -144.78,
+              -1929.5663607491315
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "bffde5f74fafecddad8cbaad55dec90a0ce1bcbdb8303bacfb747c2e9f291236"
+          }
+        },
+        "north-wall": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              763.8780397362661,
+              -144.4,
+              -1942.0003912526658
+            ],
+            "target": [
+              768.8977727423365,
+              -143.07,
+              -1929.1931889451923
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "2008fb982b466b309ce9b0372ecec4db2ce2e0e1b5ff0605afbe591598144d41",
+            "clay": "20addb2b41d833c95c3769314caf01c80d4ac42819b15443845a523f8bc586b0"
+          }
+        },
+        "north-east": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              786.8221848216286,
+              -144.37,
+              -1946.4131126574866
+            ],
+            "target": [
+              779.9814170118094,
+              -142.07,
+              -1928.8094866312929
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "4d40818ce7b7a1960a211b057d0854b496ea256ce877bd1a45d1ab6c9c154799"
+          }
+        },
+        "east-return": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              801.5951582916888,
+              -144.37,
+              -1921.9152544792908
+            ],
+            "target": [
+              787.5015646022972,
+              -141.47,
+              -1926.585845676409
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "04d635573e08a124ded4adbbc5c2a738137cdfb0113e5fc4eb2af67747c90ebd"
+          }
+        },
+        "south-east": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              793.8611533324688,
+              -144.37,
+              -1908.0984344194324
+            ],
+            "target": [
+              780.3211069021437,
+              -142.07,
+              -1918.895853140754
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "d930d5d9b681be0f335c29f39242146069db2b70c5a473eac7b4a6338bd14de9"
+          }
+        },
+        "south-porch": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              768.1303681145376,
+              -144.42,
+              -1907.0259004062464
+            ],
+            "target": [
+              772.2474120525894,
+              -144.07,
+              -1914.9926665714347
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "b26db2c38a373bb25299ae554fe57cfddda4f7d5198c06739ae755d49239d5c4",
+            "clay": "a2c24a58eb09583f82d0d33e3c5235b06987fc8f9804503c513639b67f33b547"
+          }
+        },
+        "side-door": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              765.8795079131335,
+              -144.44,
+              -1913.3906587326626
+            ],
+            "target": [
+              769.8083191032065,
+              -144.82,
+              -1914.3173922751657
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "34020e2bc0a6bec4cf85347bdadbe1e05eef11a5faac5df90f0b8acc408814da",
+            "clay": "9f88a507c0b6930df9b598811b9c9f7ffc957d52876a6d4b56a2d3256d08bfef"
+          }
+        },
+        "south-approach": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              761.166130762771,
+              -144.44,
+              -1911.1295782587524
+            ],
+            "target": [
+              767.0556479596714,
+              -142.62,
+              -1916.6662163177468
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "7338a4e3fadf5a2e35378bd624a835eaad1c8e793a3b273f808a0c94dd4697ad"
+          }
+        },
+        "chapel-front": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              759.9618407573488,
+              -144.93,
+              -1908.3970374227742
+            ],
+            "target": [
+              754.6129773299001,
+              -144.93,
+              -1907.1353399492457
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "8573f1be9a4f621e65af4b97193f7e9c0d52f82ec4a4919b970a85e332d0e30e"
+          }
+        },
+        "chapel-west": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              740.6712988992971,
+              -144.93,
+              -1909.0435123262541
+            ],
+            "target": [
+              751.2995221093566,
+              -143.07,
+              -1906.35375744352
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "0bbd49700556c683d3bcac47d563330b411b73df4ebf185ca8e354d58c9ad9e8"
+          }
+        },
+        "chapel-east": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              759.2798167185667,
+              -144.93,
+              -1897.9425878043073
+            ],
+            "target": [
+              751.2995221093566,
+              -143.07,
+              -1906.35375744352
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "e118053bd3089faff98b34b02f8ba24ee789ff28dcfb58f3e51ce30bb0aba973"
+          }
+        },
+        "gallery-soffit": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              762.5845379104874,
+              -144.66,
+              -1921.4279328861417
+            ],
+            "target": [
+              766.1580687195054,
+              -143.63,
+              -1922.2508748696202
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "320f71ccf35bf2eeb1ce765e03aa68183ebb99681657e8f125f05f385e0075ac",
+            "clay": "b1e970d3cf3e5bfa142fc406e23ee8256c5f2ff963a46bfc564e78d72c5d86be"
+          }
+        },
+        "chancel-left": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              778.4705345443139,
+              -144.39,
+              -1925.5549071305413
+            ],
+            "target": [
+              784.9530205263169,
+              -144.94,
+              -1924.4256649302465
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "306d0797a596026ee352b0c816f92e86b53569bd2a1afd5375e06c98e9a19e31",
+            "clay": "c72e5fbb3c64a8c738ae52ded258aed108035ed61fdc2d652187ef7a39d46857"
+          }
+        },
+        "chancel-right": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              779.1541120494687,
+              -144.39,
+              -1923.2077165940216
+            ],
+            "target": [
+              782.8553663806126,
+              -144.94,
+              -1926.7091325885833
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightFolded",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "87d75a6516ee81b205946852a6402814935232a588ff2dd701913a6ae9893b77",
+            "clay": "0f960503ec76ae33399ea81a04d452d7d1ca19ef6a0651ee3949205a3170fe95"
+          }
+        },
+        "roof-north": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              752.3477768920927,
+              -120.07,
+              -1944.277496549733
+            ],
+            "target": [
+              770.2376284664377,
+              -140.07,
+              -1923.5129799956892
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "e2315a1a3a8d83d02939ff09eff071a1279d0eedd4e45854423f69399d14f566",
+            "clay": "a4875d0c53294eb909e82eb3f144b87361ee1c00de487468c47f3d92b468c0c5"
+          }
+        },
+        "roof-south": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              771.7567810543239,
+              -118.07,
+              -1895.8887917945906
+            ],
+            "target": [
+              770.6842470411381,
+              -140.07,
+              -1921.6195770125216
+            ],
+            "fov": 65,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "roles": [
+            "church",
+            "chapel",
+            "annex",
+            "leftFolded",
+            "rightShut",
+            "innerFolded",
+            "grade"
+          ],
+          "width": 1100,
+          "height": 825,
+          "renders": {
+            "webgl": "18fb516eac8ef9c375f4ef015b30fee2c673ed489da093839096efdf35ddc4fe",
+            "clay": "46c617b939a1fc3d14b56523ab9f2d22514d8eb6fe60cde1cd834c12a99d8608"
+          }
+        }
+      }
+    }
+  },
+  "sheets": {
+    "changes.webp": "7c4efd92a3711a7db81b081d30ac2cd7c12b7f00805bbdad27689e1cc6aa497c",
+    "inspection.webp": "7d09b0e1a971e5c2c10c2be1b66df780da91b48d9ec7e366be06a4e50964ac15"
+  },
+  "sources": {
+    "M02": {
+      "source": "https://www.zborov.sk/evt_image.php?img=8965&v=1779428873",
+      "credit": "Obec Zborov",
+      "date": null,
+      "rights": "Link only. No redistribution licence identified.",
+      "size": [
+        768,
+        1024
+      ],
+      "photoSha256": "f69eaaf977d6880ae81239f719bbb4dae94545842bbce037846c4f4aa45cc35f",
+      "priorUse": "Used in the 14-view baseline. No extra marks in the baseline.",
+      "role": "street · fit",
+      "scope": "West supports, portal, side bay, annex and overlap with the chapel. The tower masks the turret",
+      "features": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "P01",
+        "P02",
+        "P03"
+      ]
+    },
+    "M03": {
+      "source": "https://www.zborov.sk/evt_image.php?img=8966&v=1779428885",
+      "credit": "Obec Zborov",
+      "date": null,
+      "rights": "Link only. No redistribution licence identified.",
+      "size": [
+        768,
+        1024
+      ],
+      "photoSha256": "24170036cb516fce45de10fef372e3fa796cc0cfb98c2bbd4388e59f0bffae1d",
+      "priorUse": "Used in the 14-view baseline. No extra marks in the baseline.",
+      "role": "street · fit",
+      "scope": "Opposite oblique, both supports, slit windows, tower to nave joint and turret",
+      "features": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "P01",
+        "P02"
+      ]
+    },
+    "LM-MARG-31": {
+      "source": "https://www.pamiatkynaslovensku.sk/zborov-kostol-sv-margity-antiochijskej-11-foto-viliam-mazanec-8-2012",
+      "credit": "Viliam Mazanec",
+      "date": "2012-08",
+      "rights": "Link only. No redistribution licence identified.",
+      "size": [
+        600,
+        800
+      ],
+      "photoSha256": "d596ca96285ce506f6215c39d6f810c6475317e4d4fc0a5d8a750aa798ff1143",
+      "priorUse": "Used in the 14-view baseline. Both sets exposed during development.",
+      "role": "close · fit",
+      "scope": "Second annex angle, roof hips, three window heads, ground contact and drain",
+      "features": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05"
+      ]
+    },
+    "LM-MARG-06": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia53.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY 3.0",
+      "size": [
+        1962,
+        2678
+      ],
+      "photoSha256": "041ccd397b267e38ba84a040747b86a0ccd71fa1de9ef0de622058b9ba3086bb",
+      "priorUse": "Used in the 14-view baseline. No extra marks in the baseline.",
+      "role": "close · fit",
+      "scope": "Side annex, fanlight, window sequence, turret and roof breaks",
+      "features": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05"
+      ]
+    },
+    "LM-153": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia49.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY 3.0",
+      "size": [
+        2304,
+        3072
+      ],
+      "photoSha256": "f293594a36b345f525dcdd49694ef9ee309b42d87d435931fdb7e2e711ffe9b4",
+      "priorUse": "base14 used a 960 × 1280 derivative. The trial scales both axes to the original and keeps the same observations.",
+      "role": "interior · fit",
+      "scope": "East from the gallery soffit, both pew blocks, centre aisle, arch, vault and altar",
+      "features": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ]
+    }
+  }
+}
