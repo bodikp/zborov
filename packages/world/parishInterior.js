@@ -694,7 +694,7 @@ function vestibule(P,study){
 
 // Dark carved and gilt retable. The three tiers are proportioned from LM-153.
 // Shallow niches indicate the panel layout without inventing painted subjects.
-function retable(P){
+function retable(P,study){
  const B=P.block,z=-26.22
  B('oak',walnut,0,1.22,z,2.35,1.56,.59,0,true)
  const cornice=(y,w)=>{
@@ -704,12 +704,25 @@ function retable(P){
    B('gilt',brass,j/6,y-.07,z+.487,.048,.075,.061)
  }
  for(const [base,top,w,span] of [[2.12,4.42,3.28,.74],[4.56,6.29,2.69,.54],[6.4,7.83,1.18,.421]]){
-  const h=top-base,large=w>1.2
-  B('oak',walnut,0,base+h/2,z,w,h,.435)
+  const large=w>1.2
+  // The central panel continues above the shoulder niches. At nave
+  // distance the tier must step down on both sides of the centre.
+  const step=study&&base===4.56,shoulder=step?5.68:top
+  const middle=step?1.46:w
+  B('oak',walnut,0,(base+top)/2,z,middle,top-base,.435)
+  if(step)for(const side of pair){
+   const x=side*(middle+w)/4
+   B('oak',walnut,x,(base+shoulder)/2,z,(w-middle)/2,shoulder-base,.435)
+   for(const [dy,d] of [[-.065,.6],[0,.71],[.051,.64]]){
+    B('gilt',brass,x,shoulder+dy,z+.132,.916,.064,d)
+   }
+   turn(P,'gilt',brass,x,shoulder+.063,z+.192,[[0,.12],[.114,.066],[.192,.097],[.247,.035]],12)
+  }
   cornice(base,w)
   const posts=[-span,span]
   if(large)posts.push(-w/2,w/2)
   for(const x of posts){
+   const h=(abs(x)>span?shoulder:top)-base
    turn(P,'gilt',bronze,x,base,z+.37,[[.096,.117],[.25,.081],[h-.28,.073],[h-.14,.116]],10)
    for(const y of [.18,.27,h-.31,h-.21]){
     B('gilt',brass,x,base+y,z+.37,.223,.05,.237)
@@ -732,18 +745,27 @@ function retable(P){
    const paint=x?(lo>3?0x905030:0x99643f):large?0x963e2b:0x704834
    figure(P,x,lo+.04,z+.331,hi-lo-.11,paint,x?brass:0x3c5952)
   }
-  niche(0,span-.174)
+  if(study&&!large){
+   // The upper field is framed and flat. Its painted subject is deferred.
+   B('plain',dark,0,7.001,z+.245,.518,.698,.059)
+   for(const s of pair){
+    B('gilt',brass,.274*s,7.001,z+.327,.068,.814,.135)
+    B('gilt',brass,0,7.001+.381*s,z+.327,.58,.062,.135)
+   }
+   archBand(P,'gilt',brass,0,7.397,z+.388,.306,.17,.072,-.136)
+  }else niche(0,span-.174)
   if(large)for(const s of pair){
    const x=s*(span+w/2)*.5,r=(w/2-span)*.5-.144
    if(base<3){
     niche(x,r,base+.187,base+.91)
     niche(x,r,base+1.261,top-.216)
     turn(P,'gilt',brass,x,base+.945,z+.35,[[0,.063],[.101,.137],[.207,.068]],10)
-   }else niche(x,r)
+   }else niche(x,r,base+.196,shoulder-.181)
   }
   for(const s of pair){
    // Openwork at the sides breaks the hard outline. LM-153 gives the
    // alternating curls and extent, not a catalogue of individual motifs.
+   const h=shoulder-base
    const side=t=>s*(w*.5+.096+sin(t*PI)*(large?.333:.162))
    for(let j=0;j<6;j++){
     const t=(j+.5)/6,x=side(t),y=base+.121+(h-.193)*t,r=(h-.18)/12
@@ -766,7 +788,17 @@ function retable(P){
    }
   }
  }
- cornice(7.83,1.15)
+ if(study){
+  // Shallow lobed crest and a descending apron, read in outline only.
+  for(const s of pair){
+   turn(P,'oak',walnut,s*.318,7.766,z+.152,[[0,.236],[.216,.128],[.26,.048]],12)
+   B('oak',walnut,s*.657,1.891,z+.31,.31,.366,.24)
+   B('gilt',brass,s*.657,1.703,z+.31,.339,.068,.262)
+  }
+  archBand(P,'gilt',brass,0,7.842,z+.314,.385,.229,.065,-.191)
+  archBand(P,'gilt',brass,0,1.788,z+.397,.32,.128,.079,-.192)
+  B('oak',walnut,0,1.89,z+.259,1.175,.226,.201)
+ }else cornice(7.83,1.15)
  B('gilt',gilt,0,8.043,z+.26,.029,.201,.031)
  B('gilt',gilt,0,8.071,z+.26,.153,.027,.032)
  // Table on the separate raised step with a light textile and front ornament.
@@ -779,7 +811,7 @@ function retable(P){
    const x=sin(a)*.75*s
    P.face('gilt',i%2?gilt:brass,[0,.592,-23.206],[.01*s,.576,-23.206],[x+s*.024,.581+cos(a)*.714,-23.206],[x,.605+cos(a)*.714,-23.206])
   }
-  for(let j=0;j<2;j++){
+  if(!study||s>0)for(let j=0;j<2;j++){
    const x=s*(.718+.11*j)
    P.round('gilt',brass,x,-23.456,1.52,.037,.019,.196)
    P.round('plain',cream,x,-23.456,1.715,.02,.019,.23)
@@ -849,28 +881,54 @@ function sanctuaryFittings(P,gallery,clearance){
  B('wood',walnut,u,2.015,v+.24,.7,.62,.51)
 }
 
+// LM-153. Each springing has a central branch and a pair spreading
+// out above the splay. Fit the far ends into the curved chancel vault.
+// The reach in depth and the concealed surfaces are estimates.
+function chancelFan(P,s,z){
+ const foot=1.194,base=6.43
+ const ends=[[0,.95],[2.32,3.02],[3.32,.82]]
+ const profile=(u,i)=>{
+  const [x,d]=ends[i],a=PI*u/2,t=.24*u+.76*(1-cos(a))
+  const top=6.32+2.91*sqrt(1-(x/4.55)**2)+.057
+  return [s*(foot+(x-foot)*t),base+(top-base)*sin(a),z+.132+d*t]
+ }
+ // Close the triangular webs against the end wall and between branches.
+ const skin=(i,j,u,v)=>{
+  const p=profile(u,i),q=profile(u,j<0?i:j)
+  if(j<0)q[2]=z-.015
+  const point=p.map((x,k)=>x+(q[k]-x)*v)
+  point[1]+=.062+.12*sin(PI*v)*sin(PI*u)
+  return point
+ }
+ for(const [i,j] of [[0,-1],[0,1],[1,2],[2,-1]]){
+  for(let v=0;v<8;v++)P.strip('wall',shell,24,(u,b)=>skin(i,j,1-u/24,(v+b)/8))
+ }
+ for(const i of [0,1,2])P.sweep('wall',warm,24,12,(u,b)=>{
+  const [x,y,d]=profile(u/24,i)
+  const [X,Y,Z]=profile((u+.01)/24,i)
+  const dx=X-x,dy=Y-y,dz=Z-d,L=Math.hypot(dx,dz),len=Math.hypot(L,dy)
+  const a=b*PI/6,r=.077+.014*cos(3*a)
+  const along=r*dy*cos(a)/len,cross=r*sin(a)
+  return [x+(dx*along+dz*cross)/L,y-L*r*cos(a)/len,d+(dz*along-dx*cross)/L]
+ })
+}
+
 function chancel(P,study){
  const B=P.block
  for(const s of pair){
   // High lights are visible between the shoulders of the retable. Return
   // the plaster into the arch, leaving room for the upper tier in front.
   const light=study?.lancets
-  const x=light?light.axis+s*light.spacing:s*1.641,z=light?.z??-26.85
-  B('wall',shell,s*3.07,4.55,z-.14,2.426,8.55,.31)
-  B('wall',shell,x,2.351,z-.12,.717,4.21,.297)
-  if(light){
-   const {r,rise,head}=light,base=head-rise,foot=4.45
-   // Span the full reveal with one continuous window backing.
-   B('lumen',0xe4f2ff,x,(head+foot)/2,z-.14,2*r+.02,head-foot+.02,.041)
-   archBand(P,'wall',shell,x,base,z+.057,r,rise,.224,-.27)
-   for(const j of pair)B('wall',shell,x+(r+.112)*j,(base+foot)/2,z+.035,.224,base-foot,.348)
-  }else{
+  const x=s*1.641,z=light?.z??-26.85
+  if(!light){
+    B('wall',shell,s*3.07,4.55,z-.14,2.426,8.55,.31)
+    B('wall',shell,x,2.351,z-.12,.717,4.21,.297)
     B('lumen',0xddefff,x,5.543,z-.16,.587,2.186,.041)
     archBand(P,'lumen',0xe4f2ff,x,6.63,z-.135,.001,.001,.293)
     archBand(P,'wall',shell,x,6.63,z+.057,.293,.293,.241,-.27)
     for(const j of pair)B('wall',shell,x+.394*j,5.162,z+.035,.196,2.94,.348)
+    B('wall',shell,x,4.461,z+.087,1.103,.152,.568)
   }
-  B('wall',shell,x,4.461,z+.087,1.103,.152,.568)
   if(light&&s>0){
    // Return against the chancel wall behind the desk. Depth is provisional.
    B('wall',shell,5.51,2.11,-19.76,.74,3.96,.79)
@@ -883,10 +941,11 @@ function chancel(P,study){
   // behind the altar and the springing depth are approximate.
   // Spring from the inner reveal. The abacus overlaps both the
   // return and the turned foot, clear of the bright window opening.
-  const spring=light?s*1.247:x-s*.394,reach=z+.294
-  B('wall',0xc4ae8c,spring,6.323,z+.219,.207,.251,.255)
+  const spring=light?s*1.194:x-s*.394,reach=z+(light?.132:.294)
+  B('wall',0xc4ae8c,spring,6.323,z+(light?.098:.219),.207,.251,.255)
   turn(P,'wall',0xb79c7c,spring,6.245,reach,[[0,.066],[.086,.094],[.15,.116],[.205,.109]],16)
-  for(const direction of pair){
+  if(light)chancelFan(P,s,z)
+  else for(const direction of pair){
    P.sweep('wall',0xac9070,20,12,(i,j)=>{
     const a=i*PI/40,t=j*PI/6,r=.072+.016*cos(3*t)
     const span=direction<0?1.247:2.02
@@ -912,10 +971,10 @@ function chancel(P,study){
    B('gilt',brass,x+s*(w/2-.046),y,z+.137,.064,h,.03)
    B('gilt',gilt,x,y+s*(h/2-.046),z+.137,w,.06,.043)
   }
-  figure(P,x,y-h*.314,z+.116,h*.623,0x466764,0xb28549)
+  if(!study)figure(P,x,y-h*.314,z+.116,h*.623,0x466764,0xb28549)
  }
  if(study?.fittings)sanctuaryFittings(P,study.gallery,study.clearance)
- retable(P)
+ retable(P,study)
 }
 
 // Red wool with a repeating lozenge field and woven borders. Metric repeat
@@ -1012,8 +1071,24 @@ export function parishInterior(P,study){
   for(const [y,w] of [[2.48,1.256],[2.57,1.342],[2.94,1.319],[3.04,1.425]])
    B('wall',warm,s*2.151,y,-5.42,w*.828,.084,.784)
  }
- portal(P,-5.389,study ? 1.6 : 1.721,2.352,study ? .814 : .871,6.648,-.361)
- B('wall',shell,0,6.929,-5.544,5.97,.619,.688)
+ if(study?.gallery){
+  // LM-153 constrains the soffit, arch and capitals. Complete the return
+  // to the west passage with a plain deck. Its reverse is unphotographed.
+  portal(P,-5.389,1.6,2.352,.814,3.58,-.361)
+  for(const s of pair){
+   B('wall',shell,s*2.408,2.91,-5.57,1.616,1.35,.364)
+   B('wall',shell,s*2.56,1.841,-4.75,1.296,3.482,1.322)
+   B('wall',shell,s*2.82,1.35,-5.555,.78,2.507,.39)
+  }
+  B('wall',shell,0,3.656,-4.9,6.435,.212,1.85)
+  B('wall',warm,0,3.575,-5.795,6.523,.096,.149)
+  B('wall',shell,0,4.257,-5.661,6.405,1.01,.236)
+  B('oak',oak,0,4.788,-5.661,6.476,.088,.315)
+  for(const side of pair)B('wall',shell,side*3.081,4.24,-4.834,.24,1.05,1.443)
+ }else{
+  portal(P,-5.389,study ? 1.6 : 1.721,2.352,study ? .814 : .871,6.648,-.361)
+  B('wall',shell,0,6.929,-5.544,5.97,.619,.688)
+ }
  turn(P,'plain',0xc49060,study ? -.048 : -.232,study ? 2.997 : 3.036,-4.197,[[0,.006],[.004,.198],[.021,.232],[.146,.232],[.159,.251],[.171,.246],[.2,.248],[.217,.318],[.247,.333],[.287,.331],[.314,.247],[.482,.242]],32)
  // Shallow groin under the gallery, with a rendered lip on the aisle side.
  P.strip('wall',warm,40,(j,t)=>[-1.921*cos(j*PI/40),2.64+.878*sin(PI*j/40),t?-3.949:-5.396])

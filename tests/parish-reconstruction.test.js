@@ -79,6 +79,49 @@ test('west passage has real returns, levels and clearance with the leaves folded
   assert.ok(Math.abs(floor[2]-floor[6])<.001);
 });
 
+test('both sanctuary lights open through the wall, with no gaps above the arches',()=>{
+  const {checks,roles,camera}=cameras['LM-153'];
+  const origin=survey(...camera.eye);
+  const probes=[];
+  function probe(label,from,to,wall){
+    probes.push({label,ray:new Ray(from,to.sub(from).normalize()),wall,hit:false});
+  }
+  const marks=checks.controls.slice(1,3).map(([x,y,z])=>new Vector3(x,y,z));
+  const distance=[Infinity,Infinity];
+  for(const {x,y,z} of marks){
+    // View past the shoulders of the retable from the actual nave camera.
+    for(const depth of [.12,.28]){
+      probe('nave '+x+' '+depth,origin,new Vector3(x,y-depth,z),false);
+    }
+    // Also probe from outside. A twisted jamb could hide behind an
+    // apparently clear opening or leave a triangular hole at the eaves.
+    for(const [dx,dy,wall] of [
+      [0,-.4,false],[.074,-1,false],[-.074,-1,false],[0,-2,false],
+      [.28,-.5,true],[-.28,-.5,true],[0,.16,true],[0,.87,true],
+      [.21,.87,true],[-.21,.87,true],[0,-2.68,true]
+    ]){
+      const p=new Vector3(x+dx,y+dy,-31);
+      probe('outside '+x+' '+dx+' '+dy,p,new Vector3(p.x,p.y,z),wall);
+    }
+  }
+  const hit=new Vector3();
+  for(const {role,vertices,faces} of parishGeometry()){
+    if(!roles.includes(role))continue;
+    const points=[];
+    for(let i=0;i<vertices.length;i+=3)points.push(survey(vertices[i],vertices[i+1],vertices[i+2]));
+    for(let i=0;i<faces.length;i+=3){
+      const a=points[faces[i]],b=points[faces[i+1]],c=points[faces[i+2]];
+      if(Math.min(a.z,b.z,c.z)>-24||Math.max(a.y,b.y,c.y)<2.5)continue;
+      for(const p of [a,b,c])marks.forEach((m,j)=>{distance[j]=Math.min(distance[j],p.distanceTo(m));});
+      for(const q of probes){
+        if(!q.hit&&q.ray.intersectTriangle(a,b,c,false,hit)&&hit.z< -24)q.hit=true;
+      }
+    }
+  }
+  assert.ok(distance.every(d=>d<.001),'photographic check points must remain on the window heads');
+  for(const {label,wall,hit} of probes)assert.equal(hit,wall,label);
+});
+
 test('a folded door is the same leaf swung inward, with all panels intact',()=>{
   const parts=parishGeometry();
   for(const name of ['right','left','inner']){

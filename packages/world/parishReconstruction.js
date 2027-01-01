@@ -39,7 +39,9 @@ const dimensions={
  axis:{"slope":-0.08093728306382468,"head":2.1340041330979673,"pivot":16.511,"nave":[6.04902631416674,6.485888840828262,10.586937447770673,14.368525848329195]},
  supports:[5.81,11.12],
  roof:{"eave":1.18,"ridge":0.16,"end":-17.86,"axis":-0.76,"level":7.98},
- lancets:{"axis":0.096,"spacing":1.626,"r":0.168,"rise":0.267,"head":6.746,"z":-26.85},
+ // Two arched lights in the sanctuary. LM-153 constrains their projection
+ // from the nave. The depth of the splays and the outer faces are inferred.
+ lancets:{z:-26.793,throat:-28.655,head:7.10,r:.186,centres:[-1.55,1.89]},
  clearance:true,
  gallery:true,
  fittings:true,
@@ -94,7 +96,11 @@ function align(vertices,annex){
   if(annex)U=x+delta
   else if(x>4.5&&z<-3.4)U=Math.min(U,x+delta*ramp((x-4.5)/1.2))
   // Allow the interior to narrow without pulling the outside faces in.
-  const limit=z< -19.9&&z> -21.1?10.2:9.4
+  // Keep the reveal, spandrel and jamb at one width all the way to
+  // the chancel ceiling. Fading the jamb out at the eaves left a wedge
+  // through the wall above each light when seen from the east.
+  const chancel=z< -25.35&&Math.abs(x)<4.45
+  const limit=chancel||z< -19.9&&z> -21.1?10.2:9.4
   if(!annex&&z<-4.32&&y<limit&&Math.abs(x)<5.85){
    const fade=z<-18&&z>-21.1?.78:1.25
    const weight=Math.min(1,(-z-4.32)/.64,(5.85-Math.abs(x))/fade,(limit-y)/.45)
@@ -163,6 +169,13 @@ function passagePoint([x,y,z]){
  const {shift,local:[width,depth,offset]}=dimensions
  return [shift+width*x,y*width,offset+z*depth]
 }
+// Survey frame at the narrowest section of each east window. The
+// painted surfaces of the church interior use a different local scale.
+export function chancelMarks(){
+ const {centres,head,throat}=dimensions.lancets
+ return centres.map(x=>[x*.755,head*.755,throat])
+}
+
 export function entranceMarks(){
  const {halfWidth:r,spring,crown,front:z,floor}=entrance
  return [[0,crown,z],[r,spring,z],[-r,spring,z],[r,floor,z],[-r,floor,z]].map(passagePoint)

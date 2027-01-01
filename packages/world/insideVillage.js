@@ -94,6 +94,58 @@ function seat(P,x,z,brass){
   }
  }
 }
+// St Margaret, LM-153. A broad plaster splay meets the narrower light
+// behind each side of the retable. Build one opening right through the
+// sanctuary wall. The exterior return is a provisional continuation.
+function eastEnd(P,{z,throat,head,r,centres},white){
+ const bottom=-.5,top=9.42,back=-29.265
+ for(const [i,x] of centres.entries()){
+  const s=i?1:-1
+  // Ring from the left sill, over the head, back to the right sill.
+  const arch=(cx,d,w,foot,spring,rise)=>[
+   [cx-w,foot,d],
+   ...Array.from({length:21},(_,j)=>{
+    const a=PI*(j/20-.5)
+    return [cx+w*sin(a),spring+rise*cos(a),d]
+   }),
+   [cx+w,foot,d]
+  ]
+  const mouth=arch(i?1.94:-1.74,z,i?.65:.55,3.76,6.21,.995)
+  const opening=arch(x,throat,r,4.12,head-.313,.313)
+  const outer=arch(x,back,r+.055,4.055,head-.313,.377)
+  for(const [a,b] of [[mouth,opening],[opening,outer]]){
+   for(let j=0;j<a.length;j++){
+    const k=(j+1)%a.length
+    P.face('wall',white,a[j],b[j],b[k],a[k])
+   }
+  }
+  // The same pane belongs to both sides. Like the other panes it is
+  // omitted from the unglazed diagnostic model.
+  const [l,h]=opening,right=opening.at(-1)
+  P.face('glass',0xddefff,l,right,opening.at(-2),h)
+  for(let j=1;j<opening.length-2;j++){
+   const a=opening[j],b=opening[j+1]
+   P.face('glass',0xddefff,[a[0],h[1],throat],[b[0],h[1],throat],b,a)
+  }
+  for(const [ring,w] of [[mouth,3.24],[outer,4.99]]){
+   const inner=ring===mouth,d=ring[0][2]
+   const face=(...pts)=>P.face('wall',white,...(inner?pts:pts.reverse()))
+   const rect=(a,b,low,high)=>face([a,low,d],[b,low,d],[b,high,d],[a,high,d])
+   const [left,foot]=ring[0],right=ring.at(-1)[0]
+   rect(i?0:-w,left,bottom,top)
+   rect(right,i?w:0,bottom,top)
+   rect(left,right,bottom,foot)
+   for(let j=1;j<ring.length-2;j++){
+    const a=ring[j],b=ring[j+1]
+    face(a,b,[b[0],top,d],[a[0],top,d])
+   }
+  }
+  const a=[s*3.24,bottom,z],b=[s*4.525,bottom,z+1.27]
+  P.face('wall',white,a,b,[b[0],top,b[2]],[a[0],top,z])
+  P.rect(s*2.42,1.55,(z+back)/2,4.84,3.92,z-back)
+ }
+}
+
 export function shell(P,i,study=false,isolated=false,sanctuary=null){
  const [u,v,h,a]=frames[i]
  P.frame(u,v,a,h)
@@ -298,7 +350,7 @@ export function shell(P,i,study=false,isolated=false,sanctuary=null){
    for(let j=0;j<45;j++)B('plain',0xd69c54,.814*s,.144,-4.45-j*.36,.06,.027,.082)
    })
    retired(()=>lightWindow(2.86*s,-28.84,5,1.09,4.86,0))
-   B('wall',white,3.43*s,4.44,-27.26,4.11,9.3,.41,-s*.777,true)
+   if(!sanctuary?.lancets)B('wall',white,3.43*s,4.44,-27.26,4.11,9.3,.41,-s*.777,true)
   }
   retired(()=>B('wall',white,0,(10.82+26.003)/2,0,8.5,26.003-10.82,8.5,0,true,1,[0,1,2,3]))
   P.rect(0,(10.82+26.003)/2,0,8.5,26.003-10.82,8.5)
@@ -324,7 +376,8 @@ export function shell(P,i,study=false,isolated=false,sanctuary=null){
   }
   crosswall(0,-4.14,13.1,.58,5.77,9.74,6.33)
   arch(0,-4.1,3.82,6.29,1.97,6.03,.63)
-  exterior(2,0,-28.96,9.98,.61,-.5,9.42)
+  if(sanctuary?.lancets)eastEnd(P,sanctuary.lancets,white)
+  else exterior(2,0,-28.96,9.98,.61,-.5,9.42)
   B('marble',0xbc885f,0,.02,-12.3,12.07,.2,22.11)
   if(sanctuary)B('marble',0xbb9475,0,.018,1.4525,7.63,.196,5.395)
   else B('marble',0xbb9475,0,.02,.2,7.63,.2,8.21)

@@ -6,7 +6,7 @@ import {at,k,angle} from '../packages/world/atlas.js';
 import {frames} from '../packages/world/heritage.js';
 import {cameraRecord} from '../apps/asset-lab/landmark-view.js';
 import {refine,residuals,project} from '../apps/asset-lab/landmark-camera.js';
-import {vestibuleMarks,lampMarks,portalMarks,vaultProfiles,figureMarks} from '../packages/world/parishReconstruction.js';
+import {chancelMarks,vestibuleMarks,lampMarks,portalMarks,vaultProfiles,figureMarks} from '../packages/world/parishReconstruction.js';
 
 export const site=new URL('../places/sk/localities/zborov/landmarks/margaret/2026/',import.meta.url);
 const baseline=JSON.parse(readFileSync(new URL('accuracy/base14/stations.json',site)));
@@ -33,6 +33,11 @@ export function parishCameras(){
     const row={id,site:'margaret',width,height,aspect:width/height,closed,rightLeaf,
       points:native(base.points),pose:base.pose};
     const extra=base.checks?native(base.checks):null;
+    if(id==='LM-153'){
+      // Keep the full-frame observations and the original camera. The
+      // reveal now continues through to the narrow arched lights.
+      chancelMarks().forEach((xyz,i)=>extra[i+1].splice(0,3,...xyz));
+    }
     if(id==='LM-MARG-14'||id==='LM-MARG-15'){
       // Shared wall and shelf measurements in LM-155 initialise these
       // obliques. The pair is seen from the opposite side to Mary.
