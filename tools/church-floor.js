@@ -11,7 +11,7 @@ export function floorLight(scene,camera,objects,job,uniforms){
   Object.assign(uniforms,{
     floorCentre:{value:centre},span:{value:span},level:{value:level},
     mirror:{value:null},contact:{value:null},reflection:{value:new T.Matrix4()},
-    indoors:{value:false},polish:{value:parish?0:cathedral?.46:.33}
+    indoors:{value:false},polish:{value:parish?0:cathedral?.32:.33}
   });
 
   function occupancy(){
@@ -21,7 +21,7 @@ export function floorLight(scene,camera,objects,job,uniforms){
     const floorZ=parish?-.1:0;
     for(const mesh of objects){
       if(!mesh.visible||mesh.material.transparent||mesh.userData.role==='grade')continue;
-      if(/ · (honed|sanctuaryFloor|runner|marble|diagonalFlags|limestoneFlags)$/.test(mesh.name))continue;
+      if(/ · (honed|runner|marble|diagonalFlags|limestoneFlags)$/.test(mesh.name))continue;
       const {attributes:{position:p},index}=mesh.geometry;
       for(let i=0;i<index.count;i+=3){
         const a=index.getX(i),b=index.getX(i+1),c=index.getX(i+2);

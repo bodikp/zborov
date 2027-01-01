@@ -21,13 +21,13 @@ function archBand(P,m,c,x,y,z,r,h,w,d=0,n=20,side=0){
   if(d)P.face(m,c,at(i,0,0),at(i+1,0,0),at(i+1,0,d),at(i,0,d),.8)
  }
 }
-function portal(P,z,w,y,h,top,depth,rear=w){
- const edge=(j,t)=>[(t?rear:w)*cos(PI*j/40),y+h*sin(PI*j/40),z+t]
- P.strip('wall',shell,40,(j,s)=>{
+function portal(P,z,w,y,h,top,depth,rear=w,n=40){
+ const edge=(j,t)=>[(t?rear:w)*cos(PI*j/n),y+h*sin(PI*j/n),z+t]
+ P.strip('wall',shell,n,(j,s)=>{
   const q=edge(j,0)
   return s?[q[0],top,z]:q
  })
- P.strip('wall',shell,40,(j,s)=>edge(depth>0?40-j:j,s*depth))
+ P.strip('wall',shell,n,(j,s)=>edge(depth>0?n-j:j,s*depth))
 }
 // A local carving frame. Width, height and projection are relative to the
 // statue's height. Positive local x is the viewer's right on both walls.
@@ -438,7 +438,7 @@ function chandelier(P,study){
  }
 }
 
-function crucifix(P,x,y,z,h,facing,span=1){
+function crucifix(P,x,y,z,h,facing,span=1,detail=false){
  const {bead,limb,cloth}=carving(P,x,y,z,h,facing)
  const body=0xb87e54
  for(const s of pair){
@@ -452,6 +452,21 @@ function crucifix(P,x,y,z,h,facing,span=1){
  bead(0x4a2817,-.046,.865,.053,.076,.104,.064)
  bead(body,-.046,.852,.083,.061,.081,.059)
  bead(0x502d1b,-.059,.812,.121,.044,.044,.04)
+ if(detail){
+  bead(body,-.054,.852,.141,.011,.021,.012)
+  for(const s of pair){
+   const d=.027*s
+   bead(0x3d271c,-.052+d,.863,.136,.013,.004,.004)
+   limb(0x44251b,[[-.05+d,.931,.11,.018],[-.046+d*2,.909,.109,.02],
+    [-.041+d*2.3,.842,.084,.013],[-.034+d*2.6,.782,.095,.003]])
+   limb(0x965734,[[s*.084,.743,.035,.011],[s*.11,.708,.04,.008],[s*.086,.629,.037,.002]])
+   bead(body,s*.044,.711,.049,.062,.037,.023)
+   limb(0xf2e3c9,[[s*.085,.506,.064,.014],[s*.033,.473,.096,.013],
+    [-s*.02,.454,.103,.01],[-s*.089,.42,.079,.004]])
+  }
+  cloth(0xf5e6ca,[[.291,.033,.021,.086,.059],[.42,.045,.024,.086,.051],
+   [.476,.032,.021,.093,.051]],.32)
+ }
 }
 // The spring and rail are also observed controls on the inner leaves.
 export const innerDoor={spring:2.196,rail:1.305,foot:.26}
@@ -596,7 +611,7 @@ function vestibule(P,study){
  const {halfWidth,spring,crown,front}=study?.entrance??{halfWidth:1.24,spring:2.17,crown:3.52,front:1.08}
  // The opening narrows behind the front arch to meet the stone jambs.
  const rear=study?1.153:halfWidth
- portal(P,front,halfWidth,spring,crown-spring,study?5.14:5.51,1.6,rear)
+ portal(P,front,halfWidth,spring,crown-spring,study?5.14:5.51,1.6,rear,study?.pigments?128:40)
  for(const s of pair){
   if(study){
    // Return into the passage from either spring without a coplanar seam.
@@ -753,8 +768,8 @@ function retable(P,study){
    }else figure(P,x,lo+.04,z+.331,hi-lo-.11,paint,x?brass:0x3c5952)
   }
   if(study&&!large){
-   // The upper field is framed and flat. Its painted subject is deferred.
-   B('plain',dark,0,7.001,z+.245,.518,.698,.059)
+   // The small upper picture is separately visible above both niches in LM-153.
+   B(study.pigments?'votivePainting':'plain',study.pigments?0xffffff:dark,0,7.001,z+.245,.518,.698,.059)
    for(const s of pair){
     B('gilt',brass,.274*s,7.001,z+.327,.068,.814,.135)
     B('gilt',brass,0,7.001+.381*s,z+.327,.58,.062,.135)
@@ -836,6 +851,19 @@ function retable(P,study){
   B('oak',walnut,0,.969,-23.238,1.279,.815,.045)
  }
  B('wall',cream,0,1.425,-23.53,2.04,.19,.76)
+ if(study?.pigments){
+  // LM-153, the linen edge and two arrangements on the centre line.
+  // Stems, petals, embroidery and individual colours are inferred.
+  P.strip('plain',0xfff9f0,128,(i,t)=>[(i-64)*.016,1.522-t*(.232+.017*cos(i*PI/2)),
+   -23.134+.008*sin(i*PI/2)])
+  for(let i=-14;i<=14;i++)for(const s of pair){
+   const x=i*.069
+   P.face('plain',0xe0bd84,[x,1.473,-23.122],[x+s*.021,1.425,-23.122],
+    [x,1.376,-23.122],[x+s*.01,1.425,-23.122])
+  }
+  tableFlowers(P,.44,-22.956,.92,0xfac53f)
+  tableFlowers(P,1.52,-23.538,.6,cream)
+ }
  for(const s of pair){
   if(!study)for(let i=0;i<7;i++){
    const a=i*.096+.029
@@ -968,6 +996,22 @@ function chancelFan(P,s,z){
  })
 }
 
+function tableFlowers(P,y,z,h,colour){
+ const {limb,bead}=carving(P,0,y,z,h,1)
+ turn(P,'plain',0x6f724a,0,y,z,[[0,.08*h],[h*.11,.085*h],[h*.17,.059*h],[h*.21,.071*h]],16)
+ for(let i=0;i<25;i++){
+  const a=i*2.4,r=.45*sqrt((i+.5)/25),x=r*cos(a),d=r*.41*sin(a)
+  const top=.92-.94*r+.08*cos(5*a),green=i%2?0x677938:0x374a25
+  limb(green,[[0,.16,0,.007],[x*.47,.39,d*.38,.006],[x,top,d,.003]],6)
+  limb(green,[[x*.47,.39,d*.38,.007],[x*.95,.441,d*.62,.034],[x*1.23,.524,d,.002]],6)
+  if(i%4===1)continue
+  bead(0xc27a18,x,top,d,.034,.032,.03,6)
+  for(let j=0;j<5;j++){
+   const t=a+j*PI*.4
+   bead(i%3?colour:0xf6e3a9,x+.039*cos(t),top+.038*sin(t),d-.012,.027,.029,.025,6)
+  }
+ }
+}
 function chancel(P,study){
  const B=P.block
  for(const s of pair){
@@ -1027,7 +1071,7 @@ function chancel(P,study){
  B('oak',0x401f18,cx,study?2.835:3.179,cz,.124,study?2.81:3.33,.143)
  B('oak',0x51261b,cx,cy,cz,study?.clearance?1.41:1.395,.125,.122)
  if(study)B('plain',brass,cx,cy+.208,cz+.083,.37,.124,.042)
- crucifix(P,cx,study?2.02:2.569,cz+.105,study?2.07:1.619,1,study ? .655 : 1)
+ crucifix(P,cx,study?2.02:2.569,cz+.105,study?2.07:1.619,1,study ? .655 : 1,study?.pigments)
  turn(P,'gilt',gilt,3.56,1.81,-19.972,[[0,.012],[.09,.196],[.24,.226],[.51,.096],[.67,.018]])
  const [fx,fy,fz]=study?.frame??[-4.41,3.09,-20.06]
  for(const [x,y,w,h,z] of [[fx,fy,1.12,1.612,fz],study?.lancets?[-2.742,4.39,.714,1.073,study.lancets.z+.056]:[-2.48,4.13,.647,.991,-24.38]]){
@@ -1108,8 +1152,18 @@ export function parishInterior(P,study){
    // The ends of the front pews show open space below narrow arm
    // rails, with heavier coping only on the taller bank dividers.
    const openEnd=study&&near
-   B('wood',0xa15c29,centre,1.128,z,3.044-cut,openEnd?.06:.082,openEnd?.137:.215)
-   B('oak',0xe09a54,centre,1.102,z+(openEnd?.066:.104),3.057-cut,.026,.027)
+   if(study?.pigments){
+    // Slightly bowed coping follows the width of each bank. The worn crown
+    // and both rounded edges reflect differently as the visitor walks by.
+    const d=openEnd?.069:.108,h=openEnd?.03:.041
+    const c=[0x8e4821,0x82451e,0x935728,0x985727,0x904824][(i+(right?2:0))%5]
+    B('wood',c,centre,1.111,z,3.044-cut,.051,2*d)
+    const pt=(k,t)=>[centre+(t-.5)*(3.044-cut),1.135+h*cos(PI*(k/10-.5)),z+d*sin(PI*(k/10-.5))]
+    P.strip('wood',c,10,pt)
+    for(const t of [0,1])for(let k=0;k<10;k++)
+     P.face('wood',c,pt(k,t),pt(k+1,t),pt(t?10:0,t),pt(t?10:0,t))
+   }else B('wood',0xa15c29,centre,1.128,z,3.044-cut,openEnd?.06:.082,openEnd?.137:.215)
+   B('oak',study?.pigments?0xa66336:0xe09a54,centre,1.102,z+(openEnd?.066:.104),3.057-cut,.026,.027)
    for(const u of [1.247,4.211-cut]){
     const x=(u-shift)*s
     B('oak',0x61260f,x,.664,z-.008,.109,.904,.143)

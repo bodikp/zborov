@@ -80,7 +80,8 @@ function relief(batch,f){
   // Close the recess behind the groups right down to the lintel.
   f.box(stone,base,0,6.25,.354,3.04,2.31,.37);
   f.arch(stone,0xb4a38e,0,5.16,.57,2.77,2.28,1.26,.11,trim);
-  judgment(f);
+  const reliefFrame=batch.stoneFigure?{...f,stoneFigure:batch.stoneFigure}:f;
+  judgment(reliefFrame);
   for(const y of [5.12,6.121])f.box(stone,pale,0,y,.595,2.87,.09,.264);
   for(const s of [-1,1])for(let k=0;k<14;k++){
     const p=j=>[s*1.426*Math.cos(j*pi/28),6.18+1.29*Math.sin(j*pi/28)];
@@ -111,7 +112,7 @@ function relief(batch,f){
     const x=i*1.175,y=8.449-Math.abs(i)*1.484;
     f.box(stone,base,x,y+.938,.266,1.178,2.31,.57);
     f.box(stone,0xc0af99,x,y+.906,.551,1.052,1.804,.094);
-    panel(f,x,y,i);
+    panel(reliefFrame,x,y,i);
     canopy(f,x,y,i);
     if(!i){
       f.box(stone,trim,0,y+1.124,.709,.083,1.726,.11);
@@ -138,7 +139,17 @@ function relief(batch,f){
       f.box(stone,trim,a,.649,d+w*.939,.049,.139,.089);
       f.box(stone,base,a,y+h+.411,d+w*.773,.032,.726,.099);
     }
-    jambFigure(f,u,y,d+.018,h,i);
+    if(batch.stoneFigure){
+      batch.stoneFigure(f,u,y,d+.026,h,i>0?-1:1,'fold',i);
+      // Narrow shafts run through the full height of each support.
+      for(const side of [-1,1]){
+        const a=u+side*w*.81;
+        moulding(f,stone,base,t=>[a,.601+t*(y-.648)],d+w*.74,.033,2,8);
+        for(const b of [.617,.726,y-.36,y-.101])f.box(stone,trim,a,b,d+w*.754,.077,.039,.077);
+        for(let j=0;j<5;j++)
+          floralBoss(f,stone,pale,a,y+h+.116+j*.082,d+.228,.038,5);
+      }
+    }else jambFigure(f,u,y,d+.018,h,i);
     for(let j=-1;j<=1;j++){
       const a=u+j*.124,b=y+h+.072;
       f.arch(stone,base,a,b,d+.171,.12,.421,.141,.031,trim);

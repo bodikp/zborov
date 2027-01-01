@@ -1,12 +1,12 @@
 // Surface recipes for the three detailed studies. Positions stay in metres.
 // Reuse the town tiles, including their physical repeats and tangent direction.
 import * as T from 'three';
-import {drapery,medallionGroup} from '../architecture/church-carving.js';
+import {drapery,medallionGroup,stoneFigure} from '../architecture/church-carving.js';
 import {makeTile} from './tile.js';
 import {surfaceMaps} from './mesh.js';
 import {span} from './catalog.js';
 import {grain,field} from './mineral-relief.js';
-import {civicLibrary} from './civic.js';
+import {civicLibrary,civicTile} from './civic.js';
 import {cathedralStone} from './kosice.js';
 
 // LM-153. A woven red field, two guard stripes and a lozenge border.
@@ -63,12 +63,13 @@ function parishTones(mesh,key){
     }
   }
   if(key==='votivePainting'){
-    // LM-153 shows two small painted fields in projecting gilded frames.
+    // LM-153 shows two side paintings and the top panel of the retable.
     // Bound each in metres independently so the gilded surround stays 3D.
-    const zones=[[],[]];
-    for(let i=0;i<p.count;i++)zones[Number(p.getZ(i)<-23)].push(i);
+    const zones=[[],[],[]];
+    for(let i=0;i<p.count;i++)zones[Math.abs(p.getX(i))<1?2:Number(p.getZ(i)<-23)].push(i);
     for(const [j,indices] of zones.entries()){
-      const [left,right,top,base]=j?[107,118,190,205]:[53,70,194,225];
+      const [left,right,top,base]=
+        [[53,70,194,225],[107,118,190,205],[169,179,133,147]][j];
       const xs=indices.map(i=>p.getX(i)),ys=indices.map(i=>p.getY(i));
       const l=Math.min(...xs),r=Math.max(...xs),b=Math.min(...ys),t=Math.max(...ys);
       if(!(r>l&&t>b))throw Error('Missing votive panel');
@@ -89,9 +90,12 @@ function parishTones(mesh,key){
   if(key==='glass'&&mesh.name.includes('side entrance')){
     m.roughness=.16;
     m.metalness=.27;
+    m.emissive.setRGB(.017,.02,.023);
     for(let i=0;i<p.count;i++){
-      const t=Math.max(0,Math.min(1,(p.getY(i)-.77)/1.65));
-      color.setXYZ(i,.021+.065*t,.025+.084*t,.031+.12*t);
+      const y=p.getY(i),upper=y>2.8;
+      const t=Math.max(0,Math.min(1,upper?(y-3)/3.26:(y-.77)/1.65));
+      const f=upper?.67:1;
+      color.setXYZ(i,f*(.044+.103*t),f*(.051+.128*t),f*(.058+.15*t));
     }
   }
   if(key==='glass'&&mesh.name.includes('inner leaves')){
@@ -100,6 +104,10 @@ function parishTones(mesh,key){
     m.roughness=.19;
     m.metalness=.035;
     m.emissive.setScalar(.007);
+  }
+  if(key==='gilt'){
+    m.roughness=.62;
+    m.metalness=.52;
   }
   if(key==='wall'){
     // Mellow the lime render on the tight curvature of the vestibule.
@@ -124,8 +132,11 @@ function parishTones(mesh,key){
       for(let i=start;i<start+4;i++){
         if(rise>width)uv.setXY(i,uv.getY(i),-uv.getX(i));
         const pew=p.getZ(i)<-3&&p.getZ(i)>-19&&p.getY(i)<1.5;
-        const f=variant*(pew?1.24+.115*Math.cos(3.17*p.getZ(i))+.14*Math.abs(normal.getY(i)):1.12);
-        color.setXYZ(i,color.getX(i)*f*(pew?.81:1),color.getY(i)*f,color.getZ(i)*f*(pew?1.23:1));
+        // A paler worn edge and a richer, less reflective end post.
+        const f=variant*(pew?1.32+.16*Math.cos(3.17*p.getZ(i))-.12*Math.abs(normal.getY(i)):1.18);
+        const lift=pew?Math.max(0,.4-color.getX(i))*.32:0;
+        color.setXYZ(i,color.getX(i)*f*(pew?.89:1)+lift,color.getY(i)*f+.38*lift,
+          color.getZ(i)*f*(pew?1.23:1)+.14*lift);
       }
     }
   }
@@ -160,9 +171,9 @@ export function firedClay(n=512){
     const lip=b-.143*(2*t-1)**2;
     const r=(lip+1)%1,edge=Math.min(1-r,r);
     const irregular=grain(j%14,row)-.5,stain=field(u,v,6,4);
-    const clay=1+irregular*.29+.39*stain+(grain(x,y)-.5)*.21;
+    const clay=1+irregular*.17+.25*stain+(grain(x,y)-.5)*.15;
     const relief=clay*(edge<.06?.46:r>.83?.74:k<.044?.68:r<.156?1.12:1);
-    rgb.set([166*relief,(71+27*irregular)*relief,(50+16*irregular)*relief,255],i);
+    rgb.set([134*relief,(66+19*irregular)*relief,(51+11*irregular)*relief,255],i);
     normal.set([128+24*(2*t-1)+(k<.045?(t>.5?38:-38):0),r<.13?61:r>.87?167:135,243,255],i);
     ormh.set([edge<.06?142:246,195+39*irregular,Math.round(177-69*r),255],i);
   }
@@ -205,19 +216,18 @@ export function churchFinishes(site,group){
   const tiles=green?surfaceMaps(firedClay()):null;
   const seams=site==='zborov'?seamFinish():null;
   const carpet=site==='zborov'?surfaceMaps(runnerTile()):null;
+  const oak=site==='zborov'?surfaceMaps(civicTile('varnishedWood',512)):null;
   for(const mesh of group.children){
     const key=mesh.name.split(' · ').at(-1),m=mesh.material;
     if(site==='zborov'&&gain[key])m.color.setScalar(1/(gain[key]??1));
     if(tiles&&key==='clay'){
       Object.assign(m,tiles);
-      m.roughness=.96;m.normalScale.setScalar(.76);
+      m.roughness=.97;m.normalScale.setScalar(.43);
       const {uv}=mesh.geometry.attributes;
       for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2.42,uv.getY(i)/2.42);
     }else if(green&&key==='marbledWood'){
       Object.assign(m,green);
       m.roughness=.53;
-    }else if(key==='sanctuaryFloor'){
-      library.regular.apply(mesh,'skim',{contrast:.17,wear:.12,roughness:.51,bump:.12});
     }else if(key==='honed'){
       library.regular.apply(mesh,'skim',{contrast:.17,wear:.08,roughness:.38,bump:.07});
     }else if(key==='sandstone'){
@@ -225,6 +235,9 @@ export function churchFinishes(site,group){
     }else if(seams&&(key==='panRoof'||(key==='metal'&&!mesh.name.includes('side entrance')))){
       Object.assign(m,seams);
       m.roughness=.91;m.metalness=.3;m.normalScale.setScalar(.68);
+    }else if(oak&&key==='oak'){
+      Object.assign(m,oak);
+      m.roughness=.82;m.normalScale.setScalar(.34);
     }else if(key==='runner'){
       Object.assign(m,carpet);
       m.roughness=.96;
@@ -276,9 +289,10 @@ export function churchFinishes(site,group){
     const {uv}=mesh.geometry.attributes;
     if(key==='patinatedSheet'){
       m.color.multiplyScalar(1.26);
-      m.roughness=.87;
-      m.metalness=.29;
-      m.normalScale.setScalar(.26);
+      m.roughness=.94;
+      m.roughnessMap=null;
+      m.metalness=.14;
+      m.normalScale.setScalar(.14);
     }
     if(key==='glass'){
       m.roughness=.19;
@@ -301,7 +315,7 @@ export function churchFinishes(site,group){
   }
   return ()=>{
     library.dispose();
-    for(const tile of [carpet,seams,green,tiles])if(tile)for(const t of new Set(Object.values(tile)))t.dispose();
+    for(const tile of [carpet,seams,green,tiles,oak])if(tile)for(const t of new Set(Object.values(tile)))t.dispose();
   };
 }
 
@@ -321,7 +335,7 @@ function aisleStone(x,z){
 export function mikulasSurfaces(batch){
   let part;
   const c=Math.cos(.096),s=Math.sin(.096);
-  return {...batch,part(id){part=id;batch.part(id)},quad(key,colour,A,B,C,D,...rest){
+  return {...batch,drapery,part(id){part=id;batch.part(id)},quad(key,colour,A,B,C,D,...rest){
     const y=(A[1]+B[1]+C[1]+D[1])/4;
     const rise=Math.max(A[1],B[1],C[1],D[1])-Math.min(A[1],B[1],C[1],D[1]);
     let picture=false;
@@ -348,12 +362,24 @@ export function mikulasSurfaces(batch){
       const bloom=.49+.15*Math.cos(A[2]*18+row*2)+.13*Math.sin(A[0]*4+row);
       const density=Math.max(.12,Math.min(.94,bloom+.027*(row-50)));
       colour=new T.Color(0x89988a).lerp(new T.Color(0x414943),density).toArray();
+    }else if(part.includes('.north.')&&key==='render'&&!part.endsWith('.pediment')){
+      // The subdivided wall above the grille has many soffit heights.
+      // Interpolate one shade field by world position across every joint.
+      rest[0]=[A,B,C,D].map(([x,h,d])=>{
+        const localX=x*c-(d+2.95)*s;
+        const localZ=x*s+(d+2.95)*c;
+        const under=Math.max(0,Math.min(1,(17+localZ)/3.5))*
+          Math.max(0,Math.min(1,(5.8-h)/1.2))*Math.max(0,Math.min(1,3.4-Math.abs(localX-8.5)));
+        return .97-.32*under;
+      });
+      const soffit=part.endsWith('.north.arcade')&&y>=3.93&&y<4.41&&rise<.11;
+      colour=soffit?0x948b80:0xece4d6;
     }else if(part.endsWith('.north.arcade')||part.endsWith('.north.gate')){
       if(key==='bandStone'){
         key='carvedStone';
-        const dx=A[0]-8.5*c-16.32*s;
+        const dx=A[0]-8.5*c+16.32*s;
         const soil=.36+.13*Math.sin(3.7*dx)+.23*Math.cos(13*dx+5*A[2]);
-        const mix=y<.46?.46+soil*.63:soil;
+        const mix=y<.46?.18+soil*.81:soil;
         colour=new T.Color(0xd7c7ae).lerp(new T.Color(0x78614e),mix).toArray();
       }else if(key==='render'&&y<4.6)colour=0xd1bd9c;
       else if(key==='metal')colour=rise>0&&rise<1.25?0x998f7b:0x392f2a;
@@ -371,8 +397,8 @@ export function mikulasSurfaces(batch){
       key=Math.abs(z)<.77?'honed':'limestoneFlags';
       colour=aisleStone(x,z);
     }else if(part.endsWith('.sanctuary')){
-      key=y<.7?'sanctuaryFloor':'carvedStone';
-      colour=y<.7?0xaea18f:0xede0c9;
+      key=y<.7?'limestoneFlags':'carvedStone';
+      colour=y<.7?0xb7afa7:rise<.06?0xb9a58b:0xe5dbc7;
     }else if(/\.(high\.altar|south\.retable|pulpit|joseph|transfiguration)$/.test(part)){
       if(key==='boards'){
         // Gilded fillets alternate with dark painted wood on the reredos.
@@ -392,14 +418,10 @@ export function mikulasSurfaces(batch){
         colour=new T.Color(0xa67945).lerp(new T.Color(0xe2cca8),base).toArray();
       }
     }else if(part.endsWith('.calvary')){
+      // The beam, cross and separate carved parts have Blender region IDs.
       if(key==='boards')colour=0x39241e;
-      else{
-        const u=(A[2]+2.95)*c+A[0]*s;
-        colour=y>9.88||Math.abs(u)<.59?0xb39172:u>0?0x7a443a:0x46535d;
-        key='polychrome';
-      }
     }else if(key==='boards'&&/\.(pews|chairs|stalls)$/.test(part)){
-      key='boards';colour=rise<.12&&y>1?0x925b36:0x693727;
+      key='boards';colour=rise<.12&&y>1?0x996341:0x794633;
     }else if(part.includes('.vault.')&&key==='render'){
       colour=0xc9b59f;
     }else if(part.includes('.pier.')){
@@ -419,7 +441,7 @@ export function elisabethSurfaces(batch){
   const columns=[[98,148],[157,206],[474,522],[534,581]];
   const rows=[[278,328],[196,245],[111,162]];
   const tint=new T.Color();
-  return {...batch,drapery,medallionGroup,part(id){
+  return {...batch,drapery,medallionGroup,stoneFigure,part(id){
     portal=id.includes('.exterior.transept.north.portal');
     doors=portal&&id.endsWith('.doors');
     pews=id.includes('.interior.nave.pews');
@@ -435,9 +457,9 @@ export function elisabethSurfaces(batch){
       colour=tint.set(colour).lerp(new T.Color(0xbbaa99),.19).multiplyScalar(v).toArray();
     }else if(doors&&key==='joinery'){
       key='varnishedWood';
-      colour=tint.set(colour).multiplyScalar(1.51).toArray();
+      colour=tint.set(colour).multiplyScalar(1.23).toArray();
     }else if(pews&&key==='varnishedWood'){
-      colour=tint.set(colour).multiplyScalar(1.29+.16*Math.sin(4*A[0])).toArray();
+      colour=tint.set(colour).multiplyScalar(1.49+.21*Math.sin(4*A[0])).toArray();
     }else if(key==='skim'&&colour===0xe7b65d)colour=0xe4c580;
     if(altar&&key==='boards'&&(colour===0x963d22||colour===0x51291b)){
       const x=(A[2]+C[2])/2+9.5;

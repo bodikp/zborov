@@ -122,3 +122,52 @@ test('the Prešov finish study covers the north return with pitched tiles',()=>{
   assert.equal(sample(false),0);
   assert.equal(sample(true),2);
 });
+
+test('Prešov Calvary regions cover the complete Blender mesh without changing its faces',async()=>{
+  const {vertices,indices,finishes}=await import('../assets/architecture/mikulas-calvary.js');
+  const {furnishings}=await import('../assets/architecture/mikulas-interior.js');
+  let end=0;
+  for(const [offset,region] of finishes){
+    assert.ok(offset>end&&offset%3===0&&region.length>0);
+    end=offset;
+  }
+  assert.equal(end,indices.length);
+  const colours=new Set(),surfaces=new Set();
+  let calvary=false,i=0;
+  furnishings({part(id){calvary=id.endsWith('.calvary');},quad(key,colour,a,b,c,d){
+    if(!calvary||a===undefined||d!==c)return;
+    assert.ok(Number.isInteger(colour));
+    surfaces.add(key);colours.add(colour);
+    for(const point of [a,b,c]){
+      const [x,y,z]=vertices[indices[i++]];
+      assert.deepEqual(point,[4.43+x/1000,8.627+y/1000,z/1000]);
+    }
+  }},false,true);
+  assert.equal(i,indices.length);
+  assert.equal(colours.size,new Set(finishes.map(r=>r[1])).size);
+  assert.deepEqual(surfaces,new Set(['varnishedWood','polychrome','burnishedSheet']));
+});
+
+test('the Košice portal relief and jambs have finite, distinct carved poses',()=>{
+  const {stoneFigure}=elisabethSurfaces({part(){},quad(){}});
+  const poses=new Set();
+  for(const [pose,index] of [['lift',null],['reach',null],['seat',null],['saint',null],
+      ['stand',-2],['stand',-1],['stand',0],['stand',1],['stand',2]]){
+    let points=0,extent=0;
+    function face(key,colour,...args){
+      assert.equal(key,'carvedStone');
+      assert.ok(Number.isInteger(colour));
+      assert.ok(args.flat().every(Number.isFinite));
+    }
+    stoneFigure({box:face,ring:face,quad(key,colour,...args){
+      face(key,colour,...args);
+      for(const [x,y,z] of args){
+        extent+=x*x+y*z;
+        points++;
+      }
+    }},0,0,0,1,index<0?-1:1,pose,index);
+    assert.ok(points>200);
+    poses.add(extent);
+  }
+  assert.equal(poses.size,9);
+});

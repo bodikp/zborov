@@ -26,7 +26,13 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
         P.face('hipCap',0x803723,at(a,l),at(a,r),at(b,r),at(b,l));
       }
     };
-    plan.forEach(([x,z],i)=>cover([x,h,z],i<3?peak:secondary));
+    // The left eave abuts the nave. Roll the sheet into the wall here
+    // instead of running a raised hip through the projecting masonry.
+    for(let i=1;i<=3;i++)cover([plan[i][0],h,plan[i][1]],i<3?peak:secondary);
+    const apron=(x,y,z)=>[x,y,z];
+    const end=apron(6.22,h+.013,front+.006);
+    P.face('hipCap',0x723424,end,apron(6.22,h+.124,front+.006),
+      [peak[0],peak[1]+.109,peak[2]],[peak[0],peak[1]+.013,peak[2]]);
     cover(peak,secondary);
   }
   for(let i=0;i<plan.length;i++){
@@ -57,6 +63,14 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
     if(i===0){
       // Paved landing along the west wall, meeting both stair courses.
       B(pigments?'stone':'wall',pigments?0xafa494:ivory,0,-.104,.43,w-.06,.186,1.39);
+      if(pigments){
+        // Stone nose and supporting riser above the gravel, in front of
+        // the recessed pair of oak leaves.
+        const u=door-(x+X)/2-.124;
+        B('stone',0x88847e,u,.019,-.006,1.56,.066,.56);
+        B('stone',0xb9ae99,u,.057,-.006,1.64,.027,.609);
+        B('metal',0x514d47,u,.049,.293,1.56,.009,.019);
+      }
       B('metal',lead,0,h-.126,-.065,w,.05,.157);
     }
     if(i===0){
@@ -81,9 +95,9 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
         Q('wall',ivory,p,q,[q[0],t+r,-.12],[p[0],t+r,-.12]);
         Q('wall',ivory,p,q,arc(j+1,r,-.37),arc(j,r,-.37));
         Q('oak',wood,arc(j,r,-.36),arc(j+1,r,-.36),arc(j+1,r*.84,-.36),arc(j,r*.84,-.36));
-        Q('plain',lead,arc(j,r*.84,-.38),arc(j+1,r*.84,-.38),arc(j+1,.001,-.38),arc(j,.001,-.38));
+        Q(pigments?'glass':'plain',lead,arc(j,r*.84,-.38),arc(j+1,r*.84,-.38),arc(j+1,.001,-.38),arc(j,.001,-.38));
       }
-      B('plain',lead,c,(t+b)/2,-.39,2*r,t-b,.025);
+      B(pigments?'glass':'plain',lead,c,(t+b)/2,-.39,2*r,t-b,.025);
       B('metal',lead,c,b,-.235,2*r+.04,.045,.33);
       B('wall',ivory,c,b-.056,-.16,.363,.082,.245);
       B('metal',lead,c,b-.008,-.102,.369,.023,.241);
@@ -103,7 +117,7 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
     for(const v of [.4,1.55])B('metal',lead,-.54,v,-.017,.14,.053,.23);
     B('metal',lead,-.54,.08,.112,.14,.15,.28);
   }
-  southLights(P,hips,nave);
+  southLights(P,hips,nave,pigments);
   P.finish();
   return group;
 }
@@ -143,7 +157,8 @@ function porchDoor({B,Q},c,top,head,pigments){
 }
 
 // Recesses in the outer masonry. Inner embrasures still need a reverse view.
-function southLights(P,hips,nave){
+function southLights(P,hips,nave,pigments){
+  const light=pigments?'glass':'plain';
   const {B,Q}=P.turned(6.18,0,Math.PI/2);
   const stone=0xe5dfd5,lead=0x555655;
   let from=3.18;
@@ -199,12 +214,16 @@ function southLights(P,hips,nave){
       const m=arc(i,0,r),n=arc(i+1,0,r);
       Q('wall',stone,m,n,[n[0],t+.69,0],[m[0],t+.69,0]);
       Q('wall',stone,m,n,arc(i+1,-.205,.4),arc(i,-.205,.4));
-      Q('plain',lead,arc(i,-.205,.4),arc(i+1,-.205,.4),arc(i+1,-.205,.001),arc(i,-.205,.001));
+      Q(light,lead,arc(i,-.205,.4),arc(i+1,-.205,.4),arc(i+1,-.205,.001),arc(i,-.205,.001));
     }
     for(const s of [-1,1]){
       Q('wall',stone,[c+s*r,b,0],[c+s*.4,b,-.205],[c+s*.4,t,-.205],[c+s*r,t,0]);
     }
-    B('plain',lead,c,(b+t)/2,-.225,.8,t-b,.04);
+    B(light,lead,c,(b+t)/2,-.225,.8,t-b,.04);
+    if(pigments){
+      for(const k of [-1,0,1])B('metal',0x82776c,c+k*.382,(b+t)/2,-.189,.024,t-b,.034);
+      for(let y=b+.253;y<t;y+=.267)B('metal',0x655e55,c,y,-.193,.796,.013,.029);
+    }
     for(const h of [4.018,4.823])B('oak',stone,c,h,-.183,.805,.055,.052);
     B('metal',lead,c,b,.016,1.2,.074,.49);
   }

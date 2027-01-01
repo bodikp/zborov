@@ -213,7 +213,7 @@ function returns(b,polygon,light,finishes){
     f.quad('clay',clay,end,a,c,c);
     f.quad('clay',clay,end,c,start,start);
     for(const [y,w,t] of [[17.77,.21,.18],[17.52,.25,.29],[17.32,.19,.1]])
-      f.box(y>17.7?'metal':'render',y>17.7?0x423938:0xd1b997,4.65,y,-10.24,w,t,7.62);
+      f.box(y>17.7?'metal':'render',y>17.7?0x423938:0xd1b997,5.105,y,-10.24,w,t,7.62);
     f.box('metal',0x443936,8.79,11.78,-13.53,8.42,.16,.15);
   }else{
     f.quad('render',shell,[4.6,h,-14],a,start,start);

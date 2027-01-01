@@ -7,5 +7,5 @@ import {hall,piercedWall,furnishings} from './mikulas-interior.js';
 
 export function buildMikulasStudy(batch,{southDoorOpen=false,finishes=false}={}){
   buildMikulas(batch,{finishes,tower:b=>tower(b,finishes),
-    north:(b,polygon,light)=>north(b,polygon,light,finishes),hall,piercedWall,furnishings:b=>furnishings(b,southDoorOpen)});
+    north:(b,polygon,light)=>north(b,polygon,light,finishes),hall,piercedWall,furnishings:b=>furnishings(b,southDoorOpen,finishes,finishes&&batch.drapery)});
 }

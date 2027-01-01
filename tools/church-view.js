@@ -13,18 +13,58 @@ document.body.appendChild(renderer.domElement);
 const frame=new T.WebGLRenderTarget(1,1,{
   depthTexture:new T.DepthTexture(1,1),type:T.HalfFloatType,samples:4
 });
-const post=new T.ShaderMaterial({
-  uniforms:{
+const uniforms={
     colour:{value:frame.texture},depth:{value:frame.depthTexture},
     toWorld:{value:camera.matrixWorld},inv:{value:camera.projectionMatrixInverse},pixel:{value:new T.Vector2()}
-  },
-  vertexShader:`varying vec2 st;
-    void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-  fragmentShader:`
+};
+const vertexShader=`varying vec2 st;
+    void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}`;
+const common=`
     varying vec2 st;
     uniform sampler2D colour,depth;
     uniform vec2 pixel;
-    uniform mat4 inv,toWorld,reflection;
+    uniform mat4 inv;
+    vec3 point(vec2 p){
+      vec4 v=inv*vec4(2.*p-1.,2.*texture2D(depth,p).x-1.,1.);
+      return v.xyz/v.w;
+    }
+    // Choose the neighbour on the same surface. A derivative over a
+    // silhouette otherwise draws pairs of black pixels along the edge.
+    vec3 tangentAt(vec3 p,vec2 stepUV){
+      vec3 a=point(st+stepUV)-p,b=p-point(st-stepUV);
+      return abs(a.z)<abs(b.z)?a:b;
+    }
+    vec3 faceAt(vec3 p){
+      vec3 n=cross(tangentAt(p,vec2(pixel.x,0.)),tangentAt(p,vec2(0.,pixel.y)));
+      return n/max(length(n),1.e-12);
+    }
+`;
+const shade=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false});
+const ambientPass=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader:common+`
+    void main(){
+      vec3 p=point(st);
+      float occlusion=0.;
+      if(p.z> -160.){
+        vec3 n=faceAt(p);
+        float phase=6.283185*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
+        vec2 d=vec2(cos(phase),sin(phase));
+        float radius=clamp(-1.1/(pixel.y*p.z),12.,74.);
+        for(int i=0;i<32;i++){
+          float t=(float(i)+.5)/32.;
+          vec2 uv=st+pixel*d*(1.55+radius*t*t);
+          vec3 v=point(uv)-p;
+          float r=max(length(v),.00005);
+          occlusion+=max(0.,dot(n,v)/r-.09)/(1.+r*2.6);
+          d=mat2(-.73737,.67549,-.67549,-.73737)*d;
+        }
+      }
+      gl_FragColor=vec4(exp(-occlusion*.133),p.z,0.,1.);
+    }`});
+const post=new T.ShaderMaterial({
+  uniforms:{...uniforms,shade:{value:shade.texture}},vertexShader,
+  fragmentShader:common+`
+    uniform sampler2D shade;
+    uniform mat4 toWorld,reflection;
     uniform sampler2D mirror,contact;
     uniform vec2 floorCentre;
     uniform float span,polish,level;
@@ -48,29 +88,21 @@ const post=new T.ShaderMaterial({
       }
       return base*shade;
     }
-    vec3 point(vec2 p){
-      vec4 v=inv*vec4(2.*p-1.,2.*texture2D(depth,p).x-1.,1.);
-      return v.xyz/v.w;
-    }
     void main(){
       vec3 light=texture2D(colour,st).rgb;
       vec3 p=point(st);
-      vec3 cr=cross(dFdx(p),dFdy(p));
-      if(p.z> -160.&&dot(cr,cr)>1e-16){
-        vec3 n=normalize(cr);
-        vec2 d=vec2(.61,.79);
-        float radius=clamp(-1.45/(pixel.y*p.z),16.,82.);
-        float ao=0.;
-        for(int i=0;i<24;i++){
-          float t=(float(i)+.5)/24.;
-          vec2 uv=st+pixel*d*(1.45+radius*t*t);
-          vec3 v=point(uv)-p;
-          float r=max(length(v),.00005);
-          ao+=max(0.,dot(n,v)/r-.067)/(1.+r*2.3);
-          d=mat2(-.73737,.67549,-.67549,-.73737)*d;
+      if(p.z> -160.){
+        // Denoise only the ambient term, never the underlying carved edge.
+        vec2 blurred=vec2(0.);
+        for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){
+          vec2 d=vec2(i,j);
+          vec2 tap=texture2D(shade,st+pixel*d).rg;
+          float z=(tap.g-p.z)/max(.018,-p.z*.006);
+          float weight=1./(1.+dot(d,d)*.34+z*z);
+          blurred+=vec2(tap.r,1.)*weight;
         }
-        if(indoors)light=litFloor(light,p,n);
-        light*=max(.24,1.-ao*.203);
+        if(indoors)light=litFloor(light,p,faceAt(p));
+        light*=blurred.x/blurred.y;
       }
       gl_FragColor=vec4(light,1.);
       #include <tonemapping_fragment>
@@ -178,16 +210,19 @@ async function build(){
     for(const p of panes)p.visible=inside;
     scene.environmentIntensity=inside?.099:.84;
     scene.backgroundIntensity=inside?1.4:1.06;
-    ambient.intensity=inside?.202:job.site==='kosice'?1.12:.69;
+    ambient.intensity=inside?(job.site==='kosice'?.36:.22):job.site==='kosice'?1.12:.69;
     sun.position.fromArray(late?[-.84,.36,-.61]:job.sun).normalize().multiplyScalar(100).add(sun.target.position);
     sun.intensity=inside?0:4.15;
     sun.castShadow=!inside;
     renderer.toneMappingExposure=inside?1.09:1.06;
-    renderer.setSize(w,h,false);frame.setSize(w,h);
+    renderer.setSize(w,h,false);frame.setSize(w,h);shade.setSize(w,h);
     post.uniforms.pixel.value.set(1/w,1/h);
     applyView(camera,pose,w,h);
     floor(renderer,inside,w,h);
     renderer.setRenderTarget(frame);renderer.render(scene,camera);
+    screen.material=ambientPass;
+    renderer.setRenderTarget(shade);renderer.render(screen,camera);
+    screen.material=post;
     renderer.setRenderTarget(null);renderer.render(screen,camera);
     document.title=job.site+' · '+id;
   }

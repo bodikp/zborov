@@ -75,7 +75,8 @@ def material(part):
         rough.operation = 'MULTIPLY'
         rough.inputs[1].default_value = part['rough']
         connect(split.outputs[1], rough.inputs[0])
-        connect(rough.outputs[0], bs['Roughness'])
+        if 'inner leaves · glass' not in part['name']:
+            connect(rough.outputs[0], bs['Roughness'])
     if part['normal']:
         n = nodes.new('ShaderNodeNormalMap')
         n.inputs['Strength'].default_value = part['bump']
@@ -85,14 +86,16 @@ def material(part):
         # Thin glazed leaves. Mix the reflected nave with the view beyond.
         bs['Base Color'].default_value = (.85, .89, .92, 1)
         bs['Metallic'].default_value = 1
-        bs['Roughness'].default_value = .09
+        bs['Roughness'].default_value = .055
     else:
         connect(base, bs['Base Color'])
     if any(part['glow']):
         bs['Emission Color'].default_value = (*part['glow'], 1)
         if part['glowMap']:
-            connect(albedo, bs['Emission Color'])
-            bs['Emission Strength'].default_value = part['glow'][0]
+            tint = nodes.new('ShaderNodeRGB').outputs[0]
+            tint.default_value = (*part['glow'], 1)
+            connect(multiply(albedo, tint), bs['Emission Color'])
+            bs['Emission Strength'].default_value = 1
         else:
             bs['Emission Strength'].default_value = 1
     return mat
@@ -152,6 +155,9 @@ for i, light in enumerate(job['lights']):
     pane.data.energy = light['power']
     pane.data.color = light['rgb']
     pane.data.size = light['size']
+    if job['site'] == 'zborov':
+        # Keep the proxy window lights out of the reflection in the vestibule.
+        pane.visible_glossy = False
 camera = add('Visitor', bpy.data.cameras.new('Visitor'))
 scene.camera = camera
 camera.data.clip_start = .025

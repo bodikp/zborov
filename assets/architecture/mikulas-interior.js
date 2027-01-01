@@ -1,6 +1,6 @@
 import {pointedHead} from './presov-tracery.js';
 import {pierRetable,figure,shrine} from './mikulas-retables.js';
-import {vertices,indices} from './mikulas-calvary.js';
+import {vertices,indices,finishes as regions} from './mikulas-calvary.js';
 // Prešov, St Nicholas. Coordinates before the site's rotation. Horizontal axes
 // follow the 1996 plan. Vertical dimensions except the reported 16 m vault
 // are provisional. See the calibration ledger for support by photograph.
@@ -435,7 +435,7 @@ function pulpit(b,f){
 
 // D18 and H09 show loose chairs forward of the benches. This is the
 // photographed arrangement as an estimate, including a clear axial gap.
-function chairs(f){
+function chairs(f,finishes){
   function seat(x,z,sideways=false){
     const lift=z<0&&sideways ? .42 : 0;
     const box=(u,y,v,w,h,d)=>sideways
@@ -444,6 +444,10 @@ function chairs(f){
     for(const s of [-1,1]){
       box(.18,.485,s*.194,.042,.49,.042);
       box(-.18,.729,s*.194,.039,.978,.039);
+      if(finishes){
+        for(const u of [-.18,.18])box(u,.262,s*.194,.061,.046,.061);
+        box(0,.396,s*.194,.364,.027,.028);
+      }
     }
     box(0,.708,0,.446,.071,.424);
     box(-.184,1.002,0,.046,.447,.394);
@@ -638,7 +642,11 @@ function rearFurnishings(b){
   }
 }
 
-export function furnishings(b,southDoorOpen=false){
+// Regions are the successive mesh ends recorded by the Blender builder.
+const calvaryPaint={cross:0x3f2319,terminal:0x9f713b,linen:0xc9bda5,blue:0x2a4762,
+  madder:0x7a302a,veil:0x647184,flesh:0xb47753,hair:0x3f2721};
+export function furnishings(b,southDoorOpen=false,finishes=false,drapery=null){
+  if(drapery)b={...b,drapery};
   const f=elevation(b);
   b.part(name+'.pews');
   for(const side of [-1,1]){
@@ -648,7 +656,7 @@ export function furnishings(b,southDoorOpen=false){
     benches(f,-3.44,7,side*8.64,4.75);
   }
   b.part(name+'.chairs');
-  chairs(f);
+  chairs(f,finishes);
   b.part(name+'.sanctuary');
   for(let j=0;j<3;j++){
     const start=5.72+j*.38;
@@ -656,6 +664,17 @@ export function furnishings(b,southDoorOpen=false){
   }
   f.box('bandStone',stone,9.1,1.68,0,1.31,.18,3.17);
   for(const z of [-.98,.98])f.box('bandStone',stone,9.1,1.126,z,.96,.938,.43);
+  if(finishes){
+    // Rounded-over lip and stepped feet inferred from the white mensa in H09.
+    // Keep the same two supports and clear space underneath.
+    for(const z of [-.98,.98]){
+      for(const [y,w,d,h] of [[.699,1.079,.552,.081],[.757,1.02,.49,.038],
+        [1.511,1.033,.479,.038],[1.56,1.104,.527,.064]])
+        f.box('carvedStone',stone,9.1,y,z,w,h,d);
+    }
+    f.box('carvedStone',stone,9.1,1.78,0,1.376,.032,3.212);
+    f.box('carvedStone',stone,9.1,1.611,0,1.349,.035,3.199);
+  }
   b.part(name+'.high.altar');
   retable(b,21,0,7.6,.66,11.53,false);
   shrine(b);
@@ -673,9 +692,14 @@ export function furnishings(b,southDoorOpen=false){
   f.box('boards',wood,4.43,8.48,0,.28,.294,7.24);
   for(const y of [8.346,8.607])f.box('boards',wood,4.43,y,0,.342,.044,7.26);
   const group=vertices.map(([u,v,w])=>[4.43+u/1000,8.627+v/1000,w/1000]);
+  let region=0;
   for(let i=0;i<indices.length;i+=3){
     const a=group[indices[i]],c=group[indices[i+1]],d=group[indices[i+2]];
-    b.quad('carvedStone',stone,a,c,d,d);
+    if(finishes){
+      if(i>=regions[region][0])region++;
+      const name=regions[region][1];
+      b.quad(name==='cross'?'varnishedWood':name==='terminal'?'burnishedSheet':'polychrome',calvaryPaint[name],a,c,d,d);
+    }else b.quad('carvedStone',stone,a,c,d,d);
   }
   b.part(name+'.gallery.west');
   greatOrgan(b);

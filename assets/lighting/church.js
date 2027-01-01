@@ -13,9 +13,11 @@ export function naveLights(site){
       }
     }
     add([2.42,3.45,-13.22],[1,1,-13.5],2.8,29,true);
-    add([-.68,4.44,-21.55],[-.68,3,-25],2.5,39,true);
+    add([-.68,4.44,-21.55],[-.68,3,-25],2.5,39);
     add([-.72,2.5,3.67],[-.72,1.19,4.4],1,4.8,true);
-    add([-.64,2.62,-.92],[-.64,1.3,3.48],1.85,23,true);
+    add([-.64,2.62,-.92],[-.64,1.3,3.48],1.85,23);
+    // A little indirect spill reaches both rows of dark pew ends.
+    for(const z of [-5,-11])add([0,2.83,z],[0,.48,z-1],3.24,12,true);
   }else if(site==='presov'){
     for(const x of [-10.2,-3,4.7,12.6]){
       for(const sign of [-1,1])add([x,10,sign*10.83],[x,4,0],6.2,x>0?254:370);

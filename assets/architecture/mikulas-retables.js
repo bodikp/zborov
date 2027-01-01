@@ -19,15 +19,20 @@ export function figure(b,x,z,base,h,pose){
   const body=(u,v,profile)=>turn(b,x-v*h,z+u*h,
     profile.map(([y,r])=>[base+y*h,r*h,stone,'carvedStone']),10);
   const head=(u,v,y,r)=>body(u,v,[[y-r,0],[y-.6*r,.67*r],[y,.8*r],[y+.7*r,.68*r],[y+r,0]]);
-  body(0,0,[[0,0],[0,.143],[.035,.148],[.32,.105],[.55,.122],[.61,.087],
-    [.74,.133],[.79,.106],[.82,.045],[.91,.047]]);
-  head(.004,.012,.884,.089);
-  for(const s of [-1,1]){
-    const open=pose==='open'||(s<0&&pose==='mother');
-    const u=open?.292:.06,v=pose==='prayer'?.745:open?.56:.611;
-    d.strip('carvedStone',stone,[s*.107*h,base+.757*h],[s*.154*h,base+.598*h],.072*h,.098*h);
-    d.strip('carvedStone',stone,[s*.154*h,base+.598*h],[s*u*h,base+v*h],.098*h,.071*h);
-    head(s*u,.101,v,.042);
+  if(b.drapery&&h>.69){
+    const color=pose==='bishop'?0xad7836:pose==='mother'?0x284356:pose==='prayer'?0x805131:0x81633c;
+    b.drapery(d,0,base,0,h,color);
+  }else{
+    body(0,0,[[0,0],[0,.143],[.035,.148],[.32,.105],[.55,.122],[.61,.087],
+      [.74,.133],[.79,.106],[.82,.045],[.91,.047]]);
+    head(.004,.012,.884,.089);
+    for(const s of [-1,1]){
+      const open=pose==='open'||(s<0&&pose==='mother');
+      const u=open?.292:.06,v=pose==='prayer'?.745:open?.56:.611;
+      d.strip('carvedStone',stone,[s*.107*h,base+.757*h],[s*.154*h,base+.598*h],.072*h,.098*h);
+      d.strip('carvedStone',stone,[s*.154*h,base+.598*h],[s*u*h,base+v*h],.098*h,.071*h);
+      head(s*u,.101,v,.042);
+    }
   }
   if(pose==='bishop'){
     body(0,0,[[.918,.077],[.961,.089],[1.04,.009]]);

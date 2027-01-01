@@ -67,7 +67,7 @@ function parishMesh(part){
 }
 if(parish){
   for(const part of parishGeometry({pigments:true}))parishMesh(part);
-  parishMesh(parishGrade());
+  parishMesh(parishGrade({finishes:true}));
 }else{
   const batch=construction({exteriorFinishes:(key,id)=>cathedral&&
     (key==='dressedCourse'||key==='carvedStone'||(key==='glass'&&id.endsWith('.exterior.apse')))});

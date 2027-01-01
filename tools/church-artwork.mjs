@@ -16,6 +16,7 @@ export const art={
       'https://commons.wikimedia.org/?curid=33997877',
       'b0e9022d9b1fac32312945caf224de07abc6460e43c2a7daf066ebe452efb757']
   },
+  // Both side pictures and the small image at the head of the retable.
   zborov:{votivePainting:['LM-153','Zborov11Slovakia49.JPG by Ing. Mgr. Jozef Kotulič (2011)','by/3.0',
     'https://commons.wikimedia.org/wiki/File:Zborov11Slovakia49.JPG',
     'f293594a36b345f525dcdd49694ef9ee309b42d87d435931fdb7e2e711ffe9b4']}

@@ -39,6 +39,7 @@ export function carving(f,x,y){
     }
   }
   function robe(u,v,h,d,s,pose='fold'){
+    if(f.stoneFigure)return f.stoneFigure(f,x+u,y+v,d,h,s,pose);
     const p=(a,b)=>[u+s*h*a,v+h*b];
     const seated=pose==='seat';
     line(p(.05,.746),p(.066,.869),d+.024*h,.048*h);
