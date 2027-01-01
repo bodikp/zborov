@@ -1,0 +1,70 @@
+# Visitor release plan — 2026 worlds
+
+Status: proposed requirements, 2027-01-01. Implementation and evidence are tracked separately in [plan-review.md](plan-review.md). This is the next release milestone, not a claim that the current sites already meet it.
+
+## Scope and principles
+
+- Publish a clean visitor experience for the five existing 2026 worlds: Zborov (village and present castle), Dlhá Lúka, Bardejov, Košice and Prešov. Focus on contemporary places. Do not market this release as time travel; historical worlds remain available in the Lab and their existing source/data must be preserved. Do not extend their scope in this milestone.
+- Default to Slovak, with English available and persisted across navigation. Keep the existing visitor and Lab identities and separate build/deployment outputs. A shared public release must use approved public inputs only; preserve the restricted archive and its audience separately.
+- **One generic visitor application. No per-world visitor code.** All presentation, navigation, stations, map layers, tours, labels, features and benchmark configuration must be expressible as validated JSON. Adding a world/landmark/tour requires data and an existing scene/asset provider, not a new visitor JS/HTML file, world-name switch, special event handler or custom UI. Place-specific reconstruction geometry and survey data may remain in the existing world/asset layer behind a common provider interface; do not put that code in the visitor. Reuse the same geometry and rendering stack as the Lab; no forked copies of assets.
+- Prioritize a polished, honest preview, reliable navigation and diagnostic reproducibility over further geometry refinement. Keep earlier accuracy/realism reviews and open issues visible in Lab documentation. Never label inferred building details or unreviewed areas as verified replicas.
+
+## V1 — Home and world catalogue
+
+A real landing page with all five 2026 worlds, a concise introduction (e.g. Slovakia in 3D, not Slovakia through time), language choice and links to Explore and the Lab. Each card must show **our own current production render**: a recognizable landmark in its surrounding world, not an external photograph, generated marketing image, or isolated asset. Generate it from a named JSON camera, fixed viewport/quality/lighting and the same scene revision as the release. Record provenance and rebuild on changes; no stale or substitute image passed off as current.
+
+Generate a common world summary from the assembled data, not hand-edited marketing counts:
+- Modeled coverage area (m² internally; display hectares or km² as appropriate): union of the defined reconstruction coverage polygons, excluding background terrain, with method and boundary disclosed. Do not use the bounding box or total terrain as a substitute. Unknown coverage is unknown, not zero.
+- Distinct assembled building footprint IDs, counted once; distinguish L1 procedural/inferred, L2 fitted and L3 dedicated treatment where available. Do not equate footprint count to households.
+- Detailed landmarks (unique visitor landmark IDs; definition independent of L3 building count), modeled accessible interiors, street length (unique modeled centerlines, excluding duplicate carriageway representations where applicable), tour count. Home cards show area, buildings and landmarks; more detail in the world info panel. Each metric records scope/units/source and build revision. Missing evidence displays unavailable.
+- Cards have shareable links and usable desktop/mobile layouts; no place-specific presentation branches. Preserve legacy incoming links through a generic alias table, including existing bookmark fragments where supported.
+
+## V2 — Generic world viewer
+
+All worlds use one layout and controller: Home, world selector, Walk/Fly, Places, Tours, Map, Settings, Fullscreen and Performance. World switching preserves language and compatible settings; restore a named start pose rather than applying coordinates from an unrelated world.
+
+- Walk uses the world's shared ground/collision/navigation provider; fly uses shared controls. Keyboard/mouse and touch work; show accessible instructions, reset and recover if blocked. Enter only genuinely connected interiors, not through solid walls. Hide or label unavailable capabilities based on data.
+- Landmark selector: localized title, short context, own-render preview if useful, exterior/entrance/interior/detail camera stations, visit/jump and orbit where supported. A named station can be a fixed or calibrated camera, without conflating a design viewpoint with photographic evidence.
+- Map: modeled coverage, route and landmark layers, current position, select destination. Shared coordinate conversion and map behavior.
+- Deep links: world ID, era, station/tour ID or precise pose and compatible quality settings; serialize/parse with validation and legacy aliases. Back/reload, home and switching worlds behave predictably.
+- Settings: quality presets, actual drawing-buffer resolution/pixel ratio, supported rendering features, daylight and control preferences. Clear errors for unsupported rendering or missing inputs.
+
+## V3 — Registered photo comparison
+
+Provide a generic selector for **each public eligible calibrated camera** of the selected world/landmark, using the existing camera and evidence registers. Identify estimated or unplaced views separately; they must not be labeled calibrated. A user can choose any eligible fitted view and see its reference photo beside a live render at the matching pose, aspect, crop, vertical FOV, roll, shift and physical state (e.g. doors). Convert asset-local to world coordinates using the existing placement transform. Render full frames side by side with identical aspect/crop; stack on narrow screens. No geometry edits while comparing. Preserve free-explore camera when entering comparison and resume it explicitly. Show source, author, date/license, fit status and known limitations; optional fit/check residuals only if available. Do not imply exact camera registration proves geometry accuracy.
+
+**Reference photographs must not be bundled in the visitor release.** Store public approved reference metadata and exact external image URL plus original source-page URL in JSON. Fetch/display the image on demand only after selecting the camera; do not preload or fetch thumbnails for the entire catalogue. Ordinary cross-origin HTTPS image display is often possible without CORS; displaying is distinct from reading pixels or exporting a composite. Do not require canvas pixel access for side-by-side. Use original dimensions/crop metadata and DOM image clipping where appropriate. Only enable canvas/difference/combined screenshot features if origin permissions allow. External links are not blanket permission to display restricted media: honor source licenses, attribution, hotlink conditions and access restrictions. No private archive/parish/Street View or signed URLs in public manifests unless explicitly approved for that use; do not bypass authentication, blocking or licensing via proxy/cache. If an external URL fails, show a clear placeholder, attribution and source-page link; keep the matched render usable. No copying the reference into the build as a silent fallback. Use a no-referrer policy where compatible, HTTPS and allowlisted image origins; do not expose personal data. Never make an external photo request during a performance benchmark.
+
+## V4 — Live tours
+
+Define reusable, deterministic camera paths in JSON, sampled by one generic player in real time using elapsed time, not rendered frame count. A tour has stable ID/version, duration, localized title, ordered waypoints/segments with timestamps, camera position, orientation or look target, FOV, easing and named highlights. Declare world frame, state/lighting/quality intent, any intentional cuts and collision/clearance constraints. Validate poses, timestamps, continuity and endpoints; inspect the route in the actual viewer. Avoid passing through roofs, walls or closed entrances. A public route can use intentional cuts where continuous access is not established, but must not represent a cut as a traversable path.
+
+- At least one 60–90 s overview and one street/landmark tour per world. Tour proposals: Zborov village/castle and streets/churches/manor; Košice Hlavná/cathedral and cathedral exterior/nave; Prešov Hlavná and St Nicholas; Bardejov square/bridge/streets; Dlhá Lúka village overview and main street/church. Final stations depend on verified geometry/access.
+- Play/pause, seek, skip highlights, speed, fullscreen, return to free exploration at the current pose. Same paths usable for offline Cycles output later, not separate hand-authored routes. Live render is the primary experience; MP4 is optional and not the benchmark.
+- In benchmark mode lock time scale, path, settings, seed, state and viewport; user interruption, hidden tab, resize, context loss or quality changes invalidate or explicitly mark the run. No reference-photo downloads.
+
+## V5 — Diagnostics and benchmark feedback
+
+Shared production-renderer instrumentation, available in every world (not a separate Lab rendering approximation). Toggle Off / Compact / Detailed. Compact: FPS, rolling frame time/p95, triangles, draw calls. Detailed: p50/p95/p99/max frame intervals, CPU world update and render submission timings, GPU timing if supported and valid, renderer/backend, pass-specific counts where instrumented, visible/allocated geometry, texture/geometry byte estimates, actual resolution, DPR, quality/features, optional streaming/LOD counts. Distinguish actual GPU elapsed from CPU submission/RAF intervals; unavailable metrics are null, never guessed. Distinguish main-pass triangles/draws from all submitted passes and label estimates. Bound memory/overhead; sample on frames actually rendered, not idle on-demand periods.
+
+Benchmarks:
+1. Current view: render continuously at a frozen pose for 10 seconds after a defined warmup.
+2. Tour: replay an identical versioned route at normal speed, capture per-frame samples and named sections; separate cold load/shader warmup from measured playback. Provide standard warm runs (e.g. three, report separately) and optional cold run. Don't compare slow-motion or frame-skipping modes as identical.
+3. Quality comparison: same route/device at Low/Medium/High (explicit settings and actual buffer size); report each independently.
+
+Results: average FPS = frame count / elapsed sample duration, p50/p95/p99/max, sample count, long frame counts (>33.3/50/100 ms), worst segments, peak/typical triangles/draws and available stage timings. Report completeness, warm/cold state, dropped/invalid samples and known limitations. A compact Copy report action is required on phone/iPad; download versioned JSON with raw samples and summary, optional CSV, optional capture of own rendered worst view. Do not include reference photos in screenshots or reports. Reproduction links for route and worst camera state.
+
+Report schema: schema version, source Git commit, deployed revision (and per-world source revision if different), world ID, era, tour ID/version/content hash, settings/feature flags, rendering backend, browser/OS and user-entered device label if desired, viewport/drawing buffer/DPR, clock/time/warmup/seed, run validity, per-frame timestamps/pose or path time/metrics, summary and worst view links. No automatic telemetry/server upload, personal identifiers or secrets. Copy/export user initiated. These reports should be directly usable in Codex to locate hotspots and rerun the same route. Prefer common diagnostics shared with Lab; avoid duplicating collectors.
+
+## V6 — Release and acceptance
+
+- Pin pushed commit and rebuild both Lab and visitor with separate output folders. Use a public-safe visitor build; preserve restricted deployment/archives, do not widen audience without rights review. Inspect actual output file inventory, network requests and licenses; reference originals excluded from public visitor files. Publish with correct revision manifests and rollback artifacts.
+- Test all five worlds through the same application: home card counts and render provenance, deep links, walk/fly, landmark jump, map, comparison success/failure/no photo prefetch, tour playback/seek/resume and benchmark output validation. Test direct old links and SK/EN. Verify current source manifests and all generated metrics.
+- Add a sixth small fixture world using only JSON plus an existing provider to prove no new visitor code is required. Add schema, referential integrity, negative data tests and a visitor dependency boundary check to reject place-specific imports/branches in UI. Keep shared asset and scene regressions passing.
+- Run repository tests, privacy/evidence/catalogue checks, full media/build checks, and browser smoke tests. Test actual desktop and iPhone/iPad (touch, landscape/portrait, WebGL availability, context loss and performance). Choose representative street and landmark routes, inspect continuous clearance; record unverified areas honestly. Do not publish broken featured routes.
+- Curate the Lab home around procedural towns, three churches, vehicles, interiors, vegetation, rendering and benchmarks; preserve historical experiments and the full workspace. Link the visitor and Lab, keep internal diagnostics separate from casual exploration by default.
+- Release only after verification; record commit, live URLs/revisions, what passed, unresolved issues and rollback instructions. A successful build is not evidence of live deployment.
+
+## Sequence and non-goals
+
+V1 data/manifest contract and homepage; V2 shared viewer/navigation; V3 comparisons; V4 tours; V5 metrics/benchmark exports; V6 verification/publication. Design manifests first so routes, stats and cameras share IDs. Implement in bounded increments and keep existing visitor usable during migration. No new worlds, Astra benchmark, new renderer, extensive asset remodel, or general historical-world work in this release. Do not lower existing landmark geometry/realism targets to mark the release done.
