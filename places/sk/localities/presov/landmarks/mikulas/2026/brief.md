@@ -11,6 +11,8 @@ target:
 
 # St Nicholas Co-Cathedral · Konkatedrála sv. Mikuláša · Hlavná 141
 
+[Geometry target](target.md) · A2/C2 with realism deferred. It adds the worship space and photographed tower route to the exterior study below.
+
 ## Parity brief
 
 Judge the 2026 public exterior in Prešov from roughly 5–100 m. From Južný park check the clock stage, four pinnacles, spire height, nave and smaller roof turret. Inspect the west portal, eastern chapels and buttress rhythm, then the north aisle facing Trojica.

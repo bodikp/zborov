@@ -11,6 +11,8 @@ target:
 
 # St Margaret · Kostol sv. Margity · 2000+
 
+[Geometry target](target.md) · A2/C2 with realism deferred. The earlier 14-camera baseline keeps its own [historical score record](accuracy/base14/README.md).
+
 [Inventory](../evidence.md) · [How to update](../../../../../landmarks.md) · Parish church and churchyard
 
 <details>

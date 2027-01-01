@@ -11,6 +11,8 @@ target:
 
 # St Elisabeth · Dóm svätej Alžbety · 2026 target
 
+[Geometry target](target.md) · A2/C3 with realism deferred. It defines the photographed scope of the accuracy milestone within the full brief below.
+
 [Inventory](../evidence.md) · [Old Town](../../../periods/2026.md) · Lab study · provisional geometry
 
 ## Parity brief
