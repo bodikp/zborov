@@ -11,7 +11,10 @@ const key='interior.transept.north',stone='bandStone',chalk=0xe2d9c7,
 
 export function northInterior(batch,f,figure){
   identify(batch,key);
-  f.box('skim',0xdacfb8,0,11.896,-.067,10.17,23.734,.179);
+  // The plaster turns at the same jambs as the exterior masonry.
+  f.box('skim',0xdacfb8,0,14.3415,-.067,10.17,18.843,.179);
+  for(const side of [-1,1])
+    f.box('skim',0xdacfb8,side*3.4555,2.4745,-.067,3.259,4.891,.179);
   for(const side of [-1,1]){
     // Dressed returns between the arch springers and the painted field.
     const [x,,z]=f.point(side*4.148,0,.092);
@@ -48,7 +51,8 @@ export function northInterior(batch,f,figure){
 function northEntrance(batch,f,figure){
   const portal=key+'.portal';
   identify(batch,portal);
-  f.box(stone,ash,0,2.541,.047,3.861,5.081,.063);
+  for(const side of [-1,1])f.box(stone,ash,side*1.878,2.541,.047,.105,5.081,.063);
+  f.box(stone,ash,0,5,.047,3.651,.163,.063);
   f.box(stone,chalk,0,.114,.209,3.816,.137,.423);
   identify(batch,portal+'.doors');
   for(const s of [-1,1]){

@@ -2,6 +2,7 @@
 // © OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright
 // The five nosings follow the sections in kosice/south-approach.mjs.
 // +Y is up. The street grade beyond the lower landing is approximate.
+import {Vector2,ShapeUtils} from 'three';
 import {elevation,turn,wall} from './stonework.js';
 
 const upper=[[24.01,17.55],[44.65,16.77],[52.73,16.47],[65.02,3.21],[68.44,1.86],[74.81,-.66]];
@@ -148,4 +149,15 @@ export function landingEdges(b){
     if(i<4)p(west,edge(0,i,y-.18),edge(0,i+1,y-.18));
   }
   p(west,at(lower[0],-.9),at(outer[0],-.9));
+}
+
+// The same ground surface in Hlavná and the isolated church walk.
+export function squarePaving(b){
+  // Keep the paving slab above the crypt crown. Its top stays at y = 0.
+  const square=[[-56,-109],[144,-109],[144,91],[-56,91]];
+  const loop=pts=>pts.map(([x,z])=>new Vector2(x,z));
+  const points=[...square,...pavingCut].map(([x,z])=>[x,0,z]);
+  for(const [i,j,k] of ShapeUtils.triangulateShape(loop(square),[loop(pavingCut)]))
+    b.quad('graniteSetts',0xb5a999,points[i],points[k],points[j],points[j]);
+  landingEdges(b);
 }

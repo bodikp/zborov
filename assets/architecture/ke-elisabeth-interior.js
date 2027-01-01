@@ -42,7 +42,7 @@ function rib(d,path,r){
 // the stone reveal under it must meet along exactly the same curve.
 const pointed=t=>Math.sqrt(Math.max(0,(4-(1+Math.abs(t))**2)/3));
 
-function cell(batch,x0,x1,z0,z1,kind,outerEdge){
+function cell(batch,x0,x1,z0,z1,kind,outerEdge,edges=[-1,1]){
   const arm=kind==='arm';
   const d=arm?elevation(batch,(u,y,v)=>[-v,y,u]):elevation(batch),low=kind==='aisle',cross=kind==='crossing';
   const bottom=low?8.21:15.22,top=low?11.88:23.71;
@@ -75,7 +75,7 @@ function cell(batch,x0,x1,z0,z1,kind,outerEdge){
     return;
   }
   for(const s of [-1,1]){
-    line([s,-1],[s,1],low?.115:.175);
+    if(edges.includes(s))line([s,-1],[s,1],low?.115:.175);
     if(low){
       line([-1,s],[1,-s],.09);
       continue;
@@ -121,7 +121,11 @@ function arcades(batch,southWall,northWall){
     for(let j=1;j<stations.length;j++){
       const left=stations[j-1],right=stations[j],cross=j===3;
       identify(batch,cross?'interior.crossing.vault':'interior.nave.vault');
-      if(side===1)cell(batch,left,right,axis-5.18,axis+5.18,cross?'crossing':'nave');
+      // The nave owns the two transverse ribs flanking the crossing.
+      // Elsewhere each bay owns its west edge and the last bay in a
+      // run closes the east end. Doubled mouldings self-shadow in Cycles.
+      const edges=cross?[]:j===2||j===stations.length-1?[-1,1]:[-1];
+      if(side===1)cell(batch,left,right,axis-5.18,axis+5.18,cross?'crossing':'nave',null,edges);
       if(cross){
         const arm='interior.transept.'+(side===1?'south':'north');
         identify(batch,arm+'.vault.star');
@@ -678,7 +682,7 @@ function gallery(batch){
   const f=face(batch,24.8,axis,-pi/2),back=face(batch,17,axis,-pi/2);
   // Spring the westernmost vault and every diagonal at the inner
   // face of the loft. Earlier the thicker wall cut the ribs mid-span.
-  cell(batch,18.85,24,axis-5.24,axis+5.24,'nave');
+  cell(batch,18.85,24,axis-5.18,axis+5.18,'nave',null,[-1]);
   // Stop the gallery lining at the nave walls. Beyond these walls the
   // upper bridge bays are open to the roofs on either side.
   back.box('skim',chalk,0,11.8,-.16,10.47,23.6,.27);

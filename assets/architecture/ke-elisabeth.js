@@ -3,7 +3,7 @@
 // openings and the nave section are a provisional photo-based interpretation.
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
 import {southGable,southWindow,southGallery,southPiers,southPortal} from './ke-elisabeth-south.js';
-import {moulding,floralBoss,cuspedLight,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
+import {openPinnacle,moulding,floralBoss,cuspedLight,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
 import {sacristy,sacristyReturn,northProjection} from './ke-elisabeth-sacristy.js';
 import {choirStairs} from './ke-elisabeth-stairs.js';
 import {upperBay,southReturn,choirFacet,blindClerestory} from './ke-elisabeth-choir.js';
@@ -126,7 +126,7 @@ function relief(batch,f){
     const n=Math.abs(i),u=Math.sign(i)*[0,2.077,2.481][n],d=[.621,.392,.594][n];
     const y=i?2.324:2.252,h=[1.253,1.094,1.166][n]+.016*i,w=n?.223:.25;
     const [px,,pz]=f.point(u,0,d);
-    turn(batch,px,pz,[[.118,1.12],[.488,1.12,base],[.563,1.17,pale],[.625,.958,base],
+    turn(batch,px,pz,[[n?.118:0,1.12],[.488,1.12,base],[.563,1.17,pale],[.625,.958,base],
       [1.901,.894,0xa09588],[2.002,.928,pale],[y-.117,.917,pale],[y-.097,1.042,trim],
       [y-.041,1.061,pale],[y,1.008,trim]].map(([a,r,c])=>[a,w*r,c,stone]),8);
     for(let j=-2;j<=2;j++){
@@ -168,6 +168,20 @@ function relief(batch,f){
         f.quad(stone,c,edge(a,lo,off),edge(b,lo,off),edge(b,hi,off),edge(a,hi,off));
       }
     }
+    // KE-WM-11083245 and KE-WM-41185511. The flared plinths run
+    // continuously below each pair and stop at the two shallow sills.
+    const foot=(u,y,d)=>[s*u,y,d];
+    for(const [lo,hi,inset,top,tint] of [[0,.451,0,0,base],[.451,.554,0,.093,pale],
+      [.554,.673,.093,.128,trim]]){
+      const band=(y,i)=>[[1.784,.169],[1.784,.576-i],[3.031,1.115-i],
+        [3.318,1.115-i],[3.318,.048],[1.784,.048]].map(([u,d])=>foot(u,y,d));
+      const a=band(lo,inset),b=band(hi,top);
+      for(let j=0;j<a.length;j++){
+        const k=(j+1)%a.length;
+        f.quad(stone,tint,a[j],a[k],b[k],b[j]);
+        if(hi===.673&&j>0&&k)f.quad(stone,tint,b[0],b[j],b[k],b[k]);
+      }
+    }
     // Clustered outer shaft with a narrow gabled tabernacle.
     for(const [a,d,r] of [[1,.73,.126],[.871,.746,.086],[1.112,.824,.082]]){
       const [x,,z]=f.point(s*(1.822+a*1.241),0,d);
@@ -175,10 +189,24 @@ function relief(batch,f){
         [2.55,1.1,base],[4.52,.99,pale],[4.66,1.31,trim],[4.872,1.18,base],
         [5.523,.57,pale],[5.64,.07,trim]].map(([v,b,c])=>[v,b*r,c,stone]),8);
     }
-    const a=3.043*s;
-    ogee(f,stone,trim,a,4.49,.905,.32,.524,.038);
-    f.box(stone,pale,a,6.588,.743,.092,3.741,.154);
-    for(let j=0;j<11;j++)f.ring(stone,pale,a,4.803+.318*j,.839,.088,.05,9);
+    // Two short crocketed points flank each tall taper. Keep the
+    // rear shafts physically separated above the springing.
+    for(const t of [-1,1]){
+      const a=s*(2.992+t*.151);
+      const [x,,z]=f.point(a,0,.894);
+      turn(batch,x,z,[[.592,.089],[1.72,.086,pale],[1.778,.124,trim],
+        [1.843,.092,base],[2.712,.092,pale],[2.794,.107,trim]],8);
+      openPinnacle(f,a,2.776,.952,.091,.881,1,pale,trim,'carvedStone');
+      openPinnacle(f,s*(2.987+t*.092),5.473,.822,.058,1.391,1,pale,trim,'carvedStone');
+    }
+    const u=s*2.997;
+    f.box(stone,pale,u,3.67,.865,.262,.244,.196);
+    openPinnacle(f,u,3.764,.929,.147,1.846,1,pale,trim,'carvedStone');
+    for(const t of [-1,1]){
+      const [x,,z]=f.point(u+t*.115,0,.721);
+      turn(batch,x,z,[[5.361,.049],[6.663,.05,pale],[6.724,.071,trim],
+        [7.417,.039,pale],[7.873,.01,trim]],6);
+    }
   }
   identify(batch,'exterior.transept.north.portal.doors');
   // One lintel spans both doors. The scrolls curl back from the
@@ -223,6 +251,7 @@ function portal(batch,f,kind){
       }
     }
     identify(batch,'exterior.transept.north.portal');
+    f.box(stone,pale,0,2.46,-.223,.429,4.92,.802);
     f.box(stone,pale,0,1.28,.39,.45,2.52,.46);
     relief(batch,f);
     identify(batch,'exterior.transept.north.portal.surround');
@@ -233,7 +262,7 @@ function portal(batch,f,kind){
       for(let j=0;j<27;j++){
         const y=.266+j*.443,w=j>20?0:[1.29,.881,1.082,.63,.953][j%5];
         if(w)f.box('bandStone',[0x716b69,0x605e60,0x786f6b,0x847974][j%4],sign*(4.45-w/2),y,.046,w,.436,.111);
-        const a=y<8.081?1.18:.031,span=4.444-w-a;
+        const a=y<4.95?1.826:y<8.081?1.18:.031,span=4.444-w-a;
         for(let i=0;i<3;i++)
           f.box('bandStone',[0xe8dcc8,0xd9d1c7,0xefe3ce,0xe5d9c6][(2*j+i)%4],
             sign*(a+span*(i+.5)/3),y,.038,span/3-.007,.436,.091);
@@ -252,7 +281,12 @@ function portal(batch,f,kind){
       }
     }
   }
-  for(let i=0;i<3;i++)f.box(stone,base,0,.045+i*.038,.59,6.8-i*.45,.088,2.2-i*.48);
+  if(kind==='north'){
+    for(const s of [-1,1]){
+      f.box(stone,base,1.027*s,.062,.282,1.63,.124,.756);
+      f.box(stone,pale,1.027*s,.139,.314,1.63,.03,.623);
+    }
+  }else for(let i=0;i<3;i++)f.box(stone,base,0,.045+i*.038,.59,6.8-i*.45,.088,2.2-i*.48);
 }
 
 function finial(batch,x,z,y,size=1){
@@ -664,12 +698,20 @@ function front(batch,f,w,kind){
     f.box(stone,pale,0,(ledge+4.47)/2,-.33,w,ledge-4.47,.66);
     westWindow(batch,f);
     westBridges(batch,f);
-  }else f.box(stone,pale,0,(h+(south?10:0))/2,-.33,w,h-(south?10:0),.66);
+  }else if(south)f.box(stone,pale,0,(h+10)/2,-.33,w,h-10,.66);
+  else{
+    // Return the wall into the door opening, not through the leaves.
+    f.box(stone,pale,0,(h+4.92)/2,-.33,w,h-4.92,.66);
+    for(const s of [-1,1]){
+      f.box(stone,pale,s*(w/2+1.826)/2,2.46,-.33,w/2-1.826,4.92,.66);
+      f.box(stone,base,s*(w/2+1.826)/2,.52,.05,w/2-1.826,1.04,.29);
+    }
+  }
   if(west){
     // Stop the plinth at all three thresholds.
     for(const s of [-1,1])for(const [a,b] of [[1.23,5.59],[7.23,w/2]])
       f.box(stone,base,s*(a+b)/2,.52,.05,b-a,1.04,.29);
-  }else if(!south)f.box(stone,base,0,.52,.05,w,1.04,.29);
+  }
   const frontId=west?'exterior.west':'exterior.transept.'+kind;
   identify(batch,frontId+'.portal');
   portal(batch,f,kind);

@@ -16,7 +16,7 @@ import {streetUrn} from '../architecture/street-urn.js';
 import {tramTrack} from '../architecture/tram-track.js';
 import {chainFence} from '../architecture/chain-fence.js';
 import {streetLamp} from '../architecture/street-lamp.js';
-import {pavingCut,landingEdges} from '../architecture/ke-elisabeth-steps.js';
+import {squarePaving} from '../architecture/ke-elisabeth-steps.js';
 import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
 import {michaelId,buildMichael} from '../architecture/ke-michael.js';
 import {cathedralStone} from '../materials/kosice.js';
@@ -90,13 +90,7 @@ export const northUrns=[
 ];
 
 function landscape(b){
-  // Keep the paving slab above the crypt crown. Its top stays at y = 0.
-  const square=[[-56,-109],[144,-109],[144,91],[-56,91]];
-  const loop=pts=>pts.map(([x,z])=>new T.Vector2(x,z));
-  const points=[...square,...pavingCut].map(([x,z])=>[x,0,z]);
-  for(const [i,j,k] of T.ShapeUtils.triangulateShape(loop(square),[loop(pavingCut)]))
-    b.quad('graniteSetts',0xb5a999,points[i],points[k],points[j],points[j]);
-  landingEdges(b);
+  squarePaving(b);
   // Extend the street paving around the exposed corners of Alžbetina.
   for(const h of houses.filter(h=>['ke-30','ke-32'].includes(h.id))){
     const [[x,z],[X,Z]]=h.line,a=Math.atan2(Z-z,X-x),s=h.returnWall;

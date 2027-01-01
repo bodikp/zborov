@@ -217,16 +217,48 @@ function crypt(batch){
   // Keep both visible passages free of freestanding shafts.
   for(let i=-1;i<=1;i++){
     const c=z+i*2.88;
-    const web=(u,v)=>{
+    const rises=(u,v)=>{
       const w=i*2.88+v*1.44;
       const hood=1.186*Math.sqrt(Math.max(0,1-(w/2.57)**2))+.32+.56*Math.sin(pi*u);
       const cell=1.968*Math.sqrt(Math.max(0,1-v*v))+.24*Math.sin(pi*u);
-      const rise=Math.max(hood*(1-u**3),cell*Math.min(1,.61+1.6*u));
-      return [arch+u*4.96,floor+2.035+rise,c+v*1.44];
+      return {hood:hood*(1-u**3),cell:cell*Math.min(1,.61+1.6*u)};
     };
-    for(let j=0;j<12;j++)for(let t=-12;t<12;t++){
-      const a=j/12,b=t/12,q=1/12;
-      d.quad(stone,0xd2c3ac,web(a,b),web(a+q,b),web(a+q,b+q),web(a,b+q));
+    const web=(u,v)=>{
+      const {cell,hood}=rises(u,v);
+      return [arch+u*4.96,floor+2.035+Math.max(hood,cell),c+v*1.44];
+    };
+    // Follow the actual intersection of the arch hood and each cell.
+    // A regular grid straddles the crease in a different place in
+    // every strip, producing saw teeth above the tombs.
+    const sections=32;
+    const row=u=>{
+      const p=[];
+      for(const side of [-1,1]){
+        let lo=0,hi=1;
+        for(let k=0;k<22;k++){
+          const mid=(lo+hi)/2;
+          const {cell,hood}=rises(u,side*mid);
+          if(cell>hood)lo=mid;
+          else hi=mid;
+        }
+        const seam=lo<.00001?0:hi>.99999?1:(lo+hi)/2;
+        const half=[];
+        for(let j=0;j<=12;j++)half.push(web(u,side*seam*Math.sin(j*pi/24)));
+        for(let j=1;j<=6;j++)half.push(web(u,side*(seam+(1-seam)*j/6)));
+        p.push(...(side<0?half.reverse():half.slice(1)));
+      }
+      return p;
+    };
+    let last=row(0);
+    for(let j=1;j<=sections;j++){
+      const next=row(j/sections);
+      for(let k=1;k<next.length;k++){
+        const a=last[k-1],b=next[k-1],c=next[k],d1=last[k];
+        if(a[2]===d1[2]&&b[2]===c[2])continue;
+        if(b[2]===c[2])d.quad(stone,0xd2c3ac,a,b,d1,d1);
+        else d.quad(stone,0xd2c3ac,a,b,c,a[2]===d1[2]?c:d1);
+      }
+      last=next;
     }
     for(const side of [-1,1])for(let j=0;j<20;j++){
       function rib(t,r,h){
@@ -346,17 +378,18 @@ function belfry(batch){
     for(const t of [-1,1]){
       f.box(metal,iron,2.6*t,36.84,0,.13,4.27,.14);
       f.box(metal,iron,2.6*t,34.735,0,.396,.21,.352);
-      const brace=(a,b)=>{
-        const w=.045;
-        for(const depth of [-w,w])f.strip(metal,iron,a,b,depth,.095);
+      // Angle the entire section with the tie. Put the crossing
+      // diagonal on the other face, leaving both ends in the rails.
+      const brace=(a,b,layer)=>{
+        const dx=b[0]-a[0],dy=b[1]-a[1],w=.0475/Math.hypot(dx,dy);
+        const pt=(p,k,r)=>[p[0]-k*dy*w,p[1]+k*dx*w,layer*.046+r*.045];
         for(const k of [-1,1]){
-          const edge=(p,d)=>[p[0]+k*w,p[1],d];
-          f.quad(metal,iron,edge(a,-w),edge(b,-w),edge(b,w),edge(a,w));
+          f.quad(metal,iron,pt(a,-1,k),pt(b,-1,k),pt(b,1,k),pt(a,1,k));
+          f.quad(metal,iron,pt(a,k,-1),pt(b,k,-1),pt(b,k,1),pt(a,k,1));
         }
       };
-      brace([t*2.59,34.724],[t*.207,38.9]);
-      if(s<0)brace([t*2.59,38.9],[0,34.724]);
-      else if(t===1)brace([t*2.59,38.9],[.18,34.724]);
+      brace([t*2.59,34.724],[t*.207,38.9],-1);
+      if(s<0||t===1)brace([t*2.59,38.9],[s<0?0:.18,34.724],1);
       for(const h of [34.94,38.83,39.51]){
         f.box(metal,0x28272a,t*2.56,h,0,.318,.299,.201);
         for(const k of [-1,1])f.box(metal,0x827365,t*2.56+k*.088,h,.098,.054,.058,.035);
