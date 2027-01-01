@@ -1,0 +1,23 @@
+{
+  "mesh": "d068f8efe3a4d5b2ff2541073ee90110a09fac02ba67b9e3573c5a2668b308bc",
+  "stations": "c737ecc7c655b262ba4c9b371537fbdee753888b5b4a851d2caf5bb4182802f7",
+  "status": "development",
+  "images": {
+    "H01": {
+      "Original": "64fff4847699eee3542b52900d33d58a34353f75944aede8e65198508701da77",
+      "WebGL": "e483327b7d39ce454d4987a3226b26648008a0db1de74df443af7f86291bb815",
+      "Blender Cycles": "b0d3d24056d33c032197996dcac5648766f49b8f1ff4f717a188b916b6b820e5"
+    },
+    "H07": {
+      "Original": "08bc705b162669a53666586f328e3220161b40e7ed0617b93ebcd7c923c565e3",
+      "WebGL": "a922296b7984349a6a6913602831c816979baac2409f478cc9da07fc9a40b1a8",
+      "Blender Cycles": "6cd5dda2a4ef007f8f630209b087776d5096d899268fc20f37c7599b5b7e17ae"
+    },
+    "H09": {
+      "Original": "86ee4f907e943bbdc8e812260872bea106241ec7aa46eb0a158415ec7d62987d",
+      "WebGL": "eb1ca1b3481d72a94de1d097cb387c9632d274de89b746e5921228885d93d1a9",
+      "Blender Cycles": "983e2a188a426575a8ad0613e0b44c80eddfdbe745ddf2580bc17524013ccf9e"
+    }
+  },
+  "grid": "2b691b78e1c19dfa06e576b9dfab35d146906ccf6715bfb8eb0a12d3cc380c63"
+}

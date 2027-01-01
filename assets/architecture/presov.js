@@ -155,9 +155,10 @@ function course(f,c,x,y,w,height,depth,opening){
     if(b>a)f.box('bandStone',c,(a+b)/2,y,0,b-a,height,depth);
 }
 
-function face(batch,a,b,h,paint,trim,opening,panelled=false){
+function face(batch,a,b,h,paint,trim,opening,panelled=false,pierce=null){
   const w=Math.hypot(b[0]-a[0],b[1]-a[1]), f=elevation(batch,edge(a,b));
-  f.box('render',paint,w/2,h/2,-.23,w,h,.46);
+  if(pierce)pierce(f,0,w,h,w>3.7?[[w/2,3.08,Math.min(2.84,w*.56),11.64]]:[]);
+  else f.box('render',paint,w/2,h/2,-.23,w,h,.46);
   for(const [y,height,d,c] of [[.46,.92,.13,stone],[.99,.13,.25,trim],[h-.43,.18,.22,trim],[h-.21,.24,.35,trim],[h-.03,.13,.54,trim]])
     course(f,c,w/2,y,w+.06,height,d,y<2?opening:null);
   if(panelled){
@@ -238,13 +239,33 @@ function steeple(b,x,z,y,r,h){
   f.box('metal',iron,x,y+h+1.08,z,.58,.066,.082);
 }
 
-export function buildMikulas(batch){
+export function buildMikulas(batch,study=null){
   const name='landmark.sk.presov.mikulas';
   const b=local(batch,wall(0,-2.95,-.096)),f=elevation(b);
   b.part(name+'.hall');
   const h=17.7;
-  f.box('render',chalk,-3,h/2,0,32,h,27);
-  hip(f,'clay',clay,-3,0,33,28,h,11.3,30);
+  if(study){
+    const westWall=elevation(b,wall(-19,0,pi/2));
+    study.piercedWall(westWall,-13.5,-5,h,[[-9.41,3.46,2.62,11.43]]);
+    study.piercedWall(westWall,5,13.5,h,[[9.41,3.46,2.62,11.43]]);
+    // Terminate the west roof inside the tower masonry. An uninterrupted
+    // slope here would cross the bell stair on the inside.
+    const top=29-5*11.3/14;
+    const join=-18-1.5*5/14;
+    for(const side of [-1,1]){
+      const a=[-19.5,h,side*14],b=[13.5,h,side*14],c=[12,29,0],
+        d=[-15.8,29,0],e=[-15.8,top,side*5],g=[join,top,side*5];
+      for(const face of [[a,b,c,e],[e,c,d,d],[a,e,g,g]]){
+        const [p,q,r,t]=face;
+        f.quad('clay',clay,...(side>0?face:[q,p,t,r]));
+      }
+    }
+    f.quad('clay',clay,[13.5,h,14],[13.5,h,-14],[12,29,0],[12,29,0]);
+    f.quad('clay',clay,[-19.5,h,-14],[-19.5,h,14],[join,top,5],[join,top,-5]);
+  }else{
+    f.box('render',chalk,-3,h/2,0,32,h,27);
+    hip(f,'clay',clay,-3,0,33,28,h,11.3,30);
+  }
   // Let the mipmapped clay texture carry the fine tile courses. Reserve
   // geometry for the heavier ridge tiles and the zinc gutter at each eave.
   for(let j=0;j<75;j++){
@@ -268,11 +289,19 @@ export function buildMikulas(batch){
   for(const s of [-1,1]){
     const d=elevation(b,wall(0,s*13.5,s>0?0:pi));
     for(const [y,w,t] of [[.76,1.52,.27],[1.61,.18,.42],[h-.36,.26,.38],[h-.12,.18,.57]])
-      course(d,stone,-s*3,y,32,w,t,s<0&&y<2?[9.7,1.22]:null);
+      course(d,stone,-s*3,y,32,w,t,y<2?(s<0?[9.7,1.22]:study?[-5.27,2.1]:null):null);
+    const holes=s<0?[[9.7,0,2.32,3.95,1.12,0]]:[[-5.27,0,4.2,5.52,1.88,0]];
     for(const x of [-15.8,-9.7,-3.6,2.5,8.6]){
-      if(s<0&&x===-9.7)light(d,-x,6.64,2.78,8.38,0,0xb5916d,true);
-      else if(s<0||(x!==-3.6&&x!==-15.8))light(d,s*x,3.4,2.78,11.62,0,0xb5916d,true);
+      if(s<0&&x===-9.7){
+        light(d,-x,6.64,2.78,8.38,0,0xb5916d,true);
+        continue;
+      }
+      if(s<0||(x!==-3.6&&x!==-15.8)){
+        holes.push([s*x,3.4,2.78,11.62]);
+        light(d,s*x,3.4,2.78,11.62,0,0xb5916d,true);
+      }
     }
+    study?.piercedWall(d,s<0?-13:-19,s<0?19:13,h,holes);
     for(const x of [-18.9,-12.8,-6.7,-.6,5.5,11.6]){
       d.box('bandStone',0xb19873,s*x,7.76,.57,1.04,15.52,1.31);
       for(let k=0;k<4;k++)d.box('bandStone',stone,s*x,1.54+k*4.55,.62,1.18,.22,1.57);
@@ -296,7 +325,7 @@ export function buildMikulas(batch){
   const valley=[13,25.25,4.59],back=[13,25.25,-5.51];
   const eave=i=>[polygon[i][0],h,polygon[i][1]];
   for(let i=0;i<polygon.length-1;i++){
-    const a=polygon[i],q=polygon[i+1],{f:d,w}=face(b,a,q,h,chalk,stone);
+    const a=polygon[i],q=polygon[i+1],{f:d,w}=face(b,a,q,h,chalk,stone,null,false,study?.piercedWall);
     if(w>3.7)light(d,w/2,3.08,Math.min(2.84,w*.56),11.64,0,0x986c4c,true);
     if(i>0){
       d.box('dressedCourse',stone,.08,7.78,.51,.98,15.56,1.38);
@@ -349,7 +378,13 @@ export function buildMikulas(batch){
   // One high, five-light south entrance bay. The sill, masonry spandrel,
   // round oculus and single door are visible together in PO-WM-153985168.
   const bay=elevation(b,wall(-5.27,17.63));
-  bay.box('render',chalk,0,8.86,-2.15,7.44,17.72,4.3);
+  if(study){
+    for(const sign of [-1,1])bay.box('render',chalk,sign*3.33,8.86,-2.15,.78,17.72,4.3);
+    bay.box('bandStone',stone,0,.12,-2.15,6,.24,4.3);
+    study.piercedWall(bay,-3,3,17.72,[[0,0,4.58,5.31,1.83,0]],.64);
+  }else{
+    bay.box('render',chalk,0,8.86,-2.15,7.44,17.72,4.3);
+  }
   hip(bay,'clay',0x843122,0,-2.17,7.78,5.06,17.72,2.79,2.08);
   bay.box('metal',0x59443b,0,17.77,.338,7.88,.155,.18);
   bay.box('bandStone',stone,0,17.61,0,7.81,.19,.58);
@@ -379,11 +414,16 @@ export function buildMikulas(batch){
   }
   b.part(name+'.tower');
   const x=-20.66,r=5;
-  f.box('render',chalk,x,22.5,0,10,45,10);
+  if(study){
+    study.tower(b);
+    b.part(name+'.tower');
+  }else f.box('render',chalk,x,22.5,0,10,45,10);
   for(let j=0;j<4;j++){
     const d=elevation(b,wall(x,0,pi*j/2));
     for(const [y,th,depth] of [[.6,1.2,.18],[17.4,.23,.29],[26,.24,.25],[32.2,.37,.45],[37.6,.31,.32],[42.2,.3,.43],[42.6,.36,.73],[45.5,.37,.89]])
-      d.box('bandStone',y>42?0x695949:stone,0,y,r,10.38,th,depth);
+      if(study&&y<2&&(j===1||j===3)){
+        for(const s of [-1,1])d.box('bandStone',stone,s*3.395,y,r,3.59,th,depth);
+      }else d.box('bandStone',y>42?0x695949:stone,0,y,r,10.38,th,depth);
     for(const sign of [-1,1]){
       const u=sign*4.82;
       d.box('dressedCourse',0xa28b70,u,11.53,r+.19,.7,23.06,.79);
@@ -480,9 +520,31 @@ export function buildMikulas(batch){
     light(west,s*9.41,3.46,2.62,11.43,0,0xba997a,true);
   }
   // Small stair and stone corner strips on the tower's southern return.
-  turn(b,-20.15,5.11,[[0,1.3],[11.75,1.3,0xe3d7be,'render'],[11.98,1.42,stone],
-    [13.7,.12,iron,'patinatedSheet'],[14,.06,iron]],8);
-  for(const y of [2,5.06,8.17,10.84])f.pane('glass',iron,-20.15,y,6.33,.31,.84);
+  if(study){
+    // The stair cap abuts the south wall. Trim its hidden return to keep
+    // the top tread and the doorway into the tower clear.
+    const stairCap={quad(m,c,...args){
+      const face=args.slice(0,4),rim=[];
+      for(let i=0;i<4;i++){
+        const a=face[i],q=face[(i+1)%4];
+        if(a[2]>=5)rim.push(a);
+        if((a[2]>=5)!==(q[2]>=5)){
+          const t=(5-a[2])/(q[2]-a[2]);
+          rim.push(a.map((v,j)=>v+(q[j]-v)*t));
+        }
+      }
+      for(let i=2;i<rim.length;i++)b.quad(m,c,rim[0],rim[i-1],rim[i],rim[i],args[4]);
+    }};
+    turn(stairCap,-20.15,5.11,[[11.75,1.3],[11.98,1.42,stone],
+      [13.7,.12,iron,'patinatedSheet'],[14,.06,iron]],8);
+    for(const y of [5.06,8.17,10.84])f.pane('glass',iron,-20.15,y,6.33,.31,.84);
+    study.hall(b,polygon);
+    study.furnishings(b);
+  }else{
+    turn(b,-20.15,5.11,[[0,1.3],[11.75,1.3,0xe3d7be,'render'],[11.98,1.42,stone],
+      [13.7,.12,iron,'patinatedSheet'],[14,.06,iron]],8);
+    for(const y of [2,5.06,8.17,10.84])f.pane('glass',iron,-20.15,y,6.33,.31,.84);
+  }
   b.part(name+'.spire');
   steeple(b,x,0,46.24,5.14,23.66);
   for(const u of [-4.31,4.31])for(const v of [-4.31,4.31]){

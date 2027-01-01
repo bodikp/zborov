@@ -1,0 +1,9 @@
+// Standalone reconstruction. Preserve the lightweight town mesh and avoid
+// loading the stair, church furniture and sculpture in the street renderer.
+import {buildMikulas} from './presov.js';
+import {tower} from './mikulas-tower.js';
+import {hall,piercedWall,furnishings} from './mikulas-interior.js';
+
+export function buildMikulasStudy(batch){
+  buildMikulas(batch,{tower,hall,piercedWall,furnishings});
+}

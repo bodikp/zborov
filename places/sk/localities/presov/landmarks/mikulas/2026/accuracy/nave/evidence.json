@@ -1,0 +1,112 @@
+{
+  "H01": {
+    "id": "WM-186117494",
+    "page": "https://commons.wikimedia.org/?curid=186117494",
+    "date": "14 March 2026",
+    "author": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a._Pre%C5%A1ov_26_Slovakia_6.jpg",
+    "sha256": "64fff4847699eee3542b52900d33d58a34353f75944aede8e65198508701da77",
+    "use": "comparison"
+  },
+  "H02": {
+    "id": "WM-186117493",
+    "page": "https://commons.wikimedia.org/?curid=186117493",
+    "date": "14 March 2026",
+    "author": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/57/Konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a._Pre%C5%A1ov_26_Slovakia_7.jpg",
+    "sha256": "e762503842ff6fe078ca3c9b6c2ed654c9ec9a9ca780dad61a3146eee3867da0",
+    "use": "support only"
+  },
+  "H03": {
+    "id": "WM-186117501",
+    "page": "https://commons.wikimedia.org/?curid=186117501",
+    "date": "14 March 2026",
+    "author": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a._Pre%C5%A1ov_26_Slovakia_8.jpg",
+    "sha256": "27d16be1d75246c6fb42e2a51abc26067c6209a1b4be25512c8c414a588eddee",
+    "use": "support only"
+  },
+  "H07": {
+    "id": "WM-62118556",
+    "page": "https://commons.wikimedia.org/?curid=62118556",
+    "date": "12 August 2017",
+    "author": "Palickap",
+    "license": "CC BY-SA 4.0",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Pre%C5%A1ov%2C_konkatedr%C3%A1la_sv.Mikul%C3%A1%C5%A1a%2C_interi%C3%A9r.jpg",
+    "sha256": "08bc705b162669a53666586f328e3220161b40e7ed0617b93ebcd7c923c565e3",
+    "use": "comparison"
+  },
+  "H09": {
+    "id": "FM-579248",
+    "page": "https://www.freemap.sk/#map=18/48.997944/21.239746&layers=X~I&show=gallery-viewer/579248",
+    "date": "2024-04-18",
+    "author": "Blazej Polacko",
+    "license": "CC-BY-SA-4.0",
+    "source": "https://backend.freemap.sk/gallery/pictures/579248/image",
+    "sha256": "86ee4f907e943bbdc8e812260872bea106241ec7aa46eb0a158415ec7d62987d",
+    "use": "comparison"
+  },
+  "D02": {
+    "id": "WM-6105741",
+    "page": "https://commons.wikimedia.org/?curid=6105741",
+    "date": "undated",
+    "author": "Vasi84",
+    "license": "GFDL",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/64/Konkatedrala_Presov_Vitazny_Obluk.JPG",
+    "sha256": "193f5efda966eb668d79cdd3aa9ddd9dec02ed2643de3cf2c6ef0323fdee3e52",
+    "use": "support only"
+  },
+  "D03": {
+    "id": "WM-6105818",
+    "page": "https://commons.wikimedia.org/?curid=6105818",
+    "date": "undated",
+    "author": "Vasi84",
+    "license": "CC BY-SA 3.0",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Konkatedr%C3%A1la_Pre%C5%A1ov_ve%C4%BEk%C3%BD_organ.JPG",
+    "sha256": "f43df522a1ba65723af767c64aa6b244200ea754c26180f77d6bd6122777d793",
+    "use": "support only"
+  },
+  "D12": {
+    "id": "WM-33997877",
+    "page": "https://commons.wikimedia.org/?curid=33997877",
+    "date": "14 July 2014",
+    "author": "Ing.Mgr.Jozef Kotulič",
+    "license": "CC BY-SA 3.0",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Towns14Slovakia117.JPG",
+    "sha256": "b0e9022d9b1fac32312945caf224de07abc6460e43c2a7daf066ebe452efb757",
+    "use": "support only"
+  },
+  "D17": {
+    "id": "FM-579251",
+    "page": "https://www.freemap.sk/#map=18/48.997711/21.24025&layers=X~I&show=gallery-viewer/579251",
+    "date": "2024-04-18",
+    "author": "Blazej Polacko",
+    "license": "CC-BY-SA-4.0",
+    "source": "https://backend.freemap.sk/gallery/pictures/579251/image",
+    "sha256": "8ca85ddae043e6dfed9719b5ec9155e56f96a81621038b368f76e317ba6ae227",
+    "use": "support only"
+  },
+  "D18": {
+    "id": "FM-579250",
+    "page": "https://www.freemap.sk/#map=18/48.997963/21.239891&layers=X~I&show=gallery-viewer/579250",
+    "date": "2024-04-18",
+    "author": "Blazej Polacko",
+    "license": "CC-BY-SA-4.0",
+    "source": "https://backend.freemap.sk/gallery/pictures/579250/image",
+    "sha256": "161cf64772cdfd724843c8256548b5e7a82c1c12305c1cfbcf0fd432cd2c875b",
+    "use": "support only"
+  },
+  "D21": {
+    "id": "WM-65085982",
+    "page": "https://commons.wikimedia.org/?curid=65085982",
+    "date": "2017-12-28",
+    "author": "Ing.Mgr.Jozef Kotulič",
+    "license": "See Commons page. Link only.",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Konkatedr%C3%A1la_sv%C3%A4t%C3%A9ho_Mikul%C3%A1%C5%A1a_Pre%C5%A1ov_17_Slovakia.jpg",
+    "sha256": "662b00ef1ec1da5130ec6fd7c8f076e48e8ab2a5299e7f71d81ef2ee78b1bea6",
+    "use": "support only"
+  }
+}

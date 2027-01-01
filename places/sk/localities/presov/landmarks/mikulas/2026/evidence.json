@@ -1,4 +1,5 @@
 {
+  "geometryStudy": {"file": "accuracy/nave/evidence.json", "status": "development", "manifest": "accuracy/nave/manifest.json", "controls": "accuracy/nave/controls.json"},
   "sources": [
     {
       "id": "PO-WM-186115445",
