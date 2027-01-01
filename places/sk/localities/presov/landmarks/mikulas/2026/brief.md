@@ -11,7 +11,7 @@ target:
 
 # St Nicholas Co-Cathedral · Konkatedrála sv. Mikuláša · Hlavná 141
 
-[Geometry target](target.md) · A2/C2 with realism deferred. It adds the worship space and photographed tower route to the exterior study below.
+[Geometry target](target.md) · A2/C2 overall with [A1/C2 for smaller features](target.md#accuracy-at-visitor-scale) in this pass. Realism is deferred. The target adds the worship space and photographed tower route to the exterior study below.
 
 ## Parity brief
 

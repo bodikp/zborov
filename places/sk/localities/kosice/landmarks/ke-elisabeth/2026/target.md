@@ -1,12 +1,22 @@
 # Košice · St Elisabeth Cathedral · Geometry target
 
-**A2/C3 · Realism deferred.** Apply these levels to the whole church, each required camera, every assigned feature and each of its visible instances. The [brief](brief.md) retains A3/R3/C3 for the finished asset. These are requirements for the next review. [Earlier findings](review.md) keep their original scope and scores.
+**Visitor views · A2/C3 overall, A1/C3 for smaller features.** Realism is deferred. The [feature register](#feature-register) sets accuracy for each group and its visible parts. The [brief](brief.md) retains A3/R3/C3 for the finished asset. These are requirements for the next review. [Earlier findings](review.md) keep their original scope and scores.
 
 Use one modern, five-aisle cathedral in the 2026 street frame. Reconcile the two unequal towers, transepts and polygonal sanctuary with the nave, gallery, worship fittings, crypt and documented tower interiors. Test the square and skyline at a distance, approaches at walking height, opposite interior sightlines, and close details where the photographs resolve relief. St Michael’s Chapel and adjoining streets establish scale and occlusion. They have no separate completion test here.
 
 [Source inventory](../evidence.md) · [Image catalogue](../../../../../../../evidence/collections/kosice/README.md) · [Roof survey](../../../cathedral-survey.md) · [Earlier registrations](registration.md)
 
 Use the photograph ID as the camera key. The two check views are reserved for registration on the frozen candidate. DSA numbers identify the exact frames in the parish gallery. They are undated and rights-restricted. Keep their originals and comparisons private. Use all sources for the permanent forms they show, and identify visit-specific changes in furnishings, doors, roof repairs and temporary works.
+
+## Accuracy at visitor scale
+
+Check the geometry from the street, at the entrances and inside, including what a visitor sees up close. Keep the full camera set, all assignments, instance counts, registration limits and independent reviews. Coverage stays **C3** throughout.
+
+- **A2** applies to the assembly and every camera composition. Compare the number, proportions and placement of the parts, their silhouettes, main gestures, supports, gaps and connections with the photos. An obvious error in any of these keeps the view open. This includes a close view devoted to a small object.
+- **A1** in the last column allows a plausible simplified form for that group and its visible instances. Record what was inferred. Keep each required part present and recognizable. In a mixed row, A2 applies to the group and A1 applies only to the named details. Apply the same rule wherever that feature appears.
+- Score the frame, group and visible instances separately. Judge fine carving at its listed level even when the photo resolves more. A simplified part can count towards coverage. A missing part fails. Record finer discrepancies for a later A2 detail pass. Keep earlier verdicts and the finished asset targets unchanged.
+
+Both north portal spire clusters, their tiers and the gaps behind them remain A2 in N03. Their crockets may be simple. In N06 each jamb figure still needs its own niche and recognizable pose. A04 still requires three separate figures under the altar canopies.
 
 ## Required cameras
 
@@ -93,116 +103,116 @@ Use the photograph ID as the camera key. The two check views are reserved for re
 
 Open the key photos for a close look at each feature. Find its ID in the [camera table](#required-cameras) for the full set of required views.
 
-| Feature | Geometry to inspect | Key photos |
-| --- | --- | --- |
-| E01 | Footprint, axes, offsets, tower asymmetry and transept projections | [KE-WM-11372359] · [KE-WM-3915086] |
-| E02 | Street slopes, terrace edges, plinth steps, landings and contact with the pavement on exposed approaches | [KE-WM-41185511] · [KE-WM-180760604] |
-| E03 | North approach steps, raised lip, side returns and permanent rail or drainage details at the opening | [KE-WM-11083245] · [KE-WM-41185511] |
-| E04 | Foundation courses, projecting bases, changes of wall plane and masonry joints with physical relief | [KE-WM-180760604] |
-| E05 | Buttress count per bay, setbacks, sloping caps, niches, projections, finials and wall junctions | [KE-WM-3915086] · [KE-WM-25282218] |
-| E06 | Window types and exceptions, arch, reveal, sill, jamb, mullions, tracery openings, glazing planes and guards | [KE-WM-54777435] · [KE-WM-25282218] |
-| E07 | Cornices, drip moulds, carved friezes, blind arcades, pierced parapets and gallery returns | [KE-WM-11119443] |
-| E08 | Drain outlets, gargoyles, downpipes, brackets and visible service penetrations | [KE-WM-53024365] |
-| W01 | Central façade width, tower setbacks, three entrance axes and relative thresholds | [KE-DSA-21] |
-| W02 | Central portal recess, archivolts, carved groups, jambs, tall niche and crowning sculpture | [KE-WM-41185517] · [KE-WM-180760604] |
-| W03 | Left and right side portals separately, pointed surrounds, leaf positions and exposed panel relief | [KE-DSA-21] · [KE-WM-41185517] |
-| W04 | Great west light, lower and upper tracery, side apertures and reveals behind the organ | [KE-WM-41185517] · [KE-DSA-26] |
-| W05 | West gable tiers, openwork, rosettes, parapet, flanking pinnacles, ridge and cross | [KE-WM-41185517] |
-| W06 | Sigismund tower foot, steps, projecting turret, narrow lights and separate low dial on the north return | [KE-DSA-21] · [KE-WM-139698967] |
-| W07 | Square to polygonal transitions, corner shafts, string courses, lancets, bell openings and louvres by exposed face | [KE-WM-192136] · [KE-DSA-20] |
-| W08 | Clock stage, projecting bays, dial placement per face, rims, raised marks, hands and supports | [KE-DSA-20] |
-| W09 | Tall tower cap profile, ribs, lantern stages, open galleries, railings, crest, orb and cross | [KE-DSA-20] |
-| W10 | Matthias tower base, different stage heights, open bays, balustrade, corner turrets and heraldry | [KE-WM-8189793] · [KE-DSA-21] |
-| W11 | Short tower cap, hips, eaves, junctions, finial and cross across dates | [KE-WM-192132] · [KE-DSA-21] |
-| N01 | North aisle and annex bays from tower to apse, setbacks, low doors, roofs and window rhythm | [KE-WM-80649081] · [KE-WM-139698967] |
-| N02 | North transept face, projecting galleries, high lights, tracery, gable layers and crest | [KE-WM-80649081] · [KE-WM-53024365] |
-| N03 | Left and right small spire clusters separately, bases, crockets, tips, tier counts, gaps and separation from rear pinnacles | [KE-WM-53024365] · [KE-WM-41185511] |
-| N04 | Twin openings, clear widths, centre pier, reveals, threshold, leaves, panels, straps, handles and plaque | [KE-WM-11083245] |
-| N05 | Trumeau statue, pedestal, canopy, exposed attachments and profile in frontal and oblique views | [KE-WM-11083245] · [KE-WM-41185511] |
-| N06 | Each jamb figure and niche separately, head, pose, hands, attributes, garment, plinth, canopy and gaps | [KE-WM-11083245] |
-| N07 | Stepped Last Judgement relief, registers, individual figure groups, beasts, projecting edges and visible undercuts | [KE-WM-11083245] |
-| N08 | Side narrative reliefs, framing, archivolt bands, projecting ledges, blind tracery and gallery undersides | [KE-WM-53024365] |
-| N09 | North wall memorial, portrait plaque, projecting frame, metal door and adjoining openings | [KE-FM-462937] |
-| E09 | Choir length, apse facets, corners, sill levels, tall window spacing and tracery per facet | [KE-WM-3915086] |
-| E10 | Sanctuary buttresses, stepped coping, caps, niches, spires and roof intersections | [KE-WM-53530624] |
-| E11 | Sacristy and attached volumes from outside, wall junctions, roof edges, door and small openings | [KE-WM-80649081] |
-| E12 | Eastern terrace, foundation offsets, low or barred openings and vents | [KE-WM-80649081] |
-| S01 | South aisle and attached chapel projections, separate rooflines, end walls and tracery | [KE-WM-25282218] · [KE-WM-3915086] |
-| S02 | South transept window, gallery, triangular openwork gable, crest and lateral pinnacles | [KE-WM-25282218] |
-| S03 | Projecting porch, supports, arches, parapet, glazed covering and connections to main wall | [KE-WM-8189793] · [KE-WM-73485574] |
-| S04 | Porch underside, ribs, bosses, suspended stone pendant and clear space below | [KE-WM-73485574] |
-| S05 | Recessed portal, sculpture, door arrangement, grille pattern, exposed hardware, sill and side openings | [KE-WM-73485574] |
-| S06 | South return stairs, turrets, small lights and transitions to short tower | [KE-WM-8189793] |
-| S07 | Radial sundial plate above the pointed light, pointer position, angle and projection under the pierced rail | [KE-WM-11119455] |
-| R01 | Main and transept ridges, pitches, intersection, offsets, eave heights and gable terminations | [KE-WM-10959273] · [KE-FM-413747] |
-| R03 | Apse fan slopes, polygonal hip lines, ridge termination and junction with choir | [KE-WM-3915086] · [KE-WM-10959273] |
-| R04 | Crossing spire seat, drum, openings, transition, lantern, finial and cross | [KE-FM-413747] · [KE-WM-25282218] |
-| R05 | Tile course spacing, exposed scalloped laps, ridge and verge profiles. Inspect physical edges at the crossing | [KE-FM-413747] |
-| R06 | Separate south hatch and short roof vent, opening profile, hood and location | [KE-WM-11314642] · [KE-WM-192132] |
-| I01 | West entrances from inside, central vestibule, doors, glazing and exposed side passages beneath the gallery | [KE-WM-43674207] · [KE-FM-335233] |
-| I02 | Inner north doors, centre division, rails, reveal, lights and wall returns | [KE-WM-43743100] |
-| I03 | South door pair behind oratory, projecting vestibule, reveal, floor line and clear opening | [KE-WM-41185465] |
-| I04 | Pointed subsidiary door behind the ambo, wall cut, recess and clearance at the pier | [KE-WM-43587403] · [KE-WM-4250905] |
-| I05 | Pair the north and south entrances separately across the wall. Check shared axes, widths, jambs, soffits and floor levels | [KE-WM-11083245] · [KE-WM-43743100] · [KE-WM-73485574] · [KE-WM-41185465] |
-| I06 | Pavement joint geometry, diagonal grid, borders, cuts at steps, risers and level changes | [KE-FM-335233] |
-| I07 | Five-aisle layout, transept arms, crossing, choir and side circulation. Check widths and opposite sightlines | [KE-FM-335231] · [KE-WM-43591043] |
-| I08 | Number each exposed pier. Check bases, clustered shafts, capitals, corbels, attached sculpture and springing levels | [KE-FM-335231] · [KE-DSA-33] |
-| I09 | Arcade bay widths, pointed profiles, moulding sections, wall thickness, spandrels and clerestory | [KE-WM-43591043] · [KE-FM-335233] |
-| I10 | Match interior and exterior openings by bay, including splays, tracery, glass planes and exposed bars | [KE-FM-335229] · [KE-WM-43743100] |
-| I11 | Main nave vault by bay, webs, ridge, diagonal ribs, secondary ribs, bosses and terminations | [KE-DSA-34] · [KE-FM-335231] |
-| I12 | Exposed inner and outer aisle vaults, end bays, chapel junctions and changes at piers | [KE-WM-131361300] · [KE-WM-43599052] |
-| I13 | Crossing star, curved rib intersections, central boss, hang points and transitions to both transepts | [KE-FM-335227] · [KE-DSA-34] |
-| I14 | North and south transept vaults separately, wall responds, gallery undersides and return bays | [KE-FM-335227] · [KE-WM-41185465] |
-| I15 | Choir diamond net, radial apse ribs, bosses and junctions above tall glazing | [KE-WM-11119311] · [KE-DSA-34] |
-| I16 | West vault, rear light, organ clearance and contact with towers | [KE-DSA-26] · [KE-WM-62898223] |
-| I17 | North memorial wall, mural panel boundaries, recesses, raised frames, plaques and iron fittings | [KE-WM-43743100] · [KE-WM-41185455] |
-| G01 | Three gallery arches, piers, undercroft vaults, central doorway and side passages | [KE-WM-43674207] |
-| G02 | Gallery projection, floor edge, pierced parapet, gables, cross and rail returns | [KE-WM-43599052] |
-| G03 | Organ case footprint, twin masses, central opening, recesses, rear round light and overlap with west window | [KE-WM-62898223] · [KE-DSA-26] |
-| G04 | Visible pipe ranks by group, count, diameter, height progression, mouths, feet and rack profiles | [KE-DSA-26] |
-| G05 | Case panels, screens, towers, spires, canopies, figures and crest | [KE-DSA-26] |
-| G06 | Small west stair from outside, steps, landing, pointed door, adjoining barred lights and hood | [KE-DSA-21] · [KE-WM-41185517] |
-| G07 | South double stair, pierced enclosure, stacked openings, turns, exposed treads and central support | [KE-WM-41185465] · [KE-WM-11314964] |
-| G08 | Royal oratory, supporting arches, pierced screen, balustrade returns and junction with the stair | [KE-WM-41185465] |
-| G09 | Calvary group, cross, Christ and both flanking figures. Check front, backs, spacing and supports | [KE-WM-41185465] · [KE-WM-11355024] |
-| A01 | Sanctuary platform, stair count, tread profiles, side returns, railings, gates and floor changes | [KE-FM-335229] · [KE-WM-4250905] |
-| A02 | Freestanding altar table, top, supports, base and clearance to historic altar | [KE-FM-335230] |
-| A03 | High altar extent, mensa, predella relief, central shrine depth, columns and niches | [KE-WM-53025457] · [KE-DSA-33] |
-| A04 | Three principal standing figures individually, crowns, faces, hands, attributes, drapery, plinths, canopies and negative spaces | [KE-WM-53025457] |
-| A05 | Open wing structure, hinge lines, visible panel thickness, framing and six scene fields per side | [KE-WM-53025457] |
-| A06 | Upper carving, branching tracery, figures, niches, pinnacles, final crest and clearance to vault | [KE-WM-41185476] · [KE-FM-335230] |
-| A07 | Altar centre, tabernacle, doors, fittings, crucifix, candle stands and steps | [KE-FM-335230] |
-| A08 | Separate stone sacrament house, pedestal, iron grille, open spire, sculpture and adjoining pier | [KE-WM-11083270] · [KE-WM-11119510] |
-| A09 | Choir stalls on each side, seats, ends, backs, canopies, kneelers and desk fronts | [KE-WM-43587403] · [KE-WM-4250905] |
-| A10 | Chair, other seats, ambo, lecterns and sanctuary furniture in the photographed state | [KE-WM-43587403] · [KE-FM-335229] |
-| A11 | Gap from the retable to tall windows and shaft line as seen obliquely from above | [KE-DSA-33] |
-| C02 | Three Kings altar below the tall light, relief, flanking figures, table and side cabinets | [KE-WM-131363182] |
-| C03 | Left side altar visible facing west, its table, shrine, steps and relation to gallery | [KE-FM-335231] |
-| C04 | Additional side altars. Distinguish the winged retable and stepped wall altar, their surrounds, figures, wings and bases | [KE-DSA-11] · [KE-WM-53025459] |
-| C05 | Pier shrine with white-robed figure, tall canopy, side figures, portrait, glass case and shelf | [KE-FM-335228] |
-| C06 | Separate pier and arcade statues, brackets, pedestals, niches and canopies at exposed positions | [KE-WM-11119092] · [KE-FM-335233] |
-| C07 | Baptismal font, polygonal base, pierced stem, bowl, lid, finial and curved candle stand | [KE-WM-11119049] |
-| C08 | Screened cabinet forms by pulpit and crypt entrance, position, panel divisions, projecting top, doors and steps | [KE-FM-335234] · [KE-WM-11119496] |
-| C09 | Wall cross and plaque, Reiner epitaph with columns and crucifix, and separate Sára Salkaházi relief | [KE-WM-11119193] · [KE-WM-131333389] · [KE-WM-43743100] |
-| C10 | Small cross beside the inner west pier and exposed devotional stands at font and pier shrine | [KE-FM-335233] · [KE-WM-11119049] |
-| F01 | Pulpit pier attachment, base, stair start, treads, turn, newel, balustrade, pierced panels and entry | [KE-WM-131361300] · [KE-FM-335234] |
-| F02 | Basket faces, carved panels and figures individually, brackets, lower projection and bookrest | [KE-FM-335234] |
-| F03 | Sounding board underside, medallion, canopy tiers, finials, crown and support to pier | [KE-FM-335234] |
-| F04 | Pew blocks, row counts, end profiles, benches, kneelers, rails, central and cross aisles | [KE-FM-335233] · [KE-WM-43591043] |
-| F05 | Individual loose chairs, stools, benches and prayer desks in each photographed seating arrangement | [KE-FM-335231] · [KE-DSA-33] |
-| F06 | Main chandelier, hub, tiers, arms, shades, lamps, stays, chain, ceiling anchor and height | [KE-WM-43591043] · [KE-WM-41185472] |
-| F07 | Other chandeliers, pendants, sconces and sanctuary lamp, brackets, chains and exposed suspension points | [KE-DSA-11] · [KE-WM-43599052] |
-| F08 | Suspended Madonna, front and reverse, frame, mounts, straight and wavy rays, spikes and cables | [KE-WM-82658971] · [KE-DSA-07] |
-| F09 | Mother and child separately, head angles, hands, grip, sceptre, orb, stars, garment openings, crescent, globe and shield | [KE-WM-82658971] |
-| F10 | Check overlap and separation between chandelier, Madonna, vaults, organ and altar from both ends and above | [KE-FM-335231] · [KE-DSA-09] |
-| F11 | Fixed wall mounts, speakers, cameras, signs and projected fittings on the visible piers and walls | [KE-WM-43591043] · [KE-FM-335233] |
-| K01 | Rákóczi crypt entrance and approach, grille and surround, shield bearer, stairs and landing at aisle | [KE-WM-11119496] · [KE-WM-11355037] |
-| K02 | Chamber envelope, low vaults, supports, floor, vents, recesses and wall fittings | [KE-WM-11243155] |
-| K03 | Three principal sarcophagi separately, lids, bases, reliefs, shields, offsets and clearance | [KE-WM-81303443] |
-| K04 | Fourth tomb, partial right-hand volume in chamber view and separate close-up of ribbon-covered tomb, lid and stepped base | [KE-WM-11243155] · [KE-WM-81312446] |
-| T01 | Sigismund tower spiral, central core, wedge treads and wall. Check ladder and opening at the bell stage separately | [KE-WM-11315009] · [KE-WM-57758781] |
-| T02 | Bell chamber, timber and iron frames, braces, joints and floor openings | [KE-FM-335215] · [KE-WM-57758781] |
-| T03 | Identify each exposed bell, profile, crown, yoke, axle, clapper and visible operating linkage | [KE-WM-57758781] · [KE-FM-335215] |
+| Feature | Geometry to inspect | Key photos | Accuracy now |
+| --- | --- | --- | --- |
+| E01 | Footprint, axes, offsets, tower asymmetry and transept projections | [KE-WM-11372359] · [KE-WM-3915086] | A2 |
+| E02 | Street slopes, terrace edges, plinth steps, landings and contact with the pavement on exposed approaches | [KE-WM-41185511] · [KE-WM-180760604] | A2 |
+| E03 | North approach steps, raised lip, side returns and permanent rail or drainage details at the opening | [KE-WM-11083245] · [KE-WM-41185511] | A2 · A1 for rail fittings and drain details |
+| E04 | Foundation courses, projecting bases, changes of wall plane and masonry joints with physical relief | [KE-WM-180760604] | A2 · A1 for individual masonry joints |
+| E05 | Buttress count per bay, setbacks, sloping caps, niches, projections, finials and wall junctions | [KE-WM-3915086] · [KE-WM-25282218] | A2 · A1 for finial carving |
+| E06 | Window types and exceptions, arch, reveal, sill, jamb, mullions, tracery openings, glazing planes and guards | [KE-WM-54777435] · [KE-WM-25282218] | A2 · A1 for fine tracery profiles |
+| E07 | Cornices, drip moulds, carved friezes, blind arcades, pierced parapets and gallery returns | [KE-WM-11119443] | A2 · A1 for frieze carving and moulding sections |
+| E08 | Drain outlets, gargoyles, downpipes, brackets and visible service penetrations | [KE-WM-53024365] | A1 |
+| W01 | Central façade width, tower setbacks, three entrance axes and relative thresholds | [KE-DSA-21] | A2 |
+| W02 | Central portal recess, archivolts, carved groups, jambs, tall niche and crowning sculpture | [KE-WM-41185517] · [KE-WM-180760604] | A2 · A1 for carved groups and crowning figure |
+| W03 | Left and right side portals separately, pointed surrounds, leaf positions and exposed panel relief | [KE-DSA-21] · [KE-WM-41185517] | A2 · A1 for panel relief |
+| W04 | Great west light, lower and upper tracery, side apertures and reveals behind the organ | [KE-WM-41185517] · [KE-DSA-26] | A2 · A1 for fine tracery profiles |
+| W05 | West gable tiers, openwork, rosettes, parapet, flanking pinnacles, ridge and cross | [KE-WM-41185517] | A2 · A1 for rosette and pinnacle carving |
+| W06 | Sigismund tower foot, steps, projecting turret, narrow lights and separate low dial on the north return | [KE-DSA-21] · [KE-WM-139698967] | A2 · A1 for low dial detail |
+| W07 | Square to polygonal transitions, corner shafts, string courses, lancets, bell openings and louvres by exposed face | [KE-WM-192136] · [KE-DSA-20] | A2 |
+| W08 | Clock stage, projecting bays, dial placement per face, rims, raised marks, hands and supports | [KE-DSA-20] | A2 · A1 for raised marks, hand profiles and rim ornament |
+| W09 | Tall tower cap profile, ribs, lantern stages, open galleries, railings, crest, orb and cross | [KE-DSA-20] | A2 · A1 for crest, orb and railing details |
+| W10 | Matthias tower base, different stage heights, open bays, balustrade, corner turrets and heraldry | [KE-WM-8189793] · [KE-DSA-21] | A2 · A1 for baluster profiles and heraldry |
+| W11 | Short tower cap, hips, eaves, junctions, finial and cross across dates | [KE-WM-192132] · [KE-DSA-21] | A2 · A1 for finial detail |
+| N01 | North aisle and annex bays from tower to apse, setbacks, low doors, roofs and window rhythm | [KE-WM-80649081] · [KE-WM-139698967] | A2 |
+| N02 | North transept face, projecting galleries, high lights, tracery, gable layers and crest | [KE-WM-80649081] · [KE-WM-53024365] | A2 · A1 for gable and crest carving |
+| N03 | Left and right small spire clusters separately, bases, crockets, tips, tier counts, gaps and separation from rear pinnacles | [KE-WM-53024365] · [KE-WM-41185511] | A2 · A1 for individual crockets and tip carving |
+| N04 | Twin openings, clear widths, centre pier, reveals, threshold, leaves, panels, straps, handles and plaque | [KE-WM-11083245] | A2 · A1 for straps, handles and plaque |
+| N05 | Trumeau statue, pedestal, canopy, exposed attachments and profile in frontal and oblique views | [KE-WM-11083245] · [KE-WM-41185511] | A1 |
+| N06 | Each jamb figure and niche separately, head, pose, hands, attributes, garment, plinth, canopy and gaps | [KE-WM-11083245] | A1 |
+| N07 | Stepped Last Judgement relief, registers, individual figure groups, beasts, projecting edges and visible undercuts | [KE-WM-11083245] | A1 |
+| N08 | Side narrative reliefs, framing, archivolt bands, projecting ledges, blind tracery and gallery undersides | [KE-WM-53024365] | A2 · A1 for figures, relief carving and archivolt ornament |
+| N09 | North wall memorial, portrait plaque, projecting frame, metal door and adjoining openings | [KE-FM-462937] | A2 · A1 for portrait and plaque relief |
+| E09 | Choir length, apse facets, corners, sill levels, tall window spacing and tracery per facet | [KE-WM-3915086] | A2 |
+| E10 | Sanctuary buttresses, stepped coping, caps, niches, spires and roof intersections | [KE-WM-53530624] | A2 · A1 for cap and spire ornament |
+| E11 | Sacristy and attached volumes from outside, wall junctions, roof edges, door and small openings | [KE-WM-80649081] | A2 |
+| E12 | Eastern terrace, foundation offsets, low or barred openings and vents | [KE-WM-80649081] | A2 |
+| S01 | South aisle and attached chapel projections, separate rooflines, end walls and tracery | [KE-WM-25282218] · [KE-WM-3915086] | A2 |
+| S02 | South transept window, gallery, triangular openwork gable, crest and lateral pinnacles | [KE-WM-25282218] | A2 · A1 for crest and pinnacle carving |
+| S03 | Projecting porch, supports, arches, parapet, glazed covering and connections to main wall | [KE-WM-8189793] · [KE-WM-73485574] | A2 |
+| S04 | Porch underside, ribs, bosses, suspended stone pendant and clear space below | [KE-WM-73485574] | A2 · A1 for boss and pendant carving |
+| S05 | Recessed portal, sculpture, door arrangement, grille pattern, exposed hardware, sill and side openings | [KE-WM-73485574] | A2 · A1 for sculpture, hardware and grille ornament |
+| S06 | South return stairs, turrets, small lights and transitions to short tower | [KE-WM-8189793] | A2 |
+| S07 | Radial sundial plate above the pointed light, pointer position, angle and projection under the pierced rail | [KE-WM-11119455] | A1 |
+| R01 | Main and transept ridges, pitches, intersection, offsets, eave heights and gable terminations | [KE-WM-10959273] · [KE-FM-413747] | A2 |
+| R03 | Apse fan slopes, polygonal hip lines, ridge termination and junction with choir | [KE-WM-3915086] · [KE-WM-10959273] | A2 |
+| R04 | Crossing spire seat, drum, openings, transition, lantern, finial and cross | [KE-FM-413747] · [KE-WM-25282218] | A2 · A1 for finial detail |
+| R05 | Tile course spacing, exposed scalloped laps, ridge and verge profiles. Inspect physical edges at the crossing | [KE-FM-413747] | A2 · A1 for individual scallops and laps |
+| R06 | Separate south hatch and short roof vent, opening profile, hood and location | [KE-WM-11314642] · [KE-WM-192132] | A2 · A1 for hatch and vent trim |
+| I01 | West entrances from inside, central vestibule, doors, glazing and exposed side passages beneath the gallery | [KE-WM-43674207] · [KE-FM-335233] | A2 |
+| I02 | Inner north doors, centre division, rails, reveal, lights and wall returns | [KE-WM-43743100] | A2 |
+| I03 | South door pair behind oratory, projecting vestibule, reveal, floor line and clear opening | [KE-WM-41185465] | A2 |
+| I04 | Pointed subsidiary door behind the ambo, wall cut, recess and clearance at the pier | [KE-WM-43587403] · [KE-WM-4250905] | A2 |
+| I05 | Pair the north and south entrances separately across the wall. Check shared axes, widths, jambs, soffits and floor levels | [KE-WM-11083245] · [KE-WM-43743100] · [KE-WM-73485574] · [KE-WM-41185465] | A2 |
+| I06 | Pavement joint geometry, diagonal grid, borders, cuts at steps, risers and level changes | [KE-FM-335233] | A2 · A1 for local joint and border cuts |
+| I07 | Five-aisle layout, transept arms, crossing, choir and side circulation. Check widths and opposite sightlines | [KE-FM-335231] · [KE-WM-43591043] | A2 |
+| I08 | Number each exposed pier. Check bases, clustered shafts, capitals, corbels, attached sculpture and springing levels | [KE-FM-335231] · [KE-DSA-33] | A2 · A1 for corbel, capital and figure carving |
+| I09 | Arcade bay widths, pointed profiles, moulding sections, wall thickness, spandrels and clerestory | [KE-WM-43591043] · [KE-FM-335233] | A2 · A1 for fine moulding sections |
+| I10 | Match interior and exterior openings by bay, including splays, tracery, glass planes and exposed bars | [KE-FM-335229] · [KE-WM-43743100] | A2 · A1 for fine tracery profiles |
+| I11 | Main nave vault by bay, webs, ridge, diagonal ribs, secondary ribs, bosses and terminations | [KE-DSA-34] · [KE-FM-335231] | A2 · A1 for boss carving |
+| I12 | Exposed inner and outer aisle vaults, end bays, chapel junctions and changes at piers | [KE-WM-131361300] · [KE-WM-43599052] | A2 |
+| I13 | Crossing star, curved rib intersections, central boss, hang points and transitions to both transepts | [KE-FM-335227] · [KE-DSA-34] | A2 · A1 for boss ornament and hanging fittings |
+| I14 | North and south transept vaults separately, wall responds, gallery undersides and return bays | [KE-FM-335227] · [KE-WM-41185465] | A2 |
+| I15 | Choir diamond net, radial apse ribs, bosses and junctions above tall glazing | [KE-WM-11119311] · [KE-DSA-34] | A2 · A1 for boss carving |
+| I16 | West vault, rear light, organ clearance and contact with towers | [KE-DSA-26] · [KE-WM-62898223] | A2 |
+| I17 | North memorial wall, mural panel boundaries, recesses, raised frames, plaques and iron fittings | [KE-WM-43743100] · [KE-WM-41185455] | A2 · A1 for reliefs and plaque detail |
+| G01 | Three gallery arches, piers, undercroft vaults, central doorway and side passages | [KE-WM-43674207] | A2 |
+| G02 | Gallery projection, floor edge, pierced parapet, gables, cross and rail returns | [KE-WM-43599052] | A2 · A1 for parapet ornament |
+| G03 | Organ case footprint, twin masses, central opening, recesses, rear round light and overlap with west window | [KE-WM-62898223] · [KE-DSA-26] | A2 |
+| G04 | Visible pipe ranks by group, count, diameter, height progression, mouths, feet and rack profiles | [KE-DSA-26] | A2 · A1 for pipe mouths and feet |
+| G05 | Case panels, screens, towers, spires, canopies, figures and crest | [KE-DSA-26] | A2 · A1 for figures and crest carving |
+| G06 | Small west stair from outside, steps, landing, pointed door, adjoining barred lights and hood | [KE-DSA-21] · [KE-WM-41185517] | A2 |
+| G07 | South double stair, pierced enclosure, stacked openings, turns, exposed treads and central support | [KE-WM-41185465] · [KE-WM-11314964] | A2 · A1 for ornamental piercing profiles |
+| G08 | Royal oratory, supporting arches, pierced screen, balustrade returns and junction with the stair | [KE-WM-41185465] | A2 · A1 for screen ornament |
+| G09 | Calvary group, cross, Christ and both flanking figures. Check front, backs, spacing and supports | [KE-WM-41185465] · [KE-WM-11355024] | A2 · A1 for carving of Christ and both attendants |
+| A01 | Sanctuary platform, stair count, tread profiles, side returns, railings, gates and floor changes | [KE-FM-335229] · [KE-WM-4250905] | A2 · A1 for railing and gate fittings |
+| A02 | Freestanding altar table, top, supports, base and clearance to historic altar | [KE-FM-335230] | A2 |
+| A03 | High altar extent, mensa, predella relief, central shrine depth, columns and niches | [KE-WM-53025457] · [KE-DSA-33] | A2 · A1 for predella relief and niche carving |
+| A04 | Three principal standing figures individually, crowns, faces, hands, attributes, drapery, plinths, canopies and negative spaces | [KE-WM-53025457] | A1 |
+| A05 | Open wing structure, hinge lines, visible panel thickness, framing and six scene fields per side | [KE-WM-53025457] | A2 · A1 for fine leaf frames and hinges |
+| A06 | Upper carving, branching tracery, figures, niches, pinnacles, final crest and clearance to vault | [KE-WM-41185476] · [KE-FM-335230] | A2 · A1 for figures, finial and crest carving |
+| A07 | Altar centre, tabernacle, doors, fittings, crucifix, candle stands and steps | [KE-FM-335230] | A2 · A1 for door fittings, crucifix and candle stands |
+| A08 | Separate stone sacrament house, pedestal, iron grille, open spire, sculpture and adjoining pier | [KE-WM-11083270] · [KE-WM-11119510] | A2 · A1 for grille detail and sculpture |
+| A09 | Choir stalls on each side, seats, ends, backs, canopies, kneelers and desk fronts | [KE-WM-43587403] · [KE-WM-4250905] | A2 · A1 for carved ends and canopy ornament |
+| A10 | Chair, other seats, ambo, lecterns and sanctuary furniture in the photographed state | [KE-WM-43587403] · [KE-FM-335229] | A2 · A1 for furniture trim |
+| A11 | Gap from the retable to tall windows and shaft line as seen obliquely from above | [KE-DSA-33] | A2 |
+| C02 | Three Kings altar below the tall light, relief, flanking figures, table and side cabinets | [KE-WM-131363182] | A2 · A1 for relief and flanking figures |
+| C03 | Left side altar visible facing west, its table, shrine, steps and relation to gallery | [KE-FM-335231] | A2 · A1 for shrine ornament |
+| C04 | Additional side altars. Distinguish the winged retable and stepped wall altar, their surrounds, figures, wings and bases | [KE-DSA-11] · [KE-WM-53025459] | A2 · A1 for retable carving |
+| C05 | Pier shrine with white-robed figure, tall canopy, side figures, portrait, glass case and shelf | [KE-FM-335228] | A2 · A1 for figures, portrait and canopy carving |
+| C06 | Separate pier and arcade statues, brackets, pedestals, niches and canopies at exposed positions | [KE-WM-11119092] · [KE-FM-335233] | A1 |
+| C07 | Baptismal font, polygonal base, pierced stem, bowl, lid, finial and curved candle stand | [KE-WM-11119049] | A2 · A1 for lid ornament, finial and candle fittings |
+| C08 | Screened cabinet forms by pulpit and crypt entrance, position, panel divisions, projecting top, doors and steps | [KE-FM-335234] · [KE-WM-11119496] | A2 · A1 for screen and panel ornament |
+| C09 | Wall cross and plaque, Reiner epitaph with columns and crucifix, and separate Sára Salkaházi relief | [KE-WM-11119193] · [KE-WM-131333389] · [KE-WM-43743100] | A2 · A1 for plaque, crucifix and relief carving |
+| C10 | Small cross beside the inner west pier and exposed devotional stands at font and pier shrine | [KE-FM-335233] · [KE-WM-11119049] | A1 |
+| F01 | Pulpit pier attachment, base, stair start, treads, turn, newel, balustrade, pierced panels and entry | [KE-WM-131361300] · [KE-FM-335234] | A2 · A1 for pierced ornament and newel carving |
+| F02 | Basket faces, carved panels and figures individually, brackets, lower projection and bookrest | [KE-FM-335234] | A2 · A1 for panel reliefs, figures and bookrest detail |
+| F03 | Sounding board underside, medallion, canopy tiers, finials, crown and support to pier | [KE-FM-335234] | A2 · A1 for medallion, finials and crown carving |
+| F04 | Pew blocks, row counts, end profiles, benches, kneelers, rails, central and cross aisles | [KE-FM-335233] · [KE-WM-43591043] | A2 · A1 for pew end ornament |
+| F05 | Individual loose chairs, stools, benches and prayer desks in each photographed seating arrangement | [KE-FM-335231] · [KE-DSA-33] | A2 · A1 for furniture trim |
+| F06 | Main chandelier, hub, tiers, arms, shades, lamps, stays, chain, ceiling anchor and height | [KE-WM-43591043] · [KE-WM-41185472] | A2 · A1 for shades, lamp fittings and chain links |
+| F07 | Other chandeliers, pendants, sconces and sanctuary lamp, brackets, chains and exposed suspension points | [KE-DSA-11] · [KE-WM-43599052] | A1 |
+| F08 | Suspended Madonna, front and reverse, frame, mounts, straight and wavy rays, spikes and cables | [KE-WM-82658971] · [KE-DSA-07] | A2 · A1 for individual rays, spikes and mount fittings |
+| F09 | Mother and child separately, head angles, hands, grip, sceptre, orb, stars, garment openings, crescent, globe and shield | [KE-WM-82658971] | A1 |
+| F10 | Check overlap and separation between chandelier, Madonna, vaults, organ and altar from both ends and above | [KE-FM-335231] · [KE-DSA-09] | A2 |
+| F11 | Fixed wall mounts, speakers, cameras, signs and projected fittings on the visible piers and walls | [KE-WM-43591043] · [KE-FM-335233] | A1 |
+| K01 | Rákóczi crypt entrance and approach, grille and surround, shield bearer, stairs and landing at aisle | [KE-WM-11119496] · [KE-WM-11355037] | A2 · A1 for shield bearer and grille detail |
+| K02 | Chamber envelope, low vaults, supports, floor, vents, recesses and wall fittings | [KE-WM-11243155] | A2 · A1 for wall fittings |
+| K03 | Three principal sarcophagi separately, lids, bases, reliefs, shields, offsets and clearance | [KE-WM-81303443] | A2 · A1 for reliefs and shields |
+| K04 | Fourth tomb, partial right-hand volume in chamber view and separate close-up of ribbon-covered tomb, lid and stepped base | [KE-WM-11243155] · [KE-WM-81312446] | A2 · A1 for ribbon detail |
+| T01 | Sigismund tower spiral, central core, wedge treads and wall. Check ladder and opening at the bell stage separately | [KE-WM-11315009] · [KE-WM-57758781] | A2 |
+| T02 | Bell chamber, timber and iron frames, braces, joints and floor openings | [KE-FM-335215] · [KE-WM-57758781] | A2 · A1 for joint fittings |
+| T03 | Identify each exposed bell, profile, crown, yoke, axle, clapper and visible operating linkage | [KE-WM-57758781] · [KE-FM-335215] | A2 · A1 for linkage fittings and crown detail |
 
 ## Evidence limits and changes
 
@@ -222,7 +232,7 @@ Use the [landmark checks](../../../../../../../.agents/skills/world-building/lan
 - Require mean error ≤0.5% and maximum ≤1% of original image width **per camera**, separately for fit and withheld marks. Report the worst location and pose uncertainty. Keep independent evidence separate from checks on a fitted image. Flag shared sessions and prior exposure.
 - Freeze the instance list with stable IDs by side, bay and ordinal. Number bays from the west. Split each north portal spire by side and tier, each figure by position and each tomb and bell individually. Verify both entrances in section, sightlines from both ends, oratory support, crypt placement and the tower levels against the same shell.
 - Compare each original at full size with neutral clay in WebGL and Blender Cycles. Publish a labelled comparison grid using links where rights restrict reproduction. One independent review per camera scores the frame and every assigned feature and instance on A and C. Record R as deferred. Inspect the whole frame for omissions and distinguish camera drift from geometry errors.
-- Require A2/C3 or better on **every** active check and a separate independent pass on the assembled church. No averaging. A visible part missing from the model fails. An unverified fit or unresolved required check stays open. Excluded details do not block this milestone.
+- Require the [listed accuracy](#feature-register) and C3 or better on **every** active feature and instance. Each frame and the independent whole-church review must reach A2/C3. No averaging. A visible part missing from the model fails. An unverified fit or unresolved required check stays open. Excluded details do not block this milestone.
 
 [KE-WM-192132]: https://commons.wikimedia.org/wiki/File:Kosice_-_St._Elisabeth_Cathedral_1.JPG
 [KE-WM-11314642]: https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv._Al%C5%BEbety,_Ko%C5%A1ice.jpg

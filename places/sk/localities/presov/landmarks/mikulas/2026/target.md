@@ -1,10 +1,20 @@
 # Prešov · St Nicholas Co-Cathedral · Geometry target
 
-**A2/C2 · Realism deferred.** Apply these levels to the whole church, each required camera, every assigned feature and each of its visible instances. The [brief](brief.md) retains A3/R3/C3 for the finished asset. These are requirements for the next review. [Earlier findings](review.md) keep their original scope and scores.
+**Visitor views · A2/C2 overall, A1/C2 for smaller features.** Realism is deferred. The [feature register](#feature-register) sets accuracy for each group and its visible parts. The [brief](brief.md) retains A3/R3/C3 for the finished asset. These are requirements for the next review. [Earlier findings](review.md) keep their original scope and scores.
 
 Use the permanent 2026 exterior, public worship space and photographed tower access in one assembly. Follow the documented 2014 arrangement for the spiral stair, platforms 1–6 and bell frame. Check street views at roughly 5–100 m, rooms at 3–35 m and details at 0.5–5 m. Earlier photos support stable forms. The aerial checks roof layout. In the tower sequence, T01–T12 in the camera column identify photos and T01–T09 in the feature column identify parts of the building. Surrounding buildings establish spacing.
 
 Use the [ground plan](https://medievalheritage.eu/wp-content/uploads/2017/09/Presov-Konkatedrala-Mikulasa-plan-01.jpg) and [building history](https://medievalheritage.eu/en/main-page/heritage/slovakia/presov-st-nicholas-cathedral/) for orientation and bay relationships. The [earlier street study](brief.md#parity-brief) covers only the exterior. This milestone includes both interior sequences.
+
+## Accuracy at visitor scale
+
+Check the geometry from the street, at the entrances and inside, including what a visitor sees up close. Keep the full camera set, all assignments, instance counts, registration limits and independent reviews. Coverage stays **C2** throughout.
+
+- **A2** applies to the assembly and every camera composition. Compare the number, proportions and placement of the parts, their silhouettes, main gestures, supports, gaps and connections with the photos. An obvious error in any of these keeps the view open. This includes a close view devoted to a small object.
+- **A1** in the last column allows a plausible simplified form for that group and its visible instances. Record what was inferred. Keep each required part present and recognizable. In a mixed row, A2 applies to the group and A1 applies only to the named details. Apply the same rule wherever that feature appears.
+- Score the frame, group and visible instances separately. Judge fine carving at its listed level even when the photo resolves more. A simplified part can count towards coverage. A missing part fails. Record finer discrepancies for a later A2 detail pass. Keep earlier verdicts and the finished asset targets unchanged.
+
+L02 keeps the altar tiers and shrine at A2. In L03 the three figures may have simplified faces, hands and robes. Each must stand under the right canopy at the right scale. G02 keeps the organ towers and pipe groups at A2. G03 allows simpler carving on the crest.
 
 ## Required cameras
 
@@ -80,101 +90,101 @@ Use the [ground plan](https://medievalheritage.eu/wp-content/uploads/2017/09/Pre
 
 Open the key photos for a close look at each feature. Find its ID in the [camera table](#required-cameras) for the full set of required views.
 
-| Feature | Geometry to inspect | Key photos |
-| --- | --- | --- |
-| P01 | Footprint, tower embedment, porch projection and unequal east terminations | [E05] · [E07] |
-| P02 | Exposed plinth steps, grade and pavement contact at the visible corners | [E11] · [E17] |
-| P03 | Tower and church on the square, street line and gaps to the school and Trojica where in frame | [E05] · [PO-S] |
-| W01 | West tower width and height against both flanks | [E02] · [E10] |
-| W02 | West vestibule arch, reveal, open passage and threshold on the photographed side | [H06] |
-| W04 | Projecting stair turret, changing section and cap relative to the tower wall | [E03] |
-| W05 | Tower slits, lancets and horizontal bands by level | [E03] |
-| W06 | Belfry lights, subdivisions and reveals per face | [E03] |
-| W07 | Clock placement, rim, dial relief and hands on exposed faces | [E02] |
-| W08 | External gallery, visible corbels, rail and openings above clock band | [E03] |
-| W09 | Four corner pinnacles NW, NE, SE and SW. Check each visible base, taper, separation and tip | [E02] · [E03] |
-| W10 | Spire taper, transitions, ribs and finial | [E02] |
-| S01 | South wall bay rhythm and plinth offsets | [PO-S] |
-| S02 | Each stepped buttress and paired porch piers | [E11] · [PO-M] |
-| S03 | South lights by bay, reveals and tracery exceptions | [E11] · [D19] |
-| S04 | Five glazed lights and four individual mullions | [E04] |
-| S05 | Upper tracery branches, central rise and open cells | [E04] |
-| S06 | South portal projection and arch mouldings | [PO-M] · [E11] |
-| S07 | Oculus, surround and wall recess | [PO-M] |
-| S08 | South door pair, centre join, leaf panels, carving and exposed fittings, outside and inside | [PO-M] · [D01] |
-| S09 | Exposed risers, landing and step returns at the south entrance | [PO-M] |
-| N01 | North wall bay order, low addition and buttress steps | [E07] · [E08] |
-| N02 | Window heads, inner divisions and round lower openings | [E07] · [E17] |
-| N03 | Portico pediment, pitch and wall junction | [E16] · [E15] |
-| N04 | Portico supports, capitals, bases, relative depths and paving at the entrance | [E16] · [E09] |
-| N05 | Portico side arch, visible vaulted soffit and springing at the columns | [E09] |
-| N06 | Doorway recess, grille, side panels, outer sill and leading step under the north portico | [E16] |
-| N07 | Secondary door, approach and junction with the low north addition | [E17] |
-| A01 | Central choir polygon, corners and facets | [E06] |
-| A02 | South polygon alignment and offset | [E05] · [E06] |
-| A03 | North choir setback, narrower lower termination | [E07] |
-| A04 | Eastern buttresses, each stage and foot | [E06] |
-| A05 | Chancel lights and sill heights by facet | [E06] · [D11] |
-| A06 | Exposed attached rooms, low roofs and abutments against the eastern walls | [E06] · [E07] |
-| R01 | Main ridge endpoints, pitch and eaves | [PO-S] · [E12] |
-| R02 | Eastern roof breaks and exposed hips at the unequal terminations | [E06] · [E05] |
-| R03 | Ridge turret seat, shaft, cap and tip | [E05] · [PO-S] |
-| R04 | Porch roofs, wall intersections, visible lower returns and eave edges | [E08] · [E11] |
-| R05 | Exposed eaves, drainage runs, outlets and projections by slope | [E06] · [E08] |
-| I01 | Three vessel widths, lengths and choir offsets | [H01] · [H09] |
-| I02 | Each pier position, section, base and impost | [H02] · [H03] |
-| I03 | Arcade widths and pointed heads by bay | [H07] |
-| I04 | Physical paving divisions, level changes and steps on the nave axis | [H01] |
-| I05 | West vestibule passage, arch, crucifix, crossing ribs and circular boss | [H06] · [D23] |
-| I06 | Paired south doors and inner surround relative to the exterior entrance and level | [D01] · [H05] |
-| I07 | North approach at the portico and secondary door, visible threshold and step geometry | [E16] · [E17] |
-| I08 | Oratory front, balustrade openings, underside, projection and position above the paired doors | [H05] |
-| I09 | Match exposed light profiles and reveals to wall bays. Use D19 for the individual light section | [H04] · [D19] |
-| I10 | Main arch and springing to choir | [H07] |
-| V01 | Nave vault rib graph, webs and bosses by bay | [H07] |
-| V02 | North aisle at the organ end, visible diagonal rib crossings, webs and springing on the right in D22 | [D22] |
-| V03 | South aisle rib intersections, web shapes and springing at the western and eastern ends | [H04] · [D22] |
-| V04 | Chancel net and terminal fan | [H08] |
-| V05 | Lower north choir at the tribune, arch heads, exposed soffits and rib starts above the openings | [D04] · [D18] |
-| V06 | Southern choir stars and polygon ribs | [D11] |
-| V08 | Individual projecting consoles and terminations below the visible southern rib starts | [H04] |
-| G01 | West gallery front, visible supports, projection and soffit below the organ | [D03] |
-| G02 | Great organ towers, pipe groups and centre | [D03] · [D22] |
-| G03 | Great organ crest sculpture, wings and rail case | [D03] |
-| G04 | Side gallery projection, rail, supports and underside | [D06] · [D18] |
-| G05 | Small organ pipes, case and upper carving | [D06] |
-| G06 | Pair of tribune openings beside the small organ, metal screen and pierced parapet | [D04] |
-| L01 | Sanctuary platform and stair count | [H08] |
-| L02 | Main altar base, central shrine, lateral tiers and crown | [H08] · [D21] |
-| L03 | Left, middle and right figures individually, posture, attributes, robe masses, heights and clearances under three canopies | [D21] |
-| L04 | Tabernacle envelope, columns, flanking figures and visible edges of the central doors | [D21] · [H08] |
-| L05 | Freestanding table, supports, clearance and floor | [H08] |
-| L06 | Lectern, chairs and seating groups in the photographed arrangement | [D18] · [H03] |
-| L07 | Choir stalls, row ends and individual bays | [D08] |
-| L08 | Beam, attachments, cross, Christ and each flanking figure | [D02] · [H07] |
-| B01 | South end retable between two tall lights, twisted columns, side figures, oval upper image and crest | [D10] · [D20] |
-| B02 | Transfiguration retable, shaped central frame, wrapped columns, side figures, smaller upper panel, angels and rays | [D24] · [D12] |
-| B03 | St Joseph retable beside pulpit, arched frame, flanking figures, broken pediment and round upper image | [D17] |
-| B04 | D16 shrine, central image of rising figure, flanking figures, pierced canopy, upper group and base | [D16] |
-| B05 | D15 shrine, central group, smaller figures, side pinnacles, top group and folded ornament on base | [D15] |
-| B06 | Open panel display, separate leaves, visible joins, frames and raised versus painted forms | [D14] · [D13] |
-| F01 | Pulpit stem, basket outline and relief panels | [D05] |
-| F02 | Sounding board underside, crest, visible support and connection to pulpit | [D05] · [D18] |
-| F03 | Font profile, stem, cover with exposed finial, base and position relative to pier | [D07] |
-| F04 | Pew blocks, individual rows, ends and aisle gaps | [H01] · [H09] |
-| F05 | Each confessional compartment, screens and door panels | [D09] |
-| F06 | Hanging lamps, suspension and cross clearance | [H09] |
-| F07 | Wall-mounted stations and brackets beside each of the two rear shrines | [D15] · [D16] |
-| F08 | Pair of stone stoups flanking the vestibule opening and their supports | [H06] |
-| T01 | Spiral entry, core, tread winding and exit | [T01] · [T02] |
-| T02 | First platform and timber stair | [T03] |
-| T03 | Second platform, light, stair and displayed figures | [T04] · [T05] |
-| T04 | Third platform, opening, wall niches, floor and stairwell edge | [T06] |
-| T05 | Fourth platform, safety enclosure, beams and yokes | [T07] · [T08] |
-| T06 | Each exposed bell, profile, lip, crown, yoke, clapper and visible linkages | [T08] · [T09] |
-| T07 | Fifth platform, ladder and openings | [T10] |
-| T08 | Sixth platform, doors and final stair | [T11] · [T12] |
-| T09 | Exterior alignment of clock, openings and projecting gallery relative to the adjoining levels | [E03] |
+| Feature | Geometry to inspect | Key photos | Accuracy now |
+| --- | --- | --- | --- |
+| P01 | Footprint, tower embedment, porch projection and unequal east terminations | [E05] · [E07] | A2 |
+| P02 | Exposed plinth steps, grade and pavement contact at the visible corners | [E11] · [E17] | A2 |
+| P03 | Tower and church on the square, street line and gaps to the school and Trojica where in frame | [E05] · [PO-S] | A2 |
+| W01 | West tower width and height against both flanks | [E02] · [E10] | A2 |
+| W02 | West vestibule arch, reveal, open passage and threshold on the photographed side | [H06] | A2 |
+| W04 | Projecting stair turret, changing section and cap relative to the tower wall | [E03] | A2 |
+| W05 | Tower slits, lancets and horizontal bands by level | [E03] | A2 |
+| W06 | Belfry lights, subdivisions and reveals per face | [E03] | A2 |
+| W07 | Clock placement, rim, dial relief and hands on exposed faces | [E02] | A2 · A1 for dial relief, rim and hand profiles |
+| W08 | External gallery, visible corbels, rail and openings above clock band | [E03] | A2 · A1 for corbel ornament and rail profiles |
+| W09 | Four corner pinnacles NW, NE, SE and SW. Check each visible base, taper, separation and tip | [E02] · [E03] | A2 · A1 for tip ornament |
+| W10 | Spire taper, transitions, ribs and finial | [E02] | A2 · A1 for finial detail |
+| S01 | South wall bay rhythm and plinth offsets | [PO-S] | A2 |
+| S02 | Each stepped buttress and paired porch piers | [E11] · [PO-M] | A2 |
+| S03 | South lights by bay, reveals and tracery exceptions | [E11] · [D19] | A2 · A1 for fine tracery profiles |
+| S04 | Five glazed lights and four individual mullions | [E04] | A2 |
+| S05 | Upper tracery branches, central rise and open cells | [E04] | A2 · A1 for individual branch profiles |
+| S06 | South portal projection and arch mouldings | [PO-M] · [E11] | A2 · A1 for fine moulding sections |
+| S07 | Oculus, surround and wall recess | [PO-M] | A2 |
+| S08 | South door pair, centre join, leaf panels, carving and exposed fittings, outside and inside | [PO-M] · [D01] | A2 · A1 for leaf carving and door fittings |
+| S09 | Exposed risers, landing and step returns at the south entrance | [PO-M] | A2 |
+| N01 | North wall bay order, low addition and buttress steps | [E07] · [E08] | A2 |
+| N02 | Window heads, inner divisions and round lower openings | [E07] · [E17] | A2 |
+| N03 | Portico pediment, pitch and wall junction | [E16] · [E15] | A2 |
+| N04 | Portico supports, capitals, bases, relative depths and paving at the entrance | [E16] · [E09] | A2 · A1 for capital and base carving |
+| N05 | Portico side arch, visible vaulted soffit and springing at the columns | [E09] | A2 |
+| N06 | Doorway recess, grille, side panels, outer sill and leading step under the north portico | [E16] | A2 · A1 for grille ornament and panel relief |
+| N07 | Secondary door, approach and junction with the low north addition | [E17] | A2 |
+| A01 | Central choir polygon, corners and facets | [E06] | A2 |
+| A02 | South polygon alignment and offset | [E05] · [E06] | A2 |
+| A03 | North choir setback, narrower lower termination | [E07] | A2 |
+| A04 | Eastern buttresses, each stage and foot | [E06] | A2 |
+| A05 | Chancel lights and sill heights by facet | [E06] · [D11] | A2 |
+| A06 | Exposed attached rooms, low roofs and abutments against the eastern walls | [E06] · [E07] | A2 |
+| R01 | Main ridge endpoints, pitch and eaves | [PO-S] · [E12] | A2 |
+| R02 | Eastern roof breaks and exposed hips at the unequal terminations | [E06] · [E05] | A2 |
+| R03 | Ridge turret seat, shaft, cap and tip | [E05] · [PO-S] | A2 · A1 for finial detail |
+| R04 | Porch roofs, wall intersections, visible lower returns and eave edges | [E08] · [E11] | A2 |
+| R05 | Exposed eaves, drainage runs, outlets and projections by slope | [E06] · [E08] | A2 · A1 for outlet fittings |
+| I01 | Three vessel widths, lengths and choir offsets | [H01] · [H09] | A2 |
+| I02 | Each pier position, section, base and impost | [H02] · [H03] | A2 · A1 for fine base and impost profiles |
+| I03 | Arcade widths and pointed heads by bay | [H07] | A2 |
+| I04 | Physical paving divisions, level changes and steps on the nave axis | [H01] | A2 · A1 for individual paving joints |
+| I05 | West vestibule passage, arch, crucifix, crossing ribs and circular boss | [H06] · [D23] | A2 · A1 for crucifix and boss carving |
+| I06 | Paired south doors and inner surround relative to the exterior entrance and level | [D01] · [H05] | A2 |
+| I07 | North approach at the portico and secondary door, visible threshold and step geometry | [E16] · [E17] | A2 |
+| I08 | Oratory front, balustrade openings, underside, projection and position above the paired doors | [H05] | A2 · A1 for baluster profiles |
+| I09 | Match exposed light profiles and reveals to wall bays. Use D19 for the individual light section | [H04] · [D19] | A2 · A1 for fine reveal mouldings |
+| I10 | Main arch and springing to choir | [H07] | A2 |
+| V01 | Nave vault rib graph, webs and bosses by bay | [H07] | A2 · A1 for boss carving |
+| V02 | North aisle at the organ end, visible diagonal rib crossings, webs and springing on the right in D22 | [D22] | A2 |
+| V03 | South aisle rib intersections, web shapes and springing at the western and eastern ends | [H04] · [D22] | A2 |
+| V04 | Chancel net and terminal fan | [H08] | A2 |
+| V05 | Lower north choir at the tribune, arch heads, exposed soffits and rib starts above the openings | [D04] · [D18] | A2 |
+| V06 | Southern choir stars and polygon ribs | [D11] | A2 |
+| V08 | Individual projecting consoles and terminations below the visible southern rib starts | [H04] | A1 |
+| G01 | West gallery front, visible supports, projection and soffit below the organ | [D03] | A2 |
+| G02 | Great organ towers, pipe groups and centre | [D03] · [D22] | A2 · A1 for individual pipe details |
+| G03 | Great organ crest sculpture, wings and rail case | [D03] | A2 · A1 for crest sculpture and rail ornament |
+| G04 | Side gallery projection, rail, supports and underside | [D06] · [D18] | A2 |
+| G05 | Small organ pipes, case and upper carving | [D06] | A2 · A1 for individual pipe details and upper carving |
+| G06 | Pair of tribune openings beside the small organ, metal screen and pierced parapet | [D04] | A2 · A1 for fine metalwork and parapet ornament |
+| L01 | Sanctuary platform and stair count | [H08] | A2 |
+| L02 | Main altar base, central shrine, lateral tiers and crown | [H08] · [D21] | A2 · A1 for crown ornament |
+| L03 | Left, middle and right figures individually, posture, attributes, robe masses, heights and clearances under three canopies | [D21] | A1 |
+| L04 | Tabernacle envelope, columns, flanking figures and visible edges of the central doors | [D21] · [H08] | A2 · A1 for small figures and door detail |
+| L05 | Freestanding table, supports, clearance and floor | [H08] | A2 |
+| L06 | Lectern, chairs and seating groups in the photographed arrangement | [D18] · [H03] | A2 · A1 for furniture trim |
+| L07 | Choir stalls, row ends and individual bays | [D08] | A2 · A1 for stall end carving |
+| L08 | Beam, attachments, cross, Christ and each flanking figure | [D02] · [H07] | A2 · A1 for carving of Christ and both attendants |
+| B01 | South end retable between two tall lights, twisted columns, side figures, oval upper image and crest | [D10] · [D20] | A2 · A1 for figures, crest and column ornament |
+| B02 | Transfiguration retable, shaped central frame, wrapped columns, side figures, smaller upper panel, angels and rays | [D24] · [D12] | A2 · A1 for figures, angels, rays and column carving |
+| B03 | St Joseph retable beside pulpit, arched frame, flanking figures, broken pediment and round upper image | [D17] | A2 · A1 for figures and pediment carving |
+| B04 | D16 shrine, central image of rising figure, flanking figures, pierced canopy, upper group and base | [D16] | A2 · A1 for figures and canopy ornament |
+| B05 | D15 shrine, central group, smaller figures, side pinnacles, top group and folded ornament on base | [D15] | A2 · A1 for individual figures and pinnacle ornament |
+| B06 | Open panel display, separate leaves, visible joins, frames and raised versus painted forms | [D14] · [D13] | A2 · A1 for raised scene details and hinges |
+| F01 | Pulpit stem, basket outline and relief panels | [D05] | A2 · A1 for panel reliefs |
+| F02 | Sounding board underside, crest, visible support and connection to pulpit | [D05] · [D18] | A2 · A1 for crest and underside ornament |
+| F03 | Font profile, stem, cover with exposed finial, base and position relative to pier | [D07] | A2 · A1 for finial and cover carving |
+| F04 | Pew blocks, individual rows, ends and aisle gaps | [H01] · [H09] | A2 · A1 for pew end ornament |
+| F05 | Each confessional compartment, screens and door panels | [D09] | A2 · A1 for screen and panel ornament |
+| F06 | Hanging lamps, suspension and cross clearance | [H09] | A2 · A1 for individual lamp and chain details |
+| F07 | Wall-mounted stations and brackets beside each of the two rear shrines | [D15] · [D16] | A1 |
+| F08 | Pair of stone stoups flanking the vestibule opening and their supports | [H06] | A1 |
+| T01 | Spiral entry, core, tread winding and exit | [T01] · [T02] | A2 |
+| T02 | First platform and timber stair | [T03] | A2 |
+| T03 | Second platform, light, stair and displayed figures | [T04] · [T05] | A2 · A1 for displayed figures |
+| T04 | Third platform, opening, wall niches, floor and stairwell edge | [T06] | A2 |
+| T05 | Fourth platform, safety enclosure, beams and yokes | [T07] · [T08] | A2 · A1 for enclosure and yoke fittings |
+| T06 | Each exposed bell, profile, lip, crown, yoke, clapper and visible linkages | [T08] · [T09] | A2 · A1 for crown detail and linkage fittings |
+| T07 | Fifth platform, ladder and openings | [T10] | A2 |
+| T08 | Sixth platform, doors and final stair | [T11] · [T12] | A2 |
+| T09 | Exterior alignment of clock, openings and projecting gallery relative to the adjoining levels | [E03] | A2 |
 
 ## Evidence limits and changes
 
@@ -192,7 +202,7 @@ Use the [landmark checks](../../../../../../../.agents/skills/world-building/lan
 - Require mean error ≤0.5% and maximum ≤1% of original image width **per camera**, separately for fit and withheld marks. Report the worst location and pose uncertainty. Keep independent evidence separate from checks on a fitted image. Flag shared sessions and prior exposure.
 - Freeze the instance list with stable IDs by side, bay and ordinal. Identify north and south separately, bays west to east and tower levels from the bottom. Test the three vessels, unequal east ends, doors, organ loft and documented stair sequence together.
 - Compare each original at full size with neutral clay in WebGL and Blender Cycles. Publish a labelled comparison grid using links where rights restrict reproduction. One independent review per camera scores the frame and every assigned feature and instance on A and C. Record R as deferred. Inspect the whole frame for omissions and distinguish camera drift from geometry errors.
-- Require A2/C2 or better on **every** active check and a separate independent pass on the assembled church. No averaging. A visible part missing from the model fails. An unverified fit or unresolved required check stays open. Excluded details do not block this milestone.
+- Require the [listed accuracy](#feature-register) and C2 or better on **every** active feature and instance. Each frame and the independent whole-church review must reach A2/C2. No averaging. A visible part missing from the model fails. An unverified fit or unresolved required check stays open. Excluded details do not block this milestone.
 
 [PO-S]: https://commons.wikimedia.org/?curid=62103685
 [PO-M]: https://commons.wikimedia.org/?curid=153985168

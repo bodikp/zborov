@@ -1,10 +1,20 @@
 # Zborov · St Margaret · Geometry target
 
-**A2/C2 · Realism deferred.** Apply these levels to the whole church, each required camera, every assigned feature and each of its visible instances. The [brief](brief.md) retains A3/R3/C2 for the finished asset. These are requirements for the next review. [Earlier findings](review.md) keep their original scope and scores.
+**Visitor views · A2/C2 overall, A1/C2 for smaller features.** Realism is deferred. The [feature register](#feature-register) sets accuracy for each group and its visible parts. The [brief](brief.md) retains A3/R3/C2 for the finished asset. These are requirements for the next review. [Earlier findings](review.md) keep their original scope and scores.
 
 Reconstruct one modern parish church and the visible form of St Anne’s Chapel on their shared site. Use the 2011 worship space and vestibule, the 2011–12 side entrance and the undated municipal tower views. Check the church at street distance, the skyline from the hillside, the nave from its entrance and the individual fittings at close range. Keep door positions specific to the visit.
 
 [Sources and rights](../evidence.md) · [Earlier comparison grid](camera-grid.webp) · [Baseline scores and registrations](accuracy/base14/README.md)
+
+## Accuracy at visitor scale
+
+Check the geometry from the street, at the entrances and inside, including what a visitor sees up close. Keep the full camera set, all assignments, instance counts, registration limits and independent reviews. Coverage stays **C2** throughout.
+
+- **A2** applies to the assembly and every camera composition. Compare the number, proportions and placement of the parts, their silhouettes, main gestures, supports, gaps and connections with the photos. An obvious error in any of these keeps the view open. This includes a close view devoted to a small object.
+- **A1** in the last column allows a plausible simplified form for that group and its visible instances. Record what was inferred. Keep each required part present and recognizable. In a mixed row, A2 applies to the group and A1 applies only to the named details. Apply the same rule wherever that feature appears.
+- Score the frame, group and visible instances separately. Judge fine carving at its listed level even when the photo resolves more. A simplified part can count towards coverage. A missing part fails. Record finer discrepancies for a later A2 detail pass. Keep earlier verdicts and the finished asset targets unchanged.
+
+V04 and V05 allow simplified faces, fingers, folds, sash tips and pedestals. Keep Mary on the right with hands joined and the adult and child on the left with the globe and raised hand distinguishable. V06 allows simplified cups, collars and pendants. The chandelier still needs both tiers, the visible arms and its suspension.
 
 ## Required cameras
 
@@ -31,40 +41,40 @@ Reconstruct one modern parish church and the visible form of St Anne’s Chapel 
 
 Open the key photos for a close look at each feature. Find its ID in the [camera table](#required-cameras) for the full set of required views.
 
-| Feature | Geometry to inspect | Key photos |
-| --- | --- | --- |
-| T01 | Two west tower supports, slopes, widths, caps and joins | [M02] · [M03] |
-| T02 | Stage heights, projecting cornices and corner courses by face | [M03] |
-| T03 | Lower slit windows, arches, sill depths and spacing | [M02] |
-| T04 | Upper belfry openings, pointed reveals and louvres | [M03] |
-| T05 | Clock recesses, faces, projecting hands and gables. Time shown varies by visit | [M02] · [LM-MARG-07] |
-| T06 | Spire planes, dormers, ball and terminal cross | [LM-MARG-05] · [M01] |
-| E01 | Nave ridge, eaves, slopes and junctions with tower and choir | [M01] · [LM-MARG-07] |
-| E02 | Ridge turret, open stage, cap and finial | [LM-MARG-06] · [LM-MARG-07] |
-| E03 | Polygonal projections, wings, roof hips and attachment depths | [LM-MARG-07] · [LM-MARG-31] |
-| E04 | Window heads, lights, buttresses and drip edges by bay | [LM-MARG-06] · [LM-MARG-07] |
-| E05 | Low annex roof, porch door, fanlight, three window heads, threshold and drainage | [LM-MARG-31] · [LM-MARG-06] |
-| E06 | St Anne’s octagon, roof, lantern and overlap with the church | [M01] · [LM-MARG-05] |
-| P01 | Broken pediment, finial and base moulding | [LM-MARG-08] |
-| P02 | Arch orders, jambs, imposts and plinths | [LM-MARG-08] |
-| P03 | Outer leaf positions, arched glazing, panel frame and lower boards on the exposed right leaf | [LM-MARG-08] |
-| P04 | Outer sill, continuous step face, inner level, opening alignment and clear passage between them | [LM-MARG-08] · [LM-155] |
-| N01 | Gallery soffit, ceiling boss, arch profile and supports | [LM-153] |
-| N02 | Left and right pew runs, exposed row count, ends, seats and spacing along the aisle | [LM-153] |
-| N03 | Centre aisle, floor, runner width, alignment and level changes | [LM-153] |
-| N04 | Nave walls, piers, openings and vault intersections | [LM-153] |
-| N05 | Wall crucifix, corpus, side reliefs and frames, visible pulpit profile | [LM-153] |
-| S01 | Sanctuary arch, springing, depth and step heights | [LM-153] |
-| S02 | Ribs, vault webs, junctions and tall lights | [LM-153] |
-| S03 | Retable tiers, niches, separate figure silhouettes, tracery and crest at nave distance | [LM-153] |
-| S04 | Table slab, base, relative heights and aisle alignment | [LM-153] |
-| S05 | Fixed seating and side fittings on both sides of the altar | [LM-153] |
-| V01 | Entrance vault, returns, arch and overhead supports | [LM-155] · [LM-154] |
-| V02 | Stone surround, inner glazed leaves, fanlight, mullions and handles | [LM-155] |
-| V03 | Visible stem of the overhead cross, floor level, mat position and clearance, both side shelves | [LM-155] |
-| V04 | Adult and child separately, gaze, individual hands and grasp, drapery, base and wall support | [LM-MARG-15] |
-| V05 | Raised gaze, veil, joined hands, cuffs, sash ends, robe folds, rock underfoot and bracket | [LM-MARG-14] |
-| V06 | Chandelier suspension, core, both tiers, arms, cups and pendants | [LM-154] |
+| Feature | Geometry to inspect | Key photos | Accuracy now |
+| --- | --- | --- | --- |
+| T01 | Two west tower supports, slopes, widths, caps and joins | [M02] · [M03] | A2 |
+| T02 | Stage heights, projecting cornices and corner courses by face | [M03] | A2 · A1 for individual corner courses |
+| T03 | Lower slit windows, arches, sill depths and spacing | [M02] | A2 |
+| T04 | Upper belfry openings, pointed reveals and louvres | [M03] | A2 · A1 for slat profiles |
+| T05 | Clock recesses, faces, projecting hands and gables. Time shown varies by visit | [M02] · [LM-MARG-07] | A2 · A1 for hand profiles and dial relief |
+| T06 | Spire planes, dormers, ball and terminal cross | [LM-MARG-05] · [M01] | A2 · A1 for ball and cross detail |
+| E01 | Nave ridge, eaves, slopes and junctions with tower and choir | [M01] · [LM-MARG-07] | A2 |
+| E02 | Ridge turret, open stage, cap and finial | [LM-MARG-06] · [LM-MARG-07] | A2 · A1 for finial detail |
+| E03 | Polygonal projections, wings, roof hips and attachment depths | [LM-MARG-07] · [LM-MARG-31] | A2 |
+| E04 | Window heads, lights, buttresses and drip edges by bay | [LM-MARG-06] · [LM-MARG-07] | A2 · A1 for drip edge profiles |
+| E05 | Low annex roof, porch door, fanlight, three window heads, threshold and drainage | [LM-MARG-31] · [LM-MARG-06] | A2 · A1 for drain fittings |
+| E06 | St Anne’s octagon, roof, lantern and overlap with the church | [M01] · [LM-MARG-05] | A2 |
+| P01 | Broken pediment, finial and base moulding | [LM-MARG-08] | A2 · A1 for finial and base ornament |
+| P02 | Arch orders, jambs, imposts and plinths | [LM-MARG-08] | A2 · A1 for fine moulding sections |
+| P03 | Outer leaf positions, arched glazing, panel frame and lower boards on the exposed right leaf | [LM-MARG-08] | A2 · A1 for individual board joints |
+| P04 | Outer sill, continuous step face, inner level, opening alignment and clear passage between them | [LM-MARG-08] · [LM-155] | A2 |
+| N01 | Gallery soffit, ceiling boss, arch profile and supports | [LM-153] | A2 · A1 for boss carving |
+| N02 | Left and right pew runs, exposed row count, ends, seats and spacing along the aisle | [LM-153] | A2 · A1 for pew end details |
+| N03 | Centre aisle, floor, runner width, alignment and level changes | [LM-153] | A2 |
+| N04 | Nave walls, piers, openings and vault intersections | [LM-153] | A2 |
+| N05 | Wall crucifix, corpus, side reliefs and frames, visible pulpit profile | [LM-153] | A2 · A1 for corpus, side reliefs and frame carving |
+| S01 | Sanctuary arch, springing, depth and step heights | [LM-153] | A2 |
+| S02 | Ribs, vault webs, junctions and tall lights | [LM-153] | A2 · A1 for rib joint detail |
+| S03 | Retable tiers, niches, separate figure silhouettes, tracery and crest at nave distance | [LM-153] | A2 · A1 for sculpture, tracery carving and crest ornament |
+| S04 | Table slab, base, relative heights and aisle alignment | [LM-153] | A2 |
+| S05 | Fixed seating and side fittings on both sides of the altar | [LM-153] | A2 · A1 for individual furniture fittings |
+| V01 | Entrance vault, returns, arch and overhead supports | [LM-155] · [LM-154] | A2 |
+| V02 | Stone surround, inner glazed leaves, fanlight, mullions and handles | [LM-155] | A2 · A1 for handles and carved surround ornament |
+| V03 | Visible stem of the overhead cross, floor level, mat position and clearance, both side shelves | [LM-155] | A2 · A1 for side shelf trim |
+| V04 | Adult and child separately, gaze, individual hands and grasp, drapery, base and wall support | [LM-MARG-15] | A1 |
+| V05 | Raised gaze, veil, joined hands, cuffs, sash ends, robe folds, rock underfoot and bracket | [LM-MARG-14] | A1 |
+| V06 | Chandelier suspension, core, both tiers, arms, cups and pendants | [LM-154] | A1 |
 
 ## Evidence limits and changes
 
@@ -80,7 +90,7 @@ Use the [landmark checks](../../../../../../../.agents/skills/world-building/lan
 - Require mean error ≤0.5% and maximum ≤1% of original image width **per camera**, separately for fit and withheld marks. Report the worst location and pose uncertainty. Keep independent evidence separate from checks on a fitted image. Flag shared sessions and prior exposure.
 - Freeze the instance list with stable IDs by side, bay and ordinal. Use the [old instance findings](accuracy/base14/subjects.csv) to locate exceptions. Number pews from the entrance. Verify chapel overlap in the shared scene, both faces of the west opening and the path to the sanctuary.
 - Compare each original at full size with neutral clay in WebGL and Blender Cycles. Publish a labelled comparison grid using links where rights restrict reproduction. One independent review per camera scores the frame and every assigned feature and instance on A and C. Record R as deferred. Inspect the whole frame for omissions and distinguish camera drift from geometry errors.
-- Require A2/C2 or better on **every** active check and a separate independent pass on the assembled church. No averaging. A visible part missing from the model fails. An unverified fit or unresolved required check stays open. Excluded details do not block this milestone.
+- Require the [listed accuracy](#feature-register) and C2 or better on **every** active feature and instance. Each frame and the independent whole-church review must reach A2/C2. No averaging. A visible part missing from the model fails. An unverified fit or unresolved required check stays open. Excluded details do not block this milestone.
 
 [M01]: https://www.zborov.sk/evt_image.php?img=8964&v=1779428863
 [M02]: https://www.zborov.sk/evt_image.php?img=8965&v=1779428873
