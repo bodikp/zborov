@@ -101,7 +101,7 @@ export function detachedEaves(p){
 const failure=(problem,...fields)=>({ok:false,problem,fields});
 const numbers=['width','depth','plotWidth','plotDepth','plotCenter','setback','roadWidth','levels',
  'height','eave','pitch','doorX','entryInset','threshold','gate','driveGate','fenceHeight','slope','crossfall','bays'];
-const fields=new Set([...numbers,'id','footprint','parcel','road','fence','garage','roof','axis','tree','obstacles','windows','sources','entrySide','ridge','cover','outbuildings']);
+const fields=new Set([...numbers,'id','footprint','parcel','road','fence','garage','roof','axis','tree','trees','obstacles','windows','sources','entrySide','ridge','cover','outbuildings']);
 const line=l=>Array.isArray(l)&&l.length===2&&l.every(point)&&l[1][0]-l[0][0]>.1;
 
 // Same percentages as the shared surveyed-roof builder. A band narrows
@@ -125,6 +125,74 @@ function validRidge(r){
 export function coverAt(cover,x,z){
  if(!cover)return '?';
  return cover.rows[Math.floor(z-cover.origin[1])]?.[Math.floor(x-cover.origin[0])]??'?';
+}
+
+// Compare a candidate walk with a strip from the wall to the street.
+// The road itself and the first metre of roof shadow are poor evidence.
+// A gate alone is insufficient: prefer a continuous approach over grass.
+function approach(cover,toe,gate,street){
+ const start=max(.8,toe[1]),end=min(street-.85,gate[1]+4);
+ if(end<=start)return 0;
+ const n=min(24,Math.ceil((end-start)*2));
+ let sum=0;
+ for(let i=0;i<n;i++){
+  const z=start+(i+.5)*(end-start)/n;
+  const x=z>=gate[1]?gate[0]:toe[0]+(gate[0]-toe[0])*(z-toe[1])/(gate[1]-toe[1]);
+  for(const dx of [-.32,0,.32]){
+   const c=coverAt(cover,x+dx,z);
+   sum+=c==='p'?1:c==='b'?-1.7:c==='g'?-.55:0;
+  }
+ }
+ return sum/(3*max(4,n));
+}
+
+// Dense green cells can represent a canopy, a hedge or deep shadow.
+// Prefer the middle of a connected patch. Keep small, narrow patches
+// low and leave unmarked lawn open. All clearances are in plan space.
+function planting(plan,free,known,request){
+ const {front,rear,left,right,setback,cover}=plan;
+ const beds=[],trees=[],vegetation=[];
+ const clear=(p,r)=>trees.every(q=>mag(sub(p,q))>=2.05+r)&&free(p,r);
+ const addTree=p=>{
+  if(!clear(p,2.05))return false;
+  trees.push(p);return true;
+ };
+ if(known&&!known.every(addTree))return null;
+ if(cover){
+  const [x0,z0]=cover.origin;
+  for(let i=0;i<cover.rows.length;i++){
+   const z=z0+i+.5;
+   if(z<rear)continue;
+   for(let j=0;j<cover.rows[i].length;j++){
+    const x=x0+j+.5;
+    if(cover.rows[i][j]!=='b'||x<=left||x>=right||z>=heightAt(front,x))continue;
+    let density=0;
+    for(let u=i-1;u<=i+1;u++)for(let v=j-1;v<=j+1;v++)
+     if(cover.rows[u]?.[v]==='b')density++;
+    vegetation.push({p:[x,z],density});
+   }
+  }
+  vegetation.sort((a,b)=>b.density-a.density);
+  if(!known&&request!==false)for(const {p,density} of vegetation){
+   if(density<4||trees.length>=(request?1:3))break;
+   addTree(p);
+  }
+ }
+ // A required tree gets first choice of space, ahead of optional shrubs.
+ if(!known&&(!cover&&request!==false||request&&!trees.length)){
+  const candidates=[[left+2.45,rear+2.6],[right-2.45,rear+2.6],[(left+right)/2,rear+2.5],
+   [left+2.5,setback-2.5],[right-2.5,setback-2.5]];
+  if(!candidates.some(addTree)&&request)return null;
+ }
+ for(const {p,density} of vegetation){
+  if(density<2||beds.length>=24)break;
+  if(beds.every(q=>mag(sub(p,q))>=1.48)&&clear(p,.91))beds.push(p);
+ }
+ if(!cover)for(let x=left+1.05;x<=right-.95;x+=1.7){
+  const p=[x,heightAt(front,x)-1.28];
+  if(clear(p,.91))beds.push(p);
+ }
+ return {tree:trees[0]??null,trees,beds};
 }
 
 function envelope(s,footprint,terrain){
@@ -218,6 +286,10 @@ export function layoutDetached(s={}){
     s.parcel!=null&&!validRing(s.parcel)||s.footprint!=null&&!validRing(s.footprint))return failure('geometry','id','parcel','footprint','obstacles');
  if(s.road!=null&&!line(s.road)||s.fence!=null&&typeof s.fence!=='boolean'&&!line(s.fence)||
     s.tree!=null&&typeof s.tree!=='boolean'&&!point(s.tree))return failure('geometry','road','fence','tree');
+ if(s.trees!==undefined&&(s.tree!==undefined||!Array.isArray(s.trees)||!s.trees.every(point)))
+   return failure('geometry','tree','trees');
+ const knownTrees=s.trees??(point(s.tree)?[s.tree]:null);
+ const pinned=knownTrees??[];
  if(abs(slope)>.45||abs(crossfall)>.35||roadWidth<1||roadWidth>35)return failure('grade','slope','crossfall','roadWidth');
  const terrain=(x,z)=>groundLevel({slope,crossfall},x,z);
  const garageSpec=typeof s.garage==='object'?s.garage:{};
@@ -234,7 +306,12 @@ export function layoutDetached(s={}){
  // Recessed entrances may sit behind a forward wing. With no front edge
  // evidence leave space beyond the furthest projection of the building.
  const projection=s.footprint?range(s.footprint,1)[1]:0;
- const setback=s.setback??(fixedLine?heightAt(fixedLine,0):s.road?min(7,max(.5,heightAt(s.road,0)-2.4)):
+ const skew=s.road?(s.road[1][1]-s.road[0][1])/(s.road[1][0]-s.road[0][0]):0;
+ // Leave a narrower verge if the usual parallel boundary would run
+ // through a projecting wing. Never move the measured street edge.
+ const kerb=s.road&&heightAt(s.road,0);
+ const reach=s.footprint?max(...s.footprint.map(([x,z])=>z-skew*x)):0;
+ const setback=s.setback??(fixedLine?heightAt(fixedLine,0):s.road?max(.5,min(7,kerb-2.4),min(kerb-.2,reach+.55)):
    max(projection+1,clamp((s.plotDepth??26)-6,.8,5.5)));
  const bounds=s.parcel&&range(s.parcel,0);
  const available=s.plotWidth??(bounds?bounds[1]-bounds[0]:knownFence?knownFence[1][0]-knownFence[0][0]:undefined);
@@ -272,11 +349,11 @@ export function layoutDetached(s={}){
  const profile=envelope(spanKnown&&!s.footprint?{...s,axis:ridge}:s,footprint,terrain);
  if(!profile.ok)return profile;
  const plotWidth=available??max(hi-lo+10,2*abs(s.gate??0)+3,2*abs(s.driveGate??0)+5,
-   2*abs(garageSpec.x??0)+gw+2,point(s.tree)?2*abs(s.tree[0])+5:0,20);
+   2*abs(garageSpec.x??0)+gw+2,...pinned.map(([x])=>2*abs(x)+5),20);
  const plotCenter=centre??(required&&plotWidth<width+2*gw+1.6?
    Math.sign(garageSpec.x??s.driveGate??1)*(plotWidth-width-2)/2:(lo+hi)/2);
  let left=plotCenter-plotWidth/2,right=left+plotWidth;
- let rear=extent??min(-depth-6,(garageSpec.z??0)-gd-1,point(s.tree)?s.tree[1]-2.5:0);
+ let rear=extent??min(-depth-6,(garageSpec.z??0)-gd-1,...pinned.map(([,z])=>z-2.5));
  // When there is no cadastral outline, stop the garden in the gap to a
  // neighbouring building. This is a display estimate, never a surveyed lot.
  for(const ring of obstacles){
@@ -289,12 +366,11 @@ export function layoutDetached(s={}){
  }
  // Follow a skew kerb where an assumed square garden would cross it.
  // An observed fence, parcel or setback remains binding.
- const skew=s.road?(s.road[1][1]-s.road[0][1])/(s.road[1][0]-s.road[0][0]):0;
  // Two rotated houses can each take the same sliver when the side yards
  // are estimated in their own frames. Split the clear gap on their common
  // street axis, allowing for the full depth of both inferred side lines.
  // Preserve explicit lots, parking, planting and entrance observations.
- if(s.road&&available==null&&centre==null&&s.gate==null&&!required&&!point(s.tree)&&
+ if(s.road&&available==null&&centre==null&&s.gate==null&&!required&&!pinned.length&&
     s.entrySide==null&&s.entryInset==null&&abs(skew)<.65){
   const station=([x,z])=>x+skew*z;
   const along=footprint.map(station),start=min(...along),end=max(...along);
@@ -335,7 +411,7 @@ export function layoutDetached(s={}){
    fence,fenceHeight,slope,crossfall,...profile,observed:Object.keys(s).filter(k=>!['id','sources'].includes(k)).sort(),
    sources:{...s.sources},...(cover?{cover}:{})};
  const gardenOnly=[footprint,...obstacles];
- const treeSpace=(a,b,r)=>!point(s.tree)||distance(s.tree,a,b)>=r+2.05;
+ const treeSpace=(a,b,r)=>pinned.every(q=>distance(q,a,b)>=r+2.05);
  const inside=(x,z,r)=>contains(parcel,[x,z])&&edges(parcel).every(([u,v])=>distance([x,z],u,v)>=r);
  // Use the occupied width at the gate as well as the centreline. Paths
  // continue across the verge to the near road edge, never its centreline.
@@ -376,7 +452,7 @@ export function layoutDetached(s={}){
   for(const x of options){
    for(const z of garageSpec.z!=null?[garageSpec.z]:[max(-depth+2,rear+gd+.75),-.65]){
     const ring=rectangle(x,z,gw,gd);
-    if(!inPlot(ring)||blocked(ring,gardenOnly)||point(s.tree)&&!separate(ring,s.tree,s.tree,2.05))continue;
+    if(!inPlot(ring)||blocked(ring,gardenOnly)||pinned.some(q=>!separate(ring,q,q,2.05)))continue;
     const drive=route(x,z,s.driveGate??x,driveWidth,gardenOnly);
     if(!drive||abs(drive.gate[0]-x)>.45*(drive.gate[1]-z))continue;
     parking.push({garage:{ring,x,z,width:gw,depth:gd},drive});
@@ -387,19 +463,28 @@ export function layoutDetached(s={}){
  // A broad hard strip running from the yard to the road is a candidate
  // for open parking. A small isolated patio never triggers this rule.
  if(cover&&!required&&s.fence!==false&&abs(slope)<.15){
-  let bestDrive;
+  const pads=[];
   for(let x=left+1.8;x<right-1.8;x+=.5){
    const end=heightAt(front,x),z=end-4.9;
    let support=0;
    for(const dx of [-1,0,1])for(let dz=0;dz<=6;dz++)
     if(coverAt(cover,x+dx,z+dz)==='p')support++;
-   if(support<16||support<=(bestDrive?.support??0))continue;
+   if(support<16)continue;
    const drive=route(x,z,x,driveWidth,obstacles);
    if(!drive)continue;
    const [a,b]=drive.sides;
-   if(!blocked([...a,...b.slice().reverse()],[footprint]))bestDrive={garage:null,drive,support};
+   if(!blocked([...a,...b.slice().reverse()],[footprint]))pads.push({garage:null,drive,support});
   }
-  if(bestDrive)parking.push(bestDrive);
+  // A broad apron may fit several candidate lanes. Keep alternatives for
+  // the stairs before choosing a lane, including on the other side.
+  pads.sort((a,b)=>b.support-a.support||abs(a.drive.gate[0])-abs(b.drive.gate[0]));
+  const lanes=[];
+  for(const pad of pads){
+   if(lanes.every(x=>abs(x-pad.drive.gate[0])>=1)){
+    parking.push(pad);lanes.push(pad.drive.gate[0]);
+    if(lanes.length===5)break;
+   }
+  }
  }
  if(!required)parking.push({garage:null,drive:null});
 
@@ -418,8 +503,9 @@ export function layoutDetached(s={}){
  const preferred=min(profile.base,profile.eave-2.48-(profile.levels-1)*2.56);
  // On a long, narrow plan try a side entrance so the street gable can
  // carry windows. Keep front alternatives when a side yard is obstructed.
+ const narrow=profile.axis==='z'&&depth>=1.45*width&&width<=10;
  const trySide=s.entrySide==null&&s.entryInset==null&&s.doorX==null&&s.windows==null&&
-   s.bays==null&&profile.axis==='z'&&depth>=1.45*width&&width<=10;
+   s.bays==null&&(narrow||!!cover);
  const sides=trySide||entrySide==='side'?[-1,1]:isFront?[]:[entrySide==='left'?-1:1];
  const candidates=sides.flatMap(side=>sideDoors(footprint,side,s.entryInset,s.windows??positions));
  for(const x of doors){
@@ -446,33 +532,55 @@ export function layoutDetached(s={}){
    if(!steps&&abs(ground-sill)>eps||steps&&(rise<.085||rise>.18)||
       sill<terrain(...door)-.01||sill+2.32+(profile.levels-1)*2.56>profile.eave)continue;
    const stairs=rectangle(0,run,1.48,run).map(([u,v])=>stepPoint(candidate,u,v));
-   if(!inPlot(stairs)||blocked(stairs,obstacles)||point(s.tree)&&!separate(stairs,s.tree,s.tree,2.05)||edges(footprint).some(([a,b],i)=>
+   if(!inPlot(stairs)||blocked(stairs,obstacles)||pinned.some(q=>!separate(stairs,q,q,2.05))||edges(footprint).some(([a,b],i)=>
       i!==wall&&clearance(a,b,[x,z],toe)<(side?.74-eps:.76)))continue;
    const cost=abs(preferred-sill)*12+abs(rise-.158)*steps+steps*.008;
    flights.push({...candidate,run,steps,sill,rise,ground,toe,stairs,cost});
   }
  }
  if(!flights.length)return failure('entrance','doorX','threshold','slope','height');
+ const minGate=max(front[0][0]+.8,road[0][0]+.56),maxGate=min(front[1][0]-.8,road[1][0]-.56);
+ // Search beyond the door normal only when there is supporting evidence.
+ // Include narrow paths and the middle of broad aprons. A supplied gate
+ // is always binding, even under dense tree cover.
+ const alternatives=[];
+ if(cover&&s.gate==null){
+  for(let x=Math.ceil(minGate*2)/2;x<=maxGate;x+=.5){
+   const at=heightAt(front,x);
+   for(let z=max(.5,at-3);z<min(at+3,heightAt(road,x)-.85);z+=.5){
+    if(coverAt(cover,x,z)==='p'){alternatives.push(x);break}
+   }
+  }
+ }
  let best;
- for(const {garage,drive} of parking){
+ flights.sort((a,b)=>a.cost-b.cost);
+ for(const {garage,drive,support} of parking){
   const avoid=garage?[...obstacles,garage.ring]:obstacles;
   for(const flight of flights){
    const {x,z,toe,side}=flight;
-   const minGate=max(front[0][0]+.8,road[0][0]+.56),maxGate=min(front[1][0]-.8,road[1][0]-.56);
-   const gx=s.gate??clamp(toe[0],minGate,maxGate);
-   const walk=route(...toe,gx,1.12,avoid);
-   if(!walk)continue;
-   if(edges(footprint).slice(side?0:1).some(([a,b])=>clearance(a,b,...walk.path.slice(0,2))<.6))continue;
-   if(drive){
-    const [start,end]=drive.path;
-    if(garage&&blocked(flight.stairs,[garage.ring])||clearance(start,end,[x,z],toe)<driveWidth/2+.83||
-       clearance(start,end,walk.path[0],walk.gate)<driveWidth/2+.77||
-       abs(end[0]-gx)<driveWidth/2+1.2)continue;
+   if(best&&flight.cost-(cover?1.5:0)>=best.cost)break;
+   if(drive&&(garage&&blocked(flight.stairs,[garage.ring])||
+     clearance(...drive.path.slice(0,2),[x,z],toe)<driveWidth/2+.83))continue;
+   const costBase=flight.cost+abs(x)/width*.15+(garage?0:drive ? .1 : .6)+
+     (support?(21-support)*.055:0)+(trySide&&narrow!==!!side ? .25 : 0);
+   const normal=s.gate??clamp(toe[0],minGate,maxGate);
+   // Many narrow sites have one opening. A pedestrian can join an open
+   // paved apron, never cut through a garage or move a specified gate.
+   const canJoin=drive&&!garage&&!required&&cover&&s.gate==null;
+   for(const gx of canJoin?[normal,drive.gate[0],...alternatives]:[normal,...alternatives]){
+    const gate=[gx,heightAt(front,gx)];
+    const shared=canJoin&&gx===drive.gate[0];
+    if(gx!==normal&&abs(gx-toe[0])>1.05*(gate[1]-toe[1]))continue;
+    const cost=costBase+abs(x-gx)*.15+(shared ? .18 : 0)-(cover?1.5*approach(cover,toe,gate,heightAt(road,gx)):0);
+    if(best&&cost>=best.cost)continue;
+    if(drive&&!shared&&(abs(drive.gate[0]-gx)<driveWidth/2+1.2||
+       clearance(...drive.path.slice(0,2),toe,gate)<driveWidth/2+.77))continue;
+    const walk=route(...toe,gx,1.12,avoid);
+    if(!walk)continue;
+    if(shared)walk.shared=true;
+    if(edges(footprint).slice(side?0:1).some(([a,b])=>clearance(a,b,...walk.path.slice(0,2))<.6))continue;
+    best={cost,flight,walk,garage,drive};
    }
-   const paved=coverAt(cover,gx,walk.gate[1]-.5)==='p';
-   const cost=flight.cost+abs(x-gx)*.15+abs(x)/width*.15+(garage?0:drive ? .1 : .6)+
-     (trySide&&!side ? .25 : 0)-(paved ? .35 : 0);
-   if(!best||cost<best.cost)best={cost,flight,walk,garage,drive};
   }
  }
  if(!best)return failure('access','gate','doorX','threshold','garage','fence');
@@ -483,28 +591,10 @@ export function layoutDetached(s={}){
  const fixed=[...gardenOnly,stairs,...(garage?[garage.ring]:[])];
  const free=(p,r)=>inside(...p,r)&&fixed.every(ring=>separate(ring,p,p,r))&&
    paths.every(({path:[a,b],width})=>distance(p,a,b)>r+width/2+.1);
- let tree=null;
- if(s.tree!==false){
-  const candidates=point(s.tree)?[s.tree]:[
-   [left+2.45,rear+2.6],[right-2.45,rear+2.6],[(left+right)/2,rear+2.5],
-   [left+2.5,setback-2.5],[right-2.5,setback-2.5]];
-  if(cover&&s.tree==null){
-   candidates.length=0;
-   for(let x=left+2.1;x<right-2;x++)for(let z=rear+2.1;z<setback-2;z++){
-    if(coverAt(cover,x,z)==='b'&&coverAt(cover,x+1,z)==='b'&&coverAt(cover,x,z+1)==='b')
-     candidates.push([x,z]);
-   }
-  }
-  tree=candidates.find(p=>free(p,2.05))??null;
-  if(s.tree&&!tree)return failure('tree','tree','parcel','garage');
- }
- const beds=[];
- for(let x=left+1.05;x<=right-.95;x+=1.7){
-  const p=[x,heightAt(front,x)-1.28];
-  if(coverAt(cover,...p)!=='p'&&free(p,.91)&&(!tree||mag(sub(p,tree))>2.6))beds.push(p);
- }
+ const garden=planting(plan,free,knownTrees,s.tree);
+ if(!garden)return failure('tree',s.trees?'trees':'tree','parcel','garage');
  const openings=windowGrid(plan,entrance,bays,frontWindows);
  const windows=openings[0].filter(h=>h.bayKey.startsWith('0/')).map(h=>h.x);
  if((s.windows||s.bays!=null)&&windows.length!==bays-doorCount)return failure('bays','windows','bays','crossfall','threshold');
- return {...plan,entrance,bays,windows,openings,walk,drive,garage,tree,beds};
+ return {...plan,entrance,bays,windows,openings,walk,drive,garage,...garden};
 }

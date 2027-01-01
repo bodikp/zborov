@@ -96,6 +96,28 @@ export function* surveyCases({extended=false}={}){
  }
 }
 
+// Carry over the existing street model's estimates only for the matching
+// mapped house. Older rows store the OSM suffix, newer rows the whole ID.
+function streetEvidence(key,name){
+ const record=duklianska.find(([n,id])=>name==='Duklianska '+n&&
+   (String(id)===key||'511033'+id===key));
+ if(!record)return;
+ const [,,,,,,,eave,rise,wall,roof,plinth]=record;
+ const dims=name+' · estimated from the street model';
+ const inputs={eave,height:eave+rise};
+ const sources={eave:dims,height:dims};
+ const finishes={wall:{key:'skim',color:wall},roof:{key:'standing',color:roof}};
+ // SV-023 records three white framed windows and a side door. The
+ // actual side and door position are still for the planner to infer.
+ if(name==='Duklianska 26'){
+  const source='SV-023 · Duklianska 26 · existing street interpretation';
+  Object.assign(inputs,{entrySide:'side',bays:3,roof:'hip',axis:'z',threshold:plinth});
+  Object.assign(sources,{entrySide:source,bays:source,roof:source,axis:dims,threshold:dims});
+  finishes.frame='white';
+ }
+ return {inputs,sources,finishes};
+}
+
 // Interpretations are in the street-wall frame. Older roof notes use a
 // different frame in places. Don't treat those as independent matches.
 function overhead({key,name,town,original,inputs,appearance,way,service}){
@@ -104,6 +126,15 @@ function overhead({key,name,town,original,inputs,appearance,way,service}){
  const source='MP-167 · '+(sheet==='village'?'Zborov':('BARDEJOV_'+sheet))+' · '+key;
  const sources={...inputs.sources};
  inputs={...inputs,sources};
+ const street=town==='zborov'&&streetEvidence(key,name);
+ if(street){
+  for(const [field,value] of Object.entries(street.inputs)){
+   if(inputs[field]!=null)continue;
+   inputs[field]=value;
+   sources[field]=street.sources[field];
+  }
+  appearance={...appearance,finishes:{...street.finishes,...appearance.finishes}};
+ }
  if(service.length){
   inputs.outbuildings=service;
   inputs.obstacles=inputs.obstacles.filter(ring=>!service.some(b=>b.ring===ring));
@@ -124,7 +155,7 @@ function overhead({key,name,town,original,inputs,appearance,way,service}){
    // A broad colour family, not a measurement of albedo or roofing type.
    const channel=v=>Math.max(45,Math.round(v*.84));
    const color=(channel(r)<<16)+(channel(g)<<8)+channel(b);
-   appearance={finishes:{roof:{key:r>g+28?'clay':'standing',color}}};
+   appearance={...appearance,finishes:{...appearance.finishes,roof:{key:r>g+28?'clay':'standing',color}}};
   }
  }
  return {key,name,town,original,inputs,appearance,roadKind:way.kind,state,sheet};
@@ -144,14 +175,11 @@ export function studyExamples(){
  // Replay the same map with the registered street interpretation. The notes
  // identify a side entrance, but do not identify its exact position.
  const mapped=examples.find(r=>r.key==='51103389');
- const [,,,,,,,eave,rise,wall,roof,plinth]=duklianska.find(([n])=>n===26);
- const source='SV-023 · Duklianska 26 · existing street interpretation';
- const dims='Duklianska 26 · estimated from the street model';
+ const street=streetEvidence(mapped.key,mapped.name);
  examples.splice(examples.indexOf(mapped)+1,0,{...mapped,key:mapped.key+'-street',street:true,
   name:'Duklianska 26 · Street notes',sk:'Duklianska 26 · Terénny záznam',
-  inputs:{...mapped.inputs,entrySide:'side',bays:3,roof:'hip',axis:'z',threshold:plinth,eave,height:eave+rise,
-    sources:{...mapped.inputs.sources,entrySide:source,bays:source,roof:source,axis:dims,threshold:dims,eave:dims,height:dims}},
-  appearance:{finishes:{wall:{key:'skim',color:wall},roof:{key:'standing',color:roof},frame:'white'},canopy:false}});
+  inputs:{...mapped.inputs,...street.inputs,sources:{...mapped.inputs.sources,...street.sources}},
+  appearance:{finishes:street.finishes,canopy:false}});
  const synthetic=[
   ['empty','No observations','Bez pozorovaní',{}],
   ['garage','Garage court','Dvor s garážou',{width:9.2,depth:12,plotWidth:21,garage:{x:7.6,z:-4.2},

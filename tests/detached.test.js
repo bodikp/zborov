@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {frontageFrame,layoutDetached,groundLevel,coverAt,overheadFrame,detachedEaves} from '../assets/architecture/detached-layout.js';
 import {bindDetached,buildDetached,detachedChoices} from '../assets/scenes/detached.js';
 import {clearance} from '../assets/architecture/site-plan.js';
-import {studyExamples,surveyCases} from '../tools/detached-examples.mjs';
+import {studyExamples,surveyCases,surveyReport} from '../tools/detached-examples.mjs';
+import {crossings,matches} from './fixtures/detached-crossings.js';
 import {variants} from '../assets/vegetation/catalog.js';
 
 function near(a,b){assert.ok(Math.abs(a-b)<1e-6,a+' != '+b)}
@@ -30,7 +31,11 @@ function check(p){
  if(p.drive){
   const {drive,garage}=p;
   if(garage)assert.deepEqual(drive.path[0],[garage.x,garage.z]);
-  assert.ok(clearance(...drive.path.slice(0,2),...p.walk.path.slice(0,2))>(drive.width+p.walk.width)/2);
+  if(p.walk.shared){
+   assert.ok(!garage);
+   assert.deepEqual(drive.path.slice(1),p.walk.path.slice(1));
+   assert.ok(clearance(...drive.path.slice(0,2),[e.x,e.z],e.toe)>(drive.width+e.width)/2);
+  }else assert.ok(clearance(...drive.path.slice(0,2),...p.walk.path.slice(0,2))>(drive.width+p.walk.width)/2);
  }
 }
 function extent(ring,i){
@@ -188,10 +193,69 @@ test('an apparent driveway cannot force a garage, override a measured gate or cr
  const s={width:8,depth:12,setback:5.5,garage:false,cover};
  const inferred=layoutDetached(s);check(inferred);
  assert.ok(inferred.drive&&!inferred.garage);
+ assert.equal(inferred.walk.shared,true);
+ geometry(inferred);
  const given=layoutDetached({...s,driveGate:-7.3,gate:1.4});
  check(given);near(given.drive.gate[0],-7.3);near(given.walk.gate[0],1.4);
  const noRoom=layoutDetached({...s,plotWidth:10});
  check(noRoom);assert.equal(noRoom.drive,null);
+});
+
+test('a path can lead away from the door, without moving supplied observations',()=>{
+ for(const sign of [-1,1]){
+  const row=Array.from({length:20},(_,i)=>(i-9.5)*sign===3.5?'p':'g').join('');
+  const cover={origin:[-10,-2],rows:Array(12).fill(row)};
+  const s={width:10,setback:7,cover,doorX:1.5*sign};
+  const p=layoutDetached(s);
+  check(p);near(p.entrance.x,s.doorX);
+  assert.ok(sign*p.walk.gate[0]>=3);assert.equal(p.drive,null);
+  const fixed=layoutDetached({...s,gate:-sign});
+  check(fixed);near(fixed.walk.gate[0],-sign);
+ }
+ const road=[[-12,3.7],[12,1.3]];
+ const p=layoutDetached({width:20,depth:12,footprint:[[-10,0],[10,0],[10,-12],[-10,-12]],road});
+ check(p);assert.deepEqual(p.road,road);
+ assert.equal(layoutDetached({footprint:p.footprint,road,setback:.5}).problem,'site');
+});
+
+test('different garden patches can carry separate trees, with hard exclusions and explicit positions',()=>{
+ const cover={origin:[-12,-14],rows:Array.from({length:24},(_,i)=>
+   i<5?'gbbbbggggggggggggggbbbbg':'gggggggggggggggggggggggg')};
+ const s={width:8,depth:12,plotWidth:24,garage:false,setback:7,cover};
+ const p=layoutDetached(s);check(p);
+ assert.equal(p.trees.length,2);assert.ok(p.trees[0][0]*p.trees[1][0]<0);
+ assert.deepEqual(p.tree,p.trees[0]);
+ for(const pt of [...p.trees,...p.beds])assert.equal(coverAt(cover,...pt),'b');
+ assert.deepEqual(layoutDetached({...s,tree:false}).trees,[]);
+ const required=layoutDetached({...s,tree:true,cover:{origin:[-12,-24],rows:Array(32).fill('gggggggggggggggggggggggg')}});
+ check(required);assert.equal(required.trees.length,1);
+ assert.equal(required.beds.length,0);
+ assert.deepEqual(layoutDetached({...s,trees:[]}).trees,[]);
+ assert.equal(layoutDetached({...s,tree:true,trees:[]}).problem,'geometry');
+ const trees=[[-7,-10],[7,-10]];
+ const fixed=layoutDetached({...s,trees});
+ check(fixed);assert.deepEqual(fixed.trees,trees);geometry(fixed,{tree:'pear',variant:2});
+ assert.equal(layoutDetached({...s,trees:[trees[0],trees[0]]}).problem,'tree');
+ assert.equal(layoutDetached({...s,trees:[[0,-4]]}).problem,'tree');
+});
+
+test('aerial access strips are evaluated outside the input data',t=>{
+ const rows=new Map(surveyReport().map(row=>[row.key,row]));
+ const counts={};
+ for(const mark of crossings){
+  const {inputs,town,original}=rows.get(String(mark[0]));
+  assert.equal(inputs.driveGate,undefined);assert.equal(inputs.gate,undefined);
+  const p=layoutDetached(inputs);
+  for(const group of [town,original?'original':'additional']){
+   const entry=counts[group]??={hit:0,n:0};
+   entry.n++;if(matches(p,mark))entry.hit++;
+  }
+ }
+ t.diagnostic(JSON.stringify(counts));
+ // Previous version hit 19 of 36, including five additional sites.
+ assert.ok(counts.original.hit+counts.additional.hit>19&&counts.additional.hit>=5);
+ const street=layoutDetached(rows.get('51103389').inputs);
+ check(street);assert.ok(street.entrance.side);assert.equal(street.windows.length,3);
 });
 
 test('all Lab examples build, apart from the deliberate contradiction',()=>{

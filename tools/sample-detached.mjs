@@ -4,10 +4,9 @@
 import {loadImage,createCanvas} from '@napi-rs/canvas';
 import {surveyCases} from './detached-examples.mjs';
 import {distance} from '../assets/architecture/site-plan.js';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,openSync,closeSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {mkdirSync} from 'node:fs';
 import {overheadFrame} from '../assets/architecture/detached-layout.js';
 
 // Work outside the public build. The three sites have different registered
@@ -15,8 +14,17 @@ import {overheadFrame} from '../assets/architecture/detached-layout.js';
 // crop has the same heading and metres per pixel as the orthographic view.
 const [dir,village,destination]=process.argv.slice(2).map(p=>resolve(p));
 if(!destination)throw Error('Expected a private sheet directory, Zborov survey tile directory and output file');
-const gdal=(name,args,input)=>execFileSync(name,args.map(String),{cwd:dir,input,
- env:{...process.env,PROJ_NETWORK:'OFF'},maxBuffer:16000000});
+function gdal(name,args,input){
+ // Some GDAL builds wait for interactive input on a child-process pipe.
+ // A regular file also leaves the exact basis points for inspection.
+ const file=join(dir,'basis.txt');
+ if(input)writeFileSync(file,input);
+ const fd=input?openSync(file,'r'):null;
+ try{
+  return execFileSync(name,args.map(String),{cwd:dir,stdio:[fd??'ignore','pipe','pipe'],
+   env:{...process.env,PROJ_NETWORK:'OFF'},maxBuffer:16000000,timeout:90000});
+ }finally{if(fd!=null)closeSync(fd)}
+}
 const cases=Array.from(surveyCases({extended:true}));
 const data={};
 for(const [town,props] of Object.entries(Object.groupBy(cases,r=>r.town))){
@@ -90,19 +98,29 @@ for(const {key,inputs} of cases){
   for(let x=left;x<right;x++){
    const onRoof=inside(x+.5,z+.5);
    const close=ring.some((p,i)=>distance([x+.5,z+.5],p,ring[(i+1)%ring.length])<.85);
-   let count=0,green=0,leaf=0,hard=0;
+   let count=0,green=0,leaf=0,hard=0,bright=0;
    for(let i=0;i<5;i++)for(let j=0;j<5;j++){
     const u=Math.floor(n/2+(x+(i+.5)/5-cx)*k),v=Math.floor(n/2+(z+(j+.5)/5-cz)*k);
     if(u<0||u>=n||v<0||v>=n)continue;
     const index=(v*n+u)*4,[r,g,b]=[rgb[index],rgb[index+1],rgb[index+2]];
     if(g<43||!rgb[index+3])continue;
     count++;
-    if(g>r+5&&g>b+7&&2*g-r-b>22){green++;if(g<118&&g>r+17)leaf++}
+    // Canopies often have a cool blue cast, unlike sunlit turf. Avoid
+    // counting neutral or blue roof shadow alone as a tree.
+    if(g>r+5&&g>b+7&&2*g-r-b>22||!onRoof&&g>r+21&&g>b-4&&g<115){
+     green++;
+     if(g<118&&g>r+17)leaf++;
+    }
     else if(onRoof&&!close){
      samples[0].push(r);samples[1].push(g);samples[2].push(b);
-    }else if(g>90&&Math.max(r,g,b)-Math.min(r,g,b)<38)hard++;
+    }else if(g>90&&Math.max(r,g,b)-Math.min(r,g,b)<38){
+     hard++;
+     if(g>165)bright++;
+    }
    }
-   row+=onRoof||close||count<15?'?':leaf>=12?'b':green>=11?'g':hard>=16?'p':'?';
+   // A narrow light path can occupy less than half a cell. Retain these
+   // candidates through the connected area test below.
+   row+=onRoof||close||count<15?'?':leaf>=12?'b':bright>=10?'p':green>=11?'g':hard>=16?'p':'?';
   }
   rows.push(row);
  }

@@ -38,7 +38,7 @@ export function drawPlan(svg,p,tr){
  line([xl,street(xl)+roadWidth/2],[xr,street(xr)+roadWidth/2],'#e8e9df',1.2,'16 11');
  for(const ring of p.obstacles)shape(ring,'#c4c7b9','#a1ab9d');
  for(const pt of p.beds)circle(pt,.68,'#96af78','#789767');
- if(p.tree){circle(p.tree,1.99,'#96ad81','#598064');circle(p.tree,.22,outline,'none')}
+ for(const tree of p.trees){circle(tree,1.99,'#96ad81','#598064');circle(tree,.22,outline,'none')}
  if(p.fence)line(...front,outline,2.4);
  for(const {sides:[a,b]} of [p.walk,p.drive].filter(Boolean)){
   shape([...a,...b.slice().reverse()],'#f9f3de','#bca789');

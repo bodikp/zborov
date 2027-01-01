@@ -8,6 +8,7 @@ import {distance} from '../architecture/site-plan.js';
 const {abs,min,max,ceil,hypot}=Math;
 export function propertyGround(t,p,f,point,street,left,right,rear){
  const paths=[p.walk,p.drive].filter(Boolean);
+ const trees=p.trees??(p.tree?[p.tree]:[]);
  const seed=[...p.id].reduce((n,c)=>Math.imul(31,n)+c.charCodeAt(0)|0,0);
  const noise=(x,z,m)=>patchNoise(x,z,m,seed);
  const w=right-left,n=min(160,ceil(w/.52));
@@ -19,7 +20,8 @@ export function propertyGround(t,p,f,point,street,left,right,rear){
   for(const {path:[a,b,c],width} of paths)edge=min(edge,distance(at,a,b)-width/2,distance(at,b,c)-width/2);
   let near=Infinity;
   for(const [i,a] of p.footprint.entries())near=min(near,distance(at,a,p.footprint[(i+1)%p.footprint.length]));
-  const trunk=p.tree?hypot(x-p.tree[0],z-p.tree[1]):Infinity;
+  let trunk=Infinity;
+  for(const [u,v] of trees)trunk=min(trunk,hypot(x-u,z-v));
   const wall=max(0,1-near/.86),shade=max(0,1-trunk/3.1);
   const light=.63+.52*noise(x,z,4.8)+.22*noise(x,z,1.1)+.14*noise(x,z,.4);
   const wear=marginWear(x,z,min(near-.05,edge,trunk-.2));

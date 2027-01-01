@@ -36,6 +36,7 @@ function verify(s,p){
  for(const [k,v] of Object.entries(s)){
   if(k==='outbuildings')assert.deepEqual(actual[k].map(({id,kind,ring})=>({id,kind,ring})),v);
   else if(k==='obstacles')assert.deepEqual(actual[k],[...v,...(s.outbuildings??[]).map(b=>b.ring)]);
+  else if(k==='entrySide'&&v==='side')assert.ok(e.side===1||e.side===-1);
   else if(typeof v==='number')near(actual[k],v);
   else if(k==='garage'&&v)for(const [field,n] of Object.entries(v))near(p.garage[field],n);
   else assert.deepEqual(actual[k],v,k);
@@ -53,7 +54,11 @@ function verify(s,p){
    assert.ok(Math.min(clearance(start,gate,a,b),clearance(gate,end,a,b))>path.width/2);
   }
  }
- if(p.drive)assert.ok(clearance(...p.drive.path.slice(0,2),...p.walk.path.slice(0,2))>(p.walk.width+p.drive.width)/2);
+ if(p.walk.shared){
+  assert.ok(p.drive&&!p.garage&&s.gate==null&&s.driveGate==null&&s.cover);
+  assert.deepEqual(p.drive.path.slice(1),p.walk.path.slice(1));
+  assert.ok(clearance(...p.drive.path.slice(0,2),[e.x,e.z],e.toe)>(e.width+p.drive.width)/2);
+ }else if(p.drive)assert.ok(clearance(...p.drive.path.slice(0,2),...p.walk.path.slice(0,2))>(p.walk.width+p.drive.width)/2);
 }
 
 let complete=0,partial=0;
@@ -68,7 +73,7 @@ for(const s of variants()){
 }
 console.log({complete,partial});
 
-const batches=[['footprint'],['road','roadWidth'],['obstacles','outbuildings'],['slope','crossfall','axis','roof','height','levels','driveGate','ridge','cover']];
+const batches=[['footprint'],['road','roadWidth'],['obstacles','outbuildings'],['slope','crossfall','axis','roof','height','eave','threshold','bays','entrySide','levels','driveGate','ridge','cover']];
 const byKey=new Map(Array.from(surveyCases({extended:true}),row=>[row.key,row]));
 const rows=surveyReport(),reasons={},missing={},heights=[],counts={};
 let total=0,fit=0,axes=0,fronts=0,walls=0,known=0,mirrored=0,asymmetric=0;
@@ -89,7 +94,7 @@ for(const row of rows){
   known++;
   if(outline.axis===s.axis)axes++;
  }
- if(s.height&&outline.ok)heights.push(Math.abs(s.height-outline.height));
+ if(s.sources.height?.includes('MP-183')&&outline.ok)heights.push(Math.abs(s.height-outline.height));
  // Each available group is withheld independently, citations included.
  // Some lots have no vertical data. Do not count the same trial twice.
  const seen=new Set();

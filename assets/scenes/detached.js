@@ -170,14 +170,17 @@ function yard(t,p,{palette:f,choice,garage}){
  for(const [i,{sides:[a,b]}] of routes.entries()){
   t.batch.part(id+(i?'/drive':'/path'));
   const area=(q,k)=>{
-   const v=at(q,k===2?.012:.045);
+   // A walk joining the apron ends flush at its gate. Only the drive
+   // continues to the kerb, so there is no duplicate paving or fence cut.
+   const v=at(q,k===2 ? .012 : p.walk.shared&&(i||k===1) ? .022 : .045);
    if(!k&&!i)v[1]=p.entrance.ground;
    if(!k&&i&&garage)v[1]=grade(p.garage.x,p.garage.z)+.045;
    return v;
   };
-  for(let j=0;j<2;j++){
+  for(let j=0;j<(p.walk.shared&&!i?1:2);j++){
    const face=[area(a[j],j),area(a[j+1],j+1),area(b[j+1],j+1),area(b[j],j)];
    t.quad(f.paving.key,f.paving.color,...face);
+   if(p.walk.shared&&!j)continue;
    for(const side of [a,b]){
     t.quad('masonryBase',0x9b978c,area(side[j],j),area(side[j+1],j+1),at(side[j+1],-.07),at(side[j],-.07));
    }
@@ -188,7 +191,7 @@ function yard(t,p,{palette:f,choice,garage}){
   const [[u,v],[x,z]]=front;
   const length=hypot(x-u,z-v),scale=length/(x-u),mid=(u+x)/2;
   const face=t.at(mid,0,(v+z)/2,Math.atan2(v-z,x-u));
-  const gaps=routes.map(({gate,width})=>({x:(gate[0]-mid)*scale,width:(width+.32)*scale,open:true}));
+  const gaps=routes.filter(r=>!r.shared).map(({gate,width})=>({x:(gate[0]-mid)*scale,width:(width+.32)*scale,open:true}));
   fence(face,length,{height:p.fenceHeight,pattern:choice.fence,color:f.metal.color,gaps,
    grade:k=>{const [x,,z]=face.point(k,0,0);return grade(x,z)}});
  }
@@ -196,7 +199,8 @@ function yard(t,p,{palette:f,choice,garage}){
  for(const [i,[x,z]] of p.beds.entries()){
   const key=id+'/bed/'+i;
   const bed=t.at(x,grade(x,z),z);
-  gardenShrub(bed,key,choice.shrub,{width:1.42,depth:.83,height:.43+.48*sample(key,'height')});
+  const spread=p.cover ? .85+.6*sample(key,'width') : 1.42;
+  gardenShrub(bed,key,choice.shrub,{width:spread,depth:.83,height:.43+(p.cover ? .93 : .48)*sample(key,'height')});
  }
 }
 
@@ -211,9 +215,10 @@ export function buildDetached(plan,overrides={},library){
   library.apply(mesh,key,key==='turf'?{contrast:.18,bump:.35,ao:.23}:undefined);
  }};
  batch.finish(group,finishes,{label:plan.id});
- if(plan.tree){
-  const [x,z]=plan.tree;
-  const tree=gardenTree(assets.choice.tree,assets.choice.variant,x,z,6.2);
+ const trees=plan.trees??(plan.tree?[plan.tree]:[]);
+ for(const [i,[x,z]] of trees.entries()){
+  const height=trees.length>1?4.6+1.6*sample(plan.id,'height/'+i):6.2;
+  const tree=gardenTree(assets.choice.tree,assets.choice.variant,x,z,height);
   tree.position.y=groundLevel(plan,x,z);
   group.add(tree);
  }

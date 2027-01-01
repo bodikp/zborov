@@ -46,6 +46,7 @@ Use metres relative to the middle of the street wall. X increases to the right a
 | `doorX`, `threshold`, `bays`, `windows` | Front door centre, absolute sill elevation, front opening count including any front door, front window centres in X. |
 | `fence`, `fenceHeight`, `gate`, `driveGate` | Boolean or left-to-right fence segment, height, pedestrian and vehicle opening centres in X. A vehicle gate can serve an open drive. |
 | `garage`, `tree` | Each accepts true to require one or false to exclude it. Alternatively specify any of `{x,z,width,depth}` for the garage at its door centre, or a tree point. |
+| `trees` | An exact list of tree points, including an empty list. Use either `tree` or `trees`. The plan returns all positions in `trees` and the first or null in `tree`. The separate appearance option `tree` selects the species. |
 
 For map coordinates call `frontageFrame(ring, nearRoadEdge, optionalWallIndex)` first. It accepts either winding, returns the local `footprint` and `road`, and provides `local(point)` and `map(point)` for other observations and the inverse placement. With no road or wall index it uses the longest eligible wall. Check that choice before claiming an address match.
 
@@ -55,15 +56,32 @@ The [survey adapter](../../../tools/detached-examples.mjs) excludes buildings sh
 
 | Sample | Layout fits | No review flags | Gable / hip / flat | With wings | Side entrance | Vehicle approach |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Bardejov](../../../places/sk/localities/bardejov/) · BJ-OSM-01 | 10/10 | 7 | 5 / 5 / 0 | 0 | 0 | 4 |
-| [Dlhá Lúka](../../../places/sk/localities/dlha-luka/) · DL-OSM-01 | 100/104 | 53 | 67 / 29 / 4 | 10 | 21 | 29 |
-| [Zborov](../../../places/sk/localities/zborov/survey.md) · OSM | 39/44 | 19 | 20 / 17 / 2 | 8 | 5 | 7 |
+| [Bardejov](../../../places/sk/localities/bardejov/) · BJ-OSM-01 | 10/10 | 7 | 5 / 5 / 0 | 0 | 4 | 5 |
+| [Dlhá Lúka](../../../places/sk/localities/dlha-luka/) · DL-OSM-01 | 100/104 | 52 | 67 / 29 / 4 | 10 | 31 | 31 |
+| [Zborov](../../../places/sk/localities/zborov/survey.md) · OSM | 40/44 | 19 | 21 / 17 / 2 | 8 | 16 | 7 |
 
-The counts describe **generated layouts**. I examined all 158 aligned 2025 aerial crops and compared the 149 solved overhead renders with those crops. The same images informed the roof profiles and surface estimates. This is a visual fit check. It cannot independently validate the reconstruction.
+The counts describe **generated layouts**. The comparison uses 158 aligned 2025 aerial crops, 149 solved overhead renders from the first pass (`92f4814a`) and 150 from the revised planner. The same images informed the roof profiles and surface estimates. This is a visual fit check. It cannot independently validate the reconstruction.
 
 - **Roof geometry** was the clearest gain. Street-relative ridges on Puškinova, the wing of Duklianska 26 and the flat and hipped neighbours 1212794836 and 1212794837 in Dlhá Lúka need different geometry. I recorded 113 ridge interpretations and six flat roofs. In the 34 unclear, three unfinished and two absent cases, treat any rendered roof as conjecture. A 2026 footprint may postdate the flight.
 - **Ground and access** remain weaker. The [surface estimates](../../../scenes/studies/detached-property/2026/surfaces.json) help distinguish a paved forecourt from a grassy side strip. Shadows, cars and dry grass confuse this estimate. Only two drive positions use a recorded strip centre. Trees, gates, doors, exact fence lines and garden boundaries need independent evidence. The 13 candidate sites near mapped service buildings do not establish who owns them.
-- **Neighbour checks** in map space reduced overlapping yard pairs from 22 to six by sharing lateral space along the road. The Lab links both properties for inspection. It also flags 28 inferred gate-to-road gaps above 6.25 m and nine stair flights of ten or more steps. These groups overlap. Duklianska 27 illustrates why a straight walk across a large gap can be misleading. Nine layouts remain blocked by access (4), site fit (3), boundary (1) or footprint (1). An unflagged layout still needs street and parcel evidence before replacement.
+- **Neighbour checks** in map space reduced overlapping yard pairs from 22 to six by sharing lateral space along the road. The Lab links both properties for inspection. It also flags 28 inferred gate-to-road gaps above 6.25 m and ten stair flights of ten or more steps. These groups overlap. Duklianska 27 illustrates why a straight walk across a large gap can be misleading. Eight layouts remain blocked by access (4), site fit (2), boundary (1) or footprint (1). An unflagged layout still needs street and parcel evidence before replacement.
+
+### Access and planting comparison
+
+For each of [36 visible approaches](../../../tests/fixtures/detached-crossings.js), mark one cross section by hand in metres in the street-wall frame. Count a match when a walk or drive centreline crosses one of the visible intervals within 0.75 m, allowing for the metre grid and uncertain edges. The generator never receives these marks. Cases with a supplied drive position are excluded. A match says nothing about the rest of the route, its use or the actual entrance.
+
+| Locality | First pass | Revised |
+| --- | ---: | ---: |
+| Bardejov | 3/6 | 6/6 |
+| Dlhá Lúka | 13/21 | 15/21 |
+| Zborov | 3/9 | 6/9 |
+| Total | 19/36 | 27/36 |
+
+The original sample improved from 14/25 to 21/25. On the additional sample, all 11 marked cases are in Dlhá Lúka and only one more matched (5/11 to 6/11). The sample favours legible strips. These fractions cannot estimate accuracy across a town.
+
+- **Routing.** Narrow pale strips and wider aprons can pull a gate away from the door normal. Walking and parking share one opening on eight inferred aprons (`walk.shared`). Explicit gates and garages keep separate routes. Compare Puškinova 5, 7 and 8, Dlhá Lúka 70825321 and Hlavná 28. At 70825318 and 70825181 the estimated lateral boundary leaves little room for the apparent side approach. Hlavná 40 still misses the right strip. Reconcile neighbouring lots before tuning individual doors.
+- **Grounds.** With a cover grid, clusters of dense vegetation guide up to three inferred trees and 24 shrubs. Open lawn stays open. There are trees on 46 sites (previously 23), including multiple trees on 18. Shrub positions fell from 806 to 346. These counts describe variation. The aerial cannot distinguish a shrub from a small tree reliably.
+- **Street evidence.** Nine matching Duklianska records supply existing height and colour estimates when available. The survey also combines the notes for number 26 with its aerial roof profile. These estimates are distinct from measured heights. At Osloboditeľov 1 a skewed road now permits a smaller verge without moving the road.
 
 ### Reproduction and checks
 
@@ -76,7 +94,7 @@ node tests/detached.test.js
 npm run check:detached
 ```
 
-The sampler needs GDAL CLI tools and writes crops under `/tmp/sheets/ortho/`. The test suite checks individual fields, 1,024 compatible input subsets, clearance, reprojection and finite meshes. The [stress test](../../../tools/check-detached.mjs) solved 486 compatible combinations and all 3,888 omissions from those cases. It solved 2,400 of 2,512 distinct real-site input combinations, all 149 mirrored layouts and 29 of 32 additional candidates beyond the original 126. The extra cases received the same aerial inspection.
+The sampler needs GDAL CLI tools and writes crops under `/tmp/sheets/ortho/`. The test suite checks individual fields, 1,024 compatible input subsets, clearance, reprojection and finite meshes. The [stress test](../../../tools/check-detached.mjs) solved 486 compatible combinations and all 3,888 omissions from those cases. It solved 2,411 of 2,512 distinct real-site input combinations, all 150 mirrored layouts and 29 of 32 additional candidates beyond the original 126. The extra cases received the same aerial inspection.
 
 With observations withheld, the road-based street wall agreed with 9/9 independent Puškinova indices. Footprint alone predicted 90/106 interpreted ridge axes, excluding near-pyramids. Mean absolute peak height error against the seven available estimates was 1.58 m. MP-182/183 provide terrain and height estimates where available. Zborov still assumes level ground here.
 
