@@ -6,7 +6,7 @@ import {validateImages} from '../../../../tools/image-records.mjs';
 import {imageBatches} from '../../../../research/collections.mjs';
 
 const root = import.meta.dirname;
-const evidence = root+'/../../../../evidence/collections/kosice';
+const evidence = root+'/evidence/kosice';
 const read = path => readFileSync(evidence+'/'+path,'utf8');
 const periods = ['2000+', 'historical', 'publication context', 'unresolved'];
 const tagged = (r,t)=>r.tags.includes(t);

@@ -1,6 +1,6 @@
 # Zábery ulíc a obrysy budov
 
-[Fotografie ulíc Zborova a modely](../../../scenes/locations/zborov/street-atlas/2026/sources.md) · [Kontrola osadenia](../../../scenes/locations/zborov/street-atlas/2026/README.md)
+[Fotografie ulíc Zborova a modely](../../../scenes/studies/street-atlas/2026/sources.md) · [Kontrola osadenia](../../../scenes/studies/street-atlas/2026/README.md)
 
 [English](../../streets/README.md) · **Slovenčina**
 

@@ -49,7 +49,7 @@ def sample(u, v):
 
 
 samples = [[sample(u, v) for u in range(-56, 65, 5)] for v in range(-80, 121, 5)]
-record = Path(__file__).resolve().parents[4]/'worlds/sk/presov/2026/ground.json'
+record = Path(__file__).resolve().parents[4]/'places/sk/localities/presov/worlds/2026/ground.json'
 delta = np.abs(np.array(samples) - json.loads(record.read_text()))
 print('Maximum difference to stored samples in cm', delta.max())
 if delta.max() > 1:

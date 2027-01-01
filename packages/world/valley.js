@@ -11,7 +11,7 @@ import {roofPatch,timberDeck} from '../../assets/architecture/components.js'
 import {fronts} from './geo/fronts.js'
 import {wayside} from '../../assets/architecture/wayside.js'
 import {site as memorial} from './geo/gardens.js'
-import planting from '../../worlds/sk/zborov/2026/ground.json' with {type:'json'}
+import planting from '../../places/sk/localities/zborov/worlds/2026/ground.json' with {type:'json'}
 import {construction,toolsFor} from '../../assets/architecture/batch.js'
 import {familyById,coverings} from '../../assets/architecture/catalog.js'
 import {propertyNetwork,paintCourts,villageProperties} from './propertyNetwork.js'

@@ -23,8 +23,8 @@ const links = [
   ['materials','Photo Lab · Materials','Surfaces and assemblies','materials.html','photo','References'],
   ['houses','Village survey','Classes and examples','discovery.html','yard',farms,'Street View discovery evidence inventory'],
   ['houses','Regional houses','1955 and 2026 · Design evidence','houses.html','yard',farms,'templates shrubs Street View'],
-  ['scenes','Regional houses','Village placements · 2026','production.html#regional-2026','yard',village,'catalogue',2026],
-  ['scenes','Regional farmsteads','Village placements · 1955','production.html#regional-1955','yard',village,'catalogue',1955],
+  ['scenes','Regional houses','Village placements · 2026','inspection.html#regional-2026','yard',village,'catalogue',2026],
+  ['scenes','Regional farmsteads','Village placements · 1955','inspection.html#regional-1955','yard',village,'catalogue',1955],
   ['houses','Photo Lab · Furnished rooms','12 interior comparisons','rooms.html','photo','References'],
   ['landmarks','Photo Lab','Landmark records · Camera editor','landmarks.html','photo','References','cameras editor'],
   ...landmarks.map(({id,label,title,year,kind})=>[
@@ -155,7 +155,7 @@ export function library(registry, choose, openTest) {
         const b=document.createElement('button');
         const production=row.locationId&&/production/i.test(q);
         let href=row.href;
-        if(production)href='production.html#'+row.locationId;
+        if(production)href='inspection.html#'+row.locationId;
         if(row.cycles&&row.comparison&&(group==='cycles'||/cycles/i.test(q)))href=row.comparison;
         b.dataset.id=row.item?.id || href;
         b.setAttribute('aria-pressed', String(row.item === entry));

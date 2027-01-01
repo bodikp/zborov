@@ -39,6 +39,6 @@ Test the unexamined paling style and a surveyed curb return, looking back uphill
 
 The treatment is a proposal. No match to a particular household or gate mechanism is established.
 
-[Evidence and earlier work](../../../../scenes/locations/zborov/street-atlas/2026/sources.md)
+[Evidence and earlier work](../../../../scenes/studies/street-atlas/2026/sources.md)
 
 [Brief](brief.md) · [Evidence](evidence.json)

@@ -1,4 +1,4 @@
-import ground from '../../../worlds/sk/zborov/2026/ground.json' with {type:'json'}
+import ground from '../../../places/sk/localities/zborov/worlds/2026/ground.json' with {type:'json'}
 import walls from '../../../places/sk/localities/zborov/geo/buildings.json' with {type:'json'}
 import {fronts} from '../geo/fronts.js'
 import assert from 'node:assert/strict'

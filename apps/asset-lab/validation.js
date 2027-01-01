@@ -21,7 +21,7 @@ const resume=new URLSearchParams(location.search).get('resume');
 const previous=readCamera(location.search,id);
 if(previous&&['world','production'].includes(resume)){
   $('open').textContent='Resume '+(resume==='production'?'Production':'Geometry');
-  $('open').href=cameraLink(resume==='production'?'production.html#'+id:href,id,previous);
+  $('open').href=cameraLink(resume==='production'?'inspection.html#'+id:href,id,previous);
 }
 $('description').textContent=note;
 $('cache').textContent=bake||'Live lighting during navigation. This scene has no published daylight bake.';
@@ -56,7 +56,7 @@ function production({width,height}){
   return new Promise((resolve,reject)=>{
     const preview=document.createElement('iframe');
     preview.title='Fixed camera in the visitor engine';preview.tabIndex=-1;
-    preview.src='production.html?fixed#'+id;
+    preview.src='inspection.html?fixed#'+id;
     const timeout=setTimeout(()=>finish(),150000);
     function finish(profile){
       clearTimeout(timeout);
@@ -90,7 +90,7 @@ async function draw(d){
   if(d.kind==='world'||d.kind==='street'){
     if(d.kind==='street')$('surveyBase').textContent='Duklianska 26–30 · Full detail';
     $('production').hidden=false;
-    $('production').href='production.html?camera=review#'+id;
+    $('production').href='inspection.html?camera=review#'+id;
     const visitor=new URLSearchParams(location.search).has('production');
     $('profiles').hidden=false;
     for(const name of ['surveyBase','visitorBase']){

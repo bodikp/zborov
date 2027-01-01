@@ -3,7 +3,6 @@ import {mixComparison} from '../renderer/comparison.js';
 import {motionPad} from '../renderer/navigation.js'
 import {touchPreference} from './input.js'
 import {arrival} from './streetTour.js'
-import {homestead} from '../../assets/scenes/homestead.js'
 import {openStudy,walkIndex,interiorStart,openCollection,sarStart,sarWalk} from './streetUI.js'
 import faces from './faces.json'
 import {drawPlan} from './plan.js'
@@ -148,7 +147,6 @@ const localPhoto=(villageIndex=outside(village))=>firstPlate+(villageIndex===5||
 function arrive(index){
  if(!E||busy)return
  if(year===1680){year=1955;E.era(year)}
- E.inspectLayer(false)
  toggle();endReview();village=(index+count())%count()
  auto=free=walking=false;show('notice',false);E.village(village);resetText()
 }
@@ -323,7 +321,6 @@ function resetText(){
  for(let [i,b] of [...$('options').children].entries())b.classList.toggle('selected',!free&&i===tour)
 }
 function go(i,now=false,reviewing=false){
- E.inspectLayer(false)
  if(!reviewing)endReview()
  if(village>=0){village=-1;now=true}
  toggle();show('notice',false);let count=tours.length;tour=(i+count)%count;free=walking=auto=false;E.look(tour,now);resetText()
@@ -532,18 +529,12 @@ async function linkTo(){
  if(!visitPlan.eras.some(e=>e.year===date))date=visitPlan.fallback
  if(lab)compare(false)
  if(date!==year){year=date;await E.era(date)}
- E.inspectLayer(false)
  if(date===2026&&place==='duklianska'){
    arrive(3)
    const params=new URLSearchParams(location.search)
    Object.assign(E.street.options,{enabled:params.get('street')!=='off',edition:params.get('street')==='g13'?'g13':'g36',scope:params.has('pilot')?'pilot':'street',mode:['gpu','meshlets','full'].includes(params.get('draw'))?params.get('draw'):'clusters'})
    await arrival(E,params.get('view')==='entry'?'entry':+params.get('sv')||27)
    history.replaceState(null,'',location.pathname+location.search+'#2026/duklianska')
-   return
- }
- if(date===2026&&place==='lab-yard'){
-   arrive(3);E.inspectLayer(true);toast('Lab yard · Fictional placement')
-   history.replaceState(null,'',location.pathname+location.search+'#2026/lab-yard')
    return
  }
  if(!route.length&&date===2026&&place!=='river-walk'&&!/^village-[0-8]$/.test(place)&&!Number.isInteger(idx)){arrive(3);return}
@@ -602,7 +593,7 @@ async function linkTo(){
 async function start(){
  try{
   await document.fonts.ready
-  E=await init({layer:homestead,dragScene:touchPreference(),aimSpot:$('aimSpot'),collectionOpen:()=>$('collection').open})
+  E=await init({dragScene:touchPreference(),aimSpot:$('aimSpot'),collectionOpen:()=>$('collection').open})
   displayQuality(E.settings.profile)
   const params=new URLSearchParams(location.search)
   grade(params.get('look')==='before')

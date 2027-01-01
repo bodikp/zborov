@@ -14,7 +14,7 @@ const roles={
   palette:['Palette','Paleta'],component:['Component','Súčasť'],room:['Room','Izba'],deck:['Bridge deck','Mostovka'],
   default:['Default','Predvolené'],surface:['Finish','Povrch'],tile:['Texture','Textúra'],mix:['Seed mix','Zmes'],
   child:['Part','Časť'],footprint:['Building','Budova'],street:['Street trees','Uličné stromy'],garden:['Garden','Záhrada'],
-  scene:['Scene','Scéna'],tree:['Trees','Stromy'],return:['Side return','Bočná fasáda'],shrub:['Shrub','Ker'],roof:['Roof','Strecha']
+  placement:['Placement','Umiestnenie'],scene:['Scene','Scéna'],tree:['Trees','Stromy'],return:['Side return','Bočná fasáda'],shrub:['Shrub','Ker'],roof:['Roof','Strecha']
 };
 const routes={
   regional:['Regional template','Regionálna šablóna'],historical:['Historic fallback','Dobové zjednodušenie'],
@@ -96,16 +96,16 @@ export function explorer(api,assets,{tr,el,link,repo,assetURL}){
         if(p.template)el(box,'span',tr('Inferred plan and finishes · ','Odhad pôdorysu a povrchov · ')+[p.template,p.finishes.wall,p.finishes.roof].join(' / '));
         el(box,'span',p.dimensionSource+' · '+(p.surveyHeight?tr('Survey height estimate ','Odhad výšky ')+p.surveyHeight+' m':tr('Height inferred','Odhadnutá výška')));
         if(p.roofColour)el(box,'span',tr('2025 aerial roof colour · ','Farba strechy z ortofota 2025 · ')+p.roofColour);
-        link(box,tr('View in place','Poloha v obci'),'production.html?building='+encodeURIComponent(p.id)+'#duklianska');
+        link(box,tr('View in place','Poloha v obci'),'inspection.html?building='+encodeURIComponent(p.id)+'#duklianska');
       }else if(p.route==='wing'){
-        link(box,tr('Main building · ','Hlavná budova · ')+p.attachedTo,'production.html?building='+encodeURIComponent(p.attachedTo)+'#centre');
+        link(box,tr('Main building · ','Hlavná budova · ')+p.attachedTo,'inspection.html?building='+encodeURIComponent(p.attachedTo)+'#centre');
       }else if(p.asset){
         link(box,name(p.asset),url(p.asset));
         el(box,'span',p.parameters.width.toFixed(2)+' × '+p.parameters.depth.toFixed(2)+' m');
         link(box,tr('Roof · ','Strecha · ')+name(p.parameters.roof),url(p.parameters.roof));
         el(box,'span',tr('Material · ','Materiál · ')+p.materialSource);
         el(box,'span',tr('Colour · ','Farba · ')+p.toneSource);
-        link(box,tr('View in place','Poloha v obci'),'production.html?building='+encodeURIComponent(p.id)+'#regional-'+p.year);
+        link(box,tr('View in place','Poloha v obci'),'inspection.html?building='+encodeURIComponent(p.id)+'#regional-'+p.year);
       }else el(box,'span',tr('No regional template assigned.','Bez priradenej regionálnej šablóny.'));
     }
     return matches.length;

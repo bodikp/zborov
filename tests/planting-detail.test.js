@@ -5,7 +5,7 @@ import {scatterTile} from '../assets/materials/scatter-tile.js';
 import {gardenMix,gardenForms,kitchenRow} from '../assets/vegetation/garden.js';
 import {packStreetCrown,treeLayer} from '../assets/vegetation/tree-layer.js';
 import {streetSpecies} from '../tools/orchard-maps.mjs';
-import ground from '../worlds/sk/zborov/2026/ground.json' with {type:'json'};
+import ground from '../places/sk/localities/zborov/worlds/2026/ground.json' with {type:'json'};
 import {specimen} from '../assets/vegetation/catalog.js';
 import {screenBladeLevels} from '../assets/vegetation/screen-blades.js';
 import {clusterCrown,streetClusters} from '../assets/vegetation/distant-crown.js';

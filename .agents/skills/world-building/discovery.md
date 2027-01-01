@@ -36,7 +36,7 @@ For detailed discovery, cover the target boundary, visible surroundings and ever
 | Measured plans, sections, heritage inventories, works records, archives and testimony | Verify heights, openings, repairs, demolitions and period changes. Distinguish designs, completed works and surviving fabric. Check dates against an independent source. |
 | Existing models, cameras and prior reviews | Inspect the applicable shared assets and placed examples. Record reusable parts, mismatches, missing views and independent tests. A guided camera path alone cannot establish free movement. |
 
-Worked examples include [Zborov’s roof joins and driveways](../../../places/sk/localities/zborov/survey.md), [Dlhá Lúka’s bridge and staggered crossing](../../../places/sk/localities/dlha-luka/README.md), [Prešov’s missing approaches](../../../places/sk/localities/presov/README.md) and [Košice’s roof sections and threshold limits](../../../places/sk/localities/kosice/cathedral-survey.md).
+Worked examples include [Zborov’s roof joins and driveways](../../../places/sk/localities/zborov/survey.md), [Dlhá Lúka’s bridge and staggered crossing](../../../places/sk/localities/dlha-luka/README.md), [Prešov’s missing approaches](../../../places/sk/localities/presov/README.md) and [Košice’s roof sections and threshold limits](../../../places/sk/localities/kosice/research/cathedral-survey.md).
 
 ### Photo search by era
 

@@ -1,6 +1,6 @@
 # Street views and building footprints
 
-[Zborov street photographs and model coverage](../../scenes/locations/zborov/street-atlas/2026/sources.md) · [Placement review](../../scenes/locations/zborov/street-atlas/2026/README.md)
+[Zborov street photographs and model coverage](../../scenes/studies/street-atlas/2026/sources.md) · [Placement review](../../scenes/studies/street-atlas/2026/README.md)
 
 **English** · [Slovenčina](../sk/streets/README.md)
 

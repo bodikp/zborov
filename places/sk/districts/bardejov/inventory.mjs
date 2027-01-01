@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {validateImages} from '../../../../tools/image-records.mjs';
 import {imageBatches} from '../../../../research/collections.mjs';
-import sets from '../../../../evidence/collections/bardejov-district/sets.json' with {type:'json'};
+import sets from './evidence/bardejov-district/sets.json' with {type:'json'};
 
 export function districtPhotos() {
   const streets = imageBatches('bardejov-district').flatMap(b=>b.rows);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
-import {records, entryFile} from './reconstruction.mjs';
+import {records, worldParts, entryFile} from './reconstruction.mjs';
 import {frontmatter} from './check-reviews.mjs';
 import schema from '../.agents/skills/world-building/schemas/asset.schema.json' with {type:'json'};
 import {families} from '../assets/architecture/catalog.js';
@@ -80,6 +80,8 @@ export function checkAssets({drafts=false}={}) {
   }
   checkBuildings(assets);
   const api=createRegistry([...assets.values()].map(s=>s.record));
+  for(const [world,state] of records('world'))
+    for(const part of worldParts(state))scenes.set(world+'/'+part.id,{record:part});
   for(const [scene,{record}] of scenes) {
     const ids=new Set();
     for(const i of record.instances) {
@@ -91,8 +93,6 @@ export function checkAssets({drafts=false}={}) {
       if(i.preset || i.parameters)api.resolve(i);
     }
   }
-  for(const [world,{record}] of records('world'))
-    for(const {id,version} of record.scenes)assert(scenes.has(id+'@'+version),world+' unknown scene '+id);
   return assets;
 }
 

@@ -24,7 +24,7 @@ try {
     return u.origin==='https://lab.test'&&path.startsWith(root+sep)&&existsSync(path)
       ?route.fulfill({path}):route.abort();
   });
-  await page.goto('https://lab.test/production.html?test=1&station=183#duklianska');
+  await page.goto('https://lab.test/inspection.html?test=1&station=183#duklianska');
   await page.waitForFunction(()=>document.querySelector('#measure').onclick&&document.querySelector('#station').oninput);
   assert(await page.isChecked('#planting'));
   const result=await page.evaluate(async profile=>{

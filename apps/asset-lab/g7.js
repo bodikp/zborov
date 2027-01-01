@@ -2,7 +2,7 @@ const el=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)
 const read=async url=>{const r=await fetch('world/'+url+'.json');if(!r.ok)throw Error(r.status);return r.json()};
 const [book,survey]=await Promise.all([read('g7'),read('audit')]);
 const {entries,plates}=book,byId=id=>entries.find(e=>e.id===id),plate=e=>plates.find(p=>p.id===e.id);
-const links='https://github.com/bodikp/zborov/blob/main/scenes/locations/zborov/street-atlas/2026/sources.md';
+const links='https://github.com/bodikp/zborov/blob/main/scenes/studies/street-atlas/2026/sources.md';
 const label=e=>e.street+' '+(e.number||'· '+e.id);
 const hash=location.hash.slice(1).split('/');
 let mode=['walk','map','model','plates'].includes(hash[0])?hash[0]:'plates';

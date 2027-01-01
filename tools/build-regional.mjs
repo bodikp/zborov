@@ -77,7 +77,7 @@ for(const year of [1955,2026]){
   const {architecture,accepted}=estates[year];
   // Resolve the actual world manifest, including templates whose asset ID
   // differs from the renderer key. Check the selected set in both directions.
-  const village=resolveWorld('sk.zborov@'+year).scenes.find(s=>s.id==='sk.zborov.village');
+  const village=resolveWorld('sk.zborov@'+year).parts.find(s=>s.id==='sk.zborov.village');
   const declared=village.instances.filter(i=>i.model.kind==='buildings');
   for(const {model,asset} of declared){
     assert.deepEqual(models[year][model.entry.key],{asset},'Wrong building '+asset);

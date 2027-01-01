@@ -1,0 +1,52 @@
+{
+  "id": "sk.zborov.duklianska",
+  "place": "zborov",
+  "version": "2026",
+  "entry": "packages/world/streetLayer.js#streetLayer",
+  "frame": {
+    "units": "m",
+    "crs": "EPSG:8353",
+    "axes": "u = E + 255840, v = −1167770 − N",
+    "datum": "places/sk/localities/zborov/survey.md",
+    "transform": "packages/world/atlas.js#at"
+  },
+  "extent": "Street stations 7–678 m",
+  "instances": [
+    {
+      "id": "building-parts",
+      "asset": "component.architecture.frame",
+      "transform": "packages/world/streetFronts.js by way ID in the Houses edition"
+    },
+    {
+      "id": "trees-apple",
+      "asset": "vegetation.tree.apple",
+      "transform": "packages/world/streetTrees.js#planting by root layer and index"
+    },
+    {
+      "id": "trees-birch",
+      "asset": "vegetation.tree.birch",
+      "transform": "packages/world/streetTrees.js#planting by root layer and index"
+    },
+    {
+      "id": "trees-cherry",
+      "asset": "vegetation.tree.cherry",
+      "transform": "packages/world/streetTrees.js#planting by root layer and index"
+    },
+    {
+      "id": "trees-pear",
+      "asset": "vegetation.tree.pear",
+      "transform": "packages/world/streetTrees.js#planting by root layer and index"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "packages/world/streetLayer.js#streetLayer",
+    "buildings": "packages/world/duklianska.js#houses by way ID, with optional residential fittings"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "packages/world/streetTour.js#getViews"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Exterior walk · 05cf5a0
 
-From Alžbetina, follow the eye-level route clockwise around the cathedral in the [square study](../../../../../../../../scenes/locations/kosice/cathedral-square/2026/README.md). The builder sampled the path every 20 cm against the scene and checked the framing in the live viewer. At 1.66 m the route stays on the upper paving. The walk covers 316 m including the western approach.
+From Alžbetina, follow the eye-level route clockwise around the cathedral in the [square study](../../../../worlds/2026/parts/cathedral-square/README.md). The builder sampled the path every 20 cm against the scene and checked the framing in the live viewer. At 1.66 m the route stays on the upper paving. The walk covers 316 m including the western approach.
 
 A separate Codex reviewer with no prior exposure saw the first textured candidate unmarked, then the 20 paired photographs and two interactive screenshots. Nineteen comparisons used the existing fitted exterior cameras in Cycles. KE-WM-57760237 was a qualitative upward view of the west front. The reserved set was untouched. This was a focused exterior check. It does not assess the interior, validate the walk's frame rate or update the whole-asset score.
 

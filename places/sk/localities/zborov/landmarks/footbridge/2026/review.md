@@ -31,6 +31,6 @@ I also inspected software views at 720 × 480, 56°, eye 1.62 m and 2 m beyond e
 
 ## Prior record
 
-Collision tests exercised the crossing on the route. Visual fidelity of the deck, railings and path remains ungraded. See the [route notes](../../../periods.md#manor-to-footbridge).
+Collision tests exercised the crossing on the route. Visual fidelity of the deck, railings and path remains ungraded. See the [route notes](../../../research/periods.md#manor-to-footbridge).
 
 [Brief](brief.md) · [Evidence](evidence.json)

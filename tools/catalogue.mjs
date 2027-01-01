@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {relative,join,dirname} from 'node:path';
 import {Group} from 'three';
-import {records,entryFile} from './reconstruction.mjs';
+import {records,worldParts,entryFile} from './reconstruction.mjs';
 import {reviewData} from './review-summary.mjs';
 import {catalogue} from '../packages/catalogue/usage.js';
 import {roomChildren} from '../packages/catalogue/bindings.js';
@@ -66,14 +66,15 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     const primary=s.instances.length===1?assets.get(s.instances[0].asset).record:null;
     const useModel=primary?.kind==='landmark';
     contexts.push({id:parent,dir:relative('.',folder),href:s.lab?.href??(useModel?primary.lab:undefined),
-      title:s.lab?.title,worlds:[]});
+      title:s.lab?.title});
     for(const {asset,id,preset,parameters,transform,assembly} of s.instances)
       uses.push({parent,asset,id,preset,parameters,transform,assembly,role:'scene'});
   }
   for(const [key,{folder,record:w}] of records('world')){
     const id='world:'+key;
     contexts.push({id,dir:relative('.',folder)});
-    for(const s of w.scenes)contexts.find(c=>c.id===parentScene(s.id+'@'+s.version)).worlds.push(id);
+    for(const part of worldParts({folder,record:w}))
+      for(const i of part.instances)uses.push({...i,parent:id,id:part.id+'/'+i.id,role:'placement'});
   }
 
   // Read actual batch names after the builders have culled empty faces.
@@ -84,7 +85,7 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
       const name=o.name.split(' · ').at(-1);
       const asset=selectors.get('finishMaps/'+name)??selectors.get('civicTile/'+name);
       if(asset)finishes.add(asset);
-      if(parent.startsWith('scene:'))return; // Parcel IDs belong to instances, not model parts.
+      if(parent.startsWith('scene:')||parent.startsWith('world:'))return; // Parcel IDs belong to instances, not model parts.
       // Integral parts are triangle ranges in shared batches. Count the
       // material once for this model and retain the finer selection here.
       for(const {id} of o.geometry.userData.parts??[]){
@@ -151,7 +152,7 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     const parent=s.id==='rakoczi'?parentScene('sk.zborov.rakoczi@1910'):select('buildStudy',s.id);
     surfaces(parent,g);disposeAsset(g);
   }
-  function streetScene(parent,make){
+  function streetPlacements(parent,make){
     const ids=new Set(uses.filter(r=>r.parent===parent).map(r=>r.id));
     function placed({id,builder,key,front,transform,variant,roofKey}){
       assert(id&&!ids.has(id),'Duplicate placement '+parent+'/'+id);
@@ -160,11 +161,11 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
       if(front){
         const parameters=Object.fromEntries(Object.keys(api.parameters(asset)).map(k=>[k,front[k]??false]));
         const roof=select('finishMaps',front.sheet?'standing':'clay');
-        uses.push({parent,asset,id,parameters,role:'scene',line:front.line,roof},
+        uses.push({parent,asset,id,parameters,role:'placement',line:front.line,roof},
           {parent,id,asset:roof,role:'roof',building:asset});
       }else if(builder==='buildHouse'){
         const roof=roofKey&&select('finishMaps',roofKey);
-        uses.push({parent,asset,id,transform,role:'scene',roof});
+        uses.push({parent,asset,id,transform,role:'placement',roof});
         if(roof)uses.push({parent,id,asset:roof,role:'roof',building:asset});
       }else if(builder==='buildTree'){
         uses.push({parent,asset,id,transform,role:'tree',preset:specimen(key,'small',variant).id});
@@ -174,7 +175,7 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     // Gate pairs and planting depend on the actual door and garage toes.
     // Read the finished plan, including rejections by the clearance pass.
     for(const {id,pattern,plan,planted} of composition.margins??[]){
-      uses.push({parent,id:id+'.edge',asset:'infrastructure.gate.driveway',role:'scene',
+      uses.push({parent,id:id+'.edge',asset:'infrastructure.gate.driveway',role:'placement',
         parameters:{pattern,mechanism:plan.mechanism}});
       for(const {id,form,width,depth,height} of planted)
         uses.push({parent,id,asset:select('gardenShrub',form),role:'garden',parameters:{width,depth,height}});
@@ -184,7 +185,7 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
         transform:{position:[x,y,z],yaw:turn,height:h,width}});
     }
     composition.group.traverse(({userData:{placement,assetId},position,quaternion})=>{
-      if(placement&&assetId)uses.push({parent,id:placement,asset:assetId,role:'scene',
+      if(placement&&assetId)uses.push({parent,id:placement,asset:assetId,role:'placement',
         transform:{position:position.toArray(),quaternion:quaternion.toArray()}});
     });
     for(const [slot,group] of Object.entries(composition.parts)) {
@@ -194,11 +195,11 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     }
     composition.dispose();
   }
-  streetScene(parentScene('sk.kosice.cathedral-square@2026'),compose);
-  streetScene(parentScene('sk.kosice.hlavna@2026'),extensionScene);
-  streetScene(parentScene('sk.presov.hlavna@2026'),options=>presovScene({...options,survey:true}));
-  streetScene(parentScene('sk.dlha-luka.kostolna@2026'),dlhaLukaScene);
-  streetScene(parentScene('sk.bardejov.radnicne@2026'),bardejovScene);
+  streetPlacements('world:sk.kosice@2026',compose);
+  streetPlacements('world:sk.kosice@2026',extensionScene);
+  streetPlacements('world:sk.presov@2026',options=>presovScene({...options,survey:true}));
+  streetPlacements('world:sk.dlha-luka@2026',dlhaLukaScene);
+  streetPlacements('world:sk.bardejov@2026',bardejovScene);
   for(const {id,assetId,partId,points} of cathedralViews()){
     const part=parts[assetId].components.find(p=>p.id===partId);
     assert(part,'Missing model part for '+id+' · '+partId);

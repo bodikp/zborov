@@ -1,4 +1,4 @@
-import scene from '../../scenes/locations/bardejov/radnicne/2026/scene.json' with {type:'json'};
+import scene from '../../places/sk/localities/bardejov/worlds/2026/parts/radnicne/part.json' with {type:'json'};
 import ditch from '../../places/sk/localities/bardejov/ditch.json' with {type:'json'};
 import north from '../../places/sk/localities/bardejov/north.json' with {type:'json'};
 import relief from '../../places/sk/localities/bardejov/relief.json' with {type:'json'};

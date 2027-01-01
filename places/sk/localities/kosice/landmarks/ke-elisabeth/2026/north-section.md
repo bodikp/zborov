@@ -1,6 +1,6 @@
 # North entrance and return walls · 2026 study
 
-[Evidence and links to the originals](../evidence.md) · [Camera register](registration.md) · [Focused reviews](reviews/north-rounds.md) · [Roof measurements](../../../cathedral-survey.md)
+[Evidence and links to the originals](../evidence.md) · [Camera register](registration.md) · [Focused reviews](reviews/north-rounds.md) · [Roof measurements](../../../research/cathedral-survey.md)
 
 ## Width and section
 

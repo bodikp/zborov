@@ -1,8 +1,8 @@
 # Dlhá Lúka · Bardejov
 
-Dlhá Lúka is a neighbourhood of Bardejov in Bardejov district, Slovakia. The English label retains the Slovak name. The [2021 district table](../../../../evidence/collections/bardejov-district/coverage.csv) lists the parent city as SK0411519006. This rectangular study covers both sides of lower Kamenec and is not a cadastral boundary.
+Dlhá Lúka is a neighbourhood of Bardejov in Bardejov district, Slovakia. The English label retains the Slovak name. The [2021 district table](../../districts/bardejov/evidence/bardejov-district/coverage.csv) lists the parent city as SK0411519006. This rectangular study covers both sides of lower Kamenec and is not a cadastral boundary.
 
-[Target](../../../../worlds/sk/dlha-luka/2026/target.md) · [World](../../../../worlds/sk/dlha-luka/2026/world.json) · [Review](../../../../worlds/sk/dlha-luka/2026/review.md) · [St Anne’s](landmarks/anna/2026/brief.md) · [Local sources](../../../../evidence/collections/dlha-luka/sources.json) · [National maps](../../../../research/maps/README.md)
+[Target](worlds/2026/target.md) · [World](worlds/2026/world.json) · [Review](worlds/2026/review.md) · [St Anne’s](landmarks/anna/2026/brief.md) · [Local sources](evidence/dlha-luka/sources.json) · [National maps](../../../../research/maps/README.md)
 
 [1 m LiDAR measurements by building](lidar.csv) · [Source grids, checks and limitations](../../../../research/maps/property-lidar.md)
 

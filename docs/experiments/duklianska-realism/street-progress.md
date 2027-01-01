@@ -1,6 +1,6 @@
 # E07 · From isolated houses to a street
 
-**Zborov 2026 at walking height** · [Target](../../../worlds/sk/zborov/2026/target.md) · [World review](../../../worlds/sk/zborov/2026/review.md#ordinary-streets-and-a-shared-gate) · [Open needs](../../../worlds/sk/zborov/2026/asset-needs.md)
+**Zborov 2026 at walking height** · [Target](../../../places/sk/localities/zborov/worlds/2026/target.md) · [World review](../../../places/sk/localities/zborov/worlds/2026/review.md#ordinary-streets-and-a-shared-gate) · [Open needs](../../../places/sk/localities/zborov/worlds/2026/asset-needs.md)
 
 The [Cycles comparison](cinema.md) exposed an open edge below the paving at No. 28. The same problem of houses sitting apart from their surroundings was easier to see on ordinary approaches. We selected views where an empty lawn, a strip of paving or a repeated boundary dominates the frame. The test was whether the entrance made sense from the street and on the way back.
 
@@ -28,7 +28,7 @@ Start with a view across two or more properties at Lesná and the matched approa
 
 ### Two direct world cameras
 
-The [marks and poses](../../../worlds/sk/zborov/2026/cameras.json) use the same solver and Lab comparison as the other worlds. Both [Panoramax frames](../../../evidence/collections/zborov/images/panoramax.json) are by czecko, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), 24 August 2024, 2048 × 1151. They are one second apart on the same drive. Open the Zborov 2026 world photos in the Lab and select either camera. The Lab loads the two attributed photographs on demand.
+The [marks and poses](../../../places/sk/localities/zborov/worlds/2026/cameras.json) use the same solver and Lab comparison as the other worlds. Both [Panoramax frames](../../../places/sk/localities/zborov/evidence/zborov/images/panoramax.json) are by czecko, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), 24 August 2024, 2048 × 1151. They are one second apart on the same drive. Open the Zborov 2026 world photos in the Lab and select either camera. The Lab loads the two attributed photographs on demand.
 
 | Camera and source | Fit marks | Mean miss | Held out | Mean miss |
 | --- | ---: | ---: | ---: | ---: |

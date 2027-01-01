@@ -9,11 +9,11 @@ The [landmark guidance](../../.agents/skills/world-building/landmark.md) covers 
 | St Elisabeth Cathedral · Dóm svätej Alžbety | [Structure and interior](localities/kosice/landmarks/ke-elisabeth/evidence.md) | [2026](localities/kosice/landmarks/ke-elisabeth/2026/brief.md) | [Around 1910](localities/kosice/landmarks/ke-elisabeth/1910/brief.md) |
 | St Michael’s Chapel · Kaplnka sv. Michala | [Roof, portal and setting](localities/kosice/landmarks/ke-michael/evidence.md) | [2026](localities/kosice/landmarks/ke-michael/2026/brief.md) | — |
 
-The [first Lab scene](../../scenes/locations/kosice/cathedral-square/2026/README.md) includes a provisional 2026 cathedral shell and nave. The [Košice survey](localities/kosice/cathedral-survey.md) now supports the roof section. [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice) has 41 fitted and four estimated cameras. See [registration quality](localities/kosice/landmarks/ke-elisabeth/2026/registration.md) and the [current review](localities/kosice/landmarks/ke-elisabeth/2026/review.md). There is no visitor model. The earlier period remains a research study.
+The [first Lab scene](localities/kosice/worlds/2026/parts/cathedral-square/README.md) includes a provisional 2026 cathedral shell and nave. The [Košice survey](localities/kosice/research/cathedral-survey.md) now supports the roof section. [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice) has 41 fitted and four estimated cameras. See [registration quality](localities/kosice/landmarks/ke-elisabeth/2026/registration.md) and the [current review](localities/kosice/landmarks/ke-elisabeth/2026/review.md). There is no visitor model. The earlier period remains a research study.
 
 ## Prešov · Hlavná
 
-[Street study and measurements](localities/presov/README.md) · [2026 Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#overview) · [Image sources](../../evidence/collections/presov/README.md)
+[Street study and measurements](localities/presov/README.md) · [2026 Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#overview) · [Image sources](localities/presov/evidence/presov/README.md)
 
 | Public exterior | Scope | Registration | Decision |
 | --- | --- | --- | --- |

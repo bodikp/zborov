@@ -151,7 +151,7 @@ async function start(){
     el('evidence').textContent=note.join(' · ');
     document.title=el('place').textContent+' · '+year+' · Zborov Lab';
     el('production').hidden=!preset;
-    if(preset)connectCamera(el('production'),'../production.html#'+id,id,currentPose);
+    if(preset)connectCamera(el('production'),'../inspection.html#'+id,id,currentPose);
     const isolated=specimen&&preset?.kind==='castle'&&active3D();
     el('assets').toggleAttribute('aria-current',isolated);
     if(isolated)el('assets').setAttribute('aria-current','page');

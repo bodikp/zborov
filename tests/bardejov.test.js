@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Raycaster,Vector3,Ray,DoubleSide} from 'three';
 import {MeshBVH} from 'three-mesh-bvh';
-import cameras from '../worlds/sk/bardejov/2026/cameras.json' with {type:'json'};
+import cameras from '../places/sk/localities/bardejov/worlds/2026/cameras.json' with {type:'json'};
 import {resolveWorld} from '../tools/reconstruction.mjs';
 import {visitorPlan} from '../tools/visitor-plan.mjs';
 import {partAt} from '../assets/architecture/batch.js';
@@ -77,8 +77,8 @@ test('Bardejov follows the measured longitudinal and cross-street rises',()=>{
 });
 
 test('Bardejov connects both sides of the square, bridge and residential loop in both directions',()=>{
-  const {routes,scenes}=resolveWorld('sk.bardejov@2026');
-  assert.equal(scenes[0].id,routes[0].scene);
+  const {routes,parts}=resolveWorld('sk.bardejov@2026');
+  assert.equal(parts[0].id,routes[0].part);
   assert.equal(visitorPlan('sk.bardejov').start.place,'egidia');
   const model=compose({textured:false});
   try{

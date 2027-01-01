@@ -6,11 +6,11 @@ export const tests=[
   ['Device','Rendering profiles','Replay a study in Light, Balanced and Crisp','profiles'],
   ['Device','Device baseline','Seven passes across trees, grass and landscapes','benchmark'],
   ['Device','Current view','10-second test in Live stats','local'],
-  ['Zborov · 1680','Castle route','60 seconds · Choose Run in Live stats','production.html?test=1#castle-1680','production visitor'],
+  ['Zborov · 1680','Castle route','60 seconds · Choose Run in Live stats','inspection.html?test=1#castle-1680','production visitor'],
   ['Vegetation','Orchard detail','Compare level of detail along four identical walks','lod'],
   ['Vegetation','Canopy walk','Compare Classic, Cluster and Reference','canopy'],
   ['Fictional studies','SNP · Gate to kitchen','Time three walks on the furnished street','street-atlas.html#walk/0','synthetic'],
-  ['Zborov · 2026','Duklianska · Whole street','Compare both street editions on the same walk','production.html?test=1#duklianska','residential'],
+  ['Zborov · 2026','Duklianska · Whole street','Compare both street editions on the same walk','inspection.html?test=1#duklianska','residential'],
   ['Zborov · 2026','Duklianska 26–30','Open the scene and choose Benchmark walk','duklianska.html','street cameras'],
   ...[['fricka','Frička house','H1A'],['sophia','St Sophia','Žofia'],['duklianska','Duklianska 28','street cameras'],['homestead','Lab yard','Integration']].map(([id,title,alias])=>
     [id==='homestead'?'Fictional studies':id==='fricka'?'Frička · House study':'Zborov · 2026',title,'Second camera · Live 3D and Cycles','validation.html#'+id,alias]),

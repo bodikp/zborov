@@ -29,7 +29,7 @@ export const views=[...tours.map((p,i)=>({name:p[0],pos:new V(...p[1]),target:ne
  let target=pos.clone().addScaledVector(dir,pos.length())
  return {pos,target,roll:r.roll,dir,fov:2*Math.atan(Math.tan(r.horizontalFov*rad/2)*r.height/r.width)/rad}
 })]
-export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>false,capture,full=false}={}){
+export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>false,capture,stationary=false,full=false}={}){
  let root=document.querySelector('#viewport'),scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.048,17000)
  const view=worldView({scene,camera,full:full||!!capture})
  const {renderer:R,settings,metrics,stats,pipeline,small}=view
@@ -406,16 +406,17 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
  gestures=lookGestures(el,{
   enabled:()=>!locked,dragScene,request,turn:rig.turn,move:markFlight,
   interrupt:()=>{const active=drift.active||following;interrupt();return active},
-  pinch:drift.pinchStart,dolly:drift.dolly,
-  approach(x,y){drift.start(x,y);before=performance.now()},
+  pinch:stationary?()=>{}:drift.pinchStart,dolly:stationary?()=>{}:drift.dolly,
+  approach:stationary?undefined:(x,y)=>{drift.start(x,y);before=performance.now()},
   pan(dx,dy,pixels){
+   if(stationary)return
    if(!walking)return rig.pan(dx,dy,pixels)
    const v=new V(-dx,0,-dy).applyAxisAngle(new V(0,1,0),lookDir.y).multiplyScalar(4/pixels)
    body.move(v.x,v.z);body.putCamera(camera)
   }
  })
  window.addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]')||locked)return
+  if(stationary||document.querySelector('dialog[open]')||locked)return
   if(drift.active&&e.code==='Escape'){e.stopImmediatePropagation();interrupt();request();return}
   if(!pressNavigationKey(buttons,e))return
   if(!e.code.startsWith('Shift'))interrupt()
@@ -466,14 +467,13 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
        rotation:camera.quaternion.toArray(),lens:camera.projectionMatrix.toArray()})
    }
    era(2026);camera.aspect=4/3
-   for(const route of ['yard','crossing']){
-     village(route==='yard'?3:4)
-     if(route==='yard')inspectLayer(true)
-     else walk(true)
+   for(const route of ['village','crossing']){
+     village(route==='village'?3:4)
+     if(route==='crossing')walk(true)
      record(route)
      rig.turn(36,-12);buttons.KeyW=true
      for(let i=0;i<45;i++)walkStep(1/60)
-     rest();record(route);inspectLayer(false)
+     rest();record(route)
    }
    walk(false);resize();aimView(0,true)
    const result=document.createElement('output')

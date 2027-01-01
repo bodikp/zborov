@@ -9,13 +9,17 @@ A contributor should be able to find a source, see which decision it supports, i
 | Owner | Location | Contents |
 | --- | --- | --- |
 | Place | `places/sk/{regions,districts,localities,areas}/<key>/README.md` | Identity, both names, aliases, extent, relevant dates, findings, evidence links, studies and open questions. Link from `places/sk/README.md`. |
-| Collection | `evidence/{collections,maps,surveys}/<collection>/` | `sources.json` and `README.md` with scope, findings, conflicts and gaps. Keep only authorized, redistributable files in `files/`. |
-| Thematic research | `research/<theme>/` | Cross-place findings and source IDs. Preserve existing [collection formats](discovery.md#existing-inventories). |
+| Collection | `<geographic owner>/evidence/<collection>/` or `evidence/collections/<shared theme>/` | `sources.json` and `README.md` with scope, findings, conflicts and gaps. Keep only authorized, redistributable files in `files/`. |
+| Research | `<geographic owner>/research/` or `research/<theme>/` | Local findings live at the narrowest owning geography. Keep cross-place methods and thematic research at root. Preserve existing [collection formats](discovery.md#existing-inventories). |
 | Reusable asset | `assets/<dotted/id/as/path>/` | One record for each selectable material, component, building, object, plant, person, animal, activity or infrastructure model. |
 | Landmark | `places/sk/localities/<key>/landmarks/<subject>/<state-if-distinct>/` | Site-specific asset records and a [landmark target](landmark.md#give-every-requirement-a-visible-test). A shared crossing can live under `places/sk/areas/<key>/landmarks/` and link from both banks. |
 | Lab study | `scenes/studies/<id>/<state>/` | A repeatable test composition in `scene.json`. Attribute findings to the asset or visit. |
-| Location scene | `scenes/locations/<place>/<id>/<state>/` | A place-specific group of placements and views in `scene.json`. Worlds reference these records by ID and version. |
-| Visitor world | `worlds/sk/<place>/<era>/` | One target and dated composition per place and era. Link working visits and limits from `worlds/README.md`. |
+| World placements | `<world>/parts/<name>/part.json` | A local group of instances and views using the same instance format as a study. The owning world supplies the era and transform. A part has no Lab listing. |
+| Visitor world | `places/sk/localities/<place>/worlds/<era>/` | One target and dated composition per place and era. Link working visits and limits from `places/sk/visits.md`. |
+
+Start in the locality README. Keep local evidence and research alongside landmarks and worlds. Reference shared district or national sources by ID. Keep observations and supplied data separate from generated plans. Put the dated visit in its world folder. Register public navigation in `apps/visitor/places.json`.
+
+**Scenes are Lab experiments only.** A Lab scene may test part of a real location. Its removal must leave every visitor world buildable. Use direct links to actual visits for exploration. Keep purpose-specific measurements and comparisons in the Lab without publishing a second playable world. Each site builds and ships independently.
 
 A place may have only research or an individual model. A proposed `target.md` may stand alone. Add `asset-needs.md` when assembly starts. A draft can show gaps. Never invent evidence, poses or judgments to complete a record.
 
@@ -32,7 +36,7 @@ The six [Draft 2020-12 schemas](schemas/) define the JSON shapes. Use `tools/rec
 | [asset.json](schemas/asset.schema.json) | Canonical `id`, `kind`, implementation `entry` and `parameters`. Add supported presets, children, aliases and views where relevant. |
 | [cameras.json](schemas/cameras.schema.json) | Measurements keyed by camera ID or a relative `register` path and selected `ids`. See [camera records](discovery.md#camera-calibration). |
 | [scene.json](schemas/scene.schema.json) | `id`, `version`, `entry` and `instances` with local ID, asset and transform. Include frame, environment, views, presets, overrides and seeds as needed. |
-| [world.json](schemas/world.schema.json) | `id`, `place`, `era`, `scenes` by ID and version, `routes` and `defaults`. Define or reference the extent, frame, terrain, placements, entry points, actions and limits. |
+| [world.json](schemas/world.schema.json) | `id`, `place`, `era`, `parts` by ID, local path and transform, `routes` and `defaults`. Define or reference the extent, frame, terrain, placements, entry points, actions and limits. |
 
 Use repository paths with `#export` or registry keys for scene module references. Resolve asset `entry.path` and camera registers relative to the record that owns them. Keep implementation services such as render batches private.
 
@@ -65,7 +69,7 @@ For a landmark, link the agreed [`target.md`](landmark.md#give-every-requirement
 
 ### World target
 
-Use `worlds/sk/<place>/<era>/target.md` for the current goal. Cover three questions in prose.
+Use `places/sk/localities/<place>/worlds/<era>/target.md` for the current goal. Cover three questions in prose.
 
 1. **Where and when?** Describe the geographic boundary, period, visitor experience, distance or route, quality goals and exclusions. Explain why this area and these landmarks matter.
 2. **Which properties get which treatment?** Use [L1, L2 and L3](assembly.md#property-treatment). Name landmarks and link available briefs. Identify custom streets, address ranges or placement IDs and what should distinguish them. State what the remaining template coverage includes. Say when a category is empty.
@@ -88,7 +92,7 @@ After building, search the Lab or run `npm run inspect:asset -- building.modern.
 
 ## One gate and two placements
 
-This fictional example shows how three records fit together. The world uses a location record to place the gates. A standalone Lab study could test the same gate independently. The gate has one identity and review. Both placements share its width and finish, and the east gate changes the hinge. The visit can test whether the gates are reachable.
+This fictional example shows how three records fit together. The world uses a local part to place the gates. A standalone Lab study could test the same gate independently. The gate has one identity and review. Both placements share its width and finish, and the east gate changes the hinge. The visit can test whether the gates are reachable.
 
 `assets/infrastructure/gate/timber/asset.json`
 
@@ -107,7 +111,7 @@ This fictional example shows how three records fit together. The world uses a lo
 }
 ```
 
-`scenes/locations/example/gate-pair/1955/scene.json`
+`places/sk/localities/example/worlds/1955/parts/gate-pair/part.json`
 
 ```json
 {
@@ -124,7 +128,7 @@ This fictional example shows how three records fit together. The world uses a lo
 }
 ```
 
-`worlds/sk/example/1955/world.json`
+`places/sk/localities/example/worlds/1955/world.json`
 
 ```json
 {
@@ -134,8 +138,8 @@ This fictional example shows how three records fit together. The world uses a lo
   "extent": {"name": "demonstration strip", "xz": [-2,-2,6,10]},
   "frame": {"origin": "west hinge", "units": "m", "up": "Y", "forward": "-Z", "datum": "test ground"},
   "terrain": {"source": "synthetic plane", "datum": "test ground"},
-  "scenes": [{"id": "sk.example.gate-pair", "version": "1955", "transform": "test ground identity"}],
-  "routes": [{"id": "walk", "scene": "sk.example.gate-pair", "entry": "approach", "stops": ["west", "east", "approach"], "actions": ["walk"], "limits": "Stay outside the gates"}],
+  "parts": [{"id": "sk.example.gate-pair", "path": "parts/gate-pair/part.json", "transform": "test ground identity"}],
+  "routes": [{"id": "walk", "part": "sk.example.gate-pair", "entry": "approach", "stops": ["west", "east", "approach"], "actions": ["walk"], "limits": "Stay outside the gates"}],
   "defaults": {"year": 1955, "button": "past", "landing": "approach", "fallback": true}
 }
 ```
@@ -196,7 +200,9 @@ Keep one visitor shell in `apps/visitor/` focused on the chosen place, era and s
 | Header | Place, supported eras for this place, menu and language |
 | World view | Movement, nearby usable actions, clear loading and recovery, an unobstructed subject and horizon |
 | Navigation | Reset, viewpoints or map, named stop, route progress, previous and next, movement modes |
-| Context panel | Optional story, evidence, credits, limitations, layers and help. Return from a gallery or comparison to the same visit. Keep authoring and performance tools in the Lab. |
+| Context panel | Optional story, credits, limitations, layers and help. Keep source inventories, camera matching and performance tools in the Lab. |
+
+Do not bundle research photos or Lab fixtures into a visit. A separately approved historical exhibit can have its own rights-cleared media, as in the restricted Zborov archive. Keep that archive separate from build inputs shared with the Lab.
 
 Preserve position and direction across eras where meaningful. If a site disappeared or became inaccessible, explain and offer a valid nearby stop. Distinguish absence, reconstruction and unavailable coverage. Never silently change place or period.
 

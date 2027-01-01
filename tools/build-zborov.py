@@ -4,13 +4,13 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 app=root/'apps/visitor'
 os.chdir(root)
-subprocess.run(['node','tools/check-public.mjs'],check=True)
+subprocess.run(['node','tools/check-public.mjs',*(['--visitor'] if '--lab' not in sys.argv else [])],check=True)
 out=root/'exports/site-zborov'
 lab='--lab' in sys.argv
 visit='--check-visit' in sys.argv
 baseline='--baseline' in sys.argv
-if visit and (lab or not (root/'dist/production.js').is_file()):
-    sys.exit('Run npm run build first, then npm run check:visit separately.')
+if visit and lab:
+    sys.exit('Choose either a visitor check or a Lab build.')
 archive=Path(os.environ['ZBOROV_ARCHIVE']).resolve() if not (lab or visit) and os.getenv('ZBOROV_ARCHIVE') else None
 if baseline and not archive:sys.exit('Set ZBOROV_ARCHIVE to the matching visitor media pack for --baseline.')
 TEXTURES=['carpentryOak.webp', 'carpentryShake.webp', 'carpentryShakeN.webp', 'carpentryTile.webp', 'carpentryTileN.webp', 'cliff.webp', 'cliffn.webp', 'cobblestone_floor_01_diff.webp', 'cobblestone_floor_01_nor_gl.webp', 'grass.webp', 'leaves.webp', 'meadow.webp', 'normal.webp', 'oak.png', 'path.webp', 'plaster.webp', 'plastern.webp', 'sky.webp', 'stones.webp', 'tree0.webp', 'tree1.webp', 'tree2.webp', 'tree3.webp', 'wood_table_001_diff.webp', 'wood_table_001_nor_gl.webp']
@@ -72,14 +72,14 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     for part in ['geo','terrain']:
         shutil.copytree(root/geography/part,stage/geography/part)
     for name in ['1955/placements.json','2026/ground.json','2026/properties.json','2026/access.json']:
-        placements=Path('worlds/sk/zborov')/name
+        placements=Path('places/sk/localities/zborov/worlds')/name
         (stage/placements).parent.mkdir(parents=True,exist_ok=True)
         copy(root/placements,stage/placements)
     # Zborov's renderer has a castle layer and two settlement networks.
     # Resolve the place first so a second town's era can never bleed into it.
     plan=json.loads(subprocess.check_output(['node','tools/visitor-plan.mjs','sk.zborov']))
     for walk in plan['walks']:
-        key=Path('scenes/locations/zborov/river-walk')/str(walk['year'])/'scene.json'
+        key=geography/'worlds'/str(walk['year'])/'parts/river-walk/part.json'
         (stage/key).parent.mkdir(parents=True,exist_ok=True)
         (stage/key).write_text(json.dumps({'views':[{'path':walk.pop('path')}]}))
     (src/'visit-plan.json').write_text(json.dumps(plan))
@@ -144,8 +144,7 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     # Lab and visitor compile the same engine. No archive, media, visitor
     # HTML or external build-time source may enter the public Lab target.
     if lab:
-        subprocess.run(['node','tools/build-presov.mjs',root/'dist'],cwd=root,check=True)
-        for entry,mode in [('production.js','iife'),('compare-zborov.js','esm')]:
+        for entry,mode in [('inspection.js','iife'),('compare-zborov.js','esm')]:
             copy(root/'apps/asset-lab'/entry,src/entry)
             js=subprocess.check_output([root/'node_modules/.bin/esbuild',entry,'--bundle','--minify','--format='+mode,'--target=es2020','--legal-comments=none'])
             (root/'dist'/entry).write_bytes(b'const assets='+json.dumps(assets).encode()+b';\n'+js)
@@ -166,7 +165,7 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     add_visits(dest)
     (dest/'revision.json').write_text(json.dumps(dict(revision=os.getenv('REVISION','local'),archive=bool(archive),model=digest(bundle))))
     os.chdir(root)
-    # Compare the two public builds offline. Never overwrite a visitor export.
+    # Exercise the visitor independently of any Lab output. Never overwrite a visitor export.
     if visit:
         subprocess.run(['node','tools/check-immersive.mjs',stage,'--public'],check=True)
         subprocess.run([sys.executable,'tools/check-replay.py','--local',dest],check=True)

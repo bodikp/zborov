@@ -6,11 +6,11 @@
 
 [Assets and landmarks](.agents/skills/world-building/assets.md) · [Rendering](.agents/skills/world-building/rendering.md) · [Add a town](.agents/skills/world-building/discovery.md#add-a-town) · [Add an era](.agents/skills/world-building/discovery.md#add-an-era)
 
-[Site layout](.agents/skills/world-building/layout.md#asset-lab) · [Files and scope](.agents/skills/world-building/layout.md) · [Record schemas](.agents/skills/world-building/schemas/) · [Slovakia](places/sk/README.md) · [Current visits](worlds/README.md) · [Build and publish](.agents/skills/world-building/publishing.md)
+[Site layout](.agents/skills/world-building/layout.md#asset-lab) · [Files and scope](.agents/skills/world-building/layout.md) · [Record schemas](.agents/skills/world-building/schemas/) · [Slovakia](places/sk/README.md) · [Current visits](places/sk/visits.md) · [Build and publish](.agents/skills/world-building/publishing.md)
 
-[Evidence collections](evidence/README.md) · [Places](places/sk/README.md) · [Shared assets](assets/README.md) · [Asset reviews](asset-reviews.md) ([Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)) · [Vehicle realism retrospective](docs/retrospectives/vehicle-retrospective.md) · [Vehicle realism v2](docs/experiments/vehicle-realism-v2/README.md) · [Duklianska realism](docs/experiments/duklianska-realism/README.md) · [Lab scenes](scenes/README.md) · [Visitor worlds](worlds/README.md)
+[Evidence collections](evidence/README.md) · [Places](places/sk/README.md) · [Shared assets](assets/README.md) · [Asset reviews](asset-reviews.md) ([Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)) · [Vehicle realism retrospective](docs/retrospectives/vehicle-retrospective.md) · [Vehicle realism v2](docs/experiments/vehicle-realism-v2/README.md) · [Duklianska realism](docs/experiments/duklianska-realism/README.md) · [Lab scenes](scenes/README.md) · [Visitor worlds](places/sk/visits.md)
 
-[Zborov evidence](places/sk/localities/zborov/periods.md) · [Košice Old Town](evidence/collections/kosice/README.md) · [Visitor integration and module boundaries](.agents/skills/world-building/assembly.md#visitor-integration)
+[Zborov evidence](places/sk/localities/zborov/research/periods.md) · [Košice Old Town](places/sk/localities/kosice/evidence/kosice/README.md) · [Visitor integration and module boundaries](.agents/skills/world-building/assembly.md#visitor-integration)
 
 [Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Use the workspace tabs to find the following studies.
 
@@ -19,7 +19,7 @@
 | Places | [Shared studies and town evidence](https://zborov-lab.bodikp.chatgpt.site/places.html) for Zborov and Košice. |
 | Photos | [Zborov](https://zborov-lab.bodikp.chatgpt.site/photos.html), [Bardejov district](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) or [Košice](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice). Search the selected inventory by ID, period or subject. |
 | Assets | [Landmarks](https://zborov-lab.bodikp.chatgpt.site/#landmarks/sophia/orbit), houses, objects, vegetation, ground and materials. Search by English or Slovak name. Use the filters for camera registrations, photo references and baked lighting. |
-| Scenes | [Košice · Cathedral square](https://zborov-lab.bodikp.chatgpt.site/square.html#square) with [street and landmark evidence](scenes/locations/kosice/cathedral-square/2026/README.md). [Village locations](https://zborov-lab.bodikp.chatgpt.site/world/?scene#sophia), castle, streets, construction bays, farmsteads, landscapes and integration tests. Filter by scope and era. [Zborov street studies](places/sk/localities/zborov/README.md) cover the street atlas, the whole of Duklianska and a five-house comparison. Fictional walks are separate. |
+| Scenes | [Košice · Cathedral square](https://zborov-lab.bodikp.chatgpt.site/square.html#square) with [street and landmark evidence](places/sk/localities/kosice/worlds/2026/parts/cathedral-square/README.md). [Village locations](https://zborov-lab.bodikp.chatgpt.site/world/?scene#sophia), castle, streets, construction bays, farmsteads, landscapes and integration tests. Filter by scope and era. [Zborov street studies](places/sk/localities/zborov/README.md) cover the street atlas, the whole of Duklianska and a five-house comparison. Fictional walks are separate. |
 | Map | [North-up plan](https://zborov-lab.bodikp.chatgpt.site/world/), 3D and [Review](https://zborov-lab.bodikp.chatgpt.site/world/#review/sophia/R38). Search by location, survey feature ID, street address or registered camera. The plan and review work without WebGL 2. |
 | Benchmarks | [Choose a test](https://zborov-lab.bodikp.chatgpt.site/#benchmarks). Device baseline, orchard detail and canopy walk have dedicated plans. The current-view test uses Live stats. The street entries lead to their original tools. |
 
@@ -31,11 +31,11 @@ The study bar below the tabs offers **3D**, **Photo Lab**, **Rendering**, **Evid
 
 Open St Sophia, Šerédy manor, St Margaret or St Anne in Assets, Scenes or Map and choose **Photo Lab**. The inspected model is isolated in Assets and surrounded by the village in Scenes. The links share one camera register. **Back** returns to the previous selection, filters and viewpoint. A camera on the plan shows the registered station. The dashed line connects it to the subject. The on-screen register includes photographs that still need placement.
 
-Use [Zborov production](https://zborov-lab.bodikp.chatgpt.site/production.html#sophia) to walk or fly with the visitor engine. **Geometry** opens the survey model. Both the Lab and visitor build remember **Drag scene** or **Turn view** on their own origin. Orbit remains separate. **Benchmarks** includes the opt-in 60-second castle route and [fixed-camera Cycles comparisons](https://zborov-lab.bodikp.chatgpt.site/validation.html#fricka). See [render validation and release inputs](research/rendering/validation.md) for coverage, the reviewed daylight register and the [packed Blender scene reference](.agents/skills/world-building/publishing.md#packed-blender-scenes).
+Use the [visitor site](https://zborov.bodikp.chatgpt.site/) to walk or fly through a world. The [placement study](https://zborov-lab.bodikp.chatgpt.site/inspection.html#sophia) provides camera, geometry and finish comparisons. [Lab scenes](scenes/README.md) are independent experiments.
 
 ## Village and castle · Obec a hrad
 
-[Landmark evidence and decisions by period](places/sk/landmarks.md) · [2026 landmark image index and modelling notes](evidence/collections/zborov/cameras.md) · [Photo Lab guide and camera register](.agents/skills/world-building/discovery.md#photo-lab)
+[Landmark evidence and decisions by period](places/sk/landmarks.md) · [2026 landmark image index and modelling notes](places/sk/localities/zborov/evidence/zborov/cameras.md) · [Photo Lab guide and camera register](.agents/skills/world-building/discovery.md#photo-lab)
 
 The [Asset Lab](apps/asset-lab) and [visitor](apps/visitor) share the [renderer](packages/renderer) across Zborov, Košice, Prešov and Dlhá Lúka. [Shared views and daylight checks](research/rendering/g41.md) · [Local build](.agents/skills/world-building/publishing.md#run-the-lab) · [Device comparisons](.agents/skills/world-building/publishing.md#benchmarks). Open **Map** for the 2026 plan. In **Scenes**, choose the 1955 village reconstruction or Makovica Castle in 1680 or 2026. The 1910 and 1950 farmsteads are illustrative compositions. **Open Zborov** goes to the separate visitor site.
 
@@ -56,6 +56,10 @@ Six editable houses and twenty objects share the same catalogue, cameras and geo
 Šesť domov a dvadsať predmetov majú meniteľné rozmery. V nastaveniach prepnite na **SK**. Karta **Pramene** obsahuje odkazy a otvorené otázky. Všetkých 18 variantov domov používa pri otáčaní aj prechádzke osvetlenie z Cycles. Ťuknutím na označenie svetla ho môžete vypnúť. Tlačidlo **Cycles** otvorí samostatné zábery aj so zariadenými izbami.
 
 [Compare 12 rooms with museum photographs](https://zborov-lab.bodikp.chatgpt.site/rooms.html) · [Porovnať 12 izieb s fotografiami zo skanzenu](https://zborov-lab.bodikp.chatgpt.site/rooms.html?sk) · [World integration proposal / Návrh začlenenia do obce](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/assembly/references/entrance.md)
+
+## Finding a reconstruction
+
+Start at the [place index](places/sk/README.md). A locality owns evidence, research, landmarks and one world folder per era. For example, [Zborov 2026](places/sk/localities/zborov/worlds/2026/target.md) keeps its target, evidence selection, generated property plans, routes, placements and review together. Shared models stay in [assets](assets/README.md). The [visitor list](apps/visitor/places.json) selects which worlds are available on the main site. Each site can be built and released independently.
 
 ## Lab materials · Povrchy
 

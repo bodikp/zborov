@@ -39,6 +39,6 @@ Inspect the roof return from above both ends of the block and test a carriage op
 
 19 of 28 frontages have references, including a neighbouring view. No. 40, the gap and unassigned plots cannot count towards elevation agreement.
 
-[Košice placement and checks](../../../../../scenes/locations/kosice/cathedral-square/2026/README.md)
+[Košice placement and checks](../../../../../places/sk/localities/kosice/worlds/2026/parts/cathedral-square/README.md)
 
 [Brief](brief.md) · [Evidence](evidence.json)

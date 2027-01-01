@@ -1,6 +1,6 @@
 import {walkingFronts} from '../../assets/scenes/presov.js';
 import {BufferAttribute} from 'three';
-import samples from '../../worlds/sk/presov/2026/ground.json' with {type:'json'};
+import samples from '../../places/sk/localities/presov/worlds/2026/ground.json' with {type:'json'};
 
 // Five-metre DMR observations in the rotated street frame. Smooth over
 // adjacent cells because the ground model interpolates under roofs and

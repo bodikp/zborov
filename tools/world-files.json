@@ -9,12 +9,12 @@
     "packages/renderer/mesh.mjs",
     "packages/renderer/shot.js",
     "places/sk/localities/zborov/survey.md",
-    "worlds/sk/presov/2026/ground.json",
-    "worlds/sk/presov/2026/world.json",
-    "worlds/sk/zborov/1955/placements.json",
-    "worlds/sk/zborov/2026/properties.json",
-    "worlds/sk/zborov/2026/access.json",
-    "worlds/sk/zborov/2026/ground.json",
+    "places/sk/localities/presov/worlds/2026/ground.json",
+    "places/sk/localities/presov/worlds/2026/world.json",
+    "places/sk/localities/zborov/worlds/1955/placements.json",
+    "places/sk/localities/zborov/worlds/2026/properties.json",
+    "places/sk/localities/zborov/worlds/2026/access.json",
+    "places/sk/localities/zborov/worlds/2026/ground.json",
     "packages/world/atlas.js",
     "packages/world/camera.js",
     "packages/world/cameraData.js",
@@ -265,12 +265,14 @@
     "packages/renderer/navigation.js",
     "packages/renderer/street-ground.js",
     "packages/renderer/comparison.js",
-    "apps/visitor/input.js"
+    "apps/visitor/input.js",
+    "apps/visitor/places.json",
+    "packages/world/kosice-walk.js"
   ],
   "reviewed": {
-    "worlds/sk/presov/2026/world.json": "7005bb90fb6e4b43ea0399b8f30cc8372939bd8d6ffb6f966b1a2951dfe1c6a2",
-    "worlds/sk/zborov/1955/placements.json": "d0874adb63a31f4105676dfb271e046470dcba09f910da9d251d2a751fa689a9",
-    "worlds/sk/presov/2026/ground.json": "b421e9aeedfb8bb0b4a1e8f8de299aaa2e2a2f426669dc1d6c4c3b8678d82c31",
+    "places/sk/localities/presov/worlds/2026/world.json": "49ac3864a835835b57769aecb65d5c5176a0f13e2ae41960a2103fda7ecb6fcc",
+    "places/sk/localities/zborov/worlds/1955/placements.json": "d0874adb63a31f4105676dfb271e046470dcba09f910da9d251d2a751fa689a9",
+    "places/sk/localities/presov/worlds/2026/ground.json": "b421e9aeedfb8bb0b4a1e8f8de299aaa2e2a2f426669dc1d6c4c3b8678d82c31",
     "places/sk/localities/zborov/geo/channel.json": "f169ae48489e8c38e1c7e0dd7c08afecec9887f12f4c727b0ec20e03f796aa63",
     "packages/world/checks/branches.json": "3108eb2fdd4a17f449c97cd72e0aabfa78e7cbaf7c0651fa3de33ecbdbbe7c13",
     "places/sk/localities/zborov/geo/district.json": "0fc89a88e4aa3999e124b5106f1d32dad2b32c5cc673334f11b2f5561e5dff9b",
@@ -300,8 +302,9 @@
     "places/sk/localities/zborov/geo/yard25.json": "c3a11289693c464c772a827267ba9f23608d344821ba12109130f1173df81a72",
     "places/sk/localities/zborov/geo/water.json": "337f683140bbabcd8461a3c39b6411873c101586348f7cf3750acb0cdc43bfd2",
     "apps/visitor/language/sk.json": "136ece258632a9b80926a90450fcd1bcf6e669d7d11061936b647876435b63c5",
-    "worlds/sk/zborov/2026/properties.json": "a5d8507c47cc709785d6cf49a360dbc9c513a56ed158dd7c1f0548fbe749d369",
-    "worlds/sk/zborov/2026/access.json": "350966948b2dd65fd59eab00700eb172535006b40d6a9a86f7c9dd4692eaa9a0",
-    "worlds/sk/zborov/2026/ground.json": "1f1aca7efc373a4de55dfe2e10170e4bb50876d7159893b3e819f05746db8114"
+    "places/sk/localities/zborov/worlds/2026/properties.json": "a5d8507c47cc709785d6cf49a360dbc9c513a56ed158dd7c1f0548fbe749d369",
+    "places/sk/localities/zborov/worlds/2026/access.json": "350966948b2dd65fd59eab00700eb172535006b40d6a9a86f7c9dd4692eaa9a0",
+    "places/sk/localities/zborov/worlds/2026/ground.json": "1f1aca7efc373a4de55dfe2e10170e4bb50876d7159893b3e819f05746db8114",
+    "apps/visitor/places.json": "fae51eaf1f127ce52bdd11a76eae6417acab3a7aedbc48927178a8adeab8f3e5"
   }
 }

@@ -7,15 +7,33 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const list = value => Array.isArray(value) && value.every(text);
 
+// Source IDs remain global while each collection lives with its geographic owner.
+function collections(base) {
+  const result = [];
+  function scan(dir) {
+    if(!existsSync(join(base,dir)))return;
+    if(existsSync(join(base,dir,'sources.json'))){
+      result.push([dir.split('/').at(-1), dir]);
+      return;
+    }
+    for(const item of readdirSync(join(base,dir),{withFileTypes:true}))
+      if(item.isDirectory()&&item.name!=='files')scan(dir+'/'+item.name);
+  }
+  scan('evidence');
+  scan('places/sk/evidence');
+  for(const tier of ['regions','districts','areas','localities']){
+    const root='places/sk/'+tier;
+    if(existsSync(join(base,root)))for(const name of readdirSync(join(base,root)).sort())
+      scan(root+'/'+name+'/evidence');
+  }
+  return result;
+}
+
 export function readCollections(base = root, reserved = []) {
   const taken = new Set(Array.from(reserved, id => id.toLowerCase()));
   const records = new Map();
-  for (const kind of ['collections', 'maps', 'surveys']) {
-    const parent = 'evidence/' + kind;
-    if (!existsSync(join(base, parent))) continue;
-    for (const dir of readdirSync(join(base, parent)).sort()) {
-      const file = parent + '/' + dir + '/sources.json';
-      if (!existsSync(join(base, file))) continue;
+  for (const [dir, folder] of collections(base)) {
+      const file = folder+'/sources.json';
       const {sources} = JSON.parse(readFileSync(join(base, file), 'utf8'));
       if (!Array.isArray(sources)) throw Error(file + ' needs a sources array');
       for (const row of sources) {
@@ -33,7 +51,6 @@ export function readCollections(base = root, reserved = []) {
         records.set(id, {row, file, theme: dir});
       }
     }
-  }
   return records;
 }
 
@@ -53,7 +70,11 @@ export function collectionRecord({row, file, theme}) {
 // Existing photo inventories keep their native fields and stable IDs. Order
 // matters for survey sampling. Only the listed image files join a collection.
 export function imageBatches(key, base = root, {includeLab=false} = {}) {
-  const dir = 'evidence/collections/' + key;
+  const matches = collections(base).filter(([name, folder]) => name === key &&
+    JSON.parse(readFileSync(join(base, folder, 'sources.json'), 'utf8')).imageFiles);
+  if (matches.length > 1) throw Error('Ambiguous image collection ' + key);
+  const dir = matches[0]?.[1];
+  if(!dir)throw Error('Unknown image collection '+key);
   const {places, imageFiles} = JSON.parse(readFileSync(join(base, dir, 'sources.json'), 'utf8'));
   if (!list(places) || !list(imageFiles) || new Set(imageFiles).size !== imageFiles.length)
     throw Error('Invalid image collection ' + key);
@@ -69,10 +90,8 @@ export function imageBatches(key, base = root, {includeLab=false} = {}) {
 
 export function imageSources(base = root) {
   const result = new Map();
-  const parent = join(base, 'evidence/collections');
-  if (!existsSync(parent)) return result;
-  for (const key of readdirSync(parent).sort()) {
-    const manifest = join(parent, key, 'sources.json');
+  for (const [key,dir] of collections(base)) {
+    const manifest = join(base, dir, 'sources.json');
     if (!existsSync(manifest) || !JSON.parse(readFileSync(manifest, 'utf8')).imageFiles) continue;
     for (const {file, places, rows} of imageBatches(key, base, {includeLab:true})) {
       for (const photo of rows) {

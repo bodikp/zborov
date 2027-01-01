@@ -33,7 +33,7 @@ test('scope and era separate surveyed streets, regional examples and fictional s
   const all=[...localStudies(placeInventories(readImages())).map(studyRow),...rows];
   const inScope=(scope,period='',query='')=>searchRows(all,{id:'scenes'},query,period,scope.id);
   const local=inScope(zborov,'2026');
-  for(const href of ['street-atlas.html#map','production.html#duklianska','duklianska.html','production.html#river-walk-2026'])assert(local.some(r=>r.href===href),href);
+  for(const href of ['street-atlas.html#map','inspection.html#duklianska','duklianska.html'])assert(local.some(r=>r.href===href),href);
   assert(local.every(r=>scopeTitle(r)==='Zborov · 2026'));
   const region=inScope(district,'2026');
   assert.equal(region.filter(s=>s.href==='detached.html').length,1);
@@ -99,7 +99,7 @@ test('camera transfer keeps a low upward view, vertical lens and production sett
   assert.equal(readCamera(url.search,'castle'),undefined);
   assert.equal(readCamera('?pose=invalid','castle'),undefined);
   for(const bad of [{fov:null},{eye:pose.target},{target:[1,2,3e20]},{fov:180}]){
-    const invalid=cameraLink('production.html#square','square',{...pose,...bad},base);
+    const invalid=cameraLink('inspection.html#square','square',{...pose,...bad},base);
     assert.equal(readCamera(new URL(invalid).search,'square'),undefined);
   }
 });

@@ -1,24 +1,24 @@
 # Prešov
 
-Slovakia · Prešov district SK0417 · city SK0417524140 (PO-SODB-2021). Use `presov` for Lab links and `sk.presov` for evidence. Eperjes appears on the historical material. [Source notes](../../../../evidence/collections/presov/README.md) · [Photo selection](lab.json)
+Slovakia · Prešov district SK0417 · city SK0417524140 (PO-SODB-2021). Use `presov` for Lab links and `sk.presov` for evidence. Eperjes appears on the historical material. [Source notes](evidence/presov/README.md) · [Photo selection](lab.json)
 
 ## Hlavná · 2026 free visit
 
-[Start at Neptune](https://zborov-lab.bodikp.chatgpt.site/presov-visit.html#neptune) · [North entrance](https://zborov-lab.bodikp.chatgpt.site/presov-visit.html#north) · [Museum](https://zborov-lab.bodikp.chatgpt.site/presov-visit.html#museum)
+[Start at Neptune](https://zborov.bodikp.chatgpt.site/presov-visit.html#neptune) · [North entrance](https://zborov.bodikp.chatgpt.site/presov-visit.html#north) · [Museum](https://zborov.bodikp.chatgpt.site/presov-visit.html#museum)
 
-Follow the map with WASD, arrows or the touch pad. Drag to look. The [502 m route](../../../../worlds/sk/presov/2026/world.json) includes the two approaches identified below. It uses [surveyed grade and crossing](survey.md), [selected evidence](../../../../worlds/sk/presov/2026/evidence.json) and collision against the assembled street. See [checks and limits](../../../../worlds/sk/presov/2026/review.md) and [remaining asset needs](../../../../worlds/sk/presov/2026/asset-needs.md). Keep the guided study for the original fitted views.
+Follow the map with WASD, arrows or the touch pad. Drag to look. The [502 m route](worlds/2026/world.json) includes the two approaches identified below. It uses [surveyed grade and crossing](survey.md), [selected evidence](worlds/2026/evidence.json) and collision against the assembled street. See [checks and limits](worlds/2026/review.md) and [remaining asset needs](worlds/2026/asset-needs.md). Use the Lab study for the original fitted views.
 
 ## Discovery · Hlavná in 2026
 
-**Can the [existing study](../../../../scenes/locations/presov/hlavna/2026/scene.json) support a continuous visit from Neptune to the museum?** The church island, park paths and two rows of narrow plots make this a useful first [visit for Prešov](../../../../worlds/sk/presov/2026/target.md). The city and district share the Slovak and English name Prešov. The [Statistical Office’s 2021 census](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_02_OK_SK0417_OB.json) lists the city under district SK0417. The 1912 postcard PO-WM-52660574 uses Eperjes. This study covers the historic centre only. The Torysa river, wider valley, bridges and outer neighbourhoods lie outside the visit.
+**Can the [existing study](worlds/2026/parts/hlavna/part.json) support a continuous visit from Neptune to the museum?** The church island, park paths and two rows of narrow plots make this a useful first [visit for Prešov](worlds/2026/target.md). The city and district share the Slovak and English name Prešov. The [Statistical Office’s 2021 census](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_02_OK_SK0417_OB.json) lists the city under district SK0417. The 1912 postcard PO-WM-52660574 uses Eperjes. This study covers the historic centre only. The Torysa river, wider valley, bridges and outer neighbourhoods lie outside the visit.
 
 ### What carries over
 
-Start with the [nine stops](../../../../apps/asset-lab/presov-walk.js). At the west tower the church dominates the view. The opening between the churches brings the east fronts back into view. The crossing south of the palace and the pavement past 82 give a different impression of the museum from the frontal photograph. Keep those changes of view, the [street builder](../../../../assets/scenes/presov.js), Košice townhouse components, three dated landmarks, [Neptune](../../../../assets/scenes/neptune.js), [paving](../../../../assets/scenes/presov-paving.js), trees and registered cameras. Preserve the Lab walk for comparison. Its guided eye path does not demonstrate free movement or collision clearance.
+Start with the [nine stops](../../../../packages/world/presov-walk.js). At the west tower the church dominates the view. The opening between the churches brings the east fronts back into view. The crossing south of the palace and the pavement past 82 give a different impression of the museum from the frontal photograph. Keep those changes of view, the [street builder](../../../../assets/scenes/presov.js), Košice townhouse components, three dated landmarks, [Neptune](../../../../assets/scenes/neptune.js), [paving](../../../../assets/scenes/presov-paving.js), trees and registered cameras. Preserve the Lab walk for comparison. Its guided eye path does not demonstrate free movement or collision clearance.
 
 ### Two missing approaches
 
-The following checks use PO-OSM-HLAVNA, the archived extract identified by hash in the [source inventory](../../../../evidence/collections/presov/sources.json). Sampling the Lab eye every 0.1 m of route station and ignoring height gives these minimum horizontal distances. They measure proximity to a point, not walking distance.
+The following checks use PO-OSM-HLAVNA, the archived extract identified by hash in the [source inventory](evidence/presov/sources.json). Sampling the Lab eye every 0.1 m of route station and ignoring height gives these minimum horizontal distances. They measure proximity to a point, not walking distance.
 
 | Destination | Nearest guided view | Candidate connection in the extract |
 | --- | ---: | --- |
@@ -29,7 +29,7 @@ The start nodes lie about 1.8 m and 1.5 m from the guide respectively. Test thes
 
 ### What could change the scope
 
-The [photo collection](../../../../evidence/collections/presov/README.md) supports the church silhouettes and the museum frontage better than the ends of the street. The March 2026 sequence is one outing. The fountain detail dates to 2011 and the north portal image to 2009. The camera table below gives the largest mean error on separate marks at the south porch, PO-M. Recheck it and the school occlusion at PO-L before judging the approaches.
+The [photo collection](evidence/presov/README.md) supports the church silhouettes and the museum frontage better than the ends of the street. The March 2026 sequence is one outing. The fountain detail dates to 2011 and the north portal image to 2009. The camera table below gives the largest mean error on separate marks at the south porch, PO-M. Recheck it and the school occlusion at PO-L before judging the approaches.
 
 For further extensions, obtain dated reverse views of the west shopfronts, north landing and both ends of the block. The [subsequent survey](survey.md) checks the initial flat-ground assumption against the national height products. If the school gap is impassable, investigate the approach around the west side of the school before promising a through route.
 
@@ -37,7 +37,7 @@ For further extensions, obtain dated reverse views of the west shopfronts, north
 
 Reconstruct both street fronts and the central public space for a continuous pedestrian visit from Južný park to the two churches and the museum. Aim for level 3 accuracy, realism and coverage at each landmark, from the skyline down to the public thresholds. Aim for at least level 2 across the surrounding streetscape, including paving, landscaping and street furniture.
 
-[Walk Hlavná](https://zborov-lab.bodikp.chatgpt.site/presov.html#walk) · [Street scene](../../../../scenes/locations/presov/hlavna/2026/scene.json) · [Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#overview) · [St Nicholas](landmarks/mikulas/2026/brief.md) · [Rákociho palác](landmarks/palac/2026/brief.md) · [Svätá Trojica](landmarks/trojica/2026/brief.md)
+[Walk Hlavná](https://zborov.bodikp.chatgpt.site/presov-visit.html) · [World placements](worlds/2026/parts/hlavna/part.json) · [Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#overview) · [St Nicholas](landmarks/mikulas/2026/brief.md) · [Rákociho palác](landmarks/palac/2026/brief.md) · [Svätá Trojica](landmarks/trojica/2026/brief.md)
 
 Public exteriors in a 200 × 120 m strip. On the local east/south plane rotate the cross-street and down-street axes 24° anticlockwise. Their bounds are −56 to 64 m across and −80 to 120 m along. Outer context may continue past the study edges. The design stations are A in Južný park, B across from the palace and C on the eastern pavement by the passage. The 24 gallery stations include eight fitted photographs and sixteen estimates. Ten additional 3D views face individual house fronts. The Lab study covers exteriors. The visitor world has its own target.
 
@@ -45,7 +45,7 @@ Use `python3 measure-fronts.py LOCAL.osm` with the PO-OSM-HLAVNA XML extract to 
 
 ### On foot
 
-The [293 m walk](../../../../apps/asset-lab/presov-walk.js) follows nine stops. It crosses the square to the south porch of St Nicholas, turns past the west tower, visits the school side of Holy Trinity and returns between the churches. Look across to the palace before using the crossing to reach the museum side. The path and sightlines are a proposed visit. Distances refer to the model.
+The [293 m walk](../../../../packages/world/presov-walk.js) follows nine stops. It crosses the square to the south porch of St Nicholas, turns past the west tower, visits the school side of Holy Trinity and returns between the churches. Look across to the palace before using the crossing to reach the museum side. The path and sightlines are a proposed visit. Distances refer to the model.
 
 The curved paving and plinth details follow PO-WM-186273092 and 109479227. The pink frontage, neighbouring carriage arch and clipped trees are interpretations of 110097374. The exact parcel breaks beyond the eleven mapped chords, lamp positions, tree shapes, kerb levels and verge widths remain approximate. Interior layouts and current shop tenants are unverified. The published landmark scores apply to the revisions in the linked decisions.
 
@@ -121,7 +121,7 @@ Run `npm run render:presov` for the complete Cycles gallery or append `-- palac 
 
 [Landmark workflow](../../../../.agents/skills/world-building/assets.md#landmarks) · [Settlement workflow](../../../../.agents/skills/world-building/assembly.md)
 
-A focused builder check at [c37aaad](https://github.com/bodikp/zborov/commit/c37aaad) compared the three fitted Cycles views with the credited [Commons previews](../../../../evidence/collections/presov/README.md). The church decisions at e30b79a stand. The [revised palace](landmarks/palac/2026/review.md) has a new register covering both obliques, the front and the threshold. These previews support checks of visible proportions. Close workmanship and current condition remain open.
+A focused builder check at [c37aaad](https://github.com/bodikp/zborov/commit/c37aaad) compared the three fitted Cycles views with the credited [Commons previews](evidence/presov/README.md). The church decisions at e30b79a stand. The [revised palace](landmarks/palac/2026/review.md) has a new register covering both obliques, the front and the threshold. These previews support checks of visible proportions. Close workmanship and current condition remain open.
 
 - **[St Nicholas](landmarks/mikulas/2026/review.md) · [PO-S](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-S).** The entrance is nearly centred on the photograph's portal axis. The tower tip projects about 17 px right and the ridge turret about 24 px left (fit marks 1 and 6). Check their separation and roof junction from the east before changing either height. Preserve the blind bay and five-light entrance. Try one adjacent window and the roof edge in both lights at street and approach distances to separate repeated glazing from tile aliasing.
 - **[Rákociho palác](landmarks/palac/2026/review.md) · [PO-B](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-B).** In the earlier fit the two crest ends projected about 2 and 20 px low from left to right (fit marks 1 and 2). The middle check is about 12 px low (check 3). Compare camera roll against neighbouring verticals and the crest against a second oblique before tilting the parapet. Inspect a single projecting window, its glazed return and the shadow under its support before repeating a change. The shadowed doorway needs its own source.
@@ -129,7 +129,7 @@ A focused builder check at [c37aaad](https://github.com/bodikp/zborov/commit/c37
 
 Offsets here are projected minus observed at c37aaad, including the earlier 500 × 375 palace register. Reproduce them with `residuals` in [refit.py](refit.py) using the stored pose, points or checks, width and height. They describe the projection at c37aaad. Camera bounds, feature identification and the assumed wall planes limit any inference about dimensions.
 
-Keep findings with the building they concern. Use the [Hlavná scene](../../../../scenes/locations/presov/hlavna/2026/scene.json) to test shared ground, the passage between the churches and the joins at Nos. 84 and 88. The local repair ceiling above applies to this study only.
+Keep findings with the building they concern. Use the [Hlavná scene](worlds/2026/parts/hlavna/part.json) to test shared ground, the passage between the churches and the joins at Nos. 84 and 88. The local repair ceiling above applies to this study only.
 
 ## Earlier plan screen
 

@@ -1,6 +1,6 @@
 # St Elisabeth · Matthias Tower, south aisle and west front
 
-[Source photographs](../evidence.md) · [Roof survey](../../../cathedral-survey.md) · [Camera controls](../../../cameras.json) · [West loft](west-gallery.md)
+[Source photographs](../evidence.md) · [Roof survey](../../../research/cathedral-survey.md) · [Camera controls](../../../cameras.json) · [West loft](west-gallery.md)
 
 This is a focused exterior check against the geometry at `408ef49`. The previous independent review covers `28a3740`. The changes below have no new score. All 20 independent photographs remain outside this study.
 
@@ -12,7 +12,7 @@ The [tower](../../../../../../../assets/architecture/ke-elisabeth-matthias.js) h
 
 ## Southern plan
 
-The [local frame](../../../../../../../scenes/locations/kosice/cathedral-square/2026/README.md) uses east and south in metres. The mapped edges come from MP-180, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The live API extract used here has SHA-256 `10123d3bef50d2b5d1db94b7110b2d7bb4fb6a436073422c82bec8dfe4797b95`. It differs from the archived response.
+The [local frame](../../../worlds/2026/parts/cathedral-square/README.md) uses east and south in metres. The mapped edges come from MP-180, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The live API extract used here has SHA-256 `10123d3bef50d2b5d1db94b7110b2d7bb4fb6a436073422c82bec8dfe4797b95`. It differs from the archived response.
 
 - Ways 972295264, 972295266, 972572154, 972295209 and 972295265 locate the short tower and the tips of the projecting buttresses.
 - Ways 972295204–207 and 972295244–256 set the pier axes and projections. Two prominent tips lie at (28.80, 13.29) and (46.53, 13.18). The east wall in 972295267 changes direction at 972295249. KE-WM-53530624 and KE-WM-54777435 show windows on both sides of that fold. Keep the short closure against the stair turret blind.

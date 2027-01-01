@@ -1,0 +1,198 @@
+{
+  "id": "sk.presov",
+  "place": "sk.presov",
+  "era": "2026",
+  "extent": "Hlavná, 120 × 200 m",
+  "frame": {
+    "units": "m",
+    "axes": "east, up, south",
+    "origin": [
+      21.239916,
+      48.99802
+    ],
+    "datum": "Assumed plaza zero"
+  },
+  "terrain": {
+    "entry": "packages/world/presov.js#streetGround",
+    "source": "Hlavná built surfaces"
+  },
+  "routes": [
+    {
+      "id": "hlavna",
+      "entry": "neptune",
+      "stops": [
+        {
+          "id": "neptune",
+          "en": "Neptune fountain",
+          "sk": "Neptúnova fontána",
+          "at": [
+            43.9,
+            89.55
+          ],
+          "look": [
+            49.7,
+            2.1,
+            86.61
+          ]
+        },
+        {
+          "id": "park",
+          "en": "South Park",
+          "sk": "Južný park",
+          "at": [
+            31.1,
+            49.2
+          ],
+          "look": [
+            -7,
+            21,
+            -1
+          ]
+        },
+        {
+          "id": "south",
+          "en": "St Nicholas · South",
+          "sk": "Sv. Mikuláš · Juh",
+          "at": [
+            -1,
+            28
+          ],
+          "look": [
+            -3.55,
+            8,
+            15
+          ]
+        },
+        {
+          "id": "west",
+          "en": "St Nicholas · West",
+          "sk": "Sv. Mikuláš · Západ",
+          "at": [
+            -33,
+            -0.7
+          ],
+          "look": [
+            -25.8,
+            4.3,
+            -0.6
+          ]
+        },
+        {
+          "id": "school",
+          "en": "Holy Trinity · School",
+          "sk": "Svätá Trojica · Škola",
+          "at": [
+            -15.34,
+            -46.4
+          ],
+          "look": [
+            -10,
+            2.94,
+            -47.8
+          ]
+        },
+        {
+          "id": "north",
+          "en": "Holy Trinity · North",
+          "sk": "Svätá Trojica · Sever",
+          "at": [
+            -9.23,
+            -71.45
+          ],
+          "look": [
+            -7.81,
+            2.3,
+            -68.23
+          ]
+        },
+        {
+          "id": "square",
+          "en": "Between the churches",
+          "sk": "Medzi kostolmi",
+          "at": [
+            18.5,
+            -23
+          ],
+          "look": [
+            -6,
+            10,
+            -26
+          ]
+        },
+        {
+          "id": "across",
+          "en": "Across from No. 86",
+          "sk": "Oproti č. 86",
+          "at": [
+            30.4,
+            -5
+          ],
+          "look": [
+            48,
+            8,
+            -12
+          ]
+        },
+        {
+          "id": "crossing",
+          "en": "Crossing",
+          "sk": "Priechod",
+          "at": [
+            45,
+            39.5
+          ],
+          "look": [
+            62,
+            3,
+            33
+          ]
+        },
+        {
+          "id": "east",
+          "en": "Hlavná 82",
+          "sk": "Hlavná 82",
+          "at": [
+            52.6,
+            6.2
+          ],
+          "look": [
+            51,
+            6,
+            -5
+          ]
+        },
+        {
+          "id": "museum",
+          "en": "Rákoci Palace",
+          "sk": "Rákociho palác",
+          "at": [
+            42.1,
+            -10.55
+          ],
+          "look": [
+            47.7,
+            2.72,
+            -12.86
+          ]
+        }
+      ],
+      "part": "sk.presov.hlavna"
+    }
+  ],
+  "defaults": {
+    "year": 2026,
+    "button": "presov",
+    "landing": "neptune",
+    "fallback": true,
+    "collision": "packages/world/presov.js",
+    "composition": "assets/scenes/presov.js#compose",
+    "visitor": "apps/visitor/presov.js"
+  },
+  "parts": [
+    {
+      "id": "sk.presov.hlavna",
+      "transform": "identity",
+      "path": "parts/hlavna/part.json"
+    }
+  ]
+}

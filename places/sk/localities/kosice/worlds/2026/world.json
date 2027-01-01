@@ -1,0 +1,68 @@
+{
+  "id": "sk.kosice",
+  "place": "sk.kosice",
+  "era": "2026",
+  "frame": {
+    "origin": [
+      21.2576,
+      48.7202
+    ],
+    "axes": "east, up, south",
+    "units": "m"
+  },
+  "extent": "Hlavná from Námestie osloboditeľov to Námestie Maratónu mieru and the cathedral block including the Alžbetina approach",
+  "terrain": {
+    "entry": "assets/scenes/kosice-hlavna.js#streetLevel",
+    "source": "MP-182",
+    "datum": "Smoothed Bpv heights relative to 207.75 m, blended to the level square."
+  },
+  "routes": [
+    {
+      "id": "hlavna",
+      "entry": "osloboditelov",
+      "path": "assets/scenes/hlavna-walk.js#streetPose",
+      "stops": "assets/scenes/hlavna-walk.js#stops",
+      "actions": [
+        "pause",
+        "seek",
+        "reverse",
+        "orbit",
+        "walk"
+      ],
+      "part": "sk.kosice.hlavna"
+    },
+    {
+      "id": "cathedral",
+      "entry": "alzbetina",
+      "path": "packages/world/kosice-walk.js#streetPose",
+      "stops": "packages/world/kosice-walk.js#stops",
+      "actions": [
+        "pause",
+        "seek",
+        "orbit"
+      ],
+      "part": "sk.kosice.cathedral-square"
+    }
+  ],
+  "defaults": {
+    "year": 2026,
+    "landing": "osloboditelov",
+    "button": "kosice-2026",
+    "fallback": true,
+    "collision": "assets/scenes/kosice-ground.js",
+    "visitor": "apps/visitor/kosice.js"
+  },
+  "limits": "Free movement is limited to the public street surface. Door passage and independent visit assessment are open.",
+  "parts": [
+    {
+      "id": "sk.kosice.cathedral-square",
+      "transform": "identity",
+      "path": "parts/cathedral-square/part.json"
+    },
+    {
+      "id": "sk.kosice.hlavna",
+      "transform": "identity",
+      "path": "parts/hlavna/part.json"
+    }
+  ]
+}

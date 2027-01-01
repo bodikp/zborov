@@ -15,7 +15,7 @@ The current builder centres both sections by construction. These numbers measure
 
 The [control](comparisons/E04-sun.jpg) is the current 30-house street. At station 231 m, look through the wide gate on the left toward the parking pad. The narrow gate on the right leads to a turn back toward the steps. Both crossings reach the right opening. From above the route makes a long dogleg around an empty patch. Its real shape is unresolved.
 
-I inspected the SV-026, SV-028 and SV-029 **model views**. The attempted Google panorama inspection stopped at a traffic challenge. I used eight dated [Panoramax images](../../../evidence/collections/zborov/images/panoramax.json) instead. They are by czecko, 24 August 2024, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The [property survey](../../../places/sk/localities/zborov/survey.md#duklianska-29-30-and-32) explains the numbering.
+I inspected the SV-026, SV-028 and SV-029 **model views**. The attempted Google panorama inspection stopped at a traffic challenge. I used eight dated [Panoramax images](../../../places/sk/localities/zborov/evidence/zborov/images/panoramax.json) instead. They are by czecko, 24 August 2024, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The [property survey](../../../places/sk/localities/zborov/survey.md#duklianska-29-30-and-32) explains the numbering.
 
 - **PX-e3f7f6e4, PX-05, PX-1778815e, PX-d06f1324.** Service wires cross the road. Trees, gates and fences screen the yards more heavily than in the visitor.
 - **[PX-4c3e6028](https://panoramax.openstreetmap.fr/derivates/4c/3e/60/28/897a-4b72-9509-6b3acd1d17cd/sd.jpg), PX-df813eef.** The raised footway on the left, grassy strip on the right, double-to-single paint transition and yellow end wall at No. 29 are useful checks. The render leaves No. 6 exposed. The survey records a later roof and hard area there. Verify the tree and wire fence before restoring anything from 2024.
@@ -92,7 +92,7 @@ Each run started a fresh browser process and used local assets. At 1280 × 720 t
 | A | 97.6 / 134.5 s | 4,853 / 4,483 / 4,481 ms | 4,830 / 7,815 / 13,290 ms | 4,816 / 7,801 / 13,273 ms | 58.91 MiB |
 | B | 96.9 / 143.5 s | 4,987 / 5,185 / 5,271 ms | 5,271 / 8,779 / 12,532 ms | 5,254 / 8,619 / 12,518 ms | 58.81 MiB |
 
-The counter covers the street allocator, reservations, textures and detail buffers. It excludes process memory and the experiment's separate patch meshes. These runs establish neither memory savings nor a reliable time penalty on a GPU. Load times include local initialization and shader compilation. A physical desktop and tablet were unavailable. The proposed [33.3 ms tablet p95](../../../scenes/locations/zborov/duklianska-26-30/2026/README.md) remains untested.
+The counter covers the street allocator, reservations, textures and detail buffers. It excludes process memory and the experiment's separate patch meshes. These runs establish neither memory savings nor a reliable time penalty on a GPU. Load times include local initialization and shader compilation. A physical desktop and tablet were unavailable. The proposed [33.3 ms tablet p95](../../../scenes/studies/duklianska-26-30/2026/README.md) remains untested.
 
 ## E06 · Cinematic stills
 

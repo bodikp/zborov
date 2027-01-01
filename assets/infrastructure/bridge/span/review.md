@@ -39,6 +39,6 @@ Check a lateral walk across the kerb and both banks from below against dated sec
 
 A working collision surface establishes passage. Rail detail and construction dates need site evidence.
 
-[Evidence and earlier work](../../../../evidence/maps/zborov-crossings/README.md)
+[Evidence and earlier work](../../../../places/sk/localities/zborov/evidence/maps/zborov-crossings/README.md)
 
 [Brief](brief.md) · [Evidence](evidence.json)

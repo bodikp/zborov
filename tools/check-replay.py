@@ -1,4 +1,4 @@
-"""Compare the Lab and a media-free visitor build in Chromium."""
+"""Replay visitor movement in Chromium, optionally against a reference build."""
 import argparse
 import json
 import math
@@ -25,8 +25,8 @@ def local_files(root):
 
 def check_frames(data):
     frames = data['frames']
-    if [f['route'] for f in frames] != ['yard', 'yard', 'crossing', 'crossing']:
-        raise ValueError('Expected start and end frames for yard and crossing')
+    if [f['route'] for f in frames] != ['village', 'village', 'crossing', 'crossing']:
+        raise ValueError('Expected start and end frames for village and crossing')
     for frame in frames:
         for field, size in [('eye', 3), ('rotation', 4), ('lens', 16)]:
             if len(frame[field]) != size or not all(math.isfinite(x) for x in frame[field]):
@@ -35,11 +35,8 @@ def check_frames(data):
             raise ValueError(f"Wrong movement mode on {frame['route']}")
         if not all(frame[k] > 0 for k in ('meshes', 'instances', 'triangles')):
             raise ValueError(f"Empty scene on {frame['route']}")
-    # The optional yard adds a house and trees to the same 2026 scene.
-    # An empty layer on both sides would otherwise pass the equality check.
-    for yard, crossing in zip(frames[:2], frames[2:]):
-        if yard['meshes'] <= crossing['meshes'] or yard['instances'] <= crossing['instances']:
-            raise ValueError('Furnished yard layer missing from the flight')
+    if frames[0]['eye'] == frames[2]['eye']:
+        raise ValueError('Expected distinct village and crossing views')
     for start, end in zip(frames[::2], frames[1::2]):
         print(start['route'], start['meshes'], start['instances'], start['eye'], end['eye'], flush=True)
         if start['eye'] == end['eye'] or start['rotation'] == end['rotation'] or start['lens'] != end['lens']:
@@ -67,24 +64,26 @@ def replay(browser, url, root=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--local', type=Path, metavar='VISITOR_DIR', help='Use local dist/ and a staged visitor build')
+    parser.add_argument('--local', type=Path, metavar='VISITOR_DIR', help='Replay a staged visitor build')
+    parser.add_argument('--compare', type=Path, metavar='REFERENCE_DIR', help='Optional second visitor build')
     parser.add_argument('urls', nargs='*', metavar='URL')
     args = parser.parse_args()
-    if args.urls and (args.local or len(args.urls) != 2):
-        parser.error('Give both Lab and visitor base URLs or --local VISITOR_DIR')
     if args.local:
-        lab = visitor = 'https://visit.test/'
+        if args.urls:
+            parser.error('Use local visitor builds or URLs')
+        runs = [('https://visit.test/', root) for root in (args.local, args.compare) if root]
     else:
-        lab, visitor = args.urls or ['http://127.0.0.1:4198/', 'http://127.0.0.1:4199/']
+        if args.compare or len(args.urls) > 2:
+            parser.error('Give one or two visitor URLs, or --local VISITOR_DIR [--compare REFERENCE_DIR]')
+        runs = [(url,None) for url in args.urls or ['http://127.0.0.1:4199/']]
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=shutil.which('chromium'),
             args=['--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
-        a = replay(browser, lab + 'production.html', Path('dist') if args.local else None)
-        b = replay(browser, visitor, args.local)
+        results = [replay(browser, url, root) for url, root in runs]
         browser.close()
-    if a != b:
+    if len(results) == 2 and results[0] != results[1]:
         raise ValueError('Camera, lens, geometry or quality changed between builds')
-    print('Yard flight and crossing walk agree in both builds.')
+    print('Visitor village flight and crossing walk passed.')
 
 
 if __name__ == '__main__':

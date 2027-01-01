@@ -39,6 +39,6 @@ Check a dated courtyard pair from both sides of the wagon bay and test the survi
 
 The settlement fit records placement counts separately from family evidence. An accepted fit cannot establish the appearance of an individual property.
 
-[Evidence and earlier work](../../../../../evidence/surveys/zborov/README.md)
+[Evidence and earlier work](../../../../../places/sk/localities/zborov/evidence/surveys/zborov/README.md)
 
 [Brief](brief.md) · [Evidence](evidence.json)

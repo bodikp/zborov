@@ -1,5 +1,5 @@
 // 2026 walking assembly. The earlier photo study keeps its own templates.
-import infill from '../../worlds/sk/presov/2026/placements.json' with {type:'json'};
+import infill from '../../places/sk/localities/presov/worlds/2026/placements.json' with {type:'json'};
 import {types} from '../architecture/townhouse.js';
 
 // Cornice, crest and inhabited levels. The rectory's raised screen is

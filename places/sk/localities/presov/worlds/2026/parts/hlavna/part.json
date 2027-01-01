@@ -1,0 +1,154 @@
+{
+  "id": "sk.presov.hlavna",
+  "place": "presov",
+  "version": "2026",
+  "frame": {
+    "origin": [
+      21.239916,
+      48.99802
+    ],
+    "datum": "WGS84 lon/lat, assumed street level = 0",
+    "axes": "east, up, south",
+    "units": "m"
+  },
+  "extent": {
+    "corners": [
+      [
+        -83.7,
+        -50.31
+      ],
+      [
+        25.93,
+        -99.11
+      ],
+      [
+        107.28,
+        83.59
+      ],
+      [
+        -2.35,
+        132.4
+      ]
+    ],
+    "width": 120,
+    "length": 200,
+    "bearing": 24
+  },
+  "entry": "assets/scenes/presov.js#compose",
+  "instances": [
+    {
+      "id": "po-mikulas",
+      "asset": "landmark.sk.presov.mikulas",
+      "transform": "Identity in the Hlavná frame"
+    },
+    {
+      "id": "po-palac",
+      "asset": "landmark.sk.presov.palac",
+      "transform": "Identity in the Hlavná frame"
+    },
+    {
+      "id": "po-trojica",
+      "asset": "landmark.sk.presov.trojica",
+      "transform": "Identity in the Hlavná frame"
+    }
+  ],
+  "environment": {
+    "ground": "Flat street datum. PO-OSM-HLAVNA for plan reference.",
+    "light": "Daylight. WebGL has an additional afternoon setting.",
+    "context": "30 mapped tree positions with deterministic planting variants. Approximate roofs, street and park."
+  },
+  "views": [
+    {
+      "id": "overview",
+      "definition": "assets/scenes/presov.js#shots.overview"
+    },
+    {
+      "id": "mikulas",
+      "definition": "assets/scenes/presov.js#shots.mikulas"
+    },
+    {
+      "id": "palac",
+      "definition": "assets/scenes/presov.js#shots.palac"
+    },
+    {
+      "id": "trojica",
+      "definition": "assets/scenes/presov.js#shots.trojica"
+    },
+    {
+      "id": "fountain",
+      "definition": "assets/scenes/presov.js#shots.fountain"
+    },
+    {
+      "id": "doorway",
+      "definition": "assets/scenes/presov.js#shots.doorway"
+    },
+    {
+      "id": "choir",
+      "definition": "assets/scenes/presov.js#shots.choir"
+    },
+    {
+      "id": "attic",
+      "definition": "assets/scenes/presov.js#shots.attic"
+    },
+    {
+      "id": "lantern",
+      "definition": "assets/scenes/presov.js#shots.lantern"
+    },
+    {
+      "id": "west",
+      "definition": "assets/scenes/presov.js#shots.west"
+    },
+    {
+      "id": "north",
+      "definition": "assets/scenes/presov.js#shots.north"
+    },
+    {
+      "id": "south",
+      "definition": "assets/scenes/presov.js#shots.south"
+    },
+    {
+      "id": "portal",
+      "definition": "assets/scenes/presov.js#shots.portal"
+    },
+    {
+      "id": "flank",
+      "definition": "assets/scenes/presov.js#shots.flank"
+    },
+    {
+      "id": "passage",
+      "definition": "assets/scenes/presov.js#shots.passage"
+    },
+    {
+      "id": "PO-S",
+      "definition": "places/sk/localities/presov/landmarks/mikulas/2026/cameras.json#PO-S"
+    },
+    {
+      "id": "PO-B",
+      "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-B"
+    },
+    {
+      "id": "PO-A",
+      "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-A"
+    },
+    {
+      "id": "PO-F",
+      "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-F"
+    },
+    {
+      "id": "PO-D",
+      "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-D"
+    },
+    {
+      "id": "PO-T",
+      "definition": "places/sk/localities/presov/landmarks/trojica/2026/cameras.json#PO-T"
+    },
+    {
+      "id": "PO-L",
+      "definition": "places/sk/localities/presov/landmarks/trojica/2026/cameras.json#PO-L"
+    },
+    {
+      "id": "PO-M",
+      "definition": "places/sk/localities/presov/landmarks/mikulas/2026/cameras.json#PO-M"
+    }
+  ]
+}

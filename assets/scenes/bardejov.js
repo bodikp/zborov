@@ -1,7 +1,7 @@
 import {propertyGenerator} from '../architecture/property-generator.js';
 import {completeYards} from './property-yards.js';
-import sitePlans from '../../worlds/sk/bardejov/2026/properties.json' with {type:'json'};
-import accessPlans from '../../worlds/sk/bardejov/2026/access.json' with {type:'json'};
+import sitePlans from '../../places/sk/localities/bardejov/worlds/2026/properties.json' with {type:'json'};
+import accessPlans from '../../places/sk/localities/bardejov/worlds/2026/access.json' with {type:'json'};
 import * as T from 'three';
 import {townAssembly,residentialFronts} from './town.js';
 import {seats,canopy} from '../architecture/cafe.js';

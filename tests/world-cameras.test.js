@@ -11,9 +11,9 @@ import {studies} from '../assets/scenes/heritage.js';
 import {at,angle,k} from '../packages/world/atlas.js';
 import {frames,landmarkIds} from '../packages/world/heritage.js';
 import {registerLandmarks} from '../tools/landmark-register.mjs';
-import photo from '../worlds/sk/dlha-luka/2026/cameras.json' with {type:'json'};
-import bardejov from '../worlds/sk/bardejov/2026/cameras.json' with {type:'json'};
-import road from '../worlds/sk/zborov/2026/cameras.json' with {type:'json'};
+import photo from '../places/sk/localities/dlha-luka/worlds/2026/cameras.json' with {type:'json'};
+import bardejov from '../places/sk/localities/bardejov/worlds/2026/cameras.json' with {type:'json'};
+import road from '../places/sk/localities/zborov/worlds/2026/cameras.json' with {type:'json'};
 
 test('a transferred lens preserves controlled and reserved pixels including shifts',()=>{
   const v={...photo['Kostolna-01'],shiftX:.025,scale:1.03};

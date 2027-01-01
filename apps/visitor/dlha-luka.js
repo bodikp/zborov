@@ -1,7 +1,7 @@
 import {drawMap} from './street-visit.js';
 import {compose} from '../../assets/scenes/dlha-luka.js';
 import {route,walker,grade} from '../../packages/world/dlha-luka.js';
-import {routes} from '../../worlds/sk/dlha-luka/2026/world.json';
+import {routes} from '../../places/sk/localities/dlha-luka/worlds/2026/world.json';
 
 let walkingHeight;
 export const visit={

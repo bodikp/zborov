@@ -45,7 +45,7 @@ The family views used Blender 4.3 Cycles, 840 × 630, nine samples, seed 128, de
 
 ## What transferred
 
-See the [machine-readable cases](../../../../../../evidence/collections/bardejov-district/transfer.json), [first photographs](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov&set=Reserved+villages+%C2%B7+first+test) and [follow-up](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov&set=Reserved+villages+%C2%B7+follow-up). Each row covers a visible observation. The builder exercised the default, both parameter changes and the four partial constructions. It did not generate speculative houses for Family or Unknown. A successful construction says nothing about the remaining fields.
+See the [machine-readable cases](../../../../../../places/sk/districts/bardejov/evidence/bardejov-district/transfer.json), [first photographs](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov&set=Reserved+villages+%C2%B7+first+test) and [follow-up](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov&set=Reserved+villages+%C2%B7+follow-up). Each row covers a visible observation. The builder exercised the default, both parameter changes and the four partial constructions. It did not generate speculative houses for Family or Unknown. A successful construction says nothing about the remaining fields.
 
 | Village and credit | ID | Outcome | What was tested |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ See the [machine-readable cases](../../../../../../evidence/collections/bardejov
 | Becherov · PavolG | BJ-FM-199715 | Family | A long hipped block with multiple dormers requires a different generator. Building use uncertain. |
 | Beloveža · M. F. | BJ-FM-743224 | Unknown | A vehicle opening dominates the small end. Exclude from dwelling inference. |
 
-**Transfer is Partial for visible components and Unverified for whole houses.** The first eight observations were withheld from design, with possible pilot thumbnail exposure. The last three followed the third build. The [screening notes](../../../../../../evidence/collections/bardejov-district/README.md) document sampling, shared authors and limits. All cases have now been seen. The display correction received a repeat check on these examples. There was no new blind final round.
+**Transfer is Partial for visible components and Unverified for whole houses.** The first eight observations were withheld from design, with possible pilot thumbnail exposure. The last three followed the third build. The [screening notes](../../../../../../places/sk/districts/bardejov/evidence/bardejov-district/README.md) document sampling, shared authors and limits. All cases have now been seen. The display correction received a repeat check on these examples. There was no new blind final round.
 
 ## Next tests before adoption
 

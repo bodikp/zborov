@@ -87,7 +87,7 @@ for(const {id,street,ring,num,tag,access,template} of review){
  const view=(earlier?frame(earlier,'Before'):'')+frame(stills,earlier?'After':'Street view')
  const h=heights.get(id)
  const note=h?.delta!=null?' · Survey '+h.observed.toFixed(2)+' m · Model '+h.height.toFixed(2)+' m':''
- html+=`<article><h2><a href="https://zborov-lab.bodikp.chatgpt.site/production.html?building=${id}#centre">${street} ${num||tag} ↗</a></h2>
+ html+=`<article><h2><a href="https://zborov-lab.bodikp.chatgpt.site/inspection.html?building=${id}#centre">${street} ${num||tag} ↗</a></h2>
  <p>${label} · ${id} · ${extent.toFixed(0)} m · ${tones[id]?.[0]??'no'} roof sample${note}</p>
  <section class="${earlier?selection?'detail':'pair':view?'triple':''}"><img loading="lazy" alt="2025 orthophoto" src="${photo}"><img loading="lazy" alt="Registered roof outline" src="${c.toDataURL('image/jpeg',.93)}">${view}</section></article>`
 }

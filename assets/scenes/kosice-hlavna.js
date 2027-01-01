@@ -19,7 +19,7 @@ import {shopWindows} from '../architecture/shop-display.js';
 import {weathered} from '../architecture/wall-weathering.js';
 import {urbanLayers} from './kosice.js';
 import * as T from 'three';
-import plan from '../../worlds/sk/kosice/2026/placements.json' with {type:'json'};
+import plan from '../../places/sk/localities/kosice/worlds/2026/placements.json' with {type:'json'};
 import {buildTheatre,theatreId} from '../architecture/ke-theatre.js';
 import {bed,frontageRow,plantTrees} from './urban.js';
 import {streetUrn} from '../architecture/street-urn.js';

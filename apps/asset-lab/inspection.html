@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Placement study · Zborov Lab</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./lab.css">
+<link rel="stylesheet" href="./review.css">
+</head>
+<body>
+<div id="app">
+<header class="labHeader">
+  <a class="brand" href="./"><img src="mark.svg" width="33" height="33" alt=""><strong>Zborov Lab</strong></a>
+  <nav aria-label="Workspace">
+    <a href="./" data-icon="cube">Assets</a>
+    <a href="./#scenes" data-icon="land" aria-current="page">Scenes</a>
+    <a href="./places.html" data-icon="list">Places</a>
+    <a href="./world/" data-icon="map">Map</a>
+    <a href="./photos.html" data-icon="photo">Photos</a>
+    <a href="./#benchmarks" data-icon="pulse">Benchmarks</a>
+  </nav>
+  <div class="actions"><a class="visitor">Open Zborov</a></div>
+</header>
+<script type="module" src="./study.js"></script>
+<main class="review">
+  <aside id="panel">
+    <div class="overline">Live 3D · Visitor engine</div>
+    <h1>Placement study</h1>
+    <select id="place" aria-label="Scene"></select>
+    <p id="context"></p>
+    <div class="chain"><a id="familyLink" class="labLink" hidden>House study</a><a id="geometry" class="labLink">Geometry</a><a id="comparisonLink" class="labLink" hidden>Cycles comparison</a></div>
+    <fieldset disabled id="controls">
+      <div id="plotControls" hidden>
+        <select id="plotCamera" aria-label="Property view"></select>
+        <p id="plotSize"></p>
+        <details><summary>Change materials and garden</summary>
+          <div id="plotParts"></div>
+          <button id="plotReset" type="button">Restore design</button>
+          <p>Changes stay in this view. Switch property to load its saved design.</p>
+        </details>
+      </div>
+      <div id="centreControls" hidden>
+        <select id="address" aria-label="Building"></select>
+        <div class="segments"><button id="priorLot">Previous</button><button id="nextLot">Next</button></div>
+        <div class="segments"><button id="eyeLevel">Eye level</button><button id="raised">Above</button></div>
+      </div>
+      <div id="streetControls" hidden>
+        <div class="segments"><button id="before">Original</button><button id="g13" title="Street surfaces and planting / Povrchy a zeleň">Street</button><button id="after" aria-pressed="true" title="Street with residential details / Ulica s detailmi domov">Houses</button></div>
+        <select id="scope" aria-label="Extent"><option value="pilot">Pilot · 26–30</option><option value="street">Whole street · 30 buildings</option></select>
+        <select id="streetView" aria-label="Camera"></select>
+        <div class="chain"><a class="labLink" id="panorama" target="_blank" rel="noopener">Source panorama ↗</a><a class="labLink" href="duklianska.html">Duklianska 26–30</a></div>
+        <div class="label">Sidewalk · <span id="metres"></span></div>
+        <input type="range" id="station" aria-label="Street station" step=".2" value="268" min="183" max="303">
+        <div class="segments"><button id="left" aria-pressed="true">Left</button><button id="right">Right</button></div>
+        <select id="drawing" aria-label="Geometry">
+          <option value="clusters">WebGL · Adaptive clusters</option>
+          <option value="full">WebGL · Full detail</option>
+          <option value="gpu">WebGPU · Standard</option>
+          <option value="meshlets">WebGPU · Native meshlets</option>
+        </select>
+        <div class="label">Error · <span id="pixels">1.0 px</span></div>
+        <input id="error" aria-label="Error in pixels" type="range" min=".25" max="5" value="1" step=".25">
+        <div id="channels">
+          <label><input type="checkbox" checked id="materials"> Finishes</label>
+          <label><input type="checkbox" checked id="planting"> Planting</label>
+          <label><input type="checkbox" checked id="lighting"> Close light</label>
+          <label><input type="checkbox" id="debug"> Detail colours</label>
+        </div>
+        <p id="gpuNote" hidden>Street · WebGPU · Simplified landscape and tree crowns. Meshlet counts include padding.</p>
+        <p id="streetStats" aria-live="polite"></p>
+        <div class="chain"><button id="compareWalk">Compare editions</button><button id="measure">Benchmark walk</button></div>
+        <p id="streetReport" role="status"></p>
+      </div>
+      <div id="movement">
+        <div class="segments"><button id="grab">Drag scene</button><button id="turn">Turn view</button></div>
+        <p>Drag to inspect this viewpoint. <a href="https://zborov.bodikp.chatgpt.site/">Walk through Zborov ↗</a></p>
+      </div>
+      <div class="label">Environment</div>
+      <select id="light" aria-label="Daylight"><option>Morning</option><option selected>Afternoon</option><option>Soft light</option></select>
+      <select id="quality" aria-label="Display quality"><option value="light">Light</option><option value="balanced">Balanced</option><option value="crisp">Crisp</option></select>
+      <div class="chain"><button id="reset">Reset</button><button id="save">Save view</button><button id="restore">Recall</button></div>
+      <details id="stats"><summary>Live stats &amp; benchmark</summary>
+        <p id="metricsText"></p>
+        <label id="daylightCheck" hidden>Village daylight
+          <select id="chartView">
+            <option value="1">Combined</option>
+            <option value="0">Live light only</option>
+            <option value="2">Show receivers in turquoise</option>
+          </select>
+        </label>
+        <p id="daylightStatus" hidden></p>
+        <button id="runTest">Run castle route · 60 s</button>
+        <p id="report" role="status"></p>
+      </details>
+    </fieldset>
+    <p>Public terrain and models. Archive photographs, scans and texture pack are excluded. <a href="world/sources.txt">Sources</a></p>
+  </aside>
+  <div id="viewport">
+    <span id="aimSpot" hidden></span>
+    <output id="notice">Preparing the study…</output>
+  </div>
+  <button id="togglePanel" aria-controls="panel" aria-expanded="false" data-icon="sliders">Settings</button>
+</main>
+</div>
+<script type="module" src="./ui.js"></script>
+<script defer src="./inspection.js"></script>
+</body>
+</html>

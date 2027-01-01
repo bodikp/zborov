@@ -1,6 +1,6 @@
 # Zborov 2026 · What to borrow for R3
 
-Research notes for [the six-view assessment](https://github.com/bodikp/zborov/blob/43e6c86e8dd7bba1525af6f807e9a49140b39786/worlds/sk/zborov/2026/review.md#six-views-at-the-r3-target). R3 is a judgment about the visitor experience at walking height. The aerial view is a diagnostic. This study reads the sources listed in [related.md](https://github.com/bodikp/zborov/blob/43e6c86e8dd7bba1525af6f807e9a49140b39786/related.md). It does not certify another project’s fidelity or performance. Links to GitHub code identify the revisions used for this study. Demo bundles can change.
+Research notes for [the six-view assessment](https://github.com/bodikp/zborov/blob/43e6c86e8dd7bba1525af6f807e9a49140b39786/places/sk/localities/zborov/worlds/2026/review.md#six-views-at-the-r3-target). R3 is a judgment about the visitor experience at walking height. The aerial view is a diagnostic. This study reads the sources listed in [related.md](https://github.com/bodikp/zborov/blob/43e6c86e8dd7bba1525af6f807e9a49140b39786/related.md). It does not certify another project’s fidelity or performance. Links to GitHub code identify the revisions used for this study. Demo bundles can change.
 
 ## Four comparisons that matter
 

@@ -53,6 +53,8 @@ export async function streetPage(out,row,version,controls){
   await mkdir(out,{recursive:true});
   const {metafile}=await build({metafile:true,stdin:{contents:`import {streetVisit} from './apps/visitor/street-visit.js';
     import {visit} from './${entry}'; streetVisit(visit);`,resolveDir:process.cwd()},bundle:true,minify:true,format:'iife',target:'es2020',outfile:join(out,file+'.js')});
+  for(const file of Object.keys(metafile.inputs))
+    if(/^(scenes|apps\/asset-lab|dist)\//.test(file))throw Error('Lab dependency in '+entry+': '+file);
   if(metafile.inputs['packages/renderer/tree-layer.js']){
     // A standalone visit needs the same complete set as the village.
     const {treeMaps}=await import('./tree-maps.mjs');
@@ -75,7 +77,7 @@ export async function streetPage(out,row,version,controls){
 }
 
 export async function buildVisits(out,rows){
-  rows??=JSON.parse(await read('worlds/visitor.json'));
+  rows??=JSON.parse(await read('apps/visitor/places.json'));
   const places=catalogue(rows);
   const home=places.find(p=>p.home);
   const {eras}=visitorPlan(home.place);

@@ -9,7 +9,7 @@ comparisons: []
 
 # St Michael’s Chapel · 2026
 
-[Brief](brief.md) · [Evidence](evidence.json) · [Survey](../../../cathedral-survey.md) · [Independent comparison in the square](../../ke-elisabeth/2026/reviews/further-rounds.md)
+[Brief](brief.md) · [Evidence](evidence.json) · [Survey](../../../research/cathedral-survey.md) · [Independent comparison in the square](../../ke-elisabeth/2026/reviews/further-rounds.md)
 
 The exterior reviewer found partial resemblance and failed photographic realism in round 15. In KE-WM-8540696 the west arch begins near 72% of the frame width at the aisle rail, against about 74% in the photograph. The three south bays, hip and transverse belfry ridge are identifiable. In KE-WM-192132 the west face lacks the open lancet, relief and breadth of glazing in KE-WM-198025179. Foliage hides much of the patterned roof. The whole chapel remains a study. We have seven support photographs, four map or survey records, no independent chapel station and no verified interior.
 
@@ -23,6 +23,6 @@ The [round 32 reviewer](../../ke-elisabeth/2026/reviews/checkpoint-32.md#indepen
 
 The [round 41 review](../../ke-elisabeth/2026/reviews/checkpoint-41.md#independent-decision) checks both buildings across the southern overlap. The transverse belfry, coarse tile pattern, empty niches and side volumes still need work. The unchanged 1 m roof check again gives 0.13 m median absolute error across 120 nave cells. The twenty belfry cells give 2.43 m. No separate chapel fit or interior review.
 
-The [round 57 review](../../ke-elisabeth/2026/reviews/checkpoint-57.md#exterior-review) confirms the overlap south of St Elisabeth. Check the lighter lattice, west threshold, northern annexes and missing planting against KE-WM-1005237, KE-WM-198025179, KE-DSA-23 and the [aerial outline](../../../cathedral-survey.md#roof-outline-after-the-skyline-work). No new fitted chapel views or interior inspection.
+The [round 57 review](../../ke-elisabeth/2026/reviews/checkpoint-57.md#exterior-review) confirms the overlap south of St Elisabeth. Check the lighter lattice, west threshold, northern annexes and missing planting against KE-WM-1005237, KE-WM-198025179, KE-DSA-23 and the [aerial outline](../../../research/cathedral-survey.md#roof-outline-after-the-skyline-work). No new fitted chapel views or interior inspection.
 
 The [round 70 decision](../../ke-elisabeth/2026/reviews/checkpoint-70.md#independent-decision) gives 2 / 1 / 2. The exterior reviewer gives coverage 1 because the north slope, smaller roofs and far end have limited direct evidence. The west portal, belfry and three south lights remain identifiable. The mapped stair and drop to the lower terrace need to be checked against the chapel entrance. The interior remains unrepresented.

@@ -6,7 +6,7 @@ I spent too long expecting finer geometry to make the cathedral look real. Revie
 
 I placed the cathedral and its neighbours on one plan, checked roof slopes against LiDAR-derived grids and built the vaults and fittings in code. Reusable arches, ribs and mouldings let me adjust whole bays. Stable part IDs preserved camera links when I rebuilt the west gallery.
 
-Opposing views of the [nave](nave-floor.md) gave median floor tile widths of 305 and 311 mm. I revised my estimate from 424 to 308 mm. The [south stair](../../../cathedral-survey.md#stair-edges-in-the-photographs) taught me to check several depths and heights. Two cameras passed both error limits, yet one placed the top step over 90 pixels too low. It had no ground-level controls.
+Opposing views of the [nave](nave-floor.md) gave median floor tile widths of 305 and 311 mm. I revised my estimate from 424 to 308 mm. The [south stair](../../../research/cathedral-survey.md#stair-edges-in-the-photographs) taught me to check several depths and heights. Two cameras passed both error limits, yet one placed the top step over 90 pixels too low. It had no ground-level controls.
 
 ## Where the time went
 

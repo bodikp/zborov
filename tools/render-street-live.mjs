@@ -50,7 +50,7 @@ for(const path of readdirSync('dist/street')){
   if(type)maps['street/'+path]='data:image/'+type+';base64,'+readFileSync('dist/street/'+path,'base64')
 }
 const atlas=atlasPath?'data:application/octet-stream;base64,'+readFileSync(atlasPath,'base64'):null
-const data=readFileSync('dist/production.js','utf8').split('\n',1)[0]
+const data=readFileSync('dist/inspection.js','utf8').split('\n',1)[0]
 assert(data.startsWith('const assets='))
 // Lab-only builds carry null texture slots. For an offline visitor review
 // require the corresponding media, without executing any archived scripts.

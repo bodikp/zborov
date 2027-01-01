@@ -35,7 +35,7 @@ The missing Bardejov west wing at 118630900, Dlhá Lúka rear extension at 70825
 
 **Can someone reach the house, and does the street have a credible mix of entrances, gardens, paving and side access?** Retain every known building. Treat a visible contradiction as a reason to reconsider the proposal. Where the evidence is inconclusive, judge use of space and street character. This experiment does not score photorealism.
 
-A profile in `worlds/sk/<place>/2026/frontage.json` gives the shared solver local preferences. These are estimates based on [MP-167](../../../research/maps/README.md), the 2025 aerial orthophotography © GKÚ Bratislava, NLC, CC BY 4.0. A small visual sample cannot establish population frequencies. The numbers are conditional preferences, never quotas. The generator has no image input.
+A profile in `places/sk/localities/<place>/worlds/2026/frontage.json` gives the shared solver local preferences. These are estimates based on [MP-167](../../../research/maps/README.md), the 2025 aerial orthophotography © GKÚ Bratislava, NLC, CC BY 4.0. A small visual sample cannot establish population frequencies. The numbers are conditional preferences, never quotas. The generator has no image input.
 
 - `residentialWalks` and optional `walksByWay` constrain additional inferred sidewalks. For one side, prefer more frontages. Retain mapped footways. An observation along a long way may be too broad for its entire length.
 - `trackShare` limits the use of wheel tracks on rough strips. `courtShare` allows a wider opening where a vehicle fits. Quieter roads have lower odds and narrower limits. The layout can continue toward a nearby mapped outbuilding. Compact closed road loops do not receive speculative parking.

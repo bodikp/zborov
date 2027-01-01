@@ -570,7 +570,7 @@ if(Object.hasOwn(subjects,subject)) {
     const label={assets:'Assets',scenes:'Scenes',map:'Map',production:'Production'}[from];
     back.textContent='← Back to '+label;
     back.hidden=false;
-    back.href=from==='production'?'./production.html#'+subject:from==='assets'?'./#landmarks/'+subject+'/orbit':'./world/?'+(from==='scenes'?'scene':'plan')+'#'+subject;
+    back.href=from==='production'?'./inspection.html#'+subject:from==='assets'?'./#landmarks/'+subject+'/orbit':'./world/?'+(from==='scenes'?'scene':'plan')+'#'+subject;
     if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1)
       back.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();history.back()}};
   }

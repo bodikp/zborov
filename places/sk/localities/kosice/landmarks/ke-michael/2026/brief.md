@@ -25,4 +25,4 @@ Judge the chapel in its setting, including its overlap with St Elisabeth. Check 
 
 ## Review
 
-[Chapel assessment](review.md) · [Survey and limitations](../../../cathedral-survey.md)
+[Chapel assessment](review.md) · [Survey and limitations](../../../research/cathedral-survey.md)

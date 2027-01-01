@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "id": "ZB-STREET-SURVEY",
+      "type": "survey",
+      "source": "Zborov street survey, places/sk/localities/zborov/evidence/surveys/zborov/README.md",
+      "places": [
+        "sk.zborov"
+      ],
+      "subjects": [
+        "regional building types",
+        "frontages",
+        "roadside planting"
+      ],
+      "date": null,
+      "locator": "screening.json, local.json, road.json keyed by inventory ID",
+      "credit": "Zborov project. See each source photograph for its credit.",
+      "license": "Underlying image rights vary. See the source records.",
+      "notes": "Derived classifications. The date of each observation follows the source, not the model era."
+    }
+  ]
+}

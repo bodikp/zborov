@@ -46,14 +46,14 @@ export function placeCamera(v,{x=0,z=0,base=0,yaw=0,scale=1}={}){
     points:v.points.map(point),checks:v.checks?.map(point)};
 }
 
-function placement(world,scene,i,v){
-  if(world.place==='sk.kosice'&&scene.transform==='identity'&&i.transform==='identity'){
+function placement(world,part,i,v){
+  if(world.place==='sk.kosice'&&part.transform==='identity'&&i.transform==='identity'){
     if(v.interior)return {reason:'interior'};
     return {};
   }
   if(world.place==='sk.presov'&&i.transform==='Identity in the Hlavná frame')
     return {base:landmarkDatum(i.asset),grade:true};
-  if(world.place==='sk.zborov'&&scene.transform==='village frame'){
+  if(world.place==='sk.zborov'&&part.transform==='village frame'){
     const index=landmarkIds.indexOf(i.id);
     if(index>=0&&v.site===i.id){
       const [u,w,base,a]=frames[index], [x,z]=at(u,w);
@@ -107,7 +107,7 @@ export function worldCameras({assetRows=()=>[],worlds=records('world'),assets=re
   return withTerrain(()=>Array.from(worlds,([key,{folder}])=>{
     const world=resolveWorld(key);
     const rows=directViews(key,folder,sources),excluded=[];
-    for(const scene of world.scenes)for(const i of scene.instances){
+    for(const part of world.parts)for(const i of part.instances){
       if(i.model.kind!=='landmark')continue;
       const dir=assets.get(i.asset).folder;
       const register=json(dir,'cameras.json',null);
@@ -116,9 +116,9 @@ export function worldCameras({assetRows=()=>[],worlds=records('world'),assets=re
       for(const {use,camera,id} of read(join(dir,'evidence.json')).sources){
         if(use!=='compare'||!camera)continue;
         const v=cameraView(dir,register,camera);
-        const frame=placement(world,scene,i,v);
-        const identity={asset:i.asset,scene:scene.id,placement:i.id,camera,id,
-          key:[scene.id,i.id,camera].join('/')};
+        const frame=placement(world,part,i,v);
+        const identity={asset:i.asset,part:part.id,placement:i.id,camera,id,
+          key:[part.id,i.id,camera].join('/')};
         if(frame.reason){
           excluded.push({...identity,reason:frame.reason});
           continue;
@@ -155,7 +155,7 @@ export async function publishWorldCameras(out='dist'){
     if(!data.has(asset))data.set(asset,read(file(asset)));
     return data.get(asset);
   }});
-  const places=read('worlds/visitor.json');
+  const places=read('apps/visitor/places.json');
   for(const w of inventory){
     const place=places.find(p=>p.place===w.place);
     w.name=place?.name??w.place;

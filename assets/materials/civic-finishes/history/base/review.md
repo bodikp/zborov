@@ -43,6 +43,6 @@ Resolve the spire with a close oblique and compare the same pavement patch at ma
 
 The square exercises the finishes together. Material colour varies with daylight. No calibrated reference swatches are available.
 
-[Košice placement and checks](../../../../../scenes/locations/kosice/cathedral-square/2026/README.md)
+[Košice placement and checks](../../../../../places/sk/localities/kosice/worlds/2026/parts/cathedral-square/README.md)
 
 [Brief](brief.md) · [Evidence](evidence.json)

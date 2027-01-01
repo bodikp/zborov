@@ -188,7 +188,7 @@ function showStudy(id,photo){
         <div class="sourceLink">${link('Open original photo',item.url)}
           <a href="photos.html#${item.photo}">${item.photo} · photo record</a></div>`:
         `<p class="smallNote">${esc(item.inputs)}</p>
-        ${property?`<div class="sourceLink"><a href="production.html?view=${key}#property">Adjust in village renderer</a>
+        ${property?`<div class="sourceLink"><a href="inspection.html?view=${key}#property">Adjust in village renderer</a>
           <a href="https://github.com/bodikp/zborov/blob/main/assets/buildings/residential-plot/history/2026/reviews/history.md">Review</a></div>`:''}
         ${item.kind==='House'?`<a class="action" href="houses.html#frontage-${district?'end':key}">Adjust this template →</a>`:''}
         ${district?`<div class="sourceLink"><a href="photos.html?town=bardejov&amp;set=Street+gable+%C2%B7+2026">Ten district references</a>

@@ -1,12 +1,12 @@
 # St Elisabeth · skyline, south porch and street · rounds 42–56
 
-[Brief](../brief.md) · [Construction](../skyline-and-porch.md) · [Survey](../../../../cathedral-survey.md) · [Camera trials](../registration.md) · [Previous checkpoint](checkpoint-41.md) · [Round 57](checkpoint-57.md)
+[Brief](../brief.md) · [Construction](../skyline-and-porch.md) · [Survey](../../../../research/cathedral-survey.md) · [Camera trials](../registration.md) · [Previous checkpoint](checkpoint-41.md) · [Round 57](checkpoint-57.md)
 
 One independent reviewer applied [Landmark Judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md) to the current, unmarked frames before examining the reference photographs and earlier versions. Prior exposure is recorded below. The fifteen focused inspections cover 238 outputs, with one WebGL and one Cycles frame for each view in a round. Each verdict on realism precedes the resemblance verdict. Numeric ratings are limited to fitted comparisons. The 20 reserved photographs remained separate.
 
 ## Repeating the unscored checks
 
-Use the named commit and the [capture procedure](extended-rounds.md#reproducing-a-comparison). Reproduce the high and eye-level trials of KE-WM-11118786 with [these poses](porch-trials.json) and KE-DSA-21 with [the visible solution](visibility-trials.json). The street inspections below have no fitted source. Use their exact camera orientation for comparing revisions. Preserve full aspect ratio and zero roll and shift. The reverse view from Bočná has no matched photograph. [Ten address records](../../../../alzbetina.md) constrain the visible portions of the street.
+Use the named commit and the [capture procedure](extended-rounds.md#reproducing-a-comparison). Reproduce the high and eye-level trials of KE-WM-11118786 with [these poses](porch-trials.json) and KE-DSA-21 with [the visible solution](visibility-trials.json). The street inspections below have no fitted source. Use their exact camera orientation for comparing revisions. Preserve full aspect ratio and zero roll and shift. The reverse view from Bočná has no matched photograph. [Ten address records](../../../../research/alzbetina.md) constrain the visible portions of the street.
 
 | Inspection | East, height, south in metres | Bearing, pitch, vertical field in degrees | Aspect |
 | --- | --- | --- | --- |

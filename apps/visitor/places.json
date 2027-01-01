@@ -1,0 +1,7 @@
+[
+  {"place":"sk.zborov","name":"Zborov","eras":[1680,1955,2026],"home":true},
+  {"place":"sk.kosice","name":"Košice","eras":[2026],"route":"Hlavná","source":"kosice/research/hlavna.md","credit":"ÚGKK SR · GKÚ, NLC"},
+  {"place":"sk.presov","name":"Prešov","eras":[2026],"route":"Hlavná","source":"presov/survey.md","credit":"ÚGKK SR · GKÚ, NLC"},
+  {"place":"sk.dlha-luka","name":"Dlhá Lúka","eras":[2026],"route":"Kostolná","overview":true,"source":"dlha-luka/README.md","credit":"GKÚ, NLC · Copernicus"},
+  {"place":"sk.bardejov","name":"Bardejov","eras":[2026],"route":"Radničné námestie","overview":true,"source":"bardejov/README.md","credit":"ÚGKK SR · GKÚ, NLC"}
+]

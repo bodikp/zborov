@@ -22,7 +22,7 @@
         <h1>Hlavná</h1>
       </div>
       <div class="actions">
-        <a href="presov-visit.html#neptune">Walk freely</a>
+        <a href="https://zborov.bodikp.chatgpt.site/presov-visit.html#neptune">Visit Prešov ↗</a>
         <a href="photos.html?town=presov">Photo inventory</a>
         <a href="https://www.openstreetmap.org/#map=19/48.9979/21.2401">OpenStreetMap</a>
       </div>
@@ -38,7 +38,6 @@
             <div class="switch">
               <button type="button" id="render" aria-pressed="true">Render</button>
               <button type="button" id="explore" aria-pressed="false">Explore 3D</button>
-              <button type="button" id="walk" aria-pressed="false">Walk Hlavná</button>
             </div>
           </div>
           <div id="photoTools" hidden>
@@ -48,19 +47,6 @@
               <a id="credit"></a>
             </div>
             <div id="photoState" role="status"></div>
-          </div>
-          <div id="journey" hidden>
-            <div class="walkRow">
-              <button id="play" type="button">Play</button>
-              <select id="station" aria-label="Jump to a stop"></select>
-              <select id="pace" aria-label="Walking speed">
-                <option value="1.45">1×</option><option value="2.9">2×</option><option value="5.8">4×</option>
-              </select>
-            </div>
-            <div class="walkRow">
-              <input type="range" id="metres" min="0" step="0.1" value="0" aria-label="Distance along Hlavná">
-              <output id="readout" for="metres"></output>
-            </div>
           </div>
           <div id="liveTools" hidden>
             <div class="actions">
@@ -85,9 +71,8 @@
           <div>
             <div class="eyebrow">Street plan · 2.4 ha</div>
             <h2>Along Hlavná</h2>
-            <p>Walk from Južný park to the churches, then cross to the palace. The orange marker follows your view.</p>
+            <p>Choose a façade or landmark. The orange marker shows the camera position.</p>
             <nav aria-label="Landmarks">
-              <a href="#walk">Walk Hlavná</a>
               <a href="#mikulas">A · Sv. Mikuláš</a>
               <a href="#palac">B · Rákociho palác</a>
               <a href="#trojica">C · Svätá Trojica</a>

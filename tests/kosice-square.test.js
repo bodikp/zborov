@@ -98,7 +98,7 @@ test('arched shop bays stay within the named parcel and cannot overlap',()=>{
 test('the composed square resolves public keys, canonical IDs and previous exports',()=>{
   const cathedral=JSON.parse(readFileSync('places/sk/localities/kosice/landmarks/ke-elisabeth/2026/asset.json'));
   const registry=createRegistry([cathedral,...civicModels]);
-  const scene=JSON.parse(readFileSync('scenes/locations/kosice/cathedral-square/2026/scene.json'));
+  const scene=JSON.parse(readFileSync('places/sk/localities/kosice/worlds/2026/parts/cathedral-square/part.json'));
   assert.equal(registry.get('ke-elisabeth').id,elisabeth.assetId);
   assert.equal(registry.get('sk.kosice.ke-elisabeth@2026').id,elisabeth.assetId);
   assert.equal(registry.get('sk.kosice.ke-elisabeth').id,elisabeth.assetId);

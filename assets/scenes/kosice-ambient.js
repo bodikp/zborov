@@ -5,7 +5,7 @@ import {terraces} from '../../places/sk/localities/kosice/hlavna-fronts.js';
 import {wall} from '../architecture/stonework.js';
 import {houses} from '../../places/sk/localities/kosice/fronts.js';
 import {lawns,alzbetina,portalLamps,choirLamps,tramLamps} from '../../places/sk/localities/kosice/plan.js';
-import plan from '../../worlds/sk/kosice/2026/placements.json' with {type:'json'};
+import plan from '../../places/sk/localities/kosice/worlds/2026/placements.json' with {type:'json'};
 
 const grid={width:1408,height:4096,x0:-105,z0:-870,scaleX:4,scaleZ:3,slope:.35};
 

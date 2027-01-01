@@ -17,7 +17,7 @@ test('the gate example resolves one asset and two local placements',()=>{
   const items=scene.instances.map(i=>registry.resolve(i));
   assert.deepEqual(items.map(i=>i.parameters.hinge),['left','right']);
   assert(items.every(i=>i.asset===gate.id));
-  assert.equal(world.scenes[0].id,scene.id);
+  assert.equal(world.parts[0].id,scene.id);
 });
 
 test('reverse lookup separates eligible finishes from selected ones and preserves place and date',()=>{
@@ -25,7 +25,7 @@ test('reverse lookup separates eligible finishes from selected ones and preserve
   const scene='scene:sk.sample.street@base',world='world:sk.sample@1955';
   const models=[{id:roof,parameters:{}},{id:other,parameters:{}},
     {id:house,parameters:{roof:{type:'asset',choices:[roof,other],default:roof}}}];
-  const contexts=[{id:scene,worlds:[world]},{id:world}];
+  const contexts=[{id:scene},{id:world}];
   const api=catalogue({models,contexts,uses:[{parent:scene,asset:house,role:'scene',id:'first'}]},
     {place:'sk.sample',placements:{1955:[{id:'14',asset:house,parameters:{roof}}]}});
   assert.deepEqual(api.usedBy(other),[]);

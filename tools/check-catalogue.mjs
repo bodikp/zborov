@@ -39,7 +39,7 @@ for(const [year,{total,assigned,selected}] of Object.entries(regional.coverage))
     assert.equal(actual.filter(r=>api.get(r.asset).entry.key===key).length,count);
 }
 const byRole=role=>data.uses.filter(u=>u.role===role);
-const named=byRole('scene').filter(r=>r.line);
+const named=byRole('placement').filter(r=>r.line);
 assert.deepEqual(data.index,read('reviews'));
 for(const h of [...houses,...visitFronts(presovFronts)]){
   const r=named.find(r=>r.id===h.id);
@@ -51,10 +51,10 @@ assert.equal(new Set(named.map(r=>r.parent+'/'+r.id)).size,named.length);
 // Use the visitor's fitted roof, including replacements on a study front.
 for(const h of visitFronts(presovFronts).filter(h=>h.sheet))
   assert.equal(named.find(r=>r.id===h.id).roof,'material.roof.metal.standing-seam',h.id);
-for(const [place,street] of [['dlha-luka','kostolna'],['bardejov','radnicne']]){
-  const parent='scene:sk.'+place+'.'+street+'@2026',rows=api.occurrences(parent);
+for(const place of ['dlha-luka','bardejov']){
+  const parent='world:sk.'+place+'@2026',rows=api.occurrences(parent);
   const roofs=new Map(rows.filter(r=>r.role==='roof').map(r=>[r.id,r]));
-  const homes=rows.filter(r=>r.role==='scene'&&r.transform&&r.roof);
+  const homes=rows.filter(r=>r.role==='placement'&&r.transform&&r.roof);
   assert(homes.length&&rows.some(r=>r.asset==='infrastructure.gate.driveway'),parent);
   for(const {id,asset,roof} of homes){
     assert.equal(roofs.get(id)?.asset,roof,id);

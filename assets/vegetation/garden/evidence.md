@@ -1,6 +1,6 @@
 # Garden planting · 2026
 
-[Garden forms](../garden.js) · [Property layout](../../scenes/property.js) · [District photographs](../../../evidence/collections/bardejov-district/README.md) · [Review procedure](../../../.agents/skills/world-building/assets.md#building-templates-and-plots)
+[Garden forms](../garden.js) · [Property layout](../../scenes/property.js) · [District photographs](../../../places/sk/districts/bardejov/evidence/bardejov-district/README.md) · [Review procedure](../../../.agents/skills/world-building/assets.md#building-templates-and-plots)
 
 Use the six forms for garden studies. In a street view, judge the shape, the continuity of a planted run, the height relative to the fence, and the opening beside a path. At the gate, inspect the woody base, the clumps at the edge of the crown and the clearance for a person. Check the opposite angle and the view from above. The intended physical state is a modern garden in leaf. Species, season, trimming date, planting age and placement at an individual address remain unknown.
 

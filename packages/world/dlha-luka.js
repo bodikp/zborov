@@ -1,5 +1,5 @@
 import survey from '../../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
-import scene from '../../scenes/locations/dlha-luka/kostolna/2026/scene.json' with {type:'json'};
+import scene from '../../places/sk/localities/dlha-luka/worlds/2026/parts/kostolna/part.json' with {type:'json'};
 
 export const route=scene.views[0].path;
 export const bridge=survey.ways.find(w=>w.id==='1447721673').points;

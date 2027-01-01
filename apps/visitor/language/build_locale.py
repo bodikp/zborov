@@ -9,8 +9,7 @@ def localized(page,model=False):
     if model:
         places='''<button id="district" data-icon="map">Village</button>
         <button id="menuMap" data-icon="home">Map and viewpoints</button>
-        <button id="menuAtlas" data-icon="map">Village atlas</button>
-        <a href="?example=yard#2026/lab-yard">Lab yard · fictional / modelový dvor</a>'''
+        <button id="menuAtlas" data-icon="map">Village atlas</button>'''
         tools='''<button id="menuGallery" data-icon="split">Photo comparisons</button>
         <button id="layers" data-icon="tune">Layers and lighting</button>
         <button id="info" data-icon="info">About this model</button>'''

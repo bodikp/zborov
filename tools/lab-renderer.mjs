@@ -10,7 +10,7 @@ for(const file of ['landscape','presov-view','kosice-view','cathedral-daylight']
   const src=await readFile('packages/world/'+file+'.js','utf8');
   await writeFile('dist/packages/world/'+file+'.js',src.replaceAll('../renderer/', '../../renderer/'));
 }
-for(const file of ['rendering','urban-view','urban-sky','entrance-shadows','kosice-walk','square-live','presov','cathedral-daylight','polished-floor']){
+for(const file of ['rendering','urban-view','urban-sky','entrance-shadows','square-live','presov','cathedral-daylight','polished-floor']){
   const src=await readFile('apps/asset-lab/'+file+'.js','utf8');
   await writeFile('dist/'+file+'.js',src.replaceAll('../../packages/renderer/', './renderer/').replaceAll('../../packages/world/', './packages/world/'));
 }

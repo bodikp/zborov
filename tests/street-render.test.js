@@ -166,7 +166,7 @@ test('paving coordinates agree on both sides of a cut and upright fence grain fo
  assert(s>u)
 })
 
-import frames from '../evidence/collections/zborov/images/panoramax.json' with {type:'json'}
+import frames from '../places/sk/localities/zborov/evidence/zborov/images/panoramax.json' with {type:'json'}
 import {properties,lotPoint,apron,construct} from '../packages/world/duklianska2026.js'
 import source from '../places/sk/localities/zborov/geo/source.json' with {type:'json'}
 import {grid} from '../packages/world/atlas.js'

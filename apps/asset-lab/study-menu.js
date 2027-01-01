@@ -41,10 +41,10 @@ export function sections(c,data){
   const back=locked?new URLSearchParams(location.search).get('resume'):null;
   const transfer=()=>locked?readCamera(location.search,id):c.pose?.();
   const geometry=()=>cameraLink(studyURL('world/?scene#'+id),id,transfer());
-  const visitor=()=>cameraLink(studyURL('production.html#'+id),id,transfer());
+  const inspection=()=>cameraLink(studyURL('inspection.html#'+id),id,transfer());
   const review=compare&&('validation.html'+(production?'?production&resume=production':world?'?resume=world':'')+'#'+compare);
   if(back&&transfer()&&['world','production'].includes(back)){
-    model('Resume '+(back==='world'?'Geometry':'Production'),'Return to the free camera',back==='world'?geometry():visitor());
+    model('Resume '+(back==='world'?'Geometry':'Inspection'),'Return to the saved camera',back==='world'?geometry():inspection());
   }
   if(local){
     if(category==='people'||category==='animals'){
@@ -101,10 +101,12 @@ export function sections(c,data){
     if(site&&category!=='landmarks')model('Isolated asset',site.name,'#landmarks/'+id+'/orbit');
     if(castle&&!c.isolated)model('Isolated castle','Makovica · '+c.year,'world/?asset#'+id);
     if(world&&!c.failed)model('Orbit','Survey geometry',c.mode==='3d'?null:click('switch'),c.mode==='3d');
-    if(production&&!$('controls').disabled){
-      model('Fly','Free camera',click('fly'),$('fly').getAttribute('aria-pressed')==='true');
-      model('Walk','Start near the ground',click('walk'),$('walk').getAttribute('aria-pressed')==='true');
-    }else if(id&&!production)model('Walk & fly','Production · Village context',visitor());
+    if(id&&id!=='homestead'){
+      const year=c.year??(id==='castle-1680'?1680:id==='village-1955'?1955:2026);
+      const stop={manor:0,sophia:1,footbridge:2,bridge:4,margaret:5,chapel:6,valley:7}[id]??3;
+      const destination=castle?'0':id==='duklianska'?'duklianska':'village-'+stop;
+      model('Visit Zborov ↗','Walk or fly · '+year,'https://zborov.bodikp.chatgpt.site/#'+year+'/'+destination);
+    }
     if(id&&(!world||c.isolated))model('View in context','Geometry · Village scene',geometry());
     if(site||world&&(!id||c.year===2026&&!castle&&id!=='homestead')){
       model('Map','2026 survey',world?click('flat'):'world/?plan#'+id,world&&c.mode==='plan');
@@ -124,7 +126,7 @@ export function sections(c,data){
       evidence('Landmark materials and lighting','Comparison guide and assumptions',repo+'.agents/skills/world-building/assets.md#render-matched-views');
     }
     if(!world||!c.failed)render('Geometry','Live 3D · Survey lighting',world?(c.mode==='3d'?null:click('switch')):geometry(),world&&c.mode==='3d');
-    if(id&&(!production||!$('controls').disabled))render('Production','Live 3D · Visitor lighting & movement',production?c.settings:visitor(),production);
+    if(id&&(!production||!$('controls').disabled))render('Inspection','Live 3D · Visitor lighting',production?c.settings:inspection(),production);
     if(world&&c.note)evidence(c.title,c.note);
     if(site)evidence('Building '+site.building,site.name+' · 2026 survey','world/#review/'+id);
     if(records.length){
@@ -138,7 +140,7 @@ export function sections(c,data){
         c.choose?()=>c.choose(r.id):photoLink(id,c.from||'assets',r.id),r.id===c.station,r.fit);
     }
     evidence('Survey sources','Terrain, buildings, streets and attribution','world/sources.txt');
-    if(castle)test('Castle route · 1680','Open Live stats to run the 60-second route','production.html?test=1#castle-1680');
+    if(castle)test('Castle route · 1680','Open Live stats to run the 60-second route','inspection.html?test=1#castle-1680');
     if(id==='homestead')model('Frička house','Furnished study · Fictional placement','#houses/H1/exterior');
   }
 
@@ -184,8 +186,8 @@ export function sections(c,data){
   if(houseNumber)for(const v of streetViews.filter(v=>String(v.house)===houseNumber))
     photo(station(v),'Duklianska '+v.house+' · Estimated street camera',streetLink(v.id));
   if(id==='duklianska'){
-    if(!production)model(t('Duklianska · Whole street','Duklianska · Celá ulica'),'Village · 30 buildings','production.html?sv='+(c.station||27)+'#duklianska');
-    test(t('Compare street editions','Porovnať verzie ulice'),'Whole street · Walk both sides','production.html?test=1#duklianska');
+    if(!production)model(t('Duklianska · Whole street','Duklianska · Celá ulica'),'Village · 30 buildings','inspection.html?sv='+(c.station||27)+'#duklianska');
+    test(t('Compare street editions','Porovnať verzie ulice'),'Whole street · Walk both sides','inspection.html?test=1#duklianska');
     if(page!=='g8')model('Duklianska 26–30','Street cameras · Full detail & clusters',streetLink(28,'full'));
     if(!local)model(t('Sidewalk study','Štúdia chodníka'),t('Local model · Unregistered','Miestny model · Bez registrácie'),'#scenes/duklianska/orbit');
     for(const v of streetViews)photo(station(v)+' · Duklianska '+v.house,t('Estimated camera · Street View','Odhad polohy · Street View'),
@@ -227,7 +229,7 @@ export function sections(c,data){
       model('Duklianska 26–30',t('Street cameras','Uličné zábery'),'duklianska.html');
       render(entry.fit?t('Façade study','Štúdia fasády'):t('Survey','Základ'),'Live 3D',go('model'),c.mode==='model');
       if(c.url)photo(name,entry.reference?'Address identified · Approximate':'Regional analogy · Unregistered',c.url);
-      evidence(name,c.note,repo+'scenes/locations/zborov/street-atlas/2026/sources.md');
+      evidence(name,c.note,repo+'scenes/studies/street-atlas/2026/sources.md');
       evidence('Map · '+entry.id,'Survey · 2026','world/#plan/building-'+entry.id);
     }
     if(data?.atlas.plates.some(p=>p.id===entry.id)){

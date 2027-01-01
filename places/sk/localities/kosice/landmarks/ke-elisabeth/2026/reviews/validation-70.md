@@ -1,6 +1,6 @@
 # St Elisabeth · withheld photographs · 28a3740
 
-[Decision](../review.md) · [Round 70](checkpoint-70.md) · [First ten](validation.md) · [Selection of the additional ten](../../../../../../../../evidence/collections/kosice/cathedral-validation.tsv) · [Previous review](validation-57.md)
+[Decision](../review.md) · [Round 70](checkpoint-70.md) · [First ten](validation.md) · [Selection of the additional ten](../../../../evidence/kosice/cathedral-validation.tsv) · [Previous review](validation-57.md)
 
 Landmark Judge v1. The target is close photographic parity for the cathedral and setting, including interior, crypt, belfry, access, fittings, people and temporary work. The subject in each row is the portion visible from comparable render angles. Lighting in each renderer counts. Camera effects in the source do not. Occupancy, door state, exchangeable fittings, planting, works and older finishes need separate date evidence.
 

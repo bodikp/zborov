@@ -2,7 +2,7 @@
 
 Judge v1, fixed revision 556abd8, round 10. The 2026 brief covers the cathedral inside and out, the surrounding streets, people, temporary work and movable furnishings. The crypt and upper rooms remain in scope. The ten extra photographs test particular parts of that brief. They cannot settle positions, dimensions, current opening times or circulation. No change to any pose, model or brief was made.
 
-[Decision](../review.md) · [Round ten](extended-rounds.md) · [Source audit](../../../../../../../../evidence/collections/kosice/cathedral-audit.md)
+[Decision](../review.md) · [Round ten](extended-rounds.md) · [Source audit](../../../../evidence/kosice/cathedral-audit.md)
 
 ## Evidence and exposure
 

@@ -1,6 +1,6 @@
 // Offline rendering smoke tests. Do not use software frame intervals as device results.
 import assert from 'node:assert/strict';
-import visits from '../worlds/visitor.json' with {type:'json'};
+import visits from '../apps/visitor/places.json' with {type:'json'};
 import {catalogue} from './build-visits.mjs';
 import {createRequire} from 'node:module';
 import {resolve,sep} from 'node:path';
@@ -14,7 +14,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/
 const errors=[];
 const walks=visitor?catalogue(visits).filter(p=>!p.home).flatMap(p=>
   p.versions.map(v=>({path:v.href,place:p.href,era:v.year}))):
-  [{path:'presov-visit.html'},{path:'dlha-luka.html'}];
+  [];
 async function check(path,canvas,test){
   if(visitor&&!walks.some(v=>v.path===path.split('?')[0]))return;
   if(filter&&!path.includes(filter))return;
@@ -159,16 +159,16 @@ try{
       }
     });
   }
-  await check('presov.html#walk','#model');
-  await check('square.html?walk=hlavna','#model',async page=>{
-    await page.waitForFunction(()=>document.getElementById('model').presented);
-    await page.locator('#freeWalk').click();
-    assert.equal(await page.locator('#freeWalk').getAttribute('aria-pressed'),'true');
-    await page.keyboard.press('ArrowUp');
-    await page.locator('#freeWalk').click();
-    assert.equal(await page.locator('#freeWalk').getAttribute('aria-pressed'),'false');
+  await check('presov.html#front-80','#model',async page=>{
+    assert.equal(await page.locator('#walk').count(),0);
+    assert.equal(await page.locator('a[href*="presov-visit.html"]').count(),1);
   });
-  await check('production.html?test=1&profile=crisp#duklianska','#viewport canvas',async page=>{
+  await check('square.html#square','#model',async page=>{
+    if(await page.locator('#model').isHidden())await page.locator('#explore').click();
+    assert.equal(await page.locator('#walk').count(),0);
+    assert.match(await page.locator('#hlavna').getAttribute('href'),/kosice-visit\.html/);
+  });
+  await check('inspection.html?test=1&profile=crisp#duklianska','#viewport canvas',async page=>{
     await page.waitForFunction(()=>!document.getElementById('controls').disabled);
     assert.equal(await page.locator('#quality').inputValue(),'crisp');
     await page.waitForFunction(()=>/surfaces in |Live light/.test(document.getElementById('daylightStatus').textContent));

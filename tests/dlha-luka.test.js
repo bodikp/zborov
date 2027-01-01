@@ -14,7 +14,7 @@ const world=resolveWorld('sk.dlha-luka@2026');
 test('Dlhá Lúka keeps one independent walk and one dedicated church',()=>{
   assert.deepEqual(visitorPlan(world.id).start,{year:2026,place:'panska'});
   assert.equal(world.routes.length,1);
-  assert.deepEqual(world.scenes.flatMap(s=>s.instances.map(i=>i.asset)),['landmark.sk.dlha-luka.anna.2026']);
+  assert.deepEqual(world.parts.flatMap(s=>s.instances.map(i=>i.asset)),['landmark.sk.dlha-luka.anna.2026']);
   assert.equal(survey.lots.length,1031);
   assert.equal(new Set(survey.lots.map(l=>l.id)).size,1031);
   for(const l of survey.lots)assert(Number.isFinite(property(l).eave));

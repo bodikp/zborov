@@ -12,7 +12,7 @@ npm run build
 npm run serve
 ```
 
-`apps/asset-lab/` builds into `dist/` including the world inspector. WebGL 2 is recommended. A development build can omit optional galleries. The separate visitor build goes to `exports/site-zborov/`. Never merge the two output trees. Edit source, keep experiments local and exclude secrets, restricted sources and unlicensed media.
+`apps/asset-lab/` builds into `dist/` for assets, studies and photographic diagnostics. WebGL 2 is recommended. A development build can omit optional galleries. The separate visitor build goes to `exports/site-zborov/`. Never merge the two output trees. Edit source, keep experiments local and exclude secrets, restricted sources and unlicensed media.
 
 ## Checks by change
 
@@ -26,15 +26,14 @@ Inspect the diff. For shared changes run `npm test` and `npm run check:privacy`.
 | Buildings or rooms | `npm run check:templates`, `npm run check:household`, `npm run check:glb` and `npm run check:rooms` as applicable. Compare the promised live and offline outputs. |
 | Landmarks and materials | `node --test tests/landmarks.test.js tests/mineral.test.js` and relevant [matched views](assets.md#render-matched-views). Recheck registrations and lighting. |
 | People and animals | `npm run check:life` with the complete packed inputs and [motion review](review.md#life-judge-v1) of affected actions. |
-| Shared world or engine | Use [visit checks](#visit-checks), including the two entry points. Test the actual route and device for a navigation or performance claim. |
+| Shared world or engine | Use [visit checks](#visit-checks), on the actual visitor. Test the actual route and device for a navigation or performance claim. |
 
 Inspect the affected site journey at desktop and phone widths. Check new public text in Slovak and English, long names, sparse cases, direct links, old bookmarks, Back, reload, keyboard and touch. Confirm that a visitor can identify place and era, carry out the action and return without losing context. Report the first failure and actual platform.
 
 ### Visit checks
 
 - `node --test tests/world.test.js` checks stations, map and links. `npm run check:world` exercises the player and collision geometry, including both directions of village routes and crossings. After a Lab build, `npm run check:street` checks fitted parts, routes and editions on the CPU.
-- After `npm run build`, use `npm run check:visit` with Python Playwright and Chromium. It constructs a temporary visitor build without the archive, preserving the existing visitor export. It checks scene switches and compares two short 2026 motions in Chromium, including actual geometry, camera and movement. It does not certify the full walk, restricted archive or device performance.
-- To compare two separate local builds without the archive, serve the Lab and visitor output on loopback ports 4198 and 4199. Use `python3 tools/check-replay.py`. Alternate base URLs need a trailing slash. Only `?replay=routes` runs the scripted movement.
+- Use `npm run check:visit` with Python Playwright and Chromium for a temporary visitor build, route replay and street checks. Keep the Lab and visitor builds independent. For a regression comparison use two visitor builds.
 - `node --test tests/kosice-square.test.js tests/kosice-cameras.test.js` checks the square and camera sightlines. A ray through a door leaves physical access untested. Inspect connected approaches, return, resets, era changes and controls manually in the intended engine.
 
 ## Rendering and performance

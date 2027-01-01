@@ -144,10 +144,10 @@ function select(){
   if(year===2026)link('examples','discovery.html#build/property','Explore complete residential plots');
   if(p.study==='end')link('examples','discovery.html#build/row','Explore the five houses together');
   if(p.study)link('examples','discovery.html#build/'+p.study,'View the photo checks →');
-  const route='production.html#regional-'+year;
+  const route='inspection.html#regional-'+year;
   $('village').href=route;
   for(const o of item?.examples??[]){
-    const href='production.html?building='+encodeURIComponent(o.id)+'#regional-'+year;
+    const href='inspection.html?building='+encodeURIComponent(o.id)+'#regional-'+year;
     link('examples',href,(o.street||'Historical plot')+' · '+o.id+' ↗');
   }
   draw(true);

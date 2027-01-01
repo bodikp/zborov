@@ -133,7 +133,7 @@ def main():
         plan=json.loads(gzip.decompress(file.read_bytes()))
         if file.name != plan['place']+'.json.gz':
             raise ValueError(f'Mismatched place in {file}')
-        root=ROOT/'worlds/sk'/plan['place']/'2026'
+        root=ROOT/'places/sk/localities'/plan['place']/'worlds/2026'
         profile=json.loads((root/'frontage.json').read_text())
         if plan.get('profile')!={k:v for k,v in profile.items() if k not in ('accessObservations','reviewedOpenings')}:
             raise ValueError(f'Rebuild {file} with the current profile first')

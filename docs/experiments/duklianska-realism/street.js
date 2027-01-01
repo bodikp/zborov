@@ -12,7 +12,7 @@ import {centrePose} from '../../../packages/world/propertyNetwork.js'
 import {estates} from '../../../packages/world/valley.js'
 import {visit} from '../../../packages/world/villageStops.js'
 import {cameraShot} from '../../../apps/asset-lab/photo-fit.js'
-import cameras from '../../../worlds/sk/zborov/2026/cameras.json' with {type:'json'}
+import cameras from '../../../places/sk/localities/zborov/worlds/2026/cameras.json' with {type:'json'}
 
 const state={},errors=[]
 let E,gl,views,loading=false,start

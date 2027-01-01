@@ -3,7 +3,7 @@ import {routeMap} from './presov-path.js';
 import {drape,grade} from '../../packages/world/presov-terrain.js';
 import {compose} from '../../assets/scenes/presov.js';
 import {streetGround,pedestrian} from '../../packages/world/presov.js';
-import {routes} from '../../worlds/sk/presov/2026/world.json';
+import {routes} from '../../places/sk/localities/presov/worlds/2026/world.json';
 
 let ground;
 export const visit={

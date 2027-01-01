@@ -2,7 +2,7 @@
 
 The assembly agent maintains the current needs and supporting evidence with each world.
 
-[1680 · Makovica](../../../../worlds/sk/zborov/1680/asset-needs.md) · [1955 · Village](../../../../worlds/sk/zborov/1955/asset-needs.md) · [2026 · Village](../../../../worlds/sk/zborov/2026/asset-needs.md)
+[1680 · Makovica](worlds/1680/asset-needs.md) · [1955 · Village](worlds/1955/asset-needs.md) · [2026 · Village](worlds/2026/asset-needs.md)
 
 ## Earlier studies
 
@@ -10,7 +10,7 @@ The requests below preserve the original research, including items since prototy
 
 [Asset creation](../../../../.agents/skills/world-building/assets.md) · [Review](../../../../.agents/skills/world-building/review.md)
 
-The [current visit](../../../../worlds/README.md) and the [Duklianska review](../../../../assets/buildings/residential-plot/history/2026/reviews/history.md#duklianska) show the latest context. The lists below belong to individual studies. Some parts are now available in the optional Lab street.
+The [current visit](../../visits.md) and the [Duklianska review](../../../../assets/buildings/residential-plot/history/2026/reviews/history.md#duklianska) show the latest context. The lists below belong to individual studies. Some parts are now available in the optional Lab street.
 
 **Residential plots** use the [2026 residential library](../../../../assets/buildings/residential-plot/evidence.md), [finish choices](../../../../assets/materials/residential/evidence.md) and [garden forms](../../../../assets/vegetation/garden/evidence.md). The [review](../../../../assets/buildings/residential-plot/history/2026/reviews/history.md) records what was tried. Evidence is particularly useful for garage roof junctions, covered entries, boundary returns and the continuity of a garden from the street to the side door.
 
@@ -31,7 +31,7 @@ The [street register](../../../../research/streets/README.md) gives dated extern
 | F1 · first | Galvanized and green-coated wire, tubular posts with caps and clips, hinged painted steel gate, latch, concrete toe and rail ends. Fit an interval on a slope. | SV-027, 028, 011, 013, 022 and 035. Extend [street fences](../../../../packages/world/streetCraft.js) and [gates](../../../../assets/scenes/frontages.js). Check mesh visibility in motion and avoid overlapping wires. |
 | H1 · next | Modern white and dark window frames, rubber seals, recessed sills, roller shutters, blinds and curtains behind reflective glass. Add a garage-door panel and side entrance. | 26–30 and the joined pair at 7–8. Preserve the actual opening. Inspect the corners at oblique angles. Keep glass in a separate material group. |
 | H2 · next | Coarse exterior insulation render, exposed aggregate or mosaic plinth, painted fascia, galvanized gutters, elbows, clips, downpipe shoe, chimney and roof-window flashing. | 27 stone base, 28 bay and rail, 29 garage, 30 dormers. Check [house details](../../../../assets/household/stebnik.js) and existing street profiles first. Add only missing finishes. |
-| Verge · next | Mown verge, uncut edge, worn pedestrian line, volunteer weeds at fence feet, flower bank and exposed garden soil. | SV-027 and 035. Combine [grass mixes](../../../../assets/ground/catalog.js) with cover masks, gate clearance and [curved tufts](../../../../assets/scenes/verge.js). |
+| Verge · next | Mown verge, uncut edge, worn pedestrian line, volunteer weeds at fence feet, flower bank and exposed garden soil. | SV-027 and 035. Combine [grass mixes](../../../../assets/ground/catalog.js) with cover masks, gate clearance and [curved tufts](../../../../packages/world/verge.js). |
 | S1 · later | Drain grate and frame, utility cabinet, insulators, meter box, mailbox, bins and number plates without names. | Check SV-004–005 and 028–030. Reuse pole positions, curb height and drainage. Record which items actually appear. |
 
 **Evidence to collect.** Nos. 14 and 17 have building records but no individually labelled May 2026 panorama in the register. Check adjacent views, then seek frontal and oblique references. Nos. 21 and 22 have registered views but their aerial outlines need review. Distinguish overhang from wall before changing a footprint. SV-024 is April 2012. Keep it separate from the 2026 roof at No. 27.

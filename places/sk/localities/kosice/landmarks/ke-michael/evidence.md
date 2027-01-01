@@ -1,6 +1,6 @@
 # Košice · St Michael’s Chapel
 
-[2026 chapel](2026/brief.md) · [Cathedral and setting](../ke-elisabeth/2026/brief.md) · [Survey](../../cathedral-survey.md)
+[2026 chapel](2026/brief.md) · [Cathedral and setting](../ke-elisabeth/2026/brief.md) · [Survey](../../research/cathedral-survey.md)
 
 The southern views use the existing cathedral cameras. These are support photographs for the chapel. There is no second camera registration or separate Lab.
 

@@ -1,7 +1,7 @@
 import {drawMap} from './street-visit.js';
 import {compose} from '../../assets/scenes/bardejov.js';
 import {route,streetGround,grade} from '../../packages/world/bardejov.js';
-import {routes} from '../../worlds/sk/bardejov/2026/world.json';
+import {routes} from '../../places/sk/localities/bardejov/worlds/2026/world.json';
 
 import {pedestrian} from '../../packages/renderer/street-ground.js';
 

@@ -5,15 +5,8 @@ import {lawns} from './places/sk/localities/kosice/plan.js';
 import {houses} from './places/sk/localities/kosice/fronts.js';
 
 const $=id=>document.getElementById(id);
-const fullStreet=new URLSearchParams(location.search).get('walk')==='hlavna';
-const walkTitle=fullStreet?'Hlavná · Košice':'Cathedral walk';
-if(fullStreet){
-  document.querySelector('h1').textContent=document.title='Hlavná · Košice';
-  $('extent').textContent='Cathedral block · 200 × 200 m';
-  $('studyNote').textContent='The full walk follows both sides of Hlavná. These eight views cover the original square. The theatre, upper floors and roof profiles are provisional.';
-  $('hlavna').href='square.html#square';
-  $('hlavna').textContent='Cathedral square ↗';
-}
+if(new URLSearchParams(location.search).get('walk')==='hlavna')
+  location.replace('https://zborov.bodikp.chatgpt.site/kosice-visit.html'+location.hash);
 const node=(tag,text)=>{
   const el=document.createElement(tag);
   if(text)el.textContent=text;
@@ -30,7 +23,7 @@ const notes={
   organ:'Looking west, the pulpit changes sides. Check the three openings below the gallery against two photographs from the same 2021 visit.'
 };
 const keys=Object.keys(shots),buttons=new Map(),unavailable=new Set();
-let key='square',live,walk,manual,busy=false,front=null,records;
+let key='square',live,busy=false,front=null,records;
 const photoLink=id=>{
   const link=node('a',id+' ↗');
   link.href='photos.html?town=kosice#'+id;
@@ -75,8 +68,6 @@ function status(message=''){
   $('status').hidden=!message;
 }
 function mode(isLive){
-  manual?.leave();
-  walk?.pause();
   $('model').hidden=$('liveTools').hidden=!isLive;
   $('still').hidden=isLive||unavailable.has(key);
   $('render').disabled=unavailable.has(key);
@@ -87,7 +78,6 @@ function mode(isLive){
   if(isLive)live.show(current());
 }
 function failed(){
-  manual?.dispose();manual=null;walk?.pause();walk=null;
   live?.dispose();live=null;front=null;
   mode(false);
   status(unavailable.has(key)?'No render available. Try a browser with WebGL 2.':'3D unavailable here. You can still browse the rendered views.');
@@ -99,27 +89,11 @@ async function openModel(house=null){
   try{
     if(!live){
       status('Building the square…');
-      const [{viewer},{walkControls}]=await Promise.all([import('./square-live.js'),import('./kosice-walk.js')]);
-      const route=fullStreet?await import('./assets/scenes/hlavna-walk.js'):null;
-      const extend=fullStreet?(await import('./assets/scenes/kosice-hlavna.js')).extendHlavna:null;
-      live=viewer($('model'),$('layers'),failed,false,{extend,axis:route?.streetAxis,detail:route?.streetDetail});
-      walk=walkControls($('walk'),pose=>{
-        live.pose(pose);
-        if($('viewTitle').textContent===walkTitle)return;
-        $('viewTitle').textContent=walkTitle;
-        $('observation').textContent=fullStreet?'Follow both rows from Námestie osloboditeľov to Námestie Maratónu mieru and back. Choose a stop or scrub the distance. Building details are provisional.':'Alžbetina to the west front, around the choir and back through the south square.';
-        $('references').replaceChildren();
-        $('compare').href='landmarks.html?town=kosice';
-        for(const button of buttons.values())button.setAttribute('aria-pressed','false');
-      },route);
-      if(fullStreet){
-        const {manualWalk}=await import('./hlavna-controls.js');
-        manual=manualWalk(live,$('model'),walk);
-      }
+      const {viewer}=await import('./square-live.js');
+      live=viewer($('model'),$('layers'),failed);
     }
     front=house;
     mode(true);
-    if(fullStreet&&!house)walk.update();
   }catch(error){
     console.warn(error);failed();
   }finally{
@@ -150,16 +124,13 @@ keys.forEach((id,i)=>{
 });
 $('explore').onclick=()=>openModel(front);
 $('render').onclick=()=>{front=null;history.replaceState(null,'','#'+key);mode(false)};
-$('reset').onclick=()=>{mode(true);if(fullStreet&&!front)walk.update()};
-$('model').addEventListener('pointerdown',()=>walk?.pause());
-$('model').addEventListener('wheel',()=>walk?.pause(),{passive:true});
+$('reset').onclick=()=>{mode(true);};
 $('preview').onchange=()=>caption();
 $('prev').onclick=()=>select(keys[(keys.indexOf(key)+keys.length-1)%keys.length]);
 $('next').onclick=()=>select(keys[(keys.indexOf(key)+1)%keys.length]);
 function fromURL(){
   const [shot,id]=location.hash.slice(1).split('/');
   select(keys.includes(shot)?shot:'square',false);
-  if(fullStreet&&!location.hash){openModel();return}
   const house=all.find(h=>h.id===id);
   if(house){
     inspect(house.id);

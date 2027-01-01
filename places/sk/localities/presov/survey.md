@@ -1,10 +1,10 @@
 # Hlavná · survey controls
 
-[Locality](README.md) · [2026 visit](../../../../worlds/sk/presov/2026/world.json) · [Map sources](../../../../research/maps/README.md)
+[Locality](README.md) · [2026 visit](worlds/2026/world.json) · [Map sources](../../../../research/maps/README.md)
 
 ## Horizontal alignment
 
-The visit inherits the [study origin](../../../../scenes/locations/presov/hlavna/2026/scene.json) and the [frontage conversion](measure-fronts.py). Recover longitude and latitude with 21.239916 + x / 73173 and 48.998020 − z / 111210. Project those coordinates to EPSG:8353 in that order. The origin projects near (−262670.21, −1208684.37) m. Grid north differs from true north. Reproject each point rather than translating the whole image.
+The visit inherits the [study origin](worlds/2026/parts/hlavna/part.json) and the [frontage conversion](measure-fronts.py). Recover longitude and latitude with 21.239916 + x / 73173 and 48.998020 − z / 111210. Project those coordinates to EPSG:8353 in that order. The origin projects near (−262670.21, −1208684.37) m. Grid north differs from true north. Reproject each point rather than translating the whole image.
 
 I overlaid the two church outlines, school, palace frontage, eleven street chords and fountain centre on MP-181, eastern RGB archive 1, PRESOV_5-4.tif with its .tfw, identified by sheet index MP-166. The 2025 image has 0.15 m pixels. The first pixel centre is at (−265000.125, −1208000.025) m. The park layout, two opposing rows and gap beside the school are recognisable. The plotted fountain centre falls within about a metre of the visible centre. Roof displacement is conspicuous on the school, tower and east row. Treat the ground chords and roof edges separately. The museum model covers only the front of its plot.
 
@@ -33,7 +33,7 @@ Keep the published 71 m control for St Nicholas. The raster misses the thin tip 
 
 ## Visit surface
 
-[Ground samples](../../../../worlds/sk/presov/2026/ground.json) store centimetres relative to 254 m Bpv. Rows run from −80 to 120 m along Hlavná, columns from −56 to 64 m across, at 5 m spacing. [Terrain code](../../../../packages/world/presov-terrain.js) smooths neighbouring samples, interpolates between them and levels the fountain apron. It keeps individual landmark roofs level and fits the bases to the ground. [Pedestrian support](../../../../packages/world/presov.js) adds the locally modelled kerb and pavement heights. It uses the same grade as the visible surface. Paving details and terrain inferred beneath buildings are approximate. The measured north approach is higher than the park. A level plaza remains appropriate only for reproducing the earlier study.
+[Ground samples](worlds/2026/ground.json) store centimetres relative to 254 m Bpv. Rows run from −80 to 120 m along Hlavná, columns from −56 to 64 m across, at 5 m spacing. [Terrain code](../../../../packages/world/presov-terrain.js) smooths neighbouring samples, interpolates between them and levels the fountain apron. It keeps individual landmark roofs level and fits the bases to the ground. [Pedestrian support](../../../../packages/world/presov.js) adds the locally modelled kerb and pavement heights. It uses the same grade as the visible surface. Paving details and terrain inferred beneath buildings are approximate. The measured north approach is higher than the park. A level plaza remains appropriate only for reproducing the earlier study.
 
 Derived terrain and surface measurements © ÚGKK SR, DMR 5.0 and DMP 1.0. Aerial measurements © GKÚ Bratislava, NLC, Ortofotomozaika SR 2025. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reprojected, sampled and offset for the visit. Map features © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 

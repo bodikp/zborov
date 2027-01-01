@@ -4,7 +4,7 @@ import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {buildVisits,catalogue,picker} from '../tools/build-visits.mjs';
-import visits from '../worlds/visitor.json' with {type:'json'};
+import visits from '../apps/visitor/places.json' with {type:'json'};
 
 const dlhaLuka=visits.find(row=>row.place==='sk.dlha-luka');
 

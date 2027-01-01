@@ -1,6 +1,6 @@
 # St Elisabeth · withheld photographs · b090f85
 
-[Decision](../review.md) · [Round 57](checkpoint-57.md) · [First ten](validation.md) · [Selection of the additional ten](../../../../../../../../evidence/collections/kosice/cathedral-validation.tsv) · [Previous review](validation-41.md)
+[Decision](../review.md) · [Round 57](checkpoint-57.md) · [First ten](validation.md) · [Selection of the additional ten](../../../../evidence/kosice/cathedral-validation.tsv) · [Previous review](validation-41.md)
 
 I applied Landmark Judge v1 to the whole cathedral and its setting at close range. Tower rooms, crypt, fittings, access, people and works all count. I gave permanent features most weight and kept door use, service arrangements, street traffic and work sites provisional. I excluded photographic colour, exposure and lens effects and judged the rendered light itself.
 

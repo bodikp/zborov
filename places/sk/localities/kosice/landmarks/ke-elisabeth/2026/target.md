@@ -4,7 +4,7 @@
 
 Use one modern, five-aisle cathedral in the 2026 street frame. Reconcile the two unequal towers, transepts and polygonal sanctuary with the nave, gallery, worship fittings, crypt and documented tower interiors. Test the square and skyline at a distance, approaches at walking height, opposite interior sightlines, and close details where the photographs resolve relief. St Michael’s Chapel and adjoining streets establish scale and occlusion. They have no separate completion test here.
 
-[Source inventory](../evidence.md) · [Image catalogue](../../../../../../../evidence/collections/kosice/README.md) · [Roof survey](../../../cathedral-survey.md) · [Earlier registrations](registration.md)
+[Source inventory](../evidence.md) · [Image catalogue](../../../evidence/kosice/README.md) · [Roof survey](../../../research/cathedral-survey.md) · [Earlier registrations](registration.md)
 
 Use the photograph ID as the camera key. The two check views are reserved for registration on the frozen candidate. DSA numbers identify the exact frames in the parish gallery. They are undated and rights-restricted. Keep their originals and comparisons private. Use all sources for the permanent forms they show, and identify visit-specific changes in furnishings, doors, roof repairs and temporary works.
 

@@ -1,7 +1,7 @@
 import {construction} from '../assets/architecture/batch.js';
 import {stream,flowingWater} from '../assets/scenes/kosice-stream.js';
 import {observed} from '../places/sk/localities/kosice/hlavna-fronts.js';
-import evidence from '../worlds/sk/kosice/2026/evidence.json' with {type:'json'};
+import evidence from '../places/sk/localities/kosice/worlds/2026/evidence.json' with {type:'json'};
 import {buildStreetGround,pedestrian} from '../packages/renderer/street-ground.js';
 import {kosiceGround} from '../assets/scenes/kosice-ground.js';
 import assert from 'node:assert/strict';
@@ -11,11 +11,11 @@ import {resolveWorld} from '../tools/reconstruction.mjs';
 import {compose} from '../assets/scenes/kosice.js';
 import {extendHlavna,streetLevel,streetSpec} from '../assets/scenes/kosice-hlavna.js';
 import {arrivalPose,streetPose,stops,streetViews,walkLength} from '../assets/scenes/hlavna-walk.js';
-import plan from '../worlds/sk/kosice/2026/placements.json' with {type:'json'};
+import plan from '../places/sk/localities/kosice/worlds/2026/placements.json' with {type:'json'};
 
 test('one 2026 world adopts the square and both frontage rows',()=>{
   const world=resolveWorld('sk.kosice@2026');
-  assert.deepEqual(world.scenes.map(s=>s.id),['sk.kosice.cathedral-square','sk.kosice.hlavna']);
+  assert.deepEqual(world.parts.map(s=>s.id),['sk.kosice.cathedral-square','sk.kosice.hlavna']);
   assert.equal(new Set(plan.fronts.map(row=>row.way)).size,94);
   const photos=plan.fronts.filter(row=>row.refs.length);
   assert.equal(photos.length,82);

@@ -124,7 +124,7 @@ WM-11119311 has conflicting dates and ambiguous intersections. DSA-34 is undated
 
 ## 15 · Southern approach and chapel · eb266ab
 
-Rebuild [St Michael’s Chapel](../../../ke-michael/2026/review.md) from its mapped axes and roof profiles in the [surface grid](../../../../cathedral-survey.md). Give it its own landmark root and seven component IDs. Test both buildings in one model from two newly constrained stations.
+Rebuild [St Michael’s Chapel](../../../ke-michael/2026/review.md) from its mapped axes and roof profiles in the [surface grid](../../../../research/cathedral-survey.md). Give it its own landmark root and seven component IDs. Test both buildings in one model from two newly constrained stations.
 
 **Decline close-view acceptance.** All 12 outputs fail photographic realism and partially resemble the visible scene. The five fitted views support accuracy 2 and realism 1 in each renderer. KE-WM-130153898 is an estimate with no scores. These views cover one approach within the whole cathedral brief. Rooms, other elevations and the exact 2026 streetscape remain outside this check.
 

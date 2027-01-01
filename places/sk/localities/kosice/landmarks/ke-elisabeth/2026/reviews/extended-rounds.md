@@ -322,7 +322,7 @@ Each renderer still has three Partial and one Fail for resemblance. All eight ou
 
 ## 7 · Sigismund Tower · ae3836e
 
-Use [radial first-cycle heights](../../../../cathedral-survey.md) to reconstruct the flanks of the cap. Seat smaller tilted dials, add a recessed gallery and a ring of gilded panels. Replace the long west lancet with a high one over three hoods. Check the corners as well as the front, where projection changes are easier to miss.
+Use [radial first-cycle heights](../../../../research/cathedral-survey.md) to reconstruct the flanks of the cap. Seat smaller tilted dials, add a recessed gallery and a ring of gilded panels. Replace the long west lancet with a high one over three hoods. Check the corners as well as the front, where projection changes are easier to miss.
 
 Judge v1, working tree after c8992f6. The 2026 target includes the whole cathedral, its inside, people, temporary works and setting. These four comparisons cover visible exteriors and approaches only. I saw the originals and earlier rounds before this pass. I was also asked to test the tower gallery, dome and lower hoods. I reviewed fresh unmarked WebGL 640 and Cycles 560 frames at native scale, the same full-aspect originals and selected native details, then the previous outputs. No withheld source was used. I treated doors as fixed and allowed for light, lens effects, the earlier short roof colour, foliage and scaffolding. Current occupation and repairs remain uncertain.
 

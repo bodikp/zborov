@@ -1,0 +1,16 @@
+{
+  "id": "study.zborov.street-editions",
+  "place": "zborov",
+  "version": "2026",
+  "entry": "packages/world/streetLayer.js#streetLayer",
+  "instances": [],
+  "lab": {
+    "title": {
+      "en": "Duklianska street editions",
+      "sk": "Varianty Duklianskej ulice"
+    },
+    "detail": "30 buildings · Walk both sides",
+    "href": "inspection.html#duklianska",
+    "order": 1
+  }
+}

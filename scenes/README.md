@@ -1,22 +1,22 @@
 # Lab scenes · Scény
 
-[Place index](../places/sk/README.md) · [Shared assets](../assets/README.md) · [Worlds](../worlds/README.md)
+[Place index](../places/sk/README.md) · [Shared assets](../assets/README.md) · [Worlds](../places/sk/visits.md)
 
-A real location owns the placement. Regional examples, fictional plots, street types and landscape tests keep their own scope. A public Lab link is optional for a composition already exposed through a model viewer.
+The Lab uses scenes for experiments with assets, lighting, materials and placement. A scene can reference a real place. Each [visitor world](../places/sk/visits.md) owns its actual routes and placements under its locality and era. A visit can exist without any Lab experiment.
 
 Scenes are unscored test collections. Older briefs and findings linked below document study history. Current [reviews](../.agents/skills/world-building/review.md#what-gets-a-score) belong to the asset or the world for a place and era.
 
-## Locations
+## Place-specific experiments
 
-- [Košice · Cathedral square / Hlavné námestie · 2026](locations/kosice/cathedral-square/2026/brief.md)
-- [Timber belfry · Drevená zvonica · 2026](locations/zborov/belfry/2026/brief.md)
-- [Zborov · Duklianska · 2026](locations/zborov/duklianska/2026/brief.md)
-- [Zborov · Duklianska 26–30 · 2026](locations/zborov/duklianska-26-30/2026/brief.md)
-- [St John of Nepomuk · Sv. Ján Nepomucký · 2026](locations/zborov/nepomuk/2026/brief.md)
-- [Rákóczi manor · Rákociho kaštieľ · 1910](locations/zborov/rakoczi/1910/brief.md)
-- [Manor to footbridge · 1955](locations/zborov/river-walk/1955/brief.md)
-- [Manor to footbridge · 2026](locations/zborov/river-walk/2026/brief.md)
-- [Zborov · Street atlas / Atlas ulíc · 2026](locations/zborov/street-atlas/2026/brief.md)
+- [Košice · Cathedral square / Hlavné námestie · 2026](studies/cathedral-square/2026/scene.json)
+- [Timber belfry · Drevená zvonica · 2026](studies/belfry/2026/brief.md)
+- [Zborov · Duklianska · 2026](studies/street-editions/2026/scene.json)
+- [Zborov · Duklianska 26–30 · 2026](studies/duklianska-26-30/2026/brief.md)
+- [St John of Nepomuk · Sv. Ján Nepomucký · 2026](studies/nepomuk/2026/brief.md)
+- [Rákóczi manor · Rákociho kaštieľ · 1910](studies/rakoczi/1910/brief.md)
+- [Zborov · Street atlas / Atlas ulíc · 2026](studies/street-atlas/2026/brief.md)
+
+- [Prešov · Hlavná façades and materials](studies/presov-frontages/2026/scene.json)
 
 ## Studies
 
@@ -44,16 +44,16 @@ Scenes are unscored test collections. Older briefs and findings linked below doc
 
 ## Village and castle compositions
 
-- [Castle · 1680](locations/zborov/castle/1680/brief.md)
+- [Castle · 1680](../places/sk/localities/zborov/worlds/1680/parts/castle/brief.md)
 
-- [Castle · 1955](locations/zborov/castle/1955/brief.md)
+- [Castle · 1955](../places/sk/localities/zborov/worlds/1955/parts/castle/brief.md)
 
-- [Castle · 2026](locations/zborov/castle/2026/brief.md)
+- [Castle · 2026](../places/sk/localities/zborov/worlds/2026/parts/castle/brief.md)
 
-- [Parish · 1955](locations/zborov/parish/1955/brief.md)
+- [Parish · 1955](../places/sk/localities/zborov/worlds/1955/parts/parish/brief.md)
 
-- [Parish · 2026](locations/zborov/parish/2026/brief.md)
+- [Parish · 2026](../places/sk/localities/zborov/worlds/2026/parts/parish/brief.md)
 
-- [Village · 1955](locations/zborov/village/1955/brief.md)
+- [Village · 1955](../places/sk/localities/zborov/worlds/1955/parts/village/brief.md)
 
-- [Village · 2026](locations/zborov/village/2026/brief.md)
+- [Village · 2026](../places/sk/localities/zborov/worlds/2026/parts/village/brief.md)

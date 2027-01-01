@@ -1,0 +1,15 @@
+{
+  "id": "sk.kosice.hlavna",
+  "place": "kosice",
+  "version": "2026",
+  "entry": "assets/scenes/kosice-hlavna.js#extensionScene",
+  "frame": "sk.kosice.cathedral-square@2026",
+  "placements": "places/sk/localities/kosice/worlds/2026/placements.json",
+  "instances": [
+    {
+      "id": "theatre",
+      "asset": "landmark.sk.kosice.ke-theatre",
+      "transform": "identity"
+    }
+  ]
+}

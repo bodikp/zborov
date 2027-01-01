@@ -15,7 +15,7 @@ function* files(folder,name) {
   }
 }
 export function records(kind,base=repo) {
-  const roots={asset:['assets','places'],scene:['scenes'],world:['worlds']}[kind];
+  const roots={asset:['assets','places'],scene:['scenes'],world:['places/sk/localities']}[kind];
   const result=new Map();
   for(const root of roots)for(const path of files(join(base,root),kind+'.json')){
     const record=json(path), key=kind==='asset'?record.id:record.id+'@'+(record.version??record.era);
@@ -25,20 +25,33 @@ export function records(kind,base=repo) {
   return kind==='asset'?expandControls(result):result;
 }
 
+// Parts are private to a dated world. Resolve only within that folder,
+// without consulting the Lab scene index or relying on a matching scene ID.
+export function worldParts({folder,record:world}){
+  if(!Array.isArray(world.parts)||'scenes' in world)throw Error('Expected local world parts in '+folder);
+  const ids=new Set();
+  const parts=world.parts.map(({id,path,transform})=>{
+    if(!/^parts\/[a-z0-9-]+\/part\.json$/.test(path)||ids.has(id))throw Error('Invalid world part '+id);
+    ids.add(id);
+    const part=json(join(folder,path));
+    if(part.id!==id||part.version!==world.era||part.lab||!Array.isArray(part.instances))
+      throw Error('Mismatched part '+id+' in '+folder);
+    return {...part,transform};
+  });
+  for(const route of world.routes)if(!ids.has(route.part))throw Error('Unknown route part '+route.part);
+  return parts;
+}
+
 export function resolveWorld(key,base=repo) {
-  const world=records('world',base).get(key)?.record;
-  if(!world)throw Error('Unknown world '+key);
-  const scenes=records('scene',base),assets=records('asset',base);
-  const requireState=(index,id,version)=>{
-    const ref=version==null?id:id+'@'+version;
-    const state=index.get(ref);
-    if(!state)throw Error(key+' missing '+ref);
-    return state.record;
-  };
-  return {...world, scenes:world.scenes.map(({id,version,transform})=>{
-    const scene=requireState(scenes,id,version);
-    return {...scene,transform,instances:scene.instances.map(i=>({...i,model:requireState(assets,i.asset)}))};
-  })};
+  const state=records('world',base).get(key);
+  if(!state)throw Error('Unknown world '+key);
+  const assets=records('asset',base);
+  const parts=worldParts(state).map(part=>({...part,instances:part.instances.map(i=>{
+    const asset=assets.get(i.asset);
+    if(!asset)throw Error(key+' missing '+i.asset);
+    return {...i,model:asset.record};
+  })}));
+  return {...state.record,parts};
 }
 
 export function listedScenes(base=repo){

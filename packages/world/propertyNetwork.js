@@ -4,8 +4,8 @@ import {settlementCover} from '../../assets/ground/settlement.js'
 import {groundSupport} from './ground-support.js'
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'}
 import {propertyGenerator} from '../../assets/architecture/property-generator.js'
-import plans from '../../worlds/sk/zborov/2026/properties.json' with {type:'json'}
-import parking from '../../worlds/sk/zborov/2026/access.json' with {type:'json'}
+import plans from '../../places/sk/localities/zborov/worlds/2026/properties.json' with {type:'json'}
+import parking from '../../places/sk/localities/zborov/worlds/2026/access.json' with {type:'json'}
 import driveEnds from '../../places/sk/localities/zborov/geo/drives25.json' with {type:'json'}
 import crossings from '../../places/sk/localities/zborov/geo/crossings25.json' with {type:'json'}
 import courts from '../../places/sk/localities/zborov/geo/forecourts25.json' with {type:'json'}

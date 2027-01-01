@@ -25,7 +25,7 @@ export function catalogue({models,contexts,uses,parts={}},regional={}) {
     const seen=new Set(),pending=[api.get(id).id];
     while(pending.length) {
       const key=pending.pop(),context=contextsById.get(key);
-      const parents=context ? context.worlds??[] : api.usedBy(key).map(r=>r.parent);
+      const parents=context ? [] : api.usedBy(key).map(r=>r.parent);
       for(const p of parents)if(!seen.has(p)){seen.add(p);pending.push(p)}
     }
     return [...seen];

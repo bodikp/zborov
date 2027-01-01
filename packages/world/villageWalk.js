@@ -2,8 +2,8 @@ import {lane} from './sariska.js'
 import {old} from './rooftops.js'
 import {station} from './roads.js'
 import {at} from './atlas.js'
-import earlier from '../../scenes/locations/zborov/river-walk/1955/scene.json' with {type:'json'}
-import current from '../../scenes/locations/zborov/river-walk/2026/scene.json' with {type:'json'}
+import earlier from '../../places/sk/localities/zborov/worlds/1955/parts/river-walk/part.json' with {type:'json'}
+import current from '../../places/sk/localities/zborov/worlds/2026/parts/river-walk/part.json' with {type:'json'}
 // The same dated stations drive the Lab and visitor walks.
 export function walkLine(year){
  return (year===1955?earlier:current).views[0].path.map(point=>point.slice())

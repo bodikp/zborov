@@ -1,0 +1,56 @@
+{
+  "id": "study.presov.presov-frontages",
+  "place": "presov",
+  "version": "2026",
+  "entry": "assets/scenes/presov.js#compose",
+  "instances": [],
+  "lab": {
+    "title": {
+      "en": "Hlavná façades and materials",
+      "sk": "Fasády a materiály Hlavnej"
+    },
+    "href": "presov.html#overview"
+  },
+  "views": [
+    {
+      "id": "front-80",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-80A",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-81",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-82",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-83",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-84",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-85",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-87",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-88",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-90",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    }
+  ]
+}

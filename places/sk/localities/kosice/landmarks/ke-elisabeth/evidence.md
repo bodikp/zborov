@@ -1,10 +1,10 @@
 # Košice · St Elisabeth Cathedral
 
-[Landmarks](../../../../landmarks.md) · [Around 1910](1910/brief.md) · [2026](2026/brief.md) · [Town evidence](../../../../../../evidence/collections/kosice/README.md) · [Interior survey](../../interiors.md)
+[Landmarks](../../../../landmarks.md) · [Around 1910](1910/brief.md) · [2026](2026/brief.md) · [Town evidence](../../evidence/kosice/README.md) · [Interior survey](../../research/interiors.md)
 
-This selection covers the envelope, approaches, nave, side spaces, furnishings, crypt and bell chamber. See the [complete cathedral preview review](../../../../../../evidence/collections/kosice/cathedral-review.tsv). See the [block study](../../../../../../scenes/locations/kosice/cathedral-square/2026/README.md) for the context buildings and street edges. The full photo register remains in Košice. Bring an ID here when a particular question requires it. Dates in the parish row are events. Dates on postcards come from their catalogue. See the [photo measurements](../../cameras.json) and [roof survey](../../cathedral-survey.md). The [west stair and pulpit study](2026/west-stair-and-pulpit.md) connects the new photo assignments with the individual parts of the model.
+This selection covers the envelope, approaches, nave, side spaces, furnishings, crypt and bell chamber. See the [complete cathedral preview review](../../evidence/kosice/cathedral-review.tsv). See the [block study](../../worlds/2026/parts/cathedral-square/README.md) for the context buildings and street edges. The full photo register remains in Košice. Bring an ID here when a particular question requires it. Dates in the parish row are events. Dates on postcards come from their catalogue. See the [photo measurements](../../cameras.json) and [roof survey](../../research/cathedral-survey.md). The [west stair and pulpit study](2026/west-stair-and-pulpit.md) connects the new photo assignments with the individual parts of the model.
 
-The [nave measurements](2026/nave-floor.md) and [west gallery](2026/west-gallery.md) use fixed cameras for paving scale, two window heads and the entrance screen. The [skyline and porch study](2026/skyline-and-porch.md) separates measured roof profiles, relative estimates and inspection cameras. The [western street](../../alzbetina.md) adds address photographs for the setting. Its uncalibrated frontages remain separate from the fitted cathedral comparisons.
+The [nave measurements](2026/nave-floor.md) and [west gallery](2026/west-gallery.md) use fixed cameras for paving scale, two window heads and the entrance screen. The [skyline and porch study](2026/skyline-and-porch.md) separates measured roof profiles, relative estimates and inspection cameras. The [western street](../../research/alzbetina.md) adds address photographs for the setting. Its uncalibrated frontages remain separate from the fitted cathedral comparisons.
 
 | Source | Date | Camera | Observation and limits |
 | --- | --- | --- | --- |
@@ -137,7 +137,7 @@ These photographs stayed outside modelling and camera adjustment through revisio
 
 ## Further checks after round ten
 
-A separate reviewer reserved five additional interior and five additional exterior originals before this pass. The [twenty-photo assessment](2026/reviews/validation-18.md) records what the reviewer could verify. The [second selection](../../../../../../evidence/collections/kosice/cathedral-validation.tsv) preserves the original audit as a historical record. These are disjoint frames. Some share a shoot with previously selected material. Keep both sets outside the model, camera controls, texture inputs and registration checks.
+A separate reviewer reserved five additional interior and five additional exterior originals before this pass. The [twenty-photo assessment](2026/reviews/validation-18.md) records what the reviewer could verify. The [second selection](../../evidence/kosice/cathedral-validation.tsv) preserves the original audit as a historical record. These are disjoint frames. Some share a shoot with previously selected material. Keep both sets outside the model, camera controls, texture inputs and registration checks.
 
 | Source | Date | Camera | Observation and limits |
 | --- | --- | --- | --- |

@@ -77,7 +77,7 @@ function earlierNotes(add,lots,sv){
 }
 
 function publishedStudies(add,lots,sv){
-  const g7=read('scenes/locations/zborov/street-atlas/2026/sources.md').split('\n');
+  const g7=read('scenes/studies/street-atlas/2026/sources.md').split('\n');
   const text=g7.filter(s=>/^[1-5]\. \*\*/.test(s)).slice(0,5);
   g7.filter(s=>s.startsWith('| G7-')).forEach((row,i)=>{
     const [,id,label,sources]=row.split('|').map(s=>s.trim());

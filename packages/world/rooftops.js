@@ -1,7 +1,7 @@
 // Observations made by eye at the historical aerial viewer, HOFM, grayscale level 18.
 // Each set is a group of roof centres with a similar rake on a 1.0043 m display grid.
 // No image data are shipped. Shadows, outbuildings and party walls are ambiguous.
-import placements from '../../worlds/sk/zborov/1955/placements.json' with {type:'json'}
+import placements from '../../places/sk/localities/zborov/worlds/1955/placements.json' with {type:'json'}
 import district from '../../places/sk/localities/zborov/geo/district.json' with {type:'json'}
 import inputSurvey from '../../places/sk/localities/zborov/geo/modern.json' with {type:'json'}
 import river from '../../places/sk/localities/zborov/geo/water.json' with {type:'json'}

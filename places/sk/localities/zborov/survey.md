@@ -87,7 +87,7 @@ The 69 positions on 66 roof records interpret a repeating pattern. I used a comm
 
 ## South frontage of Námestie Čsl. Arm.
 
-[Six wall layouts](geo/fronts24.json) interpret seven registered [Panoramax frames](../../../../evidence/collections/zborov/images/panoramax.json) by czecko, 24 August 2024, CC BY-SA 4.0. The sequence approaches the crossing from the east. The bend, the junction with the side lane, the break between roofs, the taller gable and the lower western end locate the row against MP-167. Camera positions describe the road. Attribution of each stretch to a mapped number is an interpretation. The images do not show address numbers clearly enough to prove the divisions or confirm later repairs.
+[Six wall layouts](geo/fronts24.json) interpret seven registered [Panoramax frames](evidence/zborov/images/panoramax.json) by czecko, 24 August 2024, CC BY-SA 4.0. The sequence approaches the crossing from the east. The bend, the junction with the side lane, the break between roofs, the taller gable and the lower western end locate the row against MP-167. Camera positions describe the road. Attribution of each stretch to a mapped number is an interpretation. The images do not show address numbers clearly enough to prove the divisions or confirm later repairs.
 
 | Number | Visible evidence | Reconstruction limits |
 | --- | --- | --- |
@@ -105,13 +105,13 @@ The [wall layouts](geo/fronts24.json) assign the darker stretch to the unnumbere
 
 ## Duklianska 1 and 2
 
-The [Panoramax sequence](../../../../evidence/collections/zborov/images/panoramax.json) by czecko on 24 August 2024 (CC BY-SA 4.0) shows the row immediately before the darker wall at the junction. PX-963097d3 and PX-07 show two windows above a blue plinth in a pale, unfinished wall beside the tree. The blue stretch has a narrow opening, a recessed door and two wider windows. PX-194c343d shows the transition into the darker wall. The position of the colour change relative to the mapped division is approximate. The tree hides the outer end. Neither a second street door nor an internal connection can be established.
+The [Panoramax sequence](evidence/zborov/images/panoramax.json) by czecko on 24 August 2024 (CC BY-SA 4.0) shows the row immediately before the darker wall at the junction. PX-963097d3 and PX-07 show two windows above a blue plinth in a pale, unfinished wall beside the tree. The blue stretch has a narrow opening, a recessed door and two wider windows. PX-194c343d shows the transition into the darker wall. The position of the colour change relative to the mapped division is approximate. The tree hides the outer end. Neither a second street door nor an internal connection can be established.
 
 The [paired building layouts](../../../../packages/world/duklianska2026.js) retain the registered party wall. The 2025 overhead view supports a long parallel ridge, with three likely chimney positions near it. The common ridge uses the higher estimate of 6.59 m above the entrance datum, 0.23 m above the separate estimate for number 2. The visible seams suggest sheet roofing. The exact finish, subsequent repairs and rear openings remain uncertain.
 
 ## Duklianska 4, 6, 7 and 8
 
-The [Panoramax inventory](../../../../evidence/collections/zborov/images/panoramax.json) includes the approach to the junction on 24 August 2024 by czecko (CC BY-SA 4.0). The order of the bridge, paired houses, open space, yard and lower row ties the views to the 2025 overhead survey. The mapped numbers are inferred from that sequence. The registered photographs show only the road-facing portion of each property.
+The [Panoramax inventory](evidence/zborov/images/panoramax.json) includes the approach to the junction on 24 August 2024 by czecko (CC BY-SA 4.0). The order of the bridge, paired houses, open space, yard and lower row ties the views to the 2025 overhead survey. The mapped numbers are inferred from that sequence. The registered photographs show only the road-facing portion of each property.
 
 | Number | Street observations | Interpretation in the 2026 world |
 | --- | --- | --- |

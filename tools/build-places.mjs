@@ -13,6 +13,7 @@ import {validateImages} from './image-records.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const visits = JSON.parse(readFileSync(join(root,'apps/visitor/places.json'),'utf8'));
 const labels = {map:'Map / Mapa', scene:'Scene / Scéna', compare:'Compare / Porovnať'};
 const validText = value => typeof value === 'string' && !!value.trim();
 const bilingual = name => [name?.en, name?.sk].every(validText);
@@ -55,7 +56,7 @@ export function placeInventories(zborov, base = root) {
     if (!existsSync(listing)) continue;
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key) || key === 'examples' || key === 'bardejov-district' || places.some(p => p.key === key))
       throw Error('Invalid or duplicate place ' + key);
-    const listed = listings.some(s=>s.key===key);
+    const listed = listings.some(s=>s.key===key)||visits.some(v=>v.place==='sk.'+locality);
     const {name, photos = [], links = {}, era, studies = []} = JSON.parse(readFileSync(listing, 'utf8'));
     if (!bilingual(name) || !Array.isArray(studies) || !Array.isArray(photos) ||
         (!listed && !studies.length && !photos.length && !Object.keys(links).length))
@@ -107,7 +108,10 @@ export function placePages(places, source = join(root, 'apps/asset-lab'), assets
   const worlds=[...records('world').keys()].sort().reverse();
   function assetLink(key){
     const world=worlds.find(id=>id.startsWith('sk.'+key+'@'));
-    const photos=world?`<a href="world-photos.html?world=${escape(world)}">World photos / Snímky sveta</a>`:'';
+    const visit=visits.find(row=>row.place==='sk.'+key);
+    const hrefVisit=visit?.home?'':key+'-visit.html';
+    const link=visit?`<a href="https://zborov.bodikp.chatgpt.site/${hrefVisit}">Visit / Navštíviť ↗</a>`:'';
+    const photos=link+(world?`<a href="world-photos.html?world=${escape(world)}">World photos / Snímky sveta</a>`:'');
     const local=assets.filter(a=>a.dir.startsWith('places/sk/localities/'+key+'/landmarks/'));
     if(!local.length)return photos;
     const href='asset.html?kind=Landmarks&amp;location='+encodeURIComponent(local[0].location);

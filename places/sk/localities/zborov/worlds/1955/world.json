@@ -1,0 +1,115 @@
+{
+  "id": "sk.zborov",
+  "place": "sk.zborov",
+  "era": "1955",
+  "extent": "Zborov and Makovica in the village and castle survey frames",
+  "frame": {
+    "units": "m",
+    "crs": "EPSG:8353",
+    "axes": "u = E + 255840, v = −1167770 − N",
+    "datum": "places/sk/localities/zborov/survey.md",
+    "transform": "packages/world/atlas.js#at"
+  },
+  "terrain": {
+    "entry": "packages/world/land.js",
+    "source": "places/sk/localities/zborov/survey.md",
+    "grids": "places/sk/localities/zborov/terrain",
+    "datum": "Local heights relative to each survey frame"
+  },
+  "routes": [
+    {
+      "id": "river-walk",
+      "entry": "manor",
+      "stops": [
+        "manor",
+        "sophia",
+        "footbridge"
+      ],
+      "actions": [
+        "walk",
+        "fly"
+      ],
+      "part": "sk.zborov.river-walk"
+    },
+    {
+      "id": "castle",
+      "entry": "0",
+      "stops": "packages/world/views.js#tours",
+      "actions": [
+        "walk",
+        "fly"
+      ],
+      "limits": "Surviving fabric only",
+      "part": "sk.zborov.castle"
+    },
+    {
+      "id": "village",
+      "entry": "village-3",
+      "stops": [
+        "village-3",
+        "village-4",
+        "village-7",
+        "village-8"
+      ],
+      "actions": [
+        "walk",
+        "fly"
+      ],
+      "limits": "Public village stops",
+      "part": "sk.zborov.village"
+    },
+    {
+      "id": "parish",
+      "entry": "village-5",
+      "stops": [
+        "village-5",
+        "village-6"
+      ],
+      "actions": [
+        "walk",
+        "fly"
+      ],
+      "limits": "Exterior proxies only",
+      "part": "sk.zborov.parish"
+    },
+    {
+      "id": "duk-walk",
+      "entry": "duk-walk",
+      "stops": "packages/world/villageWalk.js#streetLine",
+      "actions": [
+        "walk"
+      ],
+      "limits": "Stay on era-specific route",
+      "part": "sk.zborov.village"
+    }
+  ],
+  "defaults": {
+    "year": 1955,
+    "collision": "packages/world/collision.js",
+    "composition": "packages/world/valley.js#settlement",
+    "visitor": "apps/visitor/app.js",
+    "button": "past"
+  },
+  "parts": [
+    {
+      "id": "sk.zborov.river-walk",
+      "transform": "village frame",
+      "path": "parts/river-walk/part.json"
+    },
+    {
+      "id": "sk.zborov.castle",
+      "transform": "castle-local identity",
+      "path": "parts/castle/part.json"
+    },
+    {
+      "id": "sk.zborov.village",
+      "transform": "village frame",
+      "path": "parts/village/part.json"
+    },
+    {
+      "id": "sk.zborov.parish",
+      "transform": "village frame",
+      "path": "parts/parish/part.json"
+    }
+  ]
+}

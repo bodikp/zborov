@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {Vector3,Triangle,Box3,Raycaster} from 'three';
 import {compose} from '../assets/scenes/presov.js';
 import {trees} from '../places/sk/localities/presov/plan.js';
-import {distance,stops,walkAt} from '../apps/asset-lab/presov-walk.js';
+import {distance,stops,walkAt} from '../packages/world/presov-walk.js';
 
 test('Hlavná walk reaches both churches and the palace without clipping the street',()=>{
   assert.equal(stops.at(-1).at,distance);

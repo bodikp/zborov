@@ -78,7 +78,7 @@ test('the skyline test omits the tip, saved pose and all separate checks from ea
     const {points}=views.find(v=>v.id===id);
     assert(points.some(([x,y,z])=>x===-6.93&&y===0&&z===-11.16));
   }
-  const doc=readFileSync(new URL('../places/sk/localities/kosice/cathedral-survey.md',import.meta.url),'utf8');
+  const doc=readFileSync(new URL('../places/sk/localities/kosice/research/cathedral-survey.md',import.meta.url),'utf8');
   assert(doc.includes(heightTable(rows)));
 });
 
@@ -822,12 +822,12 @@ test('five prior cathedral rounds compare both renderers and end with all 23 ori
 
 test('all 676 audit decisions map to sources, independent frames stay out of the solver',()=>{
   const register=readKosice();
-  const audit=readFileSync(new URL('../evidence/collections/kosice/cathedral-audit.tsv',import.meta.url),'utf8')
+  const audit=readFileSync(new URL('../places/sk/localities/kosice/evidence/kosice/cathedral-audit.tsv',import.meta.url),'utf8')
     .trim().split('\n').slice(1).map(row=>row.split('\t'));
   assert.deepEqual(audit.map(([id])=>id),[...register.review.keys()]);
   const check=new Set(audit.filter(r=>r[2]==='independent check').map(r=>r[0]));
   assert.equal(check.size,10);
-  const more=readFileSync(new URL('../evidence/collections/kosice/cathedral-validation.tsv',import.meta.url),'utf8')
+  const more=readFileSync(new URL('../places/sk/localities/kosice/evidence/kosice/cathedral-validation.tsv',import.meta.url),'utf8')
     .trim().split('\n').slice(1).map(row=>row.split('\t'));
   assert.equal(more.length,10);
   for(const side of ['interior','exterior'])assert.equal(more.filter(row=>row[1]===side).length,5);
@@ -937,10 +937,10 @@ test('each full cathedral checkpoint accounts for every earlier view and the twe
   assert.equal(new Set(current).size,53);
   for(const n of [41,57,70])checkReview(read('checkpoint-'+n),current);
 
-  const audit=readFileSync(new URL('../evidence/collections/kosice/cathedral-audit.tsv',import.meta.url),'utf8');
+  const audit=readFileSync(new URL('../places/sk/localities/kosice/evidence/kosice/cathedral-audit.tsv',import.meta.url),'utf8');
   const ids=audit.trim().split('\n').slice(1).map(row=>row.split('\t'));
   assert.equal(new Set(ids.map(([id])=>id)).size,ids.length);
-  const extra=readFileSync(new URL('../evidence/collections/kosice/cathedral-validation.tsv',import.meta.url),'utf8');
+  const extra=readFileSync(new URL('../places/sk/localities/kosice/evidence/kosice/cathedral-validation.tsv',import.meta.url),'utf8');
   const reserved=[...ids.filter(row=>row[2]==='independent check').map(row=>row[0]),
     ...extra.trim().split('\n').slice(1).map(row=>row.split('\t')[0])];
   assert.equal(new Set(reserved).size,20);

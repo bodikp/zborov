@@ -141,7 +141,7 @@ def frontage(poly, index, lines, roads):
 
 
 def plan(place, folder, *, profiles=True):
-    profile_path = ROOT/'worlds/sk'/place/'2026/frontage.json'
+    profile_path = ROOT/'places/sk/localities'/place/'worlds/2026/frontage.json'
     profile = json.loads(profile_path.read_text()) if profiles and profile_path.exists() else {}
 
     # Address observations are applied only in the existing worlds. Keep

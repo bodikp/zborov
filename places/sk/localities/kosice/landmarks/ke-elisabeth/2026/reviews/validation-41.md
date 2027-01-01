@@ -1,6 +1,6 @@
 # St Elisabeth · withheld photographs · b7a6da4
 
-[Decision](../review.md) · [Round 41](checkpoint-41.md) · [First ten](validation.md) · [Selection of the additional ten](../../../../../../../../evidence/collections/kosice/cathedral-validation.tsv) · [Previous review](validation-32.md)
+[Decision](../review.md) · [Round 41](checkpoint-41.md) · [First ten](validation.md) · [Selection of the additional ten](../../../../evidence/kosice/cathedral-validation.tsv) · [Previous review](validation-32.md)
 
 I used Landmark Judge v1 and the current St Elisabeth brief for the cathedral and setting at close range. Towers, crypt, fittings, people, temporary works and access count. Fixed structure carries the most weight. Door use, service arrangements, works and occupation vary between visits. I discounted camera effects and judged rendered light directly.
 

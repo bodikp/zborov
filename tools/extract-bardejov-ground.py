@@ -49,7 +49,7 @@ if __name__ == '__main__':
         print(',\n'.join(json.dumps(row, allow_nan=False) for row in heights.round(2).tolist()))
         print(']}')
         sys.exit()
-    scene = Path(__file__).resolve().parents[1] / 'scenes/locations/bardejov/radnicne/2026/scene.json'
+    scene = Path(__file__).resolve().parents[1] / 'places/sk/localities/bardejov/worlds/2026/parts/radnicne/part.json'
     route = json.loads(scene.read_text())['views'][0]['path']
     print('section,index,x_m,z_m,terrain_bpv_m')
     for section, points in [('walk', route), ('gate', [(x, 245) for x in range(-40, 51, 5)])]:

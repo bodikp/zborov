@@ -1,24 +1,24 @@
 # Košice · Staré Mesto / Old Town
 
-[Town evidence](../../../../evidence/collections/kosice/README.md) · [Around 1910](periods/1910.md) · [2026](periods/2026.md) · [Cathedral decisions](landmarks/ke-elisabeth/evidence.md) · [Browse in the shared Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice)
+[Town evidence](evidence/kosice/README.md) · [Around 1910](periods/1910.md) · [2026](periods/2026.md) · [Cathedral decisions](landmarks/ke-elisabeth/evidence.md) · [Browse in the shared Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice)
 
-27 December 2026 · [Alžbetina roof survey](alzbetina.md) · [Cathedral and other interiors](interiors.md) · [Source audit](sources.md) · [17 curated sets](../../../../evidence/collections/kosice/sets.json) and [one review set](../../../../evidence/collections/kosice/cathedral-review.tsv) · [Inventory files](../../../../evidence/collections/kosice/images)
+27 December 2026 · [Alžbetina roof survey](research/alzbetina.md) · [Cathedral and other interiors](research/interiors.md) · [Source audit](research/sources.md) · [17 curated sets](evidence/kosice/sets.json) and [one review set](evidence/kosice/cathedral-review.tsv) · [Inventory files](evidence/kosice/images)
 
-**[Open the composed 200 × 200 m scene](https://zborov-lab.bodikp.chatgpt.site/square.html#square)** · [Block research, address choices and checks](../../../../scenes/locations/kosice/cathedral-square/2026/README.md)
+**[Open the composed 200 × 200 m scene](https://zborov-lab.bodikp.chatgpt.site/square.html#square)** · [Block research, address choices and checks](worlds/2026/parts/cathedral-square/README.md)
 
-## [2026 visit · Hlavná and the cathedral block](../../../../worlds/sk/kosice/2026/target.md)
+## [2026 visit · Hlavná and the cathedral block](worlds/2026/target.md)
 
-The visit follows Hlavná between Námestie osloboditeľov and Námestie Maratónu mieru in Košice I. The original Lab study covers the cathedral block and part of Alžbetina. Reuse the street plan, house families, church models and guided circuit. Eighteen of 28 frontage records have address-specific photographs. The [Hlavná survey](hlavna.md) extends the frame to both ends with 94 further street fronts and a longitudinal terrain profile. The guided path does not establish collision clearance for a free walk or entry to the nave.
+The visit follows Hlavná between Námestie osloboditeľov and Námestie Maratónu mieru in Košice I. The original Lab study covers the cathedral block and part of Alžbetina. Reuse the street plan, house families, church models and guided circuit. Eighteen of 28 frontage records have address-specific photographs. The [Hlavná survey](research/hlavna.md) extends the frame to both ends with 94 further street fronts and a longitudinal terrain profile. The guided path does not establish collision clearance for a free walk or entry to the nave.
 
-The [Commons inventory](../../../../evidence/collections/kosice/images/commons.json) provides leads beyond the block. Check Hlavná 7 (KE-WM-131222388) against the southern approach, 85 and 87 (KE-WM-131332617 and KE-WM-131332896) north of the theatre and 115 (KE-WM-43767683) near the northern end. The 2015 and 2023 photographs need continuity checks. Compare the 2026 Immaculata view KE-WM-198024957 with the winter setting KE-WM-180791669 before placing seasonal objects. Verify street widths, corners and missing elevations independently.
+The [Commons inventory](evidence/kosice/images/commons.json) provides leads beyond the block. Check Hlavná 7 (KE-WM-131222388) against the southern approach, 85 and 87 (KE-WM-131332617 and KE-WM-131332896) north of the theatre and 115 (KE-WM-43767683) near the northern end. The 2015 and 2023 photographs need continuity checks. Compare the 2026 Immaculata view KE-WM-198024957 with the winter setting KE-WM-180791669 before placing seasonal objects. Verify street widths, corners and missing elevations independently.
 
 ## Image survey
 
-**Inside Dóm svätej Alžbety.** The interior route follows the main aisle from below the organ loft to the high altar. The [first model](interiors.md#current-model) has opposing views. Continuous access remains open. The reverse views, rib patterns, pulpit and three arches under the organ give us features to check from several angles. The key gap is measured modern geometry. For an exterior test, take Hlavná 28 across 1978 and 2016, then the theatre axis across the 1996–97 works and the pedestrian street.
+**Inside Dóm svätej Alžbety.** The interior route follows the main aisle from below the organ loft to the high altar. The [first model](research/interiors.md#current-model) has opposing views. Continuous access remains open. The reverse views, rib patterns, pulpit and three arches under the organ give us features to check from several angles. The key gap is measured modern geometry. For an exterior test, take Hlavná 28 across 1978 and 2016, then the theatre axis across the 1996–97 works and the pedestrian street.
 
-[Explore all 676 cathedral review records](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice&set=Cathedral+%C2%B7+all+reviewed) or [read the observations](../../../../evidence/collections/kosice/cathedral-review.tsv). Search by subject, ID or visible detail. Each record was inspected at least at preview size. The [model review](landmarks/ke-elisabeth/2026/review.md) distinguishes camera comparisons from supporting evidence.
+[Explore all 676 cathedral review records](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice&set=Cathedral+%C2%B7+all+reviewed) or [read the observations](evidence/kosice/cathedral-review.tsv). Search by subject, ID or visible detail. Each record was inspected at least at preview size. The [model review](landmarks/ke-elisabeth/2026/review.md) distinguishes camera comparisons from supporting evidence.
 
-[Camera positions, directions and errors](landmarks/ke-elisabeth/2026/registration.md#all-camera-positions-and-directions) · [Source conflicts and EXIF](../../../../evidence/collections/kosice/cathedral-audit.md)
+[Camera positions, directions and errors](landmarks/ke-elisabeth/2026/registration.md#all-camera-positions-and-directions) · [Source conflicts and EXIF](evidence/kosice/cathedral-audit.md)
 
 ## What we have
 
@@ -36,7 +36,7 @@ The geographic focus is the historic centre. Results also include adjoining squa
 
 ## Browse locally
 
-The [local catalogue](../../../../.agents/skills/world-building/discovery.md#existing-inventories) opens on the nave and organ study. **Cathedral interior** covers all 233 entries. Example searches include `pulpit`, `crypt`, `Hlavna 28`, `Leninova`, `1940` and individual IDs. The [image records](../../../../evidence/collections/kosice/images) follow the [shared format](../../../../evidence/collections/zborov/README.md). Košice and Zborov totals remain independent.
+The [local catalogue](../../../../.agents/skills/world-building/discovery.md#existing-inventories) opens on the nave and organ study. **Cathedral interior** covers all 233 entries. Example searches include `pulpit`, `crypt`, `Hlavna 28`, `Leninova`, `1940` and individual IDs. The [image records](evidence/kosice/images) follow the [shared format](../zborov/evidence/zborov/README.md). Košice and Zborov totals remain independent.
 
 ## Modern coverage
 

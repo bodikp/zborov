@@ -1,6 +1,6 @@
 # St Elisabeth · withheld photographs · 4f383b6
 
-[Decision](../review.md) · [Round 25](checkpoint-25.md) · [First ten](validation.md) · [Selection of the additional ten](../../../../../../../../evidence/collections/kosice/cathedral-validation.tsv) · [Previous review](validation-18.md)
+[Decision](../review.md) · [Round 25](checkpoint-25.md) · [First ten](validation.md) · [Selection of the additional ten](../../../../evidence/kosice/cathedral-validation.tsv) · [Previous review](validation-18.md)
 
 Judge v1 covers the whole cathedral and setting at close range. The crypt, towers, stairs, furnishings, people and temporary works remain in scope. I prioritised permanent features and discounted camera effects, flash and processing. Access, current occupancy, works and liturgical state remain provisional.
 

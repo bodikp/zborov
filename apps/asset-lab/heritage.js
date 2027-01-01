@@ -179,7 +179,7 @@ function select(){
   $('status').textContent=year===1910?'Historical study':'2026 · Provisional exterior';
   $('note').textContent=note;$('history').textContent=origin;
   $('record').href='https://github.com/bodikp/zborov/blob/main/places/sk/localities/zborov/landmarks/'+id+'/'+year+'/brief.md';
-  $('village').href='production.html#'+(year===1910?'sophia':id);
+  $('village').href='inspection.html#'+(year===1910?'sophia':id);
   $('village').textContent=year===1910?'St Sophia today':'Village view';
   $('references').replaceChildren(...links.map(([label,url])=>{
     const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;

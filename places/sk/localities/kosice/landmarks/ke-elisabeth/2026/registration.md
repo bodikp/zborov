@@ -1,6 +1,6 @@
 # St Elisabeth · 2026 camera registration
 
-[Model decision](brief.md) · [Camera stability](stability.md) · [Measurements](../../../cameras.json) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) · [EXIF and duplicate audit](../../../../../../../evidence/collections/kosice/cathedral-audit.md) · [Roof grid](../../../cathedral-survey.md)
+[Model decision](brief.md) · [Camera stability](stability.md) · [Measurements](../../../cameras.json) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) · [EXIF and duplicate audit](../../../evidence/kosice/cathedral-audit.md) · [Roof grid](../../../research/cathedral-survey.md)
 
 ## Current comparison set
 
@@ -16,7 +16,7 @@ Use the unrounded mean of Euclidean pixel errors divided by the full display-ori
 
 ### Crossing from the west and south
 
-Round 42 uses the [upper end of the cross](../../../cathedral-survey.md#tip-and-louvres-from-the-street) in six photographs. All six are refitted from their original seeds. In KE-WM-11314642 and KE-WM-11395408 also mark the foot of the south corner of Hlavná 32. The frontage in [MP-180](../../../plan.js) ends at (−6.93, 0, −11.16). Use (474, 2697) and (717, 1227) in the respective frames. The first corner is partly obscured. The eaves and the opposite return have uncertain height. Keep them outside both sets. All 90 separate check marks stay unchanged.
+Round 42 uses the [upper end of the cross](../../../research/cathedral-survey.md#tip-and-louvres-from-the-street) in six photographs. All six are refitted from their original seeds. In KE-WM-11314642 and KE-WM-11395408 also mark the foot of the south corner of Hlavná 32. The frontage in [MP-180](../../../plan.js) ends at (−6.93, 0, −11.16). Use (474, 2697) and (717, 1227) in the respective frames. The first corner is partly obscured. The eaves and the opposite return have uncertain height. Keep them outside both sets. All 90 separate check marks stay unchanged.
 
 | Photograph | Round 41 fit / check % | Round 42 fit / check % |
 | --- | ---: | ---: |
@@ -54,7 +54,7 @@ For the gallery corners take (1120, 1312) and (1424, 1306.7) in KE-WM-192132. In
 | KE-WM-25282218 | 0.684 / 1.572 | 0.556 / 1.614 |
 | KE-WM-73485574 | 0.994 / 1.538 | 0.933 / 1.524 |
 
-All seven mean fits improve. KE-WM-192132 now meets both limits. KE-WM-8189793 meets the fit threshold but the separate error rises to 4.87%. The close photograph KE-WM-11119443 loses the check threshold. Its sharp tilt makes it particularly sensitive to the difference between the underside, the pierced front and the window plane. Recheck the lateral returns and expose the original resolution before adopting a surveyed depth. The [crossing comparison](../../../cathedral-survey.md#after-the-southern-façade-refit) remains open.
+All seven mean fits improve. KE-WM-192132 now meets both limits. KE-WM-8189793 meets the fit threshold but the separate error rises to 4.87%. The close photograph KE-WM-11119443 loses the check threshold. Its sharp tilt makes it particularly sensitive to the difference between the underside, the pierced front and the window plane. Recheck the lateral returns and expose the original resolution before adopting a surveyed depth. The [crossing comparison](../../../research/cathedral-survey.md#after-the-southern-façade-refit) remains open.
 
 ### North entrance
 
@@ -151,7 +151,7 @@ The [plan generator](../../../measure-block.py) retains both sides of the street
 
 ### Testing the full street depth · round 52
 
-KE-WM-93843435 was within both limits at (−79.00, 1.65, 29.01). All seven controls and both checks were on the cathedral. At the [surveyed shopfronts](../../../alzbetina.md) the old pose places the eastern corner of No. 4 about 1,098 pixels too far left in the 5,343 pixel frame. It shows nearly all of No. 4 and some of No. 6 while the photograph shows only the edge of the ochre shop. Refit with the same seed and a broader 11 m plan prior as in KE-WM-11314642. Preserve the old marks and both checks. Append these seven reference points in order, at full resolution.
+KE-WM-93843435 was within both limits at (−79.00, 1.65, 29.01). All seven controls and both checks were on the cathedral. At the [surveyed shopfronts](../../../research/alzbetina.md) the old pose places the eastern corner of No. 4 about 1,098 pixels too far left in the 5,343 pixel frame. It shows nearly all of No. 4 and some of No. 6 while the photograph shows only the edge of the ochre shop. Refit with the same seed and a broader 11 m plan prior as in KE-WM-11314642. Preserve the old marks and both checks. Append these seven reference points in order, at full resolution.
 
 | Mark | Feature | x, y, z m | Pixel column, row |
 | --- | --- | --- | --- |
@@ -260,7 +260,7 @@ KE-WM-41185465 now includes the twelve visible arch peaks across four levels in 
 
 ### South approach across St Michael’s Chapel
 
-Hold the [chapel footprint and roof planes](../../../cathedral-survey.md) fixed. Include four belfry and eave controls in KE-WM-8540696 and seven spanning both finials, east ridge, belfry cornice and base, eave and roundel in KE-WM-11372359. Neither passes both limits. The first had passed with the cathedral alone. A trial for the second reduced the fit to 1.32% with 3.07% check error at x = 34.90, z = 102.37 and 29.70° field, behind Hlavná 26. Reject that occluded view. A 21 mm Canon 350D lens suggests a 38.8° vertical seed. Use lateral and depth priors of 0.55 m and 2.55 m. The clear station retains 36.967°. Tree cover and the inferred belfry depth limit both solutions.
+Hold the [chapel footprint and roof planes](../../../research/cathedral-survey.md) fixed. Include four belfry and eave controls in KE-WM-8540696 and seven spanning both finials, east ridge, belfry cornice and base, eave and roundel in KE-WM-11372359. Neither passes both limits. The first had passed with the cathedral alone. A trial for the second reduced the fit to 1.32% with 3.07% check error at x = 34.90, z = 102.37 and 29.70° field, behind Hlavná 26. Reject that occluded view. A 21 mm Canon 350D lens suggests a 38.8° vertical seed. Use lateral and depth priors of 0.55 m and 2.55 m. The clear station retains 36.967°. Tree cover and the inferred belfry depth limit both solutions.
 
 ### Crossing chandelier and near-vertical lens
 
@@ -329,7 +329,7 @@ Forty full photographic frames, 20 inside and 20 outside. The earlier 13 remain.
 
 Mean Euclidean error uses the displayed original width, including for portrait views. Re-run `node places/sk/localities/kosice/register.mjs` for current values and poses. In the baseline 18 fits are under 1%, 25 check means are under 2% and 16 satisfy both. All 336 fit marks are disjoint from the 86 check marks within each frame. The solver sees only the fit set. This does not make the checks blind. Calibrators inspected the frames and trial residuals. Clappers, relief contours and crowded edges are weaker controls than corners of permanent masonry. A small error on a nearly flat subject leaves focal length, depth and visibility in doubt.
 
-Keep [ten more whole photographs](../../../../../../../evidence/collections/kosice/cathedral-audit.tsv) away from model and camera fitting. The five per side are marked independent check. Their catalogue previews had been seen. Two files also had metadata read during selection. They are reserved for final comparison, independently of the two earlier checks. This split only applies to the present campaign.
+Keep [ten more whole photographs](../../../evidence/kosice/cathedral-audit.tsv) away from model and camera fitting. The five per side are marked independent check. Their catalogue previews had been seen. Two files also had metadata read during selection. They are reserved for final comparison, independently of the two earlier checks. This split only applies to the present campaign.
 
 | Photo | Target under landmark.sk.kosice.ke-elisabeth | Fit marks | Checks | Fit % | Check % | Both targets |
 | --- | --- | ---: | ---: | ---: | ---: | --- |

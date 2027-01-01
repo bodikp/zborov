@@ -33,7 +33,7 @@ function checkSites(place,model){
       expected.set(id,audit[id].why==='landmark'?'L3':custom.has(street)?'L2':'L1');
   }else{
     const survey=local('survey');
-    const church=place==='dlha-luka'&&JSON.parse(readFileSync('scenes/locations/dlha-luka/kostolna/2026/scene.json')).instances[0].transform.way;
+    const church=place==='dlha-luka'&&JSON.parse(readFileSync('places/sk/localities/dlha-luka/worlds/2026/parts/kostolna/part.json')).instances[0].transform.way;
     for(const row of [...survey.lots,...survey.fronts??[],...survey.context??[]]){
       assert(!expected.has(row.id));
       expected.set(row.id,row.id===church?'L3':row.level==='L2'?'L2':'L1');

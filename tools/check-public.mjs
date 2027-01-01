@@ -40,18 +40,20 @@ export function checkEntry(name,text){
   assert(expected && createHash('sha256').update(text).digest('hex')===expected,'Review changed data '+name);
  }
 }
-export function checkPublic(){
+export function checkPublic({visitorOnly=false}={}){
  const seen=new Set();
  for(const dir of ['packages/world','packages/renderer','apps/asset-lab/world','apps/visitor','places/sk/localities/zborov/terrain','places/sk/localities/zborov/geo']){
+   if(visitorOnly&&dir.startsWith('apps/asset-lab/'))continue;
    for(const name of files(dir)){
     checkEntry(name,readFileSync(file(name),'utf8'));seen.add(name);
    }
  }
- for(const source of ['places/sk/localities/zborov/survey.md','worlds/sk/presov/2026/ground.json','worlds/sk/presov/2026/world.json',
-   'worlds/sk/zborov/1955/placements.json','worlds/sk/zborov/2026/properties.json','worlds/sk/zborov/2026/access.json','worlds/sk/zborov/2026/ground.json']){
+ for(const source of ['places/sk/localities/zborov/survey.md','places/sk/localities/presov/worlds/2026/ground.json','places/sk/localities/presov/worlds/2026/world.json',
+   'places/sk/localities/zborov/worlds/1955/placements.json','places/sk/localities/zborov/worlds/2026/properties.json','places/sk/localities/zborov/worlds/2026/access.json','places/sk/localities/zborov/worlds/2026/ground.json']){
    checkEntry(source,readFileSync(file(source),'utf8'));seen.add(source);
  }
- assert.deepEqual(seen,allowed);
+ const expected=visitorOnly?new Set([...allowed].filter(n=>!n.startsWith('apps/asset-lab/'))):allowed;
+ assert.deepEqual(seen,expected);
  return seen.size;
 }
-if(process.argv[1]===fileURLToPath(import.meta.url))console.log('Checked public file list, data fingerprints and text for',checkPublic(),'files.');
+if(process.argv[1]===fileURLToPath(import.meta.url))console.log('Checked public file list, data fingerprints and text for',checkPublic({visitorOnly:process.argv.includes('--visitor')}),'files.');

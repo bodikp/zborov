@@ -9,7 +9,7 @@ import {compose,fronts,shots} from '../assets/scenes/presov.js';
 import {lines} from '../places/sk/localities/presov/lines.js';
 
 const data=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
-const scene=data('scenes/locations/presov/hlavna/2026/scene.json');
+const scene=data('places/sk/localities/presov/worlds/2026/parts/hlavna/part.json');
 const place='places/sk/localities/presov/';
 const landmarks=['mikulas','palac','trojica'];
 

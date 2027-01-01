@@ -1,7 +1,7 @@
 import {propertyGenerator} from '../architecture/property-generator.js';
 import {completeYards} from './property-yards.js';
-import sitePlans from '../../worlds/sk/dlha-luka/2026/properties.json' with {type:'json'};
-import accessPlans from '../../worlds/sk/dlha-luka/2026/access.json' with {type:'json'};
+import sitePlans from '../../places/sk/localities/dlha-luka/worlds/2026/properties.json' with {type:'json'};
+import accessPlans from '../../places/sk/localities/dlha-luka/worlds/2026/access.json' with {type:'json'};
 import {groundSupport} from '../../packages/world/ground-support.js';
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {frame as local} from '../architecture/components.js';
@@ -25,7 +25,7 @@ import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
 import {route,grade,clearance,bridge,deckHeight,approachHeight} from '../../packages/world/dlha-luka.js';
 import survey from '../../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
-import scene from '../../scenes/locations/dlha-luka/kostolna/2026/scene.json' with {type:'json'};
+import scene from '../../places/sk/localities/dlha-luka/worlds/2026/parts/kostolna/part.json' with {type:'json'};
 
 const drape=height=>(x,y,z)=>[x,height(x,z)+y,z];
 const seed=i=>Math.abs(Math.sin(i*135.13+2.7)*6147.3)%1;

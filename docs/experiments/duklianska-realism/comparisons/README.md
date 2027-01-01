@@ -50,4 +50,4 @@ The same road field, camera and paint formula on both sides. The right column in
 
 [![White lines with hardware texture filtering and explicit shader interpolation](E05-road.jpg)](E05-road.jpg)
 
-Renders use the Zborov project's [world and evidence](../../../../worlds/sk/zborov/2026/target.md), including © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Poly Haven](https://polyhaven.com/) textures. Brick Pavement 04 by Charlotte Baglioni is CC0. G, H and H0 use generated paving. The [Panoramax photographs](../results.md#e01--what-the-cameras-establish) are linked separately.
+Renders use the Zborov project's [world and evidence](../../../../places/sk/localities/zborov/worlds/2026/target.md), including © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Poly Haven](https://polyhaven.com/) textures. Brick Pavement 04 by Charlotte Baglioni is CC0. G, H and H0 use generated paving. The [Panoramax photographs](../results.md#e01--what-the-cameras-establish) are linked separately.

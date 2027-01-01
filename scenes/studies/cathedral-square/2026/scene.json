@@ -1,0 +1,14 @@
+{
+  "id": "study.kosice.cathedral-square",
+  "place": "kosice",
+  "version": "2026",
+  "entry": "assets/scenes/kosice.js#compose",
+  "instances": [],
+  "lab": {
+    "title": {
+      "en": "Cathedral square",
+      "sk": "Hlavné námestie"
+    },
+    "href": "square.html#square"
+  }
+}

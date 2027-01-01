@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {streetPose,stops,walkLength,portalFocus} from '../apps/asset-lab/kosice-walk.js';
+import {streetPose,stops,walkLength,portalFocus} from '../packages/world/kosice-walk.js';
 import {Vector3} from 'three';
 
 test('the continuous walk returns to the west front at a steady eye height',()=>{

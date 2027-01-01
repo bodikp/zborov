@@ -1,0 +1,76 @@
+{
+  "id": "sk.kosice.cathedral-square",
+  "place": "kosice",
+  "version": "2026",
+  "frame": {
+    "origin": [
+      21.2576,
+      48.7202
+    ],
+    "datum": "WGS84 lon/lat, street level = 0 (assumed)",
+    "axes": "east, up, south",
+    "units": "m"
+  },
+  "extent": {
+    "x": [
+      -56,
+      144
+    ],
+    "z": [
+      -109,
+      91
+    ]
+  },
+  "entry": "assets/scenes/kosice.js#compose",
+  "instances": [
+    {
+      "id": "cathedral",
+      "asset": "landmark.sk.kosice.ke-elisabeth",
+      "transform": "identity"
+    },
+    {
+      "id": "chapel",
+      "asset": "landmark.sk.kosice.ke-michael",
+      "transform": "identity"
+    }
+  ],
+  "environment": {
+    "ground": "MP-180 at y=0",
+    "light": "cathedralLights in entry module and square viewer daylight",
+    "context": "compose layers for Urban Tower and 29 tree positions"
+  },
+  "views": [
+    {
+      "id": "square",
+      "definition": "assets/scenes/kosice.js#shots.square"
+    },
+    {
+      "id": "south",
+      "definition": "assets/scenes/kosice.js#shots.south"
+    },
+    {
+      "id": "west",
+      "definition": "assets/scenes/kosice.js#shots.west"
+    },
+    {
+      "id": "market",
+      "definition": "assets/scenes/kosice.js#shots.market"
+    },
+    {
+      "id": "palace",
+      "definition": "assets/scenes/kosice.js#shots.palace"
+    },
+    {
+      "id": "east",
+      "definition": "assets/scenes/kosice.js#shots.east"
+    },
+    {
+      "id": "nave",
+      "definition": "assets/scenes/kosice.js#shots.nave"
+    },
+    {
+      "id": "organ",
+      "definition": "assets/scenes/kosice.js#shots.organ"
+    }
+  ]
+}

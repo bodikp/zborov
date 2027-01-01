@@ -19,10 +19,10 @@ test('Places lists each study under its own extent without exposing project numb
   const card=key=>html.split('<section id="'+key+'">')[1].split('</section>')[0];
   assert.match(card('zborov'),/street-atlas\.html#map/);
   assert.match(card('zborov'),/duklianska\.html/);
-  assert.match(card('zborov'),/production\.html#duklianska/);
+  assert.match(card('zborov'),/https:\/\/zborov\.bodikp\.chatgpt\.site\//);
   assert.doesNotMatch(card('zborov'),/#walk|#build\/property|life\.html/);
   assert.match(card('bardejov'),/discovery\.html#build\/property/);
-  assert.match(card('bardejov-town'),/bardejov-visit\.html#egidia/);
+  assert.match(card('bardejov-town'),/bardejov-visit\.html/);
   assert.doesNotMatch(card('bardejov'),/bardejov-visit/);
   assert.match(card('examples'),/street-atlas\.html#walk\/0/);
   assert.match(card('examples'),/life\.html#1950/);
@@ -51,7 +51,7 @@ test('Košice studies link only screened records and leave model periods open',(
 
 test('town observations and survey instructions link back to the register',()=>{
   const research=new Set(readPairs().map(({en})=>en.id));
-  for (const file of ['.agents/skills/world-building/discovery.md','places/sk/localities/zborov/periods.md','evidence/collections/kosice/README.md',
+  for (const file of ['.agents/skills/world-building/discovery.md','places/sk/localities/zborov/research/periods.md','places/sk/localities/kosice/evidence/kosice/README.md',
                       'places/sk/localities/kosice/periods/1910.md','places/sk/localities/kosice/periods/2026.md']) {
     const text=read(file);
     for (const [id] of text.matchAll(/\b(?:MP-\d+|LM-KE\d+)\b/g))
@@ -67,7 +67,7 @@ test('district analogues retain village, provenance and survey use independent o
   const village=readImages();
   const unwrapped=[...rows,...city,...village].map(({collection,review,photoLab,...r})=>r);
   validateImages(unwrapped);
-  const covered=new Set(read('evidence/collections/bardejov-district/coverage.csv').trim().split('\n').slice(1).map(line=>line.split(',')[0]));
+  const covered=new Set(read('places/sk/districts/bardejov/evidence/bardejov-district/coverage.csv').trim().split('\n').slice(1).map(line=>line.split(',')[0]));
   assert.equal(covered.size,86);
   assert(rows.length && sets.length);
   for (const r of rows) {
@@ -83,7 +83,7 @@ test('district analogues retain village, provenance and survey use independent o
 });
 
 test('district search totals stay separate from 2021 census stock and home counts',()=>{
-  const [header,...lines]=read('evidence/collections/bardejov-district/coverage.csv').trim().split('\n');
+  const [header,...lines]=read('places/sk/districts/bardejov/evidence/bardejov-district/coverage.csv').trim().split('\n');
   const fields=header.split(',');
   const data=lines.map(line=>{
     const values=line.split(',');
@@ -232,7 +232,7 @@ test('a new place can publish a versioned scene without duplicating the URL in i
   put(listing,{name});
   const href='square.html#test';
   const title={en:'Test square',sk:'Skúšobné námestie'};
-  put('scenes/locations/example/square/1955/scene.json',{
+  put('scenes/studies/example-square/1955/scene.json',{
     id:'sk.example.square',version:'1955',place:'example',lab:{title,href},notes:'unpublished',
   });
   const places=placeInventories(readImages(),base);

@@ -45,21 +45,7 @@
 #comparison{position:absolute;inset:0;pointer-events:none}
 #comparison img{clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
 #comparison::after{content:"";position:absolute;inset:0 auto 0 var(--split,50%);width:2px;background:var(--paper);box-shadow:0 0 3px #0006}
-#journey{background:var(--wash);border-radius:12px;padding:13px 16px 8px;margin-top:10px}
-.walkRow{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
-.walkRow select{background:var(--paper);border:1px solid var(--rule);border-radius:8px;min-height:36px;padding:4px 7px}
-#play{background:var(--ink);color:white;border-radius:20px;min-width:76px;min-height:36px}
-#pace{width:5em;flex:none}
-#station,#metres{flex:1;min-width:0}
-#station{width:auto}
-#station,#pace{font-size:inherit}
-#metres{height:32px;cursor:pointer}
-#readout{font-size:12px;font-variant-numeric:tabular-nums}
 @media(max-width:520px){
-  #journey{padding:9px 8px 3px}
-  .walkRow{gap:5px;font-size:12px}
-  #play{min-width:58px}
-  .walkRow select{padding:2px 3px}
   .switch button{padding:6px 8px;font-size:12px}
 }
 

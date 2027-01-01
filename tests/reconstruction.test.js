@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {records,resolveWorld,entryFile} from '../tools/reconstruction.mjs';
+import {records,resolveWorld,worldParts,entryFile} from '../tools/reconstruction.mjs';
 import {walkLine,passage} from '../packages/world/villageWalk.js';
 import {villageOrigins} from '../packages/world/waypoints.js';
 import {placeInventories,placePages,localStudies} from '../tools/build-places.mjs';
@@ -10,12 +10,12 @@ import {visitorPlan} from '../tools/visitor-plan.mjs';
 import {readSources} from '../research/find.mjs';
 import {readImages} from '../tools/build-images.mjs';
 
-test('each visit resolves the correct assets, stops and Lab view for the Kamenec walk',()=>{
+test('each visit resolves the correct assets, stops independently of Lab scenes for the Kamenec walk',()=>{
   const places=placeInventories(readImages());
   const page=placePages(places)['places.html'];
   for(const year of [1955,2026]){
     const world=resolveWorld('sk.zborov@'+year);
-    const walk=world.scenes.find(s=>s.id==='sk.zborov.river-walk');
+    const walk=world.parts.find(s=>s.id==='sk.zborov.river-walk');
     const line=walkLine(year);
     assert.deepEqual(walk.views[0].path,line);
     assert.deepEqual(walk.instances.map(i=>i.id),['manor','sophia','footbridge']);
@@ -25,8 +25,8 @@ test('each visit resolves the correct assets, stops and Lab view for the Kamenec
       assert(line.some(p=>p[0]===u&&p[1]===v));
     });
     assert.equal(Math.round(passage(year).length),year===1955?266:272);
-    assert(page.includes('href="'+walk.lab.href+'"'));
-    assert(localStudies(places).some(r=>r.href===walk.lab.href && r.year===String(year)));
+    assert(!walk.lab && walk.walk.title.en);
+    assert(!localStudies(places).some(r=>r.href.includes(walk.walk.id)));
   }
 });
 
@@ -62,9 +62,9 @@ test('search joins image metadata to citations without splitting IDs or declarin
   const rows=readSources().map(p=>p.en);
   const index=new Map(rows.map(r=>[r.id,r]));
   assert.equal(index.size,rows.length);
-  assert.match(index.get('M02').inventory,/collections\/zborov\/images/);
-  assert.match(index.get('KE-WM-43591043').file,/collections\/kosice\/images/);
-  assert.match(index.get('BJ-FM-191734').inventory,/collections\/bardejov-district\/images/);
+  assert.match(index.get('M02').inventory,/evidence\/zborov\/images/);
+  assert.match(index.get('KE-WM-43591043').file,/evidence\/kosice\/images/);
+  assert.match(index.get('BJ-FM-191734').inventory,/evidence\/bardejov-district\/images/);
   assert.equal(index.get('ZB-STREET-SURVEY').type,'survey');
 });
 
@@ -79,10 +79,30 @@ test('visitor controls and route stations stay in their own place and era',()=>{
   assert.throws(()=>visitorPlan('sk.unknown'),/No visitor world/);
   for(const {year} of eras){
     const world=resolveWorld('sk.zborov@'+year);
-    const castle=world.scenes.find(s=>s.id==='sk.zborov.castle');
+    const castle=world.parts.find(s=>s.id==='sk.zborov.castle');
     assert.equal(castle.instances[0].model.entry.year,year);
-    assert.equal(world.scenes.some(s=>s.id==='sk.zborov.parish'),year!==1680);
-    assert.equal(world.scenes.some(s=>s.id==='sk.zborov.duklianska'),year===2026);
-    assert(world.scenes.every(s=>s.transform));
+    assert.equal(world.parts.some(s=>s.id==='sk.zborov.parish'),year!==1680);
+    assert.equal(world.parts.some(s=>s.id==='sk.zborov.duklianska'),year===2026);
+    assert(world.parts.every(s=>s.transform));
+  }
+});
+
+test('every dated world resolves its own parts and stops without Lab scenes',()=>{
+  for(const [key,state] of records('world')){
+    const {place,era,routes}=state.record;
+    assert.equal(key,place+'@'+era);
+    assert(state.folder.endsWith('/places/sk/localities/'+place.slice(3)+'/worlds/'+era),state.folder);
+    const parts=worldParts(state);
+    for(const record of [state.record,...parts]){
+      assert.doesNotMatch(JSON.stringify(record),/"(?:apps\/asset-lab|scenes)\//,key);
+    }
+    for(const part of parts){
+      assert(existsSync(new URL('../'+part.entry.split('#')[0],import.meta.url)),part.entry);
+      assert.equal(part.version,era);
+    }
+    for(const route of routes){
+      assert(!('scene' in route));
+      assert(parts.some(part=>part.id===route.part),route.id);
+    }
   }
 });

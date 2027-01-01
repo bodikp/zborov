@@ -4,7 +4,7 @@ import {random} from '../vegetation/geometry.js';
 
 // Proposed boundary, in metres. The road is at +depth. Each bay steps
 // independently on a grade, but both halves of the gate share a datum.
-// The horizontal timber and damp plinth study is described in scenes/locations/zborov/street-atlas/2026/sources.md.
+// The horizontal timber and damp plinth study is described in scenes/studies/street-atlas/2026/sources.md.
 export function gateway({width, depth, seed, grade=()=>0}) {
   if (!(width>=5 && width<=14 && depth>=.9 && depth<=3))
     throw RangeError('Gate needs 5–14 m frontage and 0.9–3 m approach');

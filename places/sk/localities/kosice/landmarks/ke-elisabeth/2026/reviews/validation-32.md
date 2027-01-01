@@ -1,6 +1,6 @@
 # St Elisabeth · withheld photographs · 382f4ac
 
-[Decision](../review.md) · [Round 32](checkpoint-32.md) · [First ten](validation.md) · [Selection of the additional ten](../../../../../../../../evidence/collections/kosice/cathedral-validation.tsv) · [Previous review](validation-25.md)
+[Decision](../review.md) · [Round 32](checkpoint-32.md) · [First ten](validation.md) · [Selection of the additional ten](../../../../evidence/kosice/cathedral-validation.tsv) · [Previous review](validation-25.md)
 
 Landmark Judge v1 covers the cathedral and setting at close range, including the crypt, towers, fittings, people and temporary works. Permanent structure takes priority. I discounted flash, processing and optical effects. Access routes, liturgical state, occupation and work sites in 2026 remain provisional.
 

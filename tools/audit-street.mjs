@@ -9,7 +9,7 @@ globalThis.window={};
 globalThis.document={createElement(name){assert.equal(name,'canvas');return createCanvas(4,4)}};
 // Use terrain from the same Lab build as the street views. The visitor
 // export can belong to another revision or contain archival inputs.
-const text=readFileSync('dist/production.js','utf8').split('\n',1)[0];
+const text=readFileSync('dist/inspection.js','utf8').split('\n',1)[0];
 const data=globalThis.assets=JSON.parse(text.slice('const assets='.length,-1));
 for(const key of Object.keys(data))if(/\.webp$|\.png$/.test(key)) data[key]=null;
 const scene=new T.Scene();

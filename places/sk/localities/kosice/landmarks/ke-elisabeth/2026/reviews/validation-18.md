@@ -1,6 +1,6 @@
 # St Elisabeth · validation photographs · aa573b3
 
-[Model decision](../review.md) · [Whole model](checkpoint-18.md) · [Initial selection](validation.md) · [Additional selection](../../../../../../../../evidence/collections/kosice/cathedral-validation.tsv) · [Sources](../../evidence.md)
+[Model decision](../review.md) · [Whole model](checkpoint-18.md) · [Initial selection](validation.md) · [Additional selection](../../../../evidence/kosice/cathedral-validation.tsv) · [Sources](../../evidence.md)
 
 Judge v1 covers the whole cathedral and setting at close range. I prioritised permanent features and discounted glare, flash and processing. Stairs, crypt, towers, furnishings, people and temporary works remain in scope. These views cannot establish 2026 access, works, liturgy or occupancy.
 

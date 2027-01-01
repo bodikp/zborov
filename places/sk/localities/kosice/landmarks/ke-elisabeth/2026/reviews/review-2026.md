@@ -1,6 +1,6 @@
 # St Elisabeth · phases 5 and 6 of the 2026 study
 
-[Brief and measurements](../brief.md) · [Source decisions](../../evidence.md) · [676 observations](../../../../../../../../evidence/collections/kosice/cathedral-review.tsv) · [Square](https://zborov-lab.bodikp.chatgpt.site/square.html) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice)
+[Brief and measurements](../brief.md) · [Source decisions](../../evidence.md) · [676 observations](../../../../evidence/kosice/cathedral-review.tsv) · [Square](https://zborov-lab.bodikp.chatgpt.site/square.html) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice)
 
 [Continue to the five further rounds and current verdicts](rounds-2026.md)
 

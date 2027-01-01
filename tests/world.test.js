@@ -88,7 +88,7 @@ test('individual street fronts use registered frames and fit exposed walls',()=>
   const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
   const geo='places/sk/localities/zborov/geo/';
   const fronts=read(geo+'fronts24.json'),buildings=read(geo+'buildings.json');
-  const inventory=new Map(read('evidence/collections/zborov/images/panoramax.json').map(e=>[e.id,e]));
+  const inventory=new Map(read('places/sk/localities/zborov/evidence/zborov/images/panoramax.json').map(e=>[e.id,e]));
   for(const [id,f] of Object.entries(fronts)){
     const [ring,,shared]=buildings[id];
     assert(!shared.includes(f.edge),id);
@@ -114,7 +114,7 @@ test('1955 river approach keeps the footbridge entrance within the forward view'
   const route=passage(1955);
   // Use the start of the recorded span, independent of how many turns
   // precede it. Check the unsmoothed 6 m lookahead used by followRiver.
-  const {crossings}=JSON.parse(readFileSync('worlds/sk/zborov/1955/placements.json'));
+  const {crossings}=JSON.parse(readFileSync('places/sk/localities/zborov/worlds/1955/placements.json'));
   const [u,v]=at(...crossings[0]);
   let entrance;
   for(let d=0;d<route.length;d+=.1){
@@ -132,7 +132,7 @@ test('1955 river approach keeps the footbridge entrance within the forward view'
 
 test('the historical Duklianska walk follows each bend of the dated road',()=>{
   const route=passage(1955,true);
-  const road=JSON.parse(readFileSync('worlds/sk/zborov/1955/placements.json')).r[0][1].map(p=>at(...p));
+  const road=JSON.parse(readFileSync('places/sk/localities/zborov/worlds/1955/placements.json')).r[0][1].map(p=>at(...p));
   const onSegment=([x,z],[a,b],[u,v])=>Math.hypot(x-a,z-b)+Math.hypot(x-u,z-v)-Math.hypot(a-u,b-v)<1e-6;
   assert(route.length>200);
   for(let d=0;d<route.length;d+=.5){
