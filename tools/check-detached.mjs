@@ -111,7 +111,7 @@ for(const row of rows){
   if(p.ok){verify(t,p);fit++}
   else{assert.ok(p.problem&&p.fields.length);count(missing,p.problem)}
  }
- const p=layoutDetached(s);
+ const p=layoutDetached(s,row.limits);
  assert.equal(JSON.stringify(s),original);
  assert.equal(p.problem,row.problem);
  const group=counts[town]??={};
@@ -146,7 +146,9 @@ for(const row of rows){
    reflected.ridge.push({band:along?band:[100-band[1],100-band[0]],wings});
   }
  }
- const mirror=layoutDetached(reflected);
+ const mirror=layoutDetached(reflected,row.limits?.map(({normal,offset,reserved})=>({
+  normal:flip(normal),offset,reserved:reserved?.map(poly=>poly.map(flip))
+ })));
  if(mirror.ok){verify(reflected,mirror);mirrored++}
  else{asymmetric++;console.log('Mirror failed',key,mirror.problem)}
  const frozen=JSON.stringify(p);
@@ -167,5 +169,6 @@ console.log({total,fit,missing,mirrored,asymmetric,reasons,extra:rows.filter(r=>
  stairs:rows.filter(r=>r.steps).length,walls,fronts,known,axes,peaks:heights.length,
  meanAbsoluteError:heights.reduce((x,y)=>x+y,0)/heights.length});
 assert.equal(asymmetric,0);
+assert.equal(rows.filter(r=>r.neighbours).length,0);
 assert.equal(byKey.size,rows.length);
-assert.ok(mirrored>=149&&rows.filter(r=>!r.original&&!r.problem).length>=29);
+assert.ok(mirrored>=150&&rows.filter(r=>!r.original&&!r.problem).length>=29);

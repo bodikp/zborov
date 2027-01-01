@@ -243,19 +243,29 @@ test('aerial access strips are evaluated outside the input data',t=>{
  const rows=new Map(surveyReport().map(row=>[row.key,row]));
  const counts={};
  for(const mark of crossings){
-  const {inputs,town,original}=rows.get(String(mark[0]));
+  const {inputs,town,original,limits}=rows.get(String(mark[0]));
   assert.equal(inputs.driveGate,undefined);assert.equal(inputs.gate,undefined);
-  const p=layoutDetached(inputs);
+  const p=layoutDetached(inputs,limits);
   for(const group of [town,original?'original':'additional']){
    const entry=counts[group]??={hit:0,n:0};
    entry.n++;if(matches(p,mark))entry.hit++;
   }
  }
  t.diagnostic(JSON.stringify(counts));
- // Previous version hit 19 of 36, including five additional sites.
- assert.ok(counts.original.hit+counts.additional.hit>19&&counts.additional.hit>=5);
+ // The independent access planner hit 27 of 36, six in the additional sample.
+ assert.ok(counts.original.hit+counts.additional.hit>=27&&counts.additional.hit>=6);
  const street=layoutDetached(rows.get('51103389').inputs);
  check(street);assert.ok(street.entrance.side);assert.equal(street.windows.length,3);
+ // In the deeper lot a straight connection would run through the roof
+ // observed between the house and road. Keep the original road and house.
+ const rear=rows.get('756875676');
+ const p=layoutDetached(rear.inputs,rear.limits);
+ check(p);
+ assert.equal(rear.neighbours,undefined);
+ assert.deepEqual(p.footprint,rear.inputs.footprint);
+ assert.deepEqual(p.road,rear.inputs.road);
+ assert.ok(Math.abs(p.walk.path[2][0]-p.walk.gate[0])>1);
+ assert.ok(!p.observed.includes('parcel'));
 });
 
 test('all Lab examples build, apart from the deliberate contradiction',()=>{

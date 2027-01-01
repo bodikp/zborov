@@ -37,6 +37,11 @@
     <nav id="modes"><button id="map" data-sk="Pôdorys">Plan</button><button id="orbit">3D</button><button id="street" data-sk="Priečelie">Front</button><button id="above" data-sk="Zhora">Above</button></nav>
     <div id="problem" role="alert" hidden></div>
    </div>
+   <select id="scope" hidden aria-label="Compare neighbours">
+    <option value="single" data-sk="Samostatný náhľad">Property view</option>
+    <option value="joint" data-sk="Susedné pozemky · spolu">Neighbours · fitted together</option>
+    <option value="prior" data-sk="Susedné pozemky · pred úpravou">Neighbours · before fitting</option>
+   </select>
    <div id="notes" hidden aria-live="polite"></div>
    <div class="caption"><span id="caption"></span><span id="size"></span></div>
    <div id="summary"></div>

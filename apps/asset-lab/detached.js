@@ -1,6 +1,7 @@
 import {layoutDetached} from './assets/architecture/detached-layout.js';
 import {residentialFinishes} from './assets/materials/residential.js';
 import {drawPlan} from './detached-plan.js';
+import {add,dot,perp,sub,mag} from './assets/architecture/site-plan.js';
 
 const $=id=>document.getElementById(id);
 const url=new URL(location.href),sk=url.searchParams.get('lang')==='sk';
@@ -22,7 +23,8 @@ const collections={
  zborov:['Zborov',r=>r.town==='zborov'],
  extra:[tr('Additional sample','Nová vzorka'),r=>!r.original],
  blocked:[tr('Blocked','Bez riešenia'),r=>r.problem],
- yards:[tr('Overlapping yards','Prekryv dvorov'),r=>r.neighbours],
+ yards:[tr('Fitted neighbours','Upravené susedné pozemky'),r=>r.adjusted],
+ conflicts:[tr('Unresolved overlaps','Nevyriešené prekryvy'),r=>r.neighbours],
  access:[tr('Long approaches','Dlhé prístupy'),r=>r.gap||r.steps],
  roofs:[tr('Uncertain imagery','Nejasné podklady'),r=>r.state],
  wings:[tr('Roof wings','Krídla strechy'),r=>r.inputs.ridge?.[4]]
@@ -57,10 +59,13 @@ function notes(){
  if(row.state==='unclear')text.push(tr('Roof form uncertain.','Tvar strechy je neistý.'));
  if(row.gap)text.push(tr('Inferred gate to road','Odhad od brány k ceste')+' '+row.gap+' m.');
  if(row.steps)text.push(row.steps+tr(' steps. Verify the slope.',' schodov. Overte sklon.'));
- if(row.neighbours)text.push(tr('Estimated yard overlaps','Odhadovaný dvor sa prekrýva s'));
+ if(row.limits?.some(q=>q.reserved))text.push(tr('The route around the neighbouring lot needs street evidence.',
+   'Prístup okolo susedného pozemku treba overiť z ulice.'));
+ if(row.neighbours)text.push(tr('Unresolved overlap with','Nevyriešený prekryv s'));
+ else if(row.adjusted)text.push(before()?tr('Previously overlapped','Pôvodný prekryv s'):tr('Fitted together with','Upravené spolu s'));
  if(!text.length)return;
  panel.hidden=false;panel.append(text.join(' '));
- for(const key of row.neighbours??[]){
+ for(const key of row.neighbours??row.adjusted??[]){
   const a=document.createElement('a');
   a.textContent=all.find(r=>r.key===key).name;
   const link=new URL(location.href);link.searchParams.delete('filter');link.hash=key;
@@ -77,6 +82,30 @@ const forms={
  tree:{apple:['Apple','Jabloň'],cherry:['Cherry','Čerešňa'],pear:['Pear','Hruška'],lime:['Lime','Lipa'],birch:['Birch','Breza'],oak:['Oak','Dub']}
 };
 let row,inputs,plan,mode='map',viewer,sequence=0,edited=false;
+const scope=$('scope');
+if(sk)scope.setAttribute('aria-label','Porovnať susedné pozemky');
+const before=()=>!scope.hidden&&scope.value==='prior';
+let nearby=[];
+function context(){
+ nearby=[];
+ if(!row.frame||edited||$('detail').value!=='full'){scope.hidden=true;return}
+ const {origin,right,road}=row.frame;
+ const linked=new Set([...(row.adjusted??[]),...(row.neighbours??[])]);
+ const distance=r=>mag(sub(r.frame.origin,origin));
+ const close=all.filter(r=>r!==row&&r.town===row.town&&r.frame&&
+  (linked.has(r.key)||r.frame.road===road&&distance(r)<42))
+  .sort((a,b)=>Number(linked.has(b.key))-Number(linked.has(a.key))||distance(a)-distance(b));
+ scope.hidden=!close.length;
+ if(scope.value==='single')return;
+ nearby=close.slice(0,Math.max(2,linked.size)).map(r=>{
+  const axis=r.frame.right,delta=sub(r.frame.origin,origin);
+  const local=([x,z])=>{
+   const v=add(add(delta,axis,x),perp(axis),z);
+   return [dot(v,right),dot(v,perp(right))];
+  };
+  return {plan:layoutDetached(r.inputs,before()?[]:r.limits),local};
+ });
+}
 const picker=k=>$('choice-'+k);
 const parameters=()=>Object.keys(menu).map(k=>[k,picker(k).value]).filter(([,v])=>v);
 function appearance(){
@@ -112,6 +141,8 @@ function message(text){
 function updateUrl(){
  const link=new URL(location.href);
  link.hash=row.key;
+ if(!scope.hidden&&scope.value!=='single')link.searchParams.set('scope',scope.value);
+ else link.searchParams.delete('scope');
  if(survey&&filter.value!=='all')link.searchParams.set('filter',filter.value);
  else link.searchParams.delete('filter');
  for(const [k,v] of [['mode',mode],['inputs',$('detail').value],...Object.keys(menu).map(k=>[k,picker(k).value])]){
@@ -145,7 +176,8 @@ async function show(){
  $('size').textContent=tr('Height ','Výška ')+plan.height.toFixed(2)+' m';
  if(mode==='map'){
   $('caption').textContent=tr('Road below · Dashed edges are inferred','Cesta je dole · Čiarkované okraje sú odhad');
-  drawPlan($('plan'),plan,tr);return;
+  if(nearby.length)$('caption').textContent=tr('Selected house in green · Inferred boundaries','Vybraný dom je zelený · Odhadované hranice');
+  drawPlan($('plan'),plan,tr,nearby,row.frame?.centreline);return;
  }
  $('caption').textContent=tr('Preparing 3D…','Príprava 3D…');
  try{
@@ -161,7 +193,9 @@ async function show(){
  }
 }
 function solve(invalid=false){
- plan=invalid?{ok:false,problem:'json',fields:['JSON']}:layoutDetached(inputs);
+ context();
+ const limits=!edited&&$('detail').value==='full'&&!before()?row.limits:undefined;
+ plan=invalid?{ok:false,problem:'json',fields:['JSON']}:layoutDetached(inputs,limits);
  const real=row.town&&!edited&&$('detail').value!=='none';
  $('basis').textContent=edited?tr('Local edits · preview only','Lokálne úpravy · iba náhľad'):
   real?({bardejov:'Bardejov','dlha-luka':'Dlhá Lúka',zborov:'Zborov'})[row.town]+' · '+row.inputs.id:tr('Fictional study','Modelový príklad');
@@ -202,6 +236,7 @@ function init(){
  $('example').value=rows.find(r=>r.key===u.hash.slice(1))?.key??rows[0].key;
  const read=(el,v)=>el.value=Array.from(el.options).some(o=>o.value===v)?v:el.options[0].value;
  read($('detail'),u.searchParams.get('inputs'));
+ read(scope,u.searchParams.get('scope'));
  mode=['orbit','street','above'].includes(u.searchParams.get('mode'))?u.searchParams.get('mode'):'map';
  for(const key of Object.keys(menu))read(picker(key),u.searchParams.get(key));
  select();
@@ -225,13 +260,14 @@ $('reset').onclick=()=>{
  $('detail').value='full';select();
 };
 $('example').onchange=$('detail').onchange=select;
+scope.onchange=()=>{mode='map';solve()};
 for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{
  $('example').selectedIndex=($('example').selectedIndex+delta+rows.length)%rows.length;
  select();
 };
 new ResizeObserver(()=>{
  if(!plan?.ok)return;
- if(mode==='map')drawPlan($('plan'),plan,tr);else viewer?.resize();
+ if(mode==='map')drawPlan($('plan'),plan,tr,nearby,row.frame?.centreline);else viewer?.resize();
 }).observe($('frame'));
 window.addEventListener('hashchange',init);
 init();

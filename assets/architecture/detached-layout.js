@@ -265,7 +265,7 @@ export function stepPoint({x,z,axis:[u,v]},across,along){
 
 // Try only arrangements that can fit. Test walking and vehicle corridors
 // before committing to the entrance, a secondary building or a planting bed.
-export function layoutDetached(s={}){
+export function layoutDetached(s={},limits=[]){
  if(!s||typeof s!=='object'||Array.isArray(s))return failure('geometry','input');
  for(const k of Object.keys(s))if(!fields.has(k))return failure('unknown',k);
  if(s.sources!=null&&(typeof s.sources!=='object'||Array.isArray(s.sources)||Object.entries(s.sources).some(
@@ -383,9 +383,30 @@ export function layoutDetached(s={}){
    if(a>end)right=min(right,max(hi+.36,min(...cut((end+a)/2))));
   }
  }
- const front=fixedLine??[left,right].map(x=>[x,setback+skew*x]);
+ let front=fixedLine??[left,right].map(x=>[x,setback+skew*x]);
  const road=s.road??front.map(([x,z])=>[x,z+2.5]);
- const parcel=s.parcel??[...front,[right,rear],[left,rear]];
+ let parcel=s.parcel??[...front,[right,rear],[left,rear]];
+ // Each neighbour contributes a half-plane in this house's local frame.
+ // Clip inferred space only. Retain the actual front segment for gates.
+ for(const {normal,offset} of limits){
+  const side=p=>dot(p,normal)-offset;
+  if(parcel.every(q=>side(q)<=eps))continue;
+  if(fixedLine||s.plotWidth!=null||s.plotCenter!=null||s.plotDepth!=null)
+   return failure('boundary','parcel');
+  const clip=(a,b)=>mix(a,b,side(a)/(side(a)-side(b)));
+  const [a,b]=front;
+  if(side(a)>eps&&side(b)>eps)return failure('boundary','parcel');
+  if(side(a)>eps)front=[clip(a,b),b];
+  if(side(b)>eps)front=[a,clip(a,b)];
+  parcel=edges(parcel).flatMap(([p,q])=>{
+   const result=side(p)<=eps?[p]:[];
+   if(side(p)<-eps&&side(q)>eps||side(q)<-eps&&side(p)>eps)result.push(clip(p,q));
+   return result;
+  });
+  if(!validRing(parcel)||front[0][0]>=-.01||front[1][0]<=.01)return failure('boundary','parcel');
+  [left,right]=range(parcel,0);
+  rear=range(parcel,1)[0];
+ }
  const clearFence=obstacles.every(ring=>separate(ring,...front,.15));
  const fixedFence=!!s.fence||s.gate!=null||s.driveGate!=null||s.fenceHeight!=null;
  const fence=s.fence!==false&&(fixedFence||clearFence&&setback>=2);
@@ -412,19 +433,32 @@ export function layoutDetached(s={}){
    sources:{...s.sources},...(cover?{cover}:{})};
  const gardenOnly=[footprint,...obstacles];
  const treeSpace=(a,b,r)=>pinned.every(q=>distance(q,a,b)>=r+2.05);
+ const reserved=limits.flatMap(line=>line.reserved??[]);
  const inside=(x,z,r)=>contains(parcel,[x,z])&&edges(parcel).every(([u,v])=>distance([x,z],u,v)>=r);
  // Use the occupied width at the gate as well as the centreline. Paths
  // continue across the verge to the near road edge, never its centreline.
- function route(x,z,to,width,avoid){
-  const r=width/2,gate=[to,heightAt(front,to)],end=[to,heightAt(road,to)];
+ function route(x,z,to,width,avoid,kerbX=to){
+  const r=width/2,gate=[to,heightAt(front,to)],end=[kerbX,heightAt(road,kerbX)];
   if(to-r-.18<front[0][0]||to+r+.18>front[1][0]||gate[1]<z+.15||
      end[1]<gate[1]-eps||end[0]<road[0][0]+r||end[0]>road[1][0]-r)return;
   const start=[x,z];
   const path=[start,gate,end];
-  const sides=[-r,r].map(dx=>[[x+dx,z],[to+dx,heightAt(front,to+dx)],[to+dx,heightAt(road,to+dx)]]);
+  const sides=[-r,r].map(dx=>[[x+dx,z],[to+dx,heightAt(front,to+dx)],[kerbX+dx,heightAt(road,kerbX+dx)]]);
   if(!sides.every(([a,b,c])=>enclosed(parcel,a,b)&&b[1]>a[1]&&c[1]>=b[1]-eps)||
+     !reserved.every(ring=>separate(ring,gate,end,r+.06))||
      !treeSpace(start,gate,r+.1)||!avoid.every(ring=>separate(ring,start,gate,r+.06)&&separate(ring,gate,end,r+.06)))return;
   return {width,path,gate,sides};
+ }
+ // A rear lot can require a turn outside the fence to pass the front
+ // property. Search the measured kerb, keeping explicit gates and drives.
+ function walkRoute(toe,gx,avoid,canTurn){
+  const straight=route(...toe,gx,1.12,avoid);
+  if(straight||!canTurn)return straight;
+  const span=heightAt(road,gx)-heightAt(front,gx);
+  for(let d=.5;d<=min(12,span*.55);d+=.5)for(const sign of [-1,1]){
+   const turn=route(...toe,gx,1.12,avoid,gx+sign*d);
+   if(turn)return turn;
+  }
  }
  const parking=[];
  // A vehicle gate may serve an open yard. Reserve the approach separately.
@@ -544,8 +578,9 @@ export function layoutDetached(s={}){
  // Include narrow paths and the middle of broad aprons. A supplied gate
  // is always binding, even under dense tree cover.
  const alternatives=[];
- if(cover&&s.gate==null){
+ if((cover||reserved.length)&&s.gate==null){
   for(let x=Math.ceil(minGate*2)/2;x<=maxGate;x+=.5){
+   if(reserved.length){alternatives.push(x);continue}
    const at=heightAt(front,x);
    for(let z=max(.5,at-3);z<min(at+3,heightAt(road,x)-.85);z+=.5){
     if(coverAt(cover,x,z)==='p'){alternatives.push(x);break}
@@ -575,11 +610,13 @@ export function layoutDetached(s={}){
     if(best&&cost>=best.cost)continue;
     if(drive&&!shared&&(abs(drive.gate[0]-gx)<driveWidth/2+1.2||
        clearance(...drive.path.slice(0,2),toe,gate)<driveWidth/2+.77))continue;
-    const walk=route(...toe,gx,1.12,avoid);
+    const walk=walkRoute(toe,gx,avoid,reserved.length&&!drive&&s.gate==null);
     if(!walk)continue;
+    const adjustedCost=cost+.08*abs(walk.path[2][0]-gx);
+    if(best&&adjustedCost>=best.cost)continue;
     if(shared)walk.shared=true;
     if(edges(footprint).slice(side?0:1).some(([a,b])=>clearance(a,b,...walk.path.slice(0,2))<.6))continue;
-    best={cost,flight,walk,garage,drive};
+    best={cost:adjustedCost,flight,walk,garage,drive};
    }
   }
  }

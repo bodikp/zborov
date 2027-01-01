@@ -2,16 +2,19 @@ import {stepPoint} from './assets/architecture/detached-layout.js';
 
 // A measured plan is usable without WebGL. The same route sections are
 // rendered by the street view, including the non-parallel ends.
-export function drawPlan(svg,p,tr){
+export function drawPlan(svg,p,tr,nearby=[],centreline){
  const w=svg.clientWidth,h=svg.clientHeight;
  if(!w||!h)return;
  svg.setAttribute('viewBox','0 0 '+w+' '+h);
  svg.replaceChildren();
  const {left:l,right:r,rear:b,front,road,roadWidth}=p;
  const street=x=>road[0][1]+(x-road[0][0])*(road[1][1]-road[0][1])/(road[1][0]-road[0][0]);
- const far=Math.max(street(l),street(r))+roadWidth;
- const scale=Math.min((w-48)/(r-l),(h-75)/(far-b));
- const at=([x,z])=>[w/2+(x-(l+r)/2)*scale,(h+40)/2+(z-(b+far)/2)*scale];
+ const ext=nearby.flatMap(({plan:q,local})=>[...q.parcel,...q.walk.path,...(q.drive?.path??[])].map(local));
+ const left=Math.min(l,...ext.map(q=>q[0])),right=Math.max(r,...ext.map(q=>q[0]));
+ const back=Math.min(b,...ext.map(q=>q[1]));
+ const far=Math.max(street(l),street(r),...ext.map(q=>q[1]))+roadWidth;
+ const scale=Math.min((w-48)/(right-left),(h-75)/(far-back));
+ const at=([x,z])=>[w/2+(x-(left+right)/2)*scale,(h+40)/2+(z-(back+far)/2)*scale];
  function node(tag,attrs,text){
   const el=document.createElementNS(svg.namespaceURI,tag);
   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
@@ -30,13 +33,25 @@ export function drawPlan(svg,p,tr){
   const [cx,cy]=at([x,z]);node('circle',{cx,cy,r:radius*scale,fill,stroke});
  };
  const outline='#325347',earth='#e2ceaf';
- const verge=[[l,street(l)],[r,street(r)]];
+ const verge=front.map(([x])=>[x,street(x)]);
  shape([front[0],front[1],verge[1],verge[0]],'#d1d7bc');
  shape(p.parcel,'#dce5cc',outline,{'stroke-dasharray':p.observed.includes('parcel')?'':'5 4'});
- const xl=l-w/scale,xr=r+w/scale;
- shape([[xl,street(xl)],[xr,street(xr)],[xr,street(xr)+roadWidth],[xl,street(xl)+roadWidth]],'#899693');
- line([xl,street(xl)+roadWidth/2],[xr,street(xr)+roadWidth/2],'#e8e9df',1.2,'16 11');
+ if(nearby.length){
+  const points=centreline.map(q=>at(q).join(',')).join(' ');
+  node('polyline',{points,fill:'none',stroke:'#899693','stroke-width':scale*roadWidth,'stroke-linejoin':'round'});
+  node('polyline',{points,fill:'none',stroke:'#e8e9df','stroke-width':1.2,'stroke-dasharray':'16 11'});
+ }else{
+  const xl=l-w/scale,xr=r+w/scale;
+  shape([[xl,street(xl)],[xr,street(xr)],[xr,street(xr)+roadWidth],[xl,street(xl)+roadWidth]],'#899693');
+  line([xl,street(xl)+roadWidth/2],[xr,street(xr)+roadWidth/2],'#e8e9df',1.2,'16 11');
+ }
  for(const ring of p.obstacles)shape(ring,'#c4c7b9','#a1ab9d');
+ for(const {plan:q,local} of nearby){
+  shape(q.parcel.map(local),'#d9ad71','#865923',{'fill-opacity':.42,'stroke-dasharray':'5 4'});
+  shape(q.footprint.map(local),'#9c744d','#6d4c2e');
+  for(const {sides:[a,b]} of [q.walk,q.drive].filter(Boolean))
+   shape([...a,...b.slice().reverse()].map(local),'#fff4da','#b58c5a');
+ }
  for(const pt of p.beds)circle(pt,.68,'#96af78','#789767');
  for(const tree of p.trees){circle(tree,1.99,'#96ad81','#598064');circle(tree,.22,outline,'none')}
  if(p.fence)line(...front,outline,2.4);

@@ -15,10 +15,11 @@ import {houses as duklianska} from '../packages/world/duklianska.js';
 import {grade as bardejov} from '../packages/world/bardejov.js';
 import {grade as dlhaLuka} from '../packages/world/dlha-luka.js';
 import {frontageFrame,layoutDetached} from '../assets/architecture/detached-layout.js';
-import {add,sub,perp,unit,distance,dot} from '../assets/architecture/site-plan.js';
+import {layoutStreet} from '../assets/architecture/detached-street.js';
+import {add,sub,perp,unit,distance,dot,mag} from '../assets/architecture/site-plan.js';
 
 const drivable=['residential','tertiary','primary','secondary','service'];
-const segments=ways=>ways.flatMap(({id,points,kind})=>points.slice(1).map((b,i)=>({id,kind,a:points[i],b,i})));
+const segments=ways=>ways.flatMap(({id,points,kind})=>points.slice(1).map((b,i)=>({id,kind,a:points[i],b,i,points})));
 const rural=segments(dl.ways.filter(w=>drivable.includes(w.kind)));
 const selected=new Set(candidates.map(([id])=>id));
 const urban=segments(bj.ways.filter(w=>w.id==='241746959'));
@@ -91,7 +92,7 @@ export function* surveyCases({extended=false}={}){
     if(lot.peak){inputs.height=lot.peak;sources.height='MP-183 / MP-182 · estimated peak'}
    }
    const name=lot.street&&no?lot.street+' '+no:({bardejov:'Bardejov','dlha-luka':'Dlhá Lúka',zborov:'Zborov'})[town]+' · '+id;
-   yield {key:id,name,town,original,inputs,appearance,ring,map,way,service};
+   yield {key:id,name,town,original,inputs,appearance,ring,map,local,way,service};
   }
  }
 }
@@ -121,7 +122,7 @@ function streetEvidence(key,name){
 // Interpretations are in the street-wall frame. Older roof notes use a
 // different frame in places. Don't treat those as independent matches.
 function overhead({key,name,town,original,inputs,appearance,way,service}){
- const {ridge,roof,state}=roofs[key]??{};
+ const {ridge,roof,state,obstructions}=roofs[key]??{};
  const {sheet,cover,tone}=surfaces[key]??{};
  const source='MP-167 · '+(sheet==='village'?'Zborov':('BARDEJOV_'+sheet))+' · '+key;
  const sources={...inputs.sources};
@@ -139,6 +140,10 @@ function overhead({key,name,town,original,inputs,appearance,way,service}){
   inputs.outbuildings=service;
   inputs.obstacles=inputs.obstacles.filter(ring=>!service.some(b=>b.ring===ring));
   sources.outbuildings='OSM · '+service.map(b=>b.id).join(', ')+' · nearby buildings';
+ }
+ if(obstructions){
+  inputs.obstacles=[...inputs.obstacles,...obstructions];
+  sources.obstacles=source+' · additional roof outlines beyond the gate, plus mapped neighbours';
  }
  if(ridge||roof){
   if(ridge){
@@ -198,36 +203,31 @@ export function studyExamples(){
  ];
  return [...examples,...synthetic.map(([key,name,sk,inputs])=>({key,name,sk,inputs:{id:key,...inputs}}))];
 }
-// These inferred lots are convex trapezoids. Project both onto every edge
-// normal so shared boundaries and survey rounding don't count as overlap.
-function overlap(a,b){
- return [a,b].every(ring=>ring.every((p,i)=>{
-  const axis=unit(perp(sub(p,ring[(i+1)%ring.length])));
-  const u=a.map(q=>dot(q,axis)),v=b.map(q=>dot(q,axis));
-  return Math.min(Math.max(...u),Math.max(...v))-Math.max(Math.min(...u),Math.min(...v))>.1;
- }));
-}
-
-// Evaluate each house independently, then put its yard back in the source
-// map. A plausible isolated property can still take its neighbour's land.
+// Each survey has its own map origin. Never compare across local frames.
+// Keep derived boundaries out of the observations and the JSON editor.
 export function surveyReport(){
- const rows=[],placed=[];
- for(const site of surveyCases({extended:true})){
-  const {key,town,map}=site;
-  const row=overhead(site);
-  rows.push(row);
-  const p=layoutDetached(row.inputs);
-  if(!p.ok){row.problem=p.problem;continue}
-  const gap=p.walk.path[2][1]-p.walk.gate[1];
-  if(gap>6.25)row.gap=+gap.toFixed(1);
-  if(p.entrance.steps>=10)row.steps=p.entrance.steps;
-  const lot=p.parcel.map(map);
-  for(const {parcel,other} of placed){
-   if(other.town!==town||!overlap(lot,parcel))continue;
-   (row.neighbours??=[]).push(other.key);
-   (other.neighbours??=[]).push(row.key);
+ const sites=Array.from(surveyCases({extended:true}));
+ const rows=sites.map(overhead);
+ for(const town of new Set(rows.map(r=>r.town))){
+  const local=sites.flatMap((site,i)=>site.town===town?[{...site,row:rows[i],inputs:rows[i].inputs}]:[]);
+  const results=layoutStreet(local);
+  for(const [i,{plan:p,limits,adjusted,neighbours}] of results.entries()){
+   const {row}=local[i];
+   if(!p.ok){row.problem=p.problem;continue}
+   if(limits.length){row.limits=limits;row.adjusted=adjusted}
+   if(neighbours.length)row.neighbours=neighbours;
+   const gap=p.walk.path[2][1]-p.walk.gate[1];
+   if(gap>6.25)row.gap=+gap.toFixed(1);
+   if(p.entrance.steps>=10)row.steps=p.entrance.steps;
+   // The Lab can project nearby houses from the same survey without
+   // storing additional copies of their plans or their observations.
+   const {map,way}=local[i],origin=map([0,0]);
+   let start=way.i,end=start+1;
+   while(start>0&&mag(sub(way.points[start],origin))<65)start--;
+   while(end<way.points.length-1&&mag(sub(way.points[end],origin))<65)end++;
+   row.frame={origin,right:sub(map([1,0]),origin),road:way.id,
+    centreline:way.points.slice(start,end+1).map(local[i].local)};
   }
-  placed.push({parcel:lot,other:row});
  }
  return rows;
 }
