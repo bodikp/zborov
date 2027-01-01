@@ -364,7 +364,9 @@ export function buildMikulas(batch,study=null){
   const bay=elevation(b,wall(-5.27,17.63));
   if(study){
     for(const sign of [-1,1])bay.box('render',chalk,sign*3.33,8.86,-2.15,.78,17.72,4.3);
-    bay.box('bandStone',stone,0,.12,-2.15,6,.24,4.3);
+    // Meet the inlaid nave pavement at z=13.45. A 120 mm overlap
+    // between coplanar top faces made a black line across the sill.
+    bay.box('bandStone',stone,0,.12,-2.09,6,.24,4.18);
     study.piercedWall(bay,-3,3,6.14,[[0,0,4.58,5.31,1.83,0]],.64);
     study.piercedWall(bay,-3,3,17.72,[[0,7.76,3.19,8.22,3.19*.59,5]],.64,6.14);
   }else{
@@ -373,7 +375,14 @@ export function buildMikulas(batch,study=null){
   hip(bay,'clay',0x843122,0,-2.17,7.78,5.06,17.72,2.79,2.08);
   bay.box('metal',0x59443b,0,17.77,.338,7.88,.155,.18);
   bay.box('bandStone',stone,0,17.61,0,7.81,.19,.58);
-  bay.box('dressedCourse',0xd4b697,0,3.67,0,6.11,7.34,.16);
+  if(study){
+    // Recess the same pair of leaves between the two porch faces. The
+    // photographed outer step is 20 mm above the inner pavement.
+    const course=(x,y,w,h)=>bay.box('dressedCourse',0xd4b697,x,y,-.15,w,h,.46);
+    for(const s of [-1,1])course(s*2.145,1.505,1.82,3.01);
+    course(0,5.175,6.11,4.33);
+    course(0,.13,2.47,.26);
+  }else bay.box('dressedCourse',0xd4b697,0,3.67,0,6.11,7.34,.16);
   bay.box('bandStone',stone,0,7.41,.075,6.4,.17,.42);
   light(bay,0,7.76,3.19,8.22,0,0xbe9d80,true,5);
   for(const s of [-1,1]){
@@ -385,7 +394,22 @@ export function buildMikulas(batch,study=null){
     bay.quad('bandStone',stone,[s*3.26-.46,16.71,1.23],[s*3.26+.46,16.71,1.23],
       [s*3.26+.46,17.43,-.1],[s*3.26-.46,17.43,-.1]);
   }
-  southPortal(bay);
+  southPortal(bay,!!study);
+  if(study){
+    // Plain reverse inferred from the external joinery. No evidence
+    // for the detail on the concealed faces.
+    b.part(name+'.porch.leaves');
+    const inner=elevation(b,wall(-5.27,17.63,pi));
+    inner.arch('varnishedWood',0x382124,0,3.01,.39,2.47,1.211,1.21,.09,stone,false);
+    inner.box('varnishedWood',0x382124,0,3.01,.392,2.55,.128,.138);
+    for(const s of [-1,1]){
+      inner.box('varnishedWood',0x382124,s*1.21,1.635,.19,.134,2.75,.543);
+      inner.box('varnishedWood',0x382124,s*.618,1.635,-.075,1.234,2.75,.268);
+      inner.box('varnishedWood',0x382124,s*.599,1.635,.069,1.117,2.617,.022);
+    }
+    inner.box('varnishedWood',0x382124,0,1.635,.079,.065,2.75,.084);
+    b.part(name+'.porch');
+  }
   for(const side of [-1,1]){
     // Foliated crockets on the projecting buttresses.
     for(let j=0;j<7;j++){

@@ -143,3 +143,18 @@ test('The gallery has three columns on each return with paving under every base'
     assert.equal(first([x,.25,z],[x,.235,z]),'pavement');
   }
 });
+
+test('The outer leaves close the passage without a masonry wall between their faces',()=>{
+  for(const dx of [-.88,-.2,.2,.88])for(const y of [.37,1.61,2.8]){
+    const x=-5.27+dx;
+    assert.equal(first([x,y,16.84],[x,y,17.89]),'porch.leaves');
+    assert.equal(first([x,y,17.54],[x,y,17.2]),undefined);
+    assert.equal(first([x,y,17.701],[x,y,17.832]),undefined);
+  }
+  // Inspect the floor through the open leaf so the ray misses the leaf bottom.
+  const folded=study(true).objects;
+  for(const [z,part] of [[13.39,'pavement'],[13.51,'porch'],[17.08,'porch']]){
+    const ray=new Raycaster(new Vector3(...project(-6.11,.29,z)),new Vector3(0,-1,0),0,.06);
+    assert.deepEqual(ray.intersectObjects(folded,false).map(hit=>hit.object.name),[part]);
+  }
+});

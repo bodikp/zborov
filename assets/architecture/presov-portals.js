@@ -95,14 +95,17 @@ function entrancePlanting(f){
   garland(f,spine,4+1.586*Math.PI,153985168);
 }
 
-export function southPortal(f){
+export function southPortal(f,through=false){
   entrancePlanting(f);
   stoop(f);
   // Continuous limestone reveals around the pointed outer arch. A curved
   // section follows the jamb through the spring instead of a flat trim strip.
   const mould=[[2.612,.081],[2.571,.154],[2.537,.18],[2.496,.18],[2.467,.146],
     [2.422,.145],[2.394,.168],[2.351,.181],[2.318,.17],[2.291,.16]];
-  f.pane(stone,0xcfb294,0,1.832,.159,4.59,3.296);
+  if(through){
+    for(const s of [-1,1])f.pane(stone,0xcfb294,s*1.765,1.597,.159,1.06,2.826);
+    f.pane(stone,0xcfb294,0,3.245,.159,4.59,.47);
+  }else f.pane(stone,0xcfb294,0,1.832,.159,4.59,3.296);
   for(const s of [-1,1]){
     const pt=(k,[r,z])=>{
       const a=k*Math.PI/96;
