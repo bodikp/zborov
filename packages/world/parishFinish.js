@@ -439,22 +439,16 @@ function parishBays(P,hips){
  else bay([[6.423,-14.821],[9.884,-14.821],[11.946,-16.394],[11.946,-19.517],[10.46,-21.419],[6.421,-21.7]],[8.77,-18.124],9.22,2.139,copper,[1,2,3])
  bay([[4.766,-21.556],[7.12,-21.709],[8.96,-23.244],[8.96,-26.131],[6.171,-28.134],[4.784,-28.134]],[5.955,-24.837],8.944,2.365,copper,[2,3])
  bay([[-6.421,-22.44],[-8.616,-22.224],[-10.192,-20.993],[-10.192,-18.124],[-8.698,-16.58],[-6.412,-16.58]],[-7.813,-19.471],9.016,1.873,copper,[1,2,3])
- bay([[-6.411,-16.782],[-9.318,-16.782],[-9.318,-7.86],[-6.408,-7.86]],[-6.387,-11.961],7.312,2.283,copper,[])
+ if(!hips)bay([[-6.411,-16.782],[-9.318,-16.782],[-9.318,-7.86],[-6.408,-7.86]],[-6.387,-11.961],7.312,2.283,copper,[])
 }
 
 
 // Façades beside the tower, visible in M02, M03 and LM-ANNE-38.
 // Infer the obscured rear pitches, retaining the surveyed nave footprint.
-function shoulders(P,south){
+function shoulders(P){
  for(const side of [-1,1]){
   const {B,Q}=P.turned(0,0,side*half)
   const edge=(z,h,x)=>[z*side,h,x]
-  if(south&&side>0){
-   Q('wall',ivory,edge(4.253,0,4.25),edge(4.253,0,7.19),edge(4.253,10.536,7.19),edge(4.253,10.536,4.25))
-   P.block('plain',0x232527,5.794,7.798,-4.217,.464,.646,.087)
-   P.block('metal',lead,5.794,7.461,-4.183,.555,.034,.172)
-   continue
-  }
   Q('facade',ivory,edge(4.253,0,7.19),edge(8.29,0,7.19),edge(8.29,8.671,7.19),edge(4.253,10.536,7.19))
   Q('wall',ivory,edge(4.253,0,4.25),edge(4.253,0,7.19),edge(4.253,10.536,7.19),edge(4.253,10.536,4.25))
   Q('metal',copper,edge(4.232,10.55,4.19),edge(4.232,10.55,7.39),edge(8.54,8.652,7.39),edge(8.54,8.652,4.19))
@@ -476,7 +470,7 @@ function tower(P,study){
  const B=P.block,D=P.round
  const [lower,upper]=study?.supports??[6.38,12.59]
  parishBays(P,study?.hips)
- shoulders(P,study)
+ if(!study)shoulders(P)
  // M01 and M03 constrain the pitch. Keep the plan fixed to the
  // surveyed perimeter, including the short hip at the tower.
  const raise=study?.roof?.eave??0
@@ -627,7 +621,7 @@ function tower(P,study){
  }
  // Weatherings along the nave supports return into the body of the wall.
  for(const s of [-1,1])for(const z of [-8.43,-13.59,-18.75,-23.91]){
-  if(study&&s>0&&z>-15)continue
+  if(study&&z>-15)continue
   const {Q,B}=P.turned(6.55*s,z,s*half)
   B('wall',stone,0,4.6,.434,1.121,.117,.904)
   Q('metal',0x858987,[-.59,6.909,.936],[.59,6.909,.936],[.59,7.614,-.06],[-.59,7.614,-.06])

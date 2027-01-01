@@ -321,3 +321,47 @@ test('report off-surface controls without fitting away their error or treating a
   const missing=sculptureAudit(cameras,data);
   assert.ok(missing.find(r=>r.mark==='nose').over5mm);
 });
+
+test('photographed openings remain visible past the nearer masonry',()=>{
+  // Trace from the registered cameras, including the leaf state in each
+  // source. A projected mark can match while hidden by a nearer wall.
+  const probes=[];
+  function probe(id,x,y,surface,near,far){
+    const {camera,width,height,roles}=cameras[id];
+    const view=applyView(new PerspectiveCamera(),camera,width,height);
+    const origin=survey(...camera.eye);
+    const p=new Vector3(2*x/width-1,1-2*y/height,0).unproject(view);
+    const ray=new Ray(origin,survey(p.x,p.y,p.z).sub(origin).normalize());
+    probes.push({id,x,y,ray,roles,surface,near,far,distance:Infinity});
+  }
+  probe('M02',478,805,'west wings · wall',-.17,-.07);
+  probe('M02',492,805,'west wings · plain',-.43,-.23);
+  probe('M02',505,805,'west wings · wall',-.17,-.07);
+  probe('M03',35,948,'west wings · oak',-6.44,-6.18);
+  probe('M03',173,758,'west wings · wall',-2.4,-1.8);
+  probe('LM-MARG-06',750,2214,'side entrance · wall',-8.9,-8.53);
+  probe('LM-MARG-06',925,2202,'side entrance · oak',-9.2,-8.93);
+  // A vertical scan through the soffit, sanctuary intrados and rear wall.
+  probe('LM-153',1235,699,'trim · wall',-5.1,-4.5);
+  probe('LM-153',1235,712,'St Margaret · wall',-21,-20);
+  probe('LM-153',1235,727,'St Margaret · wall',-27,-26.6);
+  const point=new Vector3();
+  for(const {name,role,vertices,faces} of parishGeometry()){
+    const active=probes.filter(p=>p.roles.includes(role));
+    if(!active.length)continue;
+    const vs=[];
+    for(let j=0;j<vertices.length;j+=3)vs.push(survey(vertices[j],vertices[j+1],vertices[j+2]));
+    for(let i=0;i<faces.length;i+=3){
+      const a=vs[faces[i]],b=vs[faces[i+1]],c=vs[faces[i+2]];
+      for(const p of active){
+        if(!p.ray.intersectTriangle(a,b,c,false,point))continue;
+        const d=point.distanceToSquared(p.ray.origin);
+        if(d<p.distance)Object.assign(p,{distance:d,name,z:point.z});
+      }
+    }
+  }
+  for(const {id,x,y,surface,near,far,z,name} of probes){
+    assert.ok(name?.endsWith(surface)&&near<z&&z<far,
+      id+' ('+x+', '+y+') hit '+name+' at z='+z);
+  }
+});

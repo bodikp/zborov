@@ -8,7 +8,7 @@ import {parishDoorLeaf} from './parishFinish.js'
 import {glazedDoor,innerDoor,cupPosition,lampPoint,westVault,vaultSegments} from './parishInterior.js'
 import {painter} from './villageCraft.js'
 import {sculpture,sculptureMarks} from './parishSculpture.js'
-import {sideAnnex} from './parishAnnex.js'
+import {sideAnnex,westReturns} from './parishAnnex.js'
 
 export const entrance={halfWidth:1.30,spring:2.12,crown:3.47,front:1.08,floor:.116}
 const dimensions={
@@ -146,7 +146,8 @@ function fold(vertices,side,inside){
 export function parishGeometry(){
  const groups=frames.map(()=>new Group())
  landmarks({},groups,[],true,true,dimensions)
- const parts=[['church',groups[2]],['chapel',groups[3]],['annex',sideAnnex(frames[2],dimensions)]]
+ const returns=westReturns(frames[2])
+ const parts=[['annex',returns],['church',groups[2]],['chapel',groups[3]],['annex',sideAnnex(frames[2],dimensions)]]
  for(const side of [-1,1]){
   parts.push([side>0?'right':'left',parishDoorLeaf(frames[2],side),side])
   parts.push(['inner',innerLeaf(side),side])
@@ -155,7 +156,7 @@ export function parishGeometry(){
  for(const [role,group,side] of parts)group.traverse(m=>{
   if(!m.isMesh||m.name==='St Margaret · glass')return
   const geo=m.geometry,vertices=Array.from(geo.attributes.position.array)
-  if(role!=='chapel')align(vertices,role==='annex')
+  if(role!=='chapel'&&group!==returns)align(vertices,role==='annex')
   const part={name:m.name,faces:Array.from(geo.index.array)}
   meshes.push({role:side?role+'Shut':role,...part,vertices})
   if(side)meshes.push({role:role+'Folded',...part,vertices:fold(vertices,side,role==='inner')})

@@ -818,7 +818,10 @@ function retable(P,study){
     P.face('wall',warm,edge(i,d,true),edge(i,d),edge(i+1,d),edge(i+1,d,true))
    }
   }
-  B('wall',warm,.768,.897,-23.55,.147,.914,.566)
+  // A narrow pair at the right edge and an open centre below the
+  // slab. The reverse of the table is obscured from the entrance.
+  for(const x of [.612,.804])for(const z of [-23.324,-23.776])
+   B('wall',warm,x,.897,z,.084,.914,.114)
   B('wall',warm,0,.478,-23.55,1.705,.076,.578)
   B('wall',warm,0,1.323,-23.55,1.705,.081,.578)
  }else{
@@ -1004,6 +1007,10 @@ function chancel(P,study){
   if(light){
    // LM-153 shows furniture against both paneled backs. Seat depth,
    // concealed ends and supports are provisional.
+   for(const u of [1.885,2.61,3.58]){
+    B('oak',walnut,s*u,1.078,-26.103,.106,1.276,.271)
+    B('oak',oak,s*u,1.704,-26.097,.149,.076,.296)
+   }
    B('oak',oak,s*3.112,1.003,-25.88,2.146,.088,.645)
    B('oak',walnut,s*3.112,.876,-25.673,2.091,.168,.09)
    for(const u of [2.142,3.112,4.082])B('oak',walnut,s*u,.703,-25.891,.092,.528,.528)
@@ -1077,7 +1084,7 @@ export function parishInterior(P,study){
    const z=!study?-6.33-i*1.14:right?
     (near?-5.89-i*1.015:-10.76-(i-4)*1.14):
     (near?-5.99-i*.858:-11.35-(i-6)*.936)
-   const shift=study&&right?(near?.38:.23):0
+   const shift=study&&right?(near?.428:.23):0
    // The pier at z=-13 occupies part of the outer ends on both sides.
    // Shorten only the affected pews, leaving their aisle ends in line.
    const cut=study&&z> -13.62&&z-.7< -12.53?(right ? .26 : .92):0
@@ -1091,15 +1098,18 @@ export function parishInterior(P,study){
    }
    B('wood',0xb67331,centre,.612,z-.306,2.904-cut,.091,.624)
    B('plain',0xa91416,centre,.684,z-.289,2.852-cut,.057,.506)
-   B('wood',0xa15c29,centre,1.128,z,3.044-cut,.082,.215)
-   B('oak',0xe09a54,centre,1.102,z+.104,3.057-cut,.026,.027)
+   // The ends of the front pews show open space below narrow arm
+   // rails, with heavier coping only on the taller bank dividers.
+   const openEnd=study&&near
+   B('wood',0xa15c29,centre,1.128,z,3.044-cut,openEnd?.06:.082,openEnd?.137:.215)
+   B('oak',0xe09a54,centre,1.102,z+(openEnd?.066:.104),3.057-cut,.026,.027)
    for(const u of [1.247,4.211-cut]){
     const x=(u-shift)*s
     B('oak',0x61260f,x,.664,z-.008,.109,.904,.143)
     B('oak',0x6e2e11,x,.385,z-.531,.094,.421,.091)
     B('oak',0x813918,x,.215,z-.244,.137,.162,.723)
-    B('oak',0x813918,x,.931,z-.238,.127,.117,.628)
-    B('oak',0xc47b37,x,.989,z-.248,.14,.035,.655)
+    B('oak',0x813918,x,.931,z-.238,openEnd?.102:.127,openEnd?.074:.117,.628)
+    B('oak',0xc47b37,x,openEnd?.978:.989,z-.248,openEnd?.113:.14,.035,.655)
     // Rounded nosing and shaped inset on the aisle end, clear of the aisle.
     P.strip('oak',0xb46a2f,10,(i,end)=>{
      const t=PI*i/10
@@ -1116,7 +1126,7 @@ export function parishInterior(P,study){
   }
   if(study){
    // Gallery returns and the stepped capital on the first nave pier.
-   const x=s*(study.clearance&&s>0?4.45:study.fittings&&s<0?3.97:4.13)
+   const x=s*(study.clearance&&s>0?4.45:study.fittings&&s<0?4.082:4.13)
    B('wall',shell,x,1.83,-13,1.1,3.41,.94)
    for(const [y,w] of [[3.41,1.17],[3.49,1.26],[3.57,1.32],[3.77,1.17],[3.94,1.39],[4.02,1.47],[4.10,1.56]])
     B('wall',warm,x,y,-13,w,y===3.77?.342:.084,1.12)
@@ -1133,7 +1143,7 @@ export function parishInterior(P,study){
  if(study?.gallery){
   // LM-153 constrains the soffit, arch and capitals. Complete the return
   // to the west passage with a plain deck. Its reverse is unphotographed.
-  portal(P,-5.389,1.6,2.352,.814,3.58,-.361)
+  portal(P,-5.389,1.6,2.352,.868,3.58,-.361)
   for(const s of pair){
    B('wall',shell,s*2.408,2.91,-5.57,1.616,1.35,.364)
    B('wall',shell,s*2.56,1.841,-4.75,1.296,3.482,1.322)

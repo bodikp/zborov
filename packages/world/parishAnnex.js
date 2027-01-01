@@ -40,9 +40,18 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
       B('wall',ivory,0,-.104,.43,w-.06,.186,1.39);
       B('metal',lead,0,h-.126,-.065,w,.05,.157);
     }
-    const openings=i===0?[door-(x+X)/2]:i===2?[0,1,2].map(j=>(z+Z)/2-lights[0]+lights[1]*j):[];
+    if(i===0){
+      // The broad mouth of the recess and the narrower leaf frame are
+      // distinct in both obliques. The paving continues to the sill.
+      const c=door-(x+X)/2-.124;
+      wall(start,c-.73,-.26,h-.08);
+      wall(c+.73,w/2+.04,-.26,h-.08);
+      porchDoor({B,Q},c,h-.08,axis.head);
+      continue;
+    }
+    const openings=i===2?[0,1,2].map(j=>(z+Z)/2-lights[0]+lights[1]*j):[];
     for(const c of openings){
-      const r=i?.157:.543,b=i?.76:.08,t=i?lights[2]-r:axis.head-r;
+      const r=.157,b=.76,t=lights[2]-r;
       wall(start,c-r,-.26,h-.08);
       wall(c-r,c+r,-.26,b);
       wall(c-r,c+r,t+r,h-.08);
@@ -57,24 +66,11 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
       }
       B('plain',lead,c,(t+b)/2,-.39,2*r,t-b,.025);
       B('metal',lead,c,b,-.235,2*r+.04,.045,.33);
-      if(i){
-        B('wall',ivory,c,b-.056,-.12,.391,.082,.36);
-        B('metal',lead,c,b-.008,-.027,.397,.023,.19);
-        B('metal',wood,c,(b+t)/2,-.25,.017,t-b,.038);
-        for(const side of [-1,1])B('metal',lead,c+side*.087,(b+t)/2,-.128,.015,t-b,.025);
-        for(const y of [b+.12,t-.11])B('metal',lead,c,y,-.115,.32,.018,.023);
-      }
-      else{
-        for(const s of [-1,0,1])B('oak',wood,c+s*(r-.036),(b+t+r*(1-Math.abs(s)))/2,-.345,.072,t-b+r*(1-Math.abs(s)),.09);
-        for(const y of [t,b+.52])B('oak',wood,c,y,-.34,r*2,.078,.098);
-        for(const s of [-1,1])B('oak',wood,c+s*r/2,b+.245,-.355,r-.04,.49,.065);
-        B('metal',lead,c-.085,.96,-.287,.03,.185,.058);
-        // Only the two visible courses, with a thin lip at the door.
-        B('wall',ivory,c,.054,-.144,2*r+.13,.049,.43);
-        B('wall',ivory,c,.014,-.122,2*r+.17,.031,.51);
-        for(const side of [-1,1])for(let j=0;j<4;j++)
-          B('oak',wood,c+side*(.078+.106*j),.342,-.309,.097,.408,.055);
-      }
+      B('wall',ivory,c,b-.056,-.16,.363,.082,.245);
+      B('metal',lead,c,b-.008,-.102,.369,.023,.241);
+      B('metal',wood,c,(b+t)/2,-.25,.017,t-b,.038);
+      for(const side of [-1,1])B('metal',lead,c+side*.087,(b+t)/2,-.128,.015,t-b,.025);
+      for(const y of [b+.12,t-.11])B('metal',lead,c,y,-.115,.32,.018,.023);
     }
     wall(start,w/2+.04,-.26,h-.08);
   }
@@ -93,6 +89,38 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
   return group;
 }
 
+// Section through the door in LM-MARG-06 and -31. The buried ends
+// of the returns and the concealed back of the frame are estimates.
+function porchDoor({B,Q},c,top,head){
+  const plaster=0xeee8d9,oak=0x63361e,lead=0x494747;
+  const t=head-.6,r=.608,b=.08;
+  const point=(i,w,h,d)=>[c+w*Math.sin(i*Math.PI/24),t+h*Math.cos(i*Math.PI/24),d];
+  const outer=i=>point(i,.73,.617,-.12);
+  const back=i=>point(i,r,.60,-.719);
+  const light=i=>point(i,r-.106,.496,-.722);
+  for(let i=-12;i<12;i++){
+    const p=outer(i),q=outer(i+1);
+    Q('wall',plaster,p,q,[q[0],top,-.12],[p[0],top,-.12]);
+    Q('wall',plaster,p,back(i),back(i+1),q);
+    Q('oak',oak,back(i),light(i),light(i+1),back(i+1));
+    Q('plain',lead,light(i),[c,t,-.753],[c,t,-.753],light(i+1));
+  }
+  for(const side of [-1,1]){
+    const x=c+side*r/2;
+    Q('wall',plaster,outer(side*12),[c+side*.73,b,-.12],[c+side*r,b,-.719],back(side*12));
+    B('plain',lead,x,(b+t)/2,-.761,r,t-b,.045);
+    B('oak',oak,x,(b+.716)/2,-.712,r,.716-b,.081);
+    for(const sign of [-1,1])
+      B('oak',oak,x+sign*(r/2-.052),(b+t)/2,-.683,.104,t-b,.092);
+    for(const y of [b+.066,.729,t])B('oak',oak,x,y,-.679,r,.115,.106);
+    for(let k=-1;k<=1;k++)B('oak',oak,x+k*.127,.425,-.666,.116,.459,.029);
+    B('oak',oak,c+side*.049,t+.269,-.691,.098,.56,.074);
+  }
+  B('metal',lead,c-.061,1.134,-.612,.031,.185,.068);
+  B('wall',plaster,c,.054,-.459,1.435,.05,.613);
+  B('wall',plaster,c,.01,-.409,1.465,.045,.769);
+}
+
 // Recesses in the outer masonry. Inner embrasures still need a reverse view.
 function southLights(P,hips,nave){
   const {B,Q}=P.turned(6.18,0,Math.PI/2);
@@ -105,19 +133,6 @@ function southLights(P,hips,nave){
   B('metal',lead,9.38,7.626,.263,12.68,.11,.185);
   Q('metal',lead,[3.04,7.68,.34],[15.72,7.68,.34],[15.72,8.16,-.64],[3.04,8.16,-.64]);
   {
-    // Tower return. Upper pitch and the low projecting cap are distinct in M02.
-    const wing=P.turned(0,-3.06,0);
-    wing.Q('metal',lead,[4,9.57,-.08],[6.43,8.52,-.08],[6.43,7.64,-1.32],[4,8.94,-1.32]);
-    wing.Q('wall',stone,[4,7.38,-.11],[6.3,7.38,-.11],[6.3,8.52,-.11],[4,9.57,-.11]);
-    wing.Q('wall',stone,[6.3,7.38,-.11],[6.3,7.38,-1.32],[6.3,7.64,-1.32],[6.3,8.52,-.11]);
-    wing.Q('metal',lead,[4,8.03,.28],[6.5,7.12,.28],[6.5,7.12,-1.29],[4,8.03,-1.29]);
-    wing.B('metal',lead,5.17,7.05,.21,2.62,.105,.155);
-    // Small square opening on the west wall. Four masonry strips around the reveal.
-    for(const [l,r,b,t] of [[3.74,4.44,-.28,7.04],[4.88,6.18,-.28,7.04],
-        [4.44,4.88,-.28,5.32],[4.44,4.88,5.87,7.04]])
-      wing.B('wall',stone,(l+r)/2,(t+b)/2,-.04,r-l,t-b,.24);
-    wing.B('plain',lead,4.66,5.595,-.123,.44,.55,.04);
-    wing.B('metal',lead,4.66,5.32,.064,.53,.054,.216);
     B('wall',stone,3.65,2.58,.23,.82,5.52,.57);
     for(const v of [3.48,5.32]){
       B('wall',stone,3.65,v,.28,.89,.118,.65);
@@ -150,7 +165,7 @@ function southLights(P,hips,nave){
   for(const y of [4.45,5.56,6.83])B('metal',lead,shaft,y,.15,.203,.064,.32);
   const pier=(l,r,b,t)=>B('wall',stone,(l+r)/2,(b+t)/2,-.22,r-l,t-b,.44);
   for(const c of nave.slice(1)){
-    const r=.46,b=2.81,t=nave[0]-r*Math.sqrt(1.72);
+    const r=.46,b=2.99,t=nave[0]-r*Math.sqrt(1.72);
     pier(from,c-r,-.35,7.38);
     pier(c-r,c+r,-.35,b);
     pier(c-r,c+r,t+.69,7.38);
@@ -169,7 +184,7 @@ function southLights(P,hips,nave){
       Q('wall',stone,[c+s*r,b,0],[c+s*.4,b,-.205],[c+s*.4,t,-.205],[c+s*r,t,0]);
     }
     B('plain',lead,c,(b+t)/2,-.225,.8,t-b,.04);
-    for(const h of [3.78,4.55])B('oak',stone,c,h,-.183,.805,.055,.052);
+    for(const h of [4.018,4.823])B('oak',stone,c,h,-.183,.805,.055,.052);
     B('metal',lead,c,b,.016,1.2,.074,.49);
   }
   pier(from,15.7,-.35,7.38);
@@ -187,4 +202,85 @@ function southLights(P,hips,nave){
       Q('wall',stone,[x,frontHeight,depth],[x,frontHeight,0],[x,backHeight-.02,0],[x,frontHeight+.088,depth]);
     }
   }
+}
+
+// M02 and M03 show different setbacks at the foot of the tower. Build
+// both in final parish coordinates. The south wall correction belongs
+// only to the long wall beyond them. The hidden pitches are estimates.
+export function westReturns([u,v,y,a]){
+  const group=new Group(),P=painter({},group,[],'St Margaret west wings');
+  P.trace('51103422');
+  P.frame(u,v,a,y);
+  const {B,Q}=P.turned(0,0,0);
+  const plaster=0xe5dfd5,lead=0x555655,wood=0x63361e;
+  const wall=(x1,x2,b,t,front,depth=.3)=>{
+    B('wall',plaster,(x1+x2)/2,(b+t)/2,front-depth/2,x2-x1,t-b,depth);
+  };
+  const sheet=(p,q,r,s,thickness=.087)=>{
+    const down=([x,y,z])=>[x,y-thickness,z];
+    Q('metal',lead,p,q,r,s);
+    Q('metal',lead,down(s),down(r),down(q),down(p));
+    for(const [a,b] of [[p,q],[q,r],[r,s],[s,p]])
+      Q('metal',lead,a,down(a),down(b),b);
+  };
+
+  // M02. The low hipped cap projects ahead of the nave eave. Behind
+  // the hip the gable meets the main roof at a different, higher rake.
+  wall(2.36,3.686,-.32,6.274,-.11);
+  wall(4.045,5.36,-.32,6.274,-.11);
+  wall(3.686,4.045,-.32,4.907,-.11);
+  wall(3.686,4.045,5.314,6.274,-.11);
+  B('plain',lead,3.8655,5.11,-.357,.364,.419,.048);
+  B('metal',lead,3.8655,4.899,-.193,.409,.048,.311);
+  B('wall',plaster,5.21,2.977,-1.69,.3,6.594,3.16);
+  const hip=[2.57,8.17,-2.397],end=[5.59,6.348,.12];
+  sheet([2.36,6.348,.12],end,hip,[2.36,8.17,-2.397]);
+  sheet(end,[5.59,6.348,-3.362],[2.57,8.17,-3.362],hip);
+  B('metal',lead,3.97,6.27,.132,3.28,.105,.113);
+  B('metal',lead,5.601,6.27,-1.631,.108,.105,3.535);
+  const rake=[2.36,9.44,-2.467],corner=[5.19,8.008,-2.467];
+  Q('wall',plaster,[2.36,6.02,-2.467],[5.19,6.02,-2.467],corner,rake);
+  sheet(rake,corner,[5.19,8.008,-3.31],[2.36,9.44,-3.31]);
+  Q('wall',plaster,[5.19,6.02,-2.467],[5.19,6.02,-3.31],[5.19,8.008,-3.31],corner);
+
+  // M03. A north door faces west on the set-back wing. The broad
+  // roof returns to the nave behind the stepped corner buttress.
+  const front=-6.12,door=-8.62,r=.642;
+  wall(-9.43,door-r,-.4,6.34,front);
+  wall(door+r,-6.27,-.4,6.34,front);
+  wall(door-r,door+r,2.398,6.34,front);
+  wall(door-r,door+r,-.4,.104,front);
+  B('oak',wood,door,1.25,front-.207,2*r,2.304,.065);
+  for(const s of [-1,1]){
+    B('wall',plaster,door+s*(r+.088),1.198,front,.176,2.45,.2);
+    B('oak',wood,door+s*.569,1.26,front-.151,.116,2.312,.062);
+  }
+  B('wall',plaster,door,2.493,front,1.635,.19,.238);
+  B('wall',plaster,door,2.613,front+.063,1.769,.092,.311);
+  B('metal',lead,door,2.687,front+.099,1.822,.056,.356);
+  B('wall',plaster,door,.018,front+.117,1.784,.173,.594);
+  B('wall',plaster,-9.284,2.97,-11.53,.292,6.74,10.82);
+  B('wall',plaster,-7.91,2.97,-16.78,3.01,6.74,.26);
+  const eave=[-9.62,6.48,-5.974],seam=[-6.544,8.143,-5.974];
+  Q('wall',plaster,[-9.43,6.32,front],[-6.27,6.32,front],[-6.27,8.23,front],[-9.43,6.526,front]);
+  sheet(eave,seam,[-6.544,8.143,-16.956],[-9.62,6.48,-16.956]);
+  B('metal',lead,-9.62,6.389,-11.465,.125,.125,11.02);
+  // The short north return meets the existing nave pitch above
+  // the door roof. The buttress continues down past the lower drip.
+  B('wall',plaster,-6.765,3.822,-4.389,.42,8.252,3.711);
+  const base=[-7.084,8.037,-2.464],apex=[-4.523,9.717,-2.464];
+  sheet(base,apex,[-4.523,9.717,-4.402],[-7.084,8.037,-4.402]);
+  Q('wall',plaster,[-6.975,-.29,-2.53],[-4.513,-.29,-2.53],[-4.513,9.627,-2.53],[-6.975,7.988,-2.53]);
+  const {B:post,Q:face}=P.turned(-6.79,-2.88,-Math.PI/4);
+  post('wall',plaster,0,3.034,.12,1.029,6.69,1.671);
+  for(const [h,rise,d] of [[3.172,.26,1.075],[6.42,.837,1.022]]){
+    post('wall',plaster,0,h-.058,d-.172,1.127,.12,.426);
+    face('metal',lead,[-.592,h,d+.09],[.592,h,d+.09],[.592,h+rise,-.604],[-.592,h+rise,-.604]);
+    for(const s of [-1,1]){
+      const x=s*.516;
+      face('wall',plaster,[x,h-.045,d],[x,h-.045,-.604],[x,h+rise,-.604],[x,h+.036,d]);
+    }
+  }
+  P.finish();
+  return group;
 }

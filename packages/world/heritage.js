@@ -417,7 +417,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false,reconstructio
  if(!modern)B('wall',cream,.1,4.5,-25,10.14,10.05,8.53,0,true,.82,[0,1,2,3])
  R('metal',lead,0,9.4,-25,11,9.6,3,.15,4)
  for(let j of [-1,1])for(let z of [-6.21,-11.37,-16.53,-21.69]){
-   if(reconstruction&&j>0&&z>=-16.53)continue
+   if(reconstruction&&z>=-16.53)continue
    bay(j*6.55,5.5,z,1.33,5,j*half,true,false,false,true)
    B('wall',cream,j*6.82,3.22,z-2.22,1.12,7.26,1.01,0,true,.82,[0,2,j>0?1:3])
  }
