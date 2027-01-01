@@ -4,6 +4,6 @@ import {buildMikulas} from './presov.js';
 import {tower} from './mikulas-tower.js';
 import {hall,piercedWall,furnishings} from './mikulas-interior.js';
 
-export function buildMikulasStudy(batch){
-  buildMikulas(batch,{tower,hall,piercedWall,furnishings});
+export function buildMikulasStudy(batch,{southDoorOpen=false}={}){
+  buildMikulas(batch,{tower,hall,piercedWall,furnishings:b=>furnishings(b,southDoorOpen)});
 }

@@ -13,15 +13,15 @@ const name='landmark.sk.presov.mikulas';
 
 // Carve each light through the wall. Keep the exterior jambs, bars and
 // glazing in their original coordinates. The rear mouldings sit just inside the room.
-export function piercedWall(f,left,right,height,holes,depth=.92){
+export function piercedWall(f,left,right,height,holes,depth=.92,floor=0){
   let cursor=left;
   function panel(a,b,lo,hi){
     if(b>a&&hi>lo)f.box('render',shell,(a+b)/2,(hi+lo)/2,-depth/2,b-a,hi-lo,depth);
   }
   for(const [x,y,width,h,rise=width*.72,lights=3] of [...holes].sort((a,b)=>a[0]-b[0])){
     const r=width/2, spring=y+h-rise,back=-depth;
-    panel(cursor,x-r,0,height);
-    panel(x-r,x+r,0,y);
+    panel(cursor,x-r,floor,height);
+    panel(x-r,x+r,floor,y);
     if(lights){
       // A reverse face and stone mullions behind the existing glass.
       f.arch('glass',0x61727a,x,y,-.12,width,h,rise,0,stone,true);
@@ -49,7 +49,7 @@ export function piercedWall(f,left,right,height,holes,depth=.92){
     }
     cursor=x+r;
   }
-  panel(cursor,right,0,height);
+  panel(cursor,right,floor,height);
 }
 
 // Sweep a moulded rib along the same surface as its two adjoining webs.
@@ -342,7 +342,123 @@ function chairs(f){
   }
 }
 
-export function furnishings(b){
+// The right leaf (looking out) is folded back in H05 and closed in D01.
+// Keep the reveal, fanlight and clear volume common to both visits.
+function southEntrance(b,open){
+  const frame=(z)=>elevation(b,wall(-5.27,z,pi));
+  const f=frame(12.58),doors=frame(13.49);
+  b.part(name+'.south.threshold');
+  // An elliptical soffit above a straight reveal. Close the two spandrels
+  // from each side, leaving the volume below the curve clear.
+  function head(face,x,r,spring,rise,depth,top){
+    for(const s of [-1,1]){
+      const pt=j=>[x+s*r*Math.cos(j*pi/32),spring+rise*Math.sin(j*pi/32)];
+      for(let j=0;j<16;j++){
+        const a=pt(j),c=pt(j+1);
+        for(const z of [0,-depth]){
+          const q=[[...a,z],[...c,z],[c[0],top,z],[a[0],top,z]];
+          face.quad('render',shell,...((s>0)===(z===0)?q.reverse():q));
+        }
+        const inner=[[...a,0],[...c,0],[...c,-depth],[...a,-depth]];
+        face.quad('render',shell,...(s>0?inner:inner.reverse()));
+        face.strip('bandStone',stone,a,c,.016,.084);
+      }
+    }
+  }
+  head(f,0,2.37,4.08,1.44,.91,5.97);
+  doors.box('render',shell,0,1.86,-.12,.15,3.72,.24);
+  for(const s of [-1,1]){
+    const u=.77*s;
+    doors.box('render',shell,s*1.9175,2.92,-.12,.905,5.84,.24);
+    head(doors,u,.695,2.91,.69,.24,3.72);
+    doors.arch('boards',wood,u,2.69,-.04,1.39,.91,.69,0,wood,false);
+    doors.box('joinery',wood,u,2.695,0,1.46,.115,.19);
+    for(const side of [-1,1])
+      doors.box('joinery',wood,u+side*.687,1.55,0,.052,2.66,.15);
+    const folded=open&&s===1;
+    // Swing one complete leaf about its outer jamb into the recess.
+    const leaf=folded?elevation(b,wall(-6.735,13.425,pi*1.303)):doors;
+    const cx=folded?.695:u,z=folded?0:-.044;
+    leaf.box('boards',wood,cx,1.437,z,1.39,2.39,.077);
+    for(const side of [-1,1])for(const h of [.876,2.005])
+      leaf.box('joinery',wood,cx+side*.322,h,z+.043,.537,.916,.052);
+  }
+  // Pierce the roundel through the full screen between the arched heads.
+  doors.box('render',shell,0,5.25,-.12,2.93,1.18,.24);
+  for(const s of [-1,1])doors.box('render',shell,s*.9675,4.19,-.12,.995,.94,.24);
+  for(let i=0;i<32;i++){
+    const pt=(k,r,z)=>{
+      const c=Math.cos(k*pi/16),d=Math.sin(k*pi/16);
+      const t=r||.47/Math.max(Math.abs(c),Math.abs(d));
+      return [c*t,4.19+d*t,z];
+    };
+    const course=(r1,z1,r2,z2)=>doors.quad('bandStone',stone,pt(i,r1,z1),pt(i+1,r1,z1),pt(i+1,r2,z2),pt(i,r2,z2));
+    course(0,0,.42,.05);
+    course(.42,.05,.32,.047);
+    course(.32,.047,.32,-.24);
+    course(.32,-.24,0,-.24);
+  }
+  for(let i=0;i<6;i++)doors.ring('bandStone',stone,.213*Math.cos(i*pi/3),4.19+.213*Math.sin(i*pi/3),.041,.112,.057);
+  b.part(name+'.south.oratory');
+  f.box('bandStone',stone,0,5.99,-1.86,4.74,.3,5.1);
+  f.box('bandStone',stone,0,6.164,.49,4.36,.104,.55);
+  f.box('bandStone',stone,0,7.207,.555,4.28,.109,.29);
+  for(const s of [-1,1])f.box('bandStone',stone,s*2.05,6.69,.53,.102,1.01,.245);
+  // Five contiguous scrolls in a pierced balustrade. The back of every
+  // ribbon faces the upper room so the gaps remain real in both directions.
+  function band(a,c,w){
+    const dx=c[0]-a[0],dy=c[1]-a[1],q=w/(2*Math.hypot(dx,dy));
+    const edge=(p,k)=>[p[0]-k*q*dy,p[1]+k*q*dx];
+    const pts=[edge(a,-1),edge(c,-1),edge(c,1),edge(a,1)];
+    for(const z of [.64,.49])f.quad('carvedStone',stone,...(z===.64?pts:[...pts].reverse()).map(v=>[...v,z]));
+    for(const i of [0,2]){
+      const p=pts[i],r=pts[i+1];
+      f.quad('carvedStone',stone,[...p,.49],[...r,.49],[...r,.64],[...p,.64]);
+    }
+  }
+  for(let j=-2;j<=2;j++){
+    const pt=t=>[j*.8+.394*Math.cos(t),6.686+.452*Math.sin(t)];
+    for(let i=0;i<24;i++)band(pt(i*pi/12),pt((i+1)*pi/12),.072);
+    for(const sign of [-1,1]){
+      const curl=t=>[j*.8+sign*(.194+.198*Math.cos(t)),6.686-sign*.206*Math.sin(t)];
+      for(let i=0;i<12;i++)band(curl(i*pi/12),curl((i+1)*pi/12),.056);
+    }
+  }
+  // H05 shows a ribbed recess separating the balustrade from the
+  // five lights in the outer porch wall, over four metres farther south.
+  piercedWall(frame(13.5),-2.94,2.94,17.72,[[0,6.14,4.74,9.27,2.79,0]],3.49,6.14);
+  for(const z of [13.52,16.79]){
+    const arch=frame(z);
+    for(const s of [-1,1]){
+      const pt=i=>[s*2.37*(2*Math.cos(i*pi/36)-1),12.62+2.79*Math.sin(i*pi/36)*2/Math.sqrt(3)];
+      for(let i=0;i<12;i++)arch.strip('bandStone',stone,pt(i),pt(i+1),.034,.22);
+      arch.box('bandStone',stone,s*2.37,9.38,0,.16,6.48,.16);
+    }
+  }
+
+  // H03 and D01 show the same narrow case east of the double door.
+  // The canopy sits under the nearest light. It remains clear of the reveal.
+  b.part(name+'.south.shrine');
+  const u=-3.385;
+  f.box('boards',wood,u,.711,.35,1.217,.99,.675);
+  for(const [y,w,h] of [[1.19,1.31,.1],[1.31,1.1,.12],[2.662,1.09,.11],[2.766,1.24,.1]])
+    f.box('joinery',wood,u,y,.38,w,h,.75);
+  f.box('boards',wood,u,2.02,.073,.922,1.32,.106);
+  for(const s of [-1,1]){
+    f.box('joinery',wood,u+s*.46,2.02,.655,.078,1.32,.088);
+    f.strip('joinery',wood,[u+s*.51,2.808],[u,3.11],.475,.092);
+  }
+  f.box('joinery',wood,u,3.138,.475,.057,.32,.082);
+  f.box('joinery',wood,u,3.212,.475,.22,.05,.082);
+  // The figure uses local -X as its front. Rotate the whole carving
+  // to face into the church. The identity and attributes remain open.
+  figure({quad(m,c,...points){
+    const toRoom=([x,y,z])=>f.point(z+u,y,.401-x);
+    b.quad(m,c,...points.slice(0,4).map(toRoom));
+  }},0,0,1.37,1.147,'prayer');
+}
+
+export function furnishings(b,southDoorOpen=false){
   const f=elevation(b);
   b.part(name+'.pews');
   for(const side of [-1,1]){
@@ -412,21 +528,7 @@ export function furnishings(b){
       front.arch('boards',wood,0,6.63,-.13,1.12,2.04,.54,.09,wood,false);
     }
   }
-  b.part(name+'.south.threshold');
-  const passage=elevation(b,wall(-5.27,13.49,pi));
-  for(const sign of [-1,1]){
-    const u=.77*sign;
-    passage.arch('boards',wood,u,.23,.03,1.39,3.37,.76,.13,stone,false);
-    for(const offset of [-.33,.33]){
-      passage.box('boards',wood,u+offset,1.44,.07,.65,2.4,.067);
-      for(const y of [.91,2.02])passage.box('boards',wood,u+offset,y,.12,.53,.93,.08);
-    }
-    passage.box('render',shell,sign*1.81,2.38,-.04,.58,4.3,.116);
-  }
-  passage.box('render',shell,0,4.14,-.04,3.19,1.13,.12);
-  passage.box('render',shell,0,2.16,-.04,.17,3.87,.12);
-  for(const r of [.28,.42])passage.ring('bandStone',stone,0,4.19,.082,r,.073,24);
-  for(let i=0;i<6;i++)passage.ring('bandStone',stone,.204*Math.cos(i*pi/3),4.19+.204*Math.sin(i*pi/3),.11,.084,.037);
+  southEntrance(b,southDoorOpen);
   b.part(name+'.lamps');
   {
     const x=-4.26;

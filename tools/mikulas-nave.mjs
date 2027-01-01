@@ -23,7 +23,7 @@ buildMikulasStudy({
     faces.push(i,i+1,i+2);
     if(!triangle)faces.push(i,i+2,i+3);
   }
-});
+},{southDoorOpen:process.argv.includes('--south-door-open')});
 const output=resolve(process.argv[2]??'exports/mikulas');
 const file=process.argv[3]??'places/sk/localities/presov/landmarks/mikulas/2026/accuracy/nave/walk/controls.json';
 const controls=JSON.parse(readFileSync(file,'utf8'));

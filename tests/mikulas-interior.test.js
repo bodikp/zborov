@@ -5,30 +5,35 @@ import {buildMikulasStudy} from '../assets/architecture/mikulas-study.js';
 import {levels} from '../assets/architecture/mikulas-tower.js';
 import {wall} from '../assets/architecture/stonework.js';
 
-const project=wall(0,-2.95,-.096),byPart=new Map();
-let current;
-buildMikulasStudy({
-  part(id){
-    current=id.replace('landmark.sk.presov.mikulas.','');
-    if(!byPart.has(current))byPart.set(current,[]);
-  },
-  quad(m,color,a,b,c,d){
-    byPart.get(current).push(...a,...b,...c,...a,...c,...d);
-  }
-});
-const mat=new MeshBasicMaterial({side:DoubleSide});
-const objects=Array.from(byPart,([name,data])=>{
-  const geo=new BufferGeometry();
-  geo.setAttribute('position',new Float32BufferAttribute(data,3));
-  geo.computeBoundingBox();
-  const obj=new Mesh(geo,mat);
-  obj.name=name;
-  return obj;
-});
-function first(start,finish){
+const project=wall(0,-2.95,-.096);
+function study(southDoorOpen){
+  const byPart=new Map();
+  let current;
+  buildMikulasStudy({
+    part(id){
+      current=id.replace('landmark.sk.presov.mikulas.','');
+      if(!byPart.has(current))byPart.set(current,[]);
+    },
+    quad(m,color,a,b,c,d){
+      byPart.get(current).push(...a,...b,...c,...a,...c,...d);
+    }
+  },{southDoorOpen});
+  const mat=new MeshBasicMaterial({side:DoubleSide});
+  const objects=Array.from(byPart,([name,data])=>{
+    const geo=new BufferGeometry();
+    geo.setAttribute('position',new Float32BufferAttribute(data,3));
+    geo.computeBoundingBox();
+    const obj=new Mesh(geo,mat);
+    obj.name=name;
+    return obj;
+  });
+  return {objects,byPart};
+}
+const {objects,byPart}=study(false);
+function first(start,finish,meshes=objects){
   const a=new Vector3(...project(...start)),b=new Vector3(...project(...finish));
   const ray=new Raycaster(a,b.sub(a).normalize(),.005,Math.hypot(...start.map((x,i)=>x-finish[i])));
-  return ray.intersectObjects(objects,false)[0]?.object.name;
+  return ray.intersectObjects(meshes,false)[0]?.object.name;
 }
 test('St Nicholas has a continuous nave to the sanctuary and west passage',()=>{
   assert.equal(first([-12,1.74,0],[8,1.74,0]),undefined);
@@ -95,5 +100,31 @@ test('The aisle inlays and cross band stay level with adjacent paving',()=>{
       assert.equal(first([x,.261,z],[x,.236,z]),'pavement',x+' / '+z);
       assert.equal(first([x,.268,z],[x,.241,z]),undefined);
     }
+  }
+});
+
+test('The south entrance opens from the nave into the porch beneath a pierced oratory',()=>{
+  const folded=study(true).objects;
+  // Both openings share a screen. The near right leaf swings clear in H05.
+  for(const x of [-6.45,-6.04,-5.63])for(const y of [.315,1.47,2.24]){
+    const start=[x,y,11.37],finish=[x,y,16.9];
+    assert.equal(first(start,finish),'south.threshold');
+    assert.equal(first(start,finish,folded),undefined);
+  }
+  for(const mesh of [objects,folded]){
+    for(const x of [-5.27,-4.5])assert.equal(first([x,1.65,11.4],[x,1.65,16.9],mesh),'south.threshold');
+    // The open volume above the oratory floor continues to the glass.
+    for(const dx of [-1.276,-.638,0,.638,1.276]){
+      const x=-5.27+dx;
+      assert.equal(first([x,10,11.2],[x,10,17.27],mesh),undefined);
+      assert.equal(first([x,10,11.2],[x,10,17.7],mesh),'porch');
+    }
+    for(const dx of [-1.6,-.8,0,.8,1.6]){
+      const x=-5.27+dx;
+      assert.equal(first([x,6.95,11.63],[x,6.95,16.6],mesh),undefined);
+      assert.equal(first([x,7.21,11.63],[x,7.21,16.6],mesh),'south.oratory');
+    }
+    for(const z of [12.01,14.51,16.86])
+      assert.equal(first([-5.27,4.94,z],[-5.27,7.02,z],mesh),'south.oratory');
   }
 });

@@ -289,8 +289,9 @@ export function buildMikulas(batch,study=null){
   for(const s of [-1,1]){
     const d=elevation(b,wall(0,s*13.5,s>0?0:pi));
     for(const [y,w,t] of [[.76,1.52,.27],[1.61,.18,.42],[h-.36,.26,.38],[h-.12,.18,.57]])
-      course(d,stone,-s*3,y,32,w,t,y<2?(s<0?[9.7,1.22]:study?[-5.27,2.1]:null):null);
-    const holes=s<0?[[9.7,0,2.32,3.95,1.12,0]]:[[-5.27,0,4.2,5.52,1.88,0]];
+      course(d,stone,-s*3,y,32,w,t,y<2?(s<0?[9.7,1.22]:study?[-5.27,2.37]:null):null);
+    // The southern recess continues above the paired doors into the oratory.
+    const holes=s<0?[[9.7,0,2.32,3.95,1.12,0]]:[[-5.27,0,4.74,15.41,2.79,0]];
     for(const x of [-15.8,-9.7,-3.6,2.5,8.6]){
       if(s<0&&x===-9.7){
         light(d,-x,6.64,2.78,8.38,0,0xb5916d,true);
@@ -303,6 +304,7 @@ export function buildMikulas(batch,study=null){
     }
     study?.piercedWall(d,s<0?-13:-19,s<0?19:13,h,holes);
     for(const x of [-18.9,-12.8,-6.7,-.6,5.5,11.6]){
+      if(study&&s>0&&x===-6.7)continue; // This bay opens into the porch.
       d.box('bandStone',0xb19873,s*x,7.76,.57,1.04,15.52,1.31);
       for(let k=0;k<4;k++)d.box('bandStone',stone,s*x,1.54+k*4.55,.62,1.18,.22,1.57);
       d.quad('bandStone',stone,[s*x-.52,15.5,1.23],[s*x+.52,15.5,1.23],[s*x+.52,16.8,0],[s*x-.52,16.8,0]);
@@ -381,7 +383,8 @@ export function buildMikulas(batch,study=null){
   if(study){
     for(const sign of [-1,1])bay.box('render',chalk,sign*3.33,8.86,-2.15,.78,17.72,4.3);
     bay.box('bandStone',stone,0,.12,-2.15,6,.24,4.3);
-    study.piercedWall(bay,-3,3,17.72,[[0,0,4.58,5.31,1.83,0]],.64);
+    study.piercedWall(bay,-3,3,6.14,[[0,0,4.58,5.31,1.83,0]],.64);
+    study.piercedWall(bay,-3,3,17.72,[[0,7.76,3.19,8.22,3.19*.59,5]],.64,6.14);
   }else{
     bay.box('render',chalk,0,8.86,-2.15,7.44,17.72,4.3);
   }
