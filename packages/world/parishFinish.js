@@ -355,7 +355,7 @@ function parishBays(P,hips){
    const y=h-.1
    if(oratory&&window.includes(i)){
     // Split the masonry so that the jambs and soffit reveal real depth.
-    const b=4.15,t=7.61,r=.258,d=-.195
+    const b=3.61,t=7.04,r=.258,d=-.195
     for(const side of [-1,1]){
      const width=w/2+.098-r
      B('wall',ivory,side*(r+width/2),(y-.5)/2,-.426,width,y+.5,.462)
@@ -373,6 +373,7 @@ function parishBays(P,hips){
      Q('wall',ivory,[a,b,d],[e,b,-.44],[e,t,-.44],[a,t,d])
     }
     B('plain',shade,0,(b+t)/2,-.58,.326,t-b,.04)
+    B('metal',lead,0,5.452,-.509,.355,.066,.118)
     B('metal',lead,0,b,-.313,.645,.068,.63)
     if(i<=2){
      const {B,Q}=P.turned(X,Z,i===1?1.23:1.62)
@@ -430,7 +431,7 @@ function parishBays(P,hips){
   const [x,z]=hips[0]
   // First corner has a separate projecting pier facing the annex.
   const {B,Q}=P.turned(x-.11,z,.27)
-  B('wall',lime,0,3.72,.15,.61,8.02,.89)
+  B('wall',lime,0,3.59,.15,.61,8.28,.89)
   B('metal',lead,0,7.74,.57,.7,.09,.15)
   Q('metal',lead,[-.35,7.78,.645],[.35,7.78,.645],[.35,8.41,-.2],[-.35,8.41,-.2])
   for(const u of [-.305,.305])Q('wall',ivory,[u,7.73,.59],[u,7.73,-.2],[u,8.39,-.2],[u,7.79,.59])
@@ -575,20 +576,31 @@ function tower(P,study){
  else portal(P)
  P.roof('metal',0xadb9bc,0,28.227,0,8.741,8.741,1.233,4.001,4.001)
  D('metal',0xd3d8dc,0,0,28.72,3.028,.092,10.78,8,PI/8)
- finial(P,39.5,1.47,true)
+ // In M02 and M03 both crossbars clear the ball by a visible gap.
+ if(study){
+  D('plain',iron,0,0,39.5,.071,.046,2.9,10)
+  for(let k=0;k<10;k++){
+   const r=i=>.391*Math.max(.04,sin(i*PI/10))
+   D('metal',0x8c8272,0,0,39.668+k*.081,r(k),r(k+1),.081,16)
+  }
+  for(const [y,width] of [[41.11,1.43],[41.841,1.235]]){
+   B('plain',iron,0,y,0,width,.108,.094)
+   for(const s of [-1,1])B('plain',iron,s*width*.46,y,0,.071,.214,.096)
+  }
+ }else finial(P,39.5,1.47,true)
  // LM-MARG-31 and M01. The belfry on the nave ridge has a dark open
  // drum under a flared, weathered roof and a separate finial.
  const [tx,tz]=study?[-.76,-16.69]:[0,-17.5]
  const lift=1.56+(study?.roof?.turret??0)
  B('metal',0x333b39,tx,14.805+lift/2,tz,1.866,3.31+lift,1.866)
- B('metal',0x566259,tx,14.643+lift,tz,2.013,.094,2.013)
+ B('metal',0x566259,tx,(study?14.286:14.643)+lift,tz,2.013,.094,2.013)
  for(let i=0;i<4;i++){
   const {B,Q}=P.turned(tx,tz,i*half)
   if(study){
-   const base=14.86+lift,t=15.52+lift
+   const base=14.49+lift,t=15.52+lift
    arch({Q},t,[[.001,.94],[.273,.94,iron,'plain'],[.32,.99,copper],[.354,.95,lead]],.27)
    for(const side of [-1,1])B('metal',copper,side*.31,(t+base)/2,.966,.07,t-base,.068)
-   for(let k=0;k<12;k++){
+   for(let k=0;k<17;k++){
     const y=base+k*.078
     const r=.27*Math.sqrt(Math.max(0,1-(Math.max(y-t,0)/.322)**2))
     Q('metal',lead,[-r,y,1],[r,y,1],[r,y+.074,.945],[-r,y+.074,.945])

@@ -2,7 +2,8 @@
 // roles, pixels and fit calculations alone. Free views carry no photo scores.
 import {resolve} from 'node:path';
 import {shot} from '../packages/renderer/shot.js';
-import {at,angle,k} from '../packages/world/atlas.js';
+import {elevation} from '../packages/world/terrain.mjs';
+import {at,angle,k,dmrHeight} from '../packages/world/atlas.js';
 import {frames} from '../packages/world/heritage.js';
 import {parishGeometry} from '../packages/world/parishReconstruction.js';
 import {parishCameras} from './parish-cameras.mjs';
@@ -54,17 +55,27 @@ stop('chancel-left',[-1.1,1.68,-19.72],[1.56,1.13,-25.94]);
 stop('chancel-right',[1.41,1.68,-19.85],[-1.22,1.13,-24.38]);
 street('roof-north',[-26,26,2],[-1,6,-11]);
 street('roof-south',[27,28,-6],[1,6,-11]);
-// Comparison surface only. Interpolate between the exterior step levels
-// and the lower chapel base. This is not a survey of the churchyard.
-// Give it a separate role so a diagnostic can omit it at any station.
-const vertices=[],faces=[];
-for(const x of [-60,4.8,8,60])for(const z of [-68,-6,-2,1,7,56]){
-  const apron=x>=4.8&&z<=-6&&z>-68;
-  const low=x>=8&&z>=7;
-  vertices.push(...position([x,low?-.54:apron?-.022:-.074,z]));
-}
-for(let i=0;i<18;i++){
-  if(i%6!==5)faces.push(i,i+1,i+6,i+6,i+1,i+7);
+// MP-182 is a 4 m bare-earth grid, not a record of the fine paving.
+// Sample it in the same frame as the church. Cap the high estimates
+// beneath the building to avoid drawing a hillside through the floor.
+// Feather into the observed levels at the two approaches and chapel.
+const bytes=elevation('dmr');
+const dmr=new Int16Array(bytes.buffer,bytes.byteOffset,bytes.length/2);
+const vertices=[],faces=[],size=101;
+const unit=x=>Math.max(0,Math.min(1,x));
+for(let i=0;i<size;i++)for(let j=0;j<size;j++){
+  const x=i-50,z=j-58;
+  const [px,,pz]=position([x,0,z]);
+  const surface=dmrHeight(dmr,px,pz)-h;
+  if(!Number.isFinite(surface))throw Error('Missing comparison ground');
+  let y=Math.min(.025,surface);
+  const blend=(t,target)=>{y+=unit(t)*(target-y);};
+  blend(Math.min(4-Math.abs(x+1),4-Math.abs(z-4)),-.074);
+  blend(Math.min(3.4-Math.abs(x-7.5),4-Math.abs(z+8)),-.022);
+  blend(7-Math.hypot(x-11.7,z-12),-.54);
+  vertices.push(...position([x,y,z]));
+  const n=i*size+j;
+  if(i&&j)faces.push(n-size-1,n-size,n-1,n-1,n-size,n);
 }
 const meshes=parishGeometry();
 meshes.push({role:'grade',name:'Comparison grade',vertices,faces});

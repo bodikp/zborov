@@ -44,16 +44,16 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
       // The broad mouth of the recess and the narrower leaf frame are
       // distinct in both obliques. The paving continues to the sill.
       const c=door-(x+X)/2-.124;
-      wall(start,c-.73,-.26,h-.08);
-      wall(c+.73,w/2+.04,-.26,h-.08);
+      wall(start,c-.73,-.63,h-.08);
+      wall(c+.73,w/2+.04,-.63,h-.08);
       porchDoor({B,Q},c,h-.08,axis.head);
       continue;
     }
     const openings=i===2?[0,1,2].map(j=>(z+Z)/2-lights[0]+lights[1]*j):[];
     for(const c of openings){
       const r=.157,b=.76,t=lights[2]-r;
-      wall(start,c-r,-.26,h-.08);
-      wall(c-r,c+r,-.26,b);
+      wall(start,c-r,-.63,h-.08);
+      wall(c-r,c+r,-.63,b);
       wall(c-r,c+r,t+r,h-.08);
       start=c+r;
       const arc=(j,R,d)=>[c+R*Math.sin(j*Math.PI/20),t+R*Math.cos(j*Math.PI/20),d];
@@ -72,7 +72,7 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
       for(const side of [-1,1])B('metal',lead,c+side*.087,(b+t)/2,-.128,.015,t-b,.025);
       for(const y of [b+.12,t-.11])B('metal',lead,c,y,-.115,.32,.018,.023);
     }
-    wall(start,w/2+.04,-.26,h-.08);
+    wall(start,w/2+.04,-.63,h-.08);
   }
   {
     // A downpipe returns under the end of the gutter along the window wall.
@@ -238,10 +238,13 @@ export function westReturns([u,v,y,a]){
   sheet(end,[5.59,6.348,-3.362],[2.57,8.17,-3.362],hip);
   B('metal',lead,3.97,6.27,.132,3.28,.105,.113);
   B('metal',lead,5.601,6.27,-1.631,.108,.105,3.535);
-  const rake=[2.36,9.44,-2.467],corner=[5.19,8.008,-2.467];
+  const rake=[2.36,10.37,-2.467],corner=[5.19,8.63,-2.467];
   Q('wall',plaster,[2.36,6.02,-2.467],[5.19,6.02,-2.467],corner,rake);
-  sheet(rake,corner,[5.19,8.008,-3.31],[2.36,9.44,-3.31]);
-  Q('wall',plaster,[5.19,6.02,-2.467],[5.19,6.02,-3.31],[5.19,8.008,-3.31],corner);
+  sheet(rake,corner,[5.19,8.43,-4.74],[2.36,10.17,-4.74]);
+  const low=[5.965,7.67,-3.04];
+  sheet(corner,low,[5.965,7.67,-4.74],[5.19,8.43,-4.74]);
+  Q('wall',plaster,[5.19,6.02,-2.467],[5.965,6.02,-3.04],low,corner);
+  Q('wall',plaster,[5.19,6.02,-2.467],[5.19,6.02,-4.74],[5.19,8.43,-4.74],corner);
 
   // M03. A north door faces west on the set-back wing. The broad
   // roof returns to the nave behind the stepped corner buttress.
@@ -268,9 +271,11 @@ export function westReturns([u,v,y,a]){
   // The short north return meets the existing nave pitch above
   // the door roof. The buttress continues down past the lower drip.
   B('wall',plaster,-6.765,3.822,-4.389,.42,8.252,3.711);
-  const base=[-7.084,8.037,-2.464],apex=[-4.523,9.717,-2.464];
+  const base=[-7.084,8.437,-2.464],apex=[-4.523,10.275,-2.464];
   sheet(base,apex,[-4.523,9.717,-4.402],[-7.084,8.037,-4.402]);
-  Q('wall',plaster,[-6.975,-.29,-2.53],[-4.513,-.29,-2.53],[-4.513,9.627,-2.53],[-6.975,7.988,-2.53]);
+  Q('wall',plaster,[-6.975,7.84,-2.53],[-6.975,8.42,-2.53],
+    [-6.975,8.04,-4.402],[-6.975,7.84,-4.402]);
+  Q('wall',plaster,[-6.975,-.29,-2.53],[-4.513,-.29,-2.53],[-4.513,10.218,-2.53],[-6.975,8.423,-2.53]);
   const {B:post,Q:face}=P.turned(-6.79,-2.88,-Math.PI/4);
   post('wall',plaster,0,3.034,.12,1.029,6.69,1.671);
   for(const [h,rise,d] of [[3.172,.26,1.075],[6.42,.837,1.022]]){
