@@ -107,6 +107,12 @@ export function drapery(f,x,y,z,h,pigment,side=1,pendant=false,variant=0,sash=nu
       const [lo,lw,ld]=ribs[j-1],[hi,hw,hd]=ribs[j],mix=(v-lo)/(hi-lo);
       const swell=1+.09*sin(7*a+v*4+phase)+.041*sin(13*a-v*8)+.052*cos(5*a+v*12);
       const pleat=swell*(1+.049*sin(11*a+2*sin(v*7)));
+      if(pendant){
+        const hem=1-Math.min(1,v/.61);
+        return [lean*(v-.46)+.025*hem+((hw-lw)*mix+lw+outer)*sin(a)*pleat,
+          v+(.009*cos(a*3)+.038*sin(a+.8)*hem)*(1-v),
+          .047*sin(v*PI)+((hd-ld)*mix+ld+outer)*cos(a)*swell];
+      }
       return [lean*(v-.413)+((hw-lw)*mix+lw+outer)*sin(a)*pleat,
         v+.009*cos(a*3)*(1-v),.019*sin(v*PI)+((hd-ld)*mix+ld+outer)*cos(a)*swell];
     };
@@ -120,24 +126,41 @@ export function drapery(f,x,y,z,h,pigment,side=1,pendant=false,variant=0,sash=nu
       const k=.905+.118*cos(7.0*(a+.5)*tau/52+phase+j*.096)+.038*sin(a*3+j*.29);
       panel(j===1||j===30?brass:tinted(dye,k),at(a,j),at(a+1,j),at(a+1,j+1),at(a,j+1));
     }
+    if(pendant){
+      for(let i=0;i<52;i++){
+        const a=gown(.021,tau*i/52),b=gown(.021,tau*(i+1)/52);
+        const under=([u,v,w])=>[u*.82,v-.027,w*.84];
+        panel(0x9c6327,a,b,under(b),under(a));
+        panel(0x6c381c,under(a),under(b),[0,-.014,0],[0,-.014,0]);
+      }
+    }
     // One side hangs in a long return, the other gathers at the raised wrist.
     const shawl=(u,v)=>{
       const t=u/44,w=v/32;
       const a=pose*(-1.96+3.7*t+.087*sin(w*PI*1.6));
       const upper=.773-.206*sin(t*PI)-.084*t+.042*sin(2*PI*t);
       const y=upper-w*(.588-.306*sin(t*PI)-.175*t+.038*cos(3*PI*t));
+      if(pendant){
+        // Fold the gold mantle diagonally to the knee leaving a sweep of
+        // red below the raised hand, as seen in KE-FM-335231.
+        const at=-2.08+3.67*t+.22*w+.084*sin(w*tau);
+        const high=.786-.193*sin(t*PI)-.045*t;
+        const low=.128+.326*t+.059*cos(7*t)-.096*sin(t*PI);
+        const fold=.024*cos(43*t+3*w)+.012*sin(26*t-5*w);
+        return gown(high+(low-high)*w,at,.04+fold+.017*w);
+      }
       const fold=sin(PI*(w*7+.83*sin(t*PI*2)));
       return gown(y,a,.031+.014*fold+.011*cos(PI*(w*4-t*3))+.013*w);
     };
-    const mantleDye=pendant?0x25395b:pigment===0xd5a349?0x79221b:silk;
+    const mantleDye=pendant?0xb17532:pigment===0xd5a349?0x79221b:silk;
     for(let i=0;i<44;i++)for(let j=0;j<32;j++){
-      const lit=.948+.137*sin(PI*(j/32*7+.83*sin(i*PI/22)));
+      const lit=pendant?.86+.24*cos(43*(i+.5)/44+3*j/32):.948+.137*sin(PI*(j/32*7+.83*sin(i*PI/22)));
       panel(j===31||j===0||j===28?brass:tinted(mantleDye,lit),
         shawl(i,j),shawl(i+1,j),shawl(i+1,j+1),shawl(i,j+1));
     }
     loft([[.785,0,0,.048,.035],[.835,.01*pose,.018,.044,.037,skin]],22);
     for(const s of [-1,1])oval(0x552c1a,.064*s,.835,.001,.027,.121,.056);
-    if(pendant)oval(0x7b481d,0,.018,-.016,.143,.024,.106,25);
+
   }else{
     loft([[.021,-lean,0,.003,.003],[.023,-lean,0,.172,.103,pigment,.14],
       [.036,-lean,0,.168,.106,brass,.14],[.058,-lean,0,.162,.104,pigment,.14],
@@ -196,7 +219,20 @@ export function medallionGroup(f,y){
     f.box('burnishedSheet',brass,-s*.396,y+.164,s*.334,.027,.996,.028);
     f.ring('burnishedSheet',brass,-s*.396,y+.685,s*.334,.061,.017,16);
   }
-  f.ring('burnishedSheet',brass,0,y-.94,0,.132,.07,24);
+  // KE-FM-335231. A blue orb with a raised gilt face supports the
+  // figures above the lower enamel rim. The reverse mirrors the front.
+  const {loft,oval}=sculpt((c,a,b,d,e)=>f.quad(c===brass?'burnishedSheet':'polychrome',c,a,b,d,e));
+  const cobalt=0x1d3045;
+  loft([[y-1.271,0,0,.032,.032],[y-1.239,0,0,.125,.121,0x785329],
+    [y-1.18,0,0,.199,.191,cobalt],[y-1.069,0,0,.259,.232,cobalt],
+    [y-.996,0,0,.256,.246,0x344966],[y-.957,0,0,.287,.269,brass],
+    [y-.918,0,0,.312,.283,0x8b5627],[y-.866,0,0,.319,.303,brass],
+    [y-.827,0,0,.27,.249,0x9c692d],[y-.787,0,0,.17,.14,0x765129]],36);
+  for(const s of [-1,1]){
+    oval(0xae752c,0,y-1.138,s*.192,.132,.136,.104,18);
+    f.ring('burnishedSheet',brass,0,y-1.138,s*.272,.087,.025,22);
+    oval(0x62391e,0,y-1.138,s*.291,.054,.068,.022,16);
+  }
 }
 
 // Shallow and full-round carvings share a flexible garment. Every pose

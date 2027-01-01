@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {runnerTile,scagliola,firedClay,pewTile,mikulasSurfaces,elisabethSurfaces} from '../assets/materials/church.js';
 import {naveLights} from '../assets/lighting/church.js';
 import {buildMikulasStudy} from '../assets/architecture/mikulas-study.js';
@@ -34,6 +34,37 @@ test('finish study keeps its 15 photo stations and 5 adjacent views distinct',()
       assert.notDeepEqual(at,target);
       assert.ok(size>0&&power>0);
     }
+  }
+});
+
+test('published finish reviews account for both engines at every required station and lower sun',()=>{
+  const root='places/sk/church-finishes';
+  const lowSun={kosice:'KE-WM-11083245',presov:'E11',zborov:'LM-MARG-06'};
+  const digest=/^[0-9a-f]{64}$/;
+  for(const dir of readdirSync(root,{withFileTypes:true}).filter(d=>d.isDirectory())){
+    const review=readFileSync(root+'/'+dir.name+'/README.md','utf8');
+    const rows=[...review.matchAll(/^\| (\S+) \| (R[123]) \| (R[123]) \| (.+) \|$/gm)];
+    const ledger=read(dir.name+'/manifest');
+    const expected=new Set();
+    assert.deepEqual(new Set(Object.keys(ledger)),new Set(Object.keys(lowSun)));
+    for(const [site,id] of Object.entries(lowSun)){
+      const {views}=read(site),{frames,sources}=ledger[site];
+      const required=new Set([...Object.keys(views),id+'-late']);
+      assert.deepEqual(new Set(Object.keys(frames)),required);
+      for(const [key,frame] of Object.entries(frames)){
+        assert.ok(!expected.has(key));
+        expected.add(key);
+        const source=key.replace(/-late$/,'');
+        const station=views[source];
+        assert.equal(frame.inside,station.inside);
+        assert.equal(frame.photo,station.inspection?null:source);
+        if(frame.photo)assert.match(sources[source].sha256,digest);
+        for(const engine of ['webgl','cycles'])assert.match(frame[engine],digest);
+      }
+    }
+    assert.equal(ledger.zborov.sources.M02.included,false);
+    assert.equal(rows.length,expected.size);
+    assert.deepEqual(new Set(rows.map(row=>row[1])),expected);
   }
 });
 

@@ -112,8 +112,23 @@ function medallion(batch){
   const pt=(t,r)=>[Math.sin(t)*r,y+1.37*Math.cos(t)*r];
   for(let j=0;j<48;j++){
     const a=tau*j/48,b=tau*(j+1)/48;
-    for(const [r,w,c] of [[1.13,.08,gold],[1.02,.153,0x1b365a],[.918,.063,gold]])
-      f.strip(metal,c,pt(a,r),pt(b,r),0,w);
+    if(batch.medallionGroup){
+      // Enamel field beneath two rolled edges. Keep the studs clear of
+      // the base on both sides of the hanging frame.
+      for(const side of [-1,1]){
+        const g=(t,r,w)=>[...pt(t,r),w*side];
+        const profile=[[.888,0],[.899,.037,0x704323],[.914,.05,0xc88a38],
+          [.94,.037,0x855023],[.95,.007,0x432818],[1.099,.007,0x17293e],
+          [1.107,.035,0x412319],[1.124,.048,0xbb7c2c],[1.144,.039,0x8a5627],[1.162,0,0x5b311e]];
+        for(let i=1;i<profile.length;i++){
+          const [r,d]=profile[i-1],[q,w,c]=profile[i];
+          f.quad(i===5?'polychrome':'burnishedSheet',c,g(a,r,d),g(b,r,d),g(b,q,w),g(a,q,w));
+        }
+      }
+    }else{
+      for(const [r,w,c] of [[1.13,.08,gold],[1.02,.153,0x1b365a],[.918,.063,gold]])
+        f.strip(metal,c,pt(a,r),pt(b,r),0,w);
+    }
     const ray=(t,side)=>{
       const curl=j%2?.039*Math.sin(t*2*pi):0;
       return [...pt(a+curl+side*.031*(1-t),1.141+t*(j%2?.29:.47)),side?0:.046];
