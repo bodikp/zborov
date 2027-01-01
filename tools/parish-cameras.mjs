@@ -2,8 +2,8 @@
 // The extra sets were previously exposed and do not constitute fresh evidence.
 import {readFileSync} from 'node:fs';
 import {cameraRecord} from '../apps/asset-lab/landmark-view.js';
-import {refine,residuals} from '../apps/asset-lab/landmark-camera.js';
-import {vestibuleMarks,lampMarks,portalMarks} from '../packages/world/parishReconstruction.js';
+import {refine,residuals,project} from '../apps/asset-lab/landmark-camera.js';
+import {vestibuleMarks,lampMarks,portalMarks,vaultProfiles} from '../packages/world/parishReconstruction.js';
 
 export const site=new URL('../places/sk/localities/zborov/landmarks/margaret/2026/',import.meta.url);
 const baseline=JSON.parse(readFileSync(new URL('accuracy/base14/stations.json',site)));
@@ -67,4 +67,53 @@ export function portalChecks(view){
     repeats,declared:check(frame),visibleLipDiagnostic:check(lip),
     webglReadings:[[593,956],[1845,960],[1303,2670],[1603,2672]],
   };
+}
+
+// Sampled points on smooth edges have no unique 3D correspondence.
+// Report distances to the projected polyline, separate from registration.
+export function vaultChecks(views){
+  const profiles=vaultProfiles();
+  const rows=[];
+  function trace(id,edge,w,h,observations){
+    const {pose,width,height}=views[id];
+    const lines=profiles.map(side=>side.map(pair=>project(pose,pair[edge],width,width/height,'margaret')));
+    for(const [u,v] of observations){
+      const x=u*width/w,y=v*height/h;
+      let best;
+      for(const line of lines)for(let i=1;i<line.length;i++){
+        const [a,b]=line[i-1],[c,d]=line[i],dx=c-a,dy=d-b;
+        // Clip the comparison to the portion inside the photo, including
+        // cases where the edge reaches the top or side of the frame.
+        let lo=0,hi=1;
+        for(const [pos,delta,limit] of [[a,dx,width],[b,dy,height]]){
+          if(!delta){
+            if(pos<0||pos>limit)hi=-1;
+            continue;
+          }
+          const u=-pos/delta,v=(limit-pos)/delta;
+          lo=Math.max(lo,Math.min(u,v));
+          hi=Math.min(hi,Math.max(u,v));
+        }
+        if(lo>hi||(!dx&&!dy))continue;
+        const t=Math.min(hi,Math.max(lo,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)));
+        const X=a+dx*t,Y=b+dy*t,distance=Math.hypot(X-x,Y-y);
+        if(!best||distance<best.distance)best={X,Y,distance};
+      }
+      if(!best)throw Error('No projected vault edge for '+id);
+      const round=n=>Number(n.toFixed(2));
+      rows.push({id,edge:edge?'wall':'groin',photo:[round(x),round(y)],
+        model:[round(best.X),round(best.Y)],pixels:round(best.distance)});
+    }
+  }
+  trace('LM-154',0,1536,1152,[
+    [0,536],[115,423],[210,336],[330,240],[420,183],[530,111],[620,64],[674,43],
+    [724,51],[803,110],[860,157],[926,214],[992,270],[1098,373],[1190,471],
+    [1290,586],[1364,697],[1420,789],[1480,905],[1525,1011],[1536,1040],
+  ]);
+  trace('LM-154',1,1536,1152,[
+    [0,821],[60,765],[129,718],[232,664],[411,614],[492,603],
+    [1030,716],[1152,803],[1260,914],[1315,980],[1370,1075],[1413,1152],
+  ]);
+  trace('LM-155',1,760,721,[[0,136],[12,76],[40,0],[714,0],[745,77],[754,127]]);
+  return rows;
 }

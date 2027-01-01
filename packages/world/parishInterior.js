@@ -226,7 +226,7 @@ export function cupPosition(i,high=false){
 // Tilt the entire casting around the suspension eye, leaving the rod vertical.
 export function lampPoint([x,y,z],ratio){
  const angle=.0196,eye=4.596
- if(y>=eye&&Math.abs(x)<.046&&Math.abs(z)<.046)return [x,y,z*ratio]
+ if(y>5||(y>=eye&&abs(x)<.046&&abs(z)<.046))return [x,y,z*ratio]
  return [x*cos(angle)+(y-eye)*sin(angle),eye+(y-eye)*cos(angle)-x*sin(angle),z*ratio]
 }
 
@@ -245,21 +245,25 @@ function lampBrush(P,ratio){
 
 function lampStem(P){
  // Bell at the ceiling, a fine stem and the suspension eye.
- turn(P,'gilt',bronze,0,0,0,[[5.513,.008],[5.522,.041],[5.549,.064],
-  [5.584,.075],[5.606,.072],[5.64,.047],[5.652,.015]],28)
- P.round('gilt',bronze,0,0,4.636,.007,.007,.902,12)
+ turn(P,'gilt',bronze,0,0,0,[[5.514,.008],[5.522,.035],[5.549,.053],
+  [5.584,.061],[5.606,.057],[5.625,.034],[5.64,.005]],28)
+ P.round('gilt',bronze,0,0,4.655,.007,.007,.882,12)
+ P.sweep('gilt',bronze,24,8,(j,i)=>{
+  const t=j*PI/12,q=i*PI/4,r=.021+.006*cos(q)
+  return [.006*sin(q),4.637+r*sin(t),r*cos(t)]
+ })
  P.sweep('gilt',bronze,32,8,(j,i)=>{
-  const t=j*PI/16,q=i*PI/4,r=.04+.007*cos(q)
-  return [r*cos(t),4.596+r*sin(t),.007*sin(q)]
+  const t=j*PI/16,q=i*PI/4,r=.032+.006*cos(q)
+  return [r*cos(t),4.592+r*sin(t),.006*sin(q)]
  })
  turn(P,'gilt',bronze,0,0,0,[[3.274,.003],[3.282,.022],[3.308,.037],[3.338,.044],
   [3.414,.037],[3.576,.026],[3.617,.067],[3.635,.088],[3.649,.096],
-  [3.784,.09],[3.821,.066],[3.984,.042],[4.201,.048],[4.289,.053],
-  [4.31,.07],[4.352,.076],[4.455,.092],[4.517,.102],[4.55,.082],[4.563,.012]],28)
- for(const [y,r] of [[3.303,.04],[3.635,.098],[3.774,.099],[3.889,.064],[4.309,.082],[4.524,.103]]){
+  [3.784,.09],[3.821,.066],[3.862,.05],[3.995,.05],[4.218,.048],[4.289,.044],
+  [4.31,.065],[4.352,.071],[4.455,.083],[4.487,.089],[4.518,.056],[4.55,.014],[4.567,.008]],28)
+ for(const [y,r] of [[3.303,.04],[3.635,.098],[3.774,.099],[3.881,.053],[3.994,.053],[4.201,.053],[4.309,.082],[4.486,.089]]){
   turn(P,'gilt',gilt,0,y,0,[[0,r*.9],[.008,r],[.016,r],[.022,r*.86]],28)
  }
- for(const [y,h,r] of [[3.653,.12,.091],[4.35,.179,.073]]){
+ for(const [y,h,r] of [[3.653,.12,.091],[4.315,.175,.063]]){
   P.sweep('gilt',gilt,18,96,(j,i)=>{
    const a=i*PI/48,f=j/18
    const rad=r+f*(r<.08?.025:0)+.012*sin(PI*f)*cos(16*a+.9*sin(f*PI))
@@ -267,6 +271,91 @@ function lampStem(P){
   })
  }
 }
+// Elements cast on a radial arm. Each local frame has a tangential
+// coordinate, a height and an outward relief, in that order.
+function ornament(P,t,r,y,angle=t){
+ const point=(u,v,d)=>[r*cos(t)+d*cos(angle)-u*sin(angle),y+v,r*sin(t)+d*sin(angle)+u*cos(angle)]
+ function oval(u,v,d,w,h,depth,angle=0){
+  P.sweep('gilt',gilt,6,10,(i,j)=>{
+   const a=(i/6-.5)*3.11,b=j*PI/5
+   const X=w*cos(a)*cos(b),Y=h*sin(a)
+   return point(u+X*cos(angle)-Y*sin(angle),v+Y*cos(angle)+X*sin(angle),d+depth*cos(a)*sin(b))
+  })
+ }
+ return {point,oval}
+}
+
+function flower(P,t,r,y,radius){
+ const {oval}=ornament(P,t,r,y,t+PI/2)
+ for(let i=0;i<8;i++){
+  const a=i*PI/4
+  oval(radius*.61*cos(a),radius*.61*sin(a),0,.43*radius,.25*radius,.013,a)
+ }
+ oval(0,0,.01,radius*.36,radius*.36,.014)
+}
+
+function lampHead(P,t,r,y){
+ const {point,oval}=ornament(P,t,r,y)
+ const profile=[
+  [-.282,.016,0],[-.254,.02,0],[-.204,.023,.002],[-.162,.03,.005],
+  [-.145,.046,.006],[-.14,.051,.003],[-.132,.046,.002],[-.124,.033,0],
+  [-.12,.029,0],[-.101,.028,0],[-.093,.029,0],
+ ]
+ P.sweep('gilt',gilt,profile.length-1,32,(j,i)=>{
+  const [h,width,depth]=profile[j],a=i*PI/16
+  const R=width+depth*cos(8*a)
+  return point(R*cos(a),h,R*sin(a))
+ })
+ // A human head separate from the leaf collar. The side profiles,
+ // forehead, narrow nose and two ridges of hair are visible in LM-154.
+ oval(0,-.079,0,.034,.045,.033)
+ oval(0,-.087,.014,.025,.027,.023)
+ oval(0,-.103,.021,.016,.012,.012)
+ oval(0,-.081,.034,.006,.013,.009)
+ oval(0,-.095,.035,.011,.003,.004)
+ for(const s of pair){
+  oval(s*.014,-.068,.029,.013,.004,.006,-s*.14)
+  oval(s*.013,-.075,.031,.007,.003,.004)
+  oval(s*.031,-.073,.001,.006,.012,.008)
+  oval(s*.016,-.054,.021,.023,.011,.012,-s*.47)
+  oval(s*.026,-.073,-.013,.011,.031,.018,s*.22)
+  oval(s*.042,-.16,0,.012,.025,.012,-s*.46)
+ }
+ for(let i=0;i<8;i++){
+  const a=i*PI/4
+  oval(.042*cos(a),-.149,.042*sin(a),.011,.011,.01)
+ }
+}
+
+function lampCup(P,t,r,y,i,high){
+ const x=r*cos(t),z=r*sin(t)
+ // The outer candles sit on heads. Inner dishes curl straight into
+ // the arms, with a shorter foot and smaller bulbs.
+ if(!high)lampHead(P,t,r,y)
+ const scale=high?.835:1
+ const profile=[[-.058,.01],[-.055,.025],[-.048,.026],[-.043,.033],[-.036,.03],
+  [-.024,.052],[-.017,.066],[-.009,.071],[-.003,.075],[.01,.074],[.015,.061],
+  [.018,.046],[.034,.037],[.042,.042],[.059,.049],[.077,.04],[.086,.022]]
+ turn(P,'gilt',gilt,x,y,z,profile.map(([v,w])=>[v*scale,w*scale]),24)
+ // Slightly different inclinations, especially the two outer diagonals.
+ // The offsets describe the tips in the casting frame, before its tilt.
+ const [dx,dz]=high?[0,0]:[
+  [-.021,.013],[-.015,.007],[0,0],[0,0],[-.004,0],[-.034,0],
+  [-.012,0],[.073,-.012],[-.004,.01],[-.002,-.006],[-.043,.004],[.019,-.018],
+ ][i]
+ const height=high?.394:.462,base=y+.082*scale
+ function stem(m,colour,rows){
+  P.sweep(m,colour,rows.length-1,14,(j,k)=>{
+   const [h,w]=rows[j],s=(h-.082*scale)/(height-.082*scale),a=k*PI/7
+   return [x+dx*s+w*cos(a),base+s*(y+height-base),z+dz*s+w*sin(a)]
+  })
+ }
+ const neck=height-.094,bulb=high?.84:1
+ stem('plain',cream,[[.082*scale,.021*bulb],[neck,.019*bulb]])
+ stem('glass',cream,[[neck-.004,.017*bulb],[neck+.01,.026*bulb],
+  [neck+.034,.029*bulb],[neck+.062,.021*bulb],[height-.008,.009*bulb],[height,.002]])
+}
+
 function chandelier(P,study){
  if(study)P=lampBrush(P,study.local[0]/study.local[1])
  const D=P.round
@@ -296,27 +385,32 @@ function chandelier(P,study){
   for(let i=0;i<count;i++){
    const [t,reach,level]=study?cupPosition(i,high):[(i+.5)*2*PI/count,R,y]
    const x=reach*cos(t),z=reach*sin(t)
-   const rod=study?path.map(([r,h],j)=>{
-    const w=r/R
-    const dip=high?0:.079*sin(PI*j/(path.length-1))
-    return [r*reach/R,h+(high?.237:.276)*(1-w)+w*(level-y)-dip]
-   }):path
-   arm(P,t,rod,high?.01:.014,!high)
    if(study){
+    const rod=high?
+     [[.053,3.791],[.15,3.854],[.247,3.846],[.334,3.796],[.416,3.785],
+      [reach-.012,level-.115],[reach,level-.045]]:
+     [[.056,3.66],[.115,3.546],[.215,3.467],[.32,3.429],[.48,3.371],[.62,3.34],
+      [.733,3.344],[.795,3.38],[.81,3.432]].map(([r,h])=>[r*reach/.81,h+(level-3.68)*r/.81])
+    arm(P,t,rod,high?.01:.015,!high)
     // Binding bands and the curling ornament under each outer arm.
     if(!high){
      arm(P,t,[[.025,3.68],[.081,3.563],[.141,3.481],[.207,3.475],
       [.235,3.513],[.205,3.543],[.175,3.518]],.013)
     }else{
-     arm(P,t,[[.069,4.343],[.145,4.514],[.202,4.592],[.253,4.59],[.269,4.485],
-      [.224,4.353],[.162,4.306],[.117,4.368],[.158,4.409],[.193,4.387]],.012)
+     arm(P,t,[[.069,4.307],[.145,4.427],[.202,4.46],[.253,4.418],[.269,4.331],
+      [.224,4.235],[.162,4.205],[.117,4.263],[.158,4.304],[.193,4.285]],.012)
      arm(P,t,[[.068,3.793],[.154,3.89],[.252,3.913],[.326,3.846],[.317,3.768],
       [.231,3.745],[.199,3.793],[.235,3.832],[.265,3.798],[.248,3.784]],.012)
-     arm(P,t,[[.054,3.817],[.13,4.062],[.225,4.315],[.26,4.592]],.011,true)
-     turn(P,'gilt',gilt,.26*cos(t),4.569,.26*sin(t),[[0,.014],[.038,.036],[.064,.007]],12)
+     arm(P,t,[[.054,3.817],[.13,4.03],[.225,4.22],[.26,4.424]],.011,true)
+     flower(P,t,.253,3.809,.048)
+     flower(P,t,.177,4.269,.042)
+     turn(P,'gilt',gilt,.26*cos(t),4.397,.26*sin(t),[[0,.014],[.038,.036],[.064,.007]],12)
     }
+    lampCup(P,t,reach,level,i,high)
+    continue
    }
-   if(!study&&high){
+   arm(P,t,path,high?.01:.014,!high)
+   if(high){
     arm(P,t,[[.061,3.989],[.137,4.031],[.197,4.036],[.224,3.997],[.202,3.925],[.136,3.898],
      [.086,3.942],[.126,3.985],[.159,3.963],[.149,3.94]],.009)
     arm(P,t,[[.08,3.488],[.14,3.548],[.244,3.561],[.31,3.519],[.306,3.455],[.25,3.432],
@@ -449,6 +543,39 @@ function arcRelief(P){
  }
 }
 
+// Two crossing plaster surfaces, from the lamp rose to the west return.
+// LM-154 constrains both groins. The lower edge also enters the top two
+// corners of LM-155. Heights and offsets are estimates in the painter frame.
+export const vaultSegments=64
+export function westVault(side,t){
+ const x=side*t*(1.981-.0035*side),arc=sqrt(Math.max(0,1-t*t)),bow=t*(1-t)
+ const ridge=2.9+2.72*arc-bow*(.969-.571*t+1.165*t*t-.133*side)
+ const lower=2.9+1.952*arc+bow*(-.015+.318*t+side*(-.077+.588*t))
+ return [[x,ridge,t*(.557+.095*(1-t))],[x,lower,1.08]]
+}
+
+function entranceVault(P){
+ for(const side of pair){
+  // Sample more densely at the spring. Keep the groin shared by both webs.
+  const count=vaultSegments
+  const edge=(i,j)=>{
+   const angle=(side>0?i:count-i)*PI/(2*count)
+   const [a,b]=westVault(side,sin(angle))
+   return j===0?[a[0],a[1],-3.96]:j===1?a:b
+  }
+  P.strip('wall',shell,count,(i,t)=>edge(i,t))
+  // A single long diagonal across this twisted web leaves visible
+  // triangular facets between the ridge and the lower arch.
+  P.sweep('wall',shell,count,20,(i,j)=>{
+   const a=edge(i,1),b=edge(i,2),f=j/20
+   return a.map((v,k)=>v+(b[k]-v)*f)
+  },false)
+  // Close the run from the side spring to the return below it.
+  const [[x,y]]=westVault(side,1)
+  P.face('wall',shell,[x,y,-3.96],[x,0,-3.96],[x,0,1.08],[x,y,1.08])
+ }
+}
+
 function vestibule(P,study){
  const shelfWidth=study?.shelfWidth??.397
  const B=P.block
@@ -513,7 +640,11 @@ function vestibule(P,study){
    B('wall',0x977c62,1.032*s,.332,2.751,.324,.376,.266)
    B('wall',0xb79c7b,1.032*s,.524,2.751,.319,.033,.281)
   }
-  B('oak',walnut,s*(halfWidth-.02),.204,1.89,.064,.157,1.6)
+  if(study){
+   // Turn the skirting in to meet the plinth on each side.
+   B('oak',walnut,s*(halfWidth-.02),.204,1.865,.064,.157,1.57)
+   B('oak',walnut,s*1.201,.204,2.619,.098,.157,.062)
+  }else B('oak',walnut,s*(halfWidth-.02),.204,1.89,.064,.157,1.6)
  }
  portal(P,2.663,1.161,2.23,1.179,4.013,.308)
  if(study)arcRelief(P)
@@ -525,23 +656,13 @@ function vestibule(P,study){
   B('stone',0xb29b81,0,.205,2.632,1.708,.031,.044)
   B('oak',walnut,0,.24,2.926,1.784,.04,.433)
  }else B('marble',0x9e806a,0,.19,2.87,2.12,.14,.5)
- B('plain',0x382725,-.366,.129,study?2.131:2.23,.975,.012,study?.593:.44)
+ B('plain',0x382725,study?-.391:-.366,.129,study?2.131:2.23,study?.926:.975,.012,study?.593:.44)
  turn(P,'plain',0x352625,-1.114,1.21,1.92,[[0,.046],[.045,.116],[.108,.157],[.134,.156]])
  if(study){
-  B('plain',dark,-.097,3.91,.992,.124,1.284,.12)
-  B('plain',dark,-.097,4.28,1.02,.666,.093,.12)
-  crucifix(P,-.097,3.521,.893,.839,-1)
-  // Two groins rise to the lamp attachment. Carry the plaster from the
-  // tower walls into the lower arch over the west opening.
-  for(const side of pair){
-   const edge=(i,j)=>{
-    const q=(side>0?i:48-i)/48
-    const ridge=2.95+2.7*(1-q)**.67
-    return [side*3.25*q,j===2?2.95+2.07*(1-q)**.69:ridge,
-     j===0?-3.96:j===1?.77*q:1.08]
-   }
-   for(let k=0;k<2;k++)P.strip('wall',shell,48,(i,t)=>edge(i,k+t))
-  }
+  B('plain',dark,-.113,3.879,.992,.124,1.322,.12)
+  B('plain',dark,-.113,4.28,1.02,.683,.093,.12)
+  crucifix(P,-.113,3.512,.893,.857,-1)
+  entranceVault(P)
  }else{
   B('plain',dark,-.1,3.85,.992,.124,1.111,.12)
   B('plain',dark,-.1,4.139,1.02,.704,.085,.12)

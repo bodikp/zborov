@@ -5,7 +5,7 @@ import {Group} from 'three'
 import {at,angle,k} from './atlas.js'
 import {landmarks,frames} from './heritage.js'
 import {parishDoorLeaf} from './parishFinish.js'
-import {glazedDoor,innerDoor,cupPosition,lampPoint} from './parishInterior.js'
+import {glazedDoor,innerDoor,cupPosition,lampPoint,westVault,vaultSegments} from './parishInterior.js'
 import {painter} from './villageCraft.js'
 import {sideAnnex} from './parishAnnex.js'
 
@@ -56,15 +56,28 @@ const dimensions={
 const [u,v,h,a]=frames[2], [X,Z]=at(u,v)
 const c=Math.cos(a+angle),s=Math.sin(a+angle),scale=Math.sqrt(k)
 const ramp=t=>Math.max(0,Math.min(1,t))
+function towerLevel(y){
+ const {knots}=dimensions
+ let j=1
+ while(j<knots.length-1&&y>knots[j][0])j++
+ const [b,B]=knots[j-1],[t,T]=knots[j]
+ return B+(y-b)*(T-B)/(t-b)
+}
+
+function towerShift(x,y){
+ const {factor,shift,local:[portal]}=dimensions
+ const door=ramp((3.5-Math.abs(x))/1.9)*ramp((6.25-y)/.85)
+ return shift+x*(factor-1+door*(portal-factor))
+}
+
 function align(vertices,annex){
- const {factor,shift,knots,axis,roof,local:[portal,depth,offset]}=dimensions
+ const {shift,axis,roof,local:[,depth,offset]}=dimensions
  for(let i=0;i<vertices.length;i+=3){
   const y=vertices[i+1]-h,px=(vertices[i]-X)*scale,pz=(vertices[i+2]-Z)*scale
   const x=c*px-s*pz,z=s*px+c*pz
   const mix=ramp((z+10)/5)
-  const door=ramp((3.5-Math.abs(x))/1.9)*ramp((6.25-y)/.85)
   const delta=axis.slope*Math.max(0,z+axis.pivot)
-  let U=x+mix*(shift+x*(factor-1+door*(portal-factor)))
+  let U=x+mix*towerShift(x,y)
   if(annex)U=x+delta
   else if(x>4.5&&z<-3.4)U=Math.min(U,x+delta*ramp((x-4.5)/1.2))
   // Allow the interior to narrow without pulling the outside faces in.
@@ -79,11 +92,8 @@ function align(vertices,annex){
   vertices[i]=X+(c*U+s*V)/scale
   vertices[i+2]=Z+(c*V-s*U)/scale
   if(annex)continue
-  let j=1
-  while(j<knots.length-1&&y>knots[j][0])j++
-  const [b,B]=knots[j-1],[t,T]=knots[j]
   const nave=y<13.15?y*.755:9.92825+(y-13.15)*.96+Math.max(0,y-17.84)*.15
-  const mapped=mix*(B+(y-b)*(T-B)/(t-b))+(1-mix)*nave
+  const mapped=mix*towerLevel(y)+(1-mix)*nave
   // Level the continuous eaves above the oratory without moving its hips.
   const weight=z< -3.4&&z> -24.1&&Math.abs(x)>5.85?
    ramp(Math.min((y-9.46)/(10.3-9.46),(12.25-y)/1.25)):0
@@ -176,4 +186,15 @@ export function portalMarks(){
   frame:[.17,.83].map(x=>passagePoint([x,.328,4.17])),
   lip:[.187,.813].map(x=>passagePoint([x,.345,4.187])),
  }
+}
+
+// Sample actual strip vertices along the two plaster breaks for the
+// development profile check. At the crown the tower scale changes.
+export function vaultProfiles(){
+ return [1,-1].map(side=>Array.from({length:vaultSegments+1},(_,i)=>
+  westVault(side,Math.sin(i*Math.PI/(2*vaultSegments))).map(([x,y,z])=>{
+   const [ ,depth,offset]=dimensions.local
+   return [x+towerShift(x,y),towerLevel(y),z+offset+z*(depth-1)]
+  })
+ ))
 }
