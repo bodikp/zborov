@@ -1,0 +1,7 @@
+[
+  {"label":"Zborov and Makovica","eye":[1700,1270,-1070],"target":[770,-100,-1200],"fov":72},
+  {"label":"St Sophia and the manor","eye":[855,-20,-1390],"target":[695,-150,-1520],"fov":48},
+  {"label":"Parish church","eye":[905,18,-1720],"target":[752,-140,-1905],"fov":51},
+  {"label":"Duklianska","eye":[1180,-12,-1490],"target":[1005,-146,-1650],"fov":48},
+  {"label":"Makovica Castle","eye":[119,92,130],"target":[0,0,0],"fov":44}
+]

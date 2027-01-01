@@ -8,6 +8,12 @@ achieved:
 
 # Zborov · 2026 · Review
 
+[All registered views and photo credits](comparisons.md) · [Aerial cameras](review-views.json) · [Capture settings](../../../../../../docs/world-reviews.md)
+
+![2026 aerial overview and four neighbourhoods](overview.webp)
+
+![Photographs and matched visitor views](comparisons.webp)
+
 The [route record](../../research/periods.md#manor-to-footbridge) reports collision traversal in each direction at 66ef66a. Visual continuity and wayfinding remain unverified. Walk the return from the bank first.
 
 No verdict on the whole village follows from a single walk. See the [six matched stills assessment](#six-views-at-the-r3-target) for the later realism check.

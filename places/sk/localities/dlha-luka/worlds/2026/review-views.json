@@ -1,0 +1,7 @@
+[
+  {"label":"Dlhá Lúka","eye":[20,2060,260],"target":[20,0,-90],"fov":67,"near":50,"far":5600,"haze":0},
+  {"label":"Kostolná","eye":[45,104,62],"target":[-32,4,-70],"fov":52},
+  {"label":"Minerálna","eye":[230,135,-443],"target":[117,7,-610],"fov":55},
+  {"label":"Bridge and gardens","eye":[-55,110,125],"target":[80,4,0],"fov":52},
+  {"label":"Southern approach","eye":[0,210,780],"target":[45,0,512],"fov":52}
+]

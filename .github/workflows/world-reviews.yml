@@ -1,0 +1,59 @@
+name: World reviews
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: world-reviews-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      refresh: ${{ steps.check.outputs.refresh }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - id: check
+        run: |
+          if ! npm run check:world-previews; then
+            if [ "$GITHUB_EVENT_NAME" = pull_request ]; then exit 1; fi
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
+          fi
+  refresh:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.check.outputs.refresh == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-pil python3-numpy fonts-dejavu-core
+          npm ci
+          npx playwright install --with-deps chromium
+      - run: |
+          export CHROMIUM="$(node -p "require('playwright').chromium.executablePath()")"
+          npm run review:worlds
+          npm run check:world-previews
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for place in zborov dlha-luka; do
+            dir=places/sk/localities/$place/worlds/2026
+            git add -- "$dir/overview.webp" "$dir/review-hashes.json" "$dir/comparisons*"
+          done
+          git commit -m 'Refresh 2026 world review sheets'
+          git push origin HEAD:main

@@ -8,6 +8,12 @@ achieved:
 
 # Dlhá Lúka · street review
 
+[All registered views and photo credits](comparisons.md) · [Aerial cameras](review-views.json) · [Capture settings](../../../../../../docs/world-reviews.md)
+
+![2026 aerial overview and four neighbourhoods](overview.webp)
+
+![Photographs and matched visitor views](comparisons.webp)
+
 [Target](target.md) · [World](world.json) · [Evidence](evidence.json) · [Asset needs](asset-needs.md) · [Survey and exclusions](../../README.md)
 
 The independent reviewer `visit_review` used Visit judge v2, first at bd7f2c4 and returning at 1447e44. The first assessment was A1/R1/C1. The return covered six afternoon stations and the overview in the standalone WebGL visit, plus four diagnostic camera positions. The gate was recaptured at 1447e44. The other frames are from 148c2ed, identical except for the gate station. The reviewer inspected frames before the references and earlier results. The street views and aerial informed construction. No camera was fitted or held out.

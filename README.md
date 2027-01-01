@@ -1,5 +1,7 @@
 # Zborov
 
+**2026 review sheets** · [Zborov](places/sk/localities/zborov/worlds/2026/review.md) · [Dlhá Lúka](places/sk/localities/dlha-luka/worlds/2026/review.md) · [Regenerate and verify](docs/world-reviews.md)
+
 [Explore Zborov](https://zborov.bodikp.chatgpt.site/) · [1955 village](https://zborov.bodikp.chatgpt.site/#1955/village-3) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/)
 
 **[World building](.agents/skills/world-building/SKILL.md)** · [Discovery](.agents/skills/world-building/discovery.md) · [Target](.agents/skills/world-building/layout.md#world-target) · [Assembly](.agents/skills/world-building/assembly.md) · [Review](.agents/skills/world-building/review.md)
