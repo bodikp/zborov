@@ -171,3 +171,34 @@ test('the Košice portal relief and jambs have finite, distinct carved poses',()
   }
   assert.equal(poses.size,9);
 });
+
+test('carving smooths shared shallow seams while preserving hard creases and the source normals',async()=>{
+  const {carvedNormals}=await import('../tools/church-normals.js');
+  const {Float32BufferAttribute}=await import('three');
+  const points=new Float32BufferAttribute([0,0,0,0,0,0,0,0,0,1,0,0],3);
+  const normals=new Float32BufferAttribute([1,0,0,.8,.6,0,0,0,1,0,1,0],3);
+  const source=normals.clone();
+  const result=carvedNormals(points,normals);
+  assert.deepEqual(normals.array,source.array);
+  for(const i of [0,1]){
+    assert.ok(Math.abs(result.getX(i)-3/Math.sqrt(10))<1e-6);
+    assert.ok(Math.abs(result.getY(i)-1/Math.sqrt(10))<1e-6);
+  }
+  assert.deepEqual(result.array.slice(6),normals.array.slice(6));
+});
+
+test('Prešov separates the wrought grille, carved Calvary and dressed step faces',()=>{
+  const surfaces=new Set();
+  let part;
+  buildMikulasStudy(mikulasSurfaces({part(id){part=id},quad(key,colour,...corners){
+    if(!/\.(north\.gate|north\.arcade|calvary|sanctuary)$/.test(part))return;
+    const heights=corners.slice(0,4).map(p=>{
+      assert.ok(p.every(Number.isFinite));
+      return p[1];
+    });
+    if(part.endsWith('.sanctuary')&&key==='limestoneFlags')
+      assert.ok(Math.max(...heights)-Math.min(...heights)<.061);
+    surfaces.add(key);
+  }}),{finishes:true});
+  for(const name of ['wroughtIron','riser','polychrome','limestoneFlags'])assert.ok(surfaces.has(name),name);
+});

@@ -16,6 +16,8 @@ export function naveLights(site){
     add([-.68,4.44,-21.55],[-.68,3,-25],2.5,39);
     add([-.72,2.5,3.67],[-.72,1.19,4.4],1,4.8,true);
     add([-.64,2.62,-.92],[-.64,1.3,3.48],1.85,23);
+    add([1.29,3.47,-1.8],[-1.1,1.84,.99],1.68,11.6);
+    add([-.7,2.8,-4.22],[1,.74,-6],2.1,10,true);
     // A little indirect spill reaches both rows of dark pew ends.
     for(const z of [-5,-11])add([0,2.83,z],[0,.48,z-1],3.24,12,true);
   }else if(site==='presov'){
@@ -29,8 +31,8 @@ export function naveLights(site){
     // below the east gallery. Keep the light locations fixed for all views.
     lights.push({at:[13.8,5.9,10.2],target:[11.9,.67,1],size:3.8,power:142,rgb:[1,.65,.37]});
     lights.push({at:[14.9,5.8,-8.4],target:[12.4,.67,-1],size:3.5,power:163,rgb:[.54,.68,1]});
-    add([1.4,10.5,1.39],[4.43,9.3,0],2.4,69,true);
-    add([7,8.2,.3],[19,5.9,0],5,195,true);
+    add([1.4,10.5,1.39],[4.43,9.3,0],2.4,19,true);
+    add([7,8.2,.3],[19,5.9,0],5,142,true);
   }else{
     for(const x of [26.2,31,39,47,53,59]){
       for(const sign of [-1,1])add([x,18.3,-9.5+sign*4.03],[x,3,-9.5],4.5,236);

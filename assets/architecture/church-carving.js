@@ -4,8 +4,8 @@
 const {sin,cos,PI}=Math;
 const tau=2*PI,brass=0xe1a348,skin=0xe6b490,hair=0x68402d;
 
-export function drapery(f,x,y,z,h,pigment,side=1,pendant=false){
-  const phase=8.73*x+5.12*y+z;
+export function drapery(f,x,y,z,h,pigment,side=1,pendant=false,variant=0,sash=null){
+  const phase=8.73*x+5.12*y+z+variant;
   const pose=sin(phase)<0?-1:1;
   const turn=pendant?-.16:sin(phase*1.32)*.42;
   const P=(u,v,w)=>[x+h*side*(u*cos(turn)+w*sin(turn)),y+h*v,z+h*side*(w*cos(turn)-u*sin(turn))];
@@ -41,24 +41,70 @@ export function drapery(f,x,y,z,h,pigment,side=1,pendant=false){
     for(let i=0;i<9;i++)panel(c,section(0,i),section(0,i+1),section(1,i+1),section(1,i));
   }
   const lean=.035*pose;
-  const silk=pendant?0x303e62:pigment===0xd5a349?0x80211a:
-    pigment===0x935334?0x5c3731:pigment===0x64421f?0x324e57:0x823326;
+  const silk=sash??(pendant?0x303e62:pigment===0xd5a349?0x80211a:
+    pigment===0x935334?0x5c3731:pigment===0x64421f?0x324e57:0x823326);
   const fall=.143+.092*cos(phase*3.1);
-  loft([[.021,-lean,0,.003,.003],[.023,-lean,0,.172,.103,pigment,.14],
-    [.036,-lean,0,.168,.106,brass,.14],[.058,-lean,0,.162,.104,pigment,.14],
-    [.066,-lean,0,.155,.104,brass,.14],[.175,-lean,0,.144,.112,pigment,.156],
-    [.355,-lean,.019,.117,.099,pigment,.139],[.469,-lean/3,.004,.104,.086,pigment,.114],
-    [.581,0,0,.094,.083,pigment,.11],[.604,0,0,.099,.085,brass,.09],
-    [.706,0,0,.137,.091,pigment,.072],[.749,0,0,.147,.079,pigment,.04],
-    [.775,0,0,.123,.073,pigment],[.804,0,0,.058,.043,brass],
-    [.859,0,0,.037,.041,skin]],36,phase);
-  const mantle=(t,s)=>[
-    pose*(.154-.292*t+.029*sin(PI*t)+.021*sin(4*s+phase)*t),
-    .745-(.247+.115*sin(phase))*t-s*(fall+.161*t)-(.057+.094*s)*sin(t*PI),
-    .071+.058*sin(t*PI)+.018*cos(5.7*PI*s+2.7*t+phase)+.014*sin(8*t)];
-  for(let i=0;i<14;i++)for(let j=0;j<18;j++){
-    const m=(k,l)=>mantle((i+k)/14,(j+l)/18);
-    panel(j===0||j===17?brass:silk,m(0,0),m(1,0),m(1,1),m(0,1));
+  const featured=pendant||h>2.5&&[0xd5a349,0x935334,0x64421f].includes(pigment);
+  if(featured){
+    // Construct the mantle on the same curved section as the dress. The
+    // opening moves around the waist while the heavy hem falls on the knee.
+    // A flat strip intersected several folds and appeared as separate loops.
+    const ribs=[[0,.146,.103],[.08,.146,.099],[.4,.109,.094],[.56,.089,.077],
+      [.624,.086,.068],[.724,.123,.087],[.76,.129,.08],[.779,.112,.068],[.811,.043,.042]];
+    const gown=(v,a,outer=0)=>{
+      let j=1;
+      while(j<ribs.length-1&&ribs[j][0]<v)j++;
+      const [lo,lw,ld]=ribs[j-1],[hi,hw,hd]=ribs[j],mix=(v-lo)/(hi-lo);
+      const swell=1+.09*sin(7*a+v*4+phase)+.041*sin(13*a-v*8)+.052*cos(5*a+v*12);
+      const pleat=swell*(1+.049*sin(11*a+2*sin(v*7)));
+      return [lean*(v-.413)+((hw-lw)*mix+lw+outer)*sin(a)*pleat,
+        v+.009*cos(a*3)*(1-v),.019*sin(v*PI)+((hd-ld)*mix+ld+outer)*cos(a)*swell];
+    };
+    const tinted=(c,k)=>{
+      const channel=q=>Math.min(255,Math.round((q&255)*k));
+      return (channel(c>>16)<<16)+(channel(c>>8)<<8)+channel(c);
+    };
+    const dye=pendant?0x93291d:pigment===0xd5a349?0xbc8235:pigment;
+    for(let a=0;a<52;a++)for(let j=0;j<32;j++){
+      const at=(u,v)=>gown(.021+.79*v/32,tau*u/52);
+      const k=.905+.118*cos(7.0*(a+.5)*tau/52+phase+j*.096)+.038*sin(a*3+j*.29);
+      panel(j===1||j===30?brass:tinted(dye,k),at(a,j),at(a+1,j),at(a+1,j+1),at(a,j+1));
+    }
+    // One side hangs in a long return, the other gathers at the raised wrist.
+    const shawl=(u,v)=>{
+      const t=u/44,w=v/32;
+      const a=pose*(-1.96+3.7*t+.087*sin(w*PI*1.6));
+      const upper=.773-.206*sin(t*PI)-.084*t+.042*sin(2*PI*t);
+      const y=upper-w*(.588-.306*sin(t*PI)-.175*t+.038*cos(3*PI*t));
+      const fold=sin(PI*(w*7+.83*sin(t*PI*2)));
+      return gown(y,a,.031+.014*fold+.011*cos(PI*(w*4-t*3))+.013*w);
+    };
+    const mantleDye=pendant?0x25395b:pigment===0xd5a349?0x79221b:silk;
+    for(let i=0;i<44;i++)for(let j=0;j<32;j++){
+      const lit=.948+.137*sin(PI*(j/32*7+.83*sin(i*PI/22)));
+      panel(j===31||j===0||j===28?brass:tinted(mantleDye,lit),
+        shawl(i,j),shawl(i+1,j),shawl(i+1,j+1),shawl(i,j+1));
+    }
+    loft([[.785,0,0,.048,.035],[.835,.01*pose,.018,.044,.037,skin]],22);
+    for(const s of [-1,1])oval(0x552c1a,.064*s,.835,.001,.027,.121,.056);
+    if(pendant)oval(0x7b481d,0,.018,-.016,.143,.024,.106,25);
+  }else{
+    loft([[.021,-lean,0,.003,.003],[.023,-lean,0,.172,.103,pigment,.14],
+      [.036,-lean,0,.168,.106,brass,.14],[.058,-lean,0,.162,.104,pigment,.14],
+      [.066,-lean,0,.155,.104,brass,.14],[.175,-lean,0,.144,.112,pigment,.156],
+      [.355,-lean,.019,.117,.099,pigment,.139],[.469,-lean/3,.004,.104,.086,pigment,.114],
+      [.581,0,0,.094,.083,pigment,.11],[.604,0,0,.099,.085,brass,.09],
+      [.706,0,0,.137,.091,pigment,.072],[.749,0,0,.147,.079,pigment,.04],
+      [.775,0,0,.123,.073,pigment],[.804,0,0,.058,.043,brass],
+      [.859,0,0,.037,.041,skin]],36,phase);
+    const mantle=(t,s)=>[
+      pose*(.154-.292*t+.029*sin(PI*t)+.021*sin(4*s+phase)*t),
+      .745-(.247+.115*sin(phase))*t-s*(fall+.161*t)-(.057+.094*s)*sin(t*PI),
+      .071+.058*sin(t*PI)+.018*cos(5.7*PI*s+2.7*t+phase)+.014*sin(8*t)];
+    for(let i=0;i<14;i++)for(let j=0;j<18;j++){
+      const m=(k,l)=>mantle((i+k)/14,(j+l)/18);
+      panel(j===0||j===17?brass:silk,m(0,0),m(1,0),m(1,1),m(0,1));
+    }
   }
   oval(hair,.012*pose,.894,-.011,.083,.104,.071,14);
   const chin=.012*pose;
@@ -73,13 +119,17 @@ export function drapery(f,x,y,z,h,pigment,side=1,pendant=false){
     oval(hair,chin+s*.025,.905,.095,.017,.003,.003);
     oval(skin,chin+s*.061,.882,.023,.009,.018,.014);
     for(let j=0;j<3;j++)oval(hair,.012*pose+s*(.063+j*.009),.867-j*.011,.031-j*.018,.019,.077,.02);
-    const upper=[s*.102,.736,.018],elbow=[s*.141,.562,.062];
+    const upper=[s*.102,.736,.018],elbow=[s*.141,.562,featured?.102:.062];
     const hand=[s*(pendant?.107:.082+.054*cos(phase*3+s)),s===pose?.639+.097*sin(phase):.465+.13*cos(2*phase),.152];
+    if(featured){hand[1]=s>0?.607:.546;hand[2]=.208;}
     limb(pigment,upper,elbow,.063,.049);
     oval(pigment,...elbow,.052,.053,.055);
     limb(pigment,elbow,hand,.048,.035);
     limb(brass,hand.map((q,i)=>q*.84+.16*elbow[i]),hand,.04,.039);
     oval(skin,...hand,.026,.038,.032);
+    if(featured){
+      for(let j=-1;j<=2;j++)oval(skin,hand[0]+.011*j,hand[1]+.032,hand[2]+.007,.006,.023,.008);
+    }
   }
   oval(0x994c39,.012*pose,.853,.098,.016,.003,.004);
   if(pendant||pigment===0xd5a349){

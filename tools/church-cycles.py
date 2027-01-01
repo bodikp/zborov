@@ -64,12 +64,34 @@ def material(part):
         connect(b, mix.inputs[2])
         return mix.outputs[0]
 
+    # The Cycles image node in this Blender build aliases sub-pixel courses.
+    # Fade the small-scale maps toward their mean linear reflectance as
+    # the physical repeat becomes unresolved. Keep the painted vertex field.
+    mean = {'patinatedSheet': (.078, .224, .197), 'clay': (.202, .043, .024),
+            'graniteSetts': (.427, .406, .375)}.get(part['key']) if job['site'] == 'presov' else None
+    if mean:
+        far = nodes.new('ShaderNodeMapRange')
+        far.inputs['From Min'].default_value = 8 if part['key'] == 'graniteSetts' else 14
+        far.inputs['From Max'].default_value = 39 if part['key'] == 'graniteSetts' else 31
+        far.inputs['To Max'].default_value = .88
+        far.clamp = True
+        connect(nodes.new('ShaderNodeCameraData').outputs['View Distance'], far.inputs[0])
+
+    def filtered(source, average):
+        if not mean:
+            return source
+        blend = nodes.new('ShaderNodeMixRGB')
+        connect(far.outputs[0], blend.inputs[0])
+        connect(source, blend.inputs[1])
+        blend.inputs[2].default_value = (*average, 1)
+        return blend.outputs[0]
+
     if part['map']:
-        albedo = texture('map', True)
+        albedo = filtered(texture('map', True), mean)
         base = multiply(base, albedo)
     if part['packed']:
         split = nodes.new('ShaderNodeSeparateColor')
-        connect(texture('packed'), split.inputs[0])
+        connect(filtered(texture('packed'), (.97, .88, .5)), split.inputs[0])
         base = multiply(base, split.outputs[0], part['ao'])
         rough = nodes.new('ShaderNodeMath')
         rough.operation = 'MULTIPLY'
@@ -77,16 +99,16 @@ def material(part):
         connect(split.outputs[1], rough.inputs[0])
         if 'inner leaves · glass' not in part['name']:
             connect(rough.outputs[0], bs['Roughness'])
-    if part['normal']:
+    if part['normal'] and 'inner leaves · glass' not in part['name']:
         n = nodes.new('ShaderNodeNormalMap')
         n.inputs['Strength'].default_value = part['bump']
-        connect(texture('normal'), n.inputs['Color'])
+        connect(filtered(texture('normal'), (.5, .5, 1)), n.inputs['Color'])
         connect(n.outputs[0], bs['Normal'])
     if 'inner leaves · glass' in part['name']:
         # Thin glazed leaves. Mix the reflected nave with the view beyond.
-        bs['Base Color'].default_value = (.85, .89, .92, 1)
+        bs['Base Color'].default_value = (.49, .47, .45, 1)
         bs['Metallic'].default_value = 1
-        bs['Roughness'].default_value = .055
+        bs['Roughness'].default_value = .005
     else:
         connect(base, bs['Base Color'])
     if any(part['glow']):
@@ -106,7 +128,7 @@ def mesh(stream, part):
     def read(channels):
         return np.fromfile(stream, '<f4', count * channels).reshape(count, channels)
     xyz = orient(read(3))
-    read(3)  # Both engines shade the original flat faces.
+    read(3)  # Cycles uses face normals. WebGL smooths selected carvings.
     uv = read(2)
     rgba = np.ones((count, 4), dtype='f')
     rgba[:, :3] = read(3)

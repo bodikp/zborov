@@ -13,6 +13,7 @@ export function painter(maps,group,bodies,tag){
  let x0=0,z0=0,y0=0,rot=0,scale=unit
  const mats={},g=new Map()
  const spec={
+  lampCase:[null,1,1],opal:[null,1,1],polychrome:[null,1,1],
   votivePainting:[null,1,1],panRoof:[null,1,1],hipCap:[null,1,1],
   gilt:[null,1,1],runner:[null,1,1],
   worn:['plaster',5.2,2.96],wall:['plaster',3.2,3.35],stone:['stones',3.4,1.62],slate:['carpentryShake',3.8,1.52],tile:['carpentryTile',3.9,1.33],oak:['carpentryOak',2.7,1.65],ceramic:['carpentryTile',4.1,2.68],leaf:[null,1,1],gridStone:[null,1,1],marble:[null,1,1],lumen:[null,1,1],paving:[null,1,1],plain:[null,1,1],glass:[null,1,1],metal:['plaster',3,2.05],wood:['wood_table_001_diff',3,1.25]

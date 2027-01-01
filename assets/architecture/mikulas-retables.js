@@ -21,7 +21,10 @@ export function figure(b,x,z,base,h,pose){
   const head=(u,v,y,r)=>body(u,v,[[y-r,0],[y-.6*r,.67*r],[y,.8*r],[y+.7*r,.68*r],[y+r,0]]);
   if(b.drapery&&h>.69){
     const color=pose==='bishop'?0xad7836:pose==='mother'?0x284356:pose==='prayer'?0x805131:0x81633c;
-    b.drapery(d,0,base,0,h,color);
+    // The paired attendants have different turns, sleeves and mantles.
+    const sash=pose==='bishop'?0x693529:pose==='mother'?0x664238:
+      pose==='open'?(z<0?0x55646a:0x844838):z<0?0x5d4933:0x453a35;
+    b.drapery(d,0,base,0,h,color,1,false,z*2.74+x*1.1,sash);
   }else{
     body(0,0,[[0,0],[0,.143],[.035,.148],[.32,.105],[.55,.122],[.61,.087],
       [.74,.133],[.79,.106],[.82,.045],[.91,.047]]);

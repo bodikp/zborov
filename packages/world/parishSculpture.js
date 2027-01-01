@@ -63,7 +63,7 @@ function portrait(P,nose,size,yaw,pitch,lean,kind){
   return [nose[0]+size*(X*cos(lean)+Y*sin(lean)),nose[1]+size*(Y*cos(lean)-X*sin(lean)),
    nose[2]+size*(Z*cos(yaw)-x*sin(yaw))]
  }
- const skin=0xd49b71,hair=child?0x906240:0x513126
+ const skin=0xca9773,hair=child?0x906240:0x513126
  let pigment=skin
  const sweep=(n,m,point)=>P.sweep('plain',P.paint(pigment),n,m,(j,i)=>at(...point(j,i*tau/m)))
  function oval(x,y,z,w,h,d,twist=0){
@@ -151,7 +151,8 @@ function drape(P,rows,relief=.009){
  rows=sections(rows.map(row=>row.flat()),4).map(v=>[v.slice(0,3),v.slice(3)])
  P.sweep('plain',P.paint(relief>.01?0x427598:0xcaa052),rows.length-1,steps,(j,i)=>{
   const [left,right]=rows[j],u=i/steps
-  const ripple=relief*sin(PI*u)*sin(PI*(4*u+.041*j))
+  const ripple=relief*sin(PI*u)*(sin(PI*(4*u+.041*j))+
+   (P.pigments?.52*sin(PI*(7*u-.062*j))+.24*sin(PI*(13*u+.013*j)):0))
   return left.map((v,k)=>v+u*(right[k]-v)+(k===2?ripple:0))
  },false)
 }
@@ -351,12 +352,21 @@ export function sculpture(P,study,carrier,carving){
  }
  // LM-155 gives the broad vestment colours. The details remain estimates.
  const draw={
+  pigments:study.pigments,
   paint:colour=>study.pigments?colour:stone,
   sweep:(m,c,n,k,point,closed)=>P.sweep(m,c,n,k,(i,j)=>toLocal(point(i,j)),closed),
   strip:(m,c,n,edge)=>P.strip(m,c,n,(i,j)=>toLocal(edge(i,j))),
   face:(m,c,...points)=>P.face(m,c,...points.map(toLocal)),
  }
  shelf(draw,f)
+ // Keep the original neutral comparison mesh. For the colour study the
+ // painted layers catch softer highlights than bare timber and plaster.
+ if(study.pigments){
+  for(const method of ['face','sweep','strip']){
+   const emit=draw[method]
+   draw[method]=(m,c,...args)=>emit(m==='plain'?'polychrome':m,c,...args)
+  }
+ }
  const forms=carving(draw,0,0,0,1,1)
  const {limb}=forms
  forms.limb=(c,path,n=16)=>limb(c,sections(path,path.length>2?4:2),n)

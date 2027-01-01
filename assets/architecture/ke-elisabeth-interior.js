@@ -1228,7 +1228,29 @@ export function interior(batch,southWall,northWall){
     }
   }
   // Small flower arrangement at the free altar.
-  for(let j=0;j<17;j++){
+  if(batch.drapery){
+    const f=face(batch,56.91,axis,pi/2);
+    turn(batch,56.75,axis,[[.35,.086],[.414,.133,0x706343,'polychrome'],
+      [.568,.107,0x918365,'polychrome'],[.61,.119,0x827253,'polychrome']],16);
+    for(let j=0;j<41;j++){
+      const r=.516*Math.sqrt((j+.5)/41),a=2.4*j,u=r*Math.cos(a);
+      const v=1.148-r*.72+.094*Math.sin(7*a),d=.169+r*.5*Math.sin(a);
+      const tip=[u,v,d];
+      const leaf=sign=>[u*.5+sign*.047,v*.59+.243,d*.68];
+      for(const sign of [-1,1]){
+        f.quad('polychrome',sign<0?0x395529:0x627034,[0,.514,.166],
+          leaf(sign),tip,[u*.54,v*.59+.266,d*.68+.037]);
+      }
+      if(j%3===2)continue;
+      const petal=t=>[u+.068*Math.cos(t),v+.074*Math.sin(t),d+.03];
+      for(let k=0;k<8;k++){
+        const t=a+k*pi/4;
+        f.quad('polychrome',j%4?0xe2ddbd:0xceb04e,tip,petal(t-.29),
+          [u+.091*Math.cos(t),v+.097*Math.sin(t),d+.077],petal(t+.29));
+      }
+      f.box('polychrome',0x99622c,u,v,d+.01,.047,.041,.046);
+    }
+  }else for(let j=0;j<17;j++){
     const u=Math.cos(j*2.4),v=Math.sin(j*2.4),f=face(batch,56.91,axis,pi/2);
     f.strip('joinery',0x48682c,[0,.388],[u*.48,.829+.32*v],.121+.08*j/17,.103);
     if(j%3===0)f.ring('skim',j%2?0xf4efcc:0xccdd74,u*.33,.909+.21*v,.217,.088,.118,8);

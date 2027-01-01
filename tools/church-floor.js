@@ -21,7 +21,7 @@ export function floorLight(scene,camera,objects,job,uniforms){
     const floorZ=parish?-.1:0;
     for(const mesh of objects){
       if(!mesh.visible||mesh.material.transparent||mesh.userData.role==='grade')continue;
-      if(/ · (honed|runner|marble|diagonalFlags|limestoneFlags)$/.test(mesh.name))continue;
+      if(/ · (honed|runner|riser|marble|diagonalFlags|limestoneFlags)$/.test(mesh.name))continue;
       const {attributes:{position:p},index}=mesh.geometry;
       for(let i=0;i<index.count;i+=3){
         const a=index.getX(i),b=index.getX(i+1),c=index.getX(i+2);
@@ -43,7 +43,7 @@ export function floorLight(scene,camera,objects,job,uniforms){
           const y=y0+l*(y1-y0)+r*(y2-y0);
           const j=(iz*size+ix)*4;
           if(y>level+.021)pixels[j]=Math.max(pixels[j],255/(1+(y-level)*1.6));
-          if(y>.681)pixels[j+1]=Math.max(pixels[j+1],255/(1+(y-.66)*1.6));
+          if(y>.681&&y<1.22)pixels[j+1]=Math.max(pixels[j+1],255/(1+(y-.66)*1.6));
         }
       }
     }
@@ -71,8 +71,8 @@ export function floorLight(scene,camera,objects,job,uniforms){
         '#include <project_vertex>\n reflectedAt=fromRoom*modelMatrix*vec4(transformed,1.);');
       shader.fragmentShader='varying vec4 reflectedAt; uniform sampler2D room;\n'+shader.fragmentShader.replace(
         '#include <opaque_fragment>',`vec2 st=reflectedAt.xy/reflectedAt.w*.5+.5;
-          vec3 glint=textureLod(room,st,1.4).rgb;
-          outgoingLight=outgoingLight*.35+min(glint,vec3(2.))*.86;
+          vec3 glint=textureLod(room,st,.17).rgb;
+          outgoingLight=outgoingLight*.23+min(glint,vec3(2.))*.47;
           #include <opaque_fragment>`);
     };
   }
@@ -84,7 +84,8 @@ export function floorLight(scene,camera,objects,job,uniforms){
     uniforms.contact.value??=occupancy();
     const dir=camera.getWorldDirection(new T.Vector3());
     if(parish&&(!glass[0]?.visible||camera.position.z>=doorZ||dir.z<=0))return;
-    buffer.setSize(Math.ceil(w*.62),Math.ceil(h*.62));
+    const resolution=parish?1.3:.62;
+    buffer.setSize(Math.ceil(w*resolution),Math.ceil(h*resolution));
     reflected.copy(camera);
     if(parish){
       reflected.position.z=2*doorZ-camera.position.z;

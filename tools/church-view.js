@@ -1,3 +1,4 @@
+import {carvedNormals} from './church-normals.js';
 import * as T from 'three';
 import {floorLight} from './church-floor.js';
 import {applyView,displayProfile} from '../packages/renderer/shot.js';
@@ -141,7 +142,7 @@ async function build(){
     offset+=n*channels*4;
     return result;
   };
-  const objects=[];
+  const objects=[],interior={value:false};
   for(const p of job.parts){
     const g=new T.BufferGeometry();
     g.setAttribute('position',read(p.vertices,3));
@@ -158,12 +159,33 @@ async function build(){
       const lights=T.ShaderChunk.lights_pars_begin.replace(
         'max( pow( lightDistance, decayExponent ), 0.01 )',
         '( pow( lightDistance, decayExponent ) + 8.0 )');
-      shader.fragmentShader=shader.fragmentShader.replace('#include <lights_pars_begin>',lights);
+      // Approximate warm bounce from the flagged floor. Its solid angle
+      // falls away with height. Keep the same diffuse field when moving
+      // around a statue or looking back down the nave.
+      shader.uniforms.inChurch=interior;
+      shader.fragmentShader='uniform bool inChurch;\n'+shader.fragmentShader
+        .replace('#include <lights_pars_begin>',lights)
+        .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+          if(inChurch)roughnessFactor=max(roughnessFactor,.46);`)
+        .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+          if(inChurch){
+            vec3 worldN=normalize(normal*mat3(viewMatrix));
+            vec3 at=cameraPosition-vViewPosition*mat3(viewMatrix);
+            float low=1./(1.+.057*at.y*at.y);
+            float facing=1.-.62*worldN.y;
+            vec3 floorBounce=vec3(.22,.184,.142)*facing*low;
+            vec3 sideBounce=vec3(.088,.082,.071)*(1.-.47*abs(worldN.y));
+            reflectedLight.indirectDiffuse+=material.diffuseColor*(floorBounce+sideBounce);
+            reflectedLight.indirectSpecular+=material.specularColor*(floorBounce*.26+sideBounce*.42);
+            reflectedLight.directSpecular*=.72;
+          }`);
+
     };
     m.emissive.fromArray(p.glow);
     m.normalScale.setScalar(p.bump);
     const obj=new T.Mesh(g,m);
     obj.name=p.name;
+    if(p.key==='polychrome')obj.userData.flat=g.attributes.normal;
     obj.userData.role=p.role;
     obj.receiveShadow=true;obj.castShadow=!m.transparent;
     objects.push(obj);scene.add(obj);
@@ -206,11 +228,28 @@ async function build(){
     const key=id.replace(/-late$/,'');
     const {camera:pose,roles,inside,width:w,height:h}=job.views[key];
     index=ids.indexOf(key);late=id!==key;
-    for(const obj of objects)obj.visible=roles.includes(obj.userData.role);
+    for(const obj of objects){
+      const d=obj.userData;
+      obj.visible=roles.includes(d.role);
+      if(d.flat){
+        if(inside)d.smooth??=carvedNormals(obj.geometry.attributes.position,d.flat);
+        obj.geometry.setAttribute('normal',inside?d.smooth:d.flat);
+      }
+    }
+    interior.value=inside;
     for(const p of panes)p.visible=inside;
     scene.environmentIntensity=inside?.099:.84;
+    if(job.site==='kosice'&&inside)for(const [i,p] of panes.entries())
+      p.intensity=job.lights[i].power*(p.position.y>14?.302:.365);
+    if(job.site==='presov'&&inside){
+      ambient.color.setHex(0xf5f1ec);
+      ambient.groundColor.setHex(0xffdbb5);
+    }else{
+      ambient.color.setHex(0xf8f5ff);
+      ambient.groundColor.setHex(0xffdeb9);
+    }
     scene.backgroundIntensity=inside?1.4:1.06;
-    ambient.intensity=inside?(job.site==='kosice'?.36:.22):job.site==='kosice'?1.12:.69;
+    ambient.intensity=inside?(job.site==='kosice'?.36:job.site==='presov'?.43:.22):job.site==='kosice'?1.12:.69;
     sun.position.fromArray(late?[-.84,.36,-.61]:job.sun).normalize().multiplyScalar(100).add(sun.target.position);
     sun.intensity=inside?0:4.15;
     sun.castShadow=!inside;

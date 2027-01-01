@@ -99,11 +99,26 @@ function parishTones(mesh,key){
     }
   }
   if(key==='glass'&&mesh.name.includes('inner leaves')){
-    m.opacity=.27;
+    m.opacity=.51;
     m.transparent=true;
     m.roughness=.19;
     m.metalness=.035;
     m.emissive.setScalar(.007);
+  }
+  if(key==='polychrome'){
+    // Thin warm ground visible through the paint on the two wall carvings.
+    m.roughness=.75;
+    m.normalScale.setScalar(.1);
+    for(let i=0;i<p.count;i++){
+      const variation=.76+.067*Math.cos(p.getY(i)*23)+.22*Math.abs(normal.getY(i));
+      color.setXYZ(i,color.getX(i)*variation+.024,color.getY(i)*variation+.016,
+        color.getZ(i)*variation+.013);
+    }
+  }
+  if(key==='opal'){
+    // Opaque cream diffuser, switched off, under the gallery.
+    m.roughness=.42;
+    m.emissive.setRGB(.047,.031,.023);
   }
   if(key==='gilt'){
     m.roughness=.62;
@@ -134,7 +149,7 @@ function parishTones(mesh,key){
         const pew=p.getZ(i)<-3&&p.getZ(i)>-19&&p.getY(i)<1.5;
         // A paler worn edge and a richer, less reflective end post.
         const f=variant*(pew?1.32+.16*Math.cos(3.17*p.getZ(i))-.12*Math.abs(normal.getY(i)):1.18);
-        const lift=pew?Math.max(0,.4-color.getX(i))*.32:0;
+        const lift=pew?Math.max(0,.4-color.getX(i))*.45:0;
         color.setXYZ(i,color.getX(i)*f*(pew?.89:1)+lift,color.getY(i)*f+.38*lift,
           color.getZ(i)*f*(pew?1.23:1)+.14*lift);
       }
@@ -199,12 +214,16 @@ const gain={wall:3.35,stone:1.62,metal:2.05,wood:1.25,oak:1.65};
 const timber={wear:.16,contrast:.77,roughness:.65,bump:.42};
 const byName={
   standing:['standing'],clay:['clay'],skim:['skim'],joinery:['joinery',timber],
+  lampCase:['enamel',{roughness:.57,metalness:.25,contrast:.14,bump:.1}],
   polychrome:['skim',{roughness:.55,bump:.18,contrast:.14}],
   hipCap:['enamel',{roughness:.68,metalness:.32,contrast:.26}],
   wall:['limewash',{contrast:.22,wear:.2,bump:.19}],
   stone:['ashlar',{contrast:.59,bump:.54}],wood:['joinery',timber],oak:['joinery',timber],
   marble:['flags',{roughness:.63}],boards:['joinery',timber],
   gilt:['enamel',{roughness:.49,metalness:.62,contrast:.35}],
+  wroughtIron:['enamel',{roughness:.61,metalness:.41,contrast:.22,bump:.14}],
+  pierLime:['skim',{roughness:.88,contrast:.28,wear:.12,bump:.24}],
+  riser:['skim',{roughness:.74,contrast:.23,wear:.07,bump:.18}],
   metal:['enamel',{roughness:.69,metalness:.42,contrast:.42}],
   glass:['enamel',{roughness:.34,metalness:.08,contrast:.16,bump:.08}],
   render:['render',{contrast:.45,bump:.42}],grade:['gravel',{contrast:.7}],
@@ -245,7 +264,7 @@ export function churchFinishes(site,group){
     }else if(byName[key]&&!(site==='kosice'&&key==='glass')){
       library.regular.apply(mesh,...byName[key]);
     }
-    if(green&&['carvedStone','sandstone','bandStone','render'].includes(key))wornMasonry(mesh);
+    if(green&&['carvedStone','sandstone','bandStone','render','pierLime'].includes(key))wornMasonry(mesh);
     if(key.endsWith('Painting'))m.roughness=.68;
     if(site==='zborov')parishTones(mesh,key);
     if(key==='panelPainting'){
@@ -376,9 +395,9 @@ export function mikulasSurfaces(batch){
       colour=soffit?0x948b80:0xece4d6;
     }else if(part.endsWith('.north.arcade')||part.endsWith('.north.gate')){
       if(key==='bandStone'){
-        key='carvedStone';
+        key=part.endsWith('.north.arcade')?'pierLime':'carvedStone';
         const dx=A[0]-8.5*c+16.32*s;
-        const soil=.36+.13*Math.sin(3.7*dx)+.23*Math.cos(13*dx+5*A[2]);
+        const soil=.29+.11*Math.sin(3.7*dx)+.089*Math.cos(13*dx+5*A[2]);
         const mix=y<.46?.18+soil*.81:soil;
         colour=new T.Color(0xd7c7ae).lerp(new T.Color(0x78614e),mix).toArray();
       }else if(key==='render'&&y<4.6)colour=0xd1bd9c;
@@ -397,7 +416,8 @@ export function mikulasSurfaces(batch){
       key=Math.abs(z)<.77?'honed':'limestoneFlags';
       colour=aisleStone(x,z);
     }else if(part.endsWith('.sanctuary')){
-      key=y<.7?'limestoneFlags':'carvedStone';
+      if(key==='riser')return batch.quad(key,colour,A,B,C,D,...rest);
+      key=y<.7?(rise>.06?'riser':'limestoneFlags'):'carvedStone';
       colour=y<.7?0xb7afa7:rise<.06?0xb9a58b:0xe5dbc7;
     }else if(/\.(high\.altar|south\.retable|pulpit|joseph|transfiguration)$/.test(part)){
       if(key==='boards'){
@@ -421,7 +441,8 @@ export function mikulasSurfaces(batch){
       // The beam, cross and separate carved parts have Blender region IDs.
       if(key==='boards')colour=0x39241e;
     }else if(key==='boards'&&/\.(pews|chairs|stalls)$/.test(part)){
-      key='boards';colour=rise<.12&&y>1?0x996341:0x794633;
+      key='varnishedWood';
+      colour=rise<.12&&y>1?0x925735:0x8f5437;
     }else if(part.includes('.vault.')&&key==='render'){
       colour=0xc9b59f;
     }else if(part.includes('.pier.')){

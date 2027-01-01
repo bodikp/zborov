@@ -643,8 +643,8 @@ function rearFurnishings(b){
 }
 
 // Regions are the successive mesh ends recorded by the Blender builder.
-const calvaryPaint={cross:0x3f2319,terminal:0x9f713b,linen:0xc9bda5,blue:0x2a4762,
-  madder:0x7a302a,veil:0x647184,flesh:0xb47753,hair:0x3f2721};
+const calvaryPaint={cross:0x3f2319,terminal:0x9f713b,linen:0xaca083,blue:0x202c37,
+  madder:0x552a26,veil:0x4c4e53,flesh:0x714731,hair:0x322019};
 export function furnishings(b,southDoorOpen=false,finishes=false,drapery=null){
   if(drapery)b={...b,drapery};
   const f=elevation(b);
@@ -661,6 +661,13 @@ export function furnishings(b,southDoorOpen=false,finishes=false,drapery=null){
   for(let j=0;j<3;j++){
     const start=5.72+j*.38;
     f.box('bandStone',stone,(start+23)/2,.31+.14*j,0,23-start,.14,7.23);
+    // Horizontal nosings and vertical joints in the risers. The diamond
+    // tile pattern belongs only to the flat upper surfaces.
+    if(finishes)for(let k=-4;k<=4;k++){
+      const h=.31+.14*j;
+      f.box('riser',k%2?0xb8aa9a:0xc7b9ab,start-.008,h,k*.803,.019,.137,.799);
+      f.box('riser',0xd4c7b8,start-.009,h+.057,k*.803,.078,.028,.8);
+    }
   }
   f.box('bandStone',stone,9.1,1.68,0,1.31,.18,3.17);
   for(const z of [-.98,.98])f.box('bandStone',stone,9.1,1.126,z,.96,.938,.43);
@@ -692,11 +699,21 @@ export function furnishings(b,southDoorOpen=false,finishes=false,drapery=null){
   f.box('boards',wood,4.43,8.48,0,.28,.294,7.24);
   for(const y of [8.346,8.607])f.box('boards',wood,4.43,y,0,.342,.044,7.26);
   const group=vertices.map(([u,v,w])=>[4.43+u/1000,8.627+v/1000,w/1000]);
+  // In the finish variant replace only the attendants, keeping the
+  // Blender cross, terminals and central sculpture at the same anchors.
+  const attendants=finishes&&drapery;
+  if(attendants){
+    const frame=elevation(b,wall(4.31,0,pi/2));
+    drapery(frame,-1.78,8.627,0,1.465,calvaryPaint.blue,1,false,3.1,calvaryPaint.veil);
+    drapery(frame,1.78,8.627,0,1.465,calvaryPaint.madder,1,false,-.77,0x55371d);
+  }
+  const firstCross=regions.findIndex(([,key])=>key==='cross');
   let region=0;
   for(let i=0;i<indices.length;i+=3){
     const a=group[indices[i]],c=group[indices[i+1]],d=group[indices[i+2]];
     if(finishes){
       if(i>=regions[region][0])region++;
+      if(attendants&&region<firstCross)continue;
       const name=regions[region][1];
       b.quad(name==='cross'?'varnishedWood':name==='terminal'?'burnishedSheet':'polychrome',calvaryPaint[name],a,c,d,d);
     }else b.quad('carvedStone',stone,a,c,d,d);
