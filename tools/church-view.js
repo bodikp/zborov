@@ -1,0 +1,180 @@
+import * as T from 'three';
+import {applyView,displayProfile} from '../packages/renderer/shot.js';
+
+// All views reuse this model. The second pass samples actual view-space
+// depths, so corners and contact follow the camera without reference masks.
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.045,480);
+const renderer=new T.WebGLRenderer({preserveDrawingBuffer:true});
+displayProfile(renderer,T);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=T.PCFShadowMap;
+document.body.appendChild(renderer.domElement);
+const frame=new T.WebGLRenderTarget(1,1,{
+  depthTexture:new T.DepthTexture(1,1),type:T.HalfFloatType,samples:4
+});
+const post=new T.ShaderMaterial({
+  uniforms:{
+    colour:{value:frame.texture},depth:{value:frame.depthTexture},
+    inv:{value:camera.projectionMatrixInverse},pixel:{value:new T.Vector2()}
+  },
+  vertexShader:`varying vec2 st;
+    void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader:`
+    varying vec2 st;
+    uniform sampler2D colour,depth;
+    uniform vec2 pixel;
+    uniform mat4 inv;
+    vec3 point(vec2 p){
+      vec4 v=inv*vec4(2.*p-1.,2.*texture2D(depth,p).x-1.,1.);
+      return v.xyz/v.w;
+    }
+    void main(){
+      vec3 light=texture2D(colour,st).rgb;
+      vec3 p=point(st);
+      vec3 cr=cross(dFdx(p),dFdy(p));
+      if(p.z> -160.&&dot(cr,cr)>1e-16){
+        vec3 n=normalize(cr);
+        vec2 d=vec2(.61,.79);
+        float radius=clamp(-1.45/(pixel.y*p.z),16.,82.);
+        float ao=0.;
+        for(int i=0;i<24;i++){
+          float t=(float(i)+.5)/24.;
+          vec2 uv=st+pixel*d*(1.45+radius*t*t);
+          vec3 v=point(uv)-p;
+          float r=max(length(v),.00005);
+          ao+=max(0.,dot(n,v)/r-.067)/(1.+r*2.3);
+          d=mat2(-.73737,.67549,-.67549,-.73737)*d;
+        }
+        light*=max(.31,1.-ao*.143);
+      }
+      gl_FragColor=vec4(light,1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`
+});
+const screen=new T.Mesh(new T.PlaneGeometry(2,2),post);
+screen.frustumCulled=false;
+const loader=new T.TextureLoader(),maps=new Map();
+function texture(name,srgb=false){
+  if(!name)return null;
+  if(!maps.has(name))maps.set(name,loader.loadAsync(name).then(t=>{
+    t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;
+    t.wrapS=t.wrapT=T.RepeatWrapping;
+    t.anisotropy=4;
+    return t;
+  }));
+  return maps.get(name);
+}
+async function openFile(name){
+  const response=await fetch(name);
+  if(!response.ok)throw Error('Cannot read '+name);
+  return response;
+}
+async function build(){
+  const job=await (await openFile('scene.json')).json();
+  const data=await (await openFile('church.bin')).arrayBuffer();
+  if(crypto.subtle){
+    const hash=await crypto.subtle.digest('SHA-256',data);
+    if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==job.geometry)
+      throw Error('Changed mesh data');
+  }
+  let offset=0;
+  const read=(n,channels,Type=Float32Array)=>{
+    const result=new T.BufferAttribute(new Type(data,offset,n*channels),channels);
+    offset+=n*channels*4;
+    return result;
+  };
+  const objects=[];
+  for(const p of job.parts){
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',read(p.vertices,3));
+    g.setAttribute('normal',read(p.vertices,3));
+    g.setAttribute('uv',read(p.vertices,2));
+    g.setAttribute('color',read(p.vertices,3));
+    g.setIndex(read(p.indices,1,Uint32Array));
+    const m=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,
+      roughness:p.rough,metalness:p.metal,opacity:p.opacity,
+      transparent:p.opacity<1,depthWrite:p.opacity===1,aoMapIntensity:p.ao});
+    // Limit the peak at the cathedral's clerestory to the irradiance of
+    // a broad source. Point lights otherwise clip the adjacent vault webs.
+    if(job.site==='kosice')m.onBeforeCompile=shader=>{
+      const lights=T.ShaderChunk.lights_pars_begin.replace(
+        'max( pow( lightDistance, decayExponent ), 0.01 )',
+        '( pow( lightDistance, decayExponent ) + 8.0 )');
+      shader.fragmentShader=shader.fragmentShader.replace('#include <lights_pars_begin>',lights);
+    };
+    m.emissive.fromArray(p.glow);
+    m.normalScale.setScalar(p.bump);
+    const obj=new T.Mesh(g,m);
+    obj.name=p.name;
+    obj.userData.role=p.role;
+    obj.receiveShadow=true;obj.castShadow=!m.transparent;
+    objects.push(obj);scene.add(obj);
+    texture(p.map,true);texture(p.normal);texture(p.packed);
+  }
+  if(offset!==data.byteLength)throw Error('Unconsumed mesh data');
+  await Promise.all(job.parts.map(async(p,i)=>{
+    const m=objects[i].material;
+    m.map=await texture(p.map,true);
+    m.normalMap=await texture(p.normal);
+    m.aoMap=m.roughnessMap=await texture(p.packed);
+    if(p.glowMap)m.emissiveMap=m.map;
+  }));
+  const sky=await texture('sky.png',true);
+  sky.mapping=T.EquirectangularReflectionMapping;
+  scene.background=scene.environment=sky;
+  const small=job.site==='zborov';
+  const sun=new T.DirectionalLight(0xffefdc,4);
+  sun.castShadow=true;
+  sun.target.position.fromArray(job.origin);
+  sun.shadow.mapSize.setScalar(2048);
+  sun.shadow.bias=-.00007;
+  sun.shadow.normalBias=.022;
+  sun.shadow.radius=1.7;
+  const r=small?25:48;
+  Object.assign(sun.shadow.camera,{near:.25,far:205,left:-r,right:r,bottom:-r,top:r});
+  sun.shadow.camera.updateProjectionMatrix();
+  const ambient=new T.HemisphereLight(0xf8f5ff,0xffdeb9);
+  scene.add(sun,sun.target,ambient);
+  const panes=job.lights.map(({at,power,rgb,size})=>{
+    const light=new T.PointLight(new T.Color(...rgb),power*.41,size*4.8,2);
+    light.position.fromArray(at);
+    scene.add(light);
+    return light;
+  });
+  const ids=Object.keys(job.views);
+  let index=0,late=false;
+  function draw(id){
+    const key=id.replace(/-late$/,'');
+    const {camera:pose,roles,inside,width:w,height:h}=job.views[key];
+    index=ids.indexOf(key);late=id!==key;
+    for(const obj of objects)obj.visible=roles.includes(obj.userData.role);
+    for(const p of panes)p.visible=inside;
+    scene.environmentIntensity=inside?.099:.84;
+    scene.backgroundIntensity=inside?1.4:1.06;
+    ambient.intensity=inside?.218:.69;
+    sun.position.fromArray(late?[-.84,.36,-.61]:job.sun).normalize().multiplyScalar(100).add(sun.target.position);
+    sun.intensity=inside?0:4.15;
+    sun.castShadow=!inside;
+    renderer.toneMappingExposure=inside?1.09:1.06;
+    renderer.setSize(w,h,false);frame.setSize(w,h);
+    post.uniforms.pixel.value.set(1/w,1/h);
+    applyView(camera,pose,w,h);
+    renderer.setRenderTarget(frame);renderer.render(scene,camera);
+    renderer.setRenderTarget(null);renderer.render(screen,camera);
+    document.title=job.site+' · '+id;
+  }
+  window.churchFrame=id=>{
+    draw(id);
+    return renderer.domElement.toDataURL('image/png').split(',')[1];
+  };
+  window.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight')index=(index+1)%ids.length;
+    else if(e.key==='ArrowLeft')index=(index+ids.length-1)%ids.length;
+    else if(e.key.toLowerCase()==='l')late=!late;
+    else return;
+    draw(ids[index]+(late?'-late':''));
+  });
+  if(!window.captureChurch)draw(ids[0]);
+}
+window.loadedChurch=build();

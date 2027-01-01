@@ -1025,7 +1025,7 @@ function chancel(P,study){
  const [fx,fy,fz]=study?.frame??[-4.41,3.09,-20.06]
  for(const [x,y,w,h,z] of [[fx,fy,1.12,1.612,fz],study?.lancets?[-2.742,4.39,.714,1.073,study.lancets.z+.056]:[-2.48,4.13,.647,.991,-24.38]]){
   B('oak',walnut,x,y,z,w,h,.112)
-  B('plain',0x78554b,x,y,z+.078,w-.096,h-.09,.06)
+  B(study?.pigments?'votivePainting':'plain',study?.pigments?0xffffff:0x78554b,x,y,z+.078,w-.096,h-.09,.06)
   for(const s of pair){
    B('gilt',brass,x+s*(w/2-.046),y,z+.137,.064,h,.03)
    B('gilt',gilt,x,y+s*(h/2-.046),z+.137,w,.06,.043)

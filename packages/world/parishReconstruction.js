@@ -143,11 +143,11 @@ function fold(vertices,side,inside){
  return out
 }
 
-export function parishGeometry(){
+export function parishGeometry({pigments=false}={}){
  const groups=frames.map(()=>new Group())
- landmarks({},groups,[],true,true,dimensions)
+ landmarks({},groups,[],true,true,pigments?{...dimensions,pigments}:dimensions)
  const returns=westReturns(frames[2])
- const parts=[['annex',returns],['church',groups[2]],['chapel',groups[3]],['annex',sideAnnex(frames[2],dimensions)]]
+ const parts=[['annex',returns],['church',groups[2]],['chapel',groups[3]],['annex',sideAnnex(frames[2],dimensions,{pigments})]]
  for(const side of [-1,1]){
   parts.push([side>0?'right':'left',parishDoorLeaf(frames[2],side),side])
   parts.push(['inner',innerLeaf(side),side])
@@ -158,6 +158,9 @@ export function parishGeometry(){
   const geo=m.geometry,vertices=Array.from(geo.attributes.position.array)
   if(role!=='chapel'&&group!==returns)align(vertices,role==='annex')
   const part={name:m.name,faces:Array.from(geo.index.array)}
+  // Keep the neutral export byte-identical. A finish pass needs the original
+  // linear pigments in the same vertex order after alignment and folding.
+  if(pigments)part.colours=geo.attributes.color.array
   meshes.push({role:side?role+'Shut':role,...part,vertices})
   if(side)meshes.push({role:role+'Folded',...part,vertices:fold(vertices,side,role==='inner')})
  })

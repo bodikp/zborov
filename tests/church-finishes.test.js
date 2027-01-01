@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runnerTile,scagliola,mikulasSurfaces,elisabethSurfaces} from '../assets/materials/church.js';
+import {naveLights} from '../assets/lighting/church.js';
+import {buildMikulasStudy} from '../assets/architecture/mikulas-study.js';
+import {wall} from '../assets/architecture/stonework.js';
+import {span} from '../assets/materials/catalog.js';
+import {parishCameras} from '../tools/parish-cameras.mjs';
+import {art} from '../tools/church-artwork.mjs';
+
+const read=site=>JSON.parse(readFileSync('places/sk/church-finishes/'+site+'.json'));
+
+test('finish study keeps its 15 photo stations and 5 adjacent views distinct',()=>{
+  const parish=parishCameras();
+  for(const site of ['kosice','presov','zborov']){
+    const {neutral,views}=read(site);
+    for(const hash of Object.values(neutral))assert.match(hash,/^[0-9a-f]{64}$/);
+    assert.equal(Object.values(views).filter(v=>v.inspection).length,site==='kosice'?1:2);
+    const photos=Object.entries(views).filter(([,v])=>!v.inspection);
+    assert.equal(photos.length,5);
+    for(const inside of [true,false])assert.ok(photos.some(([,v])=>v.inside===inside));
+    for(const [id,{camera:c,roles}] of photos){
+      assert.ok(roles.includes('church'));
+      assert.ok(c.fov>0&&c.fov<180&&c.aspect>0);
+      assert.ok([...c.eye,...c.target].every(Number.isFinite));
+      if(site==='zborov'){
+        assert.deepEqual(c,parish[id].camera);
+        assert.deepEqual(roles,[...parish[id].roles,'grade']);
+      }
+    }
+    for(const {at,target,size,power,rgb} of naveLights(site)){
+      assert.ok([...at,...target,...rgb].every(Number.isFinite));
+      assert.notDeepEqual(at,target);
+      assert.ok(size>0&&power>0);
+    }
+  }
+});
+
+test('woven and marbled finishes are deterministic complete PBR tiles',()=>{
+  for(const make of [runnerTile,scagliola]){
+    const tile=make(128);
+    assert.deepEqual(tile.rgb,make(128).rgb);
+    for(const name of ['rgb','normal','ormh']){
+      assert.equal(tile[name].length,4*128**2);
+      assert.ok(new Set(tile[name]).size>4);
+    }
+  }
+});
+
+test('Prešov preserves every quad and shades the five inlays and both pier paintings',()=>{
+  let name,incoming,count=0,checks=0;
+  const paintings=new Set();
+  const collect={part(){},quad(key,colour,a,b,c,d,shade,along,metric){
+    count++;
+    for(const [i,point] of [a,b,c,d].entries())assert.equal(point,incoming[i]);
+    if(key==='honed'&&colour===0x33363a&&[a,b,c,d].every(v=>Math.abs(v[1]-.24)<1e-6))checks++;
+    if(name.endsWith('.north.arcade'))assert.notEqual(key,'bandStone');
+    if(key.endsWith('Painting')){
+      paintings.add(key);
+      assert.ok(metric.flat().every(t=>t>0&&t<span/1000));
+    }
+  }};
+  const painted=mikulasSurfaces(collect);
+  let original=0;
+  buildMikulasStudy({part(id){name=id;painted.part(id)},quad(key,col,...args){
+    original++;
+    incoming=args;
+    painted.quad(key,col,...args);
+  }});
+  assert.equal(original,count);
+  assert.equal(checks,50);
+  assert.deepEqual(paintings,new Set(Object.keys(art.presov)));
+});
+
+test('Košice selects twelve separate painted fields only on the high altar',()=>{
+  const frame=wall(65,-9.5,Math.PI/2),fields=new Set();
+  const b=elisabethSurfaces({part(){},quad(k,c,A,B,C,D,shade,along,metric){
+    if(k!=='panelPainting')return;
+    assert.ok(metric.flat().every(t=>t>0&&t<span/1000));
+    fields.add(JSON.stringify(metric));
+  }});
+  for(const name of ['aisle.south.altar','choir.high-altar']){
+    b.part('landmark.sk.kosice.ke-elisabeth.interior.'+name);
+    for(const x of [-3.87,-2.73,2.73,3.87])for(const y of [4.4,6.08,7.76])
+      b.quad('boards',0x51291b,frame(x-.495,y-.74,.26),frame(x+.495,y-.74,.26),
+        frame(x+.495,y+.74,.26),frame(x-.495,y+.74,.26));
+    assert.equal(fields.size,name.startsWith('aisle')?0:12);
+  }
+});

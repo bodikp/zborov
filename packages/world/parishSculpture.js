@@ -45,10 +45,10 @@ function shelf(P,f){
  for(let i=0;i<4;i++){
   const j=(i+1)%4
   for(const [y,z,a,b] of [[-h,-h+.006,.004,0],[-h+.006,-.006,0,0],[-.006,0,0,.004]]){
-   P.face('oak',stone,corner(i,y,a),corner(j,y,a),corner(j,z,b),corner(i,z,b))
+   P.face('oak',P.paint(0x804222),corner(i,y,a),corner(j,y,a),corner(j,z,b),corner(i,z,b))
   }
  }
- for(const v of [0,-h])P.face('oak',stone,...[0,1,2,3].map(i=>corner(i,v,.004)))
+ for(const v of [0,-h])P.face('oak',P.paint(0x804222),...[0,1,2,3].map(i=>corner(i,v,.004)))
 }
 
 // Rotate the skull, hair and facial relief round the same nose. Angular
@@ -63,7 +63,7 @@ function portrait(P,nose,size,yaw,pitch,lean,kind){
   return [nose[0]+size*(X*cos(lean)+Y*sin(lean)),nose[1]+size*(Y*cos(lean)-X*sin(lean)),
    nose[2]+size*(Z*cos(yaw)-x*sin(yaw))]
  }
- const sweep=(n,m,point)=>P.sweep('plain',stone,n,m,(j,i)=>at(...point(j,i*tau/m)))
+ const sweep=(n,m,point)=>P.sweep('plain',P.paint(0xbd8056),n,m,(j,i)=>at(...point(j,i*tau/m)))
  function oval(x,y,z,w,h,d,twist=0){
   sweep(7,12,(j,t)=>{
    const a=(j/7-.5)*3.09,A=w*cos(a)*sin(t),B=h*sin(a)
@@ -139,7 +139,7 @@ function toes(bead,tip,sign,small=false){
 function drape(P,rows,relief=.009){
  const steps=32
  rows=sections(rows.map(row=>row.flat()),4).map(v=>[v.slice(0,3),v.slice(3)])
- P.sweep('plain',stone,rows.length-1,steps,(j,i)=>{
+ P.sweep('plain',P.paint(relief>.01?0x427598:0xcaa052),rows.length-1,steps,(j,i)=>{
   const [left,right]=rows[j],u=i/steps
   const ripple=relief*sin(PI*u)*sin(PI*(4*u+.041*j))
   return left.map((v,k)=>v+u*(right[k]-v)+(k===2?ripple:0))
@@ -173,12 +173,12 @@ function madonna(P,{limb,cloth,bead}){
  }
  toes(bead,[-.123,.208,.197],-1)
  toes(bead,[.014,.201,.206],1)
- cloth(stone,[[.183,.129,.083,-.022,.113,-.011],[.254,.116,.079,-.027,.115],
+ cloth(P.paint(0x314b65),[[.183,.129,.083,-.022,.113,-.011],[.254,.116,.079,-.027,.115],
   [.35,.096,.079,-.027,.115],[.488,.086,.072,-.022,.126,0,.19],
   [.625,.076,.057,-.021,.132,.009,.06],[.726,.055,.052,-.025,.144],
   [.773,.082,.058,-.024,.136],[.855,.083,.05,-.026,.122],[.891,.037,.043,-.024,.135]],.142,0,48)
  // Deep mantle opens onto both forearms and sweeps behind the veil.
- cloth(stone,[[.285,.112,.082,-.016,.118,.021],[.397,.148,.112,-.02,.12,-.026],
+ cloth(P.paint(0xac3a31),[[.285,.112,.082,-.016,.118,.021],[.397,.148,.112,-.02,.12,-.026],
   [.57,.143,.109,-.02,.121,-.025,.104],[.718,.151,.098,-.028,.119],
   [.809,.128,.082,-.032,.119],[.877,.077,.071,-.028,.122],
   [.965,.062,.065,-.012,.119],[1.017,.049,.055,.001,.131],[1.034,.004,.009,.004,.14]],.072,.852,48)
@@ -187,7 +187,7 @@ function madonna(P,{limb,cloth,bead}){
  const rim=[[-.095,.799,.194],[-.079,.869,.175],[-.078,.934,.189],[-.06,.979,.213],
   [-.021,1.003,.204],[.006,1.013,.2],[.022,.998,.199],[.028,.961,.2],[.031,.914,.19],[.016,.846,.189],[.033,.785,.194]]
  drape(P,rim.map(([x,y,z],i)=>[[x,y,z],[x+(i<4?-.021:i>5?.015:0),Math.min(1.034,y+.017),z-.047]]),.004)
- limb(stone,rim.map(pt=>[...pt,.004]))
+ limb(P.paint(0xc69530),rim.map(pt=>[...pt,.004]))
  bead(stone,.002,1.003,.147,.043,.031,.038,20)
  bead(stone,...f.crown,.009,.003,.011)
  bead(stone,-.046,.749,.21,.018,.024,.028,20)
@@ -206,7 +206,7 @@ function madonna(P,{limb,cloth,bead}){
   limb(stone,[[wrist,.795,.25,.006],[-.049+s*.009,.816,.257,.004]])
   // Flaring sleeve below each wrist and a turned-back hem.
   const cuff=[[x,.775,.231],[x+s*.022,.753,.232],[x+s*.017,.717,.221]]
-  cloth(stone,[[.699,.032,.027,x+s*.012,.19,-s*.014],[.721,.033,.026,x+s*.013,.208],
+  cloth(P.paint(0x9a2d25),[[.699,.032,.027,x+s*.012,.19,-s*.014],[.721,.033,.026,x+s*.013,.208],
    [.746,.031,.026,x+s*.011,.219],[.774,.021,.021,wrist,.228,-s*.009]],.062)
   limb(stone,cuff.map(([u,y,d])=>[u-s*.013,y,d+.008,.0035]))
   const e=elbow[0]
@@ -248,7 +248,7 @@ function carrierAndChild(P,{limb,cloth,bead}){
  }
  // A low tunic shows between the feet. The edge of the outer mantle
  // descends diagonally from the left knee to the opposite ankle.
- cloth(stone,[[.032,.15,.093,-.008,.112],[.097,.135,.09,-.02,.118,.007,.19],
+ cloth(P.paint(0x566542),[[.032,.15,.093,-.008,.112],[.097,.135,.09,-.02,.118,.007,.19],
   [.244,.112,.074,-.017,.114],[.414,.122,.076,-.013,.11,.011,.3],
   [.577,.126,.082,-.009,.128]],.124,0,44)
  // Folds follow the diagonal hem and narrow toward the belt behind
@@ -261,16 +261,16 @@ function carrierAndChild(P,{limb,cloth,bead}){
   return [x+.036*(u-.5)*(1-t)-.068*sin(PI*u)*t+.026*t*(1-u),y+(.507-.051*u-y)*t,
    z+(.129+.065*sin(PI*u)-z)*Math.pow(t,3)+fold]
  }
- P.sweep('plain',stone,18,hem.length-1,(j,i)=>front(i,j/18),false)
+ P.sweep('plain',P.paint(0x82301f),18,hem.length-1,(j,i)=>front(i,j/18),false)
  limb(stone,hem.map((_,i)=>[...front(i,0),.0045]),10)
- cloth(stone,[[.081,.154,.097,-.008,.12,-.035],[.326,.173,.101,-.012,.115,.034,.141],
+ cloth(P.paint(0x652722),[[.081,.154,.097,-.008,.12,-.035],[.326,.173,.101,-.012,.115,.034,.141],
   [.52,.171,.099,-.009,.116,-.035],[.769,.155,.101,-.009,.12],
   [.885,.14,.092,.006,.125],[.934,.086,.052,.014,.132]],.084,1.29)
- cloth(stone,[[.416,.169,.116,-.018,.128,-.038],[.486,.15,.108,-.021,.128,-.018],
+ cloth(P.paint(0x45582f),[[.416,.169,.116,-.018,.128,-.038],[.486,.15,.108,-.021,.128,-.018],
   [.61,.11,.1,-.019,.134,.016,.24],[.698,.114,.091,-.016,.13,.014,.44],
   [.796,.114,.088,-.014,.136,.016],[.886,.096,.074,.003,.135],[.94,.049,.048,.012,.139]],.093)
  const sash=sections([[-.183,.469,.171],[-.084,.46,.248],[.016,.45,.264],[.104,.428,.233],[.148,.394,.188]])
- P.sweep('plain',stone,32,sash.length-1,(j,i)=>{
+ P.sweep('plain',P.paint(0x5c7239),32,sash.length-1,(j,i)=>{
   const [x,y,z]=sash[i],u=i/(sash.length-1),t=j/32,k=sin(u*PI)
   const fold=.018*sin(PI*t)*cos((8*t-1.35*k-1.4*u)*PI)
   return [x*(1-t*.62)-.017*t,y+t*(.811+.119*u-y)-k*.089*sin(PI*t),
@@ -302,7 +302,7 @@ function carrierAndChild(P,{limb,cloth,bead}){
  // The knee comes forward below the sphere. The foot projects through
  // the draped hem, which hangs on the supporting arm.
  const [a,b,z]=f.foot
- cloth(stone,[[.568,.036,.03,-.111,.229],[.609,.043,.036,-.099,.235,.01],
+ cloth(P.paint(0xd4c6a8),[[.568,.036,.03,-.111,.229],[.609,.043,.036,-.099,.235,.01],
   [.65,.05,.043,-.083,.249,.025],[.719,.071,.052,-.088,.238],
   [.783,.062,.046,-.096,.217],[.863,.066,.052,-.097,.204],[.901,.042,.038,-.104,.205]],.115)
  limb(stone,[[-.052,.766,.222,.031],[-.036,.733,.265,.034],[a,.683,.274,.026],[a,b+.012,z-.015,.017]])
@@ -313,7 +313,7 @@ function carrierAndChild(P,{limb,cloth,bead}){
  limb(stone,[[-.11,.867,.188,.032],[-.1,.921,.191,.026]])
  portrait(P,f.child,.051,.499,.012,.061,'child')
  const [gx,gy,gz]=f.globe
- bead(stone,gx,gy,gz,.038,.038,.038,24)
+ bead(P.paint(0x426885),gx,gy,gz,.038,.038,.038,24)
  for(const angle of [0,PI/2]){
   P.sweep('plain',stone,32,6,(i,j)=>{
    const t=i*PI/16,u=j*PI/3,k=.038+.002*cos(u)
@@ -339,7 +339,9 @@ export function sculpture(P,study,carrier,carving){
   const y=f.y+f.h+v
   return [study.vaultX(f.x-u,y),y,study.entrance.front-d*study.local[0]/study.local[1]]
  }
+ // LM-155 gives the broad vestment colours. The details remain estimates.
  const draw={
+  paint:colour=>study.pigments?colour:stone,
   sweep:(m,c,n,k,point,closed)=>P.sweep(m,c,n,k,(i,j)=>toLocal(point(i,j)),closed),
   strip:(m,c,n,edge)=>P.strip(m,c,n,(i,j)=>toLocal(edge(i,j))),
   face:(m,c,...points)=>P.face(m,c,...points.map(toLocal)),

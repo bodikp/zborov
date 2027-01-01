@@ -1,0 +1,35 @@
+// Broad sources just inside the window line stand in for transmitted daylight
+// through the opaque study lights. Coordinates are fixed in each building.
+export function naveLights(site){
+  const lights=[];
+  const add=(at,target,size,power,warm=false)=>lights.push({
+    at,target,size,power,rgb:warm?[1,.72,.47]:[.84,.92,1]
+  });
+  if(site==='zborov'){
+    for(const z of [-5.2,-11,-17,-21]){
+      for(const sign of [-1,1])add([sign*4.22,4.81,z],[0,2.15,z+.5],3.4,z===-11?70:49);
+    }
+    add([2.42,3.45,-13.22],[1,1,-13.5],2.8,29,true);
+    add([-.68,4.44,-21.55],[-.68,3,-25],2.5,39,true);
+    add([-.72,2.5,3.67],[-.72,1.19,4.4],1,4.8,true);
+    add([-.64,2.62,-.92],[-.64,1.3,3.48],1.85,23,true);
+  }else if(site==='presov'){
+    for(const x of [-10.2,-3,4.7,12.6]){
+      for(const sign of [-1,1])add([x,10,sign*10.83],[x,4,0],6.2,x>0?254:370);
+    }
+    add([21.7,10.9,.05],[9,4,0],5,340);
+    add([-5.95,4.7,2.7],[-4,.2,0],3.27,83,true);
+    add([.84,5.8,-1.43],[3.69,2.4,-4.1],2.5,74,true);
+    add([7,8.2,.3],[19,5.9,0],5,195,true);
+  }else{
+    for(const x of [26.2,31,39,47,53,59]){
+      for(const sign of [-1,1])add([x,18.3,-9.5+sign*4.03],[x,3,-9.5],4.5,236);
+    }
+    for(const sign of [-1,1]){
+      for(const x of [28,38,48])add([x,7.7,-9.5+sign*12.88],[x,3,-9.5],5,185);
+      add([65,11,-9.5+sign*3.7],[58,4,-9.5],4.3,288);
+    }
+    add([56.4,10,-9.4],[64.8,5,-9.5],5,248,true);
+  }
+  return lights;
+}

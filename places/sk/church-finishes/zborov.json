@@ -1,0 +1,232 @@
+{
+  "neutral": {
+    "mesh": "33962d109605a2115794cb38ec8c3756eef74dffb72ba2db1ec1cb73c615aa67",
+    "stations": "287da4640e68dcd9feebf7ce1b054e9fca7af0f272bfd2be8977d764581a17fb"
+  },
+  "views": {
+    "M02": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          739.2474828,
+          -144.3957211,
+          -1908.6372779
+        ],
+        "target": [
+          745.2670466,
+          -140.1129407,
+          -1911.7069103
+        ],
+        "fov": 67.90288976824024,
+        "roll": -0.74669595718549,
+        "shift": -0.04265379536852198,
+        "aspect": 0.75,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "chapel",
+        "annex",
+        "leftFolded",
+        "rightShut",
+        "innerFolded",
+        "grade"
+      ],
+      "inside": false,
+      "inspection": false
+    },
+    "LM-MARG-06": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          758.4317291,
+          -144.005076,
+          -1905.8528838
+        ],
+        "target": [
+          764.6077561,
+          -141.5811529,
+          -1910.3229271
+        ],
+        "fov": 51.81059445443831,
+        "roll": 2.1250055269206176,
+        "shift": -0.04663783424888635,
+        "aspect": 0.7326362957430919,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "chapel",
+        "annex",
+        "leftFolded",
+        "rightShut",
+        "innerFolded",
+        "grade"
+      ],
+      "inside": false,
+      "inspection": false
+    },
+    "LM-MARG-08": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          744.9215356,
+          -144.7662,
+          -1917.4847296
+        ],
+        "target": [
+          752.6587419,
+          -144.0623014,
+          -1919.3926515
+        ],
+        "fov": 23.24523,
+        "roll": 0.24273,
+        "shift": -0.0836,
+        "aspect": 0.75,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "chapel",
+        "annex",
+        "leftFolded",
+        "rightShut",
+        "innerFolded",
+        "grade"
+      ],
+      "inside": false,
+      "inspection": false
+    },
+    "side-door": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          765.8795079131335,
+          -144.44,
+          -1913.3906587326626
+        ],
+        "target": [
+          769.8083191032065,
+          -144.82,
+          -1914.3173922751657
+        ],
+        "fov": 65,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.3333333333333333,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "chapel",
+        "annex",
+        "leftFolded",
+        "rightShut",
+        "innerFolded",
+        "grade"
+      ],
+      "inside": false,
+      "inspection": true
+    },
+    "LM-153": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          759.8393217,
+          -144.77702,
+          -1920.9658716
+        ],
+        "target": [
+          767.6458636,
+          -144.3653126,
+          -1922.6654012
+        ],
+        "fov": 34.61052,
+        "roll": 0.42227,
+        "shift": -0.00666,
+        "aspect": 0.75,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "chapel",
+        "annex",
+        "leftFolded",
+        "rightFolded",
+        "innerFolded",
+        "grade"
+      ],
+      "inside": true,
+      "inspection": false
+    },
+    "aisle": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          769.4048147114024,
+          -144.42,
+          -1922.8068529476311
+        ],
+        "target": [
+          781.7789268881975,
+          -143.47,
+          -1925.4258632357087
+        ],
+        "fov": 62,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.3333333333333333,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "chapel",
+        "annex",
+        "leftFolded",
+        "rightFolded",
+        "innerFolded",
+        "grade"
+      ],
+      "inside": true,
+      "inspection": true
+    },
+    "LM-155": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          762.8994291,
+          -145.07682,
+          -1921.6955791
+        ],
+        "target": [
+          755.0950447,
+          -144.8679362,
+          -1919.9497409
+        ],
+        "fov": 31.09409,
+        "roll": -0.00934,
+        "shift": 0.0882,
+        "aspect": 1.0535248041775458,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "chapel",
+        "annex",
+        "leftShut",
+        "rightShut",
+        "innerShut",
+        "grade"
+      ],
+      "inside": true,
+      "inspection": false
+    }
+  }
+}

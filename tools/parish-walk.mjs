@@ -2,16 +2,11 @@
 // roles, pixels and fit calculations alone. Free views carry no photo scores.
 import {resolve} from 'node:path';
 import {shot} from '../packages/renderer/shot.js';
-import {elevation} from '../packages/world/terrain.mjs';
-import {at,angle,k,dmrHeight} from '../packages/world/atlas.js';
-import {frames} from '../packages/world/heritage.js';
+import {parishGrade,parishPosition as position} from './parish-grade.mjs';
 import {parishGeometry} from '../packages/world/parishReconstruction.js';
 import {parishCameras} from './parish-cameras.mjs';
 import {writeNeutralJob} from './neutral-job.mjs';
 
-const [u,v,h,a]=frames[2],[X,Z]=at(u,v);
-const c=Math.cos(a+angle)/Math.sqrt(k),s=Math.sin(a+angle)/Math.sqrt(k);
-const position=([x,y,z])=>[X+c*x+s*z,h+y,Z+c*z-s*x];
 const views=parishCameras(),{roles}=views['LM-153'];
 function stop(id,eye,target,fov=62,visible=roles){
   const width=1100,height=825;
@@ -55,29 +50,7 @@ stop('chancel-left',[-1.1,1.68,-19.72],[1.56,1.13,-25.94]);
 stop('chancel-right',[1.41,1.68,-19.85],[-1.22,1.13,-24.38]);
 street('roof-north',[-26,26,2],[-1,6,-11]);
 street('roof-south',[27,28,-6],[1,6,-11]);
-// MP-182 is a 4 m bare-earth grid, not a record of the fine paving.
-// Sample it in the same frame as the church. Cap the high estimates
-// beneath the building to avoid drawing a hillside through the floor.
-// Feather into the observed levels at the two approaches and chapel.
-const bytes=elevation('dmr');
-const dmr=new Int16Array(bytes.buffer,bytes.byteOffset,bytes.length/2);
-const vertices=[],faces=[],size=101;
-const unit=x=>Math.max(0,Math.min(1,x));
-for(let i=0;i<size;i++)for(let j=0;j<size;j++){
-  const x=i-50,z=j-58;
-  const [px,,pz]=position([x,0,z]);
-  const surface=dmrHeight(dmr,px,pz)-h;
-  if(!Number.isFinite(surface))throw Error('Missing comparison ground');
-  let y=Math.min(.025,surface);
-  const blend=(t,target)=>{y+=unit(t)*(target-y);};
-  blend(Math.min(4-Math.abs(x+1),4-Math.abs(z-4)),-.074);
-  blend(Math.min(3.4-Math.abs(x-7.5),4-Math.abs(z+8)),-.022);
-  blend(7-Math.hypot(x-11.7,z-12),-.54);
-  vertices.push(...position([x,y,z]));
-  const n=i*size+j;
-  if(i&&j)faces.push(n-size-1,n-size,n-1,n-1,n-size,n);
-}
 const meshes=parishGeometry();
-meshes.push({role:'grade',name:'Comparison grade',vertices,faces});
+meshes.push(parishGrade());
 for(const view of Object.values(views))view.roles=[...view.roles,'grade'];
 await writeNeutralJob(resolve(process.argv[2]??'exports/parish-walk'),meshes,views);

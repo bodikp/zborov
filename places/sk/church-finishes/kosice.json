@@ -1,0 +1,170 @@
+{
+  "neutral": {
+    "mesh": "f1f9d185d16b9e4c19d8b3a50298761fcd3554446efff1423e8765ee4cfad1c7",
+    "stations": "cd05fdbeb7d2c866674d1acc9437cf6970b4ab875918423e1424839771bf70a9"
+  },
+  "views": {
+    "KE-WM-192132": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          35.94127,
+          1.67611,
+          66.0614
+        ],
+        "target": [
+          36.3674291,
+          4.0023554,
+          58.4189547
+        ],
+        "fov": 38.38065,
+        "roll": -1.32675,
+        "shift": 0.00136,
+        "aspect": 1.3333333333333333,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "ground"
+      ],
+      "inside": false,
+      "inspection": false
+    },
+    "KE-WM-11083245": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          39.04481,
+          2.00821,
+          -34.43742
+        ],
+        "target": [
+          39.0409075,
+          2.6840815,
+          -26.4660222
+        ],
+        "fov": 69.07647,
+        "roll": -0.00917,
+        "shift": 0.23752,
+        "aspect": 0.75,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "ground"
+      ],
+      "inside": false,
+      "inspection": false
+    },
+    "north-east": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          42.48,
+          1.65,
+          -30.4
+        ],
+        "target": [
+          38.7,
+          2.7,
+          -25.91
+        ],
+        "fov": 67,
+        "roll": 0,
+        "shift": 0,
+        "aspect": 1.2,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "ground"
+      ],
+      "inside": false,
+      "inspection": true
+    },
+    "KE-WM-43591043": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          26.10121,
+          1.67257,
+          -8.83129
+        ],
+        "target": [
+          33.9079541,
+          3.2947385,
+          -9.4819176
+        ],
+        "fov": 68.53762,
+        "roll": -0.98408,
+        "shift": 0.05156,
+        "aspect": 0.6666666666666666,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "ground"
+      ],
+      "inside": true,
+      "inspection": false
+    },
+    "KE-FM-335231": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          57.62801,
+          1.69984,
+          -9.66495
+        ],
+        "target": [
+          49.9308526,
+          3.8779946,
+          -9.7619559
+        ],
+        "fov": 81.70372,
+        "roll": -0.19287,
+        "shift": 0.01618,
+        "aspect": 0.6669921875,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "ground"
+      ],
+      "inside": true,
+      "inspection": false
+    },
+    "KE-WM-43587403": {
+      "camera": {
+        "pipeline": "zborov/1",
+        "eye": [
+          45.65987,
+          1.62292,
+          -9.46988
+        ],
+        "target": [
+          53.3860942,
+          3.6894624,
+          -9.6565919
+        ],
+        "fov": 48.62211,
+        "roll": 0.18808,
+        "shift": -0.00123,
+        "aspect": 1.5,
+        "span": 0,
+        "yaw": 0
+      },
+      "roles": [
+        "church",
+        "ground"
+      ],
+      "inside": true,
+      "inspection": false
+    }
+  }
+}

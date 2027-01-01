@@ -3,12 +3,14 @@ import {painter} from './villageCraft.js';
 
 // Standalone study batch in final church coordinates. The west-tower warp
 // otherwise bends the long side wall across a change of scale.
-export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h,door],lights,hips,axis}){
+export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h,door],lights,hips,axis},{pigments=false}={}){
   const group=new Group(),P=painter({},group,[],'St Margaret side entrance');
   P.trace('51103422');
   P.frame(u,v,a,y);
   const ivory=0xeee8d9,lead=0x494747,wood=0x63361e;
   const nave=axis.nave;
+  // The porch in LM-MARG-06 has a rusty red standing seam roof.
+  const sheet=pigments?0x994931:lead,base=pigments?0xaca9a1:ivory;
   const plan=[[left,front],[right,front],[outer,corner],[outer,back],[left,back]];
   const peak=[left+.49,h+1.86,front-1.08];
   const secondary=[left+.45,h+1.54,back+.4];
@@ -21,23 +23,25 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
       const tip=i===3?secondary:peak;
       return [tip[0]+(X-x)*t*.001,tip[1],tip[2]+(Z-z)*t*.001];
     };
-    P.face('metal',lead,f(-w/2,h,0),f(w/2,h,0),ridge(.5),ridge(-.5));
+    P.face(pigments?'panRoof':'metal',sheet,f(-w/2,h,0),f(w/2,h,0),ridge(.5),ridge(-.5));
     const n=Math.ceil(w/.6);
-    for(let k=1;k<n;k++){
+    // In the finished view the mapped 600 mm joints replace the narrow
+    // overlay triangles. Drawing both creates two sets of crossing seams.
+    for(let k=1;!pigments&&k<n;k++){
       const t=k/n-.5;
-      P.face('metal',lead,f(t*w-.01,h+.01,0),f(t*w+.01,h+.01,0),ridge(t+.01),ridge(t-.01));
+      P.face('metal',sheet,f(t*w-.01,h+.01,0),f(t*w+.01,h+.01,0),ridge(t+.01),ridge(t-.01));
     }
     if(i>=4)continue;
     B('metal',lead,0,h-.047,-.038,w+.024,.094,.09);
     const wall=(l,r,b,t)=>{
       if(r-l<.001||t-b<.001)return;
       B('wall',ivory,(l+r)/2,(t+b)/2,-.26,r-l,t-b,.28);
-      if(b<.49&&t>.49)B('wall',ivory,(l+r)/2,(b+.49)/2,-.18,r-l,.49-b,.22);
+      if(b<.49&&t>.49)B('wall',base,(l+r)/2,(b+.49)/2,-.18,r-l,.49-b,.22);
     };
     let start=-w/2-.04;
     if(i===0){
       // Paved landing along the west wall, meeting both stair courses.
-      B('wall',ivory,0,-.104,.43,w-.06,.186,1.39);
+      B(pigments?'stone':'wall',pigments?0xafa494:ivory,0,-.104,.43,w-.06,.186,1.39);
       B('metal',lead,0,h-.126,-.065,w,.05,.157);
     }
     if(i===0){
