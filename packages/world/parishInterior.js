@@ -883,9 +883,11 @@ function sanctuaryFittings(P,gallery,clearance){
  if(clearance){
   // A stepped reading surface fixed to the right pier. Preserve the
   // clear central route and the overhang in front of the pew ends.
-  const profile=[[1.286,1.193],[1.286,1.34],[1.501,1.34],[1.264,1.638],
-   [1.23,1.664],[1.29,1.69],[1.352,1.75],[1.274,1.832],[1.354,1.964],[1.354,1.997]]
-  const pt=(i,back,outer=false)=>[outer?1.619:profile[i][0]+.024,profile[i][1],back?-5.34:-5.095]
+  // LM-153. In the survey frame the tower transition moves the front
+  // edge forward. Use the stepped silhouette at the rear of the desk.
+  const profile=[[1.038,1.323],[1.038,1.485],[1.234,1.485],[1.059,1.686],
+   [1.122,1.761],[1.056,1.821],[1.146,1.914],[1.146,1.946]]
+  const pt=(i,back,outer=false)=>[outer?1.53:profile[i][0],profile[i][1],back?-5.34:-5.13]
   for(let i=1;i<profile.length;i++){
    const a=pt(i-1,0),b=pt(i-1,1),c=pt(i,1),d=pt(i,0)
    const A=pt(i-1,0,true),B=pt(i-1,1,true),C=pt(i,1,true),D=pt(i,0,true)
@@ -999,6 +1001,13 @@ function chancel(P,study){
   B('oak',walnut,s*2.952,.982,-26.363,2.56,1.091,.324)
   B('oak',oak,s*2.952,1.568,-26.363,2.751,.113,.46)
   for(let i=0;i<7;i++)B('oak',0x925837,s*(1.81+i*.363),.956,-26.19,.042,.97,.044)
+  if(light){
+   // LM-153 shows furniture against both paneled backs. Seat depth,
+   // concealed ends and supports are provisional.
+   B('oak',oak,s*3.112,1.003,-25.88,2.146,.088,.645)
+   B('oak',walnut,s*3.112,.876,-25.673,2.091,.168,.09)
+   for(const u of [2.142,3.112,4.082])B('oak',walnut,s*u,.703,-25.891,.092,.528,.528)
+  }
  }
  const [cx,cy,cz]=study?.beam??[4.25,4.06,-20.05]
  B('oak',0x401f18,cx,study?2.835:3.179,cz,.124,study?2.81:3.33,.143)
@@ -1069,18 +1078,22 @@ export function parishInterior(P,study){
     (near?-5.89-i*1.015:-10.76-(i-4)*1.14):
     (near?-5.99-i*.858:-11.35-(i-6)*.936)
    const shift=study&&right?(near?.38:.23):0
-   const centre=s*(2.73-shift)
-   B('oak',0x59270f,centre,.859,z,2.915,.478,.075,0,true)
-   for(let k=0;k<9;k++)B('oak',0x7a3f1e,s*(1.432+.322*k-shift),.843,z+.041,.306,.411,.029)
+   // The pier at z=-13 occupies part of the outer ends on both sides.
+   // Shorten only the affected pews, leaving their aisle ends in line.
+   const cut=study&&z> -13.62&&z-.7< -12.53?(right ? .26 : .92):0
+   const centre=s*(2.73-shift-cut/2)
+   B('oak',0x59270f,centre,.859,z,2.915-cut,.478,.075,0,true)
+   const panels=9-Math.round(cut/.322),pitch=cut?(9*.322-cut)/panels:.322
+   for(let k=0;k<panels;k++)B('oak',0x7a3f1e,s*((cut?1.271+pitch*(k+.5):1.432+.322*k)-shift),.843,z+.041,cut?pitch-.016:.306,.411,.029)
    if(!i||study&&i===(right?4:6)){
     B('oak',0x532009,centre,.381,z,2.915,.518,.082,0,true)
     if(study)for(let k=0;k<9;k++)B('oak',walnut,s*(1.432+.322*k-shift),.381,z+.044,.306,.474,.025)
    }
-   B('wood',0xb67331,centre,.612,z-.306,2.904,.091,.624)
-   B('plain',0xa91416,centre,.684,z-.289,2.852,.057,.506)
-   B('wood',0xa15c29,centre,1.128,z,3.044,.082,.215)
-   B('oak',0xe09a54,centre,1.102,z+.104,3.057,.026,.027)
-   for(const u of [1.247,4.211]){
+   B('wood',0xb67331,centre,.612,z-.306,2.904-cut,.091,.624)
+   B('plain',0xa91416,centre,.684,z-.289,2.852-cut,.057,.506)
+   B('wood',0xa15c29,centre,1.128,z,3.044-cut,.082,.215)
+   B('oak',0xe09a54,centre,1.102,z+.104,3.057-cut,.026,.027)
+   for(const u of [1.247,4.211-cut]){
     const x=(u-shift)*s
     B('oak',0x61260f,x,.664,z-.008,.109,.904,.143)
     B('oak',0x6e2e11,x,.385,z-.531,.094,.421,.091)
