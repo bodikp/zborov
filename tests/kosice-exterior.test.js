@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Group,Raycaster,Vector3} from 'three';
+import {buildElisabeth,elisabeth} from '../assets/architecture/ke-elisabeth.js';
+import {Group,Ray,Raycaster,Vector3} from 'three';
 import {choirStairs} from '../assets/architecture/ke-elisabeth-stairs.js';
 import {sacristy} from '../assets/architecture/ke-elisabeth-sacristy.js';
 import {construction} from '../assets/architecture/batch.js';
@@ -333,4 +334,28 @@ test('the western entry has recessed doors, a projecting relief and three lights
   }
   for(const u of [-.62,0,.62])assert.match(probe(u,10.77).object.name,/glass$/);
   assert(probe(.311,7.03).point.z>.7);
+});
+
+test('the north portal has a stone pier and two closed doors with no masonry behind them',()=>{
+  const rays=[-1.03,0,1.03].map(x=>new Ray(new Vector3(38.7+x,1.61,-26.7),new Vector3(0,0,1)));
+  const hits=rays.map(()=>new Set()),point=new Vector3();
+  let part;
+  // Intersect both sides of the raw triangles. A nearest-hit check would
+  // miss plaster or stone hidden between the two visible door faces.
+  buildElisabeth({
+    part(id){part=id},
+    quad(material,colour,a,b,c,d){
+      if(Math.min(a[2],b[2],c[2],d[2])>-24.45||Math.max(a[2],b[2],c[2],d[2])<-26.7||
+         Math.min(a[1],b[1],c[1],d[1])>1.61||Math.max(a[1],b[1],c[1],d[1])<1.61)return;
+      const [A,B,C,D]=[a,b,c,d].map(v=>new Vector3(...v));
+      rays.forEach((ray,i)=>{
+        if((ray.intersectTriangle(A,B,C,false,point)||ray.intersectTriangle(A,C,D,false,point))&&point.z<=-24.45)
+          hits[i].add(part+' '+material);
+      });
+    }
+  });
+  const north=side=>elisabeth.assetId+'.'+side+'.transept.north.portal';
+  const doors=new Set(['interior','exterior'].map(side=>north(side)+'.doors joinery'));
+  for(const i of [0,2])assert.deepEqual(hits[i],doors);
+  assert(hits[1].has(north('exterior')+' dressedCourse'));
 });
