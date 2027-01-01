@@ -72,6 +72,6 @@ The selection records each use and its limits. Only the listed comparison camera
 
 ## Review
 
-[Visitor walk-through](accuracy/walk/README.md) · [Nave with the original photograph](accuracy/walk/grid.webp) · [Thirteen views through the west doors and back](accuracy/walk/route.webp)
+[Visitor walk-through](accuracy/walk/README.md) · [14 cameras in both renderers](accuracy/walk/registered.webp) · [Nave with the original photograph](accuracy/walk/grid.webp) · [Thirteen views through the west doors and back](accuracy/walk/route.webp)
 
 [Findings, limitations and review history](review.md)

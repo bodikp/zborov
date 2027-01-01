@@ -1,8 +1,33 @@
 # St Margaret · West doors, nave and sanctuary
 
-**Open for texture work.** The latest independent route review found a clear path through the west doors and along the aisle in both renderers. From the position of the original photograph the gallery still hides too much of the sanctuary arch. The photographed view remains A1/C2. Check the gallery depth and lens height together before moving the sanctuary. The other exterior approaches and the full church still need a fresh check on one revision.
+**Hold for geometry.** The latest independent route review found a clear path through the west doors and along the aisle in both renderers. From the position of the original photograph the gallery still hides too much of the sanctuary arch. The photographed view remains A1/C2. Check the gallery depth and lens height together before moving the sanctuary. The other exterior approaches and the full church still need a fresh check on one revision.
 
 [Original, WebGL and Cycles at the same camera](grid.webp) · [13 stops in both renderers](route.webp) · [Camera, model and render records](manifest.json) · [Visitor route](../../../../../../../landmark-walkthrough.md)
+
+## All 14 trial cameras
+
+[Original photographs and both neutral renders](registered.webp) · [Independent west approach review](M02-15.md) · [Source metadata](../sculpture/evidence.json)
+
+The 14 rows use the trial 15 mesh with the recorded door configurations. M02 scores A1/C2 in both renderers. Its 23 fitted marks meet the numerical limits, but the near wing loses its sloping roof and small opening. Inspect the junction in LM-MARG-06 and LM-MARG-31 before adjusting the tower. The revised LM-153 review below applies to its own camera. The other 12 rows have no new scores here. Earlier scores remain attached to their original trial.
+
+The ten Creative Commons photographs are complete frames oriented and resized, with their original licences. The four sources without identified redistribution terms are linked only. Every source, including each linked photograph, was verified against the recorded file hash. The manifest identifies the render pairs and row order.
+
+| Source | Credit and licence |
+| --- | --- |
+| [M01](https://www.zborov.sk/evt_image.php?img=8964&v=1779428863) | Obec Zborov · Linked only |
+| [M02](https://www.zborov.sk/evt_image.php?img=8965&v=1779428873) | Obec Zborov · Linked only |
+| [M03](https://www.zborov.sk/evt_image.php?img=8966&v=1779428885) | Obec Zborov · Linked only |
+| [LM-MARG-01](https://commons.wikimedia.org/wiki/File:AZborov11Slovakia.jpg) | Ing.Mgr.Jozef Kotulič · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [LM-MARG-05](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia52.JPG) | Ing. Mgr. Jozef Kotulič · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [LM-MARG-07](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia54.JPG) | Ing. Mgr. Jozef Kotulič · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [LM-MARG-06](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia53.JPG) | Ing. Mgr. Jozef Kotulič · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [LM-MARG-31](https://www.pamiatkynaslovensku.sk/zborov-kostol-sv-margity-antiochijskej-11-foto-viliam-mazanec-8-2012) | Viliam Mazanec · Linked only |
+| [LM-MARG-08](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia55.JPG) | Ing. Mgr. Jozef Kotulič · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [LM-155](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia47.JPG) | Ing. Mgr. Jozef Kotulič · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [LM-154](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia48.JPG) | Ing. Mgr. Jozef Kotulič · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [LM-153](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia49.JPG) | Ing. Mgr. Jozef Kotulič · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [LM-MARG-14](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia45.JPG) | Ing. Mgr. Jozef Kotulič · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [LM-MARG-15](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia46.JPG) | Ing. Mgr. Jozef Kotulič · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
 ## What changed
 
@@ -22,7 +47,7 @@ The walk shows both sets of doors folded back. In [the other two photographs](..
 
 ## Reproduce the comparisons
 
-Use the trial commit in a separate checkout. The [manifest](manifest.json) records the full commit, mesh and station hashes, poses and output checksums. The PNG names in the reports refer to local exports. For trial 14 omit the two pier stops. For 12 also omit the two off-axis return stops.
+Use the trial commit in a separate checkout. The [manifest](manifest.json) records the full commit, mesh and station hashes, poses and output checksums. The PNG names in the reports refer to local exports. To render the full trial 15 grid, use the IDs in the table above as the arguments after the directory in both render commands. For trial 14 omit the two pier stops. For 12 also omit the two off-axis return stops.
 
 ```sh
 d=exports/parish-walk
