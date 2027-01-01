@@ -1,6 +1,6 @@
 # St Nicholas · Prešov exterior and side aisles
 
-**Hold for geometry.** The [14-view development grid](grid.webp) adds ten exterior positions and four interior positions to the [three earlier nave comparisons](../nave/walk/README.md) on the identical mesh. The first H05 view faces the wrong wall. Keep it here as a record of a failed camera. The [visitor route](../../../../../../../landmark-walkthrough.md) and [accuracy target](../../target.md) remain open.
+**Hold for geometry.** The [14-view development grid](grid.webp) adds ten exterior positions and four interior positions to the [three earlier nave comparisons](../nave/walk/README.md) on the identical mesh. The first H05 view faces the wrong wall. [The south entrance study](south/README.md) corrects the direction and revisits H03 and D01. Keep it here as a record of a failed camera. The [visitor route](../../../../../../../landmark-walkthrough.md) and [accuracy target](../../target.md) remain open.
 
 ## What needs attention
 
@@ -9,7 +9,7 @@
 | PO-S, E01, E02, E05, E06, E10, E11 | The tower, steep roofs and polygonal east end can be compared from the park and the street. Check roof breaks, corner supports and the height of each light across views. | Development views only |
 | E07, E08, E15 | E08 shows a second low entrance past the first tall light. In the renders the repeated tall openings continue across it. The projected porch also narrows substantially. Verify the return from E07 and E15. Both poses have large discrepancies and lack separate check marks. | [E08 independent review](E08.md) · A1/C1 in WebGL and Cycles |
 | H02, H03, H04 | Trace the side shrines and stalls, cross aisle, window reveals and vaults against H01, H07 and H09. H02 passes the fit marks alone. Its other marks miss by more than 3% of width. | Development views only |
-| H05 | The lower row shows a blank north wall despite a fit error of only 1.36% on average. H03 and D01 place the paired doors and projecting screen on the south side. Judge that assembly from the corrected direction. | [Independent diagnosis of the first pose](H05.md) · A1/C1 for framing in both engines. Three features remain open on this view. |
+| H05 | The lower row shows a blank north wall despite a fit error of only 1.36% on average. H03 and D01 place the paired doors and projecting screen on the south side. See the [revised south entrance and eight inspection views](south/README.md) for the corrected direction and the remaining conflicts. | [Independent diagnosis of the first pose](H05.md) · A1/C1 for framing in both engines. Three features remain open on this view. |
 
 The comparison uses the opt-in church reconstruction. The town scene retains its earlier mesh. No new results are claimed on the reserved E12, E14 or H08 views. The gallery, tower and all visitor spaces still require a single frozen review. Realism is deferred.
 

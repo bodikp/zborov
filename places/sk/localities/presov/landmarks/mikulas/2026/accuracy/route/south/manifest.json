@@ -1,0 +1,1763 @@
+{
+  "status": "Development only. Exposed marks. R deferred. No frozen review.",
+  "sources": {
+    "H05": {
+      "source": "https://commons.wikimedia.org/?curid=16524824",
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "rights": "CC BY-SA 3.0",
+      "date": "16 September 2011",
+      "scope": "Door pair below gallery, verify which side",
+      "size": [
+        2304,
+        3072
+      ],
+      "photoSha256": "2410ea96d89379f195d7a0465ce1d47edfbf5886bc25e547625480e6c7e9953a",
+      "published": true
+    },
+    "H03": {
+      "source": "https://commons.wikimedia.org/?curid=186117501",
+      "credit": "Jozef Kotulič",
+      "rights": "CC BY 4.0",
+      "date": "14 March 2026",
+      "scope": "Right of axis, south seating and door",
+      "size": [
+        3086,
+        1588
+      ],
+      "photoSha256": "27d16be1d75246c6fb42e2a51abc26067c6209a1b4be25512c8c414a588eddee",
+      "published": true
+    },
+    "D01": {
+      "source": "https://commons.wikimedia.org/?curid=186117495",
+      "credit": "Jozef Kotulič",
+      "rights": "CC BY 4.0",
+      "date": "14 March 2026",
+      "scope": "South paired doors and elevated screen",
+      "size": [
+        2619,
+        4430
+      ],
+      "photoSha256": "04b4b028a41024e934b5e56102c5d71481fff97330a38700984d4224b68e156e",
+      "published": true
+    }
+  },
+  "rounds": {
+    "turn": {
+      "mesh": "1535b85dae3355119a4b314bd494264216f30d7a37cf0596d1504a0e18f49593",
+      "stations": "298ded1c9e27790dbd4c4bc66379b4af90831a9ec54e12553b253ab85b5e0644",
+      "commit": "13f6104681a8114315b3532803bea1154343c483",
+      "controlFile": "h05.json",
+      "rightInnerLeafOpen": false,
+      "residuals": {
+        "H05": {
+          "status": "estimate",
+          "fit": {
+            "meanPct": 2.3681,
+            "maxPct": 3.5838,
+            "worst": "leftFoot",
+            "offsetsPx": {
+              "eastRespond": [
+                -14.07,
+                44.43
+              ],
+              "westRespond": [
+                13.74,
+                56.82
+              ],
+              "leftFoot": [
+                63.18,
+                -53.16
+              ],
+              "rightFoot": [
+                -65.54,
+                -41.14
+              ],
+              "head": [
+                2.99,
+                -7.19
+              ]
+            }
+          },
+          "exposed": {
+            "meanPct": 2.9441,
+            "maxPct": 8.8211,
+            "worst": "window",
+            "offsetsPx": {
+              "oculus": [
+                14.54,
+                28.98
+              ],
+              "leftDoor": [
+                19.48,
+                8.15
+              ],
+              "rightDoor": [
+                1.04,
+                14.53
+              ],
+              "window": [
+                79.42,
+                -187.08
+              ]
+            }
+          },
+          "withheld": null
+        }
+      },
+      "renders": {
+        "H05": {
+          "width": 864,
+          "height": 1152,
+          "roles": [
+            "church"
+          ],
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.7719882,
+              1.6721666,
+              -12
+            ],
+            "target": [
+              -6.692900752776042,
+              1.8905622881222675,
+              -11.027349754998644
+            ],
+            "fov": 46.9738306,
+            "roll": -0.2221817,
+            "shift": 0.0004673,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "webglSha256": "4567d2e87727a65ee62dba0f061f5b96880405b630fb45c7a99bda06f8119dbf",
+          "cyclesSha256": "e758d55ee87cd32d4d5db82c3e198c647ffe8da032a2b0212f433c4f4ec870ab"
+        }
+      }
+    },
+    "south": {
+      "mesh": "08815ee9af4621fafeec3cd771b9f36334349dbcebaa0daee5c52605524ac01d",
+      "stations": "298ded1c9e27790dbd4c4bc66379b4af90831a9ec54e12553b253ab85b5e0644",
+      "commit": "6430603f9757aebd5a04725015fd5be76fb152e0",
+      "controlFile": "h05.json",
+      "rightInnerLeafOpen": true,
+      "residuals": {
+        "H05": {
+          "status": "estimate",
+          "fit": {
+            "meanPct": 2.3681,
+            "maxPct": 3.5838,
+            "worst": "leftFoot",
+            "offsetsPx": {
+              "eastRespond": [
+                -14.07,
+                44.43
+              ],
+              "westRespond": [
+                13.74,
+                56.82
+              ],
+              "leftFoot": [
+                63.18,
+                -53.16
+              ],
+              "rightFoot": [
+                -65.54,
+                -41.14
+              ],
+              "head": [
+                2.99,
+                -7.19
+              ]
+            }
+          },
+          "exposed": {
+            "meanPct": 2.9441,
+            "maxPct": 8.8211,
+            "worst": "window",
+            "offsetsPx": {
+              "oculus": [
+                14.54,
+                28.98
+              ],
+              "leftDoor": [
+                19.48,
+                8.15
+              ],
+              "rightDoor": [
+                1.04,
+                14.53
+              ],
+              "window": [
+                79.42,
+                -187.08
+              ]
+            }
+          },
+          "withheld": null
+        }
+      },
+      "renders": {
+        "H05": {
+          "width": 864,
+          "height": 1152,
+          "roles": [
+            "church"
+          ],
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.7719882,
+              1.6721666,
+              -12
+            ],
+            "target": [
+              -6.692900752776042,
+              1.8905622881222675,
+              -11.027349754998644
+            ],
+            "fov": 46.9738306,
+            "roll": -0.2221817,
+            "shift": 0.0004673,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "webglSha256": "4105a7f552aa0f560b92d94dab756ac17d5b90d069238287f2221ec66235e1d3",
+          "cyclesSha256": "cc40fbaef1245b36153d8d6e50a333a24315f4c77154b2a5ca1d7a7abfbeec35"
+        }
+      }
+    },
+    "modern": {
+      "mesh": "dccdff1e19329d067cd98670527b3f15a30b6b96dad41730b3acd992a77a83a6",
+      "stations": "59224a2467d57a1182003481006e6630fb8638ca883d9088a2b8fe0c5357aa79",
+      "commit": "56daa2d9d52db40f15faa8787b2d68750d3ef56b",
+      "controlFile": "modern.json",
+      "rightInnerLeafOpen": false,
+      "residuals": {
+        "D01": {
+          "status": "estimate",
+          "fit": {
+            "meanPct": 3.4081,
+            "maxPct": 5.7362,
+            "worst": "westJamb",
+            "offsetsPx": {
+              "eastJamb": [
+                44.17,
+                -143.46
+              ],
+              "westJamb": [
+                -59.59,
+                -137.91
+              ],
+              "doorEast": [
+                96.07,
+                1.94
+              ],
+              "doorWest": [
+                108.42,
+                15.5
+              ],
+              "crown": [
+                -45.66,
+                7.23
+              ],
+              "post275": [
+                44.79,
+                -41.84
+              ],
+              "post275head": [
+                -12.79,
+                37.23
+              ],
+              "railWest": [
+                -92.3,
+                18.74
+              ],
+              "postFootL": [
+                -16.23,
+                53.92
+              ]
+            }
+          },
+          "exposed": {
+            "meanPct": 4.5984,
+            "maxPct": 4.7312,
+            "worst": "cap",
+            "offsetsPx": {
+              "oculus": [
+                103.69,
+                54.09
+              ],
+              "cap": [
+                -53.43,
+                -111.8
+              ]
+            }
+          },
+          "withheld": null
+        },
+        "H03": {
+          "status": "estimate",
+          "fit": {
+            "meanPct": 1.9825,
+            "maxPct": 3.6277,
+            "worst": "post1",
+            "offsetsPx": {
+              "apseN": [
+                -14.24,
+                69.26
+              ],
+              "apseS": [
+                76.6,
+                50.31
+              ],
+              "beamN": [
+                -34.13,
+                -10.81
+              ],
+              "beamS": [
+                69.89,
+                64.84
+              ],
+              "post1": [
+                88.19,
+                -68.96
+              ],
+              "post2": [
+                -25.34,
+                15.17
+              ],
+              "post2Head": [
+                -6.07,
+                -105.05
+              ],
+              "eastJamb": [
+                29.74,
+                4.11
+              ],
+              "westJamb": [
+                -26.73,
+                -23.34
+              ],
+              "crown": [
+                -6.02,
+                -0.83
+              ]
+            }
+          },
+          "exposed": {
+            "meanPct": 3.6767,
+            "maxPct": 5.9566,
+            "worst": "base",
+            "offsetsPx": {
+              "oculus": [
+                50.73,
+                29.27
+              ],
+              "doorEast": [
+                64.4,
+                13.39
+              ],
+              "doorWest": [
+                67.04,
+                21.36
+              ],
+              "base": [
+                183.82,
+                -0.81
+              ],
+              "outerFoot": [
+                57.58,
+                131.06
+              ],
+              "outerTop": [
+                89.21,
+                -131.73
+              ]
+            }
+          },
+          "withheld": null
+        }
+      },
+      "renders": {
+        "D01": {
+          "width": 681,
+          "height": 1152,
+          "roles": [
+            "church"
+          ],
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -15.2293751,
+              1.7989225,
+              2.0234331
+            ],
+            "target": [
+              -14.549993217342593,
+              1.8626735250475668,
+              2.7544434038413756
+            ],
+            "fov": 54.5854874,
+            "roll": 0.0272668,
+            "shift": 0.0037928,
+            "aspect": 0.5911458333333334,
+            "span": 0,
+            "yaw": 0
+          },
+          "webglSha256": "51742188cdedb13f0145ca71f8c3adb84d9683b5459b79c39b19fe1be194703a",
+          "cyclesSha256": "61bf20e50e2ecc18db907c1f55dd0c79d544abd47044e23663bb268dc391b202"
+        },
+        "H03": {
+          "width": 1152,
+          "height": 593,
+          "roles": [
+            "church"
+          ],
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -15.2210781,
+              1.8434862,
+              2.2884754
+            ],
+            "target": [
+              -14.310358016232065,
+              1.8195031013007816,
+              2.7008026244207386
+            ],
+            "fov": 53.2229888,
+            "roll": 0.0416462,
+            "shift": -0.0026671,
+            "aspect": 1.9426644182124788,
+            "span": 0,
+            "yaw": 0
+          },
+          "webglSha256": "fe465e66e92c62df56267a9d6553e034f8267d5bd204761f2a1aac2103a1ea10",
+          "cyclesSha256": "310dfb35c358b700775d3aaa70a3b7814520d0d63d3ef78feb0458905ce8f4d2"
+        }
+      }
+    },
+    "older": {
+      "mesh": "4bff1c50de2f986da41b30241210af232d50d72ab1974ba8acc8b2a77173f3c6",
+      "stations": "5cd029f738c5dde291b0cfc51b05a05c72571c4b501f3bc4871dead485814cd8",
+      "commit": "56daa2d9d52db40f15faa8787b2d68750d3ef56b",
+      "controlFile": "older.json",
+      "rightInnerLeafOpen": true,
+      "residuals": {
+        "H05": {
+          "status": "estimate",
+          "fit": {
+            "meanPct": 2.3681,
+            "maxPct": 3.5838,
+            "worst": "leftFoot",
+            "offsetsPx": {
+              "eastRespond": [
+                -14.07,
+                44.43
+              ],
+              "westRespond": [
+                13.74,
+                56.82
+              ],
+              "leftFoot": [
+                63.18,
+                -53.16
+              ],
+              "rightFoot": [
+                -65.54,
+                -41.14
+              ],
+              "head": [
+                2.99,
+                -7.19
+              ]
+            }
+          },
+          "exposed": {
+            "meanPct": 2.8916,
+            "maxPct": 8.8211,
+            "worst": "window",
+            "offsetsPx": {
+              "oculus": [
+                14.54,
+                28.98
+              ],
+              "leftDoor": [
+                9.77,
+                8.24
+              ],
+              "rightDoor": [
+                10.85,
+                14.43
+              ],
+              "window": [
+                79.42,
+                -187.08
+              ]
+            }
+          },
+          "withheld": null
+        }
+      },
+      "renders": {
+        "H05": {
+          "width": 864,
+          "height": 1152,
+          "roles": [
+            "church"
+          ],
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.7719882,
+              1.6721666,
+              -12
+            ],
+            "target": [
+              -6.692900752776042,
+              1.8905622881222675,
+              -11.027349754998644
+            ],
+            "fov": 46.9738306,
+            "roll": -0.2221817,
+            "shift": 0.0004673,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "webglSha256": "0a2b5cdf8587267dc925472dfdd86620d50966e50717a33b1096ac23d8bfff10",
+          "cyclesSha256": "c8e36227d2972f657cff2a5b2b4c3c63522b0c1338fce8860f1557b9850b1fd7"
+        },
+        "gallery-return": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -14.81,
+              1.81,
+              0.18
+            ],
+            "target": [
+              -11.39,
+              2.21,
+              5.11
+            ],
+            "fov": 71,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "9e40a6b00febae4e670cd899949bd14858df595d4129219edf1e35954acdc4b4",
+          "cyclesSha256": "08434956e6684090fce2b54d3ae4e73f81193952c1986e94eed33b1af40bce44"
+        },
+        "turn-south": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -5.94,
+              1.82,
+              0.03
+            ],
+            "target": [
+              -5.27,
+              4.53,
+              12.58
+            ],
+            "fov": 75,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "f86ca09fff8a5a5ccc69ab3bb29e7ed8303684203663e03a5d810d87bf806ddd",
+          "cyclesSha256": "05684b25762910a518a63e87e894c95bf1591287a2a3e5b5f3674fe869203e1c"
+        },
+        "south-aisle": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.01,
+              1.82,
+              8.76
+            ],
+            "target": [
+              -5.52,
+              2.46,
+              13.58
+            ],
+            "fov": 86,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "c64d98ee6c60f2f4019a28c0710c1f4474bcd27ddff3bd20d02c32e708a4eb81",
+          "cyclesSha256": "88d393e5315c30d2e99a0a2a486af74f170712ec878bfecfd1fb016e4a2215f7"
+        },
+        "inner-door": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.11,
+              1.82,
+              12.14
+            ],
+            "target": [
+              -6.11,
+              1.43,
+              16.42
+            ],
+            "fov": 78,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "a595ea565b64c521a9bff784a0c14517a2f9e67595f04fdae09c3a05e17b128c",
+          "cyclesSha256": "ffd82b88f9f378d0afa1e5397aa13a0eede2bcef18b225c260314fee77a9121b"
+        },
+        "porch-return": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.11,
+              1.82,
+              16.36
+            ],
+            "target": [
+              -5.74,
+              1.82,
+              12.4
+            ],
+            "fov": 76,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "43eefdd0ea7f633bb8c2d97270bcd8b36c33989d90fd0a7fd94deefd8c8ed290",
+          "cyclesSha256": "1f5215343e08b1933f1d12bbdf53fca4a4fdc3009d3b2b707700c91d6e12d42e"
+        },
+        "outer-door": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -5.91,
+              1.61,
+              23.91
+            ],
+            "target": [
+              -5.27,
+              2.94,
+              17.77
+            ],
+            "fov": 68,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "5cc8b351a3943c3ea74783f90e4854f68b98fbbcfc3017ec4dc5a2b8ec810911",
+          "cyclesSha256": "46e3557698a0f65539560512faaa07bacbd1c2252c14306404390ce5a528fedb"
+        }
+      }
+    },
+    "later": {
+      "mesh": "7049121336eb4d865537626f5448263355607fd672acf3439c597b60a7af1e97",
+      "stations": "59224a2467d57a1182003481006e6630fb8638ca883d9088a2b8fe0c5357aa79",
+      "commit": "1d0792e4c227dc186d0c95ba3f24f290e0c46a57",
+      "controlFile": "modern.json",
+      "rightInnerLeafOpen": false,
+      "residuals": {
+        "D01": {
+          "status": "estimate",
+          "fit": {
+            "meanPct": 3.4081,
+            "maxPct": 5.7362,
+            "worst": "westJamb",
+            "offsetsPx": {
+              "eastJamb": [
+                44.17,
+                -143.46
+              ],
+              "westJamb": [
+                -59.59,
+                -137.91
+              ],
+              "doorEast": [
+                96.07,
+                1.94
+              ],
+              "doorWest": [
+                108.42,
+                15.5
+              ],
+              "crown": [
+                -45.66,
+                7.23
+              ],
+              "post275": [
+                44.79,
+                -41.84
+              ],
+              "post275head": [
+                -12.79,
+                37.23
+              ],
+              "railWest": [
+                -92.3,
+                18.74
+              ],
+              "postFootL": [
+                -16.23,
+                53.92
+              ]
+            }
+          },
+          "exposed": {
+            "meanPct": 4.5984,
+            "maxPct": 4.7312,
+            "worst": "cap",
+            "offsetsPx": {
+              "oculus": [
+                103.69,
+                54.09
+              ],
+              "cap": [
+                -53.43,
+                -111.8
+              ]
+            }
+          },
+          "withheld": null
+        },
+        "H03": {
+          "status": "estimate",
+          "fit": {
+            "meanPct": 1.9825,
+            "maxPct": 3.6277,
+            "worst": "post1",
+            "offsetsPx": {
+              "apseN": [
+                -14.24,
+                69.26
+              ],
+              "apseS": [
+                76.6,
+                50.31
+              ],
+              "beamN": [
+                -34.13,
+                -10.81
+              ],
+              "beamS": [
+                69.89,
+                64.84
+              ],
+              "post1": [
+                88.19,
+                -68.96
+              ],
+              "post2": [
+                -25.34,
+                15.17
+              ],
+              "post2Head": [
+                -6.07,
+                -105.05
+              ],
+              "eastJamb": [
+                29.74,
+                4.11
+              ],
+              "westJamb": [
+                -26.73,
+                -23.34
+              ],
+              "crown": [
+                -6.02,
+                -0.83
+              ]
+            }
+          },
+          "exposed": {
+            "meanPct": 3.6767,
+            "maxPct": 5.9566,
+            "worst": "base",
+            "offsetsPx": {
+              "oculus": [
+                50.73,
+                29.27
+              ],
+              "doorEast": [
+                64.4,
+                13.39
+              ],
+              "doorWest": [
+                67.04,
+                21.36
+              ],
+              "base": [
+                183.82,
+                -0.81
+              ],
+              "outerFoot": [
+                57.58,
+                131.06
+              ],
+              "outerTop": [
+                89.21,
+                -131.73
+              ]
+            }
+          },
+          "withheld": null
+        }
+      },
+      "renders": {
+        "D01": {
+          "width": 681,
+          "height": 1152,
+          "roles": [
+            "church"
+          ],
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -15.2293751,
+              1.7989225,
+              2.0234331
+            ],
+            "target": [
+              -14.549993217342593,
+              1.8626735250475668,
+              2.7544434038413756
+            ],
+            "fov": 54.5854874,
+            "roll": 0.0272668,
+            "shift": 0.0037928,
+            "aspect": 0.5911458333333334,
+            "span": 0,
+            "yaw": 0
+          },
+          "webglSha256": "3a780a282053c9890dc7bed569bbb15c8138cf84fc271c9631f5b45b725520cb",
+          "cyclesSha256": "52308928fa88151368e497c19e3e15d547a3452bf914aa0525389a1aaa34d6b4"
+        },
+        "H03": {
+          "width": 1152,
+          "height": 593,
+          "roles": [
+            "church"
+          ],
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -15.2210781,
+              1.8434862,
+              2.2884754
+            ],
+            "target": [
+              -14.310358016232065,
+              1.8195031013007816,
+              2.7008026244207386
+            ],
+            "fov": 53.2229888,
+            "roll": 0.0416462,
+            "shift": -0.0026671,
+            "aspect": 1.9426644182124788,
+            "span": 0,
+            "yaw": 0
+          },
+          "webglSha256": "7542237da32eb036c7b11e25b52c01c64d57de19c3ffc4f537d4dfd90796053f",
+          "cyclesSha256": "663a7529cbb4b885212bbedfe2844cab45561dd86aa38aa247ac8504617d7cc3"
+        }
+      }
+    },
+    "earlier": {
+      "mesh": "04278404c31ba03082951c9c0eba8c223156f6f477cf7869b9e4a1fe429b554c",
+      "stations": "5cd029f738c5dde291b0cfc51b05a05c72571c4b501f3bc4871dead485814cd8",
+      "commit": "1d0792e4c227dc186d0c95ba3f24f290e0c46a57",
+      "controlFile": "older.json",
+      "rightInnerLeafOpen": true,
+      "residuals": {
+        "H05": {
+          "status": "estimate",
+          "fit": {
+            "meanPct": 2.3681,
+            "maxPct": 3.5838,
+            "worst": "leftFoot",
+            "offsetsPx": {
+              "eastRespond": [
+                -14.07,
+                44.43
+              ],
+              "westRespond": [
+                13.74,
+                56.82
+              ],
+              "leftFoot": [
+                63.18,
+                -53.16
+              ],
+              "rightFoot": [
+                -65.54,
+                -41.14
+              ],
+              "head": [
+                2.99,
+                -7.19
+              ]
+            }
+          },
+          "exposed": {
+            "meanPct": 2.8916,
+            "maxPct": 8.8211,
+            "worst": "window",
+            "offsetsPx": {
+              "oculus": [
+                14.54,
+                28.98
+              ],
+              "leftDoor": [
+                9.77,
+                8.24
+              ],
+              "rightDoor": [
+                10.85,
+                14.43
+              ],
+              "window": [
+                79.42,
+                -187.08
+              ]
+            }
+          },
+          "withheld": null
+        }
+      },
+      "renders": {
+        "H05": {
+          "width": 864,
+          "height": 1152,
+          "roles": [
+            "church"
+          ],
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.7719882,
+              1.6721666,
+              -12
+            ],
+            "target": [
+              -6.692900752776042,
+              1.8905622881222675,
+              -11.027349754998644
+            ],
+            "fov": 46.9738306,
+            "roll": -0.2221817,
+            "shift": 0.0004673,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "webglSha256": "c65c27b5edb58b0cf4f5788cd03d04bae9e6baa991617fa38c7a5b83129499bb",
+          "cyclesSha256": "65e2b11cb9194f7d0bc09ac7b8478bf671db9dd423be62e51de986dc929fb1b1"
+        },
+        "gallery-return": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -14.81,
+              1.81,
+              0.18
+            ],
+            "target": [
+              -11.39,
+              2.21,
+              5.11
+            ],
+            "fov": 71,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "c2adfbccf82ac4a6261e262318a8004ea9e6e74015dd2ca54be66cdd70e27097",
+          "cyclesSha256": "66d81c5f29aa962f034f8fa528d9b4679b6e33d09a10549b1f1055215bd6bdfa"
+        },
+        "turn-south": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -5.94,
+              1.82,
+              0.03
+            ],
+            "target": [
+              -5.27,
+              4.53,
+              12.58
+            ],
+            "fov": 75,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "f48b2b860bf1ca2069a5eb1211c26bc4f17a72b11fb0281a60790db0f73cada1",
+          "cyclesSha256": "16e082ab4f42965699b9892f7d0df0b082c29971c3b36c7c3b6d825723e2034f"
+        },
+        "south-aisle": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.01,
+              1.82,
+              8.76
+            ],
+            "target": [
+              -5.52,
+              2.46,
+              13.58
+            ],
+            "fov": 86,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "e6d96ee187c84ef572e1af0a89cd1273039b8591377776614b6d4493031ce251",
+          "cyclesSha256": "09e03c0fc8abcae9e9d60710c472ff1f466db9c3a3a5a64d4ca419263a702aef"
+        },
+        "inner-door": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.11,
+              1.82,
+              12.14
+            ],
+            "target": [
+              -6.11,
+              1.43,
+              16.42
+            ],
+            "fov": 78,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "a595ea565b64c521a9bff784a0c14517a2f9e67595f04fdae09c3a05e17b128c",
+          "cyclesSha256": "0200213772a6f1200dda869cb5d5519c24326d5140b7b78728ccab82aa1d7150"
+        },
+        "porch-return": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.11,
+              1.82,
+              16.36
+            ],
+            "target": [
+              -5.74,
+              1.82,
+              12.4
+            ],
+            "fov": 76,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "b95f162a3be87cff58f55e5fcd951ba9d998c3bf40a0c2d18830a115deca9a38",
+          "cyclesSha256": "ae3854b604189f4911ec562f85193b535e2dbbfef39d07a1fcedf8592f8f24d3"
+        },
+        "outer-door": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -5.91,
+              1.61,
+              23.91
+            ],
+            "target": [
+              -5.27,
+              2.94,
+              17.77
+            ],
+            "fov": 68,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "5cc8b351a3943c3ea74783f90e4854f68b98fbbcfc3017ec4dc5a2b8ec810911",
+          "cyclesSha256": "aa9485188721d445bbe6887875e30bcfd38c990054ba3498d8f50fc16d5c07e1"
+        }
+      }
+    },
+    "closed": {
+      "mesh": "93aaa7f9646142ffd3c330ed9c068d26638b9807c79da66c8c7b0fd94bcf37d0",
+      "stations": "59224a2467d57a1182003481006e6630fb8638ca883d9088a2b8fe0c5357aa79",
+      "commit": "3b2e3833e4e6a171613f767da6a30bef5e869260",
+      "controlFile": "modern.json",
+      "rightInnerLeafOpen": false,
+      "residuals": {
+        "D01": {
+          "status": "estimate",
+          "fit": {
+            "meanPct": 3.4081,
+            "maxPct": 5.7362,
+            "worst": "westJamb",
+            "offsetsPx": {
+              "eastJamb": [
+                44.17,
+                -143.46
+              ],
+              "westJamb": [
+                -59.59,
+                -137.91
+              ],
+              "doorEast": [
+                96.07,
+                1.94
+              ],
+              "doorWest": [
+                108.42,
+                15.5
+              ],
+              "crown": [
+                -45.66,
+                7.23
+              ],
+              "post275": [
+                44.79,
+                -41.84
+              ],
+              "post275head": [
+                -12.79,
+                37.23
+              ],
+              "railWest": [
+                -92.3,
+                18.74
+              ],
+              "postFootL": [
+                -16.23,
+                53.92
+              ]
+            }
+          },
+          "exposed": {
+            "meanPct": 4.5984,
+            "maxPct": 4.7312,
+            "worst": "cap",
+            "offsetsPx": {
+              "oculus": [
+                103.69,
+                54.09
+              ],
+              "cap": [
+                -53.43,
+                -111.8
+              ]
+            }
+          },
+          "withheld": null
+        },
+        "H03": {
+          "status": "estimate",
+          "fit": {
+            "meanPct": 1.9825,
+            "maxPct": 3.6277,
+            "worst": "post1",
+            "offsetsPx": {
+              "apseN": [
+                -14.24,
+                69.26
+              ],
+              "apseS": [
+                76.6,
+                50.31
+              ],
+              "beamN": [
+                -34.13,
+                -10.81
+              ],
+              "beamS": [
+                69.89,
+                64.84
+              ],
+              "post1": [
+                88.19,
+                -68.96
+              ],
+              "post2": [
+                -25.34,
+                15.17
+              ],
+              "post2Head": [
+                -6.07,
+                -105.05
+              ],
+              "eastJamb": [
+                29.74,
+                4.11
+              ],
+              "westJamb": [
+                -26.73,
+                -23.34
+              ],
+              "crown": [
+                -6.02,
+                -0.83
+              ]
+            }
+          },
+          "exposed": {
+            "meanPct": 3.6767,
+            "maxPct": 5.9566,
+            "worst": "base",
+            "offsetsPx": {
+              "oculus": [
+                50.73,
+                29.27
+              ],
+              "doorEast": [
+                64.4,
+                13.39
+              ],
+              "doorWest": [
+                67.04,
+                21.36
+              ],
+              "base": [
+                183.82,
+                -0.81
+              ],
+              "outerFoot": [
+                57.58,
+                131.06
+              ],
+              "outerTop": [
+                89.21,
+                -131.73
+              ]
+            }
+          },
+          "withheld": null
+        }
+      },
+      "renders": {
+        "D01": {
+          "width": 681,
+          "height": 1152,
+          "roles": [
+            "church"
+          ],
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -15.2293751,
+              1.7989225,
+              2.0234331
+            ],
+            "target": [
+              -14.549993217342593,
+              1.8626735250475668,
+              2.7544434038413756
+            ],
+            "fov": 54.5854874,
+            "roll": 0.0272668,
+            "shift": 0.0037928,
+            "aspect": 0.5911458333333334,
+            "span": 0,
+            "yaw": 0
+          },
+          "webglSha256": "3a780a282053c9890dc7bed569bbb15c8138cf84fc271c9631f5b45b725520cb",
+          "cyclesSha256": "7fa27cb8e5370e7d4ed3c6c81d7f9602cbe9e07554396c2bf654a68619f3a1fe"
+        },
+        "H03": {
+          "width": 1152,
+          "height": 593,
+          "roles": [
+            "church"
+          ],
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -15.2210781,
+              1.8434862,
+              2.2884754
+            ],
+            "target": [
+              -14.310358016232065,
+              1.8195031013007816,
+              2.7008026244207386
+            ],
+            "fov": 53.2229888,
+            "roll": 0.0416462,
+            "shift": -0.0026671,
+            "aspect": 1.9426644182124788,
+            "span": 0,
+            "yaw": 0
+          },
+          "webglSha256": "7542237da32eb036c7b11e25b52c01c64d57de19c3ffc4f537d4dfd90796053f",
+          "cyclesSha256": "36a9d9fa31e096d29c39e5a9646b6149e5ba7019cc790ec197e60732aab4c341"
+        }
+      }
+    },
+    "open": {
+      "mesh": "4ad55e095e4e16a547e460cdac0bc0c78d3bf5471aba2e001c387c5c7a67f695",
+      "stations": "80fdc8948841f57f678a748b451140c5e96204c592593aada2996fb9c7d0bba5",
+      "commit": "3b2e3833e4e6a171613f767da6a30bef5e869260",
+      "controlFile": "older.json",
+      "rightInnerLeafOpen": true,
+      "residuals": {
+        "H05": {
+          "status": "estimate",
+          "fit": {
+            "meanPct": 2.3681,
+            "maxPct": 3.5838,
+            "worst": "leftFoot",
+            "offsetsPx": {
+              "eastRespond": [
+                -14.07,
+                44.43
+              ],
+              "westRespond": [
+                13.74,
+                56.82
+              ],
+              "leftFoot": [
+                63.18,
+                -53.16
+              ],
+              "rightFoot": [
+                -65.54,
+                -41.14
+              ],
+              "head": [
+                2.99,
+                -7.19
+              ]
+            }
+          },
+          "exposed": {
+            "meanPct": 2.8916,
+            "maxPct": 8.8211,
+            "worst": "window",
+            "offsetsPx": {
+              "oculus": [
+                14.54,
+                28.98
+              ],
+              "leftDoor": [
+                9.77,
+                8.24
+              ],
+              "rightDoor": [
+                10.85,
+                14.43
+              ],
+              "window": [
+                79.42,
+                -187.08
+              ]
+            }
+          },
+          "withheld": null
+        }
+      },
+      "renders": {
+        "H05": {
+          "width": 864,
+          "height": 1152,
+          "roles": [
+            "church"
+          ],
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.7719882,
+              1.6721666,
+              -12
+            ],
+            "target": [
+              -6.692900752776042,
+              1.8905622881222675,
+              -11.027349754998644
+            ],
+            "fov": 46.9738306,
+            "roll": -0.2221817,
+            "shift": 0.0004673,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "webglSha256": "1e39c768132af9faa8184e8f62413811cb51a8c3b6495e6e1e7ce097b4a89f99",
+          "cyclesSha256": "7d7fb94d62ba26e5588ab46c53c79bf4eda68071716f0f72b19da565948b4187"
+        },
+        "gallery-return": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -14.81,
+              1.81,
+              0.18
+            ],
+            "target": [
+              -11.39,
+              2.21,
+              5.11
+            ],
+            "fov": 71,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "3609967a2e9744ad45bd67f207df061539e383e7cc9348def3e8a811ab1dea35",
+          "cyclesSha256": "8e4f057ba01fa9df5351ba87268456642310d8e9ba11ed5aa069f7b2a8d3822c"
+        },
+        "turn-south": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -5.94,
+              1.82,
+              0.03
+            ],
+            "target": [
+              -5.27,
+              4.53,
+              12.58
+            ],
+            "fov": 75,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "2130ec3072e41c6088b105bc2ff05b79b7d353de95d3dffe130e1ad5dd9e6028",
+          "cyclesSha256": "4a9229ddc1450ee81515df76ccd21562e5330d3dceffcce53a767e6b54d73e65"
+        },
+        "south-aisle": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.01,
+              1.82,
+              8.76
+            ],
+            "target": [
+              -5.52,
+              2.46,
+              13.58
+            ],
+            "fov": 86,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "7614bad7f854d8b3e6579599724ab474b2793ae300e600326426deaecfd2887c",
+          "cyclesSha256": "24c4527a3a33ccebc777f8ab0a2a3f3ec14c1ff9895b5fa615128a5f9a2185c2"
+        },
+        "inner-door": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.11,
+              1.82,
+              12.14
+            ],
+            "target": [
+              -6.11,
+              1.43,
+              16.42
+            ],
+            "fov": 78,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "bed28f2ebf0a80055dfce617269fd6d4bb17b9528128b39f3b47cd2c880ea721",
+          "cyclesSha256": "c276fb85d0c59982b05beeee9c72b5cb03ceb81f19d0ce3f1e919b82d2402bca"
+        },
+        "sill": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -4.93,
+              0.64,
+              15.2
+            ],
+            "target": [
+              -6.11,
+              0.24,
+              13.45
+            ],
+            "fov": 63,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "29543b96795dba75747c4232fc1388a86f72d9ac1a0ae714102df9c10612d1fe",
+          "cyclesSha256": "6a60d1b260632076fe49b4234deec0a9e1123eb335ce44e66ed2a434b761cb6f"
+        },
+        "porch-out": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -5.39,
+              1.82,
+              13.94
+            ],
+            "target": [
+              -5.27,
+              2.18,
+              17.61
+            ],
+            "fov": 72,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "3dd1bb724f9e2781d920cd635b781215c43abaea3cc0e670391f5fb4bcac034e",
+          "cyclesSha256": "30d29057c9a50a4865441c72b2e25ffc802c5e74c4b91ee84b28b3e714ddc20a"
+        },
+        "porch-return": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.11,
+              1.82,
+              16.36
+            ],
+            "target": [
+              -5.74,
+              1.82,
+              12.4
+            ],
+            "fov": 76,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "c3d4f54874aaa1d13438ab1b4a90f0aa861742cff83388378a63e283eeb56ef5",
+          "cyclesSha256": "1cdc4b38cdeb2365f95e79a0ffb978a3d1e2948386cb887d7789d0ca06a6898f"
+        },
+        "outer-door": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -5.91,
+              1.61,
+              23.91
+            ],
+            "target": [
+              -5.27,
+              2.94,
+              17.77
+            ],
+            "fov": 68,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 900,
+          "height": 750,
+          "roles": [
+            "church"
+          ],
+          "inspection": true,
+          "webglSha256": "381c7785208b6acd2b9e2ccc7e3ec9383620e1cdb38256e33b689f202331a732",
+          "cyclesSha256": "1f4856f56a6d6e387407c1fe7f98a98e09d6f7a1b250be8e215057cf89cfee28"
+        }
+      }
+    }
+  },
+  "sheets": {
+    "south.webp": {
+      "sha256": "c91b22a4f9347b73fe11163a625e06e5a77d691bc15b32acae917a7ef1bb1b90",
+      "rows": [
+        "H05    /    16 Sep 2011    •    Ing.Mgr.Jozef Kotulič    •    CC BY-SA 3.0    /    Right inner leaf open",
+        "H03    /    14 Mar 2026    •    Jozef Kotulič    •    CC BY 4.0    /    Looking past the gallery",
+        "D01    /    14 Mar 2026    •    Jozef Kotulič    •    CC BY 4.0    /    Both inner leaves closed"
+      ]
+    },
+    "walk.webp": {
+      "sha256": "85311002324f0ae1953efabbf5b900d4b965649c87fc1f11825b2650f0e2ce50",
+      "rows": [
+        "01    /    Under the west gallery      •      gallery-return",
+        "02    /    Turn across the nave      •      turn-south",
+        "03    /    Approach the paired doors      •      south-aisle",
+        "04    /    Look through the right opening      •      inner-door",
+        "05    /    Inspect the threshold from below eye level      •      sill",
+        "06    /    Face the shut outer leaves from the porch      •      porch-out",
+        "07    /    Look back across the aisle      •      porch-return",
+        "08    /    Approach the closed outer doors from the street      •      outer-door"
+      ]
+    },
+    "diagnosis.webp": {
+      "sha256": "c165d1537ca46b5c89c3ace4de2e298ac0dc98d37c6c202423dbfd57bc1ff09a",
+      "rows": [
+        "H05    •    R0    /    Original estimate faces the wrong wall",
+        "H05    •    R0    /    Same geometry, now facing south",
+        "H05    •    R1    /    Door pair and oratory",
+        "H03    •    R2    /    Looking past the gallery",
+        "D01    •    R2    /    Jambs and foreground supports",
+        "H05    •    R2    /    Reverse window tracery",
+        "H05    •    R3    /    Upper jambs rejoined",
+        "inner-door    •    R3    /    From the nave",
+        "inner-door    •    R4    /    Closed outer leaves visible",
+        "porch-return    •    R3    /    Dark line across the sill",
+        "porch-return    •    R4    /    Floor joint"
+      ]
+    }
+  }
+}
