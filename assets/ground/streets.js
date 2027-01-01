@@ -34,12 +34,55 @@ export function streetNetwork(ways,{widths={},colours:palette={},overrides={},ye
     }
     return {...way,index,width,material,color,foot,segments};
   });
-  return {streets,lanes,walks,water};
+  return {streets,lanes,walks,water,joins:bendJoins(streets)};
+}
+
+// A survey can split an otherwise continuous lane at a bend. Cut both
+// ends on the same bisector, also for the shoulder and paint. Only match
+// real shared nodes with two compatible arms. Keep T junctions, changes
+// of width, short stubs, bridges and custom intersection planes intact.
+function bendJoins(streets){
+  const nodes=new Map(),joins=new Map();
+  for(const w of streets){
+    if(w.foot||w.kind==='stream')continue;
+    for(const [i,p] of w.points.entries()){
+      const key=p.join(',');
+      if(!nodes.has(key))nodes.set(key,[]);
+      const list=nodes.get(key);
+      if(i)list.push({w,p,sign:-1,arm:sub(w.points[i-1],p)});
+      if(i+1<w.points.length)list.push({w,p,sign:1,arm:sub(w.points[i+1],p)});
+    }
+  }
+  for(const list of nodes.values()){
+    if(list.length!==2)continue;
+    const [a,b]=list;
+    if(a.w===b.w||a.w.width!==b.w.width||a.w.material!==b.w.material||
+      list.some(({w,arm})=>w.exclude||w.bridge||w.widths||w.join===false||mag(arm)<w.width))continue;
+    if(dot(unit(a.arm),unit(b.arm))>0)continue;
+    for(const [self,other] of [[a,b],[b,a]]){
+      const direction=unit(sub(unit(self.arm),unit(other.arm)));
+      if(!joins.has(self.w.points))joins.set(self.w.points,new Map());
+      joins.get(self.w.points).set(self.p,perp(direction).map(x=>x*self.sign));
+    }
+  }
+  return joins;
+}
+
+// Project a soft contact on turf beside the actual walk. The ground map
+// takes the deepest occlusion, so extra vertices do not darken bends.
+export function walkContact(walks){
+  return {shadeGround(shade){
+    for(const {a,b,r} of walks){
+      if(r>1.5)continue;
+      const offset=perp(unit(sub(b,a)));
+      for(const side of [-r,r])shade(add(a,offset,side),add(b,offset,side),.58,.53);
+    }
+  }};
 }
 
 // The same mitre is used at both sides of a bend. Limit extensions at
 // hairpins. A fitted bridge can supply a perpendicular end plane.
-export function streetStrip(line,width,y,material,color,quad,{offset=0,endNormal,across=()=>1,step=1.6}={}){
+export function streetStrip(line,width,y,material,color,quad,{offset=0,endNormal,across=()=>1,step=1.6,raised=false,joins}={}){
   let prev;
   for(let i=0;i<line.length;i++){
     const p=line[i];
@@ -47,7 +90,8 @@ export function streetStrip(line,width,y,material,color,quad,{offset=0,endNormal
     let b=i+1<line.length?perp(unit(sub(line[i+1],p))):[0,0];
     if(endNormal&&i===0)b=endNormal(p)??b;
     if(endNormal&&i===line.length-1)a=endNormal(p)??a;
-    const normal=add(a,b),f=1/max(.55,1+dot(a,b));
+    const join=!endNormal&&joins?.get(line)?.get(p);
+    const normal=join||add(a,b),f=join?1/max(.7,dot(join,add(a,b))):1/max(.55,1+dot(a,b));
     const ends=[offset-width/2,offset+width/2].map(d=>add(p,normal,d*f));
     if(prev){
       const n=ceil(mag(sub(p,line[i-1]))/step),count=across(...p,width);
@@ -57,6 +101,18 @@ export function streetStrip(line,width,y,material,color,quad,{offset=0,endNormal
       }
       for(let k=0;k<n;k++)for(let j=0;j<count;j++)
         quad(material,color,sample(j,k),sample(j+1,k),sample(j+1,k+1),sample(j,k+1));
+      // Close the two exposed risers on the same grade as the top.
+      // Keep the underlying surface continuous to avoid coplanar overlays.
+      if(raised){
+        const bottom=([x,,z])=>[x,-.04,z];
+        function side(a,b){
+          quad('masonryBase',0x887e70,a,b,bottom(b),bottom(a));
+        }
+        for(let k=0;k<n;k++){
+          side(sample(0,k+1),sample(0,k));
+          side(sample(count,k),sample(count,k+1));
+        }
+      }
     }
     prev=ends;
   }

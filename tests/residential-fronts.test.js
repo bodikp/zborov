@@ -176,3 +176,22 @@ test('open parking is optional, checks the actual lane and never creates an extr
   assert.equal(resolve(4,{walls:[segment([2,7],[6,7],.1,'shed')]}).length,0);
   assert.equal(resolve(4,{obstructs:()=>true}).length,0);
 });
+
+test('the channel bed replaces the last strip of plot turf without widening the gate',()=>{
+  for(const pattern of ['steel','wire']){
+    const plot=streetPlot(['sample',-9,0,9,0,1,pattern,'hedge',-3],
+      (x,y,z)=>[x,y,z],()=>false);
+    const reaches={meadow:-Infinity,gravel:-Infinity};
+    const batch=construction(),emit=batch.quad;
+    batch.quad=(name,color,...args)=>{
+      if(Object.hasOwn(reaches,name))
+        reaches[name]=Math.max(reaches[name],...args.slice(0,4).map(p=>p[2]));
+      emit(name,color,...args);
+    };
+    plot.build(batch);
+    const withDrain=pattern==='steel';
+    assert.equal(reaches.meadow,plot.plan.roadZ-(withDrain ? .39 : 0));
+    if(withDrain)assert.equal(reaches.gravel,plot.plan.roadZ);
+    for(const lane of plot.plan.roads)assert.equal(lane.path.at(-1)[2],plot.plan.roadZ);
+  }
+});

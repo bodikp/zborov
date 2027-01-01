@@ -90,6 +90,33 @@ The ordinary `walksByWay` values are `none`, `one` or `both`. Where aerial evide
 
 Source IDs and line counts include custom work. They are not a count of ordinary generated roads. Compared with the previous assembly, the same 966 entrance records keep their drive or walk type and connection status. The numeric approach sample still hits 26 of 36 marked locations. Check the dated world reviews for the aerial observations and remaining gaps.
 
+### Walking-height street finishes
+
+The [shared asphalt finish](../../../assets/ground/street-wear.js) uses road width and distance from the centreline for worn wheel paths, intermittent repairs and dusty edges. Zborov applies it under the paint in the terrain shader. Bardejov and Dlhá Lúka identify carriageway triangles in existing asphalt batches so the same material can still serve private drives. Mapped walks shade adjacent ground. The mesh towns also close exposed pavement edges, bed channel drains in gravel and join compatible two-arm bends across survey splits. Complex junctions, bridge ends and fitted replacements keep their own geometry.
+
+Compared the 2026 worlds before (49decfb4) and after from identical 1.72 m WebGL inspection poses. The last street in each town was reserved for validation. These are free views. The 2025 [MP-167 orthophotos](../../../research/maps/README.md) (© GKÚ Bratislava, NLC, CC BY 4.0) constrain layout, parking, markings and verge continuity. They cannot verify the kerb height, aggregate or location of individual repairs.
+
+| World | Street or way | Use | Eye, target and vertical field of view |
+| --- | --- | --- | --- |
+| zborov | Štúrova | development | `[447.12908,-144.00075,-1551.45066,451.44102,-145.73628,-1530.58355,59]` |
+| zborov | Na Stebníčku | validation | `[321.15022,-140.53068,-1686.75354,328.20134,-142.26301,-1664.45704,59]` |
+| bardejov | Puškinova | development | `[-115.9,9.83906,393,-120.2,10.52744,414,59]` |
+| bardejov | Jiráskova | development | `[-85.2,2.65051,247.1,-66,1.405,256,59]` |
+| bardejov | Kpt. Nálepku | validation | `[9.4,5.635,394,11.6,3.525,371,59]` |
+| dlha-luka | Hlavná | development | `[-15.6,3.48612,-40,-7.7,2.29475,-17,59]` |
+| dlha-luka | 57744261 | development | `[132.6,-4.26763,82,129.5,-4.98375,55,59]` |
+| dlha-luka | 57744268 | validation | `[58.4,-0.0545,24.1,85,-2.50563,22,59]` |
+
+After `npm run build` on each revision, use a separate output directory per revision and pose. For example,
+
+```sh
+node tools/compare-assembly.mjs exports/street-review bardejov independent --webgl --width=720 --height=432 --pose='[9.4,5.635,394,11.6,3.525,371,59]'
+```
+
+On the validation streets, Na Stebníčku gained a more granular shoulder, Kpt. Nálepku a clearer pavement edge beside the marked lane, and 57744268 a less uniform asphalt surface beside the gate openings. The effect in Zborov is modest. Jiráskova exposed striping at a taper during development, so the final version uses the original gravel base and a vertical pavement face. Long straight kerbs, missing local paint and the exact shapes of driveway mouths still need evidence.
+
+The assembly audit below returned the same IDs, access types and connection flags for 966 entrances. 943 connect and 23 in Dlhá Lúka remain unresolved. In `packages/world`, `node checks/roads26.mjs` passed 566 road and bridge routes and `node checks/centre.mjs` passed 133,349 walking steps in Zborov. Three existing road joins still exceed 5 cm. The checks cover traversability and preserve the baseline. They do not certify accessibility.
+
 ### Reproduce the assembly audit
 
 Run the commands below from the repository root with the dependencies and inputs under [Run](#run). The two generation commands each take the same three [public survey grids](../../../research/maps/property-lidar.md).

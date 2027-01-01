@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {streetNetwork,streetStrip,surfaceBands,pavementRuns,buildPavements,stripeCrossings} from '../assets/ground/streets.js';
+import {streetNetwork,streetStrip,surfaceBands,pavementRuns,buildPavements,stripeCrossings,walkContact} from '../assets/ground/streets.js';
 import {segment} from '../assets/architecture/site-plan.js';
+import {construction} from '../assets/architecture/batch.js';
+import {finishCarriageways} from '../assets/ground/street-wear.js';
+import {Group} from 'three';
 
 const points=[[0,0],[100,0]];
 const main={id:'main',kind:'residential',width:6,points,name:'Main'};
@@ -83,4 +86,50 @@ test('a path behind a verge stays on the observed side when the lane width chang
   assert.equal(result.length,1);
   assert(walks.every(q=>q.a[1]<-5));
   assert(Math.abs(walks.at(-1).b[1]-walks[0].a[1]+.5)<.001);
+});
+
+test('split lanes and their markings have one end plane regardless of way direction',()=>{
+  const turn={...main,id:'turn',points:[[100,0],[100,25]]};
+  function seam(plan,w){
+    const result=[];
+    streetStrip(w.points,6,.04,'asphalt',0,(m,c,...q)=>result.push(...q),{step:110,joins:plan.joins});
+    return result.filter(([x,y,z])=>x>94&&Math.abs(z)<6).sort((a,b)=>a[0]-b[0]);
+  }
+  for(const points of [turn.points,turn.points.slice().reverse()]){
+    const plan=streetNetwork([main,{...turn,points}]);
+    const [a,b]=plan.streets.map(w=>seam(plan,w));
+    assert.deepEqual(a,b);
+    assert.deepEqual(a,[[97,.04,3],[103,.04,-3]]);
+  }
+  assert.equal(streetNetwork([main,turn,{...main,id:'third',points:[[100,0],[140,0]]}]).joins.size,0);
+  for(const extra of [{bridge:true},{width:4},{join:false},{exclude:true},{points:[[100,0],[100,1]]}])
+    assert.equal(streetNetwork([main,{...turn,...extra}]).joins.size,0);
+});
+
+test('raised walks close both risers on grade without covering the existing verge',()=>{
+  const faces=[];
+  streetStrip([[0,0],[1,0]],1.8,.08,'paving',0,(m,c,...q)=>faces.push({m,q}),{raised:true});
+  assert.deepEqual(faces.map(f=>f.m),['paving','masonryBase','masonryBase']);
+  for(const {q} of faces.slice(1)){
+    assert(q.every(p=>p[2]===q[0][2]&&Math.abs(p[2])===.9));
+    assert.deepEqual(q.map(p=>p[1]),[.08,.08,-.04,-.04]);
+  }
+  const shades=[];
+  walkContact([segment([0,0],[10,0],.9)]).shadeGround((a,b)=>shades.push(a[1]));
+  assert.deepEqual(shades,[-.9,.9]);
+});
+
+test('weathering respects surface ownership even in one shared asphalt batch',()=>{
+  const group=new Group(),batch=construction();
+  const plan=streetNetwork([main,{id:'path',kind:'footway',surface:'asphalt',points}]);
+  for(const id of ['private','main','path']){
+    batch.part(id);
+    streetStrip(points,6,.04,'asphalt',0x878787,batch.quad,{step:110});
+  }
+  batch.finish(group);
+  finishCarriageways(group,plan);
+  assert.equal(group.children.length,1);
+  const {geometry:g}=group.children[0],a=g.attributes.streetSection;
+  assert.deepEqual(Array.from({length:a.count},(_,i)=>a.getY(i)),[0,0,0,0,3,3,3,3,0,0,0,0]);
+  assert.deepEqual([a.getX(4),a.getX(5)],[-3,3]);
 });

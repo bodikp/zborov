@@ -168,12 +168,17 @@ function verge(t,plan){
   const center=(g+z)/2+.08,dip=drainage==='ditch';
   const slope=[[g,0],[g+.24,0],[center-.7,0],[center-.24,-.46],[center+.24,-.46],[center+.7,0],[z,0]];
   const sections=dip?slope:[[g,0],[g+.24,0],[z,0]];
+  // The frame lifts this plot above the terrain. End turf behind the
+  // channel, otherwise a green ribbon appears under the grates and
+  // between the dropped kerb and the public paving.
+  if(drainage==='channel')sections.splice(-1,0,[z-.39,0]);
   for(let i=1;i<sections.length;i++){
-    const pair=sections.slice(i-1,i+1),m=pair[0][1]||pair[1][1]?'earth':'meadow';
+    const bedding=drainage==='channel'&&i===sections.length-1;
+    const pair=sections.slice(i-1,i+1),m=bedding?'gravel':pair[0][1]||pair[1][1]?'earth':'meadow';
     const n=ceil(width/.37);
     for(let j=0;j<n;j++){
       const x=-width/2+width*(j+.5)/n;
-      const color=m==='earth'?(pair[0][1]&&pair[1][1]?0x665646:0x927a53):0x79843e;
+      const color=bedding?0x897e70:m==='earth'?(pair[0][1]&&pair[1][1]?0x665646:0x927a53):0x79843e;
       const points=pair.flatMap(([v,h])=>[-1,1].map(s=>[x+s*width/(2*n),grade(v)+h-.018,v]));
       const [a,b,c,d]=points;
       const shade=([u,,v])=>.8+.12*sin(u*2.6+cos(v*5.3))+.16*cos(u*1.4-v*.93)+.07*sin(u*3.2+cos(u*.76));

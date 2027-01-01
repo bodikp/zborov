@@ -1,4 +1,5 @@
-import {streetNetwork,streetStrip,surfaceBands,finishSidewalks} from '../ground/streets.js';
+import {finishCarriageways} from '../ground/street-wear.js';
+import {streetNetwork,streetStrip,surfaceBands,finishSidewalks,walkContact} from '../ground/streets.js';
 import sidewalks from '../../places/sk/localities/bardejov/worlds/2026/sidewalks.json' with {type:'json'};
 import {propertyGenerator} from '../architecture/property-generator.js';
 import {completeYards} from './property-yards.js';
@@ -391,7 +392,8 @@ function streets(batch){
     }
     if(id==='1268140436')continue; // unmarked, asphalt road surface
     const height=surfaceHeight(id,foot ? .079 : material==='court' ? .057 : .042);
-    surfaceBands({...way,height},(line,w,y,m,c)=>streetStrip(line,w,y,m,c,t.quad,{step:1.65}),
+    surfaceBands({...way,height},(line,w,y,m,c)=>streetStrip(line,w,y,m,c,t.quad,{step:1.65,joins:plan.joins,
+      raised:way.kind==='footway'&&!way.crossing}),
       {shoulder:.55,base:.028,gravel:0xa69e91});
   }
   // Pale centre dashes and the east parking edge in MP-167 and
@@ -706,11 +708,12 @@ export function compose({textured=true,placed}={}){
     obstacles:[...walks,...apron,...fronts.networks.flatMap(n=>n.borders)]});
   walks.push(...added.walks);
   detail.seal();finish(batch,group);
+  if(textured)finishCarriageways(group,plan);
   // Preserve the existing plinths that also have a civic finish key.
   finishes?.apply({children:group.children.filter(m=>m.name.endsWith(' · graniteSetts'))});
   if(textured){
     const grid={width:1536,height:2048,x0:-384,z0:-320,scaleX:2,scaleZ:2};
-    town.retain(settlementVisibility(lawn,grid,survey.lots,trees,fronts.networks));
+    town.retain(settlementVisibility(lawn,grid,survey.lots,trees,[...fronts.networks,walkContact(walks)]));
   }
   const cover=settlementCover({height,trees,roads:[...lanes,...apron,...walks,...fronts.paths,...yards.paths],lots:survey.lots,
     verges:fronts.margins.map(plot=>plot.verge),blocked:({x,z})=>fronts.blocked([x,z],.19)||yards.blocked([x,z],.19)});
