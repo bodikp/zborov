@@ -6,6 +6,8 @@ Use the permanent 2026 exterior, public worship space and photographed tower acc
 
 Use the [ground plan](https://medievalheritage.eu/wp-content/uploads/2017/09/Presov-Konkatedrala-Mikulasa-plan-01.jpg) and [building history](https://medievalheritage.eu/en/main-page/heritage/slovakia/presov-st-nicholas-cathedral/) for orientation and bay relationships. The [earlier street study](brief.md#parity-brief) covers only the exterior. This milestone includes both interior sequences.
 
+[Walk-through before texture work](../../../../../landmark-walkthrough.md) is the next milestone. The full accuracy checks below remain in force for later acceptance.
+
 ## Accuracy at visitor scale
 
 Check the geometry from the street, at the entrances and inside, including what a visitor sees up close. Keep the full camera set, all assignments, instance counts, registration limits and independent reviews. Coverage stays **C2** throughout.

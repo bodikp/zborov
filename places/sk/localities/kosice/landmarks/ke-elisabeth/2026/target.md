@@ -8,6 +8,8 @@ Use one modern, five-aisle cathedral in the 2026 street frame. Reconcile the two
 
 Use the photograph ID as the camera key. The two check views are reserved for registration on the frozen candidate. DSA numbers identify the exact frames in the parish gallery. They are undated and rights-restricted. Keep their originals and comparisons private. Use all sources for the permanent forms they show, and identify visit-specific changes in furnishings, doors, roof repairs and temporary works.
 
+[Walk-through before texture work](../../../../../landmark-walkthrough.md) is the next milestone. The full accuracy checks below remain in force for later acceptance.
+
 ## Accuracy at visitor scale
 
 Check the geometry from the street, at the entrances and inside, including what a visitor sees up close. Keep the full camera set, all assignments, instance counts, registration limits and independent reviews. Coverage stays **C3** throughout.

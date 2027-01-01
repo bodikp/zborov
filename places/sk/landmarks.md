@@ -2,6 +2,8 @@
 
 The [landmark guidance](../../.agents/skills/world-building/landmark.md) covers reconstruction and [independent review](../../.agents/skills/world-building/review.md#landmark-judge-v2). Each inventory lists sources and leads. Period files record the decisions and limits for a physical state.
 
+[Visitor walk-through before texture work](landmark-walkthrough.md) · Košice, Prešov and Zborov
+
 ## Košice · Staré Mesto
 
 | Landmark | Inventory | Present study | Historical comparison |

@@ -6,6 +6,8 @@ Reconstruct one modern parish church and the visible form of St Anne’s Chapel 
 
 [Sources and rights](../evidence.md) · [Earlier comparison grid](camera-grid.webp) · [Baseline scores and registrations](accuracy/base14/README.md)
 
+[Walk-through before texture work](../../../../../landmark-walkthrough.md) is the next milestone. The full accuracy checks below remain in force for later acceptance.
+
 ## Accuracy at visitor scale
 
 Check the geometry from the street, at the entrances and inside, including what a visitor sees up close. Keep the full camera set, all assignments, instance counts, registration limits and independent reviews. Coverage stays **C2** throughout.
