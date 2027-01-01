@@ -235,14 +235,15 @@ export function buildMikulas(batch,study=null){
     const top=29-5*11.3/14;
     const join=-18-1.5*5/14;
     for(const side of [-1,1]){
-      const a=[-19.5,h,side*14],b=[13.5,h,side*14],c=[12,29,0],
+      const end=side<0?4.6:13.5;
+      const a=[-19.5,h,side*14],b=[end,h,side*14],c=[side<0?end:12,29,0],
         d=[-15.8,29,0],e=[-15.8,top,side*5],g=[join,top,side*5];
       for(const face of [[a,b,c,e],[e,c,d,d],[a,e,g,g]]){
         const [p,q,r,t]=face;
         f.quad('clay',clay,...(side>0?face:[q,p,t,r]));
       }
     }
-    f.quad('clay',clay,[13.5,h,14],[13.5,h,-14],[12,29,0],[12,29,0]);
+    f.quad('clay',clay,[13.5,h,14],[13.5,h,0],[12,29,0],[12,29,0]);
     f.quad('clay',clay,[-19.5,h,-14],[-19.5,h,14],[join,top,5],[join,top,-5]);
   }else{
     f.box('render',chalk,-3,h/2,0,32,h,27);
@@ -256,7 +257,8 @@ export function buildMikulas(batch,study=null){
       f.quad('clay',j%3?0x91402a:0xa4492e,p(0,k),p(.398,k),p(.398,k+1),p(0,k+1));
     }
   }
-  for(const s of [-1,1])f.box('metal',0x624436,-3,h-.04,14*s,33,.137,.158);
+  if(!study)f.box('metal',0x624436,-3,h-.04,-14,33,.137,.158);
+  f.box('metal',0x624436,-3,h-.04,14,33,.137,.158);
   // Small roof lights, chimney cap and the cross above the south porch.
   for(const [x,d] of [[-12.9,11.64],[-3.31,10.87],[-1.9,.84]]){
     const pt=(u,z,k)=>[x+u,29-(d+z)*11.3/14+k,d+z];
@@ -268,7 +270,7 @@ export function buildMikulas(batch,study=null){
     f.box('metal',iron,-5.27,21.184,15.46,.643,.048,.06);
     f.ring('metal',gold,-5.27,21.184,15.49,.081,.033,16);
   }
-  for(const s of [-1,1]){
+  for(const s of study?[1]:[-1,1]){
     const d=elevation(b,wall(0,s*13.5,s>0?0:pi));
     for(const [y,w,t] of [[.76,1.52,.27],[1.61,.18,.42],[h-.36,.26,.38],[h-.12,.18,.57]])
       course(d,stone,-s*3,y,32,w,t,y<2?(s<0?[9.7,1.22]:study?[-5.27,2.37]:null):null);
@@ -292,7 +294,7 @@ export function buildMikulas(batch,study=null){
       d.quad('bandStone',stone,[s*x-.52,15.5,1.23],[s*x+.52,15.5,1.23],[s*x+.52,16.8,0],[s*x-.52,16.8,0]);
     }
   }
-  for(const s of [-1,1]){
+  for(const s of study?[1]:[-1,1]){
     f.box('metal',0x6d6657,-3,h-.09,s*13.87,32.28,.19,.18);
     for(const x of [-18.16,10.86]){
       f.box('metal',0x82715f,x,8.89,s*13.68,.144,17.44,.142);
@@ -308,7 +310,7 @@ export function buildMikulas(batch,study=null){
   const south=[17.81,24.04,8.78],north=[13.6,24.52,-8.33],central=[18.83,25.82,-1.05];
   const valley=[13,25.25,4.59],back=[13,25.25,-5.51];
   const eave=i=>[polygon[i][0],h,polygon[i][1]];
-  for(let i=0;i<polygon.length-1;i++){
+  for(let i=0;i<(study?3:polygon.length-1);i++){
     const a=polygon[i],q=polygon[i+1],{f:d,w}=face(b,a,q,h,chalk,stone,null,false,study?.piercedWall);
     if(w>3.7)light(d,w/2,3.08,Math.min(2.84,w*.56),11.64,0,0x986c4c,true);
     if(i>0){
@@ -322,9 +324,12 @@ export function buildMikulas(batch,study=null){
     d.box('metal',0x615347,w/2,h-.04,.24,w,.152,.126);
   }
   const ridge=[11.88,29.02,0];
+  // The study closes against the stepped choir instead of a third high hip.
+  const links=study?[]:[[eave(7),north,back],[back,central,eave(7)],[eave(9),back,north]];
+  const ties=study?[]:[[ridge,central,back]];
+  const ends=study?[]:[[ridge,back,eave(9)]];
   for(const [a,b,c] of [[eave(3),central,valley],[valley,south,eave(3)],[eave(0),south,valley],
-    [eave(7),north,back],[back,central,eave(7)],[eave(9),back,north],[ridge,valley,central],
-    [ridge,central,back],[ridge,eave(0),valley],[ridge,back,eave(9)]]){
+    ...links,[ridge,valley,central],...ties,[ridge,eave(0),valley],...ends]){
     f.quad('clay',clay,a,b,c,c);
   }
   // Dark ridge turret, distinct from Trojica's open lantern.
@@ -340,24 +345,27 @@ export function buildMikulas(batch,study=null){
     [18.94,.03,clay,'clay']],12);
   turn(b,.08,13.82,[[8.13,1.6],[8.29,1.6,stone],[8.41,1.5,stone]],12);
   for(const y of [2.11,4.37,6.79,9.61,12.22,14.96])f.pane('glass',iron,.08,y,15.29,.244,.72);
-  f.box('render',chalk,8.56,3.53,-14.3,7.46,7.06,1.83);
-  hip(f,'clay',clay,8.56,-14.44,7.91,2.35,7.06,1.31,6);
-  const annex=elevation(b,wall(8.56,-15.215,pi));
-  annex.box('bandStone',stone,0,.61,0,7.51,1.22,.38);
-  for(const y of [1.27,6.69,6.94])annex.box('carvedStone',stone,0,y,0,7.72,.15,.49);
-  for(const x of [-3.44,3.44])annex.box('bandStone',stone,x,3.48,.04,.41,6.96,.24);
-  const porch=elevation(b,wall(-9.7,-15.7,pi));
-  for(const x of [-1.7,1.7]){
-    porch.box('bandStone',stone,x,2.42,-1.18,.47,4.84,.46);
-    porch.box('bandStone',stone,x,.38,-1.18,.68,.76,.61);
-    porch.box('bandStone',stone,x,4.52,-1.18,.68,.38,.61);
+  if(study)study.north(b,polygon,light);
+  else{
+    f.box('render',chalk,8.56,3.53,-14.3,7.46,7.06,1.83);
+    hip(f,'clay',clay,8.56,-14.44,7.91,2.35,7.06,1.31,6);
+    const annex=elevation(b,wall(8.56,-15.215,pi));
+    annex.box('bandStone',stone,0,.61,0,7.51,1.22,.38);
+    for(const y of [1.27,6.69,6.94])annex.box('carvedStone',stone,0,y,0,7.72,.15,.49);
+    for(const x of [-3.44,3.44])annex.box('bandStone',stone,x,3.48,.04,.41,6.96,.24);
+    const porch=elevation(b,wall(-9.7,-15.7,pi));
+    for(const x of [-1.7,1.7]){
+      porch.box('bandStone',stone,x,2.42,-1.18,.47,4.84,.46);
+      porch.box('bandStone',stone,x,.38,-1.18,.68,.76,.61);
+      porch.box('bandStone',stone,x,4.52,-1.18,.68,.38,.61);
+    }
+    porch.box('render',chalk,0,4.94,-1.35,4.13,.66,2.43);
+    porch.box('bandStone',stone,0,5.18,-1.39,4.34,.19,2.71);
+    porch.box('boards',0x693921,0,5.27,-1.39,4.47,.09,2.9);
+    for(const x of [-1.7,1.7])porch.box('bandStone',stone,x,4.59,-1.42,.49,.18,2.21);
+    hip(porch,'clay',clay,0,-1.39,4.46,2.9,5.27,1.16,2.1);
+    door(porch,0,2.12,3.79,stone,-2.17);
   }
-  porch.box('render',chalk,0,4.94,-1.35,4.13,.66,2.43);
-  porch.box('bandStone',stone,0,5.18,-1.39,4.34,.19,2.71);
-  porch.box('boards',0x693921,0,5.27,-1.39,4.47,.09,2.9);
-  for(const x of [-1.7,1.7])porch.box('bandStone',stone,x,4.59,-1.42,.49,.18,2.21);
-  hip(porch,'clay',clay,0,-1.39,4.46,2.9,5.27,1.16,2.1);
-  door(porch,0,2.12,3.79,stone,-2.17);
   b.part(name+'.porch');
   // One high, five-light south entrance bay. The sill, masonry spandrel,
   // round oculus and single door are visible together in PO-WM-153985168.

@@ -139,8 +139,13 @@ test('The south screen meets both outer jambs up to the oratory floor',()=>{
 test('The gallery has three columns on each return with paving under every base',()=>{
   for(const side of [-1,1])for(const [x,v] of [[-11.91,4.02],[-13.13,5.60],[-13.22,7.30]]){
     const z=side*v;
-    assert.equal(first([x-.67,1.8,z],[x+.67,1.8,z]),'gallery.west');
+    assert.equal(first([x+.67,1.8,z],[x-.67,1.8,z]),'gallery.west');
     assert.equal(first([x,.25,z],[x,.235,z]),'pavement');
+  }
+  // Check the gap behind the north return, before the face of the confessional.
+  for(const z of [-5.60,-7.19]){
+    assert.equal(first([-13.45,1.8,z],[-13.421,1.8,z]),undefined);
+    assert.equal(first([-13.45,1.8,z],[-13.93,1.8,z]),'confessional');
   }
 });
 
@@ -157,4 +162,34 @@ test('The outer leaves close the passage without a masonry wall between their fa
     const ray=new Raycaster(new Vector3(...project(-6.11,.29,z)),new Vector3(0,-1,0),0,.06);
     assert.deepEqual(ray.intersectObjects(folded,false).map(hit=>hit.object.name),[part]);
   }
+});
+
+test('The north portico has four planted shafts, a clear cross passage and a closed grille',()=>{
+  for(const x of [8.5-2.69,8.5-2.04,8.5+2.04,8.5+2.69]){
+    assert.equal(first([x,1.4,-17],[x,1.4,-16]),'north.arcade');
+    assert.equal(first([x,.245,-16.32],[x,.19,-16.32]),'north.landing');
+  }
+  for(const y of [.31,1.83,2.31]){
+    assert.equal(first([5.5,y,-15.04],[11.56,y,-15.04]),undefined);
+    assert.equal(first([8.5,y,-18],[8.5,y,-14.44]),undefined);
+  }
+  assert.equal(first([8.5,1.71,-14.12],[8.5,1.71,-12.51]),'north.gate');
+  assert.equal(first([8.5,1.71,-15.1],[8.5,5.04,-15.1]),'north.arcade');
+  assert.equal(first([8.5,.61,-13.78],[8.5,.35,-13.78]),'north.landing');
+});
+
+test('Both side doors reach the same north vestibule and its inside reveal is clear',()=>{
+  for(const s of [-1,1]){
+    assert.equal(first([-5.56,1.71,-14.67],[-5.56+1.37*s,1.71,-14.67]),undefined);
+    assert.equal(first([-5.56,1.71,-14.67],[-5.56+1.79*s,1.71,-14.67]),'north.west.entry');
+  }
+  assert.equal(first([-5.56,1.78,-8.18],[-5.56,1.78,-14.73]),undefined);
+  assert.equal(first([20.315,1.72,-11],[20.315,1.72,-9.66]),'north.east.entry');
+});
+
+test('The tribune screens the choir beneath open arches and the side organ',()=>{
+  assert.equal(first([13.45,3,0],[13.45,3,-5]),'tribune');
+  assert.equal(first([13.45,8,0],[13.45,8,-5]),undefined);
+  assert.equal(first([7.54,6.27,0],[7.54,6.27,-4.51]),'side.organ');
+  assert.equal(first([4.1,2.51,-8.94],[4.71,2.51,-8.94]),'panel.display');
 });

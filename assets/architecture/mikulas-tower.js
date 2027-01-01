@@ -2,6 +2,7 @@
 // heights, flight bearings and division of the reported 200 treads are
 // hypotheses. Do not use these generated locations as survey controls.
 import {elevation,turn,wall} from './stonework.js';
+import {figure} from './mikulas-retables.js';
 import {piercedWall} from './mikulas-interior.js';
 
 const pi=Math.PI,iron=0x373439,stone=0xb09777,wood=0x795039;
@@ -120,11 +121,31 @@ export function tower(b){
       d.box('bandStone',stone,s*1.57,1.65,j?-.96:.06,.28,2.84,.32);
     }
   }
+  // H06 shows two stoups against the jambs on the nave side of the passage.
+  for(const s of [-1,1]){
+    const z=s*1.66;
+    turn(b,-15.28,z,[[.24,.182],[.38,.179,stone],[1.071,.126,stone],
+      [1.285,.342,stone],[1.371,.358,stone],[1.371,.28,stone],[1.204,.101,stone],[1.192,0,stone]],16);
+  }
   for(const s of [-1,1])f.box('render',stone,axis,2.53,s*2.94,8.2,4.6,2.32);
   for(let j=0;j<20;j++){
     const p=(i,s)=>[axis+s*4.1,3.04+1.77*Math.sin(pi*i/20),1.79*Math.cos(pi*i/20)];
     f.quad('render',stone,p(j,-1),p(j+1,-1),p(j+1,1),p(j,1));
   }
+  for(const i of [-1,1])for(const s of [-1,1]){
+    const at=(j,y,z)=>[axis+2.05*i+2.05*Math.cos(j*pi/20),2.994+1.77*Math.sin(pi*j/20)+y,
+      s*1.79*Math.cos(pi*j/20)+z];
+    for(let j=0;j<20;j++){
+      const section=[[-.064,0],[0,.087],[.079,0],[0,-.087],[-.064,0]];
+      for(let k=0;k<4;k++){
+        const p=section[k],q=section[k+1];
+        f.quad('bandStone',stone,at(j,...p),at(j+1,...p),at(j+1,...q),at(j,...q));
+      }
+    }
+  }
+  for(const i of [-1,1])turn(b,axis+2.05*i,0,[[4.63,0],[4.69,.17,stone],[4.81,.17,stone]],16);
+  f.box('boards',wood,axis,2.1,1.754,.094,1.37,.096);
+  f.box('boards',wood,axis,2.405,1.745,.86,.087,.1);
   b.part(prefix+'spiral');
   spiral(b);
   for(let i=0;i<levels.length;i++){
@@ -136,7 +157,9 @@ export function tower(b){
       const d=elevation(b,wall(axis,0,j*pi/2));
       const opening=i===0&&j===0;
       const gallery=i===5&&j<2;
-      const sill=[0,19.2,27,33.3,0,0][i];
+      // The upper stages cut across the exterior recesses. T04, T06 and
+      // T10 show short inner reveals, including two at the fifth landing.
+      const sill=[0,19.2,24.01,30.19,j<2?37.04:0,0][i];
       if(opening||gallery||sill){
         const section=elevation(b,wall(axis-5*Math.sin(j*pi/2),5*Math.cos(j*pi/2),j*pi/2));
         const u=opening?.31:0,r=opening?.91:gallery?.53:.725;
@@ -145,13 +168,20 @@ export function tower(b){
         if(base>y)section.box('render',stone,u,(base+y)/2,-.45,r*2,base-y,.9);
         section.box('render',stone,u,(top+head)/2,-.45,r*2,top-head,.9);
         if(sill){
-          section.box('boards',wood,0,base+1.76,-.24,2*r,3.52,.08);
-          for(let k=0;k<19;k++)section.box('boards',wood,0,base+.09+k*.18,-.32,2*r,.092,.1);
+          section.arch('boards',wood,0,base,-.24,2*r,3.52,1.09,.105,stone);
+          section.box('boards',wood,0,base+1.76,-.116,2*r,3.52,.11);
+          for(let k=0;k<14;k++)section.box('boards',wood,0,base+.09+k*.17,-.32,2*r,.072,.1);
+          section.box('boards',wood,0,base+1.48,-.37,.078,2.96,.12);
         }else if(gallery){
           section.box('boards',wood,0,y+1.095,-.15,2*r,2.19,.08);
           for(const v of [.54,1.54])section.box('boards',wood,0,y+v,-.23,.85,.8,.09);
         }
       }else d.box('render',0xf4ead3,0,(top+y)/2,4.55,10,top-y,.9);
+    }
+    if(i===1||i===2){
+      // Displayed carving by the wall. Leave the stair and landing clear.
+      f.box('boards',wood,axis+1.56,y+.37,3.77,.86,.74,.63);
+      figure(b,axis+1.56,3.76,y+.74,1.69,'prayer');
     }
     if(i===3)bells(b);
   }
