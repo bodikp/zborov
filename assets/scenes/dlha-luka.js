@@ -1,3 +1,5 @@
+import {streetNetwork,streetStrip,surfaceBands,finishSidewalks} from '../ground/streets.js';
+import sidewalks from '../../places/sk/localities/dlha-luka/worlds/2026/sidewalks.json' with {type:'json'};
 import {propertyGenerator} from '../architecture/property-generator.js';
 import {completeYards} from './property-yards.js';
 import sitePlans from '../../places/sk/localities/dlha-luka/worlds/2026/properties.json' with {type:'json'};
@@ -18,7 +20,7 @@ import * as T from 'three';
 import {construction,toolsFor} from '../architecture/batch.js';
 import {finishLibrary} from '../materials/architecture.js';
 import {townAssembly,residentialFronts} from './town.js';
-import {segment,streetEdges} from '../architecture/site-plan.js';
+import {segment,streetEdges,perp,sub,unit} from '../architecture/site-plan.js';
 import {lotFrame as frame,buildProperties} from '../architecture/property.js';
 import {buildAnna} from '../architecture/dlha-luka.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
@@ -67,16 +69,17 @@ function terrain(group,library){
   return {height:terrainSampler(xs,zs,points),grass};
 }
 
-const wayWidth=kind=>({stream:9.6,primary:7.2,service:3.3,footway:1.7,track:2.6,cycleway:2.3}[kind]??5.3);
+// Survey-specific dimensions and bridge deck. All other sections use
+// the shared street builder, including the same edges used to fit plots.
+const streetPlan=streetNetwork(survey.ways,{
+  widths:{stream:9.6,primary:7.2,tertiary:5.3,residential:5.3,service:3.3,footway:1.7,track:2.6,cycleway:2.3},
+  colours:{asphalt:0x575758,paving:0xb3b0a3},
+  overrides:{'1447721673':{exclude:true}}
+});
 
 export function plotPlans(height=grade,entrances,assembly=catalogue){
   const ground=drape(height);
-  const roads=[],barriers=[];
-  for(const {id,kind,points} of survey.ways){
-    const list=['footway','cycleway','stream'].includes(kind)?barriers:roads;
-    for(let i=1;i<points.length;i++)list.push(segment(points[i-1],points[i],wayWidth(kind)/2,id));
-  }
-  const streetEdge=streetEdges(roads,barriers);
+  const streetEdge=streetEdges(streetPlan.lanes,[...streetPlan.walks,...streetPlan.water]);
   const options=([id])=>({streetEdge,entrance:entrances?.get(id),shell:assembly.sites.get(id)?.ring});
   const nearby=survey.lots.filter(({at:[x,z]})=>x>-80&&x<205&&z>-140&&z<76);
   const inside=(x,z,r)=>nearby.some(({at:[u,v],width,depth,yaw})=>{
@@ -99,39 +102,15 @@ function streets(batch,plots,detail,height){
       const a=line[i-1],b=line[i],r=width/2+Math.abs(offset)+.26;
       (m==='basinWater'?water:paved).push({a,b,r});
     }
-    let prev;
-    const normal=([a,b],[x,z])=>{
-      const l=Math.hypot(x-a,z-b)||1;
-      return [(b-z)/l,(x-a)/l];
-    };
-    for(let i=0;i<line.length;i++){
-      const [x,z]=line[i],a=normal(line[Math.max(i-1,0)],line[i]),b=normal(line[i],line[Math.min(i+1,line.length-1)]);
-      // Cut both approach slabs in the same plane as the deck ends.
-      if(line[i]===deckEnd){
-        const n=normal(bridge[0],bridge[1]);
-        if(i===0)b.splice(0,2,...n);
-        else a.splice(0,2,...n);
-      }
-      const f=1/Math.max(.55,1+a[0]*b[0]+a[1]*b[1]);
-      const ends=[offset-width/2,offset+width/2].map(d=>[x+(a[0]+b[0])*d*f,y,z+(a[1]+b[1])*d*f]);
-      if(prev){
-        const n=Math.ceil(Math.hypot(x-line[i-1][0],z-line[i-1][1])/1.6);
-        const point=(j,t)=>prev[j].map((a,k)=>a+(ends[j][k]-a)*t);
-        const count=Math.hypot(x-50,z+20)<240?Math.ceil(width/1.1):1;
-        function sample(j,k){
-          const a=point(0,k/n),b=point(1,k/n);
-          return a.map((v,l)=>v+(b[l]-v)*j/count);
-        }
-        for(let k=0;k<n;k++)for(let j=0;j<count;j++)
-          face(m,c,sample(j,k),sample(j+1,k),sample(j+1,k+1),sample(j,k+1));
-      }
-      prev=ends;
-    }
+    streetStrip(line,width,y,m,c,face,{offset,
+      across:(x,z,w)=>w>=5||Math.hypot(x-50,z+20)<240?Math.ceil(w/1.1):1,
+      endNormal:deckEnd?p=>p===deckEnd?perp(unit(sub(bridge[1],bridge[0]))):null:null});
   }
-  for(const {kind,id,points} of survey.ways){
+  const bands=(line,width,y,m,c,offset)=>strip(line,width,y,c,offset,m);
+  for(const way of streetPlan.streets){
+    const {kind,id,points,width}=way;
     batch.part(id);
-    const width=wayWidth(kind);
-    if(id==='1447721673')continue;
+    if(way.exclude)continue;
     if(kind==='stream'){
       const {way,sections}=frontage.kamenec;
       if(id!==way){
@@ -171,12 +150,9 @@ function streets(batch,plots,detail,height){
         strip(points,width,.094,0xb3b0a3,0,'paving',
           (m,c,...points)=>points.every(([,,z])=>z>=from&&z<=to)
             ?quad(sealedWalk.material,sealedWalk.color,...points):quad(m,c,...points));
-      }else strip(points,width,.094,0xb3b0a3,0,'paving');
+      }else surfaceBands(way,bands);
     }else{
-      const y=kind==='primary'?.05:kind==='service'?.029:.041;
-      strip(points,width+.52,.022,0x968d7f,0,'gravel');
-      strip(points,width,y,kind==='track'?0xa69980:0x575758,0,'asphalt');
-      if(kind==='primary')for(const offset of [-3.3,0,3.3])strip(points,.12,.062,0xefe9da,offset,'stripe');
+      surfaceBands(way,bands,{markings:kind==='primary'?[-3.3,0,3.3]:[]});
     }
   }
   batch.part('1468574906');
@@ -330,17 +306,16 @@ export function compose({textured=true,placed}={}){
   const {paved,water,margins,bankHeight}=streets(batch,plotPlans(height,entrances,assembly),detail,height);
   fronts.connectPlots(margins,entrances);
   fronts.assemble();
-  const roads=[];
-  for(const {id,kind,points} of survey.ways){
-    if(kind==='stream'||id==='1447721673')continue;
-    for(let i=1;i<points.length;i++)roads.push(segment(points[i-1],points[i],wayWidth(kind)/2,id));
-  }
+  const roads=streetPlan.streets.filter(w=>w.kind!=='stream').flatMap(w=>w.segments);
   const trees=planting(height);
   const sites=assembly.finish();
   const yards=completeYards({sites,entrances,batch,height,roads,trees,protectedIds:gardens,
     existing:[fronts],obstacles:water.map(s=>segment(s.a,s.b,s.r)),
     reserved:([x,z])=>clearance(x,z)<4||Math.hypot(x+55,z+90)<22});
-  paved.push(...fronts.paths,...yards.paths);
+  const added=finishSidewalks(streetPlan,sidewalks,{batch,height,sites,trees,
+    paths:[...fronts.paths,...yards.paths],access:[...fronts.access,...yards.access],
+    obstacles:[...fronts.borders,...yards.borders]});
+  paved.push(...fronts.paths,...yards.paths,...added.walks);
   detail.seal();
   const streetStart=group.children.length;
   finish(batch,group);
@@ -370,5 +345,5 @@ export function compose({textured=true,placed}={}){
     const grid={width:1536,height:3072,x0:-768,z0:-1536};
     town.retain(settlementVisibility(grass,grid,survey.lots,trees,[fronts,yards]));
   }
-  return {group,detail,sites,yards,walkingHeight,access:fronts.access,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:town.parts,dispose:town.dispose};
+  return {group,detail,sites,yards,streets:streetPlan.streets,footways:added.footways,walkingHeight,access:fronts.access,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:town.parts,dispose:town.dispose};
 }

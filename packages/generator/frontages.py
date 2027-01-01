@@ -25,13 +25,20 @@ def cells(shape):
             yield u,v
 
 
-def inferred_walk(profile, road, side, counts):
-    """Choose a continuous side per way. Surveyed footways remain independent."""
+def walk_verge(profile, road, side, counts):
+    """Return a setback in metres, or None. Positive side is left in XY plan coordinates."""
     default = profile.get('residentialWalks','both') if road['kind']=='residential' else 'both'
     rule = profile.get('walksByWay',{}).get(road['id'],default)
+    if isinstance(rule,dict):
+        verge = rule.get('verge',0)
+        if rule.get('side') not in (-1,1) or not math.isfinite(verge) or verge<0:
+            raise ValueError(f'Invalid sidewalk section {rule}')
+        return verge if side==rule['side'] else None
     if rule not in ('none','one','both'):
         raise ValueError(f'Unknown sidewalk treatment {rule}')
-    return rule=='both' or (rule=='one' and side==(1 if counts[1]>=counts[-1] else -1))
+    if rule=='both' or (rule=='one' and side==(1 if counts[1]>=counts[-1] else -1)):
+        return 0
+    return None
 
 
 def fit_parking(buildings, paths, public_index, terrain, profile, roads):
@@ -195,10 +202,11 @@ def arrange(buildings, polys, roads, lines, water, paths, terrain, profile):
         stations=[s for s,*_ in group]
         # A dense frontage on a through street is a candidate for an unrecorded walk.
         counts={s:len(groups.get((j,s),())) for s in (-1,1)}
+        verge = walk_verge(profile,roads[j],side,counts)
         if (len(group)>=4 and roads[j]['kind'] in ('primary','secondary','tertiary','residential')
-                and inferred_walk(profile,roads[j],side,counts)):
+                and verge is not None):
             line=lines[j]
-            parallels = line.offset_curve(side*(roads[j]['width']/2+1))
+            parallels = line.offset_curve(side*(roads[j]['width']/2+1+verge))
             for segment in get_parts(parallels):
                 for piece in parts(segment,curb_index,buffers,6):
                     if piece.distance(line)<roads[j]['width']/2+.85:
@@ -212,7 +220,10 @@ def arrange(buildings, polys, roads, lines, water, paths, terrain, profile):
                         continue
                     if terrain.clearance(piece.coords[0],piece.coords[-1],1.35)>.23:
                         continue
-                    sidewalks.append(dict(street=roads[j]['id'],points=line_points(piece),width=1.35))
+                    walk = dict(street=roads[j]['id'],points=line_points(piece),width=1.35)
+                    if verge:
+                        walk['verge'] = verge
+                    sidewalks.append(walk)
         for i,(s,key,b,poly,axis,n,q) in enumerate(group):
             along = [(x-q[0])*axis[0]+(z-q[1])*axis[1] for x,z in b['ring']]
             left = max(min(along)-4, (group[i-1][0]-s)/2 if i else -14)

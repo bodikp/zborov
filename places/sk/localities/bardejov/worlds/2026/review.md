@@ -318,3 +318,7 @@ Two of nine proposals fit the existing L1 plots on Puškinova (118630657 and 118
 All 240 L1 footprints resolve through the shared generator, including 80 street rows and three complete civic overrides. The 17 L2 fits remain separate. Existing entrances stayed at 48/48. One of six additional approaches fitted. The independent MP-167 comparison found that the square frontages hold the street line but the rear offsets and the west wing at 118630900 remain incomplete.
 
 See the [generated plans](properties.json) and [assembly audit](../../../../../../docs/experiments/numeric-town/README.md) for the counting method and comparison locations. This checks layout and leaves the world scores unchanged.
+
+## Shared street assembly
+
+All 200 surveyed lines enter the street plan. Existing square, park, bridge and roundabout fits retain their separate geometry. The Jiráskova crossings keep their measured axis, centre refuge and change from asphalt to setts. The mapped paths and fitted returns supply the walks in this scope. No additional inferred corridor survived the numeric checks. All 48 fitted entrances retain their connection status. The provisional side streets still need checks of surface condition and kerb heights at driveway mouths.

@@ -158,8 +158,13 @@ for(const {id,apron} of approaches)if(apron){
 lips.sort((a,b)=>a-b)
 console.log('Road connections',lips.length,'p95',lips[Math.floor(.95*lips.length)],
   'over 5 cm',lips.filter(v=>v>.05).length,'highest',lips.at(-1))
-assert.equal(access.filter(e=>e.apron).length,678)
-assert.equal(lips.length,678+town.network.pads.filter(e=>e.apron).length)
+// New kerbs transfer some of the original 678 road mouths to a raised
+// sidewalk. Keep checking all 752 contacts outside continuous forecourts.
+const direct=access.filter(e=>e.apron).length
+const pedestrian=access.filter(e=>e.sidewalk&&!e.forecourt).length
+assert.equal(direct+pedestrian,752)
+assert.equal(lips.length,direct+town.network.pads.filter(e=>e.apron).length)
+for(const e of access)assert(e.forecourt||!!e.apron!==!!e.sidewalk,e.id)
 assert(lips[Math.floor(.95*lips.length)]<.02)
 assert(lips.at(-1)<.07,'raised edge above road')
 surfaces.clear()
@@ -277,6 +282,7 @@ for(const [id,[x,z]] of Object.entries(markers)){
 }
 console.log('Full-width road joins',mouths)
 assert(mouths>650)
+assert.equal(mouths,lips.length)
 function traverse(line,id,door){
  let last
  route:for(let i=1;i<line.length;i++){
@@ -311,7 +317,10 @@ assert(surfaced.some(e=>e.id==='51103326'))
 console.log('Forecourt cells',area,'continuous paved approaches',surfaced.length,'trees',town.groves.length)
 const {footways}=town.network
 const metres=footways.reduce((sum,f)=>sum+f.length,0)
-assert.deepEqual(new Set(footways.map(f=>f.way)),new Set(pavedRuns.map(f=>f.way)))
+assert.deepEqual(new Set(footways.filter(f=>!f.inferred).map(f=>f.way)),new Set(pavedRuns.map(f=>f.way)))
+const extraWalks=footways.filter(f=>f.inferred)
+console.log('Additional inferred sidewalk runs',extraWalks.length,extraWalks.reduce((sum,f)=>sum+f.length,0))
+assert(extraWalks.length>0)
 const before=steps
 for(const {way,length,run} of footways){
  assert(length>=6&&run.length>1,way)

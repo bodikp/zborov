@@ -95,3 +95,7 @@ In [Kostolna-01](cameras.json) and the reverse view, replacing the slab grid on 
 All 1,030 L1 footprints resolve through the shared generator. The dedicated church stays separate. Existing entrances stayed at 130/153. Another 186 of 322 yard connections fitted. Independent MP-167 review prompted a shorter approach at 70825135 and driveway clearance fixes. The rear wing at 70825759 remains unrepresented and some eastern drives cross apparent grass.
 
 See the [generated plans](properties.json) and [assembly audit](../../../../../../docs/experiments/numeric-town/README.md) for the counting method and comparison locations. This checks layout and leaves the world scores unchanged.
+
+## Shared street assembly
+
+The shared plan resolves all 148 survey lines, including ten waterways and the separately built footbridge. The established crossing, surveyed walk finish, channel, stop and bridge approaches retain their local fits. The first pass added 742 m of inferred sidewalk along Hlavná. [MP-167](../../../../../../research/maps/README.md) near the church and cemetery shows a grass verge and private approaches on that side. The [frontage observations](frontage.json) suppress that extra pavement on 378311566 and 493715981. Keep checking the long intervening stretch for short links. The mapped paths remain in place. The approach network still connects 130 of 153 entries.

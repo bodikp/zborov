@@ -1,3 +1,5 @@
+import {streetNetwork,streetStrip,surfaceBands,finishSidewalks} from '../ground/streets.js';
+import sidewalks from '../../places/sk/localities/bardejov/worlds/2026/sidewalks.json' with {type:'json'};
 import {propertyGenerator} from '../architecture/property-generator.js';
 import {completeYards} from './property-yards.js';
 import sitePlans from '../../places/sk/localities/bardejov/worlds/2026/properties.json' with {type:'json'};
@@ -348,7 +350,18 @@ function terraceEntry(batch,flat){
 
 function streets(batch){
   const t=frame(batch,ground),flat=frame(batch,(x,y,z)=>[x,level(z)+y,z]);
-  const lanes=[],walks=[];
+  // The measured square, bridge return and park bend have their own
+  // pavement polygons below. Retain station order for the property solver.
+  const plan=streetNetwork(survey.ways.map(w=>({...w,
+    exclude:w.name==='Radničné námestie'||['543108450','1271159542','1191363873'].includes(w.id)
+  })),{widths,overrides:{
+    // MP-167 3-8. Two asphalt zebras on the Jiráskova return,
+    // then a short crossing on setts outside the park.
+    '1268140438':{width:3.4,surface:'asphalt',crossing:{}},
+    '1077217310':{width:3.4,surface:'asphalt',crossing:{refuge:true}},
+    '1268140444':{width:3.4,surface:'sett',color:0xaea18e,crossing:{}}
+  }});
+  const {lanes,walks}=plan;
   // Interpolate on short sections so that paving follows the local grade.
   function strip(line,width,y,material,color,tools=t){
     let previous;
@@ -367,39 +380,19 @@ function streets(batch){
       }
     }
   }
-  for(const {id,kind,points,name,surface} of survey.ways){
-    const foot=kind==='footway',setts=surface==='sett'||kind==='pedestrian';
-    if(name==='Radničné námestie'||['543108450','1271159542','1191363873'].includes(id))continue;
-    const w=widths[kind]??5;
+  for(const way of plan.streets){
+    if(way.exclude)continue;
+    const {id,foot,points,material}=way;
     batch.part(id);
-    for(let i=1;i<points.length;i++)(foot?walks:lanes).push(segment(points[i-1],points[i],w/2,id));
     if(['276195322','1268140431','1271159557','1271159558'].includes(id))continue;
-    // MP-167 3-8. Two asphalt zebras on the Jiráskova return,
-    // then a short crossing on setts outside the park.
-    if(['1268140438','1077217310','1268140444'].includes(id)){
-      const a=points[0],b=points.at(-1),axis=unit(sub(b,a)),side=perp(axis);
-      const length=hypot(...sub(b,a)),refuge=id==='1077217310';
-      const cobbles=id==='1268140444';
-      strip(points,3.4,.093,cobbles?'court':'asphalt',cobbles?0xaea18e:0x676666);
-      if(refuge){
-        const centre=mix(a,b,.5);
-        strip([add(centre,axis,-.88),add(centre,axis,.88)],3.6,.101,'paving',0xc8b9a6);
-      }
-      for(let i=.8;i<length-.5;i+=.9){
-        if(refuge&&Math.abs(i-length/2)<1.1)continue;
-        const p=add(a,axis,i);
-        strip([add(p,side,-1.53),add(p,side,1.53)],.44,.114,'stripe',0xe6e2d8);
-      }
-      continue;
-    }
     if(id==='1191363872'){
       strip(points,1.88,.08,'paving',0x999487,frame(batch,(x,y,z)=>[x,lowerWalk(x)+y,z]));
       continue;
     }
     if(id==='1268140436')continue; // unmarked, asphalt road surface
-    if(!foot)strip(points,w+1.1,.028,'gravel',0xa69e91);
-    strip(points,w,surfaceHeight(id,foot?.079:setts?.057:.042),foot?'paving':setts?'court':'asphalt',
-      foot?0xc4b8a7:setts?0xa99e8d:0x676666);
+    const height=surfaceHeight(id,foot ? .079 : material==='court' ? .057 : .042);
+    surfaceBands({...way,height},(line,w,y,m,c)=>streetStrip(line,w,y,m,c,t.quad,{step:1.65}),
+      {shoulder:.55,base:.028,gravel:0xa69e91});
   }
   // Pale centre dashes and the east parking edge in MP-167 and
   // BJ-FM-674877. Stop short of the roundabout and southern crossing.
@@ -594,7 +587,7 @@ function streets(batch){
     streetLamp({quad:(m,c,a,b,d,e,...args)=>batch.quad(m,c,lift(a),lift(b),lift(d),lift(e),...args)},x,z,4.6);
   }
   verge(batch,t);
-  return {lanes,walks,apron};
+  return {lanes,walks,apron,plan};
 }
 
 function gardens(batch,detail,lanes,walks,rows,height,assembly){
@@ -654,7 +647,7 @@ export function compose({textured=true,placed}={}){
   const detail=architecturalDetail(group,construction,finish,placed);
   const {height,lawn}=terrain(town);
   parking(town);
-  const {lanes,walks,apron}=streets(batch);
+  const {lanes,walks,apron,plan}=streets(batch);
   const assembly=propertyGenerator(sitePlans,[...survey.lots,...survey.fronts,...survey.context],
     {opening:accessPlans,fits});
   for(const [id,build] of Object.entries(civic)){
@@ -708,6 +701,10 @@ export function compose({textured=true,placed}={}){
     existing:fronts.networks,obstacles:[...walks,...apron],
     reserved:([x,z])=>z<300||nearest(x,z).d<2.2});
   fronts.networks.push(yards);
+  const added=finishSidewalks(plan,sidewalks,{batch,height:grade,sites,trees,
+    paths:fronts.networks.flatMap(n=>n.paths),access:fronts.networks.flatMap(n=>n.access),
+    obstacles:[...walks,...apron,...fronts.networks.flatMap(n=>n.borders)]});
+  walks.push(...added.walks);
   detail.seal();finish(batch,group);
   // Preserve the existing plinths that also have a civic finish key.
   finishes?.apply({children:group.children.filter(m=>m.name.endsWith(' · graniteSetts'))});
@@ -721,6 +718,6 @@ export function compose({textured=true,placed}={}){
     if(x>3&&x<97&&z>-118&&z<112||x>8&&x<40&&z>=112&&z<213||nearest(x,z).d<2.2)return {height:grade(x,z)};
     return cover(x,z);
   }};
-  return {group,detail,sites,yards,access:fronts.access,margins:fronts.margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),
+  return {group,detail,sites,yards,streets:plan.streets,footways:added.footways,access:fronts.access,margins:fronts.margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),
     parts:town.parts,dispose:town.dispose};
 }

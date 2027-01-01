@@ -58,7 +58,9 @@ On the first pass the reviewer preferred the new layout on three views, the orig
 
 **The four fresh comparisons split evenly.** The revised plans better preserved interrupted grass margins on one Zborov street and consolidated paving at a bend in Dlhá Lúka. The baseline retained an apparent field-side footpath and paired tracks in the other two views. Both layouts missed some deep yard access. Some sections share a road with earlier samples. This is a small test of transfer to different sections within the same towns.
 
-### What changed across the full surveys
+### Initial frontage study across the full surveys
+
+These measurements precede the street assembly pass below.
 
 | Survey | Twin tracks, before → after | Wider pads now | Walks newly joined to drives | Extensions toward service buildings | Inferred sidewalk length, before → after |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -67,6 +69,26 @@ On the first pass the reviewer preferred the new layout on three views, the orig
 | Dlhá Lúka | 226 → 75 | 35 | 69 | 11 | 3,957 → 745 m |
 
 All 3,006 footprint rings survived. Building, water and fence checks passed. Other cross-property contacts fell from six to four. Unresolved fronts stayed at 159. Against the previous numeric revision, development hits fell from 27 to 26 of 36. On the five marked verges hits stayed at 14 of 20 and grass crossings fell from five to four of 19. Estimated paving over visible green fell from 17,355 to 16,361 m², but increased in Bardejov from 267 to 302 m². Losing a real footpath would also reduce this metric.
+
+### Streets in the three visitor worlds
+
+The [shared street generator](../../../assets/ground/streets.js) reads each world’s original metric lines. A fitted override wins over the source attributes, which win over road class defaults. The same resolved segments describe lane edges to the property solver. Multiple pieces of a way can have the same map ID, so a fitted run also has a surveyed origin.
+
+- The two mesh towns draw joined terrain strips, shoulders, mapped walks, setts, paving, asphalt and gravel through the existing material library. Bardejov keeps its fitted square, roundabout, park and parking edges. Its three measured zebra crossings use the shared paint and refuge treatment. Dlhá Lúka retains the measured footbridge, stream, crossing, bus stop and specifically surfaced path.
+- Zborov’s terrain shader consumes the resolved widths and surface classes. The public pavement builder keeps fitted alignments, drops kerbs at drives, blends in stair landings and clips surveyed crossings to the named road. Bridge fits and the bespoke Duklianska alignment remain local.
+- `tools/town-access.py --write` exports optional inferred corridors to each dated world’s `sidewalks.json` alongside its property and access plans. An empty object means no **extra** walks. The visitor matches proposals to the final road, skips protected streets and cuts at obstacles, intersections and abrupt grades. The minimum continuous inferred run is 20 m. The fitted minimum remains 6 m. Review the resulting geometry, since the exported lengths are only candidates.
+
+The ordinary `walksByWay` values are `none`, `one` or `both`. Where aerial evidence identifies one side behind grass, `{"side": -1, "verge": 1.55}` reserves a 1.55 m verge. Positive offset follows the left normal `(-dz, dx)` of the source line in plan coordinates. An override on a long way is an approximation. Treat the actual finish and continuity as uncertain between observations.
+
+#### Street assembly results
+
+| 2026 world | Input lines including local replacements | Extra candidate metres | Extra metres built | Existing connected entrances |
+| --- | ---: | ---: | ---: | ---: |
+| Zborov | 244 | 4,411 | 326 | 765 / 765 |
+| Bardejov | 200 | 0 | 0 | 48 / 48 |
+| Dlhá Lúka | 148 including 10 watercourses | 0 | 0 | 130 / 153 |
+
+Source IDs and line counts include custom work. They are not a count of ordinary generated roads. Compared with the previous assembly, the same 966 entrance records keep their drive or walk type and connection status. The numeric approach sample still hits 26 of 36 marked locations. Check the dated world reviews for the aerial observations and remaining gaps.
 
 ### Reproduce the assembly audit
 
@@ -83,7 +105,7 @@ node tools/check-world-access.mjs /tmp/assembled
 python3 tools/town-access.py /tmp/profiles --assembled /tmp/assembled
 ```
 
-By default the exporter verifies both generated files against the current plans. Use `--write` to refresh them and review any change to the public Zborov data before updating the fingerprints in `tools/world-files.json`. The [world check](../../../tools/check-world-access.mjs) builds each world, derives the expected IDs independently from its source survey and checks level, generator placement and construction. Missing or duplicate builds fail. Inspect `<place>-sites.json` for footprints, selected builders and approach strips. To limit memory, pass a place as the second argument and run one process per world.
+By default the exporter verifies `properties.json`, `access.json` and `sidewalks.json` against the current plans. Use `--write` to refresh them and review any change to the public Zborov data before updating the fingerprints in `tools/world-files.json`. The [world check](../../../tools/check-world-access.mjs) builds each world, derives the expected IDs independently from its source survey and checks level, generator placement and construction. Missing or duplicate builds fail. Inspect `<place>-sites.json` for footprints, selected builders and approach strips. Inspect `<place>-walks.json` for the final fitted and inferred pavement runs, separate from paths already in the base survey. To limit memory, pass a place as the second argument and run one process per world.
 
 The optional `--assembled` audit measures the exported strips at nominal width with square-cut ends. It flags intersections over 0.5 m² at the owning building and over 0.01 m² elsewhere. Inspect any flagged site against the actual wall and threshold.
 
@@ -97,7 +119,7 @@ The smaller `access.json` files cover selected openings only. The 57 accepted si
 | Dlhá Lúka | 105 | 103 | 44 | 130 / 153 |
 | Zborov | 236 | 11 | 11 | 765 / 765 |
 
-The three worlds retain their own streets, sidewalks, building positions, authored routes and fitted garages. Door counts here cover the original approach networks. They exclude the additional yard pass and open parking.
+The three worlds retain their fitted street sections, building positions, authored routes and fitted garages. Door counts here cover the original approach networks. They exclude the additional yard pass and open parking.
 
 - In Bardejov, use the existing L1 street plots on Puškinova. Two accept the proposed entrance. This small sample does not establish a pattern across Bardejov.
 - In Dlhá Lúka, use inferred boundaries. Two rejected proposals remain in the profile as negative observations. Two fitted plots share a drive and walk opening. The same 22 walks and one garage remain unresolved as before, including 13 obstructions and four missing doors.

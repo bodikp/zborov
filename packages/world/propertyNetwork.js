@@ -10,7 +10,8 @@ import driveEnds from '../../places/sk/localities/zborov/geo/drives25.json' with
 import crossings from '../../places/sk/localities/zborov/geo/crossings25.json' with {type:'json'}
 import courts from '../../places/sk/localities/zborov/geo/forecourts25.json' with {type:'json'}
 import runs from '../../places/sk/localities/zborov/geo/pavements25.json' with {type:'json'}
-import alignments from '../../places/sk/localities/zborov/geo/roads.json' with {type:'json'}
+import proposals from '../../places/sk/localities/zborov/worlds/2026/sidewalks.json' with {type:'json'}
+import {pavementRuns,buildPavements,stripeCrossings} from '../../assets/ground/streets.js'
 import beds from '../../places/sk/localities/zborov/geo/yard25.json' with {type:'json'}
 import water from '../../places/sk/localities/zborov/geo/water.json' with {type:'json'}
 import {at,grid} from './atlas.js'
@@ -19,7 +20,7 @@ import {accessEdges,obstructs} from './streetAccess.js'
 import {H,pavedHeight,surveySurface,surveyIntrusion,noise} from './land.js'
 import {data} from './geo/district.js'
 import {residentialFronts} from '../../assets/scenes/town.js'
-import {sub,add,dot,perp,mag,unit,mix,project,distance,clearance,segment,intersects,nearby} from '../../assets/architecture/site-plan.js'
+import {sub,add,perp,mag,unit,project,distance,clearance,segment,nearby} from '../../assets/architecture/site-plan.js'
 
 export const centreStreets=['Námestie Čsl. Arm.','SNP','Šarišská','Osloboditeľov']
 const {min,max,abs,hypot,cos,sin}=Math
@@ -68,11 +69,8 @@ export function propertyNetwork(layout,batch,fences,recordPaving,assembly){
    const {source:{street,number},model:{tag}}=sites.get(id)
    return centreStreets.includes(street)||!!number||['house','detached','bungalow'].includes(tag)
  }
- const roads=[],walls=[]
- for(const [index,[width,pts,widths]] of layout.r.entries())for(let i=1;i<pts.length;i++){
-   const half=(widths?.[i-1]??width)/2
-   if(half>=.85)roads.push(segment(pts[i-1],pts[i],half,index))
- }
+ const {streets}=layout.streetPlan
+ const walls=[],roads=streets.flatMap(s=>s.segments.filter(q=>q.r>=.85).map(q=>({...q,id:s.index})))
  for(const [id,{source:{ring}}] of sites){
    for(let i=0;i<ring.length;i++)walls.push(segment(ring[i],ring[(i+1)%ring.length],.06,id))
  }
@@ -124,117 +122,19 @@ export function propertyNetwork(layout,batch,fences,recordPaving,assembly){
    }
    return added
  }
- // Follow the same variable-width lane as the road surface. Use a
- // shared cross-section at every bend and drop both ends to road level.
- function pavements(painter){
-   const drives=paths.filter(p=>p.r>1)
-   const landings=access.filter(e=>!e.drive&&e.line)
-   for(const {way,origin,side,start,end,width} of runs){
-     const index=alignments.findIndex(([,pts,,id])=>id===way&&mag(sub(pts[0],origin))<.01)
-     const [w,pts,widths]=layout.r[index]
-     const dirs=pts.slice(1).map((p,i)=>unit(sub(p,pts[i])))
-     const stations=pts.map((p,i)=>{
-       const a=dirs[i-1]??dirs[i],b=dirs[i]??a
-       const normal=perp(unit(add(a,b)))
-       const radius=((widths?.[i-1]??widths?.[i]??w)+(widths?.[i]??widths?.[i-1]??w))/4
-       const offset=r=>add(p,normal,side*(radius+r)/max(.85,dot(normal,perp(a))))
-       return [offset(.03),offset(.18),offset(width)]
-     })
-     let s=0,chain=[]
-     function finish(){
-       const length=chain.length?chain.at(-1).s-chain[0].s:0
-       if(length<6){chain=[];return}
-       const run=[]
-       for(const [i,row] of chain.entries()){
-         const {centre,cut}=row
-         let ramp=min(1,(row.s-chain[0].s)/1.6,(chain.at(-1).s-row.s)/1.6)
-         for(const d of drives)ramp=min(ramp,max(0,distance(centre,d.a,d.b)-d.r-.12))
-         // Blend the public paving down to the doorstep when the
-         // stair ends on it. Restore kerb height beyond the landing.
-         for(const e of landings){
-           if(abs(e.toe[0]-centre[0])>width+2||abs(e.toe[1]-centre[1])>width+2)continue
-           const gap=distance(e.toe,cut[0],cut[2])-e.width/2
-           if(gap<1)ramp=min(ramp,.22+.78*max(0,gap))
-         }
-         const atHeight=([u,v],h)=>{
-           const [x,z]=at(u,v)
-           return [x,pavedHeight(x,z)+h,z]
-         }
-         const h=.03+.087*ramp
-         row.points=[atHeight(cut[0],-.06),atHeight(cut[0],h),atHeight(cut[1],h),
-           atHeight(cut[2],h-.017*ramp),atHeight(cut[2],-.06)]
-         if(!i)continue
-         const prev=chain[i-1],span=segment(prev.centre,centre,width/2,index)
-         walks.push(span);run.push(span)
-         for(let j=0;j<4;j++){
-           const a=prev.points,b=row.points
-           const face=[a[j],b[j],b[j+1],a[j+1]]
-           if(side>0)face.reverse()
-           if(j===1||j===2){top(...face);recordPaving?.('walk/'+way,...face)}
-           painter.quad(['plain','stone','paving','plain'][j],[0x978e7f,0xbfb5a4,0xb1a795,0x736757][j],...face)
-         }
-       }
-       footways.push({way,length,run})
-       chain=[]
-     }
-     for(let i=1;i<pts.length;i++){
-       const len=mag(sub(pts[i],pts[i-1])),count=Math.ceil(len/.55)
-       const lanes=nearby(pts[i],roads,len+8).filter(q=>q.id!==index)
-       const obstacles=nearby(pts[i],walls,len+8).concat(lanes)
-       for(let j=i===1?0:1;j<=count;j++){
-         const t=j/count,station=s+len*t
-         if(station<start||station>end)continue
-         const cut=stations[i].map((p,k)=>mix(stations[i-1][k],p,t))
-         const centre=mix(cut[0],cut[2],.5)
-         const span=segment(chain.at(-1)?.centre??centre,centre,width/2)
-         if(obstacles.some(q=>intersects(q,span))){finish();continue}
-         if(chain.length){
-           const prev=chain.at(-1).cut
-           if(cut.some((p,k)=>dot(dirs[i-1],sub(p,prev[k]))<.001)){finish();continue}
-         }
-         chain.push({centre,cut,s:station})
-       }
-       s+=len
-     }
-     finish()
-   }
- }
- // Keep the survey axis and pitch. A mapped lane may be narrower or
- // offset from the photographed road. Trim to the named carriageway
- // across the full stripe length so paint cannot run onto a verge.
- function stripes(painter){
-   for(const [street,first,last,width,observed,condition] of crossings){
-     const along=unit(sub(last,first)),across=perp(along),n=Math.ceil(width/.32)
-     const lanes=nearby(mix(first,last,.5),roads,14).filter(q=>alignments[q.id][5]===street)
-     const length=mag(sub(last,first))
-     const inside=t=>{
-       for(let j=0;j<=n;j++){
-         const p=add(add(first,along,t),across,width*(j/n-.5))
-         if(!lanes.some(q=>distance(p,q.a,q.b)<=q.r-.18))return false
-       }
-       return true
-     }
-     let lo=0,hi=length
-     while(lo<hi&&!inside(lo))lo+=.05
-     while(hi>lo&&!inside(hi))hi-=.05
-     if(hi-lo<2)continue
-     const a=add(first,along,lo),b=add(first,along,hi)
-     const count=min(observed,Math.round(observed*(hi-lo)/length))
-     const vertex=(t,j)=>{
-       const [x,z]=at(...add(mix(a,b,t),across,width*(j/n-.5)))
-       return [x,pavedHeight(x,z)+.034,z]
-     }
-     const color=condition==='faded'?0xaaa99f:0xe0ded2
-     for(let i=0;i<count;i++)for(let j=0;j<n;j++){
-       const start=2*i/(2*count-1),end=(2*i+1)/(2*count-1)
-       const face=[vertex(start,j),vertex(start,j+1),vertex(end,j+1),vertex(end,j)]
-       painter.quad('plain',color,...face,.94)
-       recordPaving?.('crossing/'+street+'/'+first,...face)
-     }
-   }
- }
+ const candidates=pavementRuns(streets,proposals,runs,
+   street=>centreStreets.includes(street.name)||street.name==='Duklianska')
  function assemble(painter){
-   fronts.assemble(()=>{pavements(painter);stripes(painter)})
+   const adapter={roads,streets,recordPaving,quad:(...args)=>painter.quad(...args),
+     atHeight:([u,v],h)=>{
+       const [x,z]=at(u,v)
+       return [x,pavedHeight(x,z)+h,z]
+     }}
+   fronts.assemble(()=>{
+     footways.push(...buildPavements(candidates,{...adapter,walls,walks,paths,access,top,
+       blocked:p=>onCourt([p.x,p.z],p.r)||obstructs([p.x,p.z],p.r)}))
+     stripeCrossings(crossings,adapter)
+   })
  }
  // The aerial rows are low-vegetation observations, not permission to put
  // a hedge on every row. Keep the surface inference separate from shrub fits.
@@ -261,7 +161,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving,assembly){
      blocked:box=>collides(box)||blocked([box.x,box.z],.19)||obstructs([box.x,box.z],.19)
    })
  }
- return {...fronts,sites,walkingHeight,includes,recover,assemble,footways,groundCover}
+ return {...fronts,sites,walkingHeight,includes,recover,assemble,streets,footways,groundCover}
 }
 
 // Inspection cameras are derived from the same access geometry as the walk.
