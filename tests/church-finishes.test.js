@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {runnerTile,scagliola,firedClay,pewTile,mikulasSurfaces,elisabethSurfaces} from '../assets/materials/church.js';
+import {runnerTile,scagliola,firedClay,pewTile,pierTile,mikulasSurfaces,elisabethSurfaces} from '../assets/materials/church.js';
 import {naveLights} from '../assets/lighting/church.js';
 import {buildMikulasStudy} from '../assets/architecture/mikulas-study.js';
 import {wall} from '../assets/architecture/stonework.js';
@@ -68,8 +68,8 @@ test('published finish reviews account for both engines at every required statio
   }
 });
 
-test('woven, marbled, polished wood and fired clay finishes are deterministic complete PBR tiles',()=>{
-  for(const make of [runnerTile,scagliola,firedClay,pewTile]){
+test('woven, marbled, polished wood, carved stone and fired clay finishes are deterministic complete PBR tiles',()=>{
+  for(const make of [runnerTile,scagliola,firedClay,pewTile,pierTile]){
     const tile=make(128);
     assert.deepEqual(tile.rgb,make(128).rgb);
     for(const name of ['rgb','normal','ormh']){
@@ -222,6 +222,7 @@ test('Prešov separates the wrought grille, carved Calvary and dressed step face
   const surfaces=new Set();
   let part;
   const timber=new Set();
+  let shafts=0;
   buildMikulasStudy(mikulasSurfaces({part(id){part=id},quad(key,colour,...corners){
     if(part.endsWith('.pews'))timber.add(key);
     if(!/\.(north\.gate|north\.arcade|calvary|sanctuary)$/.test(part))return;
@@ -229,10 +230,22 @@ test('Prešov separates the wrought grille, carved Calvary and dressed step face
       assert.ok(p.every(Number.isFinite));
       return p[1];
     });
+    const shaft=key==='pierLime'&&Math.max(...heights)<3.841&&Math.min(...heights)<Math.max(...heights);
+    if(key==='pierLime'&&!shaft)assert.ok(!corners[6]);
+    if(shaft){
+      const uv=corners[6];
+      assert.ok(uv.flat().every(Number.isFinite));
+      // Adjacent facets must cross the wrap by one sector, never by
+      // dragging a whole repeat across a sliver near the back of a shaft.
+      const u=uv.map(p=>p[0]*1000/span);
+      assert.ok(Math.abs(Math.max(...u)-Math.min(...u)-1/64)<1e-6);
+      shafts++;
+    }
     if(part.endsWith('.sanctuary')&&key==='limestoneFlags')
       assert.ok(Math.max(...heights)-Math.min(...heights)<.061);
     surfaces.add(key);
   }}),{finishes:true});
   assert.deepEqual(timber,new Set(['pewWood']));
+  assert.equal(shafts,4*64*10);
   for(const name of ['wroughtIron','riser','polychrome','limestoneFlags'])assert.ok(surfaces.has(name),name);
 });

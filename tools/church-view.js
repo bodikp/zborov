@@ -181,6 +181,23 @@ async function build(){
           }`);
 
     };
+    if(job.site==='presov'&&p.key==='render')m.onBeforeCompile=shader=>{
+      // In WebGL the sky probe also lights covered plaster. Approximate
+      // the diminishing visible hemisphere in the north entrance barrel.
+      // The spring and landing bounds are in building metres.
+      shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>',
+        `#include <lights_fragment_end>
+        vec3 place=cameraPosition-vViewPosition*mat3(viewMatrix);
+        vec3 axisN=normalize(normal*mat3(viewMatrix));
+        float cover=(1.-smoothstep(1.68,2.11,abs(place.x-8.5)))*
+          smoothstep(3.8,3.94,place.y)*(1.-smoothstep(4.41,4.59,place.y))*
+          smoothstep(-16.76,-16.55,place.z)*(1.-smoothstep(-13.56,-13.38,place.z))*
+          smoothstep(.28,.84,-axisN.y);
+        float recess=smoothstep(-16.8,-13.5,place.z);
+        vec3 spill=mix(vec3(.73,.76,.84),vec3(.24,.285,.35),recess);
+        reflectedLight.indirectDiffuse*=mix(vec3(1.),spill,cover);
+        reflectedLight.indirectSpecular*=1.-cover*(.26+.54*recess);`);
+    };
     m.emissive.fromArray(p.glow);
     m.normalScale.setScalar(p.bump);
     const obj=new T.Mesh(g,m);

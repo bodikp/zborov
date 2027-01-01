@@ -96,9 +96,13 @@ function portico(b,finishes){
   b.part(prefix+'arcade');
   const span=1.705;
   for(const s of [-1,1]){
+    // Keep the taper continuous and sample closer to the foot, where
+    // rising damp and spalled stone change more quickly.
+    const shaftStone=finishes?'shaftLime':'bandStone';
+    const shaft=finishes?[.58,.79,1.08,1.93,3.48].map(h=>[h,.292-(h-.44)*.039/3.28,stone,shaftStone]):[];
     for(const r of [2.04,2.69]){
-      turn(b,x+s*r,z-2.82,[[.24,.313],[.38,.313,stone],[.44,.292,stone],
-        [3.72,.253,stone],[3.77,.297,stone],[3.84,.297,stone]],finishes?64:20);
+      turn(b,x+s*r,z-2.82,[[.24,.313],[.38,.313,stone,shaftStone],[.44,.292,stone,shaftStone],
+        ...shaft,[3.72,.253,stone,shaftStone],[3.77,.297,stone,shaftStone],[3.84,.297,stone,shaftStone]],finishes?64:20);
       f.box('bandStone',stone,s*r,3.89,2.82,.65,.1,.71);
     }
     f.box('render',shell,s*2.35,4.445,2.82,1.29,1.01,.78);

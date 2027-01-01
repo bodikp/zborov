@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
+import math
 import sys
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -27,6 +28,42 @@ def text_font(size, bold=False):
 def sha(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def check_views(site, plan, job):
+    if job['site'] != site or job['neutral'] != plan['neutral'] or job['views'].keys() != plan['views'].keys():
+        raise ValueError('Unexpected station set for '+site)
+    # Zborov is exported in building coordinates. Recover the one shared
+    # horizontal rotation and translation from the first eye and sightline.
+    # This still catches an independent framing change at any other station.
+    if site == 'zborov':
+        key = next(iter(plan['views']))
+        def basis(record):
+            camera = record['views'][key]['camera']
+            x, y, z = camera['eye']
+            u, _, v = camera['target']
+            return x, y, z, math.atan2(v-z, u-x)
+        x, y, z, a = basis(plan)
+        u, v, w, b = basis(job)
+        c, s = math.cos(b-a), math.sin(b-a)
+
+    for key, expected in plan['views'].items():
+        row = job['views'][key]
+        camera = row['camera']
+        if any(row[k] != expected[k] for k in ('roles', 'inside', 'inspection')):
+            raise ValueError('Changed station roles for '+key)
+        wanted = expected['camera']
+        if camera.keys() != wanted.keys():
+            raise ValueError('Changed camera fields for '+key)
+        for name, value in wanted.items():
+            if site == 'zborov' and name in ('eye', 'target'):
+                dx, dy, dz = value[0]-x, value[1]-y, value[2]-z
+                point = [u+c*dx-s*dz, v+dy, w+s*dx+c*dz]
+                if math.dist(camera[name], point) < 1e-6:
+                    continue
+            elif camera[name] == value:
+                continue
+            raise ValueError('Changed '+name+' for '+key)
 
 
 def source(site, key, record):
@@ -90,8 +127,7 @@ for site, (title, source_path, late) in sites.items():
     sources = json.loads((root/'localities'/site/'landmarks'/source_path).read_text())['sources']
     job = json.loads((folder/'scene.json').read_text())
     plan = json.loads((study/(site+'.json')).read_text())
-    if job['neutral'] != plan['neutral'] or job['views'].keys() != plan['views'].keys():
-        raise ValueError('Unexpected station set for '+site)
+    check_views(site, plan, job)
     if sha(folder/'church.bin') != job['geometry']:
         raise ValueError('Unexpected geometry for '+site)
     photos, frames = {}, {}

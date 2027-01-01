@@ -22,7 +22,7 @@ export function naveLights(site){
     for(const z of [-5,-11])add([0,2.83,z],[0,.48,z-1],3.24,12,true);
   }else if(site==='presov'){
     // Broad reflected light from the square beneath the north portico.
-    add([8.5,.94,-17.2],[8.5,3.9,-14.7],3.8,32,true);
+    lights.push({at:[7.3,1.84,-20.5],target:[8.5,3.8,-14.7],size:6.9,power:45,rgb:[1,.94,.84]});
     for(const x of [-10.2,-3,4.7,12.6]){
       for(const sign of [-1,1])add([x,10,sign*10.83],[x,4,0],6.2,x>0?254:370);
     }

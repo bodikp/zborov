@@ -5,7 +5,7 @@ import {calvaryBody,drapery,medallionGroup,stoneFigure} from '../architecture/ch
 import {makeTile} from './tile.js';
 import {surfaceMaps} from './mesh.js';
 import {span} from './catalog.js';
-import {grain,field} from './mineral-relief.js';
+import {grain,field,mineralTile} from './mineral-relief.js';
 import {civicLibrary,civicTile} from './civic.js';
 import {cathedralStone} from './kosice.js';
 
@@ -222,7 +222,6 @@ const byName={
   marble:['flags',{roughness:.63}],boards:['joinery',timber],
   gilt:['enamel',{roughness:.49,metalness:.62,contrast:.35}],
   wroughtIron:['enamel',{roughness:.61,metalness:.41,contrast:.22,bump:.14}],
-  pierLime:['skim',{roughness:.83,contrast:.83,wear:.48,bump:.48}],
   riser:['skim',{roughness:.74,contrast:.23,wear:.07,bump:.18}],
   metal:['enamel',{roughness:.69,metalness:.42,contrast:.42}],
   glass:['enamel',{roughness:.34,metalness:.08,contrast:.16,bump:.08}],
@@ -243,12 +242,27 @@ export function pewTile(n=512){
   }
   return tile;
 }
+// Reuse the local carved stone. A broad mineral wash and runoff vary
+// around each column independently of the mesh facets.
+export function pierTile(n=512){
+  const tile=mineralTile(false,n,true);
+  const {rgb}=tile;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const i=4*(y*n+x),u=x/n,v=y/n;
+    const rock=field(u,v,6,7)+.48*field(u,v,31,35);
+    const streak=field(u+.012*rock,v,41,6)+.58*rock;
+    const dark=15+17*rock+Math.max(0,streak-.22)*55;
+    rgb[i]-=dark;rgb[i+1]-=dark*1.06;rgb[i+2]-=dark*1.08;
+  }
+  return tile;
+}
 export function churchFinishes(site,group){
   const library=civicLibrary();
   if(site==='kosice')cathedralStone(group);
   const green=site==='presov'?surfaceMaps(scagliola()):null;
   const tiles=green?surfaceMaps(firedClay()):null;
   const pew=green?surfaceMaps(pewTile()):null;
+  const pier=green?surfaceMaps(pierTile()):null;
   const seams=site==='zborov'?seamFinish():null;
   const carpet=site==='zborov'?surfaceMaps(runnerTile()):null;
   const oak=site==='zborov'?surfaceMaps(civicTile('varnishedWood',512)):null;
@@ -260,6 +274,9 @@ export function churchFinishes(site,group){
       m.roughness=.97;m.normalScale.setScalar(.43);
       const {uv}=mesh.geometry.attributes;
       for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2.42,uv.getY(i)/2.42);
+    }else if(pier&&key==='pierLime'){
+      Object.assign(m,pier);
+      m.roughness=.95;m.normalScale.setScalar(.62);
     }else if(pew&&key==='pewWood'){
       Object.assign(m,pew);
       m.roughness=.64;m.normalScale.setScalar(.21);
@@ -353,7 +370,7 @@ export function churchFinishes(site,group){
   }
   return ()=>{
     library.dispose();
-    for(const tile of [carpet,seams,green,tiles,oak,pew])if(tile)for(const t of new Set(Object.values(tile)))t.dispose();
+    for(const tile of [carpet,seams,green,tiles,oak,pew,pier])if(tile)for(const t of new Set(Object.values(tile)))t.dispose();
   };
 }
 
@@ -414,13 +431,28 @@ export function mikulasSurfaces(batch){
       const soffit=part.endsWith('.north.arcade')&&y>=3.93&&y<4.41&&rise<.11;
       colour=soffit?0xd7cab4:0xece4d6;
     }else if(part.endsWith('.north.arcade')||part.endsWith('.north.gate')){
-      if(key==='bandStone'){
+      if(key==='bandStone'||key==='shaftLime'){
+        const round=key==='shaftLime';
         key=part.endsWith('.north.arcade')?'pierLime':'carvedStone';
         // Sample every corner in the same frame. Per-quad dirt made
         // adjacent facets read as conspicuous stripes on a round shaft.
-        colour=key==='pierLime'?0xc9baa3:0xc2ad8a;
+        colour=key==='pierLime'?0xd8ccb8:0xc2ad8a;
+        if(round){
+          // Arc length on the four tapered shafts, with a continuous UV
+          // across the wrap. The frame is still in rotated site metres.
+          const local=([x,h,d])=>[c*x-s*(d+2.95)-8.5,h,s*x+c*(d+2.95)+16.32];
+          const [u]=local(A);
+          const centre=Math.sign(u)*(Math.abs(u)>2.365?2.69:2.04);
+          const angles=[A,B,C,D].map(p=>{
+            const [x,h,z]=local(p);
+            return [Math.atan2(z,x-centre)/(2*Math.PI),h];
+          });
+          const start=angles[0][0];
+          rest[2]=angles.map(([a,h])=>[(a+Math.round(start-a)+centre*.44)*span/1000,
+            (h/1.93+centre*.73)*span/1000]);
+        }
         rest[0]=[A,B,C,D].map(([x,h,z])=>{
-          const damp=.21*Math.exp(-3*Math.max(0,h-.4));
+          const damp=(.42+.14*Math.sin(11*z+20*x))*Math.exp(-2.95*Math.max(0,h-.4));
           return .87-damp+.076*Math.sin(2.74*x+3*z)+.043*Math.cos(6*z+x+1.5*h);
         });
       }else if(key==='render'&&y<4.6)colour=0xd1bd9c;
