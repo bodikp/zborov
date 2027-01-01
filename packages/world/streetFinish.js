@@ -1,3 +1,4 @@
+import {streetWear} from '../../assets/ground/street-wear.js'
 import {turfPeriod} from '../../assets/ground/turf.js'
 import {turfDryness} from '../renderer/materials.js'
 import {grainShader} from '../../assets/ground/grain.js'
@@ -5,6 +6,7 @@ export const sampling=`
 uniform vec2 streetFinish;
 uniform sampler2D aggregate;
 ${grainShader}
+${streetWear}
 vec3 streetSample(vec2 st){
  return sampleGrain(aggregate,st,vec3(.445,.5,.63));
 }

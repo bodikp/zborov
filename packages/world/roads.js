@@ -150,6 +150,7 @@ export const streetShader=`
  float crack=(1.-smoothstep(.006,.031+trackWidth*.5,longCrack))*(1.-smoothstep(.025,.12,trackWidth))*smoothstep(.28,.54,thing);
  vec3 tar=vec3(.141,.147,.153)*(tire+.19*tarChip-.28*crack)+.012*(c-.3);
  ${tarVariation}
+ tar=roadFinish(tar,coord,lat,edgeM,currentSurvey*paved*enabled*.85);
  tar=mix(tar,vec3(.59,.60,.562)*(.79+.26*trackNoise+.24*grain),paint*(.65+.21*scuff+.19*grain+.12*trackNoise));
  // Wide unsurfaced roads carry broken pairs of wheel marks. Leave
  // footpaths untracked and filter the groove edges at grazing angles.

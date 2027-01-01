@@ -1,4 +1,5 @@
-import {streetNetwork,streetStrip,surfaceBands,finishSidewalks} from '../ground/streets.js';
+import {finishCarriageways} from '../ground/street-wear.js';
+import {streetNetwork,streetStrip,surfaceBands,finishSidewalks,walkContact} from '../ground/streets.js';
 import sidewalks from '../../places/sk/localities/dlha-luka/worlds/2026/sidewalks.json' with {type:'json'};
 import {propertyGenerator} from '../architecture/property-generator.js';
 import {completeYards} from './property-yards.js';
@@ -97,12 +98,12 @@ function streets(batch,plots,detail,height){
   let bankHeight;
   const {quad,box}=toolsFor(batch,ground);
   // Offset adjacent segments at their shared bisector to avoid open joins.
-  function strip(line,width,y,c,offset=0,m='plain',face=quad,deckEnd){
+  function strip(line,width,y,c,offset=0,m='plain',face=quad,deckEnd,walk=false){
     for(let i=1;i<line.length;i++){
       const a=line[i-1],b=line[i],r=width/2+Math.abs(offset)+.26;
       (m==='basinWater'?water:paved).push({a,b,r});
     }
-    streetStrip(line,width,y,m,c,face,{offset,
+    streetStrip(line,width,y,m,c,face,{offset,joins:streetPlan.joins,raised:walk,
       across:(x,z,w)=>w>=5||Math.hypot(x-50,z+20)<240?Math.ceil(w/1.1):1,
       endNormal:deckEnd?p=>p===deckEnd?perp(unit(sub(bridge[1],bridge[0]))):null:null});
   }
@@ -150,7 +151,7 @@ function streets(batch,plots,detail,height){
         strip(points,width,.094,0xb3b0a3,0,'paving',
           (m,c,...points)=>points.every(([,,z])=>z>=from&&z<=to)
             ?quad(sealedWalk.material,sealedWalk.color,...points):quad(m,c,...points));
-      }else surfaceBands(way,bands);
+      }else surfaceBands(way,(line,w,y,m,c)=>strip(line,w,y,c,0,m,quad,null,true));
     }else{
       surfaceBands(way,bands,{markings:kind==='primary'?[-3.3,0,3.3]:[]});
     }
@@ -319,6 +320,7 @@ export function compose({textured=true,placed}={}){
   detail.seal();
   const streetStart=group.children.length;
   finish(batch,group);
+  if(textured)finishCarriageways(group,streetPlan);
   const walkingHeight=streetSurface(group.children.slice(streetStart),height);
   const surfaces=town.retain(textured?mineralSurfaces():null);
   if(surfaces){
@@ -343,7 +345,7 @@ export function compose({textured=true,placed}={}){
   }};
   if(textured){
     const grid={width:1536,height:3072,x0:-768,z0:-1536};
-    town.retain(settlementVisibility(grass,grid,survey.lots,trees,[fronts,yards]));
+    town.retain(settlementVisibility(grass,grid,survey.lots,trees,[fronts,yards,walkContact([...streetPlan.walks,...added.walks])]));
   }
   return {group,detail,sites,yards,streets:streetPlan.streets,footways:added.footways,walkingHeight,access:fronts.access,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:town.parts,dispose:town.dispose};
 }

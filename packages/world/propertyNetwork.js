@@ -11,7 +11,7 @@ import crossings from '../../places/sk/localities/zborov/geo/crossings25.json' w
 import courts from '../../places/sk/localities/zborov/geo/forecourts25.json' with {type:'json'}
 import runs from '../../places/sk/localities/zborov/geo/pavements25.json' with {type:'json'}
 import proposals from '../../places/sk/localities/zborov/worlds/2026/sidewalks.json' with {type:'json'}
-import {pavementRuns,buildPavements,stripeCrossings} from '../../assets/ground/streets.js'
+import {pavementRuns,buildPavements,stripeCrossings,walkContact} from '../../assets/ground/streets.js'
 import beds from '../../places/sk/localities/zborov/geo/yard25.json' with {type:'json'}
 import water from '../../places/sk/localities/zborov/geo/water.json' with {type:'json'}
 import {at,grid} from './atlas.js'
@@ -161,7 +161,11 @@ export function propertyNetwork(layout,batch,fences,recordPaving,assembly){
      blocked:box=>collides(box)||blocked([box.x,box.z],.19)||obstructs([box.x,box.z],.19)
    })
  }
- return {...fronts,sites,walkingHeight,includes,recover,assemble,streets,footways,groundCover}
+ function shadeGround(shade){
+   fronts.shadeGround(shade)
+   walkContact(walks).shadeGround(shade)
+ }
+ return {...fronts,shadeGround,sites,walkingHeight,includes,recover,assemble,streets,footways,groundCover}
 }
 
 // Inspection cameras are derived from the same access geometry as the walk.

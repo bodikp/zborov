@@ -322,3 +322,7 @@ See the [generated plans](properties.json) and [assembly audit](../../../../../.
 ## Shared street assembly
 
 All 200 surveyed lines enter the street plan. Existing square, park, bridge and roundabout fits retain their separate geometry. The Jiráskova crossings keep their measured axis, centre refuge and change from asphalt to setts. The mapped paths and fitted returns supply the walks in this scope. No additional inferred corridor survived the numeric checks. All 48 fitted entrances retain their connection status. The provisional side streets still need checks of surface condition and kerb heights at driveway mouths.
+
+### Walking-height street review
+
+On Puškinova the channel now sits in gravel where a green strip ran under the grates. Jiráskova’s taper keeps a single gravel surface, with a visible pavement face. Some lane markings visible in MP-167 are still absent there. On the independent Kpt. Nálepku view the kerb separates the walk from the darker asphalt more clearly. The marked through lane and parking edge remain visible, though the parked vehicles and trees are sparser than in the aerial. All 48 entrance connections remain intact. See the [inspection poses and checks](../../../../../../docs/experiments/numeric-town/README.md#walking-height-street-finishes).

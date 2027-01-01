@@ -99,3 +99,7 @@ See the [generated plans](properties.json) and [assembly audit](../../../../../.
 ## Shared street assembly
 
 The shared plan resolves all 148 survey lines, including ten waterways and the separately built footbridge. The established crossing, surveyed walk finish, channel, stop and bridge approaches retain their local fits. The first pass added 742 m of inferred sidewalk along Hlavná. [MP-167](../../../../../../research/maps/README.md) near the church and cemetery shows a grass verge and private approaches on that side. The [frontage observations](frontage.json) suppress that extra pavement on 378311566 and 493715981. Keep checking the long intervening stretch for short links. The mapped paths remain in place. The approach network still connects 130 of 153 entries.
+
+### Walking-height street review
+
+Hlavná keeps the measured crossing and grass opposite the walk. Way 57744261 retains its wide grassy bank. On the independent bend at 57744268, the road texture now varies across the lane and the drain meets the kerb without a green seam. MP-167 shows an unmarked bend with interrupted verges and private entries. The rendered openings still have unusually straight edges. All 130 connected approaches remain intact and the same 23 are unresolved. See the [inspection poses and checks](../../../../../../docs/experiments/numeric-town/README.md#walking-height-street-finishes).
