@@ -628,7 +628,7 @@ export function groundPaint(){
    g.putImageData(plan,0,0);visibility.dispose()
   }
   if(currentStreet)paintCourts(g)
-  roads.build({r:lanes,aprons:yards?.aprons},year)
+  roads.build({r:lanes,streets:network?.streets,aprons:yards?.aprons},year)
   map.needsUpdate=true
  }
  return {map,road:roads.tex,paint,clear}

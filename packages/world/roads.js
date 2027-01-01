@@ -29,9 +29,12 @@ export function roadField(){
  function build(layout,year){
   clear()
   let hasCartRoads=false
-  for(let [width,pts,widths,drive]of layout.r){
+  for(const [index,[width,pts,widths,drive]] of layout.r.entries()){
    let duk=pts===road||nowDuk(year,pts),main=width>=6.6,now=year===2026
-   let arc=0,kind=now?(width<3?48:main?255:165):(width>=4||drive?cartRoad:47)
+   // The terrain shader packs dirt, paved surface and marked highway in alpha.
+   const street=layout.streets?.[index]
+   const dirt=street?street.material==='gravel':width<3
+   let arc=0,kind=now?(dirt?48:main?255:165):(width>=4||drive?cartRoad:47)
    if(kind===cartRoad)hasCartRoads=true
    for(let i=1;i<pts.length;i++){
     let [x,z]=pts[i-1],[X,Z]=pts[i],dx=X-x,dz=Z-z,len=Math.hypot(dx,dz)

@@ -39,6 +39,28 @@ function checkSites(place,model){
       expected.set(row.id,row.id===church?'L3':row.level==='L2'?'L2':'L1');
     }
   }
+  // Count the source alignments, including explicitly replaced sections.
+  // A mapped sidewalk is already a way. Count only *additional* runs here.
+  const {streets,footways}=model;
+  const ids=place==='zborov'?local('geo/roads').map(r=>r[3]):local('survey').ways.map(w=>w.id);
+  assert.deepEqual(streets.map(s=>s.id),ids);
+  const materials={},walks=[];
+  for(const s of streets){
+    if(s.exclude||s.kind==='stream')continue;
+    assert(s.material&&Number.isFinite(s.color)&&s.segments.length===s.points.length-1,s.id);
+    for(const q of s.segments)assert(q.r>0&&Number.isFinite(q.r),s.id);
+    materials[s.material]=(materials[s.material]??0)+1;
+  }
+  for(const {way,length,run,inferred} of footways){
+    assert(ids.includes(way)&&length>=6&&run.length,way);
+    const points=[run[0].a,...run.map(q=>q.b)];
+    for(let i=0;i<run.length;i++)assert.deepEqual(run[i].a,points[i]);
+    walks.push({way,length,inferred,points});
+  }
+  const added=walks.filter(r=>r.inferred);
+  console.log(place,'street sections',ids.length,materials,'inferred sidewalks',added.length,
+    Math.round(added.reduce((sum,q)=>sum+q.length,0)),'m');
+  if(out)writeFileSync(join(out,place+'-walks.json'),JSON.stringify(walks));
   const {sites}=model;
   assert.deepEqual(new Set(sites.keys()),new Set(expected.keys()));
   const rows=[],counts={L1:0,L2:0,L3:0},network=model.yards??model;

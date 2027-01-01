@@ -433,3 +433,9 @@ The first pass with a continuous finish left diagonal bands along the walk in bo
 All 1,559 L1 footprints resolve through the shared generator with polygon, street and roof fits retained. The other survey records cover 155 custom street buildings and four landmark replacements. Existing entrances stayed at 765/765. The independent MP-167 comparison flagged a missing covered bay near 50952009. The long diagonal at 1160409535 was present in the prior assembly and still needs evidence.
 
 See the [generated plans](properties.json) and [assembly audit](../../../../../../docs/experiments/numeric-town/README.md) for the counting method and comparison locations. This checks layout and leaves the world scores unchanged.
+
+## Shared street assembly
+
+All 244 registered sections retain their local alignment and width samples. The 26 fitted pavement runs survive clipping. The first automatic pass added 11 stretches. In [MP-167](../../../../../../research/maps/README.md), the proposed lines on Na Stebníčku, Zákutie, Hlavná and the short residential way 1571322916 crossed grass or parking. The [frontage observations](frontage.json) now omit them. On Štúrova, the narrow pale strip is on the opposite side of the proposed line, behind grass. A 1.55 m verge gives three inferred stretches totaling 326 m. The line is still slightly roadward in some aerial samples. Width, finish and continuity are estimates.
+
+The revised layout drops 16 proposed boundaries at this path. It keeps all 765 connected approaches, including 68 drives. The walking check crossed the 29 pavement runs in both directions. Three road joins still have a lip over 5 cm, with a maximum of 6.6 cm. Inspect 51102716, 1160410594 and 1160410604 before treating the route as step-free.

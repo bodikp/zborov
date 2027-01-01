@@ -49,7 +49,7 @@ export function checkPublic({visitorOnly=false}={}){
    }
  }
  for(const source of ['places/sk/localities/zborov/survey.md','places/sk/localities/presov/worlds/2026/ground.json','places/sk/localities/presov/worlds/2026/world.json',
-   'places/sk/localities/zborov/worlds/1955/placements.json','places/sk/localities/zborov/worlds/2026/properties.json','places/sk/localities/zborov/worlds/2026/access.json','places/sk/localities/zborov/worlds/2026/ground.json']){
+   'places/sk/localities/zborov/worlds/1955/placements.json','places/sk/localities/zborov/worlds/2026/properties.json','places/sk/localities/zborov/worlds/2026/access.json','places/sk/localities/zborov/worlds/2026/sidewalks.json','places/sk/localities/zborov/worlds/2026/ground.json']){
    checkEntry(source,readFileSync(file(source),'utf8'));seen.add(source);
  }
  const expected=visitorOnly?new Set([...allowed].filter(n=>!n.startsWith('apps/asset-lab/'))):allowed;

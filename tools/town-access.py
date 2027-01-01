@@ -1,4 +1,4 @@
-"""Compile all survey properties and the separately reviewed entrance overrides."""
+"""Compile survey properties, sidewalk proposals and reviewed entrance overrides."""
 import argparse
 import gzip
 import json
@@ -141,6 +141,13 @@ def main():
         sites=dict(properties(plan))
         if not sites or len(sites)!=len(plan['buildings']):
             raise ValueError('Empty or duplicate footprint inventory')
+        # Keep the candidate corridors in survey metres. The visitor refits
+        # each to the final carriageway, then clips against actual obstacles.
+        corridors = {}
+        for walk in plan['sidewalks']:
+            section = {key:walk[key] for key in ('points','width','verge') if key in walk}
+            corridors.setdefault(walk['street'], []).append(section)
+        write_or_check(root/'sidewalks.json',corridors,args.write)
         write_or_check(root/'properties.json',sites,args.write)
         write_or_check(root/'access.json',rows,args.write)
         if args.assembled:
