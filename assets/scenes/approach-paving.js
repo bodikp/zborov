@@ -1,4 +1,4 @@
-import {pavingLayout} from '../materials/paving-layout.js'
+import {pavingLayout,apronTone} from '../materials/paving-layout.js'
 import {sample} from '../architecture/resolve.js'
 import {sub,add,dot,perp,mag,unit,mix,project,distance,segment,nearby,intersects} from '../architecture/site-plan.js'
 
@@ -7,7 +7,7 @@ import {sub,add,dot,perp,mag,unit,mix,project,distance,segment,nearby,intersects
 const {min,max,abs,hypot}=Math
 
 export function approachPaving({batch,at,pavedHeight,surveySurface,surveyIntrusion,
-  onCourt,roads,walks,paths,local,top,recordPaving,grade,pavingLift}){
+  onCourt,roads,walks,paths,local,top,recordPaving,grade,pavingLift,obstructs,driveEnds}){
  // Keep the complete walking route to the lane. Stop the visible
  // apron inside the raised pavement, before it emerges beyond the kerb.
  function meetWalk(cuts,e){
@@ -76,6 +76,35 @@ export function approachPaving({batch,at,pavedHeight,surveySurface,surveyIntrusi
    const lead=max(e.w,...fitted.map((p,j)=>dot(sub(mouth[j],p),forward)+.6))
    if(span>lead+.4)cuts.splice(-1,0,mouth.map((p,j)=>mix(p,cuts.at(-2)[j],lead/span)))
    cuts[cuts.length-1]=fitted
+ }
+ // Ease the turn into an ordinary drive only on a straight, well
+ // supported mouth. Surveyed drives, fitted gates and pavement crossings
+ // keep their widths. Reserve the two new shoulders before planting.
+ function flareDrive(e,cuts){
+   if(!e.drive||driveEnds[e.id]||String(e.id).endsWith('/parking')||e.w<2.2)return
+   const mouth=cuts.at(-1),start=cuts.at(-2)
+   const across=unit(sub(mouth[1],mouth[0]))
+   const lengths=mouth.map((p,i)=>mag(sub(p,start[i])))
+   const room=min(...lengths)
+   if(room<1.8||mouth.some((p,i)=>abs(dot(unit(sub(p,start[i])),across))>.24))return
+   const lanes=nearby(e.line.at(-1),roads,e.w+1)
+   const extra=min(.45,e.w*.14),run=min(1.45,room*.68)
+   const lip=mouth.map((p,i)=>add(p,across,i?extra:-extra))
+   if(!lanes.some(l=>l.r>=1.6&&lip.every(p=>distance(p,l.a,l.b)<l.r-.055)))return
+   const from=mouth.map((p,i)=>mix(p,start[i],run/lengths[i]))
+   // A capsule around the medial line reserves the entire triangular
+   // addition, including the soil between its old and new edges.
+   const margins=from.map((p,i)=>segment(p,mix(mouth[i],lip[i],.5),extra/2+.04,e.id))
+   const {edges}=local.get(e.id)
+   for(const m of margins){
+     if([edges,walks].some(list=>list.some(s=>intersects(m,s)))||paths.some(s=>s.id!==e.id&&intersects(m,s)))return
+     for(const t of [0,.25,.5,.75,1]){
+       const p=mix(m.a,m.b,t)
+       if(onCourt(p,m.r)||obstructs(p,m.r))return
+     }
+   }
+   cuts.splice(-1,1,from,lip)
+   paths.push(...margins)
  }
  // Earlier (wider) surfaces own the common area at path junctions.
  // Subtract each convex span in plan, interpolating heights on the
@@ -172,6 +201,7 @@ export function approachPaving({batch,at,pavedHeight,surveySurface,surveyIntrusi
    }
    if(!e.sidewalk&&!e.gate){
      meetRoad(cuts,e)
+     flareDrive(e,cuts)
      if(recordPaving)e.apron=cuts.at(-1)
    }
    if(recordPaving)e.paving=cuts
@@ -219,7 +249,7 @@ export function approachPaving({batch,at,pavedHeight,surveySurface,surveyIntrusi
          // draw a dark stripe through the middle of a shared entrance.
          const edge=(j===0||j===columns)&&!gate
          const lip=!e.gate&&!e.sidewalk&&i===cuts.length-1&&k===n
-         p.tone=(edge?.73:.96)*(lip?.61:1)
+         p.tone=apronTone((j/columns-.5)*w,{drive,edge,lip})
          return p
        })
        rows.push(row)

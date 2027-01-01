@@ -18,3 +18,24 @@ test('streamed buildings retain weathering on the selected roof covering',()=>{
   assert.match(roof.material.customProgramCacheKey(),/-exposed-roof-clay$/);
   assert.doesNotMatch(trim.material.customProgramCacheKey(),/exposed-roof/);
 });
+
+test('graded paths and verge pieces survive when the near detail unloads',()=>{
+  const group=new Group(),detail=architecturalDetail(group,construction,(b,g)=>b.finish(g));
+  detail.add(0,0,0,b=>{
+    const pts=[[0,0,0],[0,0,.2],[.2,0,.2],[.2,0,0]];
+    for(const m of ['meadow','gravel','paving','crossing','masonryBase'])
+      b.quad(m,0xffffff,...pts,1,null,m==='masonryBase'?pts.map(([x,,z])=>[x,z]):undefined);
+    b.quad('masonryBase',0xffffff,...pts);
+  });
+  detail.seal();
+  const quads=()=>{
+    let count=0;
+    group.traverse(o=>{if(o.geometry)count+=o.geometry.index.count/6});
+    return count;
+  };
+  assert.equal(quads(),5);
+  detail.update({position:{x:0,y:1,z:0}},600);
+  assert.equal(quads(),6);
+  detail.update({position:{x:250,y:1,z:0}},600);
+  assert.equal(quads(),5);
+});

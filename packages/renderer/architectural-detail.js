@@ -3,7 +3,7 @@ import {Group} from 'three';
 // Keep the large surfaces of every placement in the static batch. Replay the
 // same builder for fine work in nearby cells. No alternate property models.
 export function architecturalDetail(group,create,finish,placed){
-  const structural=new Set(['skim','limewash','roughcast','ashlar','standing','ribbed','clay','courses','glass','glazing']);
+  const structural=new Set(['skim','limewash','roughcast','ashlar','standing','ribbed','clay','courses','glass','glazing','meadow','gravel','paving','crossing']);
   const cells=new Map(),span=42;
   const squared=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
   function subset(batch,fine){
@@ -11,7 +11,11 @@ export function architecturalDetail(group,create,finish,placed){
     return {placed:fine?undefined:placed,part:batch.part,exposeRoof:batch.exposeRoof,quad(m,c,a,b,d,e,...args){
       // Render is also used for narrow window reveals. Keep the wall
       // strips, including the interpolated weathering bands.
-      const surface=structural.has(m)||m==='render'&&(Array.isArray(args[0])||args[0]===.96);
+      // Dividing a drive or verge into small graded quads must not make
+      // the surface disappear beyond the detail cells. A concrete drive
+      // carries a paving layout, unlike the small masonry fittings.
+      const concrete=m==='masonryBase'&&args[2]!=null;
+      const surface=structural.has(m)||concrete||m==='render'&&(Array.isArray(args[0])||args[0]===.96);
       const small=!surface&&squared(a,b)*squared(a,e)<(m==='leaf'?.00016:.0225);
       if(small===fine)batch.quad(m,c,a,b,d,e,...args);
     }};

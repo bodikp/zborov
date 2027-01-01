@@ -603,6 +603,8 @@ function gardens(batch,detail,lanes,walks,rows,height,assembly){
     frontage:lot=>fits[lot.id]&&(privateYard(lot)?yard:fronts),
     secondary:(b,p,l,h)=>secondary(frame(b,p),l,h)});
   const edge=streetEdges(lanes,[]),margins=[];
+  const trunks=[...survey.trees,...vergeTrees].map(([x,z])=>segment([x,z],[x,z],.35));
+  const obstacles=[lanes,walks,trunks];
   for(const lot of survey.lots){
     const {id,street,at,width,yaw}=lot;
     if(street==='Puškinova'&&fits[id]&&!gated(lot)){
@@ -631,7 +633,7 @@ function gardens(batch,detail,lanes,walks,rows,height,assembly){
     const anchor=add(project(at,lane.a,lane.b),perp(axis),-(lane.r+4.8));
     const w=max(8.6,min(11.7,width-.25));
     const row=[id,...add(anchor,axis,-w/2),...add(anchor,axis,w/2),1,'steel','hedge',1.5-w/2];
-    const plot=streetPlot(row,(x,y,z)=>[x,height(x,z)+y,z],()=>false,{streetEdge:edge,entrance:entries.get(id),proposal:assembly.sites.get(id).opening,shell:assembly.sites.get(id).ring});
+    const plot=streetPlot(row,(x,y,z)=>[x,height(x,z)+y,z],()=>false,{streetEdge:edge,obstacles,entrance:entries.get(id),proposal:assembly.sites.get(id).opening,shell:assembly.sites.get(id).ring});
     detail.add(anchor[0],grade(...anchor),anchor[1],plot.build);
     margins.push(plot);
   }

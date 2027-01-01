@@ -78,4 +78,6 @@ The terrace and southern lane use the [granite setts](../../../../../../assets/m
 
 ## Residential steps, verges and canopy
 
+The [frontage pass](review.md#property-entrances-and-landscaping) fits low beds and kerb slopes at existing gates. [MP-167](../../../../../../research/maps/README.md) shows broad areas of hard ground and tree cover along Kpt. Nálepku. Verify the extent of shared parking and surviving green space before extending fences or planting across open setbacks.
+
 For the [residential rows](target.md) use [BJ-FM-674877](evidence.json) for the overlapping summer crowns and uneven hedge line. Check a second summer view from across the road before changing shared crown density. At Kpt. Nálepku 20 and Puškinova 32 check the [surveyed setbacks](../../survey.json) against a close oblique view of the floor, risers and any turn at the landing. The [approach check](review.md#residential-approaches) shows where a straight stair lowers the inferred threshold. Verify openings in the kerb against actual drive crossings before filling gaps.

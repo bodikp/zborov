@@ -326,3 +326,7 @@ All 200 surveyed lines enter the street plan. Existing square, park, bridge and 
 ### Walking-height street review
 
 On Puškinova the channel now sits in gravel where a green strip ran under the grates. Jiráskova’s taper keeps a single gravel surface, with a visible pavement face. Some lane markings visible in MP-167 are still absent there. On the independent Kpt. Nálepku view the kerb separates the walk from the darker asphalt more clearly. The marked through lane and parking edge remain visible, though the parked vehicles and trees are sparser than in the aerial. All 48 entrance connections remain intact. See the [inspection poses and checks](../../../../../../docs/experiments/numeric-town/README.md#walking-height-street-finishes).
+
+### Property entrances and landscaping
+
+On Puškinova the kerb now slopes down to each grate. A low border occupies the gap between the walk and drive while the public path remains clear. On the separate Kpt. Nálepku view, the improvement is small. Two beds break up the green strip by the gate, and the path looks more worn beside them. The large open lawn still dominates. MP-167 shows a mix of hard ground, trees and grass near the parking strip. The actual garden boundary needs street evidence. Seven new beds fit across the gate plots, with all 48 existing connections retained. See the [poses and aerial locations](../../../../../../docs/experiments/numeric-town/README.md#property-entrances-and-landscaping).

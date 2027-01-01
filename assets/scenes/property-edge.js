@@ -1,3 +1,4 @@
+import {apronTone,pavingLayout} from '../materials/paving-layout.js';
 import {strip} from './exterior.js';
 import {sample} from '../architecture/resolve.js';
 import {residentialFinish} from '../materials/residential.js';
@@ -163,7 +164,7 @@ function boundary(t,plan,{id,pattern,metal}){
 
 // A bridge replaces the depression at each opening. Hollow tubes stop at
 // the two headwalls. Use the same grade for path surfaces and their decks.
-function verge(t,plan){
+function verge(t,plan,low=[]){
   const {width,gateZ:g,roadZ:z,drainage,grade}=plan;
   const center=(g+z)/2+.08,dip=drainage==='ditch';
   const slope=[[g,0],[g+.24,0],[center-.7,0],[center-.24,-.46],[center+.24,-.46],[center+.7,0],[z,0]];
@@ -172,16 +173,30 @@ function verge(t,plan){
   // channel, otherwise a green ribbon appears under the grates and
   // between the dropped kerb and the public paving.
   if(drainage==='channel')sections.splice(-1,0,[z-.39,0]);
+  // Extra samples pick up the narrow contact under the fence and the
+  // broken strip of dry turf next to traffic, even on deep verges.
+  if(!dip){
+    const stop=drainage==='channel'?z-.39:z;
+    const n=ceil((stop-g-.24)/.4);
+    for(let j=1;j<n;j++)sections.splice(1+j,0,[g+.24+(stop-g-.24)*j/n,0]);
+  }
   for(let i=1;i<sections.length;i++){
     const bedding=drainage==='channel'&&i===sections.length-1;
     const pair=sections.slice(i-1,i+1),m=bedding?'gravel':pair[0][1]||pair[1][1]?'earth':'meadow';
     const n=ceil(width/.37);
     for(let j=0;j<n;j++){
       const x=-width/2+width*(j+.5)/n;
-      const color=bedding?0x897e70:m==='earth'?(pair[0][1]&&pair[1][1]?0x665646:0x927a53):0x79843e;
+      const color=bedding?0x897e70:m==='earth'?(pair[0][1]&&pair[1][1]?0x665646:0x927a53):0x677730;
       const points=pair.flatMap(([v,h])=>[-1,1].map(s=>[x+s*width/(2*n),grade(v)+h-.018,v]));
       const [a,b,c,d]=points;
-      const shade=([u,,v])=>.8+.12*sin(u*2.6+cos(v*5.3))+.16*cos(u*1.4-v*.93)+.07*sin(u*3.2+cos(u*.76));
+      const shade=([u,,v])=>{
+        const tone=.82+.12*sin(u*2.6+cos(v*5.3))+.16*cos(u*1.4-v*.93)+.07*sin(u*3.2+cos(u*.76));
+        if(dip||bedding)return tone;
+        const entry=min(...plan.roads.map(r=>abs(u-r.x)-r.width/2));
+        const contact=min(v-g,entry,z-v);
+        const cover=low.some(b=>abs(u-b.p)<b.width/2+.1&&v-g<b.depth+.36);
+        return tone*(.48+.52*max(0,min(1,contact*2.1)))*(cover?.53:1);
+      };
       t.quad(m,color,a,c,d,b,[a,c,d,b].map(shade));
     }
   }
@@ -225,20 +240,68 @@ function verge(t,plan){
     }
 
   }
-  if(plan.drainage==='channel'){
-    let x=-width/2;
-    for(const r of [...plan.roads].sort((a,b)=>a.x-b.x)){
-      const end=r.x-r.width/2;
-      t.box('masonryBase',0xb7b3a8,(x+end)/2,-.035,z-.09,end-x,.13,.171);
-      x=r.x+r.width/2;
+  if(drainage==='channel')for(const [a,b] of kerbRuns(plan)){
+    const profile=([x,h])=>[[x,-.102,z-.176],[x,h,z-.176],[x,h,z-.021],[x,h-.016,z-.005],[x,-.102,z-.005]];
+    const left=profile(a),right=profile(b);
+    const color=[0xb7b3a8,0xaaa69b,0xaaa99d,0xb3ad9d][Math.floor(sample(a[0],'kerb')*4)];
+    for(let k=0;k<4;k++)t.quad('masonryBase',color,left[k],left[k+1],right[k+1],right[k],[.69,1,.9,.7][k]);
+    for(const cap of [left,right]){
+      const [l,m,n,o,p]=cap===left?cap:[...cap].reverse();
+      t.quad('masonryBase',color,l,m,n,o,.59);
+      t.quad('masonryBase',color,l,o,p,p,.59);
     }
-    t.box('masonryBase',0xb7b3a8,(x+width/2)/2,-.035,z-.09,width/2-x,.13,.171);
   }
 }
 
-export function buildEdge(t,plan,{id,pattern,palette}){
+// Full-size stones between openings, short slopes down to the grate on
+// each side. Work along the actual skew verge with no change to gate fits.
+export function kerbRuns({width,roads,grade,roadZ}){
+  const sorted=[...roads].sort((a,b)=>a.x-b.x);
+  const blocks=[],low=grade(roadZ)+.02;
+  let start=-width/2;
+  for(const road of [...sorted,null]){
+    const end=road?road.x-road.width/2:width/2;
+    const up=start>-width/2,down=!!road;
+    const length=min(.72,(end-start)/(up+down||1));
+    const l=start+(up?length:0),r=end-(down?length:0);
+    const block=(a,y,b,h)=>blocks.push([[a+.004,y],[b-.004,h]]);
+    if(up)block(start,low,l,.03);
+    const n=ceil(r-l);
+    for(let i=0;i<n&&r-l>.02;i++)block(l+(r-l)*i/n,.03,l+(r-l)*(i+1)/n,.03);
+    if(down)block(r,.03,end,low);
+    if(road)start=road.x+road.width/2;
+  }
+  return blocks;
+}
+
+// Subdivide in local metres so the paving follows the same skew grade
+// as the verge. Keep a single course origin all the way through the gate.
+function apron(t,finish,path,drive){
+  const [x,y,z,w]=path[0],count=ceil(w/.28);
+  const metric=pavingLayout([x-w/2,y,z],[x+w/2,y,z]);
+  let row;
+  for(let i=1;i<path.length;i++){
+    const [,h,a]=path[i-1],[,k,b]=path[i],n=ceil((b-a)/.38);
+    for(let j=row?1:0;j<=n;j++){
+      const next=Array.from({length:count+1},(_,l)=>{
+        const offset=(l/count-.5)*w;
+        const p=[x+offset,h+(k-h)*j/n,a+(b-a)*j/n];
+        const tone=apronTone(offset,{drive,edge:l===0||l===count,lip:i===path.length-1&&j===n});
+        return {p,tone};
+      });
+      if(row)for(let l=0;l<count;l++){
+        const corners=[row[l],next[l],next[l+1],row[l+1]];
+        const points=corners.map(c=>c.p);
+        t.quad(finish.key,finish.color,...points,corners.map(c=>c.tone),points.map(metric));
+      }
+      row=next;
+    }
+  }
+}
+
+export function buildEdge(t,plan,{id,pattern,palette,low}){
   boundary(t,plan,{id,pattern,metal:palette.metal});
-  verge(t,plan);
+  verge(t,plan,low);
   for(const r of plan.roads){
     const f=r.role==='walk'?residentialFinish('paving','pavers'):palette.paving;
     // Close the wearing course down onto the verge, including at the lip
@@ -252,7 +315,7 @@ export function buildEdge(t,plan,{id,pattern,palette}){
       }
     }
     if(r.court)strip(t,'masonryBase',0x92897e,r.court);
-    if(!r.tracks)strip(t,f.key,f.color,r.path);
+    if(!r.tracks)apron(t,f,r.path,r.role==='drive');
     else{
       const [[x,y,z,w],,,atGate,end]=r.path;
       const full=plan.drainage==='grass';
@@ -274,7 +337,7 @@ export function buildEdge(t,plan,{id,pattern,palette}){
           }
         }
       }
-      if(!full)strip(t,f.key,f.color,[[x,y,plan.gateZ-.14,w],atGate,end]);
+      if(!full)apron(t,f,[[x,y,plan.gateZ-.14,w],atGate,end],true);
     }
   }
 }

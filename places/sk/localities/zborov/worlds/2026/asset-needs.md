@@ -98,6 +98,8 @@ Walk under the cover and look back from the court, then inspect the junction fro
 
 ## Worn drives, road repairs and planted margins
 
+The [frontage pass](review.md#property-entrances-and-landscaping) adds wheel wear and low planting. Keep the shared paving work open for the three high joins below. The new planting fits existing fence spans and cannot establish a garden boundary where the survey leaves one uncertain.
+
 The [2026 approach check](review.md#residential-approaches) leaves a raised side along the narrow Duklianska 28 path. [PX-df813eef](evidence.json) shows a continuous footway, narrow verge and irregular garden edges. Get a low oblique view of the gate and road to distinguish a worn shoulder from a raised paving bed. Elsewhere check road contacts for [properties 51102716, 1160410594 and 1160410604](../../geo/buildings.json) against crossfall and available imagery. Each modeled approach rises by more than 5 cm at some point along the road edge.
 
 The [second gate treatment](../../../../../../docs/experiments/duklianska-realism/street-progress.md) carries exposed paving down into the soil and shares courses at two converging paths. Keep this item open for the raised inner edge at Úzka, the long straight walk at SNP 28 and the dark narrow approach at Duklianska 28. Check the two [fitted Panoramax views](cameras.json) for the difference between a narrow public footway, its grass margin and the private apron. Their dates and camera uncertainty limit what can be inferred at a different gate.

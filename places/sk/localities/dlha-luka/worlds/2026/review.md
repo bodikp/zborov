@@ -103,3 +103,9 @@ The shared plan resolves all 148 survey lines, including ten waterways and the s
 ### Walking-height street review
 
 Hlavná keeps the measured crossing and grass opposite the walk. Way 57744261 retains its wide grassy bank. On the independent bend at 57744268, the road texture now varies across the lane and the drain meets the kerb without a green seam. MP-167 shows an unmarked bend with interrupted verges and private entries. The rendered openings still have unusually straight edges. All 130 connected approaches remain intact and the same 23 are unresolved. See the [inspection poses and checks](../../../../../../docs/experiments/numeric-town/README.md#walking-height-street-finishes).
+
+### Property entrances and landscaping
+
+On Hlavná the wide grass strip remains open by the crossing. On the separate 57744268 bend, stepped kerb ends now ramp down to both drain grates, wheel wear distinguishes the wider entry, and low plants sit between the openings. The scale of the paired entrances and the rectangular lawn margins remain estimates. MP-167 shows an unmarked, irregular edge with private approaches. A thin pale wedge still shows on the model road in front of the timber gate.
+
+The fitted plots gained 220 low beds. An earlier proposal overlapped a tree near 70825135. The final placement clears trunks and gate crossings. The 22 walks and one garage still lack connections. See the [poses and aerial locations](../../../../../../docs/experiments/numeric-town/README.md#property-entrances-and-landscaping).

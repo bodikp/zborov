@@ -2,6 +2,7 @@
 // The local frame carries the longitudinal grade through all layers.
 import {rail,utility} from './exterior.js';
 import {frame} from '../architecture/components.js';
+import {vergeBed} from './verge-bed.js';
 import {accessPlan,buildEdge} from './property-edge.js';
 import {gardenShrub} from '../vegetation/garden.js';
 import {residentialFinish} from '../materials/residential.js';
@@ -41,7 +42,7 @@ export function utilityLine(batch,poles,ground,height){
   }
 }
 
-export function streetPlot(row,ground,inside,{streetEdge,entrance,proposal,shell}={}){
+export function streetPlot(row,ground,inside,{streetEdge,entrance,proposal,shell,obstacles}={}){
   const [id,x,z,u,v,side,pattern,form,walk]=row;
   const width=Math.hypot(u-x,v-z),a=(u-x)/width,b=(v-z)/width;
   // Keep the measured fence, interior and opening widths fixed. Fit the
@@ -134,6 +135,20 @@ export function streetPlot(row,ground,inside,{streetEdge,entrance,proposal,shell
     const key=id+'.garden.'+j;
     planted.push({id:key,form,x:X,z:Z,p,width:w,height:h,depth:1.03});
   }
+  // Screen the full bed against the street, pavement and survey lines.
+  // Its roots follow the fitted verge rather than the underlying ground.
+  const low=[];
+  if(obstacles){
+    const fence=p=>[(x+u)/2+side*a*p,(z+v)/2+side*b*p];
+    for(const [j,[l,r]] of plan.spans.entries()){
+      const bed=vergeBed(id+'.verge.'+j,fence(l),fence(r),[-side*b,side*a],obstacles);
+      if(!bed)continue;
+      const {run:{x:X,z:Z},width:w,depth:d}=bed;
+      const p=side*((X-(x+u)/2)*a+(Z-(z+v)/2)*b);
+      if(Math.min(depth(p-w/2),depth(p+w/2))<d+1.02||inside(X,Z,d/2))continue;
+      low.push({...bed,p});
+    }
+  }
   // Expose the exact inside edge of the built walk for a path from the
   // house. Its position, width and grade also drive the gate mesh.
   const edgePoint=(p,y,q)=>point(p,y+.046+.092*Math.max(0,q)/roadZ,q);
@@ -147,7 +162,15 @@ export function streetPlot(row,ground,inside,{streetEdge,entrance,proposal,shell
   const driveLanding=paired&&corners('drive');
   function build(batch){
     batch.part(id+'.edge');
-    buildEdge(frame(batch,edgePoint),plan,{id,pattern,palette});
+    buildEdge(frame(batch,edgePoint),plan,{id,pattern,palette,low});
+    for(const bed of low){
+      batch.part(bed.id);
+      const ground=(i,y,k)=>{
+        const q=(.25+bed.depth/2+k)*roadZ/depth(bed.p+i);
+        return edgePoint(bed.p+i,y+plan.grade(q)-.045,q);
+      };
+      gardenShrub(frame(batch,ground),bed.id,bed.form,bed);
+    }
     for(const plant of planted){
       batch.part(plant.id);
       gardenShrub(frame(batch,(i,y,k)=>point(plant.p+i,y-.08,k-.96)),plant.id,plant.form,plant);
@@ -161,9 +184,10 @@ export function streetPlot(row,ground,inside,{streetEdge,entrance,proposal,shell
     if(i<0||i>width)return;
     const p=side*(i-width/2);
     if(!plan.clear(p,q>0?q*roadZ/depth(p):q,.27))return 'paving';
+    if(q>0&&low.some(b=>Math.abs(p-b.p)<b.width/2&&q<b.depth+.25))return 'bed';
     if(i>.2&&i<width-.2&&q>.22&&q<depth(p)+.12)return 'verge';
   }};
-  return {id,plan,point,landing,driveLanding,edge,pattern,planted,build,verge};
+  return {id,plan,point,landing,driveLanding,edge,pattern,planted,low,build,verge};
 }
 
 // Two-sided roadside marker. Face the pedestrian approach, with the

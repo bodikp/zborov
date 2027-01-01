@@ -8,6 +8,8 @@ The [L3 exterior](../../../../../../assets/architecture/dlha-luka.js) now includ
 
 ## Street edges and planting
 
+The [frontage pass](review.md#property-entrances-and-landscaping) gives fitted drives sloping kerb ends and reserves low planting clear of the gates and trees. Check the sharp boundaries between plot grass and adjoining ground against [MP-167](../../../../../../research/maps/README.md) and street-level views, especially at bends.
+
 The [frontage check](review.md#residential-approaches) leaves 22 walks and one garage connection unresolved. Check both approaches at 70825150 against the [surveyed footprints](../../survey.json) before changing the shared gate or doorway. Use [DL-FM-511738](https://www.freemap.sk/#map=17/49.331394/21.292793&layers=X~I&show=gallery-viewer/511738) for the wire fence beside the public footpath. Seek a closer view of 70825350 to establish the actual gates, paving and planting. Keep inferred positions distinct from observed ones.
 
 The [spring comparison](review.md#spring-and-church-verges) shows a shallow hedge angle in [Mineralna-01](https://www.freemap.sk/#map=17/49.336243/21.294964&layers=X~I&show=gallery-viewer/409444) even after shortening the grass. Check the entrance, hedge endpoints and the birch in a second view before moving them. At [Kostolna-01](https://www.freemap.sk/#map=17/49.331394/21.292793&layers=X~I&show=gallery-viewer/511738), investigate the worn curb and thin growth in pavement joints independently of the broad grass verge. Keep the walking line clear.

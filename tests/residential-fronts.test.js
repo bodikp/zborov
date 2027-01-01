@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {construction} from '../assets/architecture/batch.js';
 import {segment,intersects,nearby,segmentSearch,streetEdges,distance} from '../assets/architecture/site-plan.js';
 import {residentialFronts} from '../assets/scenes/town.js';
+import {accessPlan,kerbRuns} from '../assets/scenes/property-edge.js';
 import {streetPlot} from '../assets/scenes/neighbourhood.js';
 import {settlementCover} from '../assets/ground/settlement.js';
 
@@ -194,4 +195,56 @@ test('the channel bed replaces the last strip of plot turf without widening the 
     if(withDrain)assert.equal(reaches.gravel,plot.plan.roadZ);
     for(const lane of plot.plan.roads)assert.equal(lane.path.at(-1)[2],plot.plan.roadZ);
   }
+});
+
+test('kerbs run down to the grate without narrowing single, paired or reversed openings',()=>{
+  for(const [foot,car,shared] of [[-3,2,false],[3,-2,false],[1,1,true],[-1.8,1.1,false]]){
+    const plan=accessPlan({width:14,gateZ:0,roadZ:3,start:[foot,0,-2],drive:[car,0,-4],shared});
+    const rows=kerbRuns(plan);
+    for(const [[a,h],[b,k]] of rows){
+      assert(b>a&&b-a<=1&&h<=.03&&k<=.03);
+      for(const {x,width} of plan.roads)assert(b<=x-width/2||a>=x+width/2);
+    }
+    for(const {x,width} of plan.roads)for(const sign of [-1,1]){
+      const join=rows.flat().find(([u])=>Math.abs(u-(x+sign*width/2))<.01);
+      assert(join&&Math.abs(join[1]-plan.grade(plan.roadZ)-.02)<1e-6);
+    }
+  }
+});
+
+test('a clear private drive can flare but the marker, clearances and path centre take priority',()=>{
+  function resolve(options){
+    const n=network({recordPaving(){},...options});
+    n.opening({id:'one'},{...door,drive:true,width:2.8,steps:0},false);
+    n.assemble();
+    return n;
+  }
+  const free=resolve({});
+  const [e]=free.access;
+  const width=q=>Math.abs(q.apron[1][0]-q.apron[0][0]);
+  assert(width(e)>e.w);
+  for(const p of e.apron){
+    assert(distance(p,lane.a,lane.b)<lane.r);
+    assert(free.blocked(p,.05));
+  }
+  for(const opts of [{driveEnds:{one:[0,13]}},{obstructs:([x])=>x>1.6},
+    {walls:[segment([1.86,12],[1.86,14],.04,'neighbor')]}]){
+    const [fixed]=resolve(opts).access;
+    assert.deepEqual(fixed.line,e.line);
+    assert.equal(width(fixed),fixed.w);
+  }
+});
+
+test('low planting fits only solid spans and retreats from a mapped pavement',()=>{
+  const plot=walks=>streetPlot(['sample',-10,0,10,0,1,'iron','bank',-3],
+    (x,y,z)=>[x,y,z],()=>false,{obstacles:[walks]});
+  const open=plot([]);
+  assert(open.low.length);
+  assert.deepEqual(open.low,plot([]).low);
+  for(const {p,width,run} of open.low){
+    assert(open.plan.spans.some(([a,b])=>p-width/2>a&&p+width/2<b));
+    assert.equal(open.verge.sample(run.x,run.z),'bed');
+    assert.notEqual(open.verge.sample(run.x,-1),'bed');
+  }
+  assert.deepEqual(plot([segment([-12,.72],[12,.72],.57)]).low,[]);
 });
