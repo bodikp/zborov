@@ -4,6 +4,8 @@ Bardejov (also Bártfa and Bartfeld) in Bardejov district, Slovakia. The English
 
 [Summer 2026 target](../../../../worlds/sk/bardejov/2026/target.md) · [Route and scope](route.geojson) · [Building register](footprints.csv) · [Sources and photo search](../../../../evidence/collections/bardejov-town/README.md) · [Selected evidence](../../../../worlds/sk/bardejov/2026/evidence.json)
 
+[1 m LiDAR measurements by building](lidar.csv) · [Source grids, checks and limitations](../../../../research/maps/property-lidar.md)
+
 ## Can the walk connect the square and the gardens?
 
 Yes in plan. **Turn west across the high bridge at Horná brána.** The original eastward sketch approached the lower path in the ditch. The [August 2026 view from below](https://commons.wikimedia.org/?curid=198089260) shows a grass floor and five arch positions with brick surrounds in masonry. The 2025 aerial shows the deck, the west landing and the crossing. Model these as different levels. The old amphitheatre seating in BJ-FM-9984 and the screening in BJ-FM-9397 belong to earlier states. The city describes a lost gate tower and earlier bridges in BJ-CITY-GATE. Preserve the surviving arc. Do not reconstruct the medieval gate in 2026.

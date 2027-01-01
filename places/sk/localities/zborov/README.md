@@ -4,6 +4,8 @@
 
 Zborov has municipality code `SK0411519961` in the [2021 census comparison](../../../../evidence/collections/bardejov-district/coverage.csv). Historical sources include the spelling Zboró. The village, the castle and the neighbouring district sample have different geographic and temporal coverage.
 
+[1 m LiDAR measurements by building](lidar.csv) · [Source grids, checks and limitations](../../../../research/maps/property-lidar.md)
+
 ## Zborov in 1955
 
 [Discovery and source checks](discovery-1955.md) connect the two central crossings, ordinary yards and parish approach. Two captioned 1955 plates show the intact Šerédy manor and a fragment of Makovica. The local flight year remains unresolved. [Current visit](../../../../worlds/sk/zborov/1955/target.md).

@@ -2,7 +2,7 @@
 
 **English** · [Slovenčina](../sk/maps/README.md)
 
-[Research index](../README.md)
+[Research index](../README.md) · [1 m LiDAR for Zborov, Dlhá Lúka and Bardejov](property-lidar.md)
 
 [Street views and footprints](../streets/README.md) · [Village photographs](../village/images.md) · [Castle aerials](../castle/images.md#aerial-photographs)
 

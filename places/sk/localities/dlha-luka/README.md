@@ -4,6 +4,8 @@ Dlhá Lúka is a neighbourhood of Bardejov in Bardejov district, Slovakia. The E
 
 [Target](../../../../worlds/sk/dlha-luka/2026/target.md) · [World](../../../../worlds/sk/dlha-luka/2026/world.json) · [Review](../../../../worlds/sk/dlha-luka/2026/review.md) · [St Anne’s](landmarks/anna/2026/brief.md) · [Local sources](../../../../evidence/collections/dlha-luka/sources.json) · [National maps](../../../../research/maps/README.md)
 
+[1 m LiDAR measurements by building](lidar.csv) · [Source grids, checks and limitations](../../../../research/maps/property-lidar.md)
+
 ## Which route reaches the church?
 
 From Pánska, ways 1447721674, 1447721673 and 1447721672 lead to Dlhá. The bridge span in plan is about 22 m. The short offset by stop 4842294299 leads to Kostolná 57744268. Its two junctions with Hlavná are staggered. Crossing node 13469087363 and way 1468574906 lead to pavement 436930810. The western leg now crosses the verge from the assumed 3.6 m road half-width to the mapped footway junction. Its paving and kerb heights are inferred. MP-167 shows the zebra markings, western pavement and pale path by the church. DL-FM-511738 shows the belfry above the street in July 2023. The exact gate and the 2026 state need a contemporary check. No fitted cameras are available.
