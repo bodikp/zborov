@@ -1,12 +1,24 @@
 # Church finishes
 
-**Goal · R2 for each church.** At visitor scale, the form, surfaces, contact and light must hold together convincingly in a high-quality game. This is a study of the detailed buildings in daylight, from the street, at an entrance and inside. It does not cover motion, night, the surrounding town or performance on a visitor's device.
+**R2 reached in all 46 daylight renders.** Each church passed independent visual review in WebGL and Blender Cycles at visitor scale. The [fifth review](fifth/README.md) gives the evidence, including remaining visual weaknesses, for every camera and lighting condition.
+
+| Church | Street and entrance | Interior | WebGL at R2 | Cycles at R2 |
+| --- | --- | --- | --- | --- |
+| Košice · St Elisabeth | [Compare](fifth/kosice-outside.webp) | [Compare](fifth/kosice-inside.webp) | 7 of 7 | 7 of 7 |
+| Prešov · St Nicholas | [Compare](fifth/presov-outside.webp) | [Compare](fifth/presov-inside.webp) | 8 of 8 | 8 of 8 |
+| Zborov · St Margaret | [Compare](fifth/zborov-outside.webp) | [Compare](fifth/zborov-inside.webp) | 8 of 8 | 8 of 8 |
+
+R2 means that the forms, finishes, contact and lighting hold together convincingly in a high-quality game. This study covers daylight stills of the detailed buildings from the street, at the entrances and inside. Motion, night, the surrounding town, and performance on a visitor’s device remain untested here. The changes are confined to the studies.
 
 The [geometry review](../landmark-walkthrough.md) and its outstanding issues stay on record. The full 151-camera accuracy review with 889 feature assignments is a separate task. Its neutral controls, photo registrations, evidence and scores stay in place. The finish study cannot confer an accuracy or coverage score.
 
-[Fourth review and six comparison sheets](fourth/README.md) · [Third review](third/README.md) · [Second review](second/README.md) · [First review](first/README.md)
-
-The fourth review at `0adee5e` records **39 of 46 outputs at R2**. Košice has 13 of 14, Prešov 10 of 16 and Zborov 16 of 16. The [individual results](fourth/README.md) identify the first visible issue in each frame. Further builds of Košice and Prešov are under review.
+| Review | Outputs meeting R2 | What changed |
+| --- | --- | --- |
+| [First](first/README.md) | 9 of 46 | Established the baseline with painted panels and a common material library. |
+| [Second](second/README.md) | 15 of 46 | Revised timber, reflections, windows and lighting. |
+| [Third](third/README.md) | 31 of 46 | Improved portal carving, glazing and contact with the ground. |
+| [Fourth](fourth/README.md) | 39 of 46 | Zborov passed both renderers. Remaining issues included the hanging Madonna and Prešov’s spire and porch. |
+| [Fifth](fifth/README.md) | 46 of 46 | The medallion, copper, portico, Calvary and pews passed close inspection. |
 
 ## Required evidence
 
@@ -30,7 +42,7 @@ These findings describe working drafts. Later reviews must cover the complete cu
 
 ## Reproduce
 
-Use the repository Node dependencies, Chromium with WebGL 2, Python with Playwright, and Blender 4.3 with NumPy and Open Image Denoise. The bundled denoiser is used where available. On builds without it set OIDN_LIBRARY to the external OIDN 1.x shared library. The first study used five Cycles samples per pixel and denoising. The second used six in Prešov and five elsewhere. The third used nine in Prešov, six in Zborov and five in Košice. The script below uses the fourth review settings. Increase SAMPLES for inspection.
+Use the repository Node dependencies, Chromium with WebGL 2, Python with Playwright, and Blender 4.3 with NumPy and Open Image Denoise. The bundled denoiser is used where available. On builds without it set OIDN_LIBRARY to the external OIDN 1.x shared library. The first study used five Cycles samples per pixel and denoising. The second used six in Prešov and five elsewhere. The third used nine in Prešov, six in Zborov and five in Košice. The fourth and fifth reviews use the settings below. Increase SAMPLES for inspection.
 
 Place the four original JPEGs named by evidence ID in exports/church-art, or set ART_ROOT to their directory. [The artwork ledger](../../../tools/church-artwork.mjs) gives the page, author, licence and exact byte digest. The export checks each file and writes CREDITS.txt. Use KE-WM-53025457.jpg, D12.jpg, D17.jpg and LM-153.jpg. Only the flat painted fields sample these originals. In Zborov this includes the two wall pictures and the small painting high on the retable. In particular LM-153 is also the reference for the view of the Zborov paintings. Those details are source dependent. Keep the source terms with any redistribution.
 
@@ -53,7 +65,15 @@ done
 node --test tests/church-finishes.test.js
 ```
 
-The local export includes the mesh, per-vertex linear pigments, surface maps, lights and camera records. Both renderers consume the same mesh and UVs. The church views use the existing metric material library and sky, plus new woven, folded-metal and painted marble finishes. The Zborov finish variant replaces overlapping seam strips with continuous folds and adds entrance paving. The parish and its cameras undergo the same rigid change of coordinates. The original unpainted export remains available through tools/parish-walk.mjs.
+To verify the original geometry controls separately, regenerate each unpainted export. Compare the mesh and station digests in each revision.json with the neutral record in the corresponding [Košice](kosice.json), [Prešov](presov.json) or [Zborov](zborov.json) station file.
+
+```sh
+node tools/elisabeth-walk.mjs exports/neutral/kosice 1050 --square
+node tools/mikulas-nave.mjs exports/neutral/presov places/sk/localities/presov/landmarks/mikulas/2026/accuracy/route/visit/controls.json 692 --north --entrance --visitor
+node tools/parish-walk.mjs exports/neutral/zborov
+```
+
+The local finish export includes the mesh, per-vertex linear pigments, surface maps, lights and camera records. Both renderers consume the same mesh and UVs. The church views use the existing metric material library and sky, plus new woven, folded-metal and painted marble finishes. The Zborov finish variant replaces overlapping seam strips with continuous folds and adds entrance paving. The parish and its cameras undergo the same rigid change of coordinates. The original unpainted export remains available through tools/parish-walk.mjs.
 
 Window lights approximate daylight entering the building. WebGL uses a shadow map, environment light, local sources and screen-space occlusion. Cycles uses broad area lights and diffuse bounces. Compare their results separately. These images do not measure historical light levels or establish exact pigments.
 

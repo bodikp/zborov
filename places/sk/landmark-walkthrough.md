@@ -1,6 +1,6 @@
 # Visitor walk-through before texture work
 
-**Geometry paused for realism after the Prešov review.** The detailed models are on main. None has a full accuracy sign-off. Carry these findings into future geometry work. The first finish pass can proceed across all three by decision of the project owner. Keep the unchanged references below as controls. See the [church finish study](church-finishes/README.md) for the separate R2 goal.
+**Geometry paused for realism after the Prešov review.** The detailed models are on main. None has a full accuracy sign-off. Carry these findings into future geometry work. The separate [daylight finish review](church-finishes/fifth/README.md) reached R2 in all 46 outputs. The neutral meshes and camera sets below remain the controls for geometry.
 
 | Church and geometry commit | Outstanding issues and status |
 | --- | --- |
