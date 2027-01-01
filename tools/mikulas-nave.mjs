@@ -36,6 +36,20 @@ for(const [id,{size,pose}] of Object.entries(controls)){
   const target=[x+Math.sin(a)*Math.cos(t),y+Math.sin(t),z-Math.cos(a)*Math.cos(t)];
   stations[id]={width,height,roles:['church'],camera:shot({eye:[x,y,z],target,fov,roll,shift,width,height})};
 }
+// Free visitor positions use the same local metres and door state as
+// the registered views. They have no corresponding source or fit score.
+if(process.argv.includes('--entrance')){
+  const stop=(id,eye,target,fov)=>{
+    const width=900,height=750;
+    stations[id]={camera:shot({eye,target,fov,width,height}),width,height,roles:['church'],inspection:true};
+  };
+  stop('gallery-return',[-14.81,1.81,.18],[-11.39,2.21,5.11],71);
+  stop('turn-south',[-5.94,1.82,.03],[-5.27,4.53,12.58],75);
+  stop('south-aisle',[-6.01,1.82,8.76],[-5.52,2.46,13.58],86);
+  stop('inner-door',[-6.11,1.82,12.14],[-6.11,1.43,16.42],78);
+  stop('porch-return',[-6.11,1.82,16.36],[-5.74,1.82,12.4],76);
+  stop('outer-door',[-5.91,1.61,23.91],[-5.27,2.94,17.77],68);
+}
 const save=await writeNeutralJob(output,[...groups.values()],stations);
 
 // Residuals use native source width even when rendering a small preview.

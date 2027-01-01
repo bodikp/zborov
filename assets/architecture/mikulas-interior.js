@@ -1,3 +1,4 @@
+import {pointedHead} from './presov-tracery.js';
 import {pierRetable,figure,shrine} from './mikulas-retables.js';
 import {vertices,indices} from './mikulas-calvary.js';
 // Prešov, St Nicholas. Coordinates before the site's rotation. Horizontal axes
@@ -25,11 +26,12 @@ export function piercedWall(f,left,right,height,holes,depth=.92,floor=0){
     if(lights){
       // A reverse face and stone mullions behind the existing glass.
       f.arch('glass',0x61727a,x,y,-.12,width,h,rise,0,stone,true);
-      for(let i=1;i<lights;i++){
-        const u=width*i/lights-r;
-        const head=spring+rise*Math.sqrt((4-(1+Math.abs(u/r))**2)/3);
-        f.box('bandStone',stone,x+u,(y+head)/2,-.22,.096,head-y,.22);
-      }
+      for(let i=1;i<lights;i++)
+        f.box('bandStone',stone,x+width*i/lights-r,(y+spring)/2,-.22,.096,spring-y,.22);
+      // Stop the uprights below the lobes. Mirror the exterior mouldings
+      // about the glazing, keeping each reverse face in its own reveal.
+      const reverse=elevation(f,(u,v,d)=>[x-u,v,-.08-d]);
+      pointedHead(reverse,0,spring,width,rise,0,stone,lights);
       f.box('bandStone',stone,x,y-.05,back,width+.36,.14,.36);
     }
     for(const s of [-1,1]){
@@ -271,13 +273,60 @@ function retable(b,x,z,width,base,height,side){
   box(0,.972,.069,.009,.1,.32);
 }
 
+// H03 shows three fluted supports in the south half. D01 looks between
+// the two inner shafts. Their positions are estimated jointly. The north
+// half and the underside of the gallery are inferred by symmetry.
+function galleryArcade(b){
+  const f=elevation(b);
+  function column(x,z,r){
+    const courses=[[.24,1.39],[1.015,1.39],[1.072,1.47],[1.125,1.36],[1.17,1.08],
+      [1.208,1.13],[1.246,1],[3.154,1],[3.188,1.09],[3.217,1],[3.376,1.42],[3.419,1.46]];
+    turn(b,x,z,courses.map(([y,k])=>[y,r*k,stone]),16);
+    for(let i=0;i<16;i++){
+      const a=i*pi/8;
+      turn(b,x+r*Math.cos(a),z+r*Math.sin(a),[[1.22,0],[1.259,r*.087,stone],
+        [3.14,r*.087,stone],[3.178,0,stone]],6);
+    }
+    for(const [y,w,h] of [[3.449,3.13,.071],[3.506,3.51,.073]])
+      f.box('bandStone',stone,x,y,z,w*r,h,w*r);
+  }
+  function span([x,z],[u,v]){
+    const length=Math.hypot(u-x,v-z),edge=elevation(b,wall(x,z,Math.atan2(v-z,u-x)));
+    const point=i=>[i*length/16,3.542+Math.sqrt(i*(16-i))*.132];
+    for(let i=0;i<16;i++){
+      const a=point(i),c=point(i+1);
+      for(const side of [-.232,.232]){
+        const q=[[...a,side],[...c,side],[c[0],5.03,side],[a[0],5.03,side]];
+        edge.quad('render',shell,...(side>0?q:q.reverse()));
+      }
+      edge.quad('render',shell,[...a,-.232],[...c,-.232],[...c,.232],[...a,.232]);
+    }
+  }
+  // Project the central deck out over its forward pair of shafts.
+  f.box('boards',wood,-12.224,5.24,0,1.352,.45,8.66);
+  const inner=[-11.91,4.02];
+  span([inner[0],-inner[1]],inner);
+  for(const s of [-1,1]){
+    const a=[inner[0],s*inner[1]],c=[-13.13,s*5.60],d=[-13.22,s*7.30];
+    column(...a,.293);
+    column(...c,.173);
+    column(...d,.166);
+    span(a,c);
+    span(c,d);
+    // Fill the triangular joint between the return and the rectangular loft.
+    for(const y of [5.015,5.465]){
+      const p=[-11.548,y,s*4.33],q=[-12.9,y,s*4.33],r=[-12.9,y,s*5.947];
+      f.quad('boards',wood,p,q,r,r);
+    }
+    f.quad('boards',wood,[-11.548,5.015,s*4.33],[-12.9,5.015,s*5.947],
+      [-12.9,5.465,s*5.947],[-11.548,5.465,s*4.33]);
+  }
+}
+
 function greatOrgan(b){
   const d=elevation(b,wall(-14.7,0,-pi/2));
   d.box('boards',wood,0,5.24,0,18.2,.45,3.6);
-  for(const z of [-7.3,-3.26,3.26,7.3]){
-    turn(b,-13.22,z,[[.24,.38],[.85,.38,stone],[.96,.265,stone],[4.38,.265,stone],
-      [4.56,.39,stone],[4.8,.46,stone],[5.04,.46,stone]],12);
-  }
+  galleryArcade(b);
   // Projecting central rail above the nave entrance in H01 and H07.
   for(let i=0;i<12;i++){
     const width=4.2-i*.099;
@@ -330,15 +379,27 @@ function pulpit(b,f){
 // D18 and H09 show loose chairs forward of the benches. This is the
 // photographed arrangement as an estimate, including a clear axial gap.
 function chairs(f){
-  for(const side of [-1,1])for(let row=0;row<4;row++)for(let i=0;i<3;i++){
-    const x=2.37+.892*row,z=side*(1.318+.54*i);
-    const box=(u,y,v,w,h,d)=>f.box('boards',wood,x+u,y,z+v,w,h,d);
+  function seat(x,z,sideways=false){
+    const box=(u,y,v,w,h,d)=>sideways
+      ?f.box('boards',wood,x+v,y,z-u,d,h,w)
+      :f.box('boards',wood,x+u,y,z+v,w,h,d);
     for(const s of [-1,1]){
       box(.18,.485,s*.194,.042,.49,.042);
       box(-.18,.729,s*.194,.039,.978,.039);
     }
     box(0,.708,0,.446,.071,.424);
     box(-.184,1.002,0,.046,.447,.394);
+  }
+  for(const side of [-1,1])for(let row=0;row<4;row++)for(let i=0;i<3;i++)
+    seat(2.37+.892*row,side*(1.318+.54*i));
+  // H03 and D01 show loose chairs and kneelers on the south side of
+  // the gallery. The wider cross aisle between pew banks stays clear.
+  for(const x of [-11.49,-10.89,-10.29,-9.69,-9.09,-8.49])seat(x,5.711,true);
+  for(const z of [6.875,7.991]){
+    f.box('boards',wood,-7.22,.317,z,.634,.159,1.067);
+    f.box('boards',wood,-7.35,1.027,z,.334,.109,1.067);
+    for(const off of [-.466,.466])
+      f.box('boards',wood,-7.35,.685,z+off,.301,.607,.097);
   }
 }
 
@@ -366,10 +427,10 @@ function southEntrance(b,open){
     }
   }
   head(f,0,2.37,4.08,1.44,.91,5.97);
-  doors.box('render',shell,0,1.86,-.12,.15,3.72,.24);
+  doors.box('render',shell,0,1.86,-.12,.29,3.72,.24);
   for(const s of [-1,1]){
-    const u=.77*s;
-    doors.box('render',shell,s*1.9175,2.92,-.12,.905,5.84,.24);
+    const u=.84*s;
+    doors.box('render',shell,s*1.9525,2.92,-.12,.835,5.84,.24);
     head(doors,u,.695,2.91,.69,.24,3.72);
     doors.arch('boards',wood,u,2.69,-.04,1.39,.91,.69,0,wood,false);
     doors.box('joinery',wood,u,2.695,0,1.46,.115,.19);
@@ -377,7 +438,7 @@ function southEntrance(b,open){
       doors.box('joinery',wood,u+side*.687,1.55,0,.052,2.66,.15);
     const folded=open&&s===1;
     // Swing one complete leaf about its outer jamb into the recess.
-    const leaf=folded?elevation(b,wall(-6.735,13.425,pi*1.303)):doors;
+    const leaf=folded?elevation(b,wall(-6.805,13.425,pi*1.323)):doors;
     const cx=folded?.695:u,z=folded?0:-.044;
     leaf.box('boards',wood,cx,1.437,z,1.39,2.39,.077);
     for(const side of [-1,1])for(const h of [.876,2.005])
@@ -393,7 +454,8 @@ function southEntrance(b,open){
       return [c*t,4.19+d*t,z];
     };
     const course=(r1,z1,r2,z2)=>doors.quad('bandStone',stone,pt(i,r1,z1),pt(i+1,r1,z1),pt(i+1,r2,z2),pt(i,r2,z2));
-    course(0,0,.42,.05);
+    doors.quad('render',shell,pt(i,0,0),pt(i+1,0,0),pt(i+1,.444,0),pt(i,.444,0));
+    course(.444,0,.42,.05);
     course(.42,.05,.32,.047);
     course(.32,.047,.32,-.24);
     course(.32,-.24,0,-.24);
@@ -434,6 +496,14 @@ function southEntrance(b,open){
       for(let i=0;i<12;i++)arch.strip('bandStone',stone,pt(i),pt(i+1),.034,.22);
       arch.box('bandStone',stone,s*2.37,9.38,0,.16,6.48,.16);
     }
+  }
+
+  // Fixed brackets beside the balcony and door on the H05 and D01 walls.
+  for(const side of [-1,1]){
+    for(const [y,w,h,d] of [[6.205,.242,.184,.36],[6.392,.412,.216,.5],[6.54,.609,.104,.604]])
+      f.box('carvedStone',stone,side*3.127,y,d/2-.026,w,h,d);
+    f.box('joinery',wood,side*3.35,3.765,.107,.321,.762,.224);
+    f.box('joinery',wood,side*3.35,3.848,.119,.672,.337,.239);
   }
 
   // H03 and D01 show the same narrow case east of the double door.

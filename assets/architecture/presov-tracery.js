@@ -1,7 +1,31 @@
 import {profiledRib} from './gothic.js';
+const pi=Math.PI,tau=2*pi;
+
+// The same cutwork faces the street and the church interior.
+export function pointedHead(f,x,spring,w,rise,z,trim,count){
+  if(count===5){
+    flowingHead(f,x,spring,w,rise,trim);
+    return;
+  }
+  // Lobed heads rise above each mullion. The central light reaches into
+  // the tracery of the five-light portal window.
+  const step=w/count;
+  for(let k=0;k<count;k++){
+    const cx=x+(k+.5-count/2)*step,lift=.04;
+    const at=u=>[cx+step*.485*Math.cos(u),spring+step*.5*Math.sin(u)+lift];
+    for(let j=0;j<12;j++)f.strip('carvedStone',trim,at(j*pi/12),at((j+1)*pi/12),z+.132,.076);
+    for(let j=0;j<3;j++)f.ring('carvedStone',trim,cx+.17*step*Math.sin(j*tau/3),
+      spring+lift+.066+.17*step*Math.cos(j*tau/3),z+.127,step*.214,.043,10);
+  }
+  for(const i of [-1,0,1]){
+    const cx=x+i*w*.186,cy=spring+rise*(i?.347:.66),r=w*(i?.136:.109);
+    f.ring('carvedStone',trim,cx,cy,z+.14,r,.068,18);
+    for(let k=0;k<4;k++)f.ring('carvedStone',trim,cx+.55*r*Math.cos(k*pi/2),cy+.55*r*Math.sin(k*pi/2),z+.144,r*.39,.047,9);
+  }
+}
+
 // South porch window, PO-WM-153985169. Profile each rib in section so
 // the reveals and the bead cast different shadows on the glazing.
-const pi=Math.PI;
 const profile=[[-.65,.074],[-.5,.152],[-.19,.196],[.19,.196],[.5,.152],[.65,.074]];
 export function flowingHead(f,x,y,w,h,trim){
   const unit=w/5;
