@@ -1,0 +1,16 @@
+{
+  "mesh": "eee187a6b9bff66d35d7f8af3092d72889580cf665beee9e3ffa48db5892e547",
+  "stations": "1fc78fc5e53cd967142207a64f3fbe90c84cfc9f019c76f570523138607f870c",
+  "views": {
+    "LM-MARG-08": {
+      "Photo": "687aa49de6a38bd4cc9c3c9fb081559cc76cbc019233516e09b6a7b47b7a6d0d",
+      "WebGL": "700312ae1003730204a4ebaa37d90659336569f25ca0ea7699ca5fdd0daa1f77",
+      "Blender Cycles": "273e97f6e4f7b7425438a4f303d216ddb68857a45a0c17aa2eb24edbff8c92cc"
+    },
+    "LM-155": {
+      "Photo": "54216c4c7894e95b5a1947e6533e00f2372b8423a84d8ff012327352c636baba",
+      "WebGL": "8053be19106e71c2231d2c45919e6c34bb4ae5faf23a8a29f84f17b2554c7752",
+      "Blender Cycles": "d330f6aa38681dceb7e8de3924f9ee48ce8afb1ba8c4cfc47d489cdeaa15a829"
+    }
+  }
+}

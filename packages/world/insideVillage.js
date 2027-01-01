@@ -94,7 +94,7 @@ function seat(P,x,z,brass){
   }
  }
 }
-export function shell(P,i,study=false,isolated=false){
+export function shell(P,i,study=false,isolated=false,sanctuary=null){
  const [u,v,h,a]=frames[i]
  P.frame(u,v,a,h)
  const {block:B,face:F,round:D,turned:rot}=P
@@ -112,6 +112,7 @@ export function shell(P,i,study=false,isolated=false){
  function gate(z,w,H,d=.38,col=oak){
   for(let s of [-1,1]){
    solid(s*(w/2+.072),z,.144,d,-.04,H,col,'oak')
+   if(i===2&&sanctuary)continue
    if(study&&i===0)continue // open leaves folded behind the vestibule
    B('oak',col,s*(w/2-.05),H*.48,z-.53,w*.47,H*.96,.069,s*half,true)
    for(let y of [.79,H*.64])B('metal',brass,s*(w/2-.098),y,z-.53,.065,.072,.87)
@@ -271,14 +272,17 @@ export function shell(P,i,study=false,isolated=false){
   // Tower passage, nave and the two oblique sides of the sanctuary.
   for(let s of [-1,1]){
    solid(3.74*s,0,1.02,8.5,-.96,10.82,white,'wall',[0,s>0?1:3])
-   exterior(s>0?1:3,6.22*s,-13.73,.66,19.5,-.6,9.72)
+   exterior(s>0?1:3,6.22*s,-13.73,.66,19.5,-.6,9.72+(sanctuary?.roof?.eave??0))
    exterior(s>0?1:3,4.84*s,-25,.65,8.55,-.5,9.41)
    solid(5.4*s,-23.13,2.12,.71,-.3,9.5)
    for(let z of [-6.21,-11.37,-16.53,-21.69]){
     lightWindow(s*5.86,z,5.45,1.46,4.83,-s*half)
     B('wall',white,s*5.79,3.12,z-1.83,.45,6.05,.58)
    }
-   solid(4.5*s,-20.53,3.01,.74,0,9.5)
+   if(sanctuary){
+    const inner=sanctuary.radius-.015
+    solid((6+inner)*.5*s,-20.5,6-inner,.78,0,9.5)
+   }else solid(4.5*s,-20.53,3.01,.74,0,9.5)
    for(let k=0;k<11;k++){
     const z=-6.33-k*1.14
     retired(()=>{
@@ -298,22 +302,36 @@ export function shell(P,i,study=false,isolated=false){
   }
   retired(()=>B('wall',white,0,(10.82+26.003)/2,0,8.5,26.003-10.82,8.5,0,true,1,[0,1,2,3]))
   P.rect(0,(10.82+26.003)/2,0,8.5,26.003-10.82,8.5)
-  B('stone',0xb5a282,0,-.128,4.55,2.68,.21,.52)
-  // Behind the lowest recessed lancet retain the full passage clearance.
-  for(const s of [-1,1])solid(s*(8.5+2.07)/4,3.94,(8.5-2.07)/2,.62,-.8,3.58,white,'wall',[0])
-  retired(()=>solid(0,3.94,8.5,.62,3.58,10.82,white,'wall',[0]))
-  P.rect(0,7.2,3.94,8.5,7.24,.62)
-  gate(3.91,2.06,3.52)
-  arch(0,3.97,2.51,2.07,1.08,4.09,.66,white,0xceb997)
+  if(sanctuary){
+   // LM-MARG-08. A continuous stone step runs under both plinths.
+   // The paving beyond the mat and hidden ends of the step are estimates.
+   B('stone',0xb5a282,0,-.018,4.292,8.48,.096,.31)
+   B('stone',0xb5a282,0,-.11,5.31,8.48,.088,1.85)
+   // Behind the lowest recessed lancet retain the full passage clearance.
+   for(const s of [-1,1])solid(s*(8.5+2.07)/4,3.94,(8.5-2.07)/2,.62,-.8,3.59,white,'wall',[0])
+   retired(()=>solid(0,3.94,8.5,.62,3.59,10.82,white,'wall',[0]))
+   P.rect(0,7.205,3.94,8.5,7.23,.62)
+   gate(3.91,2.06,3.52)
+   arch(0,3.95,2.51,2.07,1.08,3.59,.60,white,0xceb997)
+  }else{
+   B('stone',0xb5a282,0,-.128,4.55,2.68,.21,.52)
+   // Behind the lowest recessed lancet retain the full passage clearance.
+   for(const s of [-1,1])solid(s*(8.5+2.07)/4,3.94,(8.5-2.07)/2,.62,-.8,3.58,white,'wall',[0])
+   retired(()=>solid(0,3.94,8.5,.62,3.58,10.82,white,'wall',[0]))
+   P.rect(0,7.2,3.94,8.5,7.24,.62)
+   gate(3.91,2.06,3.52)
+   arch(0,3.97,2.51,2.07,1.08,4.09,.66,white,0xceb997)
+  }
   crosswall(0,-4.14,13.1,.58,5.77,9.74,6.33)
   arch(0,-4.1,3.82,6.29,1.97,6.03,.63)
   exterior(2,0,-28.96,9.98,.61,-.5,9.42)
   B('marble',0xbc885f,0,.02,-12.3,12.07,.2,22.11)
-  B('marble',0xbb9475,0,.02,.2,7.63,.2,8.21)
+  if(sanctuary)B('marble',0xbb9475,0,.018,1.4525,7.63,.196,5.395)
+  else B('marble',0xbb9475,0,.02,.2,7.63,.2,8.21)
   B('marble',0xd9b07f,0,.2,-21.25,10.07,.16,.71)
   B('marble',0xc59b6b,0,.2,-25.22,9.89,.48,7.53)
   retired(()=>B('marble',0x951925,0,.126,-12.4,1.82,.018,16.38))
-  arch(0,-20.5,4.26,6.11,3.65,9.72,.78,white,0xe5dcca,0,true)
+  arch(0,-20.5,sanctuary?.spring??4.26,sanctuary?2*sanctuary.radius:6.11,sanctuary?.rise??3.65,9.72,.78,white,0xe5dcca,0,true)
   vaulted(-20.6,-4.34,5.99,6.18,3.39,4)
   vaulted(-28.92,-20.48,4.55,6.32,2.91,3)
   retired(()=>{

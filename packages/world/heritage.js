@@ -10,7 +10,10 @@ const {PI,sin,cos}=Math,half=PI/2
 export const landmarkIds=['manor','sophia','margaret','chapel']
 export const frames=places.map(p=>p.slice())
 frames[3][3]-=half
-export function landmarks(maps,groups,solids,modern,isolated=false){
+export function landmarks(maps,groups,solids,modern,isolated=false,reconstruction=null){
+ // The calibrated parish has its own frame, doorway and south wall. Never
+ // mix those into the village geometry indexed by the baked lighting.
+ if(reconstruction&&!(modern&&isolated))throw Error("Parish reconstruction requires a modern isolated scene")
  // One material history per building. Strengths are visual estimates,
  // separate from pigment and independent of temporary wetness.
  const profiles=modern?[
@@ -47,7 +50,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
     {source:'M03',point:brush.xyz(-4.25,1.86,-.59),radius:2.67,height:3.9,amount:.94},
    ]
   }
-  if(modern)shell(brush,i,study,isolated)
+  if(modern)shell(brush,i,study,isolated,reconstruction)
  }
  const lime=modern?0xf8f0de:0xe1d4b6, band=modern?0xd7c59c:0xcfbc95, dark=0x352c24,iron=0x232e32,lead=0x4e6667,window=0x243237
  function bay(x,y,z,w,h,a=0,arch=false,ped=false,door=false,grille=false,light=''){
@@ -414,6 +417,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
  if(!modern)B('wall',cream,.1,4.5,-25,10.14,10.05,8.53,0,true,.82,[0,1,2,3])
  R('metal',lead,0,9.4,-25,11,9.6,3,.15,4)
  for(let j of [-1,1])for(let z of [-6.21,-11.37,-16.53,-21.69]){
+   if(reconstruction&&j>0&&z>=-16.53)continue
    bay(j*6.55,5.5,z,1.33,5,j*half,true,false,false,true)
    B('wall',cream,j*6.82,3.22,z-2.22,1.12,7.26,1.01,0,true,.82,[0,2,j>0?1:3])
  }
@@ -458,7 +462,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
  if(modern){
   const chapel=groups[isolated?3:2]
   for(const g of new Set([groups[2],chapel]))g.children.forEach(pigment)
-  parishFinish(maps,groups[2],2,frames[2],solids,coats[2])
+  parishFinish(maps,groups[2],2,frames[2],solids,coats[2],reconstruction)
   parishFinish(maps,chapel,3,frames[3],solids,coats[3])
  }
 }
