@@ -427,11 +427,12 @@ function southEntrance(b,open){
     }
   }
   head(f,0,2.37,4.08,1.44,.91,5.97);
-  doors.box('render',shell,0,1.86,-.12,.29,3.72,.24);
+  const centre=.84,halfDoor=.695,jamb=centre+halfDoor,halfRecess=2.37;
+  doors.box('render',shell,0,1.86,-.12,2*(centre-halfDoor),3.72,.24);
   for(const s of [-1,1]){
-    const u=.84*s;
-    doors.box('render',shell,s*1.9525,2.92,-.12,.835,5.84,.24);
-    head(doors,u,.695,2.91,.69,.24,3.72);
+    const u=centre*s;
+    doors.box('render',shell,s*(jamb+halfRecess)/2,2.92,-.12,halfRecess-jamb,5.84,.24);
+    head(doors,u,halfDoor,2.91,.69,.24,3.72);
     doors.arch('boards',wood,u,2.69,-.04,1.39,.91,.69,0,wood,false);
     doors.box('joinery',wood,u,2.695,0,1.46,.115,.19);
     for(const side of [-1,1])
@@ -445,8 +446,8 @@ function southEntrance(b,open){
       leaf.box('joinery',wood,cx+side*.322,h,z+.043,.537,.916,.052);
   }
   // Pierce the roundel through the full screen between the arched heads.
-  doors.box('render',shell,0,5.25,-.12,2.93,1.18,.24);
-  for(const s of [-1,1])doors.box('render',shell,s*.9675,4.19,-.12,.995,.94,.24);
+  doors.box('render',shell,0,5.25,-.12,2*jamb,1.18,.24);
+  for(const s of [-1,1])doors.box('render',shell,s*(jamb+.47)/2,4.19,-.12,jamb-.47,.94,.24);
   for(let i=0;i<32;i++){
     const pt=(k,r,z)=>{
       const c=Math.cos(k*pi/16),d=Math.sin(k*pi/16);

@@ -128,3 +128,18 @@ test('The south entrance opens from the nave into the porch beneath a pierced or
       assert.equal(first([-5.27,4.94,z],[-5.27,7.02,z],mesh),'south.oratory');
   }
 });
+
+test('The south screen meets both outer jambs up to the oratory floor',()=>{
+  for(const dx of [-1.5,1.5])for(const y of [4.21,5.19]){
+    const x=-5.27+dx;
+    assert.equal(first([x,y,13.25],[x,y,14.13]),'south.threshold');
+  }
+});
+
+test('The gallery has three columns on each return with paving under every base',()=>{
+  for(const side of [-1,1])for(const [x,v] of [[-11.91,4.02],[-13.13,5.60],[-13.22,7.30]]){
+    const z=side*v;
+    assert.equal(first([x-.67,1.8,z],[x+.67,1.8,z]),'gallery.west');
+    assert.equal(first([x,.25,z],[x,.235,z]),'pavement');
+  }
+});
