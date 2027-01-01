@@ -88,4 +88,6 @@ The selection records each use and its limits. Only the listed comparison camera
 
 ## Review
 
+[Visitor walk-through and independent findings](accuracy/walk/README.md) · [41 photo and render comparisons](accuracy/walk/all.webp) · [Revised sanctuary](accuracy/walk/choir.webp)
+
 [Findings, limitations and review history](review.md)

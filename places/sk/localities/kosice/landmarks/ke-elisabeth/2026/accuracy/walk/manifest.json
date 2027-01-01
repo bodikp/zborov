@@ -1,0 +1,4197 @@
+{
+  "scope": "Provisional fit cameras and unscored eye-level inspections. No final review or realism. Original images only resized and oriented in the comparisons, except the linked-only sources.",
+  "sources": {
+    "KE-WM-11119311": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:KlenbaSv%C3%A4tyne.jpg",
+      "credit": "Of",
+      "license": "Public domain",
+      "date": "2010-07-31",
+      "photoSha256": "24bf7e4777e88910674dcd803bcf7b38efd0ba1d7d9bb42b508de9504c6c404c",
+      "displaySize": [
+        2816,
+        2112
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 15,
+        "meanPercentWidth": 0.8718958852796367,
+        "maxPercentWidth": 1.8808025279896725,
+        "worstMark": [
+          72.7,
+          21.38,
+          -9.5,
+          1415,
+          1680.2
+        ],
+        "maxPixels": 52.96339918818918
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 0.94769073162987,
+        "maxPercentWidth": 1.072956955546785,
+        "worstMark": [
+          61.4,
+          23.51,
+          -9.5,
+          1417.4,
+          154.9
+        ],
+        "maxPixels": 30.214467868197467
+      }
+    },
+    "KE-WM-11243155": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:R%C3%A1kociKrypta.jpg",
+      "credit": "Of",
+      "license": "Public domain",
+      "date": "2010-08-20",
+      "photoSha256": "045cafe637528975a207b2694b18f43ea42635dea702e6989dcc076efabfb591",
+      "displaySize": [
+        2816,
+        2112
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 9,
+        "meanPercentWidth": 0.395821095851724,
+        "maxPercentWidth": 0.6485134584131956,
+        "worstMark": [
+          50.1217,
+          -3.335,
+          -19.9432,
+          939.84,
+          1133.44
+        ],
+        "maxPixels": 18.262138988915588
+      },
+      "checks": {
+        "n": 3,
+        "meanPercentWidth": 1.4418943690717272,
+        "maxPercentWidth": 1.7615595167006648,
+        "worstMark": [
+          50.1217,
+          -3.335,
+          -18.4567,
+          1531.2,
+          1126.4
+        ],
+        "maxPixels": 49.605515990290726
+      }
+    },
+    "KE-WM-131361300": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv._Al%C5%BEbety_-_kazate%C4%BEnica_-1.jpg",
+      "credit": "Ladislav Luppa",
+      "license": "CC BY-SA 4.0",
+      "date": "2023-04-26",
+      "photoSha256": "d141df3f9647d968321839a5276c32329b0e00cf24686a8264308cec7fa9c667",
+      "displaySize": [
+        2776,
+        4306
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 10,
+        "meanPercentWidth": 0.958897448325976,
+        "maxPercentWidth": 1.9650428234359036,
+        "worstMark": [
+          42.37,
+          6.51,
+          -13.7,
+          560.25,
+          1948.25
+        ],
+        "maxPixels": 54.549588778580684
+      },
+      "checks": {
+        "n": 3,
+        "meanPercentWidth": 1.652542987187511,
+        "maxPercentWidth": 3.090892108986678,
+        "worstMark": [
+          44,
+          6.2,
+          -13.7,
+          1014.5,
+          2064.33
+        ],
+        "maxPixels": 85.80316494547017
+      }
+    },
+    "KE-WM-41185465": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Detail_int6.JPG",
+      "credit": "Dominika Jenčová",
+      "license": "CC BY-SA 4.0",
+      "date": "2015-04-30",
+      "photoSha256": "0f1e1da158fe9e6e9b8025ce7bcfe9323bc67249f4ec5d396733799d8b51a6de",
+      "displaySize": [
+        2136,
+        3216
+      ],
+      "orientation": 6,
+      "published": true,
+      "fit": {
+        "n": 21,
+        "meanPercentWidth": 0.9182425712427758,
+        "maxPercentWidth": 1.9702242156981695,
+        "worstMark": [
+          38.69,
+          10.065,
+          2.05,
+          1320.104,
+          961.207
+        ],
+        "maxPixels": 42.0839892473129
+      },
+      "checks": {
+        "n": 5,
+        "meanPercentWidth": 2.5512335245048714,
+        "maxPercentWidth": 5.788643520445299,
+        "worstMark": [
+          38.69,
+          1.908,
+          2.05,
+          1508.4,
+          2656.7
+        ],
+        "maxPixels": 123.64542559671158
+      }
+    },
+    "KE-WM-41185472": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interier_pohl_2.JPG",
+      "credit": "Dominika Jenčová",
+      "license": "CC BY-SA 4.0",
+      "date": "2015-04-30",
+      "photoSha256": "56075eb0d1c98bc485c7ed25b7c45623d08420a99baa6d5fd94178929a88dbe0",
+      "displaySize": [
+        2136,
+        3216
+      ],
+      "orientation": 6,
+      "published": true,
+      "fit": {
+        "n": 11,
+        "meanPercentWidth": 1.3923880508579574,
+        "maxPercentWidth": 2.7026905444564013,
+        "worstMark": [
+          24.8,
+          5.76,
+          -12.99,
+          1580.6,
+          2302.5
+        ],
+        "maxPixels": 57.72947002958873
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.8980995686334001,
+        "maxPercentWidth": 3.46212642139154,
+        "worstMark": [
+          17.23,
+          5.51,
+          -9.5,
+          1260.2,
+          2361.2
+        ],
+        "maxPixels": 73.9510203609233
+      }
+    },
+    "KE-WM-43587403": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_(1).jpg",
+      "credit": "Ladislav Luppa",
+      "license": "CC BY-SA 4.0",
+      "date": "2015-09-23",
+      "photoSha256": "cd5e5630f4938ba585a880bfb2aeee2f22e34ec92479ba61324bc78265633a9a",
+      "displaySize": [
+        4608,
+        3072
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 0.8016679974035994,
+        "maxPercentWidth": 1.0793269722642387,
+        "worstMark": [
+          64.78,
+          14.29,
+          -8.314,
+          2603.5,
+          414.7
+        ],
+        "maxPixels": 49.73538688193612
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.9157182911262056,
+        "maxPercentWidth": 2.127640725586861,
+        "worstMark": [
+          63.41,
+          2.28,
+          -6.96,
+          2784,
+          2327
+        ],
+        "maxPixels": 98.04168463504254
+      }
+    },
+    "KE-WM-43591043": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_(3).jpg",
+      "credit": "Ladislav Luppa",
+      "license": "CC BY-SA 4.0",
+      "date": "2015-09-23",
+      "photoSha256": "e71f37f180f924888a2204335962d05efc47be8c773d9ab79d53bb380d5049ac",
+      "displaySize": [
+        3072,
+        4608
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 1.8170775672604649,
+        "maxPercentWidth": 2.698082371062799,
+        "worstMark": [
+          44,
+          6.2,
+          -13.7,
+          921.6,
+          2502.4
+        ],
+        "maxPixels": 82.88509043904918
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 3.958425330519241,
+        "maxPercentWidth": 5.454516728225882,
+        "worstMark": [
+          44,
+          4.31,
+          -13.7,
+          915.2,
+          2924.8
+        ],
+        "maxPixels": 167.56275389109908
+      }
+    },
+    "KE-WM-43599052": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_(6).jpg",
+      "credit": "Ladislav Luppa",
+      "license": "CC BY-SA 4.0",
+      "date": "2015-09-23",
+      "photoSha256": "c73cfb6e21cec11e4299498fc16cbfe6b3ded72633b94f740b0aa365f53a8441",
+      "displaySize": [
+        4608,
+        3072
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 0.7056862710394153,
+        "maxPercentWidth": 1.2428803199747014,
+        "worstMark": [
+          24.8,
+          7.85,
+          -4.45,
+          556.8,
+          1977.6
+        ],
+        "maxPixels": 57.27192514443425
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 0.6975850363080711,
+        "maxPercentWidth": 1.2510397670380593,
+        "worstMark": [
+          24.8,
+          6.55,
+          -9.5,
+          2275.2,
+          2419.2
+        ],
+        "maxPixels": 57.64791246511378
+      }
+    },
+    "KE-WM-43674207": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_(9).jpg",
+      "credit": "Ladislav Luppa",
+      "license": "CC BY-SA 4.0",
+      "date": "2015-09-23",
+      "photoSha256": "de2d9956693b13aaa7c5c9185e740201d0ba6af7a9684d77461b804332ad8456",
+      "displaySize": [
+        4336,
+        2892
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 7,
+        "meanPercentWidth": 0.9521080647045929,
+        "maxPercentWidth": 1.380899419934386,
+        "worstMark": [
+          24.8,
+          5.76,
+          -6.01,
+          538.4,
+          1247.2
+        ],
+        "maxPixels": 59.87579884835498
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 0.781789845489162,
+        "maxPercentWidth": 0.791078719566418,
+        "worstMark": [
+          25.07,
+          7.945,
+          -9.5,
+          2222.2,
+          188
+        ],
+        "maxPixels": 34.30117328039988
+      }
+    },
+    "KE-WM-43743100": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_(11).jpg",
+      "credit": "Ladislav Luppa",
+      "license": "CC BY-SA 4.0",
+      "date": "2015-09-23",
+      "photoSha256": "755c13854308f39832eda069faf47ff3d86c2cb60d1c9b59e5dd30782d7cdf36",
+      "displaySize": [
+        3072,
+        4608
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 7,
+        "meanPercentWidth": 0.7059974443619673,
+        "maxPercentWidth": 1.152387003274158,
+        "worstMark": [
+          36.89,
+          5.05,
+          -24.5,
+          925,
+          2900
+        ],
+        "maxPixels": 35.40132874058214
+      },
+      "checks": {
+        "n": 3,
+        "meanPercentWidth": 2.1433501765818823,
+        "maxPercentWidth": 5.580516496130979,
+        "worstMark": [
+          38.7,
+          0.12,
+          -24.5,
+          1422,
+          4421
+        ],
+        "maxPixels": 171.43346676114368
+      }
+    },
+    "KE-WM-62898223": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv._Al%C5%BEbety_-_Organ.jpg",
+      "credit": "Ladislav Luppa",
+      "license": "CC BY-SA 4.0",
+      "date": "2017-09-27",
+      "photoSha256": "ac5cc6f91a78c742331049265f4e9f86cc56bc2001c4127f6fd25fc5c034bde1",
+      "displaySize": [
+        3072,
+        4608
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 0.9665507746556742,
+        "maxPercentWidth": 2.209494722681439,
+        "worstMark": [
+          24.8,
+          7.85,
+          -14.55,
+          2745.6,
+          3174.4
+        ],
+        "maxPixels": 67.87567788077381
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.830210599729785,
+        "maxPercentWidth": 2.8148273877976973,
+        "worstMark": [
+          23.57,
+          14.047,
+          -9.5,
+          1529.6,
+          2028.8
+        ],
+        "maxPixels": 86.47149735314525
+      }
+    },
+    "KE-WM-81303443": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_R%C3%A1kocziho_krypta.jpg",
+      "credit": "Ladislav Luppa",
+      "license": "CC BY-SA 4.0",
+      "date": "2019-07-18",
+      "photoSha256": "3943059aab3d6beba87c87cc3815daad0b20400445d967ead298e1427b60450e",
+      "displaySize": [
+        4608,
+        3072
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 9,
+        "meanPercentWidth": 0.6531880186447822,
+        "maxPercentWidth": 2.519535498077096,
+        "worstMark": [
+          50.1217,
+          -3.335,
+          -18.4567,
+          2701.44,
+          1157.76
+        ],
+        "maxPixels": 116.10019575139258
+      },
+      "checks": {
+        "n": 3,
+        "meanPercentWidth": 0.8728321369309561,
+        "maxPercentWidth": 1.236231429653378,
+        "worstMark": [
+          49.185,
+          -4.76,
+          -20.9615,
+          887.04,
+          2396.16
+        ],
+        "maxPixels": 56.965544278427664
+      }
+    },
+    "KE-WM-10959273": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pohlad_od_juhu_Dom_-_Kosice.jpg",
+      "credit": "Of",
+      "license": "Public domain",
+      "date": "2010-07-12",
+      "photoSha256": "d7999270ac991bac2cdae3cfbbbf79d8c834abc7f45acb700f4bd352dc770a6f",
+      "displaySize": [
+        267,
+        336
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 6,
+        "meanPercentWidth": 1.39669028585522,
+        "maxPercentWidth": 2.723827127858361,
+        "worstMark": [
+          61.4,
+          28.2,
+          -4,
+          183,
+          138
+        ],
+        "maxPixels": 7.272618431381824
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 4.151715496489925,
+        "maxPercentWidth": 4.864933269072737,
+        "worstMark": [
+          20,
+          42,
+          -17.7,
+          77,
+          100
+        ],
+        "maxPixels": 12.989371828424208
+      }
+    },
+    "KE-WM-11083245": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SevernyPortal.jpg",
+      "credit": "Of",
+      "license": "Public domain",
+      "date": "2010-07-31",
+      "photoSha256": "48f80d32a79efdf4975f0641f886c1f9067d4649174abae7e25b9bf8ba7f254a",
+      "displaySize": [
+        2112,
+        2816
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 0.6758742853810659,
+        "maxPercentWidth": 1.209793231515674,
+        "worstMark": [
+          38.7,
+          7.48,
+          -26.01,
+          1130.8,
+          1007.6
+        ],
+        "maxPixels": 25.550833049611036
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.3861928165717208,
+        "maxPercentWidth": 1.5208717269701906,
+        "worstMark": [
+          38.6,
+          0.15,
+          -25.4,
+          1144,
+          2710.4
+        ],
+        "maxPixels": 32.120810873610424
+      }
+    },
+    "KE-WM-11119443": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ju%C5%BEn%C3%BD%C5%A0t%C3%ADt.jpg",
+      "credit": "Of",
+      "license": "Public domain",
+      "date": "2010-07-31",
+      "photoSha256": "8b3fedc6c69345118c2bd5b3fa7abc29077a7060e73b36ece7f685c32b3185a3",
+      "displaySize": [
+        2816,
+        2112
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 7,
+        "meanPercentWidth": 1.7347835517977932,
+        "maxPercentWidth": 2.8793373552336754,
+        "worstMark": [
+          41.68,
+          11.14,
+          12.54,
+          2252.8,
+          1079.5
+        ],
+        "maxPixels": 81.0821399233803
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 3.43791085362107,
+        "maxPercentWidth": 3.62425342868457,
+        "worstMark": [
+          41.7,
+          14,
+          11.9,
+          2129.6,
+          768.5
+        ],
+        "maxPixels": 102.0589765517575
+      }
+    },
+    "KE-WM-11314642": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv._Al%C5%BEbety,_Ko%C5%A1ice.jpg",
+      "credit": "Of",
+      "license": "Public domain",
+      "date": "2010-08-20",
+      "photoSha256": "007d7dc11b4e64cf875587f6f33588f5edf3d9a1f4c30e32cf78a4d7075b7d0c",
+      "displaySize": [
+        2112,
+        2816
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 11,
+        "meanPercentWidth": 1.7364918852643243,
+        "maxPercentWidth": 4.5347245480445535,
+        "worstMark": [
+          15.9,
+          42,
+          -21.8,
+          519.2,
+          954.8
+        ],
+        "maxPixels": 95.77338245470096
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 2.1036354865487867,
+        "maxPercentWidth": 2.246826166096479,
+        "worstMark": [
+          20,
+          26,
+          7.1,
+          1773.2,
+          1394.8
+        ],
+        "maxPixels": 47.45296862795764
+      }
+    },
+    "KE-WM-11372359": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:D%C3%B3m_a_Kostol_sv%C3%A4t%C3%A9ho_Michala.JPG",
+      "credit": "Rl91",
+      "license": "GFDL",
+      "date": "2010-05-23",
+      "photoSha256": "113a92effc0dd35d99f70d9b64f666bd125ae2ecc396488a08d87d8b2b83b3f9",
+      "displaySize": [
+        3456,
+        2304
+      ],
+      "orientation": 1,
+      "published": false,
+      "fit": {
+        "n": 16,
+        "meanPercentWidth": 1.474228701437264,
+        "maxPercentWidth": 3.0628164180188744,
+        "worstMark": [
+          52.181,
+          30.35,
+          32.164,
+          2244.414,
+          284.69
+        ],
+        "maxPixels": 105.85093540673229
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.7956869828201405,
+        "maxPercentWidth": 2.998153332404234,
+        "worstMark": [
+          20,
+          45.844,
+          -17.803,
+          748.8,
+          525.6
+        ],
+        "maxPixels": 103.61617916789034
+      }
+    },
+    "KE-WM-11395408": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_changed.jpg",
+      "credit": "Dóm_svätej_Alžbety.jpg: Rl91 derivative work: —DerHexer (Talk)",
+      "license": "GFDL",
+      "date": "2010-09-06",
+      "photoSha256": "6db68b469f9e28d881725eadd6845e7093b81c7bd69737ca370c00353a0d6c7d",
+      "displaySize": [
+        2000,
+        1333
+      ],
+      "orientation": 1,
+      "published": false,
+      "fit": {
+        "n": 10,
+        "meanPercentWidth": 1.4285103093438825,
+        "maxPercentWidth": 2.595745821267697,
+        "worstMark": [
+          15.9,
+          42,
+          -21.8,
+          812.5,
+          437.5
+        ],
+        "maxPixels": 51.914916425353944
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.6986741537035446,
+        "maxPercentWidth": 3.11523987013947,
+        "worstMark": [
+          20,
+          34.5,
+          3,
+          1383.3,
+          433.3
+        ],
+        "maxPixels": 62.3047974027894
+      }
+    },
+    "KE-WM-139698967": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Elisabeth_Cathedral.jpg",
+      "credit": "Pedro",
+      "license": "CC BY 2.0",
+      "date": "2018-06-24",
+      "photoSha256": "ad2e2bdd6b8192dc90ec28aaf754e107a5eb6590a075a13a5a433645e52e144f",
+      "displaySize": [
+        3696,
+        2448
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 0.8263075721079248,
+        "maxPercentWidth": 1.5442632035328852,
+        "worstMark": [
+          16,
+          13.1,
+          -9.5,
+          2320.3,
+          1778.5
+        ],
+        "maxPixels": 57.075968002575436
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.5407348727242374,
+        "maxPercentWidth": 1.7204367300809777,
+        "worstMark": [
+          16,
+          5.2,
+          -9.5,
+          2344.9,
+          2148.2
+        ],
+        "maxPixels": 63.58734154379294
+      }
+    },
+    "KE-WM-192132": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kosice_-_St._Elisabeth_Cathedral_1.JPG",
+      "credit": "Maros M r a z (:sk:user:Maros)",
+      "license": "CC BY-SA 3.0",
+      "date": "2004-08",
+      "photoSha256": "9d54dec024769562dfbac74ca77b8902a8ca54405f4855b9fffe9937623baeae",
+      "displaySize": [
+        2560,
+        1920
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 9,
+        "meanPercentWidth": 0.4900582542518863,
+        "maxPercentWidth": 1.0088532515953046,
+        "worstMark": [
+          38.7,
+          55.2,
+          -9.5,
+          1188,
+          41
+        ],
+        "maxPixels": 25.826643240839797
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.5072268187433193,
+        "maxPercentWidth": 2.4921820511957753,
+        "worstMark": [
+          20,
+          45.844,
+          -17.803,
+          624,
+          490.7
+        ],
+        "maxPixels": 63.79986051061184
+      }
+    },
+    "KE-WM-192136": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kosice_-_St._Elisabeth_Cathedral_2.JPG",
+      "credit": "Maros M r a z (sk:user:Maros)",
+      "license": "CC BY-SA 3.0",
+      "date": "2004-08",
+      "photoSha256": "002c55fbc2fd6b107d742920609444d58c1bc8b08e7dd3501dae0a5461123707",
+      "displaySize": [
+        1920,
+        2566
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 9,
+        "meanPercentWidth": 3.2433609243448616,
+        "maxPercentWidth": 11.36165790977062,
+        "worstMark": [
+          16,
+          42,
+          -21.8,
+          1024,
+          644
+        ],
+        "maxPixels": 218.1438318675959
+      },
+      "checks": {
+        "n": 1,
+        "meanPercentWidth": 0.708872965328548,
+        "maxPercentWidth": 0.708872965328548,
+        "worstMark": [
+          16,
+          5.2,
+          -9.5,
+          1416,
+          2288
+        ],
+        "maxPixels": 13.610360934308124
+      }
+    },
+    "KE-WM-25282218": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_z_juhu_(1).JPG",
+      "credit": "Rl91",
+      "license": "GFDL",
+      "date": "2011-08-23",
+      "photoSha256": "ae75d3f2808db9c8bf138dcf35a7bf2f46003df1c686499233d7f34e5da9deab",
+      "displaySize": [
+        3150,
+        2304
+      ],
+      "orientation": 1,
+      "published": false,
+      "fit": {
+        "n": 7,
+        "meanPercentWidth": 0.5558490422847265,
+        "maxPercentWidth": 0.8193508986012538,
+        "worstMark": [
+          38.6,
+          14,
+          12.09,
+          1753.5,
+          1383.1
+        ],
+        "maxPixels": 25.809553305939495
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.613905740210598,
+        "maxPercentWidth": 1.828086048113367,
+        "worstMark": [
+          47.23,
+          12.9,
+          11.62,
+          2261,
+          1404.1
+        ],
+        "maxPixels": 57.58471051557106
+      }
+    },
+    "KE-WM-3915086": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kosice_-_St._Elisabeth_Cathedral.jpg",
+      "credit": "Milkod2001 (Milan Dzunda)",
+      "license": "FAL",
+      "date": "2007-04-20",
+      "photoSha256": "cd181ed4200a45c5312f60669989cd1f1d91e0017dc302123a0602de46a72057",
+      "displaySize": [
+        1031,
+        778
+      ],
+      "orientation": 1,
+      "published": false,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 1.6677482688715881,
+        "maxPercentWidth": 5.320988194263352,
+        "worstMark": [
+          73.4,
+          23.33,
+          -11.27,
+          800.7,
+          103.1
+        ],
+        "maxPixels": 54.85938828285516
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.2889385049955722,
+        "maxPercentWidth": 1.5449822211168909,
+        "worstMark": [
+          71,
+          0,
+          -5.44,
+          640.4,
+          635.9
+        ],
+        "maxPixels": 15.928766699715144
+      }
+    },
+    "KE-WM-41185511": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exterier_pohl1.JPG",
+      "credit": "Dominika Jenčová",
+      "license": "CC BY-SA 4.0",
+      "date": "2015-04-30",
+      "photoSha256": "e166cd21ed0b6ff5a3b7358c276cea6e9cb3464494c4d5027184897c069d3f59",
+      "displaySize": [
+        2136,
+        3216
+      ],
+      "orientation": 6,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 0.8059958871762517,
+        "maxPercentWidth": 1.4611020572407252,
+        "worstMark": [
+          38.7,
+          7.48,
+          -26.01,
+          900.5,
+          1350.7
+        ],
+        "maxPixels": 31.209139942661892
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 0.8034500349575224,
+        "maxPercentWidth": 0.9012772170530496,
+        "worstMark": [
+          38.7,
+          0.15,
+          -26.08,
+          900.5,
+          2446.8
+        ],
+        "maxPixels": 19.25128135625314
+      }
+    },
+    "KE-WM-53024365": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kosice_14.jpg",
+      "credit": "Scotch Mist",
+      "license": "CC BY-SA 4.0",
+      "date": "2016-07-14",
+      "photoSha256": "3b29ecfbc919276a8d594fcad73c8fa186cf5daf141e1d94776da4fdefb841a9",
+      "displaySize": [
+        4000,
+        6016
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 0.7895020356451801,
+        "maxPercentWidth": 1.024466502322818,
+        "worstMark": [
+          40.51,
+          5.05,
+          -25.65,
+          1428.6,
+          3739.9
+        ],
+        "maxPixels": 40.978660092912726
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 0.8928454110120183,
+        "maxPercentWidth": 1.390915683621194,
+        "worstMark": [
+          38.7,
+          6.121,
+          -25.995,
+          1990,
+          3464.2
+        ],
+        "maxPixels": 55.63662734484776
+      }
+    },
+    "KE-WM-53530624": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kosice_(Kassa)_-_St.Elizabeth_Cathedral_-_panoramio.jpg",
+      "credit": "jeffwarder",
+      "license": "CC BY-SA 3.0",
+      "date": "2010-08-20",
+      "photoSha256": "be92e7ea3ff05ec31a7b58a8430fa81a71441bd85484537096a095d4aae4a258",
+      "displaySize": [
+        850,
+        567
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 1.470664263943826,
+        "maxPercentWidth": 3.447762763412315,
+        "worstMark": [
+          44.2,
+          21.77,
+          -1.4,
+          286,
+          310
+        ],
+        "maxPixels": 29.305983489004678
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.6612125271588487,
+        "maxPercentWidth": 2.4598516925902656,
+        "worstMark": [
+          73.4,
+          23.33,
+          -9.5,
+          714,
+          90
+        ],
+        "maxPixels": 20.908739387017256
+      }
+    },
+    "KE-WM-54777435": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_panoramio.jpg",
+      "credit": "Mister No",
+      "license": "CC BY 3.0",
+      "date": "2011-09-17",
+      "photoSha256": "d5b902fb62c399faa32fa393b0afaa9bb617683965477ce4e129b6a54810f700",
+      "displaySize": [
+        4288,
+        3216
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 9,
+        "meanPercentWidth": 2.18552041514984,
+        "maxPercentWidth": 7.601389102641932,
+        "worstMark": [
+          66.6,
+          33.25,
+          -9.5,
+          2925.4,
+          576.5
+        ],
+        "maxPixels": 325.947564721286
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.9634351739959284,
+        "maxPercentWidth": 2.4171625887396755,
+        "worstMark": [
+          71,
+          0,
+          -5.44,
+          2701.4,
+          2934.9
+        ],
+        "maxPixels": 103.64793180515727
+      }
+    },
+    "KE-WM-57758781": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zvony_v_D%C3%B3me_sv._Al%C5%BEbety_-_panoramio.jpg",
+      "credit": "Jan Starec",
+      "license": "CC BY-SA 3.0",
+      "date": "2014-05-01",
+      "photoSha256": "820e9d3045924903c00963c4ed700642aabc263cabf449410b3e2c9baedee544",
+      "displaySize": [
+        4896,
+        3672
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 1.655951692154334,
+        "maxPercentWidth": 2.929995988547308,
+        "worstMark": [
+          19.666,
+          37.676,
+          -21.682,
+          1927.8,
+          1701.36
+        ],
+        "maxPixels": 143.4526035992762
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 2.4947384121101983,
+        "maxPercentWidth": 3.9385709885827587,
+        "worstMark": [
+          21.005,
+          36.302,
+          -21.918,
+          3635.28,
+          3604.68
+        ],
+        "maxPixels": 192.83243560101187
+      }
+    },
+    "KE-WM-73485574": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Detail_of_the_St_Elisabeth_cathedral_in_Kosice_2018-05.jpg",
+      "credit": "Szilas",
+      "license": "Public domain",
+      "date": "2018-05-23",
+      "photoSha256": "7a103e76996a3931ecba2172fa65dca52c42f8a80cfa57c2ce534c9ebdfde4d2",
+      "displaySize": [
+        648,
+        1000
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 7,
+        "meanPercentWidth": 0.9330874948399278,
+        "maxPercentWidth": 1.544483310273118,
+        "worstMark": [
+          38.6,
+          14,
+          12.09,
+          346,
+          491
+        ],
+        "maxPixels": 10.008251850569804
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.5236952070729937,
+        "maxPercentWidth": 2.007230931808901,
+        "worstMark": [
+          41.208,
+          2.26,
+          10.85,
+          452,
+          870
+        ],
+        "maxPixels": 13.006856438121678
+      }
+    },
+    "KE-WM-80649081": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Elisabeth_Cathedral_Kosice.jpeg",
+      "credit": "Ingo Mehling",
+      "license": "CC BY-SA 3.0",
+      "date": "2019-06-09",
+      "photoSha256": "bf79b804e18d7d8f3681cd61746a197d32b17a8626c352090eee52c44134bfe2",
+      "displaySize": [
+        5946,
+        4511
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 1.0250050278444673,
+        "maxPercentWidth": 1.6806344818894705,
+        "worstMark": [
+          61.4,
+          28.2,
+          -15,
+          2153.8,
+          1287.9
+        ],
+        "maxPixels": 99.93052629314792
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.164183236054621,
+        "maxPercentWidth": 1.2337621800481637,
+        "worstMark": [
+          38.7,
+          10.55,
+          -25.4,
+          4353.8,
+          3051.4
+        ],
+        "maxPixels": 73.35949922566382
+      }
+    },
+    "KE-WM-8189793": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedralkosice.JPG",
+      "credit": "Tomi90",
+      "license": "CC BY-SA 3.0",
+      "date": "2002",
+      "photoSha256": "dcbf20c2da53ca4e7c659a180488205f71fb931ca81b133bac6d5a8cb2e92ccd",
+      "displaySize": [
+        1024,
+        768
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 10,
+        "meanPercentWidth": 0.9131512317062123,
+        "maxPercentWidth": 1.85935497063059,
+        "worstMark": [
+          38.7,
+          55.2,
+          -9.5,
+          470,
+          72
+        ],
+        "maxPixels": 19.03979489925724
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 4.870901582334797,
+        "maxPercentWidth": 5.951603334613166,
+        "worstMark": [
+          32,
+          12.9,
+          11.6,
+          497.1,
+          552.5
+        ],
+        "maxPixels": 60.94441814643882
+      }
+    },
+    "KE-WM-8540696": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Elizabeth%27s_Cathedral.jpg",
+      "credit": "Tony Bowden",
+      "license": "CC BY-SA 2.0",
+      "date": "2007-06-28",
+      "photoSha256": "83adffcaeb531c1a3eb1ed64d6a88d5e19fff87a1554dc075a8e569cea6bd88d",
+      "displaySize": [
+        640,
+        480
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 11,
+        "meanPercentWidth": 1.4538455205723033,
+        "maxPercentWidth": 2.8991448934919557,
+        "worstMark": [
+          52.856,
+          30.35,
+          35.394,
+          508.812,
+          2.452
+        ],
+        "maxPixels": 18.554527318348516
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 2.5927150301848734,
+        "maxPercentWidth": 3.064816188968773,
+        "worstMark": [
+          47.23,
+          12.9,
+          11.62,
+          443,
+          343
+        ],
+        "maxPixels": 19.614823609400148
+      }
+    },
+    "KE-WM-93843435": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_St._Elizabeth%27s_Cathedral_from_Alzbetina_street.jpg",
+      "credit": "Lacpo",
+      "license": "CC BY-SA 4.0",
+      "date": "2020-01-08",
+      "photoSha256": "93c38af961381664df00d3272d1af2f356282e1f9ea52d64cd46122906ddf67d",
+      "displaySize": [
+        5343,
+        3562
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 14,
+        "meanPercentWidth": 1.1265911441855692,
+        "maxPercentWidth": 2.669877691049298,
+        "worstMark": [
+          -58.4,
+          8.72,
+          26.47,
+          5030,
+          1068
+        ],
+        "maxPixels": 142.65156503276398
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 0.5385443889856464,
+        "maxPercentWidth": 0.7243685219639601,
+        "worstMark": [
+          16,
+          5.2,
+          -9.5,
+          2671.5,
+          2760.6
+        ],
+        "maxPixels": 38.70301012853439
+      }
+    },
+    "KE-DSA-07": {
+      "sourceUrl": "https://domsvalzbety.sk/galeria/",
+      "credit": "Gallery credit · Jan William Drnek / Ikar (2024)",
+      "license": null,
+      "date": null,
+      "photoSha256": "a9e9e56f013ae0d5c583c00848ea9c20da7be6a3fc116c22577a812492489d8f",
+      "displaySize": [
+        1775,
+        2560
+      ],
+      "orientation": 1,
+      "published": false,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 0.7911675578794733,
+        "maxPercentWidth": 1.4687918072230062,
+        "worstMark": [
+          24.8,
+          7.85,
+          -14.55,
+          1106,
+          1774
+        ],
+        "maxPixels": 26.071054578208358
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.0418666123492757,
+        "maxPercentWidth": 1.6474321009741932,
+        "worstMark": [
+          23.57,
+          14.047,
+          -9.5,
+          877,
+          1447
+        ],
+        "maxPixels": 29.241919792291927
+      }
+    },
+    "KE-DSA-09": {
+      "sourceUrl": "https://domsvalzbety.sk/galeria/",
+      "credit": "Gallery credit · Jan William Drnek / Ikar (2024)",
+      "license": null,
+      "date": null,
+      "photoSha256": "0d7343f9055b0543dff6401bdb9af4d577fe3353d23438cc1768a35fad09c96b",
+      "displaySize": [
+        1775,
+        2560
+      ],
+      "orientation": 1,
+      "published": false,
+      "fit": {
+        "n": 19,
+        "meanPercentWidth": 2.6651107033732218,
+        "maxPercentWidth": 7.501187399568007,
+        "worstMark": [
+          32.592,
+          12.11,
+          -14.39,
+          96.3,
+          1051
+        ],
+        "maxPixels": 133.14607634233212
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 2.8910045295884266,
+        "maxPercentWidth": 3.8207051763909092,
+        "worstMark": [
+          44,
+          6.2,
+          -13.7,
+          627.9,
+          1752.5
+        ],
+        "maxPixels": 67.81751688093864
+      }
+    },
+    "KE-DSA-34": {
+      "sourceUrl": "https://domsvalzbety.sk/galeria/",
+      "credit": "Gallery credit · Jan William Drnek / Ikar (2024)",
+      "license": null,
+      "date": null,
+      "photoSha256": "6c375ce94307cec47cb4f148a5b9f1c65fb3741650e0fd88ac8b23b84f23441c",
+      "displaySize": [
+        2560,
+        1846
+      ],
+      "orientation": 1,
+      "published": false,
+      "fit": {
+        "n": 17,
+        "meanPercentWidth": 0.9830631836418492,
+        "maxPercentWidth": 3.9305896394064135,
+        "worstMark": [
+          71.63,
+          21.38,
+          -12.04,
+          689.1,
+          599.7
+        ],
+        "maxPixels": 100.6230947688042
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.1656717189270938,
+        "maxPercentWidth": 1.6449566272178295,
+        "worstMark": [
+          65.45,
+          21.38,
+          -4.66,
+          1245.9,
+          1365.8
+        ],
+        "maxPixels": 42.110889656776436
+      }
+    },
+    "KE-FM-335215": {
+      "sourceUrl": "https://www.freemap.sk/#map=17/48.720387/21.257877&layers=X~I&show=gallery-viewer/335215",
+      "credit": "!!! Juraj Zermegh !!!",
+      "license": "CC BY-SA 4.0",
+      "date": "2021-09-01",
+      "photoSha256": "0584f4ae5fa5af70906c532b2ac419f32c443f8f40972b378b80164d8481f00c",
+      "displaySize": [
+        1200,
+        800
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 1.0677532398476117,
+        "maxPercentWidth": 2.0730615663946774,
+        "worstMark": [
+          20.053,
+          36.92,
+          -21.918,
+          519,
+          360
+        ],
+        "maxPixels": 24.87673879673613
+      },
+      "checks": {
+        "n": 3,
+        "meanPercentWidth": 5.657707321395226,
+        "maxPercentWidth": 14.23188766342605,
+        "worstMark": [
+          22.6,
+          34.735,
+          -23.4,
+          864,
+          618
+        ],
+        "maxPixels": 170.7826519611126
+      }
+    },
+    "KE-FM-335227": {
+      "sourceUrl": "https://www.freemap.sk/#map=17/48.720352/21.258133&layers=X~I&show=gallery-viewer/335227",
+      "credit": "!!! Juraj Zermegh !!!",
+      "license": "CC BY-SA 4.0",
+      "date": "2021-09-01",
+      "photoSha256": "84a23134b17922ffc493a1f237aada53e280f015c3fa700daf9044737a8e9039",
+      "displaySize": [
+        683,
+        1024
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 10,
+        "meanPercentWidth": 0.7584357776638885,
+        "maxPercentWidth": 1.5174722308781172,
+        "worstMark": [
+          24,
+          23.51,
+          -9.5,
+          320.2,
+          790
+        ],
+        "maxPixels": 10.364335336897541
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 4.202581811894846,
+        "maxPercentWidth": 4.31191931612381,
+        "worstMark": [
+          23.6,
+          19.6,
+          -11,
+          353.5,
+          876.3
+        ],
+        "maxPixels": 29.450408929125622
+      }
+    },
+    "KE-FM-335231": {
+      "sourceUrl": "https://www.freemap.sk/#map=17/48.720333/21.258177&layers=X~I&show=gallery-viewer/335231",
+      "credit": "!!! Juraj Zermegh !!!",
+      "license": "CC BY-SA 4.0",
+      "date": "2021-09-01",
+      "photoSha256": "db040aa6dd277e2f78e664fa64d046b867c8075c315a8152fd7824e448824991",
+      "displaySize": [
+        683,
+        1024
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 0.9436123265403445,
+        "maxPercentWidth": 1.6705240523567106,
+        "worstMark": [
+          24.8,
+          5.9,
+          -13,
+          384.2,
+          621.8
+        ],
+        "maxPixels": 11.409679277596332
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 6.8669955327880325,
+        "maxPercentWidth": 12.080131803230191,
+        "worstMark": [
+          44,
+          6.2,
+          -13.7,
+          582,
+          490.9
+        ],
+        "maxPixels": 82.50730021606222
+      }
+    },
+    "KE-FM-335233": {
+      "sourceUrl": "https://www.freemap.sk/#map=17/48.720356/21.258163&layers=X~I&show=gallery-viewer/335233",
+      "credit": "!!! Juraj Zermegh !!!",
+      "license": "CC BY-SA 4.0",
+      "date": "2021-09-01",
+      "photoSha256": "a79462e245ba28d268956a85a2911b82396a2896b3e437fa4531973e1c4b85cb",
+      "displaySize": [
+        683,
+        1024
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 8,
+        "meanPercentWidth": 0.4653910712885775,
+        "maxPercentWidth": 1.1628281622824197,
+        "worstMark": [
+          24.8,
+          7.85,
+          -4.45,
+          200.6,
+          411.2
+        ],
+        "maxPixels": 7.942116348388927
+      },
+      "checks": {
+        "n": 2,
+        "meanPercentWidth": 1.068977947017462,
+        "maxPercentWidth": 1.9613024260424317,
+        "worstMark": [
+          23.57,
+          14.047,
+          -9.5,
+          338.7,
+          244.7
+        ],
+        "maxPixels": 13.395695569869808
+      }
+    },
+    "KE-FM-335234": {
+      "sourceUrl": "https://www.freemap.sk/#map=17/48.720329/21.258204&layers=X~I&show=gallery-viewer/335234",
+      "credit": "!!! Juraj Zermegh !!!",
+      "license": "CC BY-SA 4.0",
+      "date": "2021-09-01",
+      "photoSha256": "e906a5f4b3064ab65221dd7163ffe823c62c42f36168423216808937e232a97f",
+      "displaySize": [
+        683,
+        1024
+      ],
+      "orientation": 1,
+      "published": true,
+      "fit": {
+        "n": 10,
+        "meanPercentWidth": 1.1674750439181778,
+        "maxPercentWidth": 2.1326828638477044,
+        "worstMark": [
+          43.38,
+          6.51,
+          -12.2,
+          263.89,
+          319.77
+        ],
+        "maxPixels": 14.566223960079823
+      },
+      "checks": {
+        "n": 3,
+        "meanPercentWidth": 1.8554129921136366,
+        "maxPercentWidth": 2.3251551645904764,
+        "worstMark": [
+          42.82,
+          2.81,
+          -13.7,
+          190.93,
+          763.72
+        ],
+        "maxPixels": 15.880809774152953
+      }
+    }
+  },
+  "rounds": {
+    "r1": {
+      "mesh": "27c127463d45a72fb58b897ac2af9345e1a8e78aa490e05fe47ab6b2a35ebbaa",
+      "stations": "68bd75407666c930f93e611013d676640e54e9e94fd3ad1660cee00692c47be5",
+      "commit": "c766fb0fe64df6c314bf93342bfc30029ebeef44",
+      "renders": {
+        "KE-DSA-07": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              59.49546,
+              1.99215,
+              -9.50179
+            ],
+            "target": [
+              51.5083811,
+              1.5417805,
+              -9.5629282
+            ],
+            "fov": 72.45059,
+            "roll": 0.14336,
+            "shift": 0.34933,
+            "aspect": 0.693359375,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 728,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "737d7672dd4f73823a73ab98d331441bc2ccac24b7042c073886a2ae11af7d29",
+          "cyclesSha256": "f17e0f7941a3c9883332da68e7daa813f68d372ec8987084d119f90c4ebece54"
+        },
+        "KE-FM-335215": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              19.07558,
+              35.61235,
+              -18.73188
+            ],
+            "target": [
+              22.4780962,
+              37.7402031,
+              -25.6525104
+            ],
+            "fov": 83.60718,
+            "roll": -0.96233,
+            "shift": -0.01671,
+            "aspect": 1.5,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "957c5879b729406c0030c4337ba369b240dbec0fd651242879c66ce0419df5c9",
+          "cyclesSha256": "d6e698195131b3ceca88a8f514abe9f6c807265373ef40af28bbae6ad643bb44"
+        },
+        "KE-FM-335231": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              57.62801,
+              1.69984,
+              -9.66495
+            ],
+            "target": [
+              49.9308526,
+              3.8779946,
+              -9.7619559
+            ],
+            "fov": 81.70372,
+            "roll": -0.19287,
+            "shift": 0.01618,
+            "aspect": 0.6669921875,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 683,
+          "height": 1024,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "24c33497f83298565f4006809dd06404d578de586019193ace405b97720c5547",
+          "cyclesSha256": "295cfdd4dc7509329e0862b8e6798550e685aa12c089d189def4ed1212aa7019"
+        },
+        "KE-WM-11083245": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              39.04481,
+              2.00821,
+              -34.43742
+            ],
+            "target": [
+              39.0409075,
+              2.6840815,
+              -26.4660222
+            ],
+            "fov": 69.07647,
+            "roll": -0.00917,
+            "shift": 0.23752,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 788,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "5a098b93bcd9726404d6188391dcc851e5720a0a8fe5c9ff5e374a058eb1c995",
+          "cyclesSha256": "b55492909519884f051d3762784de65869752860390db808354cdab7fedf12c5"
+        },
+        "KE-WM-11243155": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              43.87093,
+              -3.42441,
+              -19.58007
+            ],
+            "target": [
+              51.820606,
+              -3.3661179,
+              -18.6860598
+            ],
+            "fov": 43.85835,
+            "roll": -0.61245,
+            "shift": 0.04123,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 788,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "d675e5c9f136bda3a162c8ed711de2691622ef1c485132c2f2075a4c78b40918",
+          "cyclesSha256": "aee3a93092bdc8ec5ec23600f1776f673b1e5fedb248b79f618302d2f281402c"
+        },
+        "KE-WM-11314642": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -76.91473,
+              1.62687,
+              23.54238
+            ],
+            "target": [
+              -69.5784807,
+              3.5485046,
+              20.9954668
+            ],
+            "fov": 33.85882,
+            "roll": -1.36339,
+            "shift": 0.01946,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 788,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "d86a505aca430566aaee70b5e1756da39e97402714dfbdbb73ce006bb62c9634",
+          "cyclesSha256": "987f77d67e169b98833640fe84e4fbff68ab31b3b55ce937ae3b39a1c9b1b58f"
+        },
+        "KE-WM-192132": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              35.94127,
+              1.67611,
+              66.0614
+            ],
+            "target": [
+              36.3674291,
+              4.0023554,
+              58.4189547
+            ],
+            "fov": 38.38065,
+            "roll": -1.32675,
+            "shift": 0.00136,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 788,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "f7f52665405d188b316fc74bd0ed283aad2940a82593ae552614a455d6f05bcc",
+          "cyclesSha256": "ae474e151c2465ac2ba029f5cb63a35da61b34d45fe4b83bd53db966423f4b70"
+        },
+        "KE-WM-192136": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.82478,
+              1.77525,
+              -42.28076
+            ],
+            "target": [
+              -0.6298192,
+              2.2396178,
+              -37.2402419
+            ],
+            "fov": 76.06276,
+            "roll": 0.22394,
+            "shift": 0.4115,
+            "aspect": 0.7482462977396727,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 786,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "bef0fe7c83b8be5f42b7cda5a43547d380cc6ad87e45d1e2ce90f0f39b6c110f",
+          "cyclesSha256": "f79a74bab8004a7499c30a84f14f4ad07e5e886d3707dbe646e84929cde5479d"
+        },
+        "KE-WM-43587403": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              45.65987,
+              1.62292,
+              -9.46988
+            ],
+            "target": [
+              53.3860942,
+              3.6894624,
+              -9.6565919
+            ],
+            "fov": 48.62211,
+            "roll": 0.18808,
+            "shift": -0.00123,
+            "aspect": 1.5,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "4545ad5482cccae01aca2eb0a4e6c420d5f9422539ca35fd849e20044ed8edd8",
+          "cyclesSha256": "cbe5dd954e3517e19a11868405803663e9eacc434ff0a76d2c234caf3ef3be7f"
+        },
+        "KE-WM-43591043": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              26.10121,
+              1.67257,
+              -8.83129
+            ],
+            "target": [
+              33.9079541,
+              3.2947385,
+              -9.4819176
+            ],
+            "fov": 68.53762,
+            "roll": -0.98408,
+            "shift": 0.05156,
+            "aspect": 0.6666666666666666,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 700,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "2890d5c9a00c230463629cf9d891905f8ffd0b6f30ad732d5a2d2c132349e34c",
+          "cyclesSha256": "7e583fcc4134e2dfa9ed2f79cae18a994d12fc5b4a55970933eb0035fdddb618"
+        },
+        "KE-WM-57758781": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              19.9091,
+              36.18276,
+              -19.20575
+            ],
+            "target": [
+              20.3827441,
+              39.73303,
+              -26.3591579
+            ],
+            "fov": 54.37136,
+            "roll": -0.28114,
+            "shift": 0.00831,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 788,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "b800543b95b8a40647c9230da70712bf0740194fcb7fb8d8f7b683bfe08cfc6e",
+          "cyclesSha256": "b8707f411098fe555fec7c478d89c342d9b7f48a9b0705428102a720af5021d7"
+        },
+        "KE-WM-80649081": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              68.06851,
+              1.66553,
+              -47.21044
+            ],
+            "target": [
+              64.1822999,
+              1.8285855,
+              -40.2196758
+            ],
+            "fov": 72.52822,
+            "roll": 0.98959,
+            "shift": 0.3539,
+            "aspect": 1.3181112835291509,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 797,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "62fa1437e0271e14a8edd9f90cb25ae28832c515fbb53cfab63421fd5bc5cf23",
+          "cyclesSha256": "d62d35ff4211fe2323a72163a3a698976230bb2fab42b0f43746b2858c7796f4"
+        },
+        "KE-WM-81303443": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              45.07057,
+              -3.42188,
+              -19.59292
+            ],
+            "target": [
+              53.0178932,
+              -4.1358186,
+              -19.0181625
+            ],
+            "fov": 48.37772,
+            "roll": -0.4689,
+            "shift": -0.00098,
+            "aspect": 1.5,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "f5f26c5227be6d19b5f11fd3ad1818ea5f32b6f99e8257c3999aebd579f030c6",
+          "cyclesSha256": "fbb9152900f14269e5b7b5bd592e599214d0e5cea4ef54742f542edde66dcff3"
+        }
+      }
+    },
+    "r2": {
+      "mesh": "2365965f6d2c637d3ecfe38a3772ea8b316ffc722a59101154475c28d4218286",
+      "stations": "68bd75407666c930f93e611013d676640e54e9e94fd3ad1660cee00692c47be5",
+      "commit": "e76aa232fde429d2c36f8db20fb93ac79c4bae30",
+      "renders": {
+        "KE-DSA-07": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              59.49546,
+              1.99215,
+              -9.50179
+            ],
+            "target": [
+              51.5083811,
+              1.5417805,
+              -9.5629282
+            ],
+            "fov": 72.45059,
+            "roll": 0.14336,
+            "shift": 0.34933,
+            "aspect": 0.693359375,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 728,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "8c9605bda958c4f6aa284d18c47344f17afa2fa394824508057b8ed7c4b9fc6a",
+          "cyclesSha256": "0b1b313533d2fe3a1146702f8da6c4347c90d795d78442e8b6af3da3b8d979ff"
+        },
+        "KE-DSA-09": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              24.19684,
+              8.95011,
+              -6.9253
+            ],
+            "target": [
+              32.1263896,
+              8.9717116,
+              -7.9844392
+            ],
+            "fov": 86.16228,
+            "roll": -0.02335,
+            "shift": 0.08545,
+            "aspect": 0.693359375,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 728,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "a7483e19216579d12fb5aea1ba1801d428ff6206553a695acead866f98e921fc",
+          "cyclesSha256": "2120dfcb201e352e5ed5a389bdc3ede8174fb4594b246d3f145935548d508ca6"
+        },
+        "KE-DSA-34": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              63.07198,
+              10.92919,
+              -11.80436
+            ],
+            "target": [
+              64.214379,
+              18.7627569,
+              -10.6510372
+            ],
+            "fov": 82.05381,
+            "roll": 45.20862,
+            "shift": -0.03486,
+            "aspect": 1.3867822318526544,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 757,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "ddeddf34b9b63f12edda0b6ac7045a5984d7316ea61fa16aba2f7b785eed23a9",
+          "cyclesSha256": "b95a50470be36763452ddd66c34fa45fb606a6de69c4745bc4c93d858a3c16a0"
+        },
+        "KE-FM-335215": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              19.07558,
+              35.61235,
+              -18.73188
+            ],
+            "target": [
+              22.4780962,
+              37.7402031,
+              -25.6525104
+            ],
+            "fov": 83.60718,
+            "roll": -0.96233,
+            "shift": -0.01671,
+            "aspect": 1.5,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "11605ad94522cf50823cba6c39b51c92dda6fca105dac5abddcde0c3f1ac9c2b",
+          "cyclesSha256": "eee245133b6f583514175f0a18ff724867225132b5c15452fc056ab09b081aa2"
+        },
+        "KE-FM-335227": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              39.01063,
+              1.59302,
+              -9.38029
+            ],
+            "target": [
+              39.0155997,
+              9.5803635,
+              -9.8300883
+            ],
+            "fov": 103.74892,
+            "roll": -90.61563,
+            "shift": -0.00806,
+            "aspect": 0.6669921875,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 683,
+          "height": 1024,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "30098f9f7c19e52d294db93ed2f65dbd8c5961fb9f370d524ad80f9762dfc66e",
+          "cyclesSha256": "0d49f4f468f9905228931e20b7ca3c992f1e8f614a78d1050b932130444f3115"
+        },
+        "KE-FM-335231": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              57.62801,
+              1.69984,
+              -9.66495
+            ],
+            "target": [
+              49.9308526,
+              3.8779946,
+              -9.7619559
+            ],
+            "fov": 81.70372,
+            "roll": -0.19287,
+            "shift": 0.01618,
+            "aspect": 0.6669921875,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 683,
+          "height": 1024,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "4c35b17868b41e468c928a7cbe2bb19d58cb9f5d04877b423f43c46749080dea",
+          "cyclesSha256": "e8cdf53071814a172656214692aad3e090d55697e9ae75fbba54311eb598fed2"
+        },
+        "KE-FM-335233": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              39.25615,
+              1.73839,
+              -9.55386
+            ],
+            "target": [
+              31.2577229,
+              1.5803084,
+              -9.5670703
+            ],
+            "fov": 102.07603,
+            "roll": -0.18051,
+            "shift": 0.08243,
+            "aspect": 0.6669921875,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 683,
+          "height": 1024,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "11d18d80d8bc295433cfc587d356248cc08bc488a9fe315a897d7ec545c11f3a",
+          "cyclesSha256": "10e351e00c814d21e3f8da1d5b9b1cfeb0c317c855e5dd08bb3e366c7cd225ef"
+        },
+        "KE-FM-335234": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              44.06631,
+              1.75253,
+              -5.13265
+            ],
+            "target": [
+              44.0216596,
+              4.9280241,
+              -12.4752819
+            ],
+            "fov": 56.37014,
+            "roll": -0.5983,
+            "shift": -0.02882,
+            "aspect": 0.6669921875,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 683,
+          "height": 1024,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "88325619aa1833112924f5173a03667a321f74cf522bafe623cc9b0e09f0745d",
+          "cyclesSha256": "a1b363f6b3b28728ef293e8f2245f0a11e9d90257b0879a0bfd5825d814b56e2"
+        },
+        "KE-WM-11083245": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              39.04481,
+              2.00821,
+              -34.43742
+            ],
+            "target": [
+              39.0409075,
+              2.6840815,
+              -26.4660222
+            ],
+            "fov": 69.07647,
+            "roll": -0.00917,
+            "shift": 0.23752,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 788,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "6656cf269249b47df385fc2f25bf288b7d88490f43e5b6b3409dba787f316bac",
+          "cyclesSha256": "bda368a9f6b61515fbe570cd23394ab1df65a5a9a94e135d40f734f877e9fb58"
+        },
+        "KE-WM-11119311": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              53.3729,
+              1.76103,
+              -9.50373
+            ],
+            "target": [
+              57.8757108,
+              8.3734949,
+              -9.505242
+            ],
+            "fov": 32.79126,
+            "roll": 0.21178,
+            "shift": 0.01098,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 788,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "68435d9257247985455a33fa98fc127c20d6263ba684662bd967915363637107",
+          "cyclesSha256": "d9e8e09da4dadd19ec990f59f346f1d5ed16c17ae8e432dde70fc33c8eb61091"
+        },
+        "KE-WM-11243155": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              43.87093,
+              -3.42441,
+              -19.58007
+            ],
+            "target": [
+              51.820606,
+              -3.3661179,
+              -18.6860598
+            ],
+            "fov": 43.85835,
+            "roll": -0.61245,
+            "shift": 0.04123,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 788,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "f44adb9ed8a6e9dd77c288aebd5d917864f747f1bc9bd13d5fdd0052de8e562b",
+          "cyclesSha256": "4f9cce6880382f3abd6e11256e62138d4e161418c2b2a92c998f528a416f5a8e"
+        },
+        "KE-WM-11314642": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -76.91473,
+              1.62687,
+              23.54238
+            ],
+            "target": [
+              -69.5784807,
+              3.5485046,
+              20.9954668
+            ],
+            "fov": 33.85882,
+            "roll": -1.36339,
+            "shift": 0.01946,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 788,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "d86a505aca430566aaee70b5e1756da39e97402714dfbdbb73ce006bb62c9634",
+          "cyclesSha256": "7ce48984b9930f30a2abeac88722c2c8b6d1b7e3223526e95b49b21c01c64e11"
+        },
+        "KE-WM-131361300": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              46.49779,
+              1.71505,
+              -0.38164
+            ],
+            "target": [
+              45.6000364,
+              4.0478874,
+              -7.9811076
+            ],
+            "fov": 51.21981,
+            "roll": 0.85853,
+            "shift": 0.00448,
+            "aspect": 0.6446818392940084,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 677,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "7866daf8597dc38da91a3a2bc4138aa70721035594678c29aa149c6cd235111e",
+          "cyclesSha256": "e191cd40ad132f6b6477a41ab03d5a875cecf0c26340b54139ca596965a2fa19"
+        },
+        "KE-WM-192132": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              35.94127,
+              1.67611,
+              66.0614
+            ],
+            "target": [
+              36.3674291,
+              4.0023554,
+              58.4189547
+            ],
+            "fov": 38.38065,
+            "roll": -1.32675,
+            "shift": 0.00136,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 788,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "f7f52665405d188b316fc74bd0ed283aad2940a82593ae552614a455d6f05bcc",
+          "cyclesSha256": "458a0e987ab9105d3bfb1efab9912293f5743cf18274c1747298e02d2b13ef52"
+        },
+        "KE-WM-192136": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.82478,
+              1.77525,
+              -42.28076
+            ],
+            "target": [
+              -0.6298192,
+              2.2396178,
+              -37.2402419
+            ],
+            "fov": 76.06276,
+            "roll": 0.22394,
+            "shift": 0.4115,
+            "aspect": 0.7482462977396727,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 786,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "99a69dd69997702bc115bab5965c0c9074a00af092327b444505fa0d5eeef3c4",
+          "cyclesSha256": "bd83fbf2362728905ddf74b44b97290e37992d45c32f305881f02c4ad481a7b5"
+        },
+        "KE-WM-41185465": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              40.94236,
+              1.9129,
+              -7.64069
+            ],
+            "target": [
+              40.3561165,
+              5.6638439,
+              -0.5989048
+            ],
+            "fov": 65.13071,
+            "roll": -1.6259,
+            "shift": -0.04796,
+            "aspect": 0.664179104477612,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 697,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "01c369ef201d690585ddfc97f956527d3d3111f74fce95f109c68b0e84458d93",
+          "cyclesSha256": "69ab198cfc4aab9efde4c12ca6fd0224b4b6197d7b63743338a7596b99cdd9e2"
+        },
+        "KE-WM-41185472": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              49.56881,
+              1.77248,
+              -10.28068
+            ],
+            "target": [
+              42.2620215,
+              4.9445905,
+              -9.5400334
+            ],
+            "fov": 63.17781,
+            "roll": -0.28452,
+            "shift": 0.01189,
+            "aspect": 0.664179104477612,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 697,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "8d478f1670ee55bbdbc0555f88f46459261f592436f0f6171619d174a079a33e",
+          "cyclesSha256": "b6a2eff5187a54fe446333a56d89a0d6a4e2da5961eec63e7fdefccb359ef127"
+        },
+        "KE-WM-41185511": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              35.07312,
+              1.63462,
+              -41.87066
+            ],
+            "target": [
+              36.2602049,
+              3.5758134,
+              -34.2010709
+            ],
+            "fov": 65.69535,
+            "roll": -0.24478,
+            "shift": -0.01173,
+            "aspect": 0.664179104477612,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 697,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "83d24e2ae10fd69d0dacafce41732dc8c6dc22a2298be65d4262f8d3b98f11bf",
+          "cyclesSha256": "ff3d17e74f8f70e27fc48e1c8f0b593c62435225cefa906e305fb0c1544fe9f7"
+        },
+        "KE-WM-43587403": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              45.65987,
+              1.62292,
+              -9.46988
+            ],
+            "target": [
+              53.3860942,
+              3.6894624,
+              -9.6565919
+            ],
+            "fov": 48.62211,
+            "roll": 0.18808,
+            "shift": -0.00123,
+            "aspect": 1.5,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "4545ad5482cccae01aca2eb0a4e6c420d5f9422539ca35fd849e20044ed8edd8",
+          "cyclesSha256": "ccf8b3a7bf7e55fe9d478a05d1ebac25426bfcd581f4612bf57bf9acedd2a506"
+        },
+        "KE-WM-43591043": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              26.10121,
+              1.67257,
+              -8.83129
+            ],
+            "target": [
+              33.9079541,
+              3.2947385,
+              -9.4819176
+            ],
+            "fov": 68.53762,
+            "roll": -0.98408,
+            "shift": 0.05156,
+            "aspect": 0.6666666666666666,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 700,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "0b6596ed2412fe591dfbbb3fc49a7e42fcd561fc3bb9ec6166cd1ad639de5053",
+          "cyclesSha256": "2ac947330a8771c6e6887c0cd8c96276f378add18f1734e516287f8ede89c449"
+        },
+        "KE-WM-43599052": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              32.93309,
+              1.62983,
+              -9.37991
+            ],
+            "target": [
+              27.2066141,
+              7.2135637,
+              -9.5513484
+            ],
+            "fov": 47.09377,
+            "roll": -1.16651,
+            "shift": 0.00166,
+            "aspect": 1.5,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "dd5288415ef7983f5392c0ff78806218c6d8550cd63f589895a2340176a38bcc",
+          "cyclesSha256": "2a76266cf92805458aa9979ca3567f3b79d3f348c00418eab24dd551a9e60290"
+        },
+        "KE-WM-43674207": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              32.91877,
+              1.75722,
+              -9.5134
+            ],
+            "target": [
+              25.5458594,
+              4.860274,
+              -9.4073591
+            ],
+            "fov": 35.77817,
+            "roll": -0.12932,
+            "shift": 0.00388,
+            "aspect": 1.4993084370677732,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "fdeda30d956d106feaedc9b8df373b28348e9da86c284641ecbf6e6bd1156529",
+          "cyclesSha256": "65a0e66cbdd57968ae8bff337f393da76ff6a9ed5d616c88860237d25a8b9c2e"
+        },
+        "KE-WM-43743100": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              39.77417,
+              1.46651,
+              -12.0598
+            ],
+            "target": [
+              39.2383346,
+              4.8749197,
+              -19.2775298
+            ],
+            "fov": 63.06803,
+            "roll": 0.98572,
+            "shift": -0.00026,
+            "aspect": 0.6666666666666666,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 700,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "3eef4b645a09a1e1f877851a542cda6f3370661e9582a5b92c7335e7f15ef7cf",
+          "cyclesSha256": "cdba0a3112e53135bb032752e553e6bf395b435dd555b383b649d9c0ea340eee"
+        },
+        "KE-WM-53024365": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              38.71735,
+              1.61618,
+              -40.02839
+            ],
+            "target": [
+              38.6922125,
+              4.4737073,
+              -32.5561811
+            ],
+            "fov": 70.87973,
+            "roll": -0.0135,
+            "shift": 0.02816,
+            "aspect": 0.6648936170212766,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 698,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "d450ab7d8794fae32975c1457fc33ee918968400f34f06eea5913051dcae5fd3",
+          "cyclesSha256": "53611e2cbcf7aba132a57c7c3215bf21e76141d5be9bcf736f131c9a1dd45776"
+        },
+        "KE-WM-57758781": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              19.9091,
+              36.18276,
+              -19.20575
+            ],
+            "target": [
+              20.3827441,
+              39.73303,
+              -26.3591579
+            ],
+            "fov": 54.37136,
+            "roll": -0.28114,
+            "shift": 0.00831,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 788,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "b77053c177ed8968665aa814df2b8f00267316b385b7891f6d6532fd9b59b98f",
+          "cyclesSha256": "8f3b5abffc12c3c7cae1bcf9f81b5c866e5e57c56677bc442a5cc0df59f8164e"
+        },
+        "KE-WM-62898223": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              39.41076,
+              1.90855,
+              -9.89702
+            ],
+            "target": [
+              32.7713498,
+              6.369367,
+              -9.7579384
+            ],
+            "fov": 60.69063,
+            "roll": -0.39317,
+            "shift": 0.01213,
+            "aspect": 0.6666666666666666,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 700,
+          "height": 1050,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "0a8ffefe834738cd168b687cc655adb09eef138256c1a6663da3054483771f52",
+          "cyclesSha256": "023912eb20570e56c6b69d31e1fee4c57e9174609d1b434ce6206c3d0c96d695"
+        },
+        "KE-WM-80649081": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              68.06851,
+              1.66553,
+              -47.21044
+            ],
+            "target": [
+              64.1822999,
+              1.8285855,
+              -40.2196758
+            ],
+            "fov": 72.52822,
+            "roll": 0.98959,
+            "shift": 0.3539,
+            "aspect": 1.3181112835291509,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 797,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "2963ae68324b96fefe41b3153428bd9c9d12b2d467028a56fba2a35a042f7c71",
+          "cyclesSha256": "3de43366af1036c3c7a2023f27b72b3f48c1d1afad85867223a20fb6156c6a23"
+        },
+        "KE-WM-81303443": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              45.07057,
+              -3.42188,
+              -19.59292
+            ],
+            "target": [
+              53.0178932,
+              -4.1358186,
+              -19.0181625
+            ],
+            "fov": 48.37772,
+            "roll": -0.4689,
+            "shift": -0.00098,
+            "aspect": 1.5,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church"
+          ],
+          "webglSha256": "7354ed796fdf57631164343ba68cf22c3e71552a0c639b0ba419d28ccb2e4c4e",
+          "cyclesSha256": "087ad06a3d569890edcc2bb148fb95e6ab313b18a13702b24daf24d9d178774c"
+        }
+      }
+    },
+    "square": {
+      "mesh": "2b5e5cf8376aa14e65f545d49932465eb01f988f3e93a30ee1b09fbf90bd35f8",
+      "stations": "cd05fdbeb7d2c866674d1acc9437cf6970b4ab875918423e1424839771bf70a9",
+      "commit": "e76aa232fde429d2c36f8db20fb93ac79c4bae30",
+      "renders": {
+        "KE-WM-10959273": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              192.96277,
+              44.0003,
+              245.02604
+            ],
+            "target": [
+              188.9364409,
+              43.4013432,
+              238.1391013
+            ],
+            "fov": 16.39262,
+            "roll": -1.01103,
+            "shift": 0.0004,
+            "aspect": 0.7946428571428571,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 267,
+          "height": 336,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "f9334368428defa75aac5d2ab599c0dc3e484c67aed134864123561dfef1554b",
+          "cyclesSha256": "a1dd15b8c7adda08077683d3edd2bc1fbcfcf3edfc78198327846f61344061c7"
+        },
+        "KE-WM-11083245": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              39.04481,
+              2.00821,
+              -34.43742
+            ],
+            "target": [
+              39.0409075,
+              2.6840815,
+              -26.4660222
+            ],
+            "fov": 69.07647,
+            "roll": -0.00917,
+            "shift": 0.23752,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 788,
+          "height": 1050,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "c883d5caac660f4260d609be5f8726b7c0f73ad170ffc5c1b44fbc41d920ceda",
+          "cyclesSha256": "4100d83368698f4270397e103864559d99076f7701198f9fceaecea115dbeae6"
+        },
+        "KE-WM-11119443": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              38.63866,
+              1.56953,
+              17.12987
+            ],
+            "target": [
+              38.6525825,
+              8.7087939,
+              13.5200614
+            ],
+            "fov": 39.35947,
+            "roll": -0.31455,
+            "shift": 0.00289,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 788,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "ac2c9342727748a1be221bf9e33161157a4bbf258d88bfb1c5b8443c0867cea7",
+          "cyclesSha256": "48857fbf8cd3c178f063004624f2889f6a6289cebe8664e4c9f7ff88eeb532ee"
+        },
+        "KE-WM-11314642": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -76.91473,
+              1.62687,
+              23.54238
+            ],
+            "target": [
+              -69.5784807,
+              3.5485046,
+              20.9954668
+            ],
+            "fov": 33.85882,
+            "roll": -1.36339,
+            "shift": 0.01946,
+            "aspect": 0.75,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 788,
+          "height": 1050,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "8c45fc1573b83ba7d5f0505071b2f6382d5fc1af95bf6b6b00194848f036da33",
+          "cyclesSha256": "d53429cb07c532e0a23f14e2dc4a893305c63b4f8a37aebfc16c4a23dbc66284"
+        },
+        "KE-WM-11372359": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              40.00054,
+              1.78451,
+              84.46109
+            ],
+            "target": [
+              40.660226,
+              3.4991182,
+              76.6748886
+            ],
+            "fov": 36.5652,
+            "roll": 1.21376,
+            "shift": 0.00601,
+            "aspect": 1.5,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "40b57c06c2ff016a7b3c601c55d3950366ccd4c10fb43201c767936b6fde2f16",
+          "cyclesSha256": "b2d96bc56ff21d08371e3ea2af245117195c59b569c30b62eed4bbfa5e8d7aba"
+        },
+        "KE-WM-11395408": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -63.9476,
+              1.62394,
+              24.46118
+            ],
+            "target": [
+              -56.9251427,
+              3.6616629,
+              21.2157557
+            ],
+            "fov": 37.75669,
+            "roll": -0.71272,
+            "shift": 0.02039,
+            "aspect": 1.5003750937734435,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "0a1bac399da30f4156ba66cf541c9eb55b88646d80205f8e7ccdbee8e32dadd4",
+          "cyclesSha256": "d8a7086ab5d4d0b232ba1bf4380df730f2f1c7949a07d3ae033e1aa2f115e2c7"
+        },
+        "KE-WM-139698967": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -9.87706,
+              1.67019,
+              -48.40242
+            ],
+            "target": [
+              -4.1994823,
+              3.5904068,
+              -43.1035636
+            ],
+            "fov": 59.99616,
+            "roll": 0.75987,
+            "shift": 0.20483,
+            "aspect": 1.5098039215686274,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 695,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "2cf50f4165691c5611d1c0eaff6941c81943903b41f9db015728345b77a6292d",
+          "cyclesSha256": "b385fe33fcd2972f9091bacf526ef69c7dfcdfb8ad03470bbf70107fe739f92c"
+        },
+        "KE-WM-192132": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              35.94127,
+              1.67611,
+              66.0614
+            ],
+            "target": [
+              36.3674291,
+              4.0023554,
+              58.4189547
+            ],
+            "fov": 38.38065,
+            "roll": -1.32675,
+            "shift": 0.00136,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 788,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "8519d271c83665940d6e9f6814723120ce596554b5eec801ab455b5a4814e3be",
+          "cyclesSha256": "7f3795d7e5dc0961be9b39c5f431b010a3a84a4ad00bc9c9b2e84a20afef9828"
+        },
+        "KE-WM-192136": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -6.82478,
+              1.77525,
+              -42.28076
+            ],
+            "target": [
+              -0.6298192,
+              2.2396178,
+              -37.2402419
+            ],
+            "fov": 76.06276,
+            "roll": 0.22394,
+            "shift": 0.4115,
+            "aspect": 0.7482462977396727,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 786,
+          "height": 1050,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "1f64619fcd8e1a04eaaf9b0e3edc31aea290837a9c47e84f51d147b715023e76",
+          "cyclesSha256": "a301b5ec988a860a2e560ec8e08ffc513d0aaf85ceaa177f38ee80a9bc1d7679"
+        },
+        "KE-WM-25282218": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              30.76492,
+              1.69217,
+              54.95846
+            ],
+            "target": [
+              31.7331157,
+              3.3020421,
+              47.1821557
+            ],
+            "fov": 42.71741,
+            "roll": 0.45737,
+            "shift": 0.18417,
+            "aspect": 1.3671875,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 768,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "dd42a5f391c1a092c5063b57465f96a5c9c9ccad50daf2c78d96755350c919c7",
+          "cyclesSha256": "2457aaa9e9dfe8c53bdabcc6c25f21d135f971d247a2ca36c329f55b446a6f59"
+        },
+        "KE-WM-3915086": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              89.47385,
+              1.65706,
+              12.54963
+            ],
+            "target": [
+              82.9639167,
+              3.9663562,
+              8.5138005
+            ],
+            "fov": 63.19377,
+            "roll": 2.17239,
+            "shift": 0.01363,
+            "aspect": 1.3251928020565553,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1031,
+          "height": 778,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "dadb456699544ddf686de7d3c159031f4a34ffd5ce6ec91ce0938b08c64c57e0",
+          "cyclesSha256": "8615d44bb3e1e0b586c04c2d7c06bf62a3af2705f0a000aa8477e63ef8f4652d"
+        },
+        "KE-WM-41185511": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              35.07312,
+              1.63462,
+              -41.87066
+            ],
+            "target": [
+              36.2602049,
+              3.5758134,
+              -34.2010709
+            ],
+            "fov": 65.69535,
+            "roll": -0.24478,
+            "shift": -0.01173,
+            "aspect": 0.664179104477612,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 697,
+          "height": 1050,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "8a6036d1376baf5035a2953c00ab2470eeffd861e87911b10a78283b59f04f2c",
+          "cyclesSha256": "1427f069fce80156d3fa05e735e9d788138c7a9f49bd87c4439768e6784522c0"
+        },
+        "KE-WM-53024365": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              38.71735,
+              1.61618,
+              -40.02839
+            ],
+            "target": [
+              38.6922125,
+              4.4737073,
+              -32.5561811
+            ],
+            "fov": 70.87973,
+            "roll": -0.0135,
+            "shift": 0.02816,
+            "aspect": 0.6648936170212766,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 698,
+          "height": 1050,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "b6dc0b6061b8d7d26da2bfe52b9bc9f4701f740be88aa20af3f57ca0a50ccc00",
+          "cyclesSha256": "0dc02bca92123844954be68e1bc12d8980f43feb95d28d4fcd555bf68e65ab70"
+        },
+        "KE-WM-53530624": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              90.50555,
+              1.63055,
+              14.86781
+            ],
+            "target": [
+              84.1952398,
+              5.1010531,
+              11.3841922
+            ],
+            "fov": 43.37128,
+            "roll": -0.34211,
+            "shift": -0.01019,
+            "aspect": 1.4991181657848325,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 850,
+          "height": 567,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "43ce3c5aa8d5e829c8a46b16263961b8faeeeed90abb7b9fbe9d60f096bb1d7d",
+          "cyclesSha256": "6da134c1231ab20972c6e628924da66b575fc5cf1ff1ec46fe83c24d35750163"
+        },
+        "KE-WM-54777435": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              91.15506,
+              1.71995,
+              25.55847
+            ],
+            "target": [
+              85.8758599,
+              4.3713539,
+              20.1640188
+            ],
+            "fov": 53.57626,
+            "roll": 1.24121,
+            "shift": 0.00804,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 788,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "8ce75476fe64aab8ada44ce79203e0f2906b0946ce07bdb74695719686670a4c",
+          "cyclesSha256": "68aad80186f69c3b14ff74e80af8d37b07b8257dedb019eedb721f589baf3942"
+        },
+        "KE-WM-73485574": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              34.72079,
+              1.51884,
+              39.07883
+            ],
+            "target": [
+              35.5259214,
+              2.5057369,
+              31.1808684
+            ],
+            "fov": 56.88528,
+            "roll": -2.01573,
+            "shift": 0.29283,
+            "aspect": 0.648,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 648,
+          "height": 1000,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "7e3c60d26b5078fed37e1fed6586718cda16fc683be89651493075b680cb7dfe",
+          "cyclesSha256": "7891f73c3905eb60e34cb44e7ed8de66eec6958b0cb4e026a191e5c97ded2ee4"
+        },
+        "KE-WM-80649081": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              68.06851,
+              1.66553,
+              -47.21044
+            ],
+            "target": [
+              64.1822999,
+              1.8285855,
+              -40.2196758
+            ],
+            "fov": 72.52822,
+            "roll": 0.98959,
+            "shift": 0.3539,
+            "aspect": 1.3181112835291509,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 797,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "d885ef91f9ab4ce2eb4f44fb64d19ea56dc6e232c0b7298cd4e64660988c71f0",
+          "cyclesSha256": "20a865f57f604339e9356763c6bd9c9c98093fe4dd37598822d151bc09fc4ebf"
+        },
+        "KE-WM-8189793": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              24.60248,
+              1.80599,
+              40.18815
+            ],
+            "target": [
+              26.8492291,
+              5.8488672,
+              33.6607262
+            ],
+            "fov": 41.23684,
+            "roll": -0.05939,
+            "shift": -0.00952,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1024,
+          "height": 768,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "75d98a7fe9786ce55497524c391720a52cc52a859ef71309db9e51b960c5f715",
+          "cyclesSha256": "7249f32eca3c182f8732efca464b3ce090939eeaee723ac1d75cc9c0fbc0b55c"
+        },
+        "KE-WM-8540696": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              48.11534,
+              1.61209,
+              75.72602
+            ],
+            "target": [
+              46.9797486,
+              4.2298926,
+              68.2522297
+            ],
+            "fov": 33.92477,
+            "roll": 1.60328,
+            "shift": -0.03782,
+            "aspect": 1.3333333333333333,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 640,
+          "height": 480,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "c7ce4ffaef3161e93d03eecab9ce1c607cac13d91d81ca1a9effe2ffedb7fe5d",
+          "cyclesSha256": "461830718cb13436d01d556c248ff563960d1e8bbc63cffadda1a431a409b1e4"
+        },
+        "KE-WM-93843435": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              -77.1487,
+              1.80104,
+              24.27068
+            ],
+            "target": [
+              -69.632599,
+              2.2001888,
+              21.5597934
+            ],
+            "fov": 42.85403,
+            "roll": -0.17,
+            "shift": 0.24443,
+            "aspect": 1.5,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "ce1bb68592aad4dc6740fc4c8ffd323fce77c00e8814abfbb437b45f6e88091f",
+          "cyclesSha256": "d52b58dca734f5b9567daa3633c8ff8f9dac90ffa4a88c0637e34bb23089b21b"
+        },
+        "north-east": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              42.48,
+              1.65,
+              -30.4
+            ],
+            "target": [
+              38.7,
+              2.7,
+              -25.91
+            ],
+            "fov": 67,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 960,
+          "height": 800,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "inspection": true,
+          "webglSha256": "335fc5e44ccae54b69823b90627ccbf42a972c721df8e3a91a9caea44f7800c7",
+          "cyclesSha256": "bdfa22abbaef480b551f856f0ba5ab5198ad27d9ead1ed3c8e96debd305cf63e"
+        },
+        "north-inside": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              38.7,
+              1.65,
+              -18.65
+            ],
+            "target": [
+              38.7,
+              2.35,
+              -24.6
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 960,
+          "height": 800,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "inspection": true,
+          "webglSha256": "21feb25848220e600cdda6337d173706a83733948f0c2ec0c7789723b7f9bf87",
+          "cyclesSha256": "111d46fc4daa4eec56e3fb363691243b39e2647a4dea6d2b4aceb9f4849f62e9"
+        },
+        "north-sills": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              38.7,
+              1.62,
+              -29.26
+            ],
+            "target": [
+              38.7,
+              1.2,
+              -25.67
+            ],
+            "fov": 63,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 960,
+          "height": 800,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "inspection": true,
+          "webglSha256": "72bee81cbb171d6c44e034a772d2d4bfe33ccf113985d1d21786c985a78e2c25",
+          "cyclesSha256": "1d39b33d62aabc4960a76bd93cd6614c61e9051af9a4c18541da19d6f2bcbba5"
+        },
+        "north-west": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              34.92,
+              1.65,
+              -30.4
+            ],
+            "target": [
+              38.7,
+              2.7,
+              -25.91
+            ],
+            "fov": 67,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 960,
+          "height": 800,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "inspection": true,
+          "webglSha256": "3c3bb568779205ab3ee45472c2e1a03b64012b31ab95cf7570cd0b9a56343185",
+          "cyclesSha256": "131ef7fdd4297929d896e697a0508e022f82ff6b22bd38e21a4040c18f4b673b"
+        }
+      }
+    },
+    "r3": {
+      "mesh": "f1f9d185d16b9e4c19d8b3a50298761fcd3554446efff1423e8765ee4cfad1c7",
+      "stations": "cd05fdbeb7d2c866674d1acc9437cf6970b4ab875918423e1424839771bf70a9",
+      "commit": "da77606ea224bf4f634c8a6f59cfe7d30902da79",
+      "renders": {
+        "KE-DSA-09": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              24.19684,
+              8.95011,
+              -6.9253
+            ],
+            "target": [
+              32.1263896,
+              8.9717116,
+              -7.9844392
+            ],
+            "fov": 86.16228,
+            "roll": -0.02335,
+            "shift": 0.08545,
+            "aspect": 0.693359375,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 728,
+          "height": 1050,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "351b824cb0081b1d7bad2bb46652e31e24c153f553912278f2d4fc6d52d6776b",
+          "cyclesSha256": "0995050f5d68ac539c60c22ce8f38b5449418f8815a293553618b32b2613c694"
+        },
+        "KE-WM-41185465": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              40.94236,
+              1.9129,
+              -7.64069
+            ],
+            "target": [
+              40.3561165,
+              5.6638439,
+              -0.5989048
+            ],
+            "fov": 65.13071,
+            "roll": -1.6259,
+            "shift": -0.04796,
+            "aspect": 0.664179104477612,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 697,
+          "height": 1050,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "01c369ef201d690585ddfc97f956527d3d3111f74fce95f109c68b0e84458d93",
+          "cyclesSha256": "244a6f3252bf6f6c091d29a200ce3cf011e2cd15c06259cba5dd6022a5a1a9ea"
+        },
+        "KE-WM-43587403": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              45.65987,
+              1.62292,
+              -9.46988
+            ],
+            "target": [
+              53.3860942,
+              3.6894624,
+              -9.6565919
+            ],
+            "fov": 48.62211,
+            "roll": 0.18808,
+            "shift": -0.00123,
+            "aspect": 1.5,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 1050,
+          "height": 700,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "aac0d53d9401fa09b8b54925640729ac81a23e87f5527030c6848544c6b7ab6e",
+          "cyclesSha256": "8936a8f6b24fb57777d6bc9ff4dc11e338e2391fad8e7c9d2e18e15491817f94"
+        },
+        "KE-WM-43591043": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              26.10121,
+              1.67257,
+              -8.83129
+            ],
+            "target": [
+              33.9079541,
+              3.2947385,
+              -9.4819176
+            ],
+            "fov": 68.53762,
+            "roll": -0.98408,
+            "shift": 0.05156,
+            "aspect": 0.6666666666666666,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 700,
+          "height": 1050,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "2fb6e444f3f241699353ddfe44260c94eabe1711440e0d593cb090a53b54d3aa",
+          "cyclesSha256": "7ef82a1619a67054dc4d881901e13b1fea0c9f24590fb08fb8514503089b9117"
+        },
+        "KE-WM-43743100": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              39.77417,
+              1.46651,
+              -12.0598
+            ],
+            "target": [
+              39.2383346,
+              4.8749197,
+              -19.2775298
+            ],
+            "fov": 63.06803,
+            "roll": 0.98572,
+            "shift": -0.00026,
+            "aspect": 0.6666666666666666,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 700,
+          "height": 1050,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "webglSha256": "b64c1e21e335b2c200c0aa4e24e58384fb94b9c3e1d5854013195e10b7da55b7",
+          "cyclesSha256": "948909e963f05c8c890efcb0250b8be422002af720c3e1d19b9be9d521551284"
+        },
+        "north-east": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              42.48,
+              1.65,
+              -30.4
+            ],
+            "target": [
+              38.7,
+              2.7,
+              -25.91
+            ],
+            "fov": 67,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 960,
+          "height": 800,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "inspection": true,
+          "webglSha256": "2ed97d3fdad83c247fb493e795027d5de9239204a73a4eb4102d5c1b7cfedcb7",
+          "cyclesSha256": "2b41b709e7d41ad3f495349fc3d4fd8de86a6db1519e62bf5b9c0be8418e6398"
+        },
+        "north-inside": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              38.7,
+              1.65,
+              -18.65
+            ],
+            "target": [
+              38.7,
+              2.35,
+              -24.6
+            ],
+            "fov": 62,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 960,
+          "height": 800,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "inspection": true,
+          "webglSha256": "7e4360cf6b85ea7643c65dbe47ea4a36d48f4f2cf7155bbe907c457bdfcd6f1e",
+          "cyclesSha256": "dcbb0f2a0e8a4ef7a9b0f73a36c803d49d6912e3a0411307a2005900f8350251"
+        },
+        "north-sills": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              38.7,
+              1.62,
+              -29.26
+            ],
+            "target": [
+              38.7,
+              1.2,
+              -25.67
+            ],
+            "fov": 63,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 960,
+          "height": 800,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "inspection": true,
+          "webglSha256": "1f5d4ae2113d343fb874aec243f74b4aa236f545612dc8cca459f46678c4d940",
+          "cyclesSha256": "fb46cc4dadfec96899cc211ac48caaacc3b48ade42baa488d2354dea61cfe0e6"
+        },
+        "north-west": {
+          "camera": {
+            "pipeline": "zborov/1",
+            "eye": [
+              34.92,
+              1.65,
+              -30.4
+            ],
+            "target": [
+              38.7,
+              2.7,
+              -25.91
+            ],
+            "fov": 67,
+            "roll": 0,
+            "shift": 0,
+            "aspect": 1.2,
+            "span": 0,
+            "yaw": 0
+          },
+          "width": 960,
+          "height": 800,
+          "roles": [
+            "church",
+            "ground"
+          ],
+          "inspection": true,
+          "webglSha256": "f37c7affa4640f4ce9f9bfa1352d646126aa5455bca07b96e87cc28516cef17f",
+          "cyclesSha256": "f92ca9259f41e7b50b8097d26d072a229197e8cadd73058acd4559e8d6254db2"
+        }
+      }
+    }
+  },
+  "sheets": {
+    "grid.webp": {
+      "sha256": "f00e4135503e5d6afcc45d46d020081d759360dfce518d0b00e794909132762a",
+      "rows": [
+        [
+          "KE-WM-192132",
+          "square"
+        ],
+        [
+          "KE-WM-11314642",
+          "square"
+        ],
+        [
+          "KE-WM-192136",
+          "square"
+        ],
+        [
+          "KE-WM-80649081",
+          "square"
+        ],
+        [
+          "KE-WM-53024365",
+          "square"
+        ],
+        [
+          "KE-WM-41185511",
+          "square"
+        ],
+        [
+          "KE-WM-11083245",
+          "square"
+        ],
+        [
+          "KE-FM-335231",
+          "r2"
+        ],
+        [
+          "KE-DSA-07",
+          "r2"
+        ],
+        [
+          "KE-WM-43591043",
+          "r2"
+        ],
+        [
+          "KE-WM-43587403",
+          "r2"
+        ],
+        [
+          "KE-WM-81303443",
+          "r2"
+        ],
+        [
+          "KE-WM-11243155",
+          "r2"
+        ],
+        [
+          "KE-FM-335215",
+          "r2"
+        ],
+        [
+          "KE-WM-57758781",
+          "r2"
+        ]
+      ]
+    },
+    "changes.webp": {
+      "sha256": "1c378f45a0d1332b1ad299a20cf3fba1a4723f58f5497521fe5ee74648d0d423",
+      "rows": [
+        [
+          "KE-WM-11083245",
+          "r1"
+        ],
+        [
+          "KE-WM-11083245",
+          "r2"
+        ],
+        [
+          "KE-WM-43591043",
+          "r1"
+        ],
+        [
+          "KE-WM-43591043",
+          "r2"
+        ],
+        [
+          "KE-WM-81303443",
+          "r1"
+        ],
+        [
+          "KE-WM-81303443",
+          "r2"
+        ],
+        [
+          "KE-WM-57758781",
+          "r1"
+        ],
+        [
+          "KE-WM-57758781",
+          "r2"
+        ]
+      ]
+    },
+    "route.webp": {
+      "sha256": "beadf13dd0e007bf47cb407a59765a0898e17fdfb825ae4ace20d9f94a44d6ff",
+      "rows": [
+        "north-west",
+        "north-east",
+        "north-sills",
+        "north-inside"
+      ]
+    },
+    "outside.webp": {
+      "sha256": "b23e252b47d4f7642681c3f3897429bd8a763d2cd020cd8817396b9ea5fb35b2",
+      "rows": [
+        [
+          "KE-WM-11372359",
+          "square"
+        ],
+        [
+          "KE-WM-8189793",
+          "square"
+        ],
+        [
+          "KE-WM-11119443",
+          "square"
+        ],
+        [
+          "KE-WM-73485574",
+          "square"
+        ],
+        [
+          "KE-WM-11395408",
+          "square"
+        ],
+        [
+          "KE-WM-93843435",
+          "square"
+        ],
+        [
+          "KE-WM-139698967",
+          "square"
+        ],
+        [
+          "KE-WM-3915086",
+          "square"
+        ],
+        [
+          "KE-WM-8540696",
+          "square"
+        ],
+        [
+          "KE-WM-10959273",
+          "square"
+        ],
+        [
+          "KE-WM-25282218",
+          "square"
+        ],
+        [
+          "KE-WM-53530624",
+          "square"
+        ],
+        [
+          "KE-WM-54777435",
+          "square"
+        ]
+      ]
+    },
+    "inside.webp": {
+      "sha256": "f160a9e8802236cbc3c3aad92e451f7f16329a8f04ea34bab9bd826aa583e05b",
+      "rows": [
+        [
+          "KE-WM-43743100",
+          "r2"
+        ],
+        [
+          "KE-FM-335233",
+          "r2"
+        ],
+        [
+          "KE-WM-62898223",
+          "r2"
+        ],
+        [
+          "KE-WM-43599052",
+          "r2"
+        ],
+        [
+          "KE-WM-43674207",
+          "r2"
+        ],
+        [
+          "KE-WM-41185472",
+          "r2"
+        ],
+        [
+          "KE-WM-41185465",
+          "r2"
+        ],
+        [
+          "KE-FM-335234",
+          "r2"
+        ],
+        [
+          "KE-WM-131361300",
+          "r2"
+        ],
+        [
+          "KE-FM-335227",
+          "r2"
+        ],
+        [
+          "KE-DSA-34",
+          "r2"
+        ],
+        [
+          "KE-DSA-09",
+          "r2"
+        ],
+        [
+          "KE-WM-11119311",
+          "r2"
+        ]
+      ]
+    },
+    "all.webp": {
+      "sha256": "931c2f34108ffe930e1e3a35a0de6766f359c557655c43a369dee6774e5c25be",
+      "rows": [
+        [
+          "KE-WM-192132",
+          "square"
+        ],
+        [
+          "KE-WM-11314642",
+          "square"
+        ],
+        [
+          "KE-WM-192136",
+          "square"
+        ],
+        [
+          "KE-WM-80649081",
+          "square"
+        ],
+        [
+          "KE-WM-53024365",
+          "square"
+        ],
+        [
+          "KE-WM-41185511",
+          "square"
+        ],
+        [
+          "KE-WM-11083245",
+          "square"
+        ],
+        [
+          "KE-FM-335231",
+          "r2"
+        ],
+        [
+          "KE-DSA-07",
+          "r2"
+        ],
+        [
+          "KE-WM-43591043",
+          "r2"
+        ],
+        [
+          "KE-WM-43587403",
+          "r2"
+        ],
+        [
+          "KE-WM-81303443",
+          "r2"
+        ],
+        [
+          "KE-WM-11243155",
+          "r2"
+        ],
+        [
+          "KE-FM-335215",
+          "r2"
+        ],
+        [
+          "KE-WM-57758781",
+          "r2"
+        ],
+        [
+          "KE-WM-11372359",
+          "square"
+        ],
+        [
+          "KE-WM-8189793",
+          "square"
+        ],
+        [
+          "KE-WM-11119443",
+          "square"
+        ],
+        [
+          "KE-WM-73485574",
+          "square"
+        ],
+        [
+          "KE-WM-11395408",
+          "square"
+        ],
+        [
+          "KE-WM-93843435",
+          "square"
+        ],
+        [
+          "KE-WM-139698967",
+          "square"
+        ],
+        [
+          "KE-WM-3915086",
+          "square"
+        ],
+        [
+          "KE-WM-8540696",
+          "square"
+        ],
+        [
+          "KE-WM-10959273",
+          "square"
+        ],
+        [
+          "KE-WM-25282218",
+          "square"
+        ],
+        [
+          "KE-WM-53530624",
+          "square"
+        ],
+        [
+          "KE-WM-54777435",
+          "square"
+        ],
+        [
+          "KE-WM-43743100",
+          "r2"
+        ],
+        [
+          "KE-FM-335233",
+          "r2"
+        ],
+        [
+          "KE-WM-62898223",
+          "r2"
+        ],
+        [
+          "KE-WM-43599052",
+          "r2"
+        ],
+        [
+          "KE-WM-43674207",
+          "r2"
+        ],
+        [
+          "KE-WM-41185472",
+          "r2"
+        ],
+        [
+          "KE-WM-41185465",
+          "r2"
+        ],
+        [
+          "KE-FM-335234",
+          "r2"
+        ],
+        [
+          "KE-WM-131361300",
+          "r2"
+        ],
+        [
+          "KE-FM-335227",
+          "r2"
+        ],
+        [
+          "KE-DSA-34",
+          "r2"
+        ],
+        [
+          "KE-DSA-09",
+          "r2"
+        ],
+        [
+          "KE-WM-11119311",
+          "r2"
+        ]
+      ]
+    },
+    "choir.webp": {
+      "sha256": "ed31dcbf0fc6bfc302d32e319dac0e966bc55da7c5aa1449f924473487f681be",
+      "rows": [
+        [
+          "KE-WM-43587403",
+          "r2"
+        ],
+        [
+          "KE-WM-43587403",
+          "r3"
+        ],
+        [
+          "KE-WM-43591043",
+          "r2"
+        ],
+        [
+          "KE-WM-43591043",
+          "r3"
+        ],
+        [
+          "KE-WM-43743100",
+          "r2"
+        ],
+        [
+          "KE-WM-43743100",
+          "r3"
+        ],
+        [
+          "KE-DSA-09",
+          "r2"
+        ],
+        [
+          "KE-DSA-09",
+          "r3"
+        ],
+        [
+          "KE-WM-41185465",
+          "r2"
+        ],
+        [
+          "KE-WM-41185465",
+          "r3"
+        ]
+      ]
+    },
+    "route3.webp": {
+      "sha256": "eb3451e00b65478717e3631b247cb79ce48156cc3b6718d031422ee1a6dee372",
+      "rows": [
+        "north-west",
+        "north-east",
+        "north-sills",
+        "north-inside"
+      ]
+    }
+  }
+}
