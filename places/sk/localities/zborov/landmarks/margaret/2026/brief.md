@@ -11,7 +11,7 @@ target:
 
 # St Margaret · Kostol sv. Margity · 2000+
 
-[Geometry target](target.md) · A2/C2 with realism deferred. See the [west entrance study in WebGL and Cycles](accuracy/entry/README.md). The earlier 14-camera baseline keeps its own [historical score record](accuracy/base14/README.md).
+[Geometry target](target.md) · A2/C2 with realism deferred. [Compare the portal, vestibule and chandelier in WebGL and Cycles](accuracy/vestibule/README.md). The [initial west entrance study](accuracy/entry/README.md) and [14-camera baseline](accuracy/base14/README.md) retain their own results.
 
 [Inventory](../evidence.md) · [How to update](../../../../../landmarks.md) · Parish church and churchyard
 

@@ -209,44 +209,126 @@ function arm(P,t,path,r,twist=false){
  })
 }
 
-function chandelier(P){
- const D=P.round
- D('gilt',bronze,0,0,4.04,.007,.007,1.46,10)
- // LM-154. Close the suspension rose around the stem into the vault.
- turn(P,'gilt',bronze,0,0,0,[[5.37,.006],[5.377,.03],[5.394,.048],[5.421,.058],
-  [5.456,.054],[5.48,.049],[5.501,.018]],20)
- turn(P,'gilt',0x93632a,0,0,0,[[3.045,.002],[3.065,.025],[3.114,.034],[3.202,.03],
-  [3.347,.052],[3.363,.095],[3.378,.091],[3.398,.082],[3.504,.09],[3.548,.056],
-  [3.693,.042],[3.854,.05],[3.917,.071],[3.941,.049],[4.006,.092],[4.024,.089],[4.073,.013]],20)
- for(const [y,r] of [[3.112,.035],[3.363,.094],[3.492,.097],[3.898,.069],[4.012,.091],[5.44,.057]])
-  turn(P,'gilt',gilt,0,y,0,[[0,r*.9],[.009,r],[.016,r],[.026,r*.85]],20)
- // Scallops on the casting below the scrolls, inside the turned rims.
- P.sweep('gilt',0x9e6c2e,10,48,(i,j)=>{
-  const f=i/10,t=j*PI/24
-  const r=.083+.008*f+.009*sin(PI*f)*cos(12*t+.6*sin(f*PI))
-  return [r*cos(t),3.389+.109*f,r*sin(t)]
+// LM-154. Estimate the slight differences in sweep, reach and level
+// of the twelve exposed cups around one circular fitting. These are
+// image-based estimates in radians and local units, in rim mark order.
+const cupOffsets=[
+ [-.0264,.0336,.0107],[-.0235,.0234,-.0091],[.0699,-.0205,.013],[-.0435,-.0109,.013],
+ [-.0522,-.0391,.0193],[-.0031,.0367,-.0374],[-.0192,-.0095,-.0233],[.0449,-.0299,.0221],
+ [.0414,-.0018,.0135],[.0126,-.0051,-.0089],[.0336,.0078,-.0224],[-.0075,.0081,.01]
+]
+export function cupPosition(i,high=false){
+ const [da,dr,dy]=high?[0,0,0]:cupOffsets[i]
+ return [(i+(high?0:.5))*2*PI/(high?6:12)+da,(high?.4868:.8002)+dr,(high?3.9357:3.6813)+dy]
+}
+
+// The socket and lower drum are slightly off the plumb line in LM-154.
+// Tilt the entire casting around the suspension eye, leaving the rod vertical.
+export function lampPoint([x,y,z],ratio){
+ const angle=.0196,eye=4.596
+ if(y>=eye&&Math.abs(x)<.046&&Math.abs(z)<.046)return [x,y,z*ratio]
+ return [x*cos(angle)+(y-eye)*sin(angle),eye+(y-eye)*cos(angle)-x*sin(angle),z*ratio]
+}
+
+// Correct the different horizontal painter scales once for the circular
+// metalwork, including beads, bulbs and the sections of the scrolls.
+function lampBrush(P,ratio){
+ const shape=point=>lampPoint(point,ratio)
+ const sweep=(m,c,n,k,f)=>P.sweep(m,c,n,k,(i,j)=>shape(f(i,j)))
+ const round=(m,c,x,z,y,r,R,h,n=12)=>{
+  const v=i=>2*PI*i/n
+  const p=(i,t)=>shape([x+(t?R:r)*sin(v(i)),y+h*t,z+(t?R:r)*cos(v(i))])
+  for(let i=0;i<n;i++)P.face(m,c,p(i,0),p(i+1,0),p(i+1,1),p(i,1))
+ }
+ return {sweep,round}
+}
+
+function lampStem(P){
+ // Bell at the ceiling, a fine stem and the suspension eye.
+ turn(P,'gilt',bronze,0,0,0,[[5.513,.008],[5.522,.041],[5.549,.064],
+  [5.584,.075],[5.606,.072],[5.64,.047],[5.652,.015]],28)
+ P.round('gilt',bronze,0,0,4.636,.007,.007,.902,12)
+ P.sweep('gilt',bronze,32,8,(j,i)=>{
+  const t=j*PI/16,q=i*PI/4,r=.04+.007*cos(q)
+  return [r*cos(t),4.596+r*sin(t),.007*sin(q)]
  })
+ turn(P,'gilt',bronze,0,0,0,[[3.274,.003],[3.282,.022],[3.308,.037],[3.338,.044],
+  [3.414,.037],[3.576,.026],[3.617,.067],[3.635,.088],[3.649,.096],
+  [3.784,.09],[3.821,.066],[3.984,.042],[4.201,.048],[4.289,.053],
+  [4.31,.07],[4.352,.076],[4.455,.092],[4.517,.102],[4.55,.082],[4.563,.012]],28)
+ for(const [y,r] of [[3.303,.04],[3.635,.098],[3.774,.099],[3.889,.064],[4.309,.082],[4.524,.103]]){
+  turn(P,'gilt',gilt,0,y,0,[[0,r*.9],[.008,r],[.016,r],[.022,r*.86]],28)
+ }
+ for(const [y,h,r] of [[3.653,.12,.091],[4.35,.179,.073]]){
+  P.sweep('gilt',gilt,18,96,(j,i)=>{
+   const a=i*PI/48,f=j/18
+   const rad=r+f*(r<.08?.025:0)+.012*sin(PI*f)*cos(16*a+.9*sin(f*PI))
+   return [rad*cos(a),y+h*f,rad*sin(a)]
+  })
+ }
+}
+function chandelier(P,study){
+ if(study)P=lampBrush(P,study.local[0]/study.local[1])
+ const D=P.round
+ if(study)lampStem(P)
+ else{
+  D('gilt',bronze,0,0,4.04,.007,.007,1.46,10)
+  // LM-154. Close the suspension rose around the stem into the vault.
+  turn(P,'gilt',bronze,0,0,0,[[5.37,.006],[5.377,.03],[5.394,.048],[5.421,.058],
+   [5.456,.054],[5.48,.049],[5.501,.018]],20)
+  turn(P,'gilt',0x93632a,0,0,0,[[3.045,.002],[3.065,.025],[3.114,.034],[3.202,.03],
+   [3.347,.052],[3.363,.095],[3.378,.091],[3.398,.082],[3.504,.09],[3.548,.056],
+   [3.693,.042],[3.854,.05],[3.917,.071],[3.941,.049],[4.006,.092],[4.024,.089],[4.073,.013]],20)
+  for(const [y,r] of [[3.112,.035],[3.363,.094],[3.492,.097],[3.898,.069],[4.012,.091],[5.44,.057]])
+   turn(P,'gilt',gilt,0,y,0,[[0,r*.9],[.009,r],[.016,r],[.026,r*.85]],20)
+  // Scallops on the casting below the scrolls, inside the turned rims.
+  P.sweep('gilt',0x9e6c2e,10,48,(i,j)=>{
+   const f=i/10,t=j*PI/24
+   const r=.083+.008*f+.009*sin(PI*f)*cos(12*t+.6*sin(f*PI))
+   return [r*cos(t),3.389+.109*f,r*sin(t)]
+  })
+ }
  // LM-154 supports two ranks and two scales of scroll. Counts remain provisional.
  for(const high of [false,true]){
   const count=high?6:12,R=high?.483:.81,y=high?3.73:3.51
   const path=high?[[.054,3.552],[.14,3.626],[.218,3.675],[.304,3.668],[.398,3.617],[.461,3.619],[R,3.648],[R,y]]:
    [[.056,3.384],[.111,3.334],[.203,3.273],[.308,3.245],[.457,3.217],[.594,3.209],[.708,3.225],[.783,3.266],[R,3.356],[R,y]]
   for(let i=0;i<count;i++){
-   const t=(i+.5)*2*PI/count,x=R*cos(t),z=R*sin(t)
-   arm(P,t,path,high?.01:.014,!high)
-   if(high){
+   const [t,reach,level]=study?cupPosition(i,high):[(i+.5)*2*PI/count,R,y]
+   const x=reach*cos(t),z=reach*sin(t)
+   const rod=study?path.map(([r,h],j)=>{
+    const w=r/R
+    const dip=high?0:.079*sin(PI*j/(path.length-1))
+    return [r*reach/R,h+(high?.237:.276)*(1-w)+w*(level-y)-dip]
+   }):path
+   arm(P,t,rod,high?.01:.014,!high)
+   if(study){
+    // Binding bands and the curling ornament under each outer arm.
+    if(!high){
+     arm(P,t,[[.025,3.68],[.081,3.563],[.141,3.481],[.207,3.475],
+      [.235,3.513],[.205,3.543],[.175,3.518]],.013)
+    }else{
+     arm(P,t,[[.069,4.343],[.145,4.514],[.202,4.592],[.253,4.59],[.269,4.485],
+      [.224,4.353],[.162,4.306],[.117,4.368],[.158,4.409],[.193,4.387]],.012)
+     arm(P,t,[[.068,3.793],[.154,3.89],[.252,3.913],[.326,3.846],[.317,3.768],
+      [.231,3.745],[.199,3.793],[.235,3.832],[.265,3.798],[.248,3.784]],.012)
+     arm(P,t,[[.054,3.817],[.13,4.062],[.225,4.315],[.26,4.592]],.011,true)
+     turn(P,'gilt',gilt,.26*cos(t),4.569,.26*sin(t),[[0,.014],[.038,.036],[.064,.007]],12)
+    }
+   }
+   if(!study&&high){
     arm(P,t,[[.061,3.989],[.137,4.031],[.197,4.036],[.224,3.997],[.202,3.925],[.136,3.898],
      [.086,3.942],[.126,3.985],[.159,3.963],[.149,3.94]],.009)
     arm(P,t,[[.08,3.488],[.14,3.548],[.244,3.561],[.31,3.519],[.306,3.455],[.25,3.432],
      [.207,3.478],[.236,3.516],[.266,3.494],[.256,3.478]],.011)
     arm(P,t,[[.061,3.543],[.148,3.686],[.193,3.817],[.224,3.995]],.008)
    }
-   turn(P,'gilt',0xa76e25,x,y,z,[[-.156,.012],[-.144,.026],[-.132,.023],[-.088,.018],[-.072,.032],
+   turn(P,'gilt',0xa76e25,x,level,z,[[-.156,.012],[-.144,.026],[-.132,.023],[-.088,.018],[-.072,.032],
     [-.061,.034],[-.053,.023],[-.036,.03],[-.022,.058],[-.006,.071],[.016,.068],[.026,.045],
     [.046,.028],[.062,.033],[.067,.041],[.094,.043],[.102,.03]],20)
-   turn(P,'gilt',0xc49142,x,y,z,[[-.008,.07],[.001,.074],[.008,.073],[.012,.066]],20)
-   D('plain',cream,x,z,y+.102,.022,.02,.274,12)
-   turn(P,'glass',0xa49274,x,y,z,[[.376,.014],[.387,.024],[.407,.027],[.438,.019],[.463,.002]],10)
+   turn(P,'gilt',0xc49142,x,level,z,[[-.008,.07],[.001,.074],[.008,.073],[.012,.066]],20)
+   D('plain',cream,x,z,level+.102,.022,.02,.274,12)
+   turn(P,'glass',0xa49274,x,level,z,[[.376,.014],[.387,.024],[.407,.027],[.438,.019],[.463,.002]],10)
   }
  }
 }
@@ -266,18 +348,21 @@ function crucifix(P,x,y,z,h,facing,span=1){
  bead(body,-.046,.852,.083,.061,.081,.059)
  bead(0x502d1b,-.059,.812,.121,.044,.044,.04)
 }
+// The spring and rail are also observed controls on the inner leaves.
+export const innerDoor={spring:2.196,rail:1.305,foot:.26}
 // Separate comparison leaves. They never obstruct the entrance in walk mode.
 export function glazedDoor(P,leaf=0){
  const B=P.block,wood=0xb36b36
  const sides=leaf?[leaf]:pair
+ const spring=leaf?innerDoor.spring:2.23,rail=leaf?innerDoor.rail:1.33
  if(leaf){
   // LM-155 has two independently hinged, glazed leaves. The secondary
   // curved rail springs above the horizontal transom on each side.
-  B('glass',0x242324,leaf*.435,1.25,2.9,.87,1.96,.009)
-  archBand(P,'glass',0x242324,0,2.23,2.9,.001,.03,.867,0,48,leaf)
-  for(const [r,h,w] of [[.423,.531,.044],[.759,.789,.111]]){
-   archBand(P,'oak',wood,0,2.23,2.806,r,h,w,.091,48,leaf)
-   archBand(P,'oak',wood,0,2.23,2.794,r,h,.012,.014,48,leaf)
+  B('glass',0x242324,leaf*.435,(innerDoor.foot+spring)/2,2.9,.87,spring-innerDoor.foot,.009)
+  archBand(P,'glass',0x242324,0,spring,2.9,.001,.065,.867,0,48,leaf)
+  for(const [r,h,w] of [[.423,.56,.044],[.759,.823,.111]]){
+   archBand(P,'oak',wood,0,spring,2.806,r,h,w,.091,48,leaf)
+   archBand(P,'oak',wood,0,spring,2.794,r,h,.012,.014,48,leaf)
   }
  }else{
   P.face('glass',0x242324,[-.87,.26,2.92],[.87,.26,2.92],[.87,2.23,2.92],[-.87,2.23,2.92])
@@ -286,21 +371,27 @@ export function glazedDoor(P,leaf=0){
  }
  for(const s of sides){
   for(const x of [.045,.466,.82]){
-   const h=x<.1?3.10:x<.6?2.23:2.24
+   const h=x<.1?3.10:x<.6?spring:2.24
    B('oak',wood,x*s,(h+.26)/2,2.851,x===.466?.046:.094,h-.26,.091)
   }
   B('oak',wood,.431*s,.393,2.85,.85,.244,.103)
-  B('oak',wood,.431*s,2.23,2.85,.85,.059,.077)
-  B('oak',0xbf7c45,.413*s,1.33,2.823,.684,.147,.109)
+  B('oak',wood,.431*s,spring,2.85,.85,.059,.077)
+  // Push rails stand proud of the broad meeting stiles and have square
+  // inner ends, rounded outer ends and two fixings on the inner face.
+  const front=leaf?2.711:2.768
+  B('oak',0xbf7c45,.413*s,rail,leaf?front+.055:2.823,.684,.147,.109)
   P.strip('oak',0xbf7c45,12,(i,back)=>{
    const t=PI*(i/12-.5)
-   return [s*(.755+.073*cos(t)),1.33+.073*sin(t),back?2.878:2.768]
+   return [s*(.755+.073*cos(t)),rail+.073*sin(t),back?2.878:front]
   })
   for(let i=0;i<12;i++){
-   const p=j=>[s*(.755+.073*cos(PI*(j/12-.5))),1.33+.073*sin(PI*(j/12-.5)),2.768]
-   P.face('oak',0xbf7c45,p(i),p(i+1),[s*.755,1.33,2.768],[s*.755,1.33,2.768])
+   const p=j=>[s*(.755+.073*cos(PI*(j/12-.5))),rail+.073*sin(PI*(j/12-.5)),front]
+   P.face('oak',0xbf7c45,p(i),p(i+1),[s*.755,rail,front],[s*.755,rail,front])
   }
-  for(const x of [.13,.75])B('gilt',brass,x*s,1.33,2.761,.019,.019,.013)
+  if(leaf){
+   for(const [x,y] of [[.109,-.025],[.109,.025],[.77,0]])
+    B('gilt',brass,x*s,rail+y,front-.004,.013,.013,.01)
+  }else for(const x of [.13,.75])B('gilt',brass,x*s,1.33,2.761,.019,.019,.013)
  }
  // LM-155 has a broad meeting stile and a single latch to the
  // viewer's right. The small ferrule returns into the timber.
@@ -309,7 +400,7 @@ export function glazedDoor(P,leaf=0){
  for(const s of sides){
   B('oak',0x8b4b24,s*.143,1.652,2.754,.018,2.719,.018)
   for(const x of [.415,.516,.757]){
-   for(const [lo,hi] of [[.5,1.259],[1.4,2.202]])
+   for(const [lo,hi] of (leaf?[[.5,rail-.071],[rail+.07,spring-.026]]:[[.5,1.259],[1.4,2.202]]))
     B('oak',0xd08a4a,s*x,(lo+hi)/2,2.806,.013,hi-lo,.023)
   }
  }
@@ -321,22 +412,80 @@ export function glazedDoor(P,leaf=0){
  turn(P,'gilt',gilt,-.071,1.55,2.658,[[0,.009],[.041,.034],[.078,.009]],14)
  B('gilt',brass,-.119,1.589,2.658,.103,.019,.021)
 }
+// LM-155. The capital spreads towards the impost and the shaft ends
+// above the square foot, with a narrower moulded neck between them.
+function doorJamb(P,s){
+ const profiles=[
+  [.116,.304,.34],[.456,.304,.34],[.492,.276,.308],[.524,.276,.312],
+  [.553,.228,.276],[.612,.214,.269],[.677,.205,.254],[.735,.246,.312],
+  [.771,.237,.302],[.788,.209,.27],[.936,.209,.27],[.957,.239,.30],
+  [.98,.223,.276],[2.128,.223,.276],[2.153,.24,.293],[2.165,.271,.323],
+  [2.185,.247,.303],[2.201,.275,.313],[2.277,.306,.328],[2.294,.337,.356],
+  [2.35,.337,.356]
+ ]
+ for(let i=1;i<profiles.length;i++){
+  const corner=(row,j)=>{
+   const [y,w,d]=row
+   return [s+(j%4<2?1:-1)*w/2,y,2.943-(j%4===0||j%4===3?d:0)]
+  }
+  for(let j=0;j<4;j++)P.face('wall',warm,corner(profiles[i-1],j),corner(profiles[i-1],j+1),
+   corner(profiles[i],j+1),corner(profiles[i],j))
+ }
+ // Flutes stop at the neck. The arc model retains the visible loop
+ // motif but its eroded individual carvings are uncertain.
+ for(let i=0;i<5;i++)P.strip('wall',warm,12,(j,k)=>{
+  const a=j*PI/12
+  return [s+(.043*(i-2)+.021*cos(a)),k?2.131:.976,2.666-.028*sin(a)]
+ })
+}
+function arcRelief(P){
+ for(let i=0;i<32;i++){
+  const t=(i+.5)*PI/32
+  P.sweep('wall',warm,26,7,(j,k)=>{
+   const a=2*PI*j/26,b=2*PI*k/7
+   const r=1.048+(.031+.005*cos(b))*cos(a),u=t+(.049+.005*cos(b))*sin(a)
+   return [r*cos(u),2.23+(r+.026)*sin(u),2.641+.006*sin(b)]
+  })
+ }
+}
+
 function vestibule(P,study){
  const shelfWidth=study?.shelfWidth??.397
  const B=P.block
  // Opening viewed from inside, looking along +Z. Leave a full clear aisle.
  const {halfWidth,spring,crown,front}=study?.entrance??{halfWidth:1.24,spring:2.17,crown:3.52,front:1.08}
- portal(P,front,halfWidth,spring,crown-spring,5.51,1.6)
+ portal(P,front,halfWidth,spring,crown-spring,study?5.14:5.51,1.6)
  for(const s of pair){
   if(study){
    // Return into the passage from either spring without a coplanar seam.
-   B('wall',shell,s*(3.24+halfWidth)/2,2.57,1.88,3.24-halfWidth,5.14,1.6,0,true)
+   const l=halfWidth*s,r=3.24*s,back=front+1.6
+   // Terminate the reveal at the spring. A full-height internal face
+   // here casts a false vertical joint up the flat plaster.
+   P.face('wall',shell,[l,0,front],[r,0,front],[r,5.14,front],[l,5.14,front])
+   P.face('wall',shell,[l,0,back],[r,0,back],[r,5.14,back],[l,5.14,back])
+   P.face('wall',shell,[l,0,front],[l,spring,front],[l,spring,back],[l,0,back])
   }else B('wall',shell,s*2.24,2.57,1.88,2,5.14,1.6,0,true)
-  B('wall',warm,s*1.07,1.115,2.81,.34,2.23,.26,0,true)
-  B('wall',shell,s*1.17,2.86,2.93,.257,1.32,.31)
+  if(study){
+   B('wall',warm,s*1.19,1.115,2.826,.166,2.23,.254)
+   B('wall',shell,s*1.22,2.86,2.93,.133,1.32,.31)
+   doorJamb(P,s)
+  }else{
+   B('wall',warm,s*1.07,1.115,2.81,.34,2.23,.26,0,true)
+   B('wall',shell,s*1.17,2.86,2.93,.257,1.32,.31)
+  }
   // Narrow kneelers either side of the entry, clear of the threshold.
-  for(const side of pair)B('oak',oak,s*1.68+side*.325,.576,.67,.053,.882,.06)
-  for(const h of [.691,1.011])B('oak',oak,s*1.68,h,.67,.684,.053,h>.8?.151:.063)
+  if(study){
+   const cx=s>0?1.491:-1.574,top=s>0?.991:1.021
+   for(const t of pair){
+    B('oak',oak,cx+.255*t,(top+.116)/2,.897,.05,top-.116,.073)
+    B('oak',oak,cx+.255*t,top-.042,.891,.066,.096,.131)
+   }
+   B('oak',oak,cx,top,.89,.572,.047,.17)
+   B('oak',oak,cx,top-.267,.896,.518,.041,.042)
+  }else{
+   for(const side of pair)B('oak',oak,s*1.68+side*.325,.576,.67,.053,.882,.06)
+   for(const h of [.691,1.011])B('oak',oak,s*1.68,h,.67,.684,.053,h>.8?.151:.063)
+  }
   B('plain',0x87111d,s*1.68,.209,.416,.714,.146,.511)
   B('oak',walnut,s*1.68,.133,.423,.738,.083,.576)
   const x=s<0?1.548:-1.637
@@ -344,46 +493,66 @@ function vestibule(P,study){
   B('plain',walnut,x,1.831,.976,.321,.045,.152)
   if(s>0)turn(P,'oak',walnut,x,1.836,.969,[[0,.161],[.041,.128],[.083,.147],[.116,.131]],12)
   vestibuleCarving(P,x,s<0)
-  for(const h of [.25,.43,2.17,2.252,2.323])
-   B('wall',0xb39670,1.032*s,h,2.756,.353,.058,.317)
-  // Rounded flutes lose more of the light finish beneath the capital
-  // and near the foot. Keep the weathering on the stone, off the plaster.
-  for(let i=0;i<6;i++){
-   const x=(.928+.042*i)*s
-   const profile=[[.448,.79],[.613,.59],[.851,.83],[1.542,.9],[1.824+.061*sin(i*7+s),.69],[2.11,.38],[2.154,.57]]
-   for(let j=1;j<profile.length;j++){
-    const [y,v]=profile[j-1],[h,w]=profile[j]
-    for(let k=0;k<6;k++){
-     const point=(u,t)=>[x+.021*cos(PI*u/6),t,2.651+.016*sin(PI*u/6)]
-     const a=.84+.13*cos(PI*k/3)
-     P.face('wall',0xb59673,point(k,y),point(k+1,y),point(k+1,h),point(k,h),[v*a,v*a,w*a,w*a])
+  if(!study){
+   for(const h of [.25,.43,2.17,2.252,2.323])
+    B('wall',0xb39670,1.032*s,h,2.756,.353,.058,.317)
+   // Rounded flutes lose more of the light finish beneath the capital
+   // and near the foot. Keep the weathering on the stone, off the plaster.
+   for(let i=0;i<6;i++){
+    const x=(.928+.042*i)*s
+    const profile=[[.448,.79],[.613,.59],[.851,.83],[1.542,.9],[1.824+.061*sin(i*7+s),.69],[2.11,.38],[2.154,.57]]
+    for(let j=1;j<profile.length;j++){
+     const [y,v]=profile[j-1],[h,w]=profile[j]
+     for(let k=0;k<6;k++){
+      const point=(u,t)=>[x+.021*cos(PI*u/6),t,2.651+.016*sin(PI*u/6)]
+      const a=.84+.13*cos(PI*k/3)
+      P.face('wall',0xb59673,point(k,y),point(k+1,y),point(k+1,h),point(k,h),[v*a,v*a,w*a,w*a])
+     }
     }
    }
+   B('wall',0x977c62,1.032*s,.332,2.751,.324,.376,.266)
+   B('wall',0xb79c7b,1.032*s,.524,2.751,.319,.033,.281)
   }
-  B('wall',0x977c62,1.032*s,.332,2.751,.324,.376,.266)
-  B('wall',0xb79c7b,1.032*s,.524,2.751,.319,.033,.281)
   B('oak',walnut,s*(halfWidth-.02),.204,1.89,.064,.157,1.6)
  }
  portal(P,2.663,1.161,2.23,1.179,4.013,.308)
+ if(study)arcRelief(P)
  for(const [r,c] of [[.874,bronze],[.933,0xb49771],[1.022,0x998462],[1.10,0xb39a76]])
-  archBand(P,'wall',c,0,2.23,2.721-r*.066,r,r+.071,.094,.121)
+  archBand(P,'wall',c,0,2.23,2.721-r*.066,r,r+(study&&r>=1?.029:.071),study&&r===1.10?.061:.094,.121)
  if(study){
   // The floor in front, pale stone rise and darker sill are distinct.
-  B('marble',0x9e806a,0,.163,2.88,2.12,.114,.54)
-  B('stone',0xb29b81,0,.205,2.632,1.83,.031,.044)
+  B('marble',0x9e806a,0,.163,2.88,1.707,.114,.54)
+  B('stone',0xb29b81,0,.205,2.632,1.708,.031,.044)
   B('oak',walnut,0,.24,2.926,1.784,.04,.433)
  }else B('marble',0x9e806a,0,.19,2.87,2.12,.14,.5)
- B('plain',0x382725,-.366,.129,2.23,.975,.012,.44)
+ B('plain',0x382725,-.366,.129,study?2.131:2.23,.975,.012,study?.593:.44)
  turn(P,'plain',0x352625,-1.114,1.21,1.92,[[0,.046],[.045,.116],[.108,.157],[.134,.156]])
- B('plain',dark,-.1,3.85,.992,.124,1.111,.12)
- B('plain',dark,-.1,4.139,1.02,.704,.085,.12)
- crucifix(P,-.1,3.352,.893,.861,-1)
- // Pointed plaster surfaces in the tower passage.
- for(const s of pair)P.strip('wall',shell,32,(i,t)=>{
-  const q=(s>0?i:32-i)/32
-  return [s*3.25*q,2.95+2.55*sqrt(1-q),t?1.08:-3.96]
- })
- chandelier(P)
+ if(study){
+  B('plain',dark,-.097,3.91,.992,.124,1.284,.12)
+  B('plain',dark,-.097,4.28,1.02,.666,.093,.12)
+  crucifix(P,-.097,3.521,.893,.839,-1)
+  // Two groins rise to the lamp attachment. Carry the plaster from the
+  // tower walls into the lower arch over the west opening.
+  for(const side of pair){
+   const edge=(i,j)=>{
+    const q=(side>0?i:48-i)/48
+    const ridge=2.95+2.7*(1-q)**.67
+    return [side*3.25*q,j===2?2.95+2.07*(1-q)**.69:ridge,
+     j===0?-3.96:j===1?.77*q:1.08]
+   }
+   for(let k=0;k<2;k++)P.strip('wall',shell,48,(i,t)=>edge(i,k+t))
+  }
+ }else{
+  B('plain',dark,-.1,3.85,.992,.124,1.111,.12)
+  B('plain',dark,-.1,4.139,1.02,.704,.085,.12)
+  crucifix(P,-.1,3.352,.893,.861,-1)
+  // Pointed plaster surfaces in the tower passage.
+  for(const s of pair)P.strip('wall',shell,32,(i,t)=>{
+   const q=(s>0?i:32-i)/32
+   return [s*3.25*q,2.95+2.55*sqrt(1-q),t?1.08:-3.96]
+  })
+ }
+ chandelier(P,study)
 }
 
 // Dark carved and gilt retable. The three tiers are proportioned from LM-153.

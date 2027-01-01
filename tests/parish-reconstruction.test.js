@@ -6,7 +6,7 @@ import {applyView} from '../packages/renderer/shot.js';
 import {at,k,angle} from '../packages/world/atlas.js';
 import {frames} from '../packages/world/heritage.js';
 import {entranceMarks,parishGeometry} from '../packages/world/parishReconstruction.js';
-import {parishCameras,site} from '../tools/parish-cameras.mjs';
+import {parishCameras,portalChecks,site} from '../tools/parish-cameras.mjs';
 
 const cameras=parishCameras();
 const [u,v,h,a]=frames[2],[X,Z]=at(u,v);
@@ -77,4 +77,67 @@ test('west passage has real returns, levels and clearance with the leaves folded
   assert.ok(floor[0]<floor[1]&&floor[1]<floor[2]&&floor[2]<floor[3]);
   assert.ok(floor[3]>floor[4]&&floor[4]>floor[5]);
   assert.ok(Math.abs(floor[2]-floor[6])<.001);
+});
+
+test('a folded door is the same leaf swung inward, with all panels intact',()=>{
+  const parts=parishGeometry();
+  for(const name of ['right','left','inner']){
+    const posed=suffix=>parts.filter(p=>p.role===name+suffix);
+    const open=posed('Folded'),closed=posed('Shut');
+    assert.ok(open.length>0&&open.length===closed.length);
+    assert.ok(open.some(p=>p.name.endsWith('· glass')));
+    for(const [i,shut] of closed.entries()){
+      const leaf=open[i],a=shut.vertices,b=leaf.vertices;
+      assert.equal(a.length,b.length);
+      assert.deepEqual(leaf.faces,shut.faces);
+      for(let j=0;j<a.length;j+=3){
+        assert.equal(a[j+1],b[j+1]);
+        // A quarter turn in the horizontal plane preserves the distance
+        // between every vertex and the first corner of the component.
+        const radius=v=>Math.hypot(v[j]-v[0],v[j+2]-v[2]);
+        assert.ok(Math.abs(radius(a)-radius(b))<1e-8);
+      }
+    }
+  }
+});
+
+test('thumbnail observations are rescaled on both axes with no dropped marks',()=>{
+  const baseline=JSON.parse(readFileSync(new URL('accuracy/base14/stations.json',site)));
+  for(const [id,w,h] of [['LM-153',2304,3072],['LM-154',3072,2304],['LM-155',2421,2298]]){
+    const v=cameras[id],b=baseline[id];
+    assert.deepEqual([v.width,v.height],[w,h]);
+    for(const name of ['points','checks']){
+      const old=b[name],current=v[name];
+      assert.ok(current.pass);
+      old.controls.forEach(([,,,x,y],i)=>{
+        assert.ok(Math.abs(x/b.width-current.controls[i][3]/w)<1e-10);
+        assert.ok(Math.abs(y/Math.round(b.width/b.camera.aspect)-current.controls[i][4]/h)<1e-10);
+      });
+    }
+  }
+});
+
+test('portal audit excludes repeated imposts and keeps the declared corners distinct from the lip',()=>{
+  const v=cameras['LM-MARG-08'],pose=v.pose.slice();
+  const {declared,visibleLipDiagnostic,repeats}=portalChecks(v);
+  assert.deepEqual(v.pose,pose);
+  assert.equal(v.points.controls.length,17);
+  for(const {fitIndex,xyz} of repeats){
+    assert.ok(new Vector3(...xyz).distanceTo(new Vector3(...v.points.controls[fitIndex]))<1e-8);
+  }
+  const view=applyView(new PerspectiveCamera(),v.camera,v.width,v.height);
+  for(const set of [declared,visibleLipDiagnostic]){
+    assert.equal(set.controls.length,4);
+    const errors=set.controls.map(([x,y,z,U,V],i)=>{
+      assert.deepEqual([U,V],declared.controls[i].slice(3));
+      assert.ok(!v.points.controls.some(p=>new Vector3(...p).distanceTo(new Vector3(x,y,z))<1e-8));
+      const p=world(x,y,z).project(view);
+      return 100*Math.hypot((1+p.x)*v.width/2-U,(1-p.y)*v.height/2-V)/v.width;
+    });
+    assert.ok(Math.abs(set.max-Math.max(...errors))<.0001);
+    assert.ok(Math.abs(set.mean-errors.reduce((a,b)=>a+b)/errors.length)<.0001);
+    assert.equal(set.pass,set.mean<=.5&&set.max<=1);
+  }
+  assert.ok(declared.mean>.5&&declared.max<1&&!declared.pass);
+  assert.ok(visibleLipDiagnostic.pass);
 });

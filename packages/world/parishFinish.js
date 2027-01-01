@@ -275,12 +275,11 @@ function westPortal(P){
 }
 
 // Mirrored movable leaves. The folded angle is estimated.
-export function parishDoorLeaf([u,v,h,a],side,folded){
+export function parishDoorLeaf([u,v,h,a],side){
  const group=new Group(),brush=painter({},group,[],'St Margaret outer leaf')
  brush.frame(u,v,a,h)
- const angle=folded?-side*half:0
  const hinge=.973*side
- const local=brush.turned(hinge,4.135,angle)
+ const local=brush.turned(hinge,4.135,0)
  const B=(m,c,x,y,z,w,H,d)=>local.B(m,c,side*x-hinge,y,z-4.135,w,H,d)
  const Q=(m,c,...points)=>{
   if(side<0)points.reverse()
@@ -298,6 +297,11 @@ export function parishDoorLeaf([u,v,h,a],side,folded){
  for(const y of [.328,1.116,1.33,2.092,2.329])rail(.153,.846,y-.017,y+.017,4.187,.04)
  for(const x of [.17,.83])for(const [y,Y] of [[.328,1.116],[1.33,2.092],[2.329,x<.5?3.099:2.51]])
   rail(x-.017,x+.017,y,Y,4.187,.04)
+ // The right leaf has two glazed lights. Preserve the panes as
+ // surfaces in neutral clay and leave the open half unobstructed.
+ const pane=(l,r,b,t)=>Q('glass',lead,[l,b,4.124],[r,b,4.124],[r,t,4.124],[l,t,4.124])
+ pane(.17,.83,1.33,2.092)
+ pane(.17,.83,2.329,2.51)
  // The upper light has a flatter head than the outer perimeter.
  for(let i=0;i<32;i++){
   const at=(j,r,z)=>{
@@ -305,6 +309,8 @@ export function parishDoorLeaf([u,v,h,a],side,folded){
    const t=start+(half-start)*j/32
    return [r*sin(t),2.51+(.59+(r-.813)*1.96)*cos(t),z]
   }
+  const a=at(i,.813,4.124),b=at(i+1,.813,4.124)
+  Q('glass',lead,a,b,[b[0],2.51,b[2]],[a[0],2.51,a[2]])
   for(const [[r,z],[R,Z]] of [[[.83,4.1],[.83,4.17]],[[.83,4.17],[.973,4.17]],
    [[.973,4.17],[.973,4.1]],[[.973,4.1],[.83,4.1]],[[.813,4.17],[.813,4.187]],[[.813,4.187],[.847,4.187]],[[.847,4.187],[.847,4.17]]])
    Q('plain',wood,at(i,r,z),at(i+1,r,z),at(i+1,R,Z),at(i,R,Z))

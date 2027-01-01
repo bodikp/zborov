@@ -5,7 +5,7 @@ import {Group} from 'three'
 import {at,angle,k} from './atlas.js'
 import {landmarks,frames} from './heritage.js'
 import {parishDoorLeaf} from './parishFinish.js'
-import {glazedDoor} from './parishInterior.js'
+import {glazedDoor,innerDoor,cupPosition,lampPoint} from './parishInterior.js'
 import {painter} from './villageCraft.js'
 import {sideAnnex} from './parishAnnex.js'
 
@@ -92,55 +92,88 @@ function align(vertices,annex){
  }
 }
 
-// Compose each rigid inner leaf in its own hinge frame. The opening angle
-// when folded back toward the nave is an estimate, as for the outer leaves.
-function entry(folded){
- const g=new Group(),brush=painter({},g,[],'St Margaret inner leaves')
+function innerLeaf(side){
+ const group=new Group(),brush=painter({},group,[],'St Margaret inner leaves')
  brush.frame(u,v,a,h)
- for(const side of [-1,1]){
-  const hinge=side*.87,pivot=2.88
-  const {B,Q,f}=brush.turned(hinge,pivot,folded?-side*Math.PI/2:0)
-  const local=([x,y,z])=>[x-hinge,y,z-pivot]
-  const at=p=>f(...local(p))
-  glazedDoor({
-   block:(m,col,x,y,z,...args)=>B(m,col,...local([x,y,z]),...args),
-   face:(m,col,a,b,c,d,shade)=>Q(m,col,...[a,b,c,d].map(local),shade),
-   strip:(m,col,n,edge)=>brush.strip(m,col,n,(i,j)=>at(edge(i,j))),
-   round:(m,col,x,z,y,...args)=>{
-    const [X,Y,Z]=at([x,y,z])
-    brush.round(m,col,X,Z,Y,...args)
-   }
-  },side)
- }
+ glazedDoor(brush,side)
  brush.finish()
- return g
+ return group
+}
+
+// Apply the hinge rotation *after* the site correction. Rotating in
+// painter coordinates would stretch a folded door along the depth axis.
+function fold(vertices,side,inside){
+ const {shift,local:[width,depth,offset]}=dimensions
+ const x=shift+width*side*(inside?.87:.973),z=offset+depth*(inside?2.88:4.135)
+ const px=X+(c*x+s*z)/scale,pz=Z+(c*z-s*x)/scale
+ const out=vertices.slice()
+ for(let i=0;i<vertices.length;i+=3){
+  out[i]=px-side*(vertices[i+2]-pz)
+  out[i+2]=pz+side*(vertices[i]-px)
+ }
+ return out
 }
 
 export function parishGeometry(){
  const groups=frames.map(()=>new Group())
  landmarks({},groups,[],true,true,dimensions)
  const parts=[['church',groups[2]],['chapel',groups[3]],['annex',sideAnnex(frames[2],dimensions)]]
- for(const side of [-1,1])for(const folded of [true,false]){
-  const role=(side>0?'right':'left')+(folded?'Folded':'Shut')
-  parts.push([role,parishDoorLeaf(frames[2],side,folded)])
+ for(const side of [-1,1]){
+  parts.push([side>0?'right':'left',parishDoorLeaf(frames[2],side),side])
+  parts.push(['inner',innerLeaf(side),side])
  }
- parts.push(['innerShut',entry(false)],['innerFolded',entry(true)])
  const meshes=[]
- for(const [role,group] of parts)group.traverse(m=>{
+ for(const [role,group,side] of parts)group.traverse(m=>{
   if(!m.isMesh||m.name==='St Margaret · glass')return
   const geo=m.geometry,vertices=Array.from(geo.attributes.position.array)
   if(role!=='chapel')align(vertices,role==='annex')
-  meshes.push({role,name:m.name,vertices,faces:Array.from(geo.index.array)})
+  const part={name:m.name,faces:Array.from(geo.index.array)}
+  meshes.push({role:side?role+'Shut':role,...part,vertices})
+  if(side)meshes.push({role:role+'Folded',...part,vertices:fold(vertices,side,role==='inner')})
  })
  return meshes
 }
 
 // Points at the passage end of the vestibule. Use the same local mapping
 // as the corresponding arch and floor vertices, before projection.
+function passagePoint([x,y,z]){
+ const {shift,local:[width,depth,offset]}=dimensions
+ return [shift+width*x,y*width,offset+z*depth]
+}
 export function entranceMarks(){
  const {halfWidth:r,spring,crown,front:z,floor}=entrance
- return [[0,crown,z],[r,spring,z],[-r,spring,z],[r,floor,z],[-r,floor,z]].map(([x,y,z])=>{
-  const {shift,local:[width,depth,offset]}=dimensions
-  return [shift+width*x,y*width,offset+z*depth]
+ return [[0,crown,z],[r,spring,z],[-r,spring,z],[r,floor,z],[-r,floor,z]].map(passagePoint)
+}
+
+export function vestibuleMarks(){
+ const {spring,rail,foot}=innerDoor
+ const [top,left,right,lf,rf]=entranceMarks()
+ const pair=(x,y,z)=>[1,-1].map(side=>passagePoint([side*x,y,z]))
+ return [
+  passagePoint([0,spring+.934,2.806]),passagePoint([0,3.409,2.663]),top,
+  ...pair(.87,spring,2.88),...pair(.87,foot,2.88),left,right,lf,rf,...pair(.828,rail,2.83)
+ ]
+}
+
+// LM-154 rim centres follow the geometry. Keep the ceiling rose, top
+// casting and pendant tip separate from the rim measurements.
+export function lampMarks(){
+ const {local:[width,depth]}=dimensions
+ const cups=Array.from({length:12},(_,i)=>{
+  const [t,r,y]=cupPosition(i)
+  return passagePoint(lampPoint([r*Math.cos(t),y,r*Math.sin(t)],width/depth))
  })
+ return {cups,stem:[5.584,4.55,3.274].map(y=>passagePoint(lampPoint([0,y,0],width/depth)))}
+}
+
+// Closed right leaf. The frame corners are behind the applied moulding.
+// Keep both locations explicit for the portal registration audit.
+export function portalMarks(){
+ const pair=(x,y,z)=>[-x,x].map(u=>passagePoint([u,y,z]))
+ return {
+  shelf:pair(1.31,3.813,4.36),
+  imposts:pair(1.315,2.663,4.53),
+  frame:[.17,.83].map(x=>passagePoint([x,.328,4.17])),
+  lip:[.187,.813].map(x=>passagePoint([x,.345,4.187])),
+ }
 }
