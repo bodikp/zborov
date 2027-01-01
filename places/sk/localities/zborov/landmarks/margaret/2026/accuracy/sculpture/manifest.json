@@ -1,0 +1,25 @@
+{
+  "mesh": "8499ad889f47b834c1962b1624c81bf9520c22842ccd64bbb5b1b6b039f924df",
+  "stations": "3dffe884b007546e0e1b1a4634240eff5cb49062b99acffe7f61f9f6007977f2",
+  "views": {
+    "LM-155": {
+      "Photo": "54216c4c7894e95b5a1947e6533e00f2372b8423a84d8ff012327352c636baba",
+      "WebGL": "3346b8c3a8993d7f655176eeeed8baee7b374be3f973a67556aa267b540dc64e",
+      "Blender Cycles": "ba7e5bf74577682a36df9b8118707aa26f738e9038522e9abccff96a04f275e9"
+    },
+    "LM-MARG-14": {
+      "Photo": "240fe29f8c26573a91f3fb72d8dba0581e2b0a946cfd1bed01dc7e529bb39d8c",
+      "WebGL": "98a9e8a37bb9a59968331b525db93c76087c2c596eb49d6b6ba807b981993139",
+      "Blender Cycles": "e28965ac8aae2fd0f8d3d8ef8ff9aa0779096b5796f594f3633f1eaf98fd2db3"
+    },
+    "LM-MARG-15": {
+      "Photo": "623a3209f65a6389434e361104023dd7e7d214fe9bc184a207e1af1f316422a8",
+      "WebGL": "168d30f39e390855befb7772c8009e57fb2cae88f8dcd37bbe7e41649e5f87e9",
+      "Blender Cycles": "0828b4a8adbcdf3b283ea63c063c73254fb65255cfafb49d9e62d86b3ae1ca48"
+    }
+  },
+  "sculptureChecks": "b3ae5b6c41562b45631efc71d7a0adc4bed7716fdc8f41b00bf6f53de5a12af2",
+  "portalChecks": "46d5b8a332a9a819708c630bb5e05616a98d210fe542833c2c03e236c8b18d65",
+  "evidence": "3deae5a0d1b983609dbe2b5b4f1e2994701e61399ee216644a05d10a03017152",
+  "grid": "c34658cdab4c3ce68b8e3740f53a86905e88794c3c3fb386a5c4f28bef635418"
+}

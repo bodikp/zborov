@@ -591,7 +591,6 @@ function entranceVault(P,study){
 }
 
 function vestibule(P,study){
- const shelfWidth=study?.shelfWidth??.397
  const B=P.block
  // Opening viewed from inside, looking along +Z. Leave a full clear aisle.
  const {halfWidth,spring,crown,front}=study?.entrance??{halfWidth:1.24,spring:2.17,crown:3.52,front:1.08}
@@ -631,12 +630,13 @@ function vestibule(P,study){
   }
   B('plain',0x87111d,s*1.68,.209,.416,.714,.146,.511)
   B('oak',walnut,s*1.68,.133,.423,.738,.083,.576)
-  const x=s<0?1.548:-1.637
-  B('oak',oak,x,1.78,1.003,shelfWidth,.066,.211)
-  B('plain',walnut,x,1.831,.976,.321,.045,.152)
-  if(s>0)turn(P,'oak',walnut,x,1.836,.969,[[0,.161],[.041,.128],[.083,.147],[.116,.131]],12)
-  vestibuleCarving(P,x,s<0)
-  if(!study){
+  if(study)study.sculpture(P,study,s<0,carving)
+  else{
+   const x=s<0?1.548:-1.637
+   B('oak',oak,x,1.78,1.003,.397,.066,.211)
+   B('plain',walnut,x,1.831,.976,.321,.045,.152)
+   if(s>0)turn(P,'oak',walnut,x,1.836,.969,[[0,.161],[.041,.128],[.083,.147],[.116,.131]],12)
+   vestibuleCarving(P,x,s<0)
    for(const h of [.25,.43,2.17,2.252,2.323])
     B('wall',0xb39670,1.032*s,h,2.756,.353,.058,.317)
    // Rounded flutes lose more of the light finish beneath the capital

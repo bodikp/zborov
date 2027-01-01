@@ -5,8 +5,8 @@ import {Box3,PerspectiveCamera,Ray,Triangle,Vector3} from 'three';
 import {applyView} from '../packages/renderer/shot.js';
 import {at,k,angle} from '../packages/world/atlas.js';
 import {frames} from '../packages/world/heritage.js';
-import {entranceMarks,parishGeometry,vaultProfiles} from '../packages/world/parishReconstruction.js';
-import {parishCameras,portalChecks,site,vaultChecks} from '../tools/parish-cameras.mjs';
+import {entranceMarks,figureMarks,parishGeometry,vaultProfiles} from '../packages/world/parishReconstruction.js';
+import {parishCameras,portalChecks,site,sculptureAudit,sculptureChecks,vaultChecks} from '../tools/parish-cameras.mjs';
 
 const cameras=parishCameras();
 const [u,v,h,a]=frames[2],[X,Z]=at(u,v);
@@ -171,4 +171,63 @@ test('the vault edges share a crown and follow mesh vertices in both photo proje
     // A development guard on local shape, separate from pose validation.
     assert.ok(pixels<width*.01,id+' '+edge+' at '+photo+' misses by '+pixels+' px');
   }
+});
+
+test('the two carvings share their wall positions and all close-up measurements with the wide shot',()=>{
+  const wide=cameras['LM-155'];
+  const view=applyView(new PerspectiveCamera(),wide.camera,wide.width,wide.height);
+  const baseline=JSON.parse(readFileSync(new URL('accuracy/base14/stations.json',site)));
+  const checks=sculptureChecks(cameras);
+  assert.equal(checks.length,24);
+  for(const id of ['LM-MARG-14','LM-MARG-15']){
+    const group=id==='LM-MARG-15',marks=figureMarks(group);
+    const close=cameras[id],old=baseline[id];
+    const rows=checks.filter(m=>m.detail===id);
+    assert.equal(rows.length,12);
+    assert.equal(close.points.controls.length,10);
+    assert.equal(close.checks.controls.length,2);
+    for(const key of ['points','checks']){
+      assert.ok(close[key].pass,id+' '+key);
+      const pixels=set=>set.controls.map(c=>c.slice(3));
+      assert.deepEqual(pixels(close[key]),pixels(old[key]),id);
+    }
+    const controls=[...close.points.controls,...close.checks.controls];
+    marks.forEach((xyz,i)=>{
+      const {photo:[u,v],model:[x,y],pixels,mark}=rows[i];
+      assert.deepEqual(xyz,controls[i].slice(0,3));
+      const p=world(...xyz).project(view);
+      const X=(p.x+1)*wide.width/2,Y=(1-p.y)*wide.height/2;
+      assert.ok(Math.hypot(X-x,Y-y)<.01);
+      assert.ok(Math.abs(Math.hypot(u-X,v-Y)-pixels)<.01);
+      assert.ok(group?X<wide.width*.15:X>wide.width*.85);
+      // Development check only. A local displacement can break the
+      // sculpture even if the vestibule camera still fits its arch.
+      assert.ok(pixels<15,id+' '+mark+' misses by '+pixels+' px in LM-155');
+    });
+  }
+});
+
+test('report off-surface controls without fitting away their error or treating a sphere centre as skin',()=>{
+  const before=structuredClone(cameras);
+  const meshes=parishGeometry(),rows=sculptureAudit(cameras,meshes);
+  assert.deepEqual(cameras,before);
+  assert.equal(rows.length,24);
+  for(const {anchor,gapMm,over5mm,detailPhoto,nearestProjection,nearestErrorPx} of rows){
+    if(anchor==='centre'){
+      assert.ok(gapMm>18&&gapMm<28,'sphere centre gap '+gapMm);
+      assert.equal(over5mm,null);
+      assert.equal(nearestProjection,null);
+      continue;
+    }
+    const [x,y]=nearestProjection,[u,v]=detailPhoto;
+    assert.ok(Math.abs(Math.hypot(x-u,y-v)-nearestErrorPx)<.02);
+    if(Math.abs(gapMm-5)>.005)assert.equal(over5mm,gapMm>5);
+    if(anchor==='bevel intersection')assert.ok(gapMm<3.2);
+    if(anchor==='seat')assert.ok(gapMm<.2);
+  }
+  // Test the detection itself by removing the carving from its
+  // expected surface, leaving the camera and reference marks in place.
+  const data=meshes.filter(g=>g.name.endsWith('· oak'));
+  const missing=sculptureAudit(cameras,data);
+  assert.ok(missing.find(r=>r.mark==='nose').over5mm);
 });

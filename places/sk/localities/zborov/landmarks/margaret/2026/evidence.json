@@ -1,4 +1,5 @@
 {
+  "geometryStudy": {"file": "accuracy/sculpture/evidence.json", "status": "development", "manifest": "accuracy/sculpture/manifest.json"},
   "sources": [
     {"id": "M02", "use": "compare", "notes": "Entrance face, upper stages, sills, corner supports, cornices, gables, clock and spire", "limits": "Ignore wires, roadside crucifix, fence, sky and foreground. M02 hides the right jamb. M03 crops the threshold.", "camera": "M02"},
     {"id": "M03", "use": "compare", "notes": "Entrance face, upper stages, sills, corner supports, cornices, gables, clock and spire", "limits": "Ignore wires, roadside crucifix, fence, sky and foreground. M02 hides the right jamb. M03 crops the threshold.", "camera": "M03"},

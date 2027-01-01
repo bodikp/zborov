@@ -1,0 +1,334 @@
+{
+  "status": "Open geometry study. No final registrations or independent withheld sets.",
+  "capture": "Group all photographs by Jozef Kotulič on 5 August 2011 as one session. Dates of the three municipal views remain unknown.",
+  "cameraModel": "Pinhole. Poses give local x, height and z, then yaw, pitch, vertical field of view, vertical shift and roll. Angles in degrees. Lens distortion unknown.",
+  "comparison": "Complete source frames without masks for the three reviewed cameras. Compare permanent architecture only.",
+  "sources": {
+    "M01": {
+      "source": "https://www.zborov.sk/evt_image.php?img=8964&v=1779428863",
+      "credit": "Obec Zborov",
+      "date": null,
+      "rights": "Link only. No redistribution licence identified.",
+      "size": [
+        768,
+        1024
+      ],
+      "photoSha256": "ef52dd06a1353751f11ddb2b302d21beaf248bcb109c58f9c29f8f0828b943ae",
+      "priorUse": "Used in the 14-view baseline. No extra marks in the baseline.",
+      "role": "street · fit",
+      "scope": "Tower above St Anne’s Chapel, ridge turret to the right and nave roof",
+      "features": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "E01",
+        "E02",
+        "E03",
+        "E06"
+      ],
+      "review": null
+    },
+    "M02": {
+      "source": "https://www.zborov.sk/evt_image.php?img=8965&v=1779428873",
+      "credit": "Obec Zborov",
+      "date": null,
+      "rights": "Link only. No redistribution licence identified.",
+      "size": [
+        768,
+        1024
+      ],
+      "photoSha256": "f69eaaf977d6880ae81239f719bbb4dae94545842bbce037846c4f4aa45cc35f",
+      "priorUse": "Used in the 14-view baseline. No extra marks in the baseline.",
+      "role": "street · fit",
+      "scope": "West supports, portal, side bay, annex and overlap with the chapel. The tower masks the turret",
+      "features": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "review": null
+    },
+    "M03": {
+      "source": "https://www.zborov.sk/evt_image.php?img=8966&v=1779428885",
+      "credit": "Obec Zborov",
+      "date": null,
+      "rights": "Link only. No redistribution licence identified.",
+      "size": [
+        768,
+        1024
+      ],
+      "photoSha256": "24170036cb516fce45de10fef372e3fa796cc0cfb98c2bbd4388e59f0bffae1d",
+      "priorUse": "Used in the 14-view baseline. No extra marks in the baseline.",
+      "role": "street · fit",
+      "scope": "Opposite oblique, both supports, slit windows, tower to nave joint and turret",
+      "features": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "P01",
+        "P02"
+      ],
+      "review": null
+    },
+    "LM-MARG-01": {
+      "source": "https://commons.wikimedia.org/wiki/File:AZborov11Slovakia.jpg",
+      "credit": "Ing.Mgr.Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY-SA 3.0",
+      "size": [
+        1285,
+        1502
+      ],
+      "photoSha256": "fb836f7f1c676dcfc4d3530714456662c620d1d0e3485be86f61fbda5fa855a2",
+      "priorUse": "Used in the 14-view baseline. Both sets exposed during development.",
+      "role": "overview · fit",
+      "scope": "Tower and roof silhouettes above trees, including the separate turret",
+      "features": [
+        "E01",
+        "E02",
+        "E03",
+        "T05",
+        "T06"
+      ],
+      "review": null
+    },
+    "LM-MARG-05": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia52.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY 3.0",
+      "size": [
+        2304,
+        3072
+      ],
+      "photoSha256": "c195115e9c0f0c1d35b70ffea721c02734cfd480b683613fe873b9656a2b63b9",
+      "priorUse": "Used in the 14-view baseline. Both sets exposed during development.",
+      "role": "street · fit",
+      "scope": "Clock, spire, lantern and chapel doorway against the tower",
+      "features": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "E06"
+      ],
+      "review": null
+    },
+    "LM-MARG-06": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia53.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY 3.0",
+      "size": [
+        1962,
+        2678
+      ],
+      "photoSha256": "041ccd397b267e38ba84a040747b86a0ccd71fa1de9ef0de622058b9ba3086bb",
+      "priorUse": "Used in the 14-view baseline. No extra marks in the baseline.",
+      "role": "close · fit",
+      "scope": "Side annex, fanlight, window sequence, turret and roof breaks",
+      "features": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05"
+      ],
+      "review": null
+    },
+    "LM-MARG-31": {
+      "source": "https://www.pamiatkynaslovensku.sk/zborov-kostol-sv-margity-antiochijskej-11-foto-viliam-mazanec-8-2012",
+      "credit": "Viliam Mazanec",
+      "date": "2012-08",
+      "rights": "Link only. No redistribution licence identified.",
+      "size": [
+        600,
+        800
+      ],
+      "photoSha256": "d596ca96285ce506f6215c39d6f810c6475317e4d4fc0a5d8a750aa798ff1143",
+      "priorUse": "Used in the 14-view baseline. Both sets exposed during development.",
+      "role": "close · fit",
+      "scope": "Second annex angle, roof hips, three window heads, ground contact and drain",
+      "features": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05"
+      ],
+      "review": null
+    },
+    "LM-MARG-07": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia54.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY 3.0",
+      "size": [
+        2304,
+        3072
+      ],
+      "photoSha256": "8f884aaead91b1c47c34ec0ddf59f9a732bfab01b34c21a815737000887cd998",
+      "priorUse": "Used in the 14-view baseline. Both sets exposed during development.",
+      "role": "street · fit",
+      "scope": "Tower return, projecting polygon, buttress, tall opening and ridge turret",
+      "features": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "review": null
+    },
+    "LM-MARG-08": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia55.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY 3.0",
+      "size": [
+        2304,
+        3072
+      ],
+      "photoSha256": "687aa49de6a38bd4cc9c3c9fb081559cc76cbc019233516e09b6a7b47b7a6d0d",
+      "priorUse": "Used in the 14-view baseline. No extra marks in the baseline.",
+      "role": "close · fit",
+      "scope": "West portal mouldings, right leaf, open left half, step and sill",
+      "features": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "review": null
+    },
+    "LM-153": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia49.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY 3.0",
+      "size": [
+        2304,
+        3072
+      ],
+      "photoSha256": "f293594a36b345f525dcdd49694ef9ee309b42d87d435931fdb7e2e711ffe9b4",
+      "priorUse": "base14 used a 960 × 1280 derivative. The trial scales both axes to the original and keeps the same observations.",
+      "role": "interior · fit",
+      "scope": "East from the gallery soffit, both pew blocks, centre aisle, arch, vault and altar",
+      "features": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "review": null
+    },
+    "LM-155": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia47.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY 3.0",
+      "size": [
+        2421,
+        2298
+      ],
+      "photoSha256": "54216c4c7894e95b5a1947e6533e00f2372b8423a84d8ff012327352c636baba",
+      "priorUse": "Used in the 14-view baseline. Both sets exposed during development.",
+      "role": "interior · fit",
+      "scope": "West vestibule, inner doors, floor and both wall figures in position",
+      "features": [
+        "P04",
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05"
+      ],
+      "review": "LM-155.md"
+    },
+    "LM-154": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia48.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY 3.0",
+      "size": [
+        3072,
+        2304
+      ],
+      "photoSha256": "1fa248b966a5d3d9c515e20ba480188025ff3858ce28fae8855125b759bf48ae",
+      "priorUse": "Used in the 14-view baseline. Both sets exposed during development.",
+      "role": "close · fit",
+      "scope": "Up into the entrance vault, lamp anchor and hanging assembly",
+      "features": [
+        "V01",
+        "V06"
+      ],
+      "review": null
+    },
+    "LM-MARG-14": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia45.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY 3.0",
+      "size": [
+        1085,
+        2532
+      ],
+      "photoSha256": "240fe29f8c26573a91f3fb72d8dba0581e2b0a946cfd1bed01dc7e529bb39d8c",
+      "priorUse": "Used in the 14-view baseline. Both sets exposed during development.",
+      "role": "close · fit",
+      "scope": "Mary on the right when facing the inner doors, head to bracket",
+      "features": [
+        "V05"
+      ],
+      "review": "LM-MARG-14.md"
+    },
+    "LM-MARG-15": {
+      "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia46.JPG",
+      "credit": "Ing. Mgr. Jozef Kotulič",
+      "date": "2011-08-05",
+      "rights": "CC BY 3.0",
+      "size": [
+        2304,
+        3072
+      ],
+      "photoSha256": "623a3209f65a6389434e361104023dd7e7d214fe9bc184a207e1af1f316422a8",
+      "priorUse": "Used in the 14-view baseline. Both sets exposed during development.",
+      "role": "close · fit",
+      "scope": "Adult and child on the left when facing the inner doors, heads to base",
+      "features": [
+        "V04"
+      ],
+      "review": "LM-MARG-15.md"
+    }
+  }
+}

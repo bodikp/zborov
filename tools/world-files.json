@@ -100,6 +100,7 @@
     "packages/world/parishFinish.js",
     "packages/world/parishInterior.js",
     "packages/world/parishReconstruction.js",
+    "packages/world/parishSculpture.js",
     "packages/world/precincts.js",
     "packages/world/presov-terrain.js",
     "packages/world/presov.js",

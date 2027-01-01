@@ -1,0 +1,623 @@
+[
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "shelf upper left",
+    "photo": [
+      2210,
+      1206
+    ],
+    "model": [
+      2197.62,
+      1203.55
+    ],
+    "pixels": 12.62,
+    "anchor": "bevel intersection",
+    "gapMm": 2.96,
+    "over5mm": false,
+    "detailPhoto": [
+      285,
+      2322.5
+    ],
+    "nearestProjection": [
+      290.05,
+      2325.2
+    ],
+    "nearestErrorPx": 5.73
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "shelf upper right",
+    "photo": [
+      2394,
+      1202
+    ],
+    "model": [
+      2398.9,
+      1203.66
+    ],
+    "pixels": 5.17,
+    "anchor": "bevel intersection",
+    "gapMm": 2.94,
+    "over5mm": false,
+    "detailPhoto": [
+      975,
+      2290
+    ],
+    "nearestProjection": [
+      966.29,
+      2300.49
+    ],
+    "nearestErrorPx": 13.64
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "shelf lower left",
+    "photo": [
+      2210,
+      1250
+    ],
+    "model": [
+      2197.88,
+      1244.06
+    ],
+    "pixels": 13.5,
+    "anchor": "bevel intersection",
+    "gapMm": 2.95,
+    "over5mm": false,
+    "detailPhoto": [
+      285,
+      2475
+    ],
+    "nearestProjection": [
+      290.03,
+      2465.36
+    ],
+    "nearestErrorPx": 10.87
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "shelf lower right",
+    "photo": [
+      2394,
+      1244
+    ],
+    "model": [
+      2399.21,
+      1244.15
+    ],
+    "pixels": 5.21,
+    "anchor": "bevel intersection",
+    "gapMm": 2.94,
+    "over5mm": false,
+    "detailPhoto": [
+      975,
+      2437.5
+    ],
+    "nearestProjection": [
+      969.47,
+      2434.32
+    ],
+    "nearestErrorPx": 6.38
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "veil crown",
+    "photo": [
+      2277,
+      550
+    ],
+    "model": [
+      2289,
+      550.88
+    ],
+    "pixels": 12.04,
+    "anchor": "surface estimate",
+    "gapMm": 0.22,
+    "over5mm": false,
+    "detailPhoto": [
+      592.5,
+      87.5
+    ],
+    "nearestProjection": [
+      590.35,
+      87.61
+    ],
+    "nearestErrorPx": 2.16
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "nose",
+    "photo": [
+      2275,
+      602
+    ],
+    "model": [
+      2279.58,
+      603.7
+    ],
+    "pixels": 4.88,
+    "anchor": "surface estimate",
+    "gapMm": 0,
+    "over5mm": false,
+    "detailPhoto": [
+      570,
+      227.5
+    ],
+    "nearestProjection": [
+      569.25,
+      227.24
+    ],
+    "nearestErrorPx": 0.8
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "joined fingertips",
+    "photo": [
+      2280,
+      650
+    ],
+    "model": [
+      2273.56,
+      648.12
+    ],
+    "pixels": 6.71,
+    "anchor": "surface estimate",
+    "gapMm": 0.2,
+    "over5mm": false,
+    "detailPhoto": [
+      552.5,
+      360
+    ],
+    "nearestProjection": [
+      553.36,
+      361.11
+    ],
+    "nearestErrorPx": 1.4
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "mantle left",
+    "photo": [
+      2169,
+      724
+    ],
+    "model": [
+      2171.05,
+      729.46
+    ],
+    "pixels": 5.83,
+    "anchor": "surface estimate",
+    "gapMm": 0.03,
+    "over5mm": false,
+    "detailPhoto": [
+      207.5,
+      625
+    ],
+    "nearestProjection": [
+      207.41,
+      624.21
+    ],
+    "nearestErrorPx": 0.8
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "mantle right",
+    "photo": [
+      2359,
+      729
+    ],
+    "model": [
+      2363.53,
+      728.97
+    ],
+    "pixels": 4.53,
+    "anchor": "surface estimate",
+    "gapMm": 0.04,
+    "over5mm": false,
+    "detailPhoto": [
+      842.5,
+      657.5
+    ],
+    "nearestProjection": [
+      841.58,
+      657.39
+    ],
+    "nearestErrorPx": 0.92
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "rock seat",
+    "photo": [
+      2278,
+      1127
+    ],
+    "model": [
+      2274.43,
+      1128.51
+    ],
+    "pixels": 3.88,
+    "anchor": "seat",
+    "gapMm": 0,
+    "over5mm": false,
+    "detailPhoto": [
+      547.5,
+      2020
+    ],
+    "nearestProjection": [
+      548.4,
+      2019
+    ],
+    "nearestErrorPx": 1.34
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "sash left",
+    "photo": [
+      2217,
+      943
+    ],
+    "model": [
+      2212.04,
+      942.16
+    ],
+    "pixels": 5.03,
+    "anchor": "surface estimate",
+    "gapMm": 1.49,
+    "over5mm": false,
+    "detailPhoto": [
+      342.5,
+      1362.5
+    ],
+    "nearestProjection": [
+      338.76,
+      1362.74
+    ],
+    "nearestErrorPx": 3.75
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-14",
+    "mark": "sash right",
+    "photo": [
+      2312,
+      955
+    ],
+    "model": [
+      2308.62,
+      946.04
+    ],
+    "pixels": 9.57,
+    "anchor": "surface estimate",
+    "gapMm": 5.71,
+    "over5mm": true,
+    "detailPhoto": [
+      670,
+      1385
+    ],
+    "nearestProjection": [
+      680.11,
+      1384.44
+    ],
+    "nearestErrorPx": 10.13
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "shelf upper left",
+    "photo": [
+      40,
+      1213
+    ],
+    "model": [
+      41.77,
+      1210.74
+    ],
+    "pixels": 2.87,
+    "anchor": "bevel intersection",
+    "gapMm": 2.95,
+    "over5mm": false,
+    "detailPhoto": [
+      759,
+      2784
+    ],
+    "nearestProjection": [
+      765.93,
+      2796.2
+    ],
+    "nearestErrorPx": 14.03
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "shelf upper right",
+    "photo": [
+      274,
+      1214
+    ],
+    "model": [
+      276.24,
+      1210.87
+    ],
+    "pixels": 3.85,
+    "anchor": "bevel intersection",
+    "gapMm": 2.93,
+    "over5mm": false,
+    "detailPhoto": [
+      1485,
+      2814
+    ],
+    "nearestProjection": [
+      1480.8,
+      2815.95
+    ],
+    "nearestErrorPx": 4.63
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "shelf lower left",
+    "photo": [
+      40,
+      1253
+    ],
+    "model": [
+      41.46,
+      1253.83
+    ],
+    "pixels": 1.68,
+    "anchor": "bevel intersection",
+    "gapMm": 2.95,
+    "over5mm": false,
+    "detailPhoto": [
+      759,
+      2952
+    ],
+    "nearestProjection": [
+      764.56,
+      2940.08
+    ],
+    "nearestErrorPx": 13.15
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "shelf lower right",
+    "photo": [
+      274,
+      1255
+    ],
+    "model": [
+      275.99,
+      1253.93
+    ],
+    "pixels": 2.26,
+    "anchor": "bevel intersection",
+    "gapMm": 2.93,
+    "over5mm": false,
+    "detailPhoto": [
+      1485,
+      2976
+    ],
+    "nearestProjection": [
+      1484.66,
+      2971.73
+    ],
+    "nearestErrorPx": 4.28
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "adult nose",
+    "photo": [
+      156,
+      553
+    ],
+    "model": [
+      155.27,
+      554.89
+    ],
+    "pixels": 2.03,
+    "anchor": "surface estimate",
+    "gapMm": 0.02,
+    "over5mm": false,
+    "detailPhoto": [
+      1089,
+      594
+    ],
+    "nearestProjection": [
+      1089.1,
+      593.62
+    ],
+    "nearestErrorPx": 0.4
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "child nose",
+    "photo": [
+      107,
+      598
+    ],
+    "model": [
+      106.15,
+      601.65
+    ],
+    "pixels": 3.74,
+    "anchor": "surface estimate",
+    "gapMm": 0.01,
+    "over5mm": false,
+    "detailPhoto": [
+      933,
+      753
+    ],
+    "nearestProjection": [
+      933.08,
+      752.21
+    ],
+    "nearestErrorPx": 0.8
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "sphere centre",
+    "photo": [
+      126,
+      686
+    ],
+    "model": [
+      128.25,
+      685.31
+    ],
+    "pixels": 2.35,
+    "anchor": "centre",
+    "gapMm": 22.13,
+    "over5mm": null,
+    "detailPhoto": [
+      975,
+      993
+    ],
+    "nearestProjection": null,
+    "nearestErrorPx": null
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "child foot",
+    "photo": [
+      112,
+      802
+    ],
+    "model": [
+      113.34,
+      795.39
+    ],
+    "pixels": 6.74,
+    "anchor": "surface estimate",
+    "gapMm": 1.58,
+    "over5mm": false,
+    "detailPhoto": [
+      924,
+      1350
+    ],
+    "nearestProjection": [
+      923.13,
+      1355.87
+    ],
+    "nearestErrorPx": 5.93
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "free hand",
+    "photo": [
+      235,
+      771
+    ],
+    "model": [
+      233.36,
+      766.62
+    ],
+    "pixels": 4.67,
+    "anchor": "surface estimate",
+    "gapMm": 1.78,
+    "over5mm": false,
+    "detailPhoto": [
+      1284,
+      1209
+    ],
+    "nearestProjection": [
+      1285.33,
+      1204.57
+    ],
+    "nearestErrorPx": 4.62
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "supporting hand",
+    "photo": [
+      66,
+      749
+    ],
+    "model": [
+      63.89,
+      751.86
+    ],
+    "pixels": 3.56,
+    "anchor": "surface estimate",
+    "gapMm": 1.77,
+    "over5mm": false,
+    "detailPhoto": [
+      783,
+      1230
+    ],
+    "nearestProjection": [
+      780.71,
+      1225.04
+    ],
+    "nearestErrorPx": 5.46
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "toes left",
+    "photo": [
+      143,
+      1184
+    ],
+    "model": [
+      130.5,
+      1184
+    ],
+    "pixels": 12.5,
+    "anchor": "surface estimate",
+    "gapMm": 2.07,
+    "over5mm": false,
+    "detailPhoto": [
+      1038,
+      2691
+    ],
+    "nearestProjection": [
+      1037.49,
+      2696.97
+    ],
+    "nearestErrorPx": 6
+  },
+  {
+    "id": "LM-155",
+    "detail": "LM-MARG-15",
+    "mark": "toes right",
+    "photo": [
+      269,
+      1188
+    ],
+    "model": [
+      277.92,
+      1185.55
+    ],
+    "pixels": 9.25,
+    "anchor": "surface estimate",
+    "gapMm": 2.08,
+    "over5mm": false,
+    "detailPhoto": [
+      1521,
+      2691
+    ],
+    "nearestProjection": [
+      1519.97,
+      2700.56
+    ],
+    "nearestErrorPx": 9.62
+  }
+]

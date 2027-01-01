@@ -7,11 +7,12 @@ import {landmarks,frames} from './heritage.js'
 import {parishDoorLeaf} from './parishFinish.js'
 import {glazedDoor,innerDoor,cupPosition,lampPoint,westVault,vaultSegments} from './parishInterior.js'
 import {painter} from './villageCraft.js'
+import {sculpture,sculptureMarks} from './parishSculpture.js'
 import {sideAnnex} from './parishAnnex.js'
 
 export const entrance={halfWidth:1.30,spring:2.12,crown:3.47,front:1.08,floor:.116}
 const dimensions={
- entrance,vaultX,
+ entrance,vaultX,sculpture,
  local:[0.7152556524279747,0.9235694881335965,0.6328914298911898],
  factor:0.8639186717046872,
  shift:-0.9577815571590649,
@@ -38,7 +39,6 @@ const dimensions={
  axis:{"slope":-0.08093728306382468,"head":2.1340041330979673,"pivot":16.511,"nave":[6.04902631416674,6.485888840828262,10.586937447770673,14.368525848329195]},
  supports:[5.81,11.12],
  roof:{"eave":1.18,"ridge":0.16,"end":-17.86,"axis":-0.76,"level":7.98},
- shelfWidth:0.397,
  lancets:{"axis":0.096,"spacing":1.626,"r":0.168,"rise":0.267,"head":6.746,"z":-26.85},
  clearance:true,
  gallery:true,
@@ -210,4 +210,12 @@ export function vaultProfiles(){
    return [x+towerShift(x,y),towerLevel(y),z+offset+z*(depth-1)]
   })
  ))
+}
+
+// The shelf and figure controls share the corrected scale of the wall.
+export function figureMarks(carrier){
+ const {local:[width,depth,offset],shift}=dimensions
+ return sculptureMarks(carrier).map(([x,y,d])=>[
+  shift+width*x,y*width,entrance.front*depth+offset-d*width,
+ ])
 }

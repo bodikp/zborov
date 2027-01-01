@@ -1,4 +1,5 @@
 {
+  "geometryStudy": {"file": "accuracy/sculpture/stations.json", "status": "development", "manifest": "accuracy/sculpture/manifest.json"},
   "register": "../../../../../../../tools/landmark-register.mjs",
   "subject": "margaret",
   "ids": [

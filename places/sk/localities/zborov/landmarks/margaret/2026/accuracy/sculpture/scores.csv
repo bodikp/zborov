@@ -1,0 +1,91 @@
+Camera,Scope,Local ID,Instance,Target,WebGL,Cycles,Realism,Findings
+LM-155,camera,LM-155,,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,group,P04,,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,group,V01,,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,group,V02,,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,group,V03,,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,group,V04,,A2/C2,A1/C2,A1/C2,null,LM-155.md
+LM-155,group,V05,,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,P04.01,shared opening,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,P04.02,wall depth,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,P04.03,threshold,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,P04.04,visible step,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,P04.05,walking clearance,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V01.01,vault,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V01.02,front arch,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V01.03,left return,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V01.04,right return,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V01.05,overhead support,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.01,stone arch,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.02,left jamb,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.03,right jamb,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.04,left glazed leaf,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.05,right glazed leaf,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.06,left fanlight,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.07,right fanlight,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.08,left upright mullion,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.09,centre meeting stiles,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.10,right upright mullion,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.11,left transom,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.12,right transom,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.13,left push rail,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.14,right push rail,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V02.15,right lever,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V03.01,cross,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V03.02,floor,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V03.03,mat clearance,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V03.04,left side shelf,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V03.05,right side shelf,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V04.01,adult,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V04.02,child,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V04.03,adult supporting hand,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V04.04,adult free hand,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V04.05,"child hands, image left",A2/C2,A1/C2,A1/C2,null,LM-155.md
+LM-155,instance,V04.06,"child hands, image right",A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V04.07,adult drapery,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V04.08,child drapery,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V04.09,base,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V04.10,wall attachment,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V05.01,Marian figure,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V05.02,halo,excluded,null,null,null,LM-155.md
+LM-155,instance,V05.03,robe folds,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V05.04,base,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-155,instance,V05.05,bracket,A2/C2,A2/C2,A2/C2,null,LM-155.md
+LM-MARG-14,camera,LM-MARG-14,,A2/C2,A1/C1,A1/C1,null,LM-MARG-14.md
+LM-MARG-14,group,V05,,A2/C2,A1/C1,A1/C1,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.01,Marian figure,A2/C2,A2/C2,A2/C2,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.02,halo,excluded,null,null,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.03,robe folds,A2/C2,A1/C1,A1/C1,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.04,base,A2/C2,A2/C2,A2/C2,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.05,bracket,A2/C2,A2/C2,A2/C2,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.06,face,A2/C2,A1/C1,A1/C1,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.07,veil,A2/C2,A1/C2,A1/C2,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.08,left hand,A2/C2,A1/C1,A1/C1,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.09,right hand,A2/C2,A1/C1,A1/C1,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.10,left sash,A2/C2,A1/C2,A1/C2,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.11,right sash,A2/C2,A1/C1,A1/C1,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.12,left foot,A2/C2,A1/C2,A1/C2,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.13,right foot,A2/C2,A1/C2,A1/C2,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.14,wrist and cuff gaps,A2/C2,A1/C1,A1/C1,null,LM-MARG-14.md
+LM-MARG-14,instance,V05.15,drapery gaps,A2/C2,A1/C1,A1/C1,null,LM-MARG-14.md
+LM-MARG-15,camera,LM-MARG-15,,A2/C2,A1/C1,A1/C1,null,LM-MARG-15.md
+LM-MARG-15,group,V04,,A2/C2,A1/C1,A1/C1,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.01,adult,A2/C2,A2/C2,A2/C2,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.02,child,A2/C2,A1/C2,A1/C2,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.03,adult supporting hand,A2/C2,A1/C2,A1/C2,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.04,adult free hand,A2/C2,A1/C1,A1/C1,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.05,child left hand,A2/C2,A2/C2,A2/C2,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.06,child right hand,A2/C2,A1/C1,A1/C1,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.07,adult drapery,A2/C2,A1/C1,A1/C1,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.08,child drapery,A2/C2,A1/C1,A1/C1,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.09,base,A2/C2,A1/C2,A1/C2,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.10,wall attachment,A2/C2,A2/C2,A2/C2,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.11,globe,A2/C2,A2/C2,A2/C2,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.12,adult head,A2/C2,A1/C1,A1/C1,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.13,child head,A2/C2,A1/C1,A1/C1,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.14,beard,A2/C2,A1/C2,A1/C2,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.15,child visible foot,A2/C2,A1/C2,A1/C2,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.16,adult left foot,A2/C2,A1/C2,A1/C2,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.17,adult right foot,A2/C2,A1/C2,A1/C2,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.18,head gap,A2/C2,A1/C1,A1/C1,null,LM-MARG-15.md
+LM-MARG-15,instance,V04.19,sleeve and mantle gaps,A2/C2,A1/C1,A1/C1,null,LM-MARG-15.md

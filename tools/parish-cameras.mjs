@@ -1,9 +1,12 @@
 // Re-evaluate the captured measurements, never copy the pass flags.
 // The extra sets were previously exposed and do not constitute fresh evidence.
 import {readFileSync} from 'node:fs';
+import {Triangle,Vector3} from 'three';
+import {at,k,angle} from '../packages/world/atlas.js';
+import {frames} from '../packages/world/heritage.js';
 import {cameraRecord} from '../apps/asset-lab/landmark-view.js';
 import {refine,residuals,project} from '../apps/asset-lab/landmark-camera.js';
-import {vestibuleMarks,lampMarks,portalMarks,vaultProfiles} from '../packages/world/parishReconstruction.js';
+import {vestibuleMarks,lampMarks,portalMarks,vaultProfiles,figureMarks} from '../packages/world/parishReconstruction.js';
 
 export const site=new URL('../places/sk/localities/zborov/landmarks/margaret/2026/',import.meta.url);
 const baseline=JSON.parse(readFileSync(new URL('accuracy/base14/stations.json',site)));
@@ -30,6 +33,16 @@ export function parishCameras(){
     const row={id,site:'margaret',width,height,aspect:width/height,closed,rightLeaf,
       points:native(base.points),pose:base.pose};
     const extra=base.checks?native(base.checks):null;
+    if(id==='LM-MARG-14'||id==='LM-MARG-15'){
+      // Shared wall and shelf measurements in LM-155 initialise these
+      // obliques. The pair is seen from the opposite side to Mary.
+      const carrier=id==='LM-MARG-15',marks=figureMarks(carrier);
+      row.points.forEach((p,i)=>p.splice(0,3,...marks[i]));
+      extra.forEach((p,i)=>p.splice(0,3,...marks[row.points.length+i]));
+      const pose=carrier?[-.63933,1.36784,-.01982,150.30122,14.97362,33.38452,-.14567,-.56293]:
+        [-1.70755,1.39714,.0113,198.00453,9.97361,29.78244,-.07181,-.53383];
+      row.pose=refine({...row,pose,interior:true,prior:[.06,.08,.12,2,1,1,.03,1]});
+    }
     if(id==='LM-154'){
       const {cups,stem}=lampMarks();
       cups.forEach((xyz,i)=>row.points[i].splice(0,3,...xyz));
@@ -115,5 +128,83 @@ export function vaultChecks(views){
     [1030,716],[1152,803],[1260,914],[1315,980],[1370,1075],[1413,1152],
   ]);
   trace('LM-155',1,760,721,[[0,136],[12,76],[40,0],[714,0],[745,77],[754,127]]);
+  return rows;
+}
+
+// Cross-check the close-up controls in their original wall context.
+// All these LM-155 readings informed the reconstruction. They are
+// neither additional camera constraints nor a withheld set.
+export function sculptureChecks(views){
+  const id='LM-155',wide=views[id],rows=[];
+  const corners=['upper left','upper right','lower left','lower right'].map(s=>'shelf '+s);
+  function check(detail,labels,photo){
+    const close=views[detail];
+    const controls=[...close.points.controls,...close.checks.controls];
+    const marks=corners.concat(labels);
+    if(controls.length!==photo.length||photo.length!==marks.length)throw Error('Incomplete sculpture study '+detail);
+    controls.forEach((p,i)=>{
+      const [x,y]=project(wide.pose,p.slice(0,3),wide.width,wide.width/wide.height,'margaret');
+      const [u,v]=photo[i],round=a=>Number(a.toFixed(2));
+      rows.push({id,detail,mark:marks[i],photo:[u,v],model:[round(x),round(y)],pixels:round(Math.hypot(u-x,v-y))});
+    });
+  }
+  check('LM-MARG-14',['veil crown','nose','joined fingertips','mantle left','mantle right','rock seat',
+    'sash left','sash right'],[
+    [2210,1206],[2394,1202],[2210,1250],[2394,1244],[2277,550],[2275,602],
+    [2280,650],[2169,724],[2359,729],[2278,1127],[2217,943],[2312,955],
+  ]);
+  check('LM-MARG-15',['adult nose','child nose','sphere centre','child foot','free hand','supporting hand',
+    'toes left','toes right'],[
+    [40,1213],[274,1214],[40,1253],[274,1255],[156,553],[107,598],
+    [126,686],[112,802],[235,771],[66,749],[143,1184],[269,1188],
+  ]);
+  return rows;
+}
+
+// A close projection alone can hide an anchor floating off the surface.
+// Find the nearest point on an actual trim triangle without moving any
+// controls. Visibility and the identity of the feature still need review.
+export function sculptureAudit(views,groups){
+  const [u,v,h,a]=frames[2],[X,Z]=at(u,v);
+  const scale=Math.sqrt(k),c=Math.cos(a+angle),s=Math.sin(a+angle);
+  const rows=sculptureChecks(views);
+  const points=[...figureMarks(false),...figureMarks(true)].map(p=>new Vector3(...p));
+  const hits=points.map(()=>new Vector3()),nearest=points.map(()=>Infinity);
+  const tri=new Triangle(),hit=new Vector3();
+  for(const {role,name,vertices,faces} of groups){
+    if(role!=='church'||!name.startsWith('St Margaret trim'))continue;
+    const vertex=i=>{
+      const x=vertices[i*3]-X,z=vertices[i*3+2]-Z;
+      return new Vector3((x*c-z*s)*scale,vertices[i*3+1]-h,(x*s+z*c)*scale);
+    };
+    const positions=Array.from({length:vertices.length/3},(_,i)=>vertex(i));
+    for(let j=0;j<faces.length;j+=3){
+      tri.set(positions[faces[j]],positions[faces[j+1]],positions[faces[j+2]]);
+      const {a,b,c}=tri;
+      if(Math.max(a.y,b.y,c.y)<1||Math.min(a.y,b.y,c.y)>2.5||
+        Math.max(a.z,b.z,c.z)<1||Math.min(a.z,b.z,c.z)>2)continue;
+      points.forEach((m,i)=>{
+        const d=tri.closestPointToPoint(m,hit).distanceTo(m);
+        if(d<nearest[i]){
+          nearest[i]=d;
+          hits[i].copy(hit);
+        }
+      });
+    }
+  }
+  const round=x=>Number(x.toFixed(2));
+  rows.forEach((row,i)=>{
+    if(!Number.isFinite(nearest[i]))throw Error('Missing trim for '+row.mark);
+    const close=views[row.detail],j=i%12;
+    const [,,,U,V]=[...close.points.controls,...close.checks.controls][j];
+    const centre=row.mark==='sphere centre';
+    const [x,y]=project(close.pose,hits[i].toArray(),close.width,close.width/close.height,'margaret');
+    row.anchor=j<4?'bevel intersection':centre?'centre':row.mark==='rock seat'?'seat':'surface estimate';
+    row.gapMm=round(nearest[i]*1000);
+    row.over5mm=centre?null:nearest[i]>.005;
+    row.detailPhoto=[U,V];
+    row.nearestProjection=centre?null:[round(x),round(y)];
+    row.nearestErrorPx=centre?null:round(Math.hypot(U-x,V-y));
+  });
   return rows;
 }
