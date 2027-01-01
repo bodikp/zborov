@@ -4,9 +4,9 @@
 
 The [geometry review](../landmark-walkthrough.md) and its outstanding issues stay on record. The full 151-camera accuracy review with 889 feature assignments is a separate task. Its neutral controls, photo registrations, evidence and scores stay in place. The finish study cannot confer an accuracy or coverage score.
 
-[Second complete review and six comparison sheets](second/README.md) · [First review](first/README.md)
+[Third review and six comparison sheets](third/README.md) · [Second review](second/README.md) · [First review](first/README.md)
 
-The second review records the result at `81e1afc`. Fifteen individual outputs reached R2. The other 31 remain open, including the late-sun view in Zborov which fell below target in Cycles. See the [per-view results](second/README.md) for the remaining issues.
+The third review at `eeb76d1` records **31 of 46 outputs at R2**. Košice has 12 of 14, Prešov 6 of 16 and Zborov 13 of 16. Each still has work to do. See the [individual results](third/README.md) for the first visible issue in each frame.
 
 ## Required evidence
 
@@ -30,9 +30,9 @@ These findings describe working drafts. Later reviews must cover the complete cu
 
 ## Reproduce
 
-Use the repository Node dependencies, Chromium with WebGL 2, Python with Playwright, and Blender 4.3 with NumPy and Open Image Denoise. The bundled denoiser is used where available. On builds without it set OIDN_LIBRARY to the external OIDN 1.x shared library. The first study used five Cycles samples per pixel and denoising. For the second review use six in Prešov and five elsewhere. Increase SAMPLES for inspection.
+Use the repository Node dependencies, Chromium with WebGL 2, Python with Playwright, and Blender 4.3 with NumPy and Open Image Denoise. The bundled denoiser is used where available. On builds without it set OIDN_LIBRARY to the external OIDN 1.x shared library. The first study used five Cycles samples per pixel and denoising. The second used six in Prešov and five elsewhere. The script below uses the third review settings. Increase SAMPLES for inspection.
 
-Place the four original JPEGs named by evidence ID in exports/church-art, or set ART_ROOT to their directory. [The artwork ledger](../../../tools/church-artwork.mjs) gives the page, author, licence and exact byte digest. The export checks each file and writes CREDITS.txt. Use KE-WM-53025457.jpg, D12.jpg, D17.jpg and LM-153.jpg. Only the flat painted fields sample these originals. In particular LM-153 is also the reference for the view of the Zborov paintings. Those details are source dependent. Keep the source terms with any redistribution.
+Place the four original JPEGs named by evidence ID in exports/church-art, or set ART_ROOT to their directory. [The artwork ledger](../../../tools/church-artwork.mjs) gives the page, author, licence and exact byte digest. The export checks each file and writes CREDITS.txt. Use KE-WM-53025457.jpg, D12.jpg, D17.jpg and LM-153.jpg. Only the flat painted fields sample these originals. In Zborov this includes the two wall pictures and the small painting high on the retable. In particular LM-153 is also the reference for the view of the Zborov paintings. Those details are source dependent. Keep the source terms with any redistribution.
 
 From the repository root, run
 
@@ -40,15 +40,15 @@ From the repository root, run
 for church in kosice presov zborov
 do
   case "$church" in
-    kosice) edge=772; low=KE-WM-11083245-late ;;
-    presov) edge=752; low=E11-late ;;
-    zborov) edge=752; low=LM-MARG-06-late ;;
+    kosice) edge=772; samples=5; low=KE-WM-11083245-late ;;
+    presov) edge=752; samples=9; low=E11-late ;;
+    zborov) edge=752; samples=6; low=LM-MARG-06-late ;;
   esac
   out="exports/finish/$church"
   node --max-old-space-size=5340 tools/church-study.mjs "$church" "$out" "$edge"
   ids=$(node -p "Object.keys(require('./$out/scene.json').views).join(' ')")
   python3 tools/church-webgl.py "$out" $ids "$low"
-  SAMPLES=5 blender -b --factory-startup -noaudio --python-exit-code 1 -P tools/church-cycles.py -- "$out" $ids "$low"
+  SAMPLES="$samples" blender -b --factory-startup -noaudio --python-exit-code 1 -P tools/church-cycles.py -- "$out" $ids "$low"
 done
 node --test tests/church-finishes.test.js
 ```
