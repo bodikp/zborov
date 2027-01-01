@@ -41,7 +41,7 @@ export function utilityLine(batch,poles,ground,height){
   }
 }
 
-export function streetPlot(row,ground,inside,{streetEdge,entrance,proposal}={}){
+export function streetPlot(row,ground,inside,{streetEdge,entrance,proposal,shell}={}){
   const [id,x,z,u,v,side,pattern,form,walk]=row;
   const width=Math.hypot(u-x,v-z),a=(u-x)/width,b=(v-z)/width;
   // Keep the measured fence, interior and opening widths fixed. Fit the
@@ -103,6 +103,24 @@ export function streetPlot(row,ground,inside,{streetEdge,entrance,proposal}={}){
     }
   }
   const plan=paired??fitLane()??accessPlan({...defaults,start:[start,0,-1.65],drive:[drive,0,-4.6]});
+  // Clip a speculative inner apron at the wall, preserving the measured
+  // opening and the outer kerb. Account for oblique walls across its width.
+  if(shell&&!paired&&!plan.shared){
+    const lane=plan.roads.find(r=>r.role==='drive');
+    const wall=shell.map(([X,Z])=>[side*(a*(X-(x+u)/2)+b*(Z-(z+v)/2))-lane.x,
+      side*(a*(Z-(z+v)/2)-b*(X-(x+u)/2))]);
+    const half=lane.width/2+.08;
+    let end=lane.path[0][2];
+    for(const [i,[l,h]] of wall.entries()){
+      const [r,k]=wall[(i+1)%wall.length];
+      if(Math.abs(l)<half&&h<0)end=Math.max(end,h+.12);
+      for(const edge of [-half,half]){
+        const t=(edge-l)/(r-l),q=h+t*(k-h);
+        if(t>=0&&t<=1&&q<0)end=Math.max(end,q+.12);
+      }
+    }
+    lane.path[0][2]=Math.min(-.45,end);
+  }
   const palette={metal:residentialFinish('metal','enamel',{color:pattern==='wire'?0x7b8851:0x394944}),
     paving:residentialFinish('paving',pattern==='wire'?'concrete':'pavers')};
   const planted=[];

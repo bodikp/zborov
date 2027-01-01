@@ -89,3 +89,9 @@ In [Kostolna-01](cameras.json) and the reverse view, replacing the slab grid on 
 44 plots accepted access changes from 103 proposals. Walks and drives share a single opening at 70825186 and 70825588. Two proposals (70825268 and 80058916) were withheld after aerial inspection near (−61,−356). Compare the placement against the grey paving beside each house. The same 130 of 153 entrances connect. Of the remaining 23, 13 are obstructed, four lack doors, three are too far, two have short setbacks and one permits vehicles only. The fresh comparison split evenly. The quieter road still needs better evidence on paired tracks.
 
 [Local profile](frontage.json) · [Access proposals](access.json) · [Aerial comparisons and limitations](../../../../docs/experiments/numeric-town/README.md). These changes concern inferred layout only. World scores have not been reassessed.
+
+## Shared L1 property assembly
+
+All 1,030 L1 footprints resolve through the shared generator. The dedicated church stays separate. Existing entrances stayed at 130/153. Another 186 of 322 yard connections fitted. Independent MP-167 review prompted a shorter approach at 70825135 and driveway clearance fixes. The rear wing at 70825759 remains unrepresented and some eastern drives cross apparent grass.
+
+See the [generated plans](properties.json) and [assembly audit](../../../../docs/experiments/numeric-town/README.md) for the counting method and comparison locations. This checks layout and leaves the world scores unchanged.

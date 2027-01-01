@@ -1,3 +1,6 @@
+import {propertyGenerator} from '../architecture/property-generator.js';
+import {completeYards} from './property-yards.js';
+import sitePlans from '../../worlds/sk/dlha-luka/2026/properties.json' with {type:'json'};
 import accessPlans from '../../worlds/sk/dlha-luka/2026/access.json' with {type:'json'};
 import {groundSupport} from '../../packages/world/ground-support.js';
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
@@ -16,7 +19,7 @@ import {construction,toolsFor} from '../architecture/batch.js';
 import {finishLibrary} from '../materials/architecture.js';
 import {townAssembly,residentialFronts} from './town.js';
 import {segment,streetEdges} from '../architecture/site-plan.js';
-import {lotFrame as frame,rectangularProperty,properties as resolveLots,buildProperties} from '../architecture/property.js';
+import {lotFrame as frame,buildProperties} from '../architecture/property.js';
 import {buildAnna} from '../architecture/dlha-luka.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
@@ -27,8 +30,15 @@ import scene from '../../scenes/locations/dlha-luka/kostolna/2026/scene.json' wi
 const drape=height=>(x,y,z)=>[x,height(x,z)+y,z];
 const seed=i=>Math.abs(Math.sin(i*135.13+2.7)*6147.3)%1;
 
+const church=scene.instances[0].transform.way;
+const gardens=new Set([...frontage.plots,...inferred].map(([id])=>id));
+function generator(){
+  return propertyGenerator(sitePlans,survey.lots,{level:r=>r.id===church?'L3':'L1',
+    opening:accessPlans,fits:frontage.buildings,fixed:gardens});
+}
+const catalogue=generator();
 export function property(lot){
-  return rectangularProperty(lot,2026,frontage.buildings[lot.id]);
+  return catalogue.templates([lot]).next().value;
 }
 
 function terrain(group,library){
@@ -59,7 +69,7 @@ function terrain(group,library){
 
 const wayWidth=kind=>({stream:9.6,primary:7.2,service:3.3,footway:1.7,track:2.6,cycleway:2.3}[kind]??5.3);
 
-export function plotPlans(height=grade,entrances){
+export function plotPlans(height=grade,entrances,assembly=catalogue){
   const ground=drape(height);
   const roads=[],barriers=[];
   for(const {id,kind,points} of survey.ways){
@@ -67,7 +77,7 @@ export function plotPlans(height=grade,entrances){
     for(let i=1;i<points.length;i++)list.push(segment(points[i-1],points[i],wayWidth(kind)/2,id));
   }
   const streetEdge=streetEdges(roads,barriers);
-  const options=([id])=>({streetEdge,entrance:entrances?.get(id)});
+  const options=([id])=>({streetEdge,entrance:entrances?.get(id),shell:assembly.sites.get(id)?.ring});
   const nearby=survey.lots.filter(({at:[x,z]})=>x>-80&&x<205&&z>-140&&z<76);
   const inside=(x,z,r)=>nearby.some(({at:[u,v],width,depth,yaw})=>{
     const a=Math.cos(yaw),b=Math.sin(yaw);
@@ -75,7 +85,7 @@ export function plotPlans(height=grade,entrances){
   });
   // Survey-derived additions already exclude occupied footprints.
   return [...frontage.plots.map(row=>streetPlot(row,ground,inside,options(row))),
-    ...inferred.map(row=>streetPlot(row,ground,()=>false,{...options(row),proposal:accessPlans[row[0]]}))];
+    ...inferred.map(row=>streetPlot(row,ground,()=>false,{...options(row),proposal:assembly.sites.get(row[0]).opening}))];
 }
 
 function streets(batch,plots,detail,height){
@@ -272,9 +282,8 @@ export function planting(height){
   return trees;
 }
 
-export function* properties(){
-  const rows=resolveLots(survey.lots,{year:2026,fits:frontage.buildings,
-    reserved:[scene.instances[0].transform.way],custom:[frontage.spring.way]});
+export function* properties(assembly=catalogue){
+  const rows=assembly.templates(survey.lots,{reserved:[church],custom:[frontage.spring.way]});
   for(const {local,...row} of rows)yield {...row,local,pavilion:local};
 }
 
@@ -303,8 +312,9 @@ export function compose({textured=true,placed}={}){
   const {x,z,yaw}=scene.instances[0].transform;
   batch.part('anna');buildAnna(batch,frame(x,z,yaw,height(x,z)));
   const fronts=residentialFronts({batch,pavedHeight:height,lots:survey.lots});
-  const gardens=new Set([...frontage.plots,...inferred].map(([id])=>id));
-  const entrances=buildProperties(properties(),{
+  const assembly=generator();
+  assembly.built(church,'landmark');
+  const entrances=buildProperties(properties(assembly),{assembly,
     terrain:height,detail,
     frontage:lot=>gardens.has(lot.id)&&fronts,
     custom({lot},point){
@@ -317,10 +327,20 @@ export function compose({textured=true,placed}={}){
       if(sign)shopBlade(local(b,point).at(entrance.x-1.74,2.55,lot.depth/2+.42),sign);
     }
   });
-  const {paved,water,margins,bankHeight}=streets(batch,plotPlans(height,entrances),detail,height);
+  const {paved,water,margins,bankHeight}=streets(batch,plotPlans(height,entrances,assembly),detail,height);
   fronts.connectPlots(margins,entrances);
   fronts.assemble();
-  paved.push(...fronts.paths);
+  const roads=[];
+  for(const {id,kind,points} of survey.ways){
+    if(kind==='stream'||id==='1447721673')continue;
+    for(let i=1;i<points.length;i++)roads.push(segment(points[i-1],points[i],wayWidth(kind)/2,id));
+  }
+  const trees=planting(height);
+  const sites=assembly.finish();
+  const yards=completeYards({sites,entrances,batch,height,roads,trees,protectedIds:gardens,
+    existing:[fronts],obstacles:water.map(s=>segment(s.a,s.b,s.r)),
+    reserved:([x,z])=>clearance(x,z)<4||Math.hypot(x+55,z+90)<22});
+  paved.push(...fronts.paths,...yards.paths);
   detail.seal();
   const streetStart=group.children.length;
   finish(batch,group);
@@ -331,10 +351,9 @@ export function compose({textured=true,placed}={}){
     surfaces.apply({children:streams});
     for(const mesh of streams)mesh.material.roughness=.32;
   }
-  const trees=planting(height);
   const sample=settlementCover({height,trees,roads:paved,water,lots:survey.lots,
     beds:frontage.churchyard.shrubs,lawns:[frontage.springLawn],
-    verges:margins.map(plot=>plot.verge),blocked:({x,z})=>fronts.blocked([x,z],.19)});
+    verges:margins.map(plot=>plot.verge),blocked:({x,z})=>fronts.blocked([x,z],.19)||yards.blocked([x,z],.19)});
   const groundCover={parent:group,sample(x,z){
     // The lofted reach has surveyed banks below the bridge. Its waterline
     // replaces the generic terrain and channel margins here.
@@ -349,7 +368,7 @@ export function compose({textured=true,placed}={}){
   }};
   if(textured){
     const grid={width:1536,height:3072,x0:-768,z0:-1536};
-    town.retain(settlementVisibility(grass,grid,survey.lots,trees,[fronts]));
+    town.retain(settlementVisibility(grass,grid,survey.lots,trees,[fronts,yards]));
   }
-  return {group,detail,walkingHeight,access:fronts.access,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:town.parts,dispose:town.dispose};
+  return {group,detail,sites,yards,walkingHeight,access:fronts.access,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:town.parts,dispose:town.dispose};
 }

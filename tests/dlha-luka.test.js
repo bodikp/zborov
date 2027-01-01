@@ -51,15 +51,17 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
   assert.equal(model.margins.length,135);
   // Check the final triangles, independently of the routing algorithm.
   // A straight connection to a side door used to go through the house.
-  const lots=spatial(survey.lots.map(({at:[x,z],width:w,depth:d,yaw})=>
-    ({x,z,w,d,c:Math.cos(yaw),s:Math.sin(yaw)})));
+  // Re-entrant walls can leave a valid path inside the bounding box.
+  // Check each rendered triangle against the actual selected wall ring.
+  const lots=spatial(survey.lots.map(({id,at:[x,z],width:w,depth:d})=>
+    ({x,z,w,d,ring:model.sites.get(id).ring})));
   const built=new Set();
   for(const {geometry:g} of model.group.children){
     const parts=g?.userData.parts;
     if(!parts)continue;
     const p=g.attributes.position;
     for(const [j,{first,id}] of parts.entries()){
-      if(!id.endsWith('.path')&&!id.endsWith('.drive'))continue;
+      if(!id.endsWith('.path')&&!id.endsWith('.drive')&&!id.endsWith('/parking'))continue;
       const end=parts[j+1]?.first??g.index.count/3;
       for(let i=3*first;i<3*end;i+=3){
         const a=g.index.getX(i),b=g.index.getX(i+1),c=g.index.getX(i+2);
@@ -68,8 +70,14 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
         assert(area>0,id+' faces down');
         const x=(p.getX(a)+p.getX(b)+p.getX(c))/3,z=(p.getZ(a)+p.getZ(b)+p.getZ(c))/3;
         assert(!lots.hit({x,z,w:0,d:0},(_,l)=>{
-          const u=x-l.x,v=z-l.z;
-          return Math.abs(u*l.c-v*l.s)<l.w/2-.03&&Math.abs(v*l.c+u*l.s)<l.d/2-.03;
+          if(Math.hypot(x-l.x,z-l.z)>Math.hypot(l.w,l.d)/2+.5)return false;
+          let inside=false;
+          for(let k=0;k<l.ring.length;k++){
+            const a=l.ring[k],b=l.ring[(k+1)%l.ring.length];
+            if(distance(x,z,a,b)<.03)return false;
+            if((a[1]>z)!==(b[1]>z)&&x<a[0]+(z-a[1])*(b[0]-a[0])/(b[1]-a[1]))inside=!inside;
+          }
+          return inside;
         }),id+' inside a building');
         built.add(id);
       }

@@ -16,7 +16,7 @@ const none=()=>false
 // only when its town supplies a walking surface callback.
 export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fences=[],lots=[],
   at=identity,grid=identity,identifyFronts=false,pavedHeight,surveySurface=pavedHeight,surveyIntrusion=()=>0,
-  driveEnds={},parking={},beds={},bedSource='survey',onCourt=none,obstructs=none,top=()=>{},recordPaving}){
+  driveEnds={},parking={},sites,targets:gateTargets={},beds={},bedSource='survey',onCourt=none,obstructs=none,top=()=>{},recordPaving}){
  const paths=[],access=[],borders=[],walls=outlines.slice()
  const point=([x,,z])=>grid(x,z)
  const grade=.35,pavingLift=.048
@@ -183,7 +183,8 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
    const {lanes,edges}=local.get(id)??site(id,toe)
    // Project from the observed driveway opening where possible. The
    // survey point guides both route searches without moving the road.
-   const marker=drive&&driveEnds[id]
+   const plannedGate=gateTargets[id]
+   const marker=(drive&&driveEnds[id])||plannedGate
    const candidates=[]
    if(gate){
      const dir=sub(gate.end,toe)
@@ -192,9 +193,11 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
      const centre=project(marker||toe,lane.a,lane.b),dir=sub(centre,toe),u=unit(dir)
      const length=mag(dir)-lane.r,align=dot(normal,u)
      if(length>96||drive&&lane.r<1.2)continue
-     const v=marker?unit(sub(centre,marker)):u
+     if(plannedGate&&(length<.35||length>36||mag(sub(centre,plannedGate))>lane.r+2.4))continue
+     const v=marker&&mag(sub(centre,marker))>.2?unit(sub(centre,marker)):u
      const end=add(centre,v,-lane.r+.12)
      const miss=marker?mag(sub(end,marker)):0
+     if(plannedGate&&miss>2.5)continue
      candidates.push({lane,centre,end,align,length,miss,cost:miss*4+length+(1-align)*6+(lane.r<1.6?3:0)})
    }
    candidates.sort((a,b)=>a.cost-b.cost)
@@ -218,10 +221,22 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
        const spans=line.slice(1).map((b,i)=>segment(line[i],b,w/2,id))
        if(spans.some(s=>edges.some(e=>e.id!==id&&intersects(s,e))))continue
        if(spans.some(s=>edges.some(e=>e.id===id&&intersects({...s,r:.025},e))))continue
+       if(plannedGate&&spans.some(s=>{
+         if(paths.some(q=>intersects(s,q)))return true
+         const n=Math.ceil(mag(sub(s.a,s.b))/.55)
+         for(let i=0;i<=n;i++)if(obstructs(mix(s.a,s.b,i/n),s.r))return true
+         return Math.abs(pavedHeight(...s.a)-pavedHeight(...s.b))>grade*mag(sub(s.a,s.b))+.12
+       }))continue
+       if(plannedGate&&!canPave({...entry,line,w,centre:c.centre,roadWidth:c.lane.r*2},edges))continue
        direct={line,w,centre:c.centre,roadWidth:gate?undefined:c.lane.r*2,length:length+4*c.miss}
        if(direct.length<=candidates[0].length+4*candidates[0].miss+10)return commit(direct)
        break search
      }
+   }
+   if(plannedGate){
+     if(direct)return commit(direct)
+     entry.reason='unconfirmed-route'
+     return
    }
    // A rear building may be accessible only around a corner. Form a
    // visibility graph of clear corners and nearby lanes in survey metres.
@@ -335,7 +350,19 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
    for(const side of [-1,1]){
      const gap=(w/2+.33)/alignment
      const a=position(side*gap,0)
-     if(room>5)for(let length=5.4;length>=2;length-=.8){
+     // Fit the planned span on this side of the actual opening. Never
+     // extend into a neighbour just to mirror the opposite fence.
+     const site=sites?.get(id)
+     const spans=site?.level==='L1'&&site.model.boundary
+     let extent=5.4
+     if(spans){
+       const limits=spans.flatMap(line=>line.map(p=>{
+         const offset=sub(p,gate)
+         return abs(dot(offset,back))<4?side*dot(offset,right)-gap:0
+       }))
+       extent=min(6.8,max(0,...limits))
+     }
+     if(room>5)for(let length=extent;length>=2;length-=.8){
        const b=position(side*(gap+length),0),c=position(side*(gap+length),min(2,room-3))
        if(!space(a,b,.2)||!space(b,c,.2))continue
        run(a,b,false);run(b,c,true);break
@@ -440,7 +467,7 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
    }
  }
 
- const {pave,meetWalk,acrossCourt,sections,finish}=approachPaving({
+ const {pave,meetWalk,acrossCourt,sections,canPave,finish}=approachPaving({
    batch,at,pavedHeight,surveySurface,surveyIntrusion,onCourt,roads,walks,paths,local,top,recordPaving,grade,pavingLift
  })
  // A numeric parking proposal has no door of its own. Refit its road
@@ -479,6 +506,7 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
      if(!ok)continue
      const pad={id:id+'/parking',drive:true,w,width:w,roadWidth:lane.r*2,normal,centre,line:[tip,end],
        ground:surveySurface(...at(...tip))+pavingLift}
+     if(identifyFronts&&!canPave(pad,edges))continue
      pads.push(pad)
      paths.push(reservation)
    }
@@ -498,7 +526,10 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
      if(e.gate||identifyFronts)batch.part(e.id+(e.drive?'.drive':'.path'))
      pave(e)
    }
-   for(const pad of pads)pave(pad)
+   for(const pad of pads){
+     if(identifyFronts)batch.part(pad.id)
+     pave(pad)
+   }
    finish()
    for(const e of access)if(!e.gate){
      if(identifyFronts)batch.part(e.id+'.garden')

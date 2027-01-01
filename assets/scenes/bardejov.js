@@ -1,3 +1,6 @@
+import {propertyGenerator} from '../architecture/property-generator.js';
+import {completeYards} from './property-yards.js';
+import sitePlans from '../../worlds/sk/bardejov/2026/properties.json' with {type:'json'};
 import accessPlans from '../../worlds/sk/bardejov/2026/access.json' with {type:'json'};
 import * as T from 'three';
 import {townAssembly,residentialFronts} from './town.js';
@@ -13,7 +16,7 @@ import {streetLamp} from '../architecture/street-lamp.js';
 import {frame} from '../architecture/components.js';
 import {secondary} from '../architecture/secondary.js';
 import {segment,streetEdges,unit,dot,perp,mix,add,sub,project,distance} from '../architecture/site-plan.js';
-import {properties,buildProperties} from '../architecture/property.js';
+import {buildProperties} from '../architecture/property.js';
 import {basilica,hall,arcade,bridge,exitRoof,powderTower,stairEnclosure,terraceHouse} from '../architecture/bardejov.js';
 import {civicLibrary} from '../materials/civic.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
@@ -594,14 +597,14 @@ function streets(batch){
   return {lanes,walks,apron};
 }
 
-function gardens(batch,detail,lanes,walks,rows,height){
+function gardens(batch,detail,lanes,walks,rows,height,assembly){
   const walls=plots.flatMap(l=>l.ring.map((a,i)=>segment(a,l.ring[(i+1)%l.ring.length],.06,l.id)));
   const network={batch,identifyFronts:true,pavedHeight:height,walls,lots:survey.lots.filter(l=>!fits[l.id])};
   const pavements=walks.filter(l=>['eastWalk','1271163190','1271163191','1271163192'].includes(l.id));
   const fronts=residentialFronts({...network,roads:pavements});
   const yard=residentialFronts({...network,roads:walks.filter(l=>l.id==='yard')});
   const privateYard=l=>l.street==='Puškinova'&&(l.no==='31'||l.no==='32');
-  const entries=buildProperties(rows,{terrain:grade,detail,
+  const entries=buildProperties(rows,{assembly,terrain:grade,detail,
     frontage:lot=>fits[lot.id]&&(privateYard(lot)?yard:fronts),
     secondary:(b,p,l,h)=>secondary(frame(b,p),l,h)});
   const edge=streetEdges(lanes,[]),margins=[];
@@ -633,14 +636,14 @@ function gardens(batch,detail,lanes,walks,rows,height){
     const anchor=add(project(at,lane.a,lane.b),perp(axis),-(lane.r+4.8));
     const w=max(8.6,min(11.7,width-.25));
     const row=[id,...add(anchor,axis,-w/2),...add(anchor,axis,w/2),1,'steel','hedge',1.5-w/2];
-    const plot=streetPlot(row,(x,y,z)=>[x,height(x,z)+y,z],()=>false,{streetEdge:edge,entrance:entries.get(id),proposal:accessPlans[id]});
+    const plot=streetPlot(row,(x,y,z)=>[x,height(x,z)+y,z],()=>false,{streetEdge:edge,entrance:entries.get(id),proposal:assembly.sites.get(id).opening,shell:assembly.sites.get(id).ring});
     detail.add(anchor[0],grade(...anchor),anchor[1],plot.build);
     margins.push(plot);
   }
   fronts.connectPlots(margins,entries);
   fronts.assemble();
   yard.assemble();
-  return {access:[...fronts.access,...yard.access],paths:[...fronts.paths,...yard.paths],
+  return {entries,access:[...fronts.access,...yard.access],paths:[...fronts.paths,...yard.paths],
     networks:[fronts,yard],margins,
     blocked:(p,r)=>fronts.blocked(p,r)||yard.blocked(p,r)};
 }
@@ -652,17 +655,21 @@ export function compose({textured=true,placed}={}){
   const {height,lawn}=terrain(town);
   parking(town);
   const {lanes,walks,apron}=streets(batch);
+  const assembly=propertyGenerator(sitePlans,[...survey.lots,...survey.fronts,...survey.context],
+    {opening:accessPlans,fits});
   for(const [id,build] of Object.entries(civic)){
-    batch.part(id);build(batch);
+    assembly.replacement(id,'civic',row=>{batch.part(row.id);build(batch)});
   }
   for(const row of [...survey.fronts,...survey.context]){
     if(civic[row.id])continue;
     const [x,z]=row.line[0];
-    detail.add(x,grade(x,z),z,b=>frontageRow(b,[row],{resolve:rowSpec,
+    const {spec,ring}=assembly.streetRow(row,rowSpec);
+    detail.add(x,grade(x,z),z,b=>frontageRow(b,[row],{resolve:()=>spec,
       finish:row.id==='113553119'?exitRoof:row.id==='113552873'?westWing:undefined}));
+    assembly.built(row.id,'street-row',ring);
   }
-  const rows=properties(survey.lots,{year:2026,fits,reserved:Object.keys(civic)});
-  const fronts=gardens(batch,detail,lanes,walks,rows,height);
+  const rows=assembly.templates(survey.lots,{reserved:Object.keys(civic)});
+  const fronts=gardens(batch,detail,lanes,walks,rows,height,assembly);
   const trees=[];
   function tree(x,z,h,kind){
     // MP-167 shows mown turf here. Dark grass in the parapet shadow
@@ -695,6 +702,12 @@ export function compose({textured=true,placed}={}){
   // MP-167 controls crown presence. MP-183 minus MP-182 sets height.
   // The broadleaf form follows BJ-FM-674877. Species remains inferred.
   for(const [x,z,h] of vergeTrees)tree(x,z,h,'lime');
+  const sites=assembly.finish();
+  const yards=completeYards({sites,entrances:fronts.entries,batch,height,roads:lanes,trees,
+    protectedIds:new Set([...Object.keys(fits),...fronts.margins.map(p=>p.id)]),
+    existing:fronts.networks,obstacles:[...walks,...apron],
+    reserved:([x,z])=>z<300||nearest(x,z).d<2.2});
+  fronts.networks.push(yards);
   detail.seal();finish(batch,group);
   // Preserve the existing plinths that also have a civic finish key.
   finishes?.apply({children:group.children.filter(m=>m.name.endsWith(' · graniteSetts'))});
@@ -702,12 +715,12 @@ export function compose({textured=true,placed}={}){
     const grid={width:1536,height:2048,x0:-384,z0:-320,scaleX:2,scaleZ:2};
     town.retain(settlementVisibility(lawn,grid,survey.lots,trees,fronts.networks));
   }
-  const cover=settlementCover({height,trees,roads:[...lanes,...apron,...walks,...fronts.paths],lots:survey.lots,
-    verges:fronts.margins.map(plot=>plot.verge),blocked:({x,z})=>fronts.blocked([x,z],.19)});
+  const cover=settlementCover({height,trees,roads:[...lanes,...apron,...walks,...fronts.paths,...yards.paths],lots:survey.lots,
+    verges:fronts.margins.map(plot=>plot.verge),blocked:({x,z})=>fronts.blocked([x,z],.19)||yards.blocked([x,z],.19)});
   const groundCover={parent:group,sample(x,z){
     if(x>3&&x<97&&z>-118&&z<112||x>8&&x<40&&z>=112&&z<213||nearest(x,z).d<2.2)return {height:grade(x,z)};
     return cover(x,z);
   }};
-  return {group,detail,access:fronts.access,margins:fronts.margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),
+  return {group,detail,sites,yards,access:fronts.access,margins:fronts.margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),
     parts:town.parts,dispose:town.dispose};
 }

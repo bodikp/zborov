@@ -1,6 +1,6 @@
 import {pavingLayout} from '../materials/paving-layout.js'
 import {sample} from '../architecture/resolve.js'
-import {sub,add,dot,perp,mag,unit,mix,project,distance,segment,nearby} from '../architecture/site-plan.js'
+import {sub,add,dot,perp,mag,unit,mix,project,distance,segment,nearby,intersects} from '../architecture/site-plan.js'
 
 // The same graded polygons supply the visible path, walking support and
 // inspection tools. Plan points are in survey metres, heights in render space.
@@ -348,5 +348,22 @@ export function approachPaving({batch,at,pavedHeight,surveySurface,surveyIntrusi
      }
    }
  }
- return {pave,meetWalk,acrossCourt,sections,finish(){paved.length=0}}
+ // A template door can point sideways relative to an inferred gate.
+ // Check the actual four corners after widening and fitting to the kerb.
+ // A convex span stays upright under bilinear subdivision.
+ function canPave(entry,edges){
+   const cuts=sections(entry)
+   meetRoad(cuts,entry)
+   for(let i=1;i<cuts.length;i++){
+     const ring=[...cuts[i-1],cuts[i][1],cuts[i][0]]
+     for(let k=0;k<4;k++){
+       const a=ring[k],b=ring[(k+1)%4],c=ring[(k+2)%4]
+       if(dot(perp(sub(b,a)),sub(c,b))>=-1e-5)return false
+       const side=segment(a,b,.01)
+       if(edges.some(e=>intersects(e,side)))return false
+     }
+   }
+   return true
+ }
+ return {pave,meetWalk,acrossCourt,sections,canPave,finish(){paved.length=0}}
 }
