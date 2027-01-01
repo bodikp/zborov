@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {runnerTile,scagliola,firedClay,mikulasSurfaces,elisabethSurfaces} from '../assets/materials/church.js';
+import {runnerTile,scagliola,firedClay,pewTile,mikulasSurfaces,elisabethSurfaces} from '../assets/materials/church.js';
 import {naveLights} from '../assets/lighting/church.js';
 import {buildMikulasStudy} from '../assets/architecture/mikulas-study.js';
 import {wall} from '../assets/architecture/stonework.js';
@@ -37,8 +37,8 @@ test('finish study keeps its 15 photo stations and 5 adjacent views distinct',()
   }
 });
 
-test('woven, marbled and fired clay finishes are deterministic complete PBR tiles',()=>{
-  for(const make of [runnerTile,scagliola,firedClay]){
+test('woven, marbled, polished wood and fired clay finishes are deterministic complete PBR tiles',()=>{
+  for(const make of [runnerTile,scagliola,firedClay,pewTile]){
     const tile=make(128);
     assert.deepEqual(tile.rgb,make(128).rgb);
     for(const name of ['rgb','normal','ormh']){
@@ -190,7 +190,9 @@ test('carving smooths shared shallow seams while preserving hard creases and the
 test('Prešov separates the wrought grille, carved Calvary and dressed step faces',()=>{
   const surfaces=new Set();
   let part;
+  const timber=new Set();
   buildMikulasStudy(mikulasSurfaces({part(id){part=id},quad(key,colour,...corners){
+    if(part.endsWith('.pews'))timber.add(key);
     if(!/\.(north\.gate|north\.arcade|calvary|sanctuary)$/.test(part))return;
     const heights=corners.slice(0,4).map(p=>{
       assert.ok(p.every(Number.isFinite));
@@ -200,5 +202,6 @@ test('Prešov separates the wrought grille, carved Calvary and dressed step face
       assert.ok(Math.max(...heights)-Math.min(...heights)<.061);
     surfaces.add(key);
   }}),{finishes:true});
+  assert.deepEqual(timber,new Set(['pewWood']));
   for(const name of ['wroughtIron','riser','polychrome','limestoneFlags'])assert.ok(surfaces.has(name),name);
 });

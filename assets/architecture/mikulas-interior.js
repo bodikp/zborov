@@ -251,14 +251,30 @@ export function hall(b,polygon){
 
 // Built-in furniture. Counts and positions remain study estimates pending
 // reverse views. Individual members let sightlines pass through the cases.
-function benches(f,x0,count,z,length){
+// Extrude a moulded profile across the pew. Use a continuous rail and
+// turned cheek above the seat, including the end grain visible from H09.
+function rail(f,x,y,z,length,profile){
+  const p=(i,s)=>[x+profile[i][0],y+profile[i][1],z+s*length/2];
+  const face=(a,b,c,d)=>f.quad('boards',wood,a,b,c,d);
+  for(let i=0;i<profile.length;i++){
+    const j=(i+1)%profile.length;
+    face(p(i,-1),p(j,-1),p(j,1),p(i,1));
+    face([x,y,z+length/2],p(i,1),p(j,1),p(j,1));
+    face([x,y,z-length/2],p(j,-1),p(i,-1),p(i,-1));
+  }
+}
+function benches(f,x0,count,z,length,finishes){
   const box=(...a)=>f.box('boards',wood,...a);
   for(let i=0;i<count;i++){
     const x=x0+.98*i;
     box(x,.279,z,.98,.078,length+.06);
     box(x,.717,z,.435,.084,length);
     box(x-.21,.853,z,.078,.815,length);
-    box(x-.21,1.241,z,.126,.072,length+.045);
+    if(finishes)rail(f,x-.21,1.241,z,length+.035,[
+      [-.051,-.036],[.051,-.036],[.057,-.03],[.057,-.017],[.065,-.01],[.065,.009],
+      [.058,.026],[.044,.034],[.031,.036],[-.038,.036],[-.054,.032],[-.063,.022],
+      [-.066,.008],[-.063,-.009],[-.054,-.014],[-.054,-.03]]);
+    else box(x-.21,1.241,z,.126,.072,length+.045);
     box(x+.26,.33,z,.21,.09,length-.14);
     for(const s of [-1,1]){
       const u=z+s*(length/2-.056);
@@ -269,7 +285,11 @@ function benches(f,x0,count,z,length){
       box(x+.096,1.014,u,.321,.057,.101);
       box(x-.11,1.143,u,.21,.073,.105);
       box(x-.1,.377,u,.44,.115,.096);
-      for(let j=0;j<6;j++){
+      if(finishes){
+        const top=Array.from({length:17},(_,j)=>[.148*Math.cos(pi*j/16),.138*Math.sin(pi*j/16)]);
+        rail(f,x-.161,1.209,u,.105,[[-.087,-.111],[.089,-.111],...top]);
+        rail(f,x-.161,1.209,u,.113,top.map(([i,j])=>[i*.81,j*.79]).concat([[0,-.067]]));
+      }else for(let j=0;j<6;j++){
         const a=pi*(j+1)/12;
         box(x-.219+.138*Math.sin(a),1.217+.124*Math.cos(a),u,.054,.048,.091);
       }
@@ -644,16 +664,16 @@ function rearFurnishings(b){
 
 // Regions are the successive mesh ends recorded by the Blender builder.
 const calvaryPaint={cross:0x3f2319,terminal:0x9f713b,linen:0xaca083,blue:0x202c37,
-  madder:0x552a26,veil:0x4c4e53,flesh:0x714731,hair:0x322019};
-export function furnishings(b,southDoorOpen=false,finishes=false,drapery=null){
+  madder:0x552a26,veil:0x4c4e53,flesh:0x93654d,hair:0x322019};
+export function furnishings(b,southDoorOpen=false,finishes=false,{drapery,calvaryBody}={}){
   if(drapery)b={...b,drapery};
   const f=elevation(b);
   b.part(name+'.pews');
   for(const side of [-1,1]){
-    benches(f,-10.62,5,side*2.18,2.79);
-    benches(f,-4.6,7,side*2.18,2.79);
-    benches(f,-12,5,side*8.64,4.75);
-    benches(f,-3.44,7,side*8.64,4.75);
+    benches(f,-10.62,5,side*2.18,2.79,finishes);
+    benches(f,-4.6,7,side*2.18,2.79,finishes);
+    benches(f,-12,5,side*8.64,4.75,finishes);
+    benches(f,-3.44,7,side*8.64,4.75,finishes);
   }
   b.part(name+'.chairs');
   chairs(f,finishes);
@@ -699,10 +719,10 @@ export function furnishings(b,southDoorOpen=false,finishes=false,drapery=null){
   f.box('boards',wood,4.43,8.48,0,.28,.294,7.24);
   for(const y of [8.346,8.607])f.box('boards',wood,4.43,y,0,.342,.044,7.26);
   const group=vertices.map(([u,v,w])=>[4.43+u/1000,8.627+v/1000,w/1000]);
-  // In the finish variant replace only the attendants, keeping the
-  // Blender cross, terminals and central sculpture at the same anchors.
+  // The finish variant keeps the Blender cross and flared terminals.
   const attendants=finishes&&drapery;
   if(attendants){
+    if(calvaryBody)calvaryBody(elevation(b,wall(4.43,0,pi/2)),8.627,calvaryPaint);
     const frame=elevation(b,wall(4.31,0,pi/2));
     drapery(frame,-1.78,8.627,0,1.465,calvaryPaint.blue,1,false,3.1,calvaryPaint.veil);
     drapery(frame,1.78,8.627,0,1.465,calvaryPaint.madder,1,false,-.77,0x55371d);
@@ -715,6 +735,7 @@ export function furnishings(b,southDoorOpen=false,finishes=false,drapery=null){
       if(i>=regions[region][0])region++;
       if(attendants&&region<firstCross)continue;
       const name=regions[region][1];
+      if(attendants&&calvaryBody&&name!=='cross'&&name!=='terminal')continue;
       b.quad(name==='cross'?'varnishedWood':name==='terminal'?'burnishedSheet':'polychrome',calvaryPaint[name],a,c,d,d);
     }else b.quad('carvedStone',stone,a,c,d,d);
   }

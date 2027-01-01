@@ -73,7 +73,7 @@ def material(part):
         far = nodes.new('ShaderNodeMapRange')
         far.inputs['From Min'].default_value = 8 if part['key'] == 'graniteSetts' else 14
         far.inputs['From Max'].default_value = 39 if part['key'] == 'graniteSetts' else 31
-        far.inputs['To Max'].default_value = .88
+        far.inputs['To Max'].default_value = .55 if part['key'] == 'clay' else .88
         far.clamp = True
         connect(nodes.new('ShaderNodeCameraData').outputs['View Distance'], far.inputs[0])
 

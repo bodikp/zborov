@@ -1,15 +1,10 @@
-// Additional relief for the painted figures in the Košice finish study.
+// Additional relief for the painted figures in the church finish studies.
 // All dimensions are fractions of the previously allocated statue height.
 // The folds, faces, embroidery and hand positions are inferred at aisle scale.
 const {sin,cos,PI}=Math;
 const tau=2*PI,brass=0xe1a348,skin=0xe6b490,hair=0x68402d;
 
-export function drapery(f,x,y,z,h,pigment,side=1,pendant=false,variant=0,sash=null){
-  const phase=8.73*x+5.12*y+z+variant;
-  const pose=sin(phase)<0?-1:1;
-  const turn=pendant?-.16:sin(phase*1.32)*.42;
-  const P=(u,v,w)=>[x+h*side*(u*cos(turn)+w*sin(turn)),y+h*v,z+h*side*(w*cos(turn)-u*sin(turn))];
-  const panel=(c,a,b,d,e)=>f.quad(c===brass?'burnishedSheet':'polychrome',c,P(...a),P(...b),P(...d),P(...e));
+function sculpt(panel){
   // Closed cross sections with a changing phase, so gathers soften where
   // they are pulled taut. Keep the gilt hem on the same folded surface.
   function loft(rows,n,phaseOffset=0){
@@ -40,6 +35,61 @@ export function drapery(f,x,y,z,h,pigment,side=1,pendant=false,variant=0,sash=nu
     };
     for(let i=0;i<9;i++)panel(c,section(0,i),section(0,i+1),section(1,i+1),section(1,i));
   }
+  return {loft,oval,limb};
+}
+
+// H09, looking east. Keep the Blender cross, with the palms on its
+// horizontal member, and sculpt in the plane facing the nave. The lowered
+// shoulder, turned head, bent knees and folds of the cloth are inferred.
+export function calvaryBody(f,y,{flesh,hair,linen}){
+  const P=([u,v,w])=>[u,y+v,w];
+  const {loft,oval,limb}=sculpt((c,a,b,d,e)=>f.quad('polychrome',c,P(a),P(b),P(d),P(e)));
+  loft([[1.31,.032,.18,.103,.07],[1.455,.041,.185,.166,.102,flesh],
+    [1.61,.056,.202,.132,.104,flesh],[1.72,.037,.214,.139,.099,flesh],
+    [1.86,-.017,.22,.178,.121,flesh],[1.98,-.029,.22,.207,.13,flesh],
+    [2.074,-.029,.2,.219,.105,flesh],[2.105,-.032,.186,.179,.095,flesh],
+    [2.157,-.048,.206,.073,.065,flesh],[2.21,-.061,.23,.061,.054,flesh]],20);
+  for(const s of [-1,1]){
+    oval(flesh,s*.085-.03,2.006,.312,.106,.062,.034);
+    const shoulder=[s*.187-.03,2.045,.207],elbow=[s*.558,2.139+s*.018,.164];
+    const wrist=[s*.867,2.305,.13];
+    oval(flesh,...shoulder,.089,.078,.08);
+    limb(flesh,shoulder,elbow,.073,.047);
+    oval(flesh,...elbow,.052,.049,.06);
+    limb(flesh,elbow,wrist,.058,.029);
+    oval(flesh,s*.924,2.336,.11,.078,.044,.031);
+    for(let j=0;j<4;j++)oval(flesh,s*(.956+j*.008),2.36-j*.014,.117,.041,.008,.013);
+    const knee=[.115+s*.073,1.004+s*.063,.37-s*.034],ankle=[s*.017-.031,.58,.171+s*.046];
+    limb(flesh,[.032+s*.081,1.402,.196],knee,.089,.059);
+    oval(flesh,...knee,.066,.076,.061);
+    limb(flesh,knee,ankle,.064,.036);
+    oval(flesh,ankle[0],.538,ankle[2]+.049,.047,.074,.083);
+  }
+  loft([[1.24,.019,.24,.21,.15],[1.30,.056,.229,.202,.154,linen,.169],
+    [1.44,.021,.207,.202,.161,linen,.11],[1.53,.04,.204,.178,.119,linen,.14],
+    [1.574,.04,.195,.184,.114,0xbc9e6d,.084]],36,.34);
+  loft([[1.066,-.182,.326,.01,.018],[1.245,-.195,.289,.079,.079,linen,.23],
+    [1.415,-.111,.296,.044,.045,linen,.21],[1.504,-.119,.3,.081,.05,linen,.11]],21);
+  oval(hair,-.09,2.268,.228,.137,.152,.125,16);
+  oval(flesh,-.121,2.232,.293,.103,.133,.1,16);
+  oval(hair,-.136,2.135,.327,.085,.078,.054);
+  for(const s of [-1,1]){
+    oval(hair,s*.098-.108,2.24,.302,.032,.129,.046);
+    oval(hair,s*.035-.129,2.233+s*.013,.385,.023,.006,.006);
+  }
+  oval(flesh,-.139,2.203,.395,.024,.032,.015);
+  for(let i=-5;i<=5;i++){
+    oval(hair,.112*sin(.35*i)-.102,2.324+.02*sin(i*1.6),.266+.088*cos(.35*i),.038,.049,.046);
+  }
+}
+
+export function drapery(f,x,y,z,h,pigment,side=1,pendant=false,variant=0,sash=null){
+  const phase=8.73*x+5.12*y+z+variant;
+  const pose=sin(phase)<0?-1:1;
+  const turn=pendant?-.16:sin(phase*1.32)*.42;
+  const P=(u,v,w)=>[x+h*side*(u*cos(turn)+w*sin(turn)),y+h*v,z+h*side*(w*cos(turn)-u*sin(turn))];
+  const panel=(c,a,b,d,e)=>f.quad(c===brass?'burnishedSheet':'polychrome',c,P(...a),P(...b),P(...d),P(...e));
+  const {loft,oval,limb}=sculpt(panel);
   const lean=.035*pose;
   const silk=sash??(pendant?0x303e62:pigment===0xd5a349?0x80211a:
     pigment===0x935334?0x5c3731:pigment===0x64421f?0x324e57:0x823326);

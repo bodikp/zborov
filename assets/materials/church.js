@@ -1,7 +1,7 @@
 // Surface recipes for the three detailed studies. Positions stay in metres.
 // Reuse the town tiles, including their physical repeats and tangent direction.
 import * as T from 'three';
-import {drapery,medallionGroup,stoneFigure} from '../architecture/church-carving.js';
+import {calvaryBody,drapery,medallionGroup,stoneFigure} from '../architecture/church-carving.js';
 import {makeTile} from './tile.js';
 import {surfaceMaps} from './mesh.js';
 import {span} from './catalog.js';
@@ -222,17 +222,33 @@ const byName={
   marble:['flags',{roughness:.63}],boards:['joinery',timber],
   gilt:['enamel',{roughness:.49,metalness:.62,contrast:.35}],
   wroughtIron:['enamel',{roughness:.61,metalness:.41,contrast:.22,bump:.14}],
-  pierLime:['skim',{roughness:.88,contrast:.28,wear:.12,bump:.24}],
+  pierLime:['skim',{roughness:.83,contrast:.83,wear:.48,bump:.48}],
   riser:['skim',{roughness:.74,contrast:.23,wear:.07,bump:.18}],
   metal:['enamel',{roughness:.69,metalness:.42,contrast:.42}],
   glass:['enamel',{roughness:.34,metalness:.08,contrast:.16,bump:.08}],
   render:['render',{contrast:.45,bump:.42}],grade:['gravel',{contrast:.7}],
 };
+// Retain the cut and grain in the pews. The deep raw pores of the
+// workshop tile are filled in this polished, high-contact surface.
+export function pewTile(n=512){
+  const tile=civicTile('varnishedWood',n);
+  const {rgb,normal,ormh}=tile;
+  for(let i=0;i<rgb.length;i+=4){
+    if(ormh[i]<204){
+      for(let j=0;j<3;j++)rgb[i+j]+=44;
+      normal[i+1]+=21;
+      ormh[i]=247;
+    }
+    ormh[i+1]=175+.4*(ormh[i+1]-155);
+  }
+  return tile;
+}
 export function churchFinishes(site,group){
   const library=civicLibrary();
   if(site==='kosice')cathedralStone(group);
   const green=site==='presov'?surfaceMaps(scagliola()):null;
   const tiles=green?surfaceMaps(firedClay()):null;
+  const pew=green?surfaceMaps(pewTile()):null;
   const seams=site==='zborov'?seamFinish():null;
   const carpet=site==='zborov'?surfaceMaps(runnerTile()):null;
   const oak=site==='zborov'?surfaceMaps(civicTile('varnishedWood',512)):null;
@@ -244,6 +260,9 @@ export function churchFinishes(site,group){
       m.roughness=.97;m.normalScale.setScalar(.43);
       const {uv}=mesh.geometry.attributes;
       for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2.42,uv.getY(i)/2.42);
+    }else if(pew&&key==='pewWood'){
+      Object.assign(m,pew);
+      m.roughness=.64;m.normalScale.setScalar(.21);
     }else if(green&&key==='marbledWood'){
       Object.assign(m,green);
       m.roughness=.53;
@@ -334,7 +353,7 @@ export function churchFinishes(site,group){
   }
   return ()=>{
     library.dispose();
-    for(const tile of [carpet,seams,green,tiles,oak])if(tile)for(const t of new Set(Object.values(tile)))t.dispose();
+    for(const tile of [carpet,seams,green,tiles,oak,pew])if(tile)for(const t of new Set(Object.values(tile)))t.dispose();
   };
 }
 
@@ -354,7 +373,7 @@ function aisleStone(x,z){
 export function mikulasSurfaces(batch){
   let part;
   const c=Math.cos(.096),s=Math.sin(.096);
-  return {...batch,drapery,part(id){part=id;batch.part(id)},quad(key,colour,A,B,C,D,...rest){
+  return {...batch,drapery,calvaryBody,part(id){part=id;batch.part(id)},quad(key,colour,A,B,C,D,...rest){
     const y=(A[1]+B[1]+C[1]+D[1])/4;
     const rise=Math.max(A[1],B[1],C[1],D[1])-Math.min(A[1],B[1],C[1],D[1]);
     let picture=false;
@@ -378,8 +397,9 @@ export function mikulasSurfaces(batch){
     }else if(key==='patinatedSheet'&&part.endsWith('.spire')){
       // The top courses carry a darker oxide, with no sharp paint boundary.
       const row=(A[1]+C[1])/2;
-      const bloom=.49+.15*Math.cos(A[2]*18+row*2)+.13*Math.sin(A[0]*4+row);
+      const bloom=.42+.055*Math.cos(A[2]*2+row*.8)+.07*Math.sin(A[0]*2+row*.47);
       const density=Math.max(.12,Math.min(.94,bloom+.027*(row-50)));
+      rest[0]=[.912,.918,1,1];
       colour=new T.Color(0x89988a).lerp(new T.Color(0x414943),density).toArray();
     }else if(part.includes('.north.')&&key==='render'&&!part.endsWith('.pediment')){
       // The subdivided wall above the grille has many soffit heights.
@@ -392,14 +412,17 @@ export function mikulasSurfaces(batch){
         return .97-.32*under;
       });
       const soffit=part.endsWith('.north.arcade')&&y>=3.93&&y<4.41&&rise<.11;
-      colour=soffit?0x948b80:0xece4d6;
+      colour=soffit?0xd7cab4:0xece4d6;
     }else if(part.endsWith('.north.arcade')||part.endsWith('.north.gate')){
       if(key==='bandStone'){
         key=part.endsWith('.north.arcade')?'pierLime':'carvedStone';
-        const dx=A[0]-8.5*c+16.32*s;
-        const soil=.29+.11*Math.sin(3.7*dx)+.089*Math.cos(13*dx+5*A[2]);
-        const mix=y<.46?.18+soil*.81:soil;
-        colour=new T.Color(0xd7c7ae).lerp(new T.Color(0x78614e),mix).toArray();
+        // Sample every corner in the same frame. Per-quad dirt made
+        // adjacent facets read as conspicuous stripes on a round shaft.
+        colour=key==='pierLime'?0xc9baa3:0xc2ad8a;
+        rest[0]=[A,B,C,D].map(([x,h,z])=>{
+          const damp=.21*Math.exp(-3*Math.max(0,h-.4));
+          return .87-damp+.076*Math.sin(2.74*x+3*z)+.043*Math.cos(6*z+x+1.5*h);
+        });
       }else if(key==='render'&&y<4.6)colour=0xd1bd9c;
       else if(key==='metal')colour=rise>0&&rise<1.25?0x998f7b:0x392f2a;
     }else if(part.endsWith('.north.pediment')&&key==='render'){
@@ -441,8 +464,8 @@ export function mikulasSurfaces(batch){
       // The beam, cross and separate carved parts have Blender region IDs.
       if(key==='boards')colour=0x39241e;
     }else if(key==='boards'&&/\.(pews|chairs|stalls)$/.test(part)){
-      key='varnishedWood';
-      colour=rise<.12&&y>1?0x925735:0x8f5437;
+      key=part.endsWith('.pews')?'pewWood':'varnishedWood';
+      colour=rise<.12&&y>1?0x935a3a:0x885031;
     }else if(part.includes('.vault.')&&key==='render'){
       colour=0xc9b59f;
     }else if(part.includes('.pier.')){

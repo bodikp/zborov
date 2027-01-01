@@ -189,7 +189,7 @@ function clock(f,x,y,z){
 
 // Large sheets change colour across the south face of the main spire in
 // 131418389. The exact course count and distribution of repairs are inferred.
-function steeple(b,x,z,y,r,h){
+function steeple(b,x,z,y,r,h,finishes=false){
   const main=r>2;
   turn(b,x,z,[[y,r*1.04],[y+.22,r*1.04,iron,'metal'],[y+.43,r,copper,'patinatedSheet']],8,pi/8);
   const courses=main?34:13;
@@ -210,9 +210,11 @@ function steeple(b,x,z,y,r,h){
         const c=band?0x4e5152:oxide<-.54?0x79807a:oxide>.68?0xa9afa3:0x939e94;
         const shade=.94+.059*Math.cos(seed*7)+.046*Math.sin(i+5*j);
         f.quad('patinatedSheet',c,p(t,l),p(t,q),p(v,q),p(v,l),[shade*.81,shade*.82,shade,shade]);
-        f.quad('metal',0x35453e,p(t,l),p(t,l,.027),p(v,l,.027),p(v,l));
+        // At street distance the folded seams are much smaller than a
+        // pixel. Carry their shade on the panels in the finish study.
+        if(!finishes)f.quad('metal',0x35453e,p(t,l),p(t,l,.027),p(v,l,.027),p(v,l));
       }
-      f.quad('patinatedSheet',0x475753,p(t,-1,.012),p(t,1,.012),p(t+.023/courses,1,.013),p(t+.023/courses,-1,.013));
+      if(!finishes)f.quad('patinatedSheet',0x475753,p(t,-1,.012),p(t,1,.012),p(t+.023/courses,1,.013),p(t+.023/courses,-1,.013));
     }
   }
   turn(b,x,z,[[y+h,.056],[y+h+.18,.16,gold],[y+h+.46,.05,gold],[y+h+1,.035,iron]],8,pi/8);
@@ -563,7 +565,7 @@ export function buildMikulas(batch,study=null){
     for(const y of [2,5.06,8.17,10.84])f.pane('glass',iron,-20.15,y,6.33,.31,.84);
   }
   b.part(name+'.spire');
-  steeple(b,x,0,46.24,5.14,23.66);
+  steeple(b,x,0,46.24,5.14,23.66,study?.finishes);
   for(const u of [-4.31,4.31])for(const v of [-4.31,4.31]){
     turn(b,x+u,v,[[41.63,.61],[42,.81,stone],[42.22,1.193,0x796656],
       [42.41,1.25,0x514335],[42.66,1.16,0x897664],[43.01,1.14,0x9a8576],
@@ -575,7 +577,7 @@ export function buildMikulas(batch,study=null){
       for(let j=0;j<5;j++)g.box('metal',0x63584d,0,43.63+j*.151,1.083,.57,.082,.071);
       g.box('carvedStone',0xa79681,0,43.401,1.086,.79,.122,.172);
     }
-    steeple(b,x+u,v,46,1.22,7.78);
+    steeple(b,x+u,v,46,1.22,7.78,study?.finishes);
   }
 }
 
