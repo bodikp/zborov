@@ -79,19 +79,66 @@ test('west passage has real returns, levels and clearance with the leaves folded
   assert.ok(Math.abs(floor[2]-floor[6])<.001);
 });
 
+test('both banks of backs remain separate and the arch stays below the nave web',()=>{
+  const rows=[-1.75,1.63].map(x=>({
+    ray:new Ray(new Vector3(x,.68,-4.38),new Vector3(0,0,-1)),hits:[]
+  }));
+  // Three rays at each section. Trace the transverse arch from the
+  // springing toward the crown and compare the web on either side.
+  const ceiling=[];
+  for(const x of [-2,-1,0,1,2])for(const z of [-12.6,-12.39,-12.17]){
+    ceiling.push({ray:new Ray(new Vector3(x,3,z),new Vector3(0,1,0)),height:Infinity});
+  }
+  const hit=new Vector3();
+  for(const {role,vertices,faces} of parishGeometry()){
+    if(role!=='church')continue;
+    const points=[];
+    for(let i=0;i<vertices.length;i+=3)points.push(survey(vertices[i],vertices[i+1],vertices[i+2]));
+    for(let i=0;i<faces.length;i+=3){
+      const a=points[faces[i]],b=points[faces[i+1]],c=points[faces[i+2]];
+      const front=Math.max(a.z,b.z,c.z),back=Math.min(a.z,b.z,c.z);
+      if(front< -19||back> -4.38)continue;
+      if(Math.min(a.y,b.y,c.y)<=.68&&Math.max(a.y,b.y,c.y)>=.68){
+        for(const row of rows){
+          if(row.ray.intersectTriangle(a,b,c,false,hit)&&hit.z> -19)row.hits.push(-hit.z);
+        }
+      }
+      if(Math.max(a.y,b.y,c.y)>5&&back< -12&&front> -13){
+        for(const p of ceiling){
+          if(p.ray.intersectTriangle(a,b,c,false,hit))p.height=Math.min(p.height,hit.y);
+        }
+      }
+    }
+  }
+  for(const [i,{hits}] of rows.entries()){
+    // Group front and back faces of a single backrest.
+    const backs=hits.sort((a,b)=>a-b).filter((h,j,l)=>!j||h-l[j-1]>.25);
+    assert.equal(backs.length,i===0?14:10,'backrests on '+(i===0?'left':'right'));
+    if(i===1)assert.ok(backs[3]-backs[2]>2,'right cross aisle');
+  }
+  assert.ok(ceiling.every(p=>Number.isFinite(p.height)));
+  for(let i=0;i<ceiling.length;i+=3){
+    assert.ok(ceiling[i+1].height+.04<Math.min(ceiling[i].height,ceiling[i+2].height),
+      'interrupted arch at x='+ceiling[i].ray.origin.x);
+  }
+});
+
 test('both sanctuary lights open through the wall, with no gaps above the arches',()=>{
   const {checks,roles,camera}=cameras['LM-153'];
   const origin=survey(...camera.eye);
   const probes=[];
-  function probe(label,from,to,wall){
-    probes.push({label,ray:new Ray(from,to.sub(from).normalize()),wall,hit:false});
+  function probe(label,from,to,wall,interior=false){
+    // An exterior ray should stop just inside the splay. The retable
+    // legitimately overlaps the foot of the window beyond the wall.
+    const end=interior?-24:-26.78;
+    probes.push({label,ray:new Ray(from,to.sub(from).normalize()),end,wall,hit:false});
   }
   const marks=checks.controls.slice(1,3).map(([x,y,z])=>new Vector3(x,y,z));
   const distance=[Infinity,Infinity];
   for(const {x,y,z} of marks){
     // View past the shoulders of the retable from the actual nave camera.
     for(const depth of [.12,.28]){
-      probe('nave '+x+' '+depth,origin,new Vector3(x,y-depth,z),false);
+      probe('nave '+x+' '+depth,origin,new Vector3(x,y-depth,z),false,true);
     }
     // Also probe from outside. A twisted jamb could hide behind an
     // apparently clear opening or leave a triangular hole at the eaves.
@@ -114,7 +161,7 @@ test('both sanctuary lights open through the wall, with no gaps above the arches
       if(Math.min(a.z,b.z,c.z)>-24||Math.max(a.y,b.y,c.y)<2.5)continue;
       for(const p of [a,b,c])marks.forEach((m,j)=>{distance[j]=Math.min(distance[j],p.distanceTo(m));});
       for(const q of probes){
-        if(!q.hit&&q.ray.intersectTriangle(a,b,c,false,hit)&&hit.z< -24)q.hit=true;
+        if(!q.hit&&q.ray.intersectTriangle(a,b,c,false,hit)&&hit.z<q.end)q.hit=true;
       }
     }
   }

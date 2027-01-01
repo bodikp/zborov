@@ -703,7 +703,7 @@ function retable(P,study){
   for(let j=-Math.floor(w*3);j<=w*3;j++)
    B('gilt',brass,j/6,y-.07,z+.487,.048,.075,.061)
  }
- for(const [base,top,w,span] of [[2.12,4.42,3.28,.74],[4.56,6.29,2.69,.54],[6.4,7.83,1.18,.421]]){
+ for(const [base,top,w,span] of [[2.12,4.42,3.28,.74],[4.56,6.29,study?3.35:2.69,study ? .694 : .54],[6.4,7.83,1.18,.421]]){
   const large=w>1.2
   // The central panel continues above the shoulder niches. At nave
   // distance the tier must step down on both sides of the centre.
@@ -802,11 +802,32 @@ function retable(P,study){
  B('gilt',gilt,0,8.043,z+.26,.029,.201,.031)
  B('gilt',gilt,0,8.071,z+.26,.153,.027,.032)
  // Table on the separate raised step with a light textile and front ornament.
- B('wall',warm,0,.958,-23.57,1.73,1.036,.64,0,true)
- B('oak',walnut,0,.969,-23.238,1.279,.815,.045)
+ if(study){
+  // The central opening reaches up to the underside of the slab. The
+  // curved support on the left sweeps down to a foot near the axis.
+  const edge=(i,d,outer=false)=>{
+   const t=i/16
+   return [outer?-.853:-.083-.508*sin(PI*t/2),.44+.92*t,-23.55+d]
+  }
+  for(let i=0;i<16;i++){
+   const face=(d,b)=>P.face('wall',warm,edge(i,d,b),edge(i+1,d,b),
+    edge(i+1,-d,b),edge(i,-d,b))
+   face(.283,false)
+   face(-.283,true)
+   for(const d of [-.283,.283]){
+    P.face('wall',warm,edge(i,d,true),edge(i,d),edge(i+1,d),edge(i+1,d,true))
+   }
+  }
+  B('wall',warm,.768,.897,-23.55,.147,.914,.566)
+  B('wall',warm,0,.478,-23.55,1.705,.076,.578)
+  B('wall',warm,0,1.323,-23.55,1.705,.081,.578)
+ }else{
+  B('wall',warm,0,.958,-23.57,1.73,1.036,.64,0,true)
+  B('oak',walnut,0,.969,-23.238,1.279,.815,.045)
+ }
  B('wall',cream,0,1.425,-23.53,2.04,.19,.76)
  for(const s of pair){
-  for(let i=0;i<7;i++){
+  if(!study)for(let i=0;i<7;i++){
    const a=i*.096+.029
    const x=sin(a)*.75*s
    P.face('gilt',i%2?gilt:brass,[0,.592,-23.206],[.01*s,.576,-23.206],[x+s*.024,.581+cos(a)*.714,-23.206],[x,.605+cos(a)*.714,-23.206])
@@ -817,11 +838,29 @@ function retable(P,study){
    P.round('plain',cream,x,-23.456,1.715,.02,.019,.23)
   }
  }
- B('wall',0xeee1c4,-2.39,1.05,-23.18,.66,1.22,.38)
+ if(study){
+  for(const side of pair)B('wall',warm,-2.39+side*.238,.811,-23.18,.184,.742,.38)
+  amboArch(P)
+  // Two open levels between the ambo and table. The far posts and
+  // actual depth are hidden behind the left pews in LM-153.
+  for(const y of [.892,1.467])B('oak',walnut,-1.47,y,-23.94,.617,.058,.451)
+  for(const x of [-1.747,-1.193])for(const z of [-23.74,-24.14])
+   B('oak',oak,x,.959,z,.046,1.038,.047)
+ }else B('wall',0xeee1c4,-2.39,1.05,-23.18,.66,1.22,.38)
  B('oak',oak,-2.39,1.707,-23.18,.75,.094,.408)
 }
-// LM-153 native detail. The rear edge of the pulpit is hidden.
-// The projected left end and sloped desk are observable, its depth is inferred.
+function amboArch(P){
+ const at=(i,z)=>[-2.39+.146*cos(i*PI/16),1.16+.257*sin(i*PI/16),z]
+ for(const d of [-23.37,-22.99])P.strip('wall',warm,16,(i,t)=>{
+  const a=at(i,d)
+  return t?[a[0],1.66,d]:a
+ })
+ P.strip('wall',warm,16,(i,t)=>at(i,t?-23.37:-22.99))
+ for(const s of pair)P.block('wall',warm,-2.39+.238*s,1.41,-23.18,.184,.5,.38)
+ P.block('wall',warm,-2.39,1.65,-23.18,.66,.03,.38)
+}
+// LM-153. The projecting woodwork at image right overlaps the nearest
+// pews. Its position on the gallery return and its depth are inferred.
 function sanctuaryFittings(P,gallery,clearance){
  const B=P.block
  const x=2.755,z=-20.13
@@ -842,23 +881,27 @@ function sanctuaryFittings(P,gallery,clearance){
  // Faceted front and overhanging sloped reading surface.
  const u=clearance?5.18:gallery?4.88:4.96,v=-18.68
  if(clearance){
-  // Solid reading desk with an inset foot, projecting lip and inclined top.
-  // Only the profile facing the aisle is constrained by LM-153.
-  const outline=[[.13,-.32],[1.1,-.32],[1.35,-.57],[1.48,-.49],[1.75,-.82],
-   [1.81,-.82],[2.24,-.51],[2.34,-.51]]
-  const point=(i,d,rear=false)=>[u+(rear ? .48:outline[i][1]),outline[i][0],v+d]
-  for(let i=1;i<outline.length;i++){
-   const a=point(i-1,-.48),b=point(i-1,.48),c=point(i,.48),d=point(i,-.48)
-   const A=point(i-1,-.48,true),B=point(i-1,.48,true),C=point(i,.48,true),D=point(i,-.48,true)
+  // A stepped reading surface fixed to the right pier. Preserve the
+  // clear central route and the overhang in front of the pew ends.
+  const profile=[[1.286,1.193],[1.286,1.34],[1.501,1.34],[1.264,1.638],
+   [1.23,1.664],[1.29,1.69],[1.352,1.75],[1.274,1.832],[1.354,1.964],[1.354,1.997]]
+  const pt=(i,back,outer=false)=>[outer?1.619:profile[i][0]+.024,profile[i][1],back?-5.34:-5.095]
+  for(let i=1;i<profile.length;i++){
+   const a=pt(i-1,0),b=pt(i-1,1),c=pt(i,1),d=pt(i,0)
+   const A=pt(i-1,0,true),B=pt(i-1,1,true),C=pt(i,1,true),D=pt(i,0,true)
    P.face('wood',walnut,a,b,c,d)
    P.face('wood',walnut,A,D,C,B)
-   P.face('wood',oak,a,d,D,A)
-   P.face('wood',oak,b,B,C,c)
+   if(a[1]!==d[1]){
+    P.face('wood',oak,a,d,D,A)
+    P.face('wood',oak,b,B,C,c)
+   }
    if(i===1)P.face('wood',walnut,a,A,B,b)
-   if(i===outline.length-1)P.face('wood',walnut,d,c,C,D)
+   if(i===profile.length-1)P.face('wood',walnut,d,c,C,D)
   }
-  B('wood',walnut,u,2.345,v,1.08,.084,1.03)
-  B('wood',walnut,u-.79,1.79,v,.115,.076,1.03)
+  // The small tabletop to the left is partly visible at the frame edge.
+  B('oak',oak,-1.924,.981,-5.003,.689,.071,.537)
+  for(const x of [-2.18,-1.646])for(const z of [-4.815,-5.191])
+   B('oak',walnut,x,.535,z,.064,.846,.064)
   return
  }
  P.round('wood',walnut,u,v,.13,.47,.39,.91,8,PI/8)
@@ -964,7 +1007,7 @@ function chancel(P,study){
  crucifix(P,cx,study?2.02:2.569,cz+.105,study?2.07:1.619,1,study ? .655 : 1)
  turn(P,'gilt',gilt,3.56,1.81,-19.972,[[0,.012],[.09,.196],[.24,.226],[.51,.096],[.67,.018]])
  const [fx,fy,fz]=study?.frame??[-4.41,3.09,-20.06]
- for(const [x,y,w,h,z] of [[fx,fy,1.12,1.612,fz],[-2.48,4.13,.647,.991,-24.38]]){
+ for(const [x,y,w,h,z] of [[fx,fy,1.12,1.612,fz],study?.lancets?[-2.742,4.39,.714,1.073,study.lancets.z+.056]:[-2.48,4.13,.647,.991,-24.38]]){
   B('oak',walnut,x,y,z,w,h,.112)
   B('plain',0x78554b,x,y,z+.078,w-.096,h-.09,.06)
   for(const s of pair){
@@ -1016,17 +1059,20 @@ export function parishInterior(P,study){
  const B=P.block
  P.face('runner',0xffffff,[-.51,.14,-3.34],[.51,.14,-3.34],[.51,.14,-20.59],[-.51,.14,-20.59])
  for(const s of pair){
-  for(let i=0;i<11;i++){
+  for(let i=0;i<(study&&s<0?14:11);i++){
    // LM-153. A short bank on the right ends before the cross aisle.
    // Preserve the exposed tile between it and the taller boarded bank.
-   const near=i<3, right=s>0
+   // Fourteen backs on the left, ten across the aisle in two banks.
+   const right=s>0,near=i<(right?3:6)
    if(study&&right&&i===3)continue
-   const z=!study?-6.33-i*1.14:near?-5.89-i*1.015:right?-10.76-(i-4)*1.14:-8.97-(i-3)*1.14
+   const z=!study?-6.33-i*1.14:right?
+    (near?-5.89-i*1.015:-10.76-(i-4)*1.14):
+    (near?-5.99-i*.858:-11.35-(i-6)*.936)
    const shift=study&&right?(near?.38:.23):0
    const centre=s*(2.73-shift)
    B('oak',0x59270f,centre,.859,z,2.915,.478,.075,0,true)
    for(let k=0;k<9;k++)B('oak',0x7a3f1e,s*(1.432+.322*k-shift),.843,z+.041,.306,.411,.029)
-   if(!i||study&&i===(right?4:3)){
+   if(!i||study&&i===(right?4:6)){
     B('oak',0x532009,centre,.381,z,2.915,.518,.082,0,true)
     if(study)for(let k=0;k<9;k++)B('oak',walnut,s*(1.432+.322*k-shift),.381,z+.044,.306,.474,.025)
    }

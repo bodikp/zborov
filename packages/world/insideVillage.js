@@ -220,6 +220,22 @@ export function shell(P,i,study=false,isolated=false,sanctuary=null){
  }
  function vaulted(z,Z,w,lo,r,parts){
   const v=(j,k,off=0)=>[w*sin((j/24-.5)*PI),lo+(r+off)*cos((j/24-.5)*PI),k]
+  if(sanctuary&&i===2){
+   // The survey correction changes across each bay. Use one set of
+   // transverse sections for the web, arch soffit and both returns so
+   // that the arch cannot sink into a long chord of the vault.
+   const steps=[]
+   for(let k=0;k<=parts;k++){
+    const d=z+(Z-z)*k/parts,end=min(d+.17,Z)
+    if(k)steps.push([d,0])
+    if(end>d)steps.push([d,-.094],[end,-.094],[end,0])
+   }
+   for(let j=0;j<24;j++)for(let k=1;k<steps.length;k++){
+    const a=steps[k-1],b=steps[k]
+    F('wall',a[1]||b[1]?0xe7decd:white,v(j,...a),v(j+1,...a),v(j+1,...b),v(j,...b),.91)
+   }
+   return
+  }
   for(let j=0;j<24;j++){
    F('wall',white,v(j,z),v(j+1,z),v(j+1,Z),v(j,Z),.91)
    for(let k=0;k<=parts;k++){
