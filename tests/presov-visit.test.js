@@ -11,8 +11,8 @@ import {eyeHeight} from '../packages/renderer/navigation.js';
 import {Raycaster,Vector3} from 'three';
 
 test('Neptune, both doors of Holy Trinity, the crossing and museum connect in both directions',()=>{
-  const {routes,scenes}=resolveWorld('sk.presov@2026');
-  assert.equal(scenes[0].id,routes[0].scene);
+  const {routes,parts}=resolveWorld('sk.presov@2026');
+  assert.equal(parts[0].id,routes[0].part);
   assert.equal(visitorPlan('sk.presov').start.place,'neptune');
   const destinations=routes[0].stops;
   const model=compose({materials:false,survey:true});
