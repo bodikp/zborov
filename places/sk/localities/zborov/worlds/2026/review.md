@@ -443,3 +443,9 @@ The revised layout drops 16 proposed boundaries at this path. It keeps all 765 c
 ### Walking-height street review
 
 On Štúrova, the worn margin softens the transition to the verge beside the fitted approaches. The walk still sits slightly roadward in places. On the independent Na Stebníčku view, the dusty shoulder now breaks up against the asphalt. MP-167 shows short pale approaches across grass on both sides. The model keeps the breaks between entrances, though the shoulder looks more uniform and the change is modest. All 765 connected approaches remain intact. See the [inspection poses and checks](../../../../../../docs/experiments/numeric-town/README.md#walking-height-street-finishes).
+
+### Property entrances and landscaping
+
+The change on Štúrova is subtle. One low bed breaks the grass at the fence while the short walk remains clear. On the separate Na Stebníčku 26 view, a wider turn into the drive and low shrubs soften the line of red fence panels. MP-167 shows a paved approach and gaps in the verge nearby. The planting rhythm and repeated straight fence sections still look regular. The exact flare and plants are inferred.
+
+The generator retained all 765 connections and earlier boundary segments. Five drives accepted wider mouths and 233 fence spans gained beds. The three raised joins listed above remain. See the [poses and aerial locations](../../../../../../docs/experiments/numeric-town/README.md#property-entrances-and-landscaping).

@@ -4,6 +4,7 @@ import {gardenShrub,gardenMix,kitchenRow,entranceBeds} from '../vegetation/garde
 import {frame as plantFrame} from '../architecture/components.js'
 import {spatial,lotPoint} from '../architecture/sites.js'
 import {sub,add,dot,perp,mag,unit,mix,project,distance,segment,intersects,segmentSearch} from '../architecture/site-plan.js'
+import {vergeBed} from './verge-bed.js'
 import {approachPaving} from './approach-paving.js'
 
 const {min,max,abs,hypot,cos,sin}=Math
@@ -306,6 +307,7 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
  }
  // Infer short garden boundaries only when the approach leaves room
  // for an opening, a verge and a return. Reserve *all* paths first.
+ const fenceRuns=[]
  function garden({id,line,centre,w,drive,publicFront}){
    if(drive||publicFront||!line)return
    const {lanes,edges}=local.get(id)
@@ -365,7 +367,9 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
      if(room>5)for(let length=extent;length>=2;length-=.8){
        const b=position(side*(gap+length),0),c=position(side*(gap+length),min(2,room-3))
        if(!space(a,b,.2)||!space(b,c,.2))continue
-       run(a,b,false);run(b,c,true);break
+       run(a,b,false);run(b,c,true)
+       fenceRuns.push({id,a,b,out:back.map(v=>-v),side})
+       break
      }
      const x=side*(gap+2)+dot(along,right)
      const b=position(x-.86,1),c=position(x+.86,1)
@@ -397,37 +401,44 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
  // of low cover at a property supports a garden, not its exact layout.
  function frontGardens(target,groves,clear){
    const trunks=spatial(groves.map(([x,z])=>({x,z,w:1.4,d:1.4})))
+   function reserve(id,{id:key,bed,along,at:[x,z],axis,form,width,height,depth},basis){
+     const {lanes,edges}=local.get(id)
+     const p=[x,z],a=add(p,axis,-width/2),b=add(p,axis,width/2)
+     // Stop foundation plants at the real wall return. A short front
+     // beside a public green cannot justify a border across the lawn.
+     if(!along&&!edges.some(s=>s.id===id&&distance(b,s.a,s.b)<2.25))return false
+     const r=depth/2+.08,run=segment(a,b,r,id)
+     if(crossesCourt(a,b,r)||!clear({x,z,a:Math.atan2(-axis[1],axis[0]),w:width,d:depth}))return false
+     // The two aligned sections of one bed have square ends, not a
+     // capsule at their shared end. All other reservations stay clear.
+     run.bed=bed
+     if([lanes,edges,paths,borders,walks].some(list=>list.some(q=>q.bed!==bed&&intersects(run,q))))return false
+     if(trunks.hit({x,z,w:run.w*2,d:run.d*2},(_,t)=>distance([t.x,t.z],a,b)<r+1))return false
+     for(let t=0;t<=1;t+=.25)if(obstructs(mix(a,b,t),r))return false
+     // Follow the soil at the roots without querying the terrain again
+     // for each leaf tip. Reject banks too steep for a planted border.
+     const end=sign=>surveySurface(...at(...add(p,axis,sign*width/2)))
+     const left=end(-1),right=end(1),[u,v]=at(x,z),base=surveySurface(u,v)
+     if(abs(right-left)>.19*width||abs(base-(left+right)/2)>.08)return false
+     const point=(l,h,d)=>{
+       const [X,Z]=at(...add(add(p,axis,l),perp(axis),d))
+       return [X,base-.035+h+l*(right-left)/width,Z]
+     }
+     plant(point,key,form,{width,depth,height,compact:true},target)
+     planted.push({id,x,z,form,basis})
+     borders.push(run)
+     return true
+   }
    for(const entry of access){
      const {id,line,drive,forecourt}=entry
      if(!line||line.length<2||drive||forecourt||!beds[id]||sample(id,'open-yard')<.19)continue
-     const {lanes,edges}=local.get(id)
-     entranceBeds(entry,({id:key,bed,along,at:[x,z],axis,form,width,height,depth})=>{
-       const p=[x,z],a=add(p,axis,-width/2),b=add(p,axis,width/2)
-       // Stop foundation plants at the real wall return. A short front
-       // beside a public green cannot justify a border across the lawn.
-       if(!along&&!edges.some(s=>s.id===id&&distance(b,s.a,s.b)<2.25))return false
-       const r=depth/2+.08,run=segment(a,b,r,id)
-       if(crossesCourt(a,b,r)||!clear({x,z,a:Math.atan2(-axis[1],axis[0]),w:width,d:depth}))return false
-       // The two aligned sections of one bed have square ends, not a
-       // capsule at their shared end. All other reservations stay clear.
-       run.bed=bed
-       if([lanes,edges,paths,borders,walks].some(list=>list.some(q=>q.bed!==bed&&intersects(run,q))))return false
-       if(trunks.hit({x,z,w:run.w*2,d:run.d*2},(_,t)=>distance([t.x,t.z],a,b)<r+1))return false
-       for(let t=0;t<=1;t+=.25)if(obstructs(mix(a,b,t),r))return false
-       // Follow the soil at the roots without querying the terrain again
-       // for each leaf tip. Reject banks too steep for a planted border.
-       const end=sign=>surveySurface(...at(...add(p,axis,sign*width/2)))
-       const left=end(-1),right=end(1),[u,v]=at(x,z),base=surveySurface(u,v)
-       if(abs(right-left)>.19*width||abs(base-(left+right)/2)>.08)return false
-       const point=(l,h,d)=>{
-         const [X,Z]=at(...add(add(p,axis,l),perp(axis),d))
-         return [X,base-.035+h+l*(right-left)/width,Z]
-       }
-       plant(point,key,form,{width,depth,height,compact:true},target)
-       planted.push({id,x,z,form,basis:'inferred-border'})
-       borders.push(run)
-       return true
-     })
+     entranceBeds(entry,section=>reserve(id,section,'inferred-border'))
+   }
+   // Street-side cover comes last so the existing garden, private
+   // paths, public walks and surveyed trees always take precedence.
+   for(const {id,a,b,out,side} of fenceRuns){
+     const bed=vergeBed(id+'.verge.'+side,a,b,out,[])
+     if(bed)reserve(id,{...bed,bed:bed.id,along:true,at:[bed.run.x,bed.run.z]},'verge')
    }
    // Tree recovery already used the index. Include the new planting in
    // subsequent clearances and in the ground cover's no-grass areas.
@@ -468,7 +479,7 @@ export function residentialFronts({batch,roads=[],walls:outlines=[],walks=[],fen
  }
 
  const {pave,meetWalk,acrossCourt,sections,canPave,finish}=approachPaving({
-   batch,at,pavedHeight,surveySurface,surveyIntrusion,onCourt,roads,walks,paths,local,top,recordPaving,grade,pavingLift
+   batch,at,pavedHeight,surveySurface,surveyIntrusion,onCourt,roads,walks,paths,local,top,recordPaving,grade,pavingLift,obstructs,driveEnds
  })
  // A numeric parking proposal has no door of its own. Refit its road
  // end in the finished world, keeping every existing threshold and route.

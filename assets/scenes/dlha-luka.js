@@ -78,10 +78,12 @@ const streetPlan=streetNetwork(survey.ways,{
   overrides:{'1447721673':{exclude:true}}
 });
 
-export function plotPlans(height=grade,entrances,assembly=catalogue){
+export function plotPlans(height=grade,entrances,assembly=catalogue,trees=planting(height)){
   const ground=drape(height);
   const streetEdge=streetEdges(streetPlan.lanes,[...streetPlan.walks,...streetPlan.water]);
-  const options=([id])=>({streetEdge,entrance:entrances?.get(id),shell:assembly.sites.get(id)?.ring});
+  const trunks=trees.map(({x,z})=>segment([x,z],[x,z],.35));
+  const obstacles=[streetPlan.lanes,streetPlan.walks,streetPlan.water,trunks];
+  const options=([id])=>({streetEdge,obstacles,entrance:entrances?.get(id),shell:assembly.sites.get(id)?.ring});
   const nearby=survey.lots.filter(({at:[x,z]})=>x>-80&&x<205&&z>-140&&z<76);
   const inside=(x,z,r)=>nearby.some(({at:[u,v],width,depth,yaw})=>{
     const a=Math.cos(yaw),b=Math.sin(yaw);
@@ -304,11 +306,11 @@ export function compose({textured=true,placed}={}){
       if(sign)shopBlade(local(b,point).at(entrance.x-1.74,2.55,lot.depth/2+.42),sign);
     }
   });
-  const {paved,water,margins,bankHeight}=streets(batch,plotPlans(height,entrances,assembly),detail,height);
+  const trees=planting(height);
+  const {paved,water,margins,bankHeight}=streets(batch,plotPlans(height,entrances,assembly,trees),detail,height);
   fronts.connectPlots(margins,entrances);
   fronts.assemble();
   const roads=streetPlan.streets.filter(w=>w.kind!=='stream').flatMap(w=>w.segments);
-  const trees=planting(height);
   const sites=assembly.finish();
   const yards=completeYards({sites,entrances,batch,height,roads,trees,protectedIds:gardens,
     existing:[fronts],obstacles:water.map(s=>segment(s.a,s.b,s.r)),

@@ -156,7 +156,7 @@ export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNois
     if(margins.hit(box,(_,m)=>{
       const kind=m.sample(u,v);
       if(kind==='verge')verge=true;
-      return kind==='paving';
+      return kind==='paving'||kind==='bed';
     }))return {height:y};
     if(verge)return {...base,cover:'verge',cut:.67};
     const lawn=park?.(u,v);

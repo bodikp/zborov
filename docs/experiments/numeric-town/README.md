@@ -117,6 +117,25 @@ On the validation streets, Na Stebníčku gained a more granular shoulder, Kpt. 
 
 The assembly audit below returned the same IDs, access types and connection flags for 966 entrances. 943 connect and 23 in Dlhá Lúka remain unresolved. In `packages/world`, `node checks/roads26.mjs` passed 566 road and bridge routes and `node checks/centre.mjs` passed 133,349 walking steps in Zborov. Three existing road joins still exceed 5 cm. The checks cover traversability and preserve the baseline. They do not certify accessibility.
 
+### Property entrances and landscaping
+
+Compare the 2026 visitor geometry with `40d62772` using the same [WebGL command and aerial source](#walking-height-street-finishes) as above. Use a distinct inspection label for each shot. Each validation pose was set aside before making changes. Each crop spans about 50 × 42 m in the local survey frame, centred near the property rather than the camera. Compare the extent of paving and the green gaps across the street. Individual plants, wheel wear and kerb profiles are L1 inferences.
+
+| World | Street or way | Use | MP-167 centre (m) | Eye, target and vertical field of view |
+| --- | --- | --- | --- | --- |
+| zborov | Štúrova | development | (-251, 57) | `[446.161729,-144.009579,-1550.953792,435.57895,-145.322319,-1540.138822,59]` |
+| zborov | Na Stebníčku 26 | validation | (-367, -56) | `[331.193097,-141.182778,-1657.680332,319.627139,-142.49245,-1647.827433,59]` |
+| bardejov | Puškinova | development | (-110, 402) | `[-116,9.842918,393,-109,9.091988,402,59]` |
+| bardejov | Kpt. Nálepku | validation | (-4, 466) | `[1.5,8.956048,477,-6,7.818112,466,59]` |
+| dlha-luka | Hlavná | development | (-8, -29) | `[-14,3.244375,-43,-8,1.67125,-29,59]` |
+| dlha-luka | 57744268 | validation | (61, 18) | `[54,0.115625,24,61,-1.964375,16,59]` |
+
+- [Terrain approaches](../../../assets/scenes/approach-paving.js) can widen at the road if the full mouth lands on one lane and the extra clearance is free. Five Zborov drives accepted a flare. Surveyed endpoints, fitted openings, shared parking pads and approaches across public pavements retain their geometry.
+- [Fitted gates](../../../assets/scenes/property-edge.js) use sloping kerb stones at the grate and graded paving with the same wear model as terrain approaches. The static mesh retains small paving and verge sections at distance. The nearest detail cells supply fittings and fine foliage.
+- The [low border rule](../../../assets/scenes/verge-bed.js) fits the shared bank, spreading and round shrubs against solid spans, leaving room at posts, gate paths and walks. It yielded 233 strips in Zborov, 7 in Bardejov and 220 in Dlhá Lúka. These count new strips in the actual assemblies, irrespective of the number of shrubs in a strip. The placement test found a trunk in an early Dlhá Lúka proposal. Tree clearance removed that strip.
+
+The [assembly audit](#reproduce-the-assembly-audit) retained all existing centrelines, nominal widths, boundary segments and 966 entrance records. In the exported sites, `lines` describes routes and `edges` includes the new Zborov planting. Check the final flared surface with `packages/world/checks/centre.mjs`. Fitted gate planting is available on each assembled plot as `low`. The Dlhá Lúka route test compares every such strip against trunks and gate crossings. The 23 unresolved entrances and three high road joins from the previous check remain open.
+
 ### Reproduce the assembly audit
 
 Run the commands below from the repository root with the dependencies and inputs under [Run](#run). The two generation commands each take the same three [public survey grids](../../../research/maps/property-lidar.md).

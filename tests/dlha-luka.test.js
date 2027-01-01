@@ -4,6 +4,7 @@ import {resolveWorld} from '../tools/reconstruction.mjs';
 import {visitorPlan} from '../tools/visitor-plan.mjs';
 import {walker,route,grade,support,deckHeight,bridge,distance} from '../packages/world/dlha-luka.js';
 import {compose,property,properties,plotPlans} from '../assets/scenes/dlha-luka.js';
+import {intersects,segment} from '../assets/architecture/site-plan.js';
 import {spatial} from '../assets/architecture/sites.js';
 import frontage from '../places/sk/localities/dlha-luka/frontage.json' with {type:'json'};
 import survey from '../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
@@ -49,6 +50,17 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
   const tree=o=>new MeshBVH(o.geometry,{indirect:true});
   const ground=tree(model.group.children[0]);
   assert.equal(model.margins.length,135);
+  const trunks=model.trees.map(({x,z})=>segment([x,z],[x,z],.35));
+  const gates=model.margins.flatMap(({plan,point})=>plan.roads.map(({path,width})=>{
+    const at=section=>{const [x,,z]=point(...section);return [x,z]};
+    return segment(at(path[0]),at(path.at(-1)),width/2);
+  }));
+  const beds=model.margins.flatMap(m=>m.low);
+  assert(beds.length);
+  for(const bed of beds){
+    assert(!trunks.some(q=>intersects(q,bed.run)),bed.id+' overlaps a tree');
+    assert(!gates.some(q=>intersects(q,bed.run)),bed.id+' blocks a gate');
+  }
   // Check the final triangles, independently of the routing algorithm.
   // A straight connection to a side door used to go through the house.
   // Re-entrant walls can leave a valid path inside the bounding box.
