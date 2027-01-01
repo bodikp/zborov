@@ -138,6 +138,11 @@ function calvary(batch,g,figure){
     g.box(brass,wood,x,8.957,-.026,.491,.061,.283);
     g.strip(brass,gold,[x+s*.191,9.117],[x-s*.175,10.022],.406,.073);
   }
+  crucifiedFigure(batch,g);
+}
+
+export function crucifiedFigure(batch,g,scale=1){
+  const brass='joinery';
   // Inclined limbs in the round. Do not project the reference onto a plane.
   const limb=(a,b,r,c)=>moulding(g,brass,c,t=>a.map((x,i)=>x+(b[i]-x)*t),.302,r,1,8);
   const ivory=0xe0bb8c;
@@ -150,7 +155,7 @@ function calvary(batch,g,figure){
   const [x,,z]=g.point(0,0,.308);
   turn(batch,x,z,[[10.551,.17],[10.797,.201,gold,brass],[10.954,.107,ivory,brass],
     [11.257,.181,ivory,brass],[11.369,.105,ivory,brass],[11.416,.068,ivory,brass],
-    [11.512,.136,ivory,brass],[11.631,.128,wood,brass],[11.678,.015,wood,brass]],11);
+    [11.512,.136,ivory,brass],[11.631,.128,wood,brass],[11.678,.015,wood,brass]].map(([y,r,c,m])=>[g.point(0,y,0)[1],r*scale,c,m]),11);
 }
 
 // Pale robed figure beneath a hanging canopy on the western respond.

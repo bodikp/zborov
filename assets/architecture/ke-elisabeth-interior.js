@@ -6,7 +6,7 @@ import {identify} from './ke-elisabeth-parts.js';
 import {upperWestLight} from './ke-elisabeth-bays.js';
 import {moulding,ogee,foilLight,floralBoss,piercedLozenge,openPinnacle,paintedLancets,vaultRib,fourLightHead} from './gothic.js';
 import {armStar,choirVault} from './ke-elisabeth-vaults.js';
-import {oratory,stairFront} from './ke-elisabeth-oratory.js';
+import {crucifiedFigure,oratory,stairFront} from './ke-elisabeth-oratory.js';
 import {northInterior} from './ke-elisabeth-north.js';
 import {pulpit} from './ke-elisabeth-pulpit.js';
 import {fittings} from './ke-elisabeth-fittings.js';
@@ -469,6 +469,136 @@ function southShrine(batch){
   openPinnacle(f,0,6.127,.051,.258,3.39,3,oak,brass);
 }
 
+// The two nearest pier groups are visible on either side of the wings
+// in KE-WM-43587403. KE-DSA-33 separates the paired brackets on the
+// round responds. The backs and individual attributes remain provisional.
+function choirFigures(batch){
+  const cut='carvedStone';
+  for(const s of [-1,1])for(const near of [true,false]){
+    const x=near?55.65:61.4,r=near?.62:1.42;
+    for(const angle of [near?.05:.21,near?.881:.687]){
+      const f=face(batch,x,axis+s*(near?5.14:5.5),s>0?pi-angle:angle);
+      const depth=r+.374,y=near?5.024:5.268,h=near?1.44:1.524;
+      const [u,,v]=f.point(0,0,depth);
+      f.box(cut,ash,0,y-.165,r+.086,.42,.262,.781);
+      turn(batch,u,v,[[y-.416,.08],[y-.276,.207,ash,cut],[y-.15,.257,chalk,cut],
+        [y-.116,.322,ash,cut],[y,.325,chalk,cut]],8);
+      figure(batch,f,0,y,depth,h,s<0?0x466672:0x883a32);
+      const cap=y+h+.091;
+      f.box(cut,ash,0,cap,r+.101,.512,.116,.82);
+      turn(batch,u,v,[[cap-.061,.32],[cap+.046,.322,chalk,cut],
+        [cap+.081,.265,ash,cut],[cap+.44,.085,chalk,cut]],8);
+      for(const sign of [-1,1]){
+        f.strip(cut,chalk,[sign*.293,cap],[0,cap+.45],depth+.17,.058);
+        f.box(cut,chalk,sign*.268,cap+.157,depth,.084,.592,.099);
+      }
+    }
+  }
+}
+
+// KE-WM-43587403 and KE-DSA-33. The large central opening contains a
+// cross flanked by two standing figures. The narrower side openings
+// continue below the two secondary finials used for camera registration.
+function altarCrown(batch,f){
+  const oak='joinery';
+  f.box(oak,wood,0,10.378,.364,.127,3.44,.125);
+  f.box(oak,gold,0,11.108,.368,1.876,.128,.139);
+  for(const [u,y] of [[0,12.031],[-.94,11.108],[.94,11.108]]){
+    f.ring(oak,gold,u,y,.444,.127,.067,9);
+    for(let j=0;j<3;j++)f.ring(oak,gold,u+.134*Math.sin(j*2*pi/3),y+.134*Math.cos(j*2*pi/3),.45,.073,.033,8);
+  }
+  // Use the oratory figure with the proportions of the smaller cross.
+  const body=elevation(batch,(u,v,d)=>f.point(.754*u,11.104+.754*(v-11.71),.358+.754*(d-.07)));
+  crucifiedFigure(batch,body,.754);
+  for(const s of [-1,1]){
+    f.box(oak,wood,s*1.62,9.609,.33,.74,.136,.62);
+    figure(batch,f,s*1.62,9.678,.388,1.27,wood);
+    for(const u of [.992,2.253]){
+      f.box(oak,gold,s*u,10.42,.33,.082,3.594,.151);
+      for(const t of [-1,1])f.strip(oak,gold,[s*u+.273*t,11.54],[s*u,12.565],.428,.066);
+    }
+    ogee(f,oak,gold,s*1.62,10.917,.41,1.232,1.284,.075);
+    f.strip(oak,gold,[s*.961,11.631],[0,13.153],.35,.112);
+    for(const u of [.407,1.227,2.011])f.ring(oak,gold,s*u,9.122,.463,.326,.055,16);
+  }
+  f.box(oak,wood,0,9.593,.368,.802,.172,.654);
+  for(const t of [-1,1])f.box(oak,gold,0,9.567+t*.099,.368,1.033,.072,.666);
+}
+
+// Two dated views show a solid table with a recessed curved front, a
+// freestanding crescent ambo on the left and four candles to the right.
+// Retain the two measured slab corners. Rear profiles are inferred.
+function sanctuaryTable(batch){
+  const f=face(batch,57.6,axis,pi/2);
+  const white='skim',ivory=0xddd2bb;
+  // Curved returns to the low platform beneath the table.
+  const rim=(i,h)=>[2.439*Math.cos(i*pi/28),h,-.267+1.37*Math.sin(i*pi/28)];
+  for(let i=0;i<56;i++){
+    f.quad(stone,ash,rim(i,.294),rim(i,.389),rim(i+1,.389),rim(i+1,.294));
+    const hub=[0,.389,-.267];
+    f.quad(white,0x70312d,rim(i,.389),hub,rim(i+1,.389),rim(i+1,.389));
+  }
+  f.box(stone,ash,0,1.32,0,3.89,.12,1.47);
+  // Two curved seams sweep in opposite directions. Build full front,
+  // outer edges, rear and base from the same sections.
+  function section(t){
+    const y=.384+t*.881;
+    const left=-1.37-.346*t*t,right=1.493+.19*t;
+    const edge=(u,d)=>[u,y,d];
+    const arc=-.692+.888*Math.sin(t*pi*.52);
+    const scroll=1.302-.795*t*t;
+    return [edge(left,-.556),edge(left,.443),edge(arc-.573,.543),
+      edge(arc-.573,.611),edge(scroll,.612),edge(scroll,.687),
+      edge(right,.687),edge(right,-.556)];
+  }
+  for(let j=0;j<22;j++){
+    const a=section(j/22),b=section((j+1)/22);
+    for(let k=0;k<a.length;k++){
+      const h=(k+1)%a.length;
+      f.quad(white,k===1?0xb8b1a7:ivory,a[k],a[h],b[h],b[k]);
+    }
+  }
+  f.box(white,chalk,0,.405,.36,1.117,.064,.879);
+  // The four candles share one curving standard in front of the slab.
+  const bracket=t=>[1.456-.69*t*t,.389+t*.979];
+  moulding(f,'metal',ebony,bracket,.854,.028,14);
+  f.box('metal',ebony,1.456,.405,.854,.214,.05,.176);
+  f.box('metal',ebony,1.337,1.368,.854,1.19,.036,.046);
+  for(let j=0;j<4;j++){
+    const u=1.098+j*.244;
+    f.box('metal',ebony,u,1.347,.854,.119,.128,.101);
+    f.box(white,chalk,u,1.563,.854,.069,.31,.077);
+  }
+  f.box('metal',gold,-1.23,1.762,.041,.042,.78,.052);
+  f.box('metal',gold,-1.23,1.97,.041,.364,.048,.052);
+  f.box('metal',gold,-1.23,1.424,.041,.248,.092,.189);
+  // The concave face of the ambo opens toward the altar.
+  const left=face(batch,56.47,axis-3.175,pi/2);
+  const profile=(t,d)=>[-.22+.28*t+.595*(1-Math.sin(pi*t)),.29+t*1.469,d];
+  for(let i=0;i<18;i++){
+    const a=i/18,b=(i+1)/18;
+    for(const sign of [-1,1]){
+      const depth=sign*.32;
+      const p=[-.466,.29+1.469*a,depth],q=[-.466,.29+1.469*b,depth];
+      const vertices=[p,profile(a,depth),profile(b,depth),q];
+      left.quad(white,ivory,...(sign>0?vertices:vertices.reverse()));
+    }
+    left.quad(white,chalk,profile(a,.32),profile(a,-.32),profile(b,-.32),profile(b,.32));
+  }
+  left.box(white,ivory,-.465,1.021,0,.027,1.462,.642);
+  left.box(white,chalk,.078,1.76,0,1.138,.047,.677);
+  left.box(white,ivory,-.039,.321,0,.91,.065,.653);
+  f.box('joinery',wood,3.207,.974,.764,.076,1.37,.092);
+  f.box('joinery',wood,3.207,.349,.764,.505,.114,.422);
+  f.box('joinery',wood,3.207,1.654,.764,.685,.071,.461);
+  // Paired cushioned seats to the right of the wooden stand.
+  for(const u of [3.525,4.081]){
+    f.box(white,ivory,u,.459,-.174,.479,.33,.502);
+    f.box(white,0x962627,u,.667,-.174,.537,.09,.517);
+    for(const s of [-1,1])f.box(white,chalk,u+.247*s,.561,-.182,.055,.529,.557);
+  }
+}
+
 function altar(batch,x,z,scale){
   const frame=wall(x,z,pi/2);
   const f=elevation(batch,(u,y,d)=>frame(u*scale,y*scale,d*scale));
@@ -482,6 +612,8 @@ function altar(batch,x,z,scale){
         f.strip('joinery',gold,[u+sign*.51,y+1.12],[u,y+1.56],.49,.064);
         f.ring('joinery',gold,u+sign*.29,y+1.36,.45,.132,.031,8);
       }
+      // The high altar wings have painted scenes inside shallow frames.
+      if(scale===1)continue;
       const scene=k+3*j+(sign>0?6:0),count=[3,2,4,3,2,3,4,2,3,2,3,4][scene];
       for(let a=0;a<count;a++){
         const offset=(a-(count-1)/2)*.81/count,back=(a+scene)%3===1;
@@ -519,16 +651,19 @@ function altar(batch,x,z,scale){
     }
     f.ring('metal',gold,j*1.32,7.76,.54,.43,.085,14);
   }
+  if(scale===1)altarCrown(batch,f);
   // Open tracery between the stepped pinnacles above the three central niches.
   for(let i=-4;i<=4;i++){
+    if(scale===1&&Math.abs(i)===1)continue;
+    const bottom=scale===1&&i===0?12.63:8.63;
     const u=i*.593,top=14.53-Math.abs(i)*.39-(i%2?2.29:0);
     for(const sign of [-1,1]){
-      f.box('joinery',gold,u+.112*sign,(8.63+top)/2,.19,.052,top-8.63,.11);
+      f.box('joinery',gold,u+.112*sign,(bottom+top)/2,.19,.052,top-bottom,.11);
       f.strip('joinery',gold,[u+.253*sign,top-1.61],[u,top+.22],.32,.068);
       for(let j=0;j<4;j++)f.box('joinery',gold,u+sign*(.215-.047*j),top-1.22+j*.39,.32,.114,.093,.116);
     }
-    for(let j=0;j<3;j++)f.ring('joinery',gold,u,8.97+j*.39,.29,.186,.045,9);
-    if(i%2===0){
+    if(bottom<10)for(let j=0;j<3;j++)f.ring('joinery',gold,u,8.97+j*.39,.29,.186,.045,9);
+    if(i%2===0&&(scale!==1||Math.abs(i)===4)){
       figure(batch,f,u,10.32,.31,1.043,i?wood:gold);
       f.ring('metal',gold,u,11.79,.27,.19,.046);
     }
@@ -1064,6 +1199,7 @@ export function interior(batch,southWall,northWall){
   arcades(batch,southWall,northWall);
   identify(batch,'interior.choir');
   sanctuary(batch);
+  choirFigures(batch);
   identify(batch,'interior.gallery.west');
   gallery(batch);
   identify(batch,'interior.choir.high-altar');
@@ -1078,25 +1214,8 @@ export function interior(batch,southWall,northWall){
   d.box('skim',0x70312d,57.6,.287,axis,3.6,.019,8.41);
   d.box('skim',0x752d2a,63.28,.359,axis,8.246,.016,8.791);
   for(const s of [-1,1])d.box('skim',0x965d48,63.28,.372,axis+s*4.23,8.224,.017,.067);
+  sanctuaryTable(batch);
   for(const s of [-1,1]){
-    const f=face(batch,57.6,axis,pi/2);
-    for(let j=0;j<12;j++){
-      const p=t=>{
-        const rise=Math.sin(t*pi/2);
-        return [s*1.16*Math.cos(t*pi/2)+s*.31*rise,.32+.82*rise];
-      };
-      const a=p(j/12),b=p((j+1)/12);
-      for(const z of [-.583,.583])
-        f.quad('skim',0xd6cbb4,[...a,z],[...b,z],[b[0],1.29,z],[a[0],1.29,z]);
-      f.quad('skim',ash,[...a,-.583],[...b,-.583],[...b,.583],[...a,.583]);
-      f.strip('skim',chalk,a,b,.59,.086);
-    }
-    f.box('skim',0xddd2bb,s*1.32,.79,0,.32,1,1.167);
-    f.box('skim',chalk,s*1.33,.37,0,.54,.17,1.24);
-    for(let j=0;j<3;j++){
-      f.box('metal',0x413734,s*(1.31+j*.23),1.47,.54,.032,.28,.041);
-      f.box('skim',0xfff0cf,s*(1.31+j*.23),1.71,.54,.069,.24,.073);
-    }
     for(let j=0;j<4;j++){
       const x=60.51+j*1.14,z=axis+s*4.16;
       d.box('boards',wood,x,1.18,z,1.12,1.94,.28);
@@ -1107,14 +1226,11 @@ export function interior(batch,southWall,northWall){
       g.ring('joinery',0x9c5b32,0,1.61,.062,.296,.05,12);
     }
   }
-  d.box(stone,ash,57.6,1.32,axis,1.47,.12,3.89);
-  d.box('boards',wood,57.1,.93,axis-3,.51,1.21,.59);
-  d.box('joinery',gold,57.1,1.54,axis-3,.72,.09,.73);
   // Small flower arrangement at the free altar.
   for(let j=0;j<17;j++){
     const u=Math.cos(j*2.4),v=Math.sin(j*2.4),f=face(batch,56.91,axis,pi/2);
-    f.strip('joinery',0x48682c,[0,.32],[u*.48,.62+.32*v],.08*j/17,.103);
-    if(j%3===0)f.ring('skim',j%2?0xf4efcc:0xccdd74,u*.33,.819+.21*v,.09,.088,.118,8);
+    f.strip('joinery',0x48682c,[0,.388],[u*.48,.829+.32*v],.121+.08*j/17,.103);
+    if(j%3===0)f.ring('skim',j%2?0xf4efcc:0xccdd74,u*.33,.909+.21*v,.217,.088,.118,8);
   }
   identify(batch,'interior.nave.pulpit');
   pulpit(batch,figure);
