@@ -159,7 +159,7 @@
         "far": 3400
       },
       "bindings": {
-        "factory": "packages/world/survey-provider#survey"
+        "factory": "packages/world/village-provider#village"
       },
       "views": [
         {

@@ -101,7 +101,7 @@ export function apronWear({x,z,r,pressure},u,v){
 // a lawn. Only observed planting, trees, yards and wet banks seed vegetation.
 // The terrain is sampled in render coordinates, including for rotated grids.
 export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNoise(x,z,1),
-  beds=[],aprons=[],lawns=[],fields=[],crops=fields.length?fieldCover(fields):null,trees=[],roads=[],water=[],shoreline,lots=[],verges=[],blocked}){
+  beds=[],aprons=[],lawns=[],fields=[],crops=fields.length?fieldCover(fields):null,trees=[],roads=[],water=[],shoreline,lots=[],verges=[],blocked,openLawn}){
   const margins=spatial(verges);
   const park=lawns.length?lawnSampler(lawns,{height:0}):null;
   const work=spatial(aprons);
@@ -184,6 +184,10 @@ export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNois
       }
       return {...base,cover:'verge',cut:.58,density:density*.6};
     }
+    // Fill otherwise unclassified turf only after testing paths, paving,
+    // buildings, water and planted areas. Keep open grass short and sparse.
+    if(road>.72&&openLawn?.(x,z))
+      return {...base,cover:'lawn',density:.24+.5*patch,cut:.55+.22*wet};
     return {height:y};
   };
 }

@@ -12,6 +12,7 @@ export function finishPanels(meshes,maps){
    let f=type==='stone'?.51:type==='wall'?.12:type==='metal'?.047:.63
    mat.normalScale.set(f,f)
   }
+  if(type==='glass'&&!maps.sky)continue
   if(!['wall','glass','stone','metal','ceramic','tile','oak'].includes(type))continue
   const old=mat.onBeforeCompile,cache=mat.customProgramCacheKey()
   let g=m.geometry,z=g.attributes.position,v=new Uint8Array(z.count*2)
@@ -50,7 +51,7 @@ export function finishPanels(meshes,maps){
      vec3 bend=distanceToEdge.x<distanceToEdge.y?dFdx(vViewPosition)*dFdx(panelST.x)+dFdy(vViewPosition)*dFdy(panelST.x):dFdx(vViewPosition)*dFdx(panelST.y)+dFdy(vViewPosition)*dFdy(panelST.y);
      normal=normalize(normal-.42*roll*bend*(distanceToEdge.x<distanceToEdge.y?side.x:side.y)/max(.0000001,length(bend)));
      diffuseColor.rgb*=1.+.045*roll;
-     `+(type==='wall'?`
+     `+(type==='wall'&&mat.map?`
      float soil=exp(-panelST.y*8.)*smoothstep(.0,.15,panelST.y+.05);
      float streak=texture2D(map,vMapUv*vec2(5.2,.63)).r;
      diffuseColor.rgb*=1.-.27*soil*(1.16-streak);

@@ -103,7 +103,8 @@ export function flightSurface(group,stops){
   const roof=new Float32Array(w*h).fill(-Infinity);
   group.updateMatrixWorld(true);
   group.traverseVisible(mesh=>{
-    if(!mesh.isMesh||mesh.isInstancedMesh)return;
+    // Sector children only partition the original parent index for rendering.
+    if(!mesh.isMesh||mesh.isInstancedMesh||mesh.userData.drawSector)return;
     const {attributes:{position:p},index}=mesh.geometry;
     if(!p)return;
     const m=mesh.matrixWorld.elements;

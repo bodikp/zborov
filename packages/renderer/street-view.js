@@ -106,7 +106,7 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
   }
   const reduced=model.animate&&matchMedia('(prefers-reduced-motion: reduce)');
   let dirty=false,trial=null,lastSubmission=0,cinematic=false
-  let first
+  let first,afterFrame
   const painted=new Promise(resolve=>{first=resolve})
   function measure(sweep,progress){
     if(trial)throw Error('Busy')
@@ -180,6 +180,7 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
       const moving=cinematic||!!trial||moved||!!animated;
       const {refining}=view.draw({moving,resume:!dirty&&!moving,before:effect?.capture});
       first?.();first=null
+      afterFrame?.();afterFrame=null
       dirty=false;
       trial?.record(now,performance.now()-before)
       if(trial||refining||animated||(moved&&settings.still))schedule();
@@ -203,6 +204,7 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
   canvas.addEventListener('webglcontextlost',onLoss,{once:true});
   return {
     painted,
+    nextPaint(){return new Promise(resolve=>{afterFrame=resolve;draw()})},
     quality(profile){view.quality('profile',profile);resize()},
     cinematic(on){cinematic=on;draw()},
     customPair(){controls.touches.TWO=null},

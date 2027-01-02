@@ -11,7 +11,7 @@ vec3 streetSample(vec2 st){
  return sampleGrain(aggregate,st,vec3(.445,.5,.63));
 }
 `
-export const groundVariation=`
+export const groundFinish=(stress=1)=>`
  // Only the original five-house comparison is geographically limited.
  float corridor=coord.x<415.?abs(coord.x*.698+coord.y*.716-254.):abs(coord.x*.46+coord.y*.888-156.);
  float band=(1.-smoothstep(35.,67.,corridor))*smoothstep(135.,180.,coord.x)*(1.-smoothstep(866.,918.,coord.x));
@@ -28,19 +28,21 @@ export const groundVariation=`
  // Keep the stress field used by individual grass blades. Under a crown
  // there is less sun on the tips. Resolve flecks only at walking scale.
  float cutGrain=tips26.g-.5;
- float dryTips=smoothstep(.32,1.04,dryTurf+.27*(scuff-.5)+.9*cutGrain-.32*zmap.g);
+ float exposed=dryTurf*${stress.toFixed(2)};
+ float dryTips=smoothstep(.32,1.04,exposed+.27*(scuff-.5)+.9*cutGrain-.32*zmap.g);
  vec3 sward=mix(vec3(.042,.101,.019),vec3(.112,.17,.037),smoothstep(.25,.77,thing+.42*cutGrain));
  sward=mix(sward,vec3(.166,.141,.049),dryTips);
  float stubble=1.-smoothstep(.022,.14,length(fwidth(xz)));
  sward*=max(.38,1.+2.38*cutGrain+.34*(scuff-.5)+.62*(wobble(xz*31.)-.5)*stubble);
  // Let the underlying soil show through the driest parts of the cut.
- float bare=smoothstep(.64,1.04,dryTurf+.54*(scuff-.5)+.26*(thing-.5)-.13*zmap.g);
+ float bare=smoothstep(.64,1.04,exposed+.54*(scuff-.5)+.26*(thing-.5)-.13*zmap.g);
  sward=mix(sward,vec3(.128,.075,.036)*(.8+1.95*cutGrain+.4*thing),bare*.72);
  lawn26=mix(lawn26,sward,currentSurvey);
  vec3 chip26=vec3(.31,.278,.222)*(.92+1.1*(grain26.b-.63));
  garden=mix(garden,lawn26*(.99+1.52*(grain26.g-.5))*(.78+.41*thing),enabled);
  c=mix(c,chip26,enabled);
 `
+export const groundVariation=groundFinish()
 export const tarVariation=`
  float traffic=layer(coord*vec2(.031,.069));
  vec3 bitumen=vec3(.096,.103,.11)*(.91+1.34*(grain26.r-.445)+.21*traffic+.11*(grain26.b-.63)

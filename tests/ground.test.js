@@ -337,3 +337,18 @@ test('a camera on a distant bank samples the nearest local reach in the survey d
   assert.equal(near(-80,0,0).edge,55);
   assert.equal(waterProfile(reach,7,200)(25,25,0).edge,6);
 });
+
+test('open lawn fills surveyed gaps only, after water, paving and road exclusions', () => {
+  const options = {
+    height: () => 42, blocked: box => box.x > 12,
+    roads: [{a:[0,0], b:[10,0], r:2}],
+    water: [{a:[0,12], b:[10,12], r:1}]
+  };
+  const bare = settlementCover(options);
+  const grass = settlementCover({...options,openLawn: (x,z) => x > 0 && z < 20});
+  assert.equal(bare(5,6).cover,undefined);
+  assert.equal(grass(5,6).cover,'lawn');
+  assert.equal(grass(5,9).cover,'bank');
+  for (const p of [[5,0],[5,2.4],[5,12],[15,6],[-2,6],[5,21]])
+    assert.equal(grass(...p).cover,undefined);
+});

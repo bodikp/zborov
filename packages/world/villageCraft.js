@@ -236,6 +236,9 @@ export function painter(maps,group,bodies,tag){
    if(key==='lumen'){mat.emissive.setRGB(.68,.53,.31);mat.emissiveIntensity=.92}
    const o=new T.Mesh(geo,mat);if(b.zones)o.userData.street=Uint32Array.from(b.zones);if(b.parts)o.userData.parts=b.parts
    o.name=tag+' · '+key;o.receiveShadow=o.castShadow=true
+   // Static visitor batches use neutral shared finishes rather than the
+   // archive's pre-darkened colour maps. Undo their pigment compensation.
+   if(maps.sharedLandscape&&spec[key][0]&&!mat.map)mat.color.setScalar(1/spec[key][2])
    if(key==='oak'&&library&&timber){
      // The painter compensates for a dark carpentry map in its vertex
      // colours. Cancel that gain before applying neutral, metric grain.

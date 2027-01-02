@@ -1,5 +1,5 @@
 """Build catalogue covers with the visitor renderer, checking each walking station."""
-import hashlib, json, sys, threading
+import hashlib, json, os, sys, threading
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
@@ -35,6 +35,17 @@ with sync_playwright() as p:
             img = page.screenshot(type='jpeg',quality=90,timeout=360000)
             (root/(key+'.jpg')).write_bytes(img)
             (root/(key+'.json')).write_text(json.dumps(dict(data,revision=site['revision'],camera=w['cover'],settings=spec,sha256=hashlib.sha256(img).hexdigest())))
+            # Street checks use the same built visitor, outside the publication.
+            if folder := os.getenv('EXPLORE_STREETS'):
+                out = Path(folder)
+                out.mkdir(exist_ok=True,parents=True)
+                for station in dict.fromkeys([w['start'],*(w['landmarks'] if os.getenv('EXPLORE_LANDMARKS') else [])]):
+                    page.evaluate('id=>capture.visit(id)',station)
+                    page.wait_for_timeout(2400)
+                    page.screenshot(path=str(out/f'{key}-{station}.jpg'),quality=92,timeout=360000)
+                    stats = page.evaluate('capture.stats()')
+                    print(key,station,stats,flush=True)
+                    assert not stats['issue']
         else:
             raise RuntimeError('Capture failed for '+key)
         page.close()

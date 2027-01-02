@@ -68,7 +68,14 @@ async function open(w){
         return {min,at}
       })
     }
-    window.capture={clearance,stats:live.stats,shot,check:()=>w.stops.filter(s=>!pose(s)).map(s=>s.id)}
+    async function visit(id){
+      const next=pose(w.stops.find(s=>s.id===id))
+      if(!next)throw Error(id)
+      live.stand(next)
+      await live.nextPaint()
+      return next
+    }
+    window.capture={clearance,visit,stats:live.stats,shot,check:()=>w.stops.filter(s=>!pose(s)).map(s=>s.id)}
     return
   }
   await controls({w,api,canvas,live,group,stop,body,pose})

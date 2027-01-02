@@ -18,7 +18,7 @@
     "places/sk/localities/zborov/worlds/2026/ground.json",
     "packages/world/atlas.js",
     "packages/world/survey-scene.js",
-    "packages/world/survey-provider.js",
+    "packages/world/village-provider.js",
     "packages/world/visit-provider.js",
     "packages/world/camera.js",
     "packages/world/cameraData.js",

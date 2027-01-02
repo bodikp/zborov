@@ -10,18 +10,8 @@ if(!route.every(c=>[c.x,c.z,c.pitch,c.heading,c.horizontal].every(Number.isFinit
 await writeFile(dir+'/views.json',JSON.stringify(route))
 await materials(dir)
 
-// Linear masks, lossless channels. Don't import the WebP colour transform
-// into a packed material. One fetch supplies asphalt, lawn and gravel.
-import {createCanvas} from '@napi-rs/canvas'
-import {makeTile} from '../assets/materials/tile.js'
-const n=512,canvas=createCanvas(n,n),ctx=canvas.getContext('2d'),texture=ctx.createImageData(n,n)
-for(const [c,k] of ['road','lawn','grit'].entries()){
- const {rgb}=makeTile(k,{n,seed:127,wear:.73})
- for(let i=0;i<n*n;i++){texture.data[i*4+c]=rgb[i*4+1];texture.data[i*4+3]=255}
-}
-ctx.putImageData(texture,0,0)
-await writeFile(dir+'/grain.png',canvas.toBuffer('image/png'))
-
+import {streetGrain} from './street-grain.mjs'
+await streetGrain(dir)
 import {treeMaps} from './tree-maps.mjs'
 await treeMaps(dir)
 import {build} from 'esbuild'

@@ -17,7 +17,7 @@ FPS is interval count divided by elapsed seconds. Percentiles use nearest rank. 
 
 ## Source audit
 
-The visitor uses streetView and the shared worldView pipeline. The Lab uses the same underlying assets but can select other lighting, studies and views. The survey provider uses simplified planting and survey materials. Avoid extrapolating its timing to a fully textured village. A stationary on-demand viewer cannot provide a meaningful continuous FPS measurement without scheduling fresh draws.
+The visitor uses streetView and the shared worldView pipeline. The Lab uses the same underlying assets but can select other lighting, studies and views. Zborov now uses street trees, streamed ground cover and textured terrain. Retest it before comparing devices. Older Zborov results measured the simplified survey view. A stationary on-demand viewer cannot provide a meaningful continuous FPS measurement without scheduling fresh draws.
 
 JS dependency totals for the benchmark build, including the common entry, in MiB. Gzip is calculated per file locally. These figures exclude terrain, images and other non-JS requests and do not predict GPU cost.
 

@@ -3,6 +3,7 @@ import {build} from 'esbuild'
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync,existsSync} from 'node:fs'
 import {execSync} from 'node:child_process'
 import {elevation} from '../packages/world/terrain.mjs'
+import {streetGrain} from './street-grain.mjs'
 import {treeMaps} from './tree-maps.mjs'
 import assert from 'node:assert/strict'
 const out='exports/slovakia/',src='apps/explore/'
@@ -24,6 +25,7 @@ copyChurchPanels(out)
 mkdirSync(out+'assets/scenes',{recursive:true})
 copyFileSync('assets/scenes/kloofendal-sky.webp',out+'assets/scenes/kloofendal-sky.webp')
 if(!existsSync(out+'street/apple-large-crown.webp'))await treeMaps(out+'street')
+await streetGrain(out+'street')
 const entries=[src+'main.js']
 for(const w of site.worlds){
   assert(/^[a-z0-9-]+$/.test(w.id)&&Number.isInteger(w.era))

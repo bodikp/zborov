@@ -1,7 +1,7 @@
 import {surveyScene} from '../renderer/lighting.js';
 import * as T from 'three';
 import {shot} from '../renderer/shot.js';
-import {makeHeight, landMesh, H} from './land.js';
+import {prepareHeights, landMesh, H} from './land.js';
 import {makeCastle} from './ruin.js';
 import {choose} from './fabric.js';
 import {castle} from './fortress.js';
@@ -14,13 +14,7 @@ import {landmarks,presets} from '../../assets/scenes/landmarks.js';
 import {homestead} from '../../assets/scenes/homestead.js';
 export {presets};
 export function createScene(arrays){
- globalThis.assets={};
- for(const [i,key] of ['ground','valley'].entries()){
-   const bytes=new Uint8Array(arrays[i]);let b='';
-   for(let k=0;k<bytes.length;k+=8192)b+=String.fromCharCode(...bytes.subarray(k,k+8192));
-   globalThis.assets[key+'.bin']=','+btoa(b);
- }
- makeHeight(arrays[2]);
+ prepareHeights(arrays);
  const scene=surveyScene();
  const stone=new T.MeshStandardMaterial({side:T.DoubleSide,color:0xb4a389});
  makeCastle(scene,stone,stone);castle({});

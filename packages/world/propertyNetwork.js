@@ -14,7 +14,7 @@ import proposals from '../../places/sk/localities/zborov/worlds/2026/sidewalks.j
 import {pavementRuns,buildPavements,stripeCrossings,walkContact} from '../../assets/ground/streets.js'
 import beds from '../../places/sk/localities/zborov/geo/yard25.json' with {type:'json'}
 import water from '../../places/sk/localities/zborov/geo/water.json' with {type:'json'}
-import {at,grid} from './atlas.js'
+import {at,grid,x0,x1,z0,z1} from './atlas.js'
 import {station} from './roads.js'
 import {accessEdges,obstructs} from './streetAccess.js'
 import {H,pavedHeight,surveySurface,surveyIntrusion,noise} from './land.js'
@@ -138,7 +138,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving,assembly){
  }
  // The aerial rows are low-vegetation observations, not permission to put
  // a hedge on every row. Keep the surface inference separate from shrub fits.
- function groundCover(collides,groves=[],channel=[],{lawns,lots=[]}={},homes=[]){
+ function groundCover(collides,groves=[],channel=[],{lawns,lots=[]}={},homes=[],fillTurf=false){
    const elevations=new Map()
    function elevation(x,z){
      const key=x+','+z
@@ -149,6 +149,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving,assembly){
      return elevations.get(key)
    }
    return settlementCover({
+     openLawn:fillTurf?(x,z)=>x>x0&&x<x1&&z>z0&&z<z1:null,
      grid,noise,roads:[...roads,...accessEdges()],lawns,height:(x,z)=>surveySurface(x,z,elevation),
      // An uncovered house with no resolved flower bed is still in a yard.
      // Use the same oriented envelopes as the other settlement ground layers.

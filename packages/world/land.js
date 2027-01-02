@@ -41,6 +41,16 @@ function far(x,z){
  return v
 }
 const grid=new Float32Array(641*641)
+export function prepareHeights(arrays){
+ globalThis.assets={};
+ for(const [i,key] of ['ground','valley'].entries()){
+   const bytes=new Uint8Array(arrays[i]);let b='';
+   for(let k=0;k<bytes.length;k+=8192)b+=String.fromCharCode(...bytes.subarray(k,k+8192));
+   globalThis.assets[key+'.bin']=','+btoa(b);
+ }
+ makeHeight(arrays[2]);
+}
+
 export function makeHeight(bytes){
  loadSurvey()
  const laser=new Int16Array(Uint8Array.from(atob(assets['ground.bin'].split(',')[1]),x=>x.charCodeAt(0)).buffer)

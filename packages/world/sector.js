@@ -28,6 +28,7 @@ export function sectors(mesh,land=false,sizeOverride=0){
    h.boundingSphere=box.getBoundingSphere(new T.Sphere())
    const draw=new T.Mesh(h,mesh.material)
    draw.castShadow=mesh.castShadow;draw.receiveShadow=mesh.receiveShadow
+   draw.userData.drawSector=true
    draw.name=mesh.name+' · '+id
    out.push(draw);mesh.add(draw)
  }

@@ -466,7 +466,8 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
    const bed=painter(maps,local,[],'Plantings')
    understory(bed,groves,at,H,hash);bed.finish()
   }
-  for(let [j,trees]of treeData.entries()){
+  // The shared visitor layer owns all tree distances, including silhouettes.
+  if(!maps.sharedLandscape)for(let [j,trees]of treeData.entries()){
     const mat=new T.MeshLambertMaterial({map:maps['tree'+j]||null,alphaTest:.38,side:T.DoubleSide})
     // Light a crown as one canopy. Crossed planes with opposite normals create
     // dark, rotating wedges at eye height. The trees still cast ground shadows.
@@ -532,6 +533,15 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   if(now&&typeof window!=='undefined'&&!maps.surveyOnly){
    const meshes=[local,...layer].flatMap(g=>g.children.filter(o=>o.isMesh))
    const finishes=buildingFinishes,details=[]
+   if(maps.sharedLandscape){
+     const materials={wall:'render',worn:'roughcast',metal:'standing',ceramic:'ceramic',tile:'clay',
+       slate:'shake',wood:'joinery',stone:'ashlar',oak:'upright'}
+     for(const mesh of local.children){
+       if(!mesh.isMesh||mesh.material.map)continue
+       const recipe=materials[mesh.name.split(' · ').at(-1)]
+       if(recipe)finishes.apply(mesh,recipe)
+     }
+   }
    const {church,chapel,doors}=village.parish
    parishMaterials(church,refresh)
    parishMaterials(doors,refresh)
@@ -550,7 +560,9 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
    const receivers=meshes.filter(m=>!m.userData.dynamicBoundary)
    finishPanels([...meshes,...details],maps)
    for(let o of meshes)sectors(o,false,235)
-   if(!maps.study){
+   if(maps.sharedLandscape){
+     maps.sharedLandscape({treeData,sample:network.groundCover(collides,groves,channel,entrance,accepted,true)})
+   }else if(!maps.study){
      street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes,receivers,network&&{sample:network.groundCover(collides,groves,channel,entrance,accepted),beds:network.beds3D})
      // Use the actual assembled surfaces, including regional houses. The
      // URL comes from the same asset manifest as the rest of the renderer.
@@ -579,7 +591,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
  }
  return {water:bank.children[0],waterAt,select:periods.select,show,get regionalMeshes(){return periods.current?.street?.regionalMeshes??periods.current?.regionalMeshes},get street(){return periods.current?.street}}
 }
-export function groundPaint(){
+export function groundPaint({landcover=true}={}){
  const roads=roadField()
  let el=document.createElement('canvas');el.width=2000;el.height=2304
  let g=el.getContext('2d',{alpha:false}),map=new T.CanvasTexture(el)
@@ -589,13 +601,13 @@ export function groundPaint(){
  function paint({lanes,crops,accepted,groves,currentStreet,yards,network},year){
   clear();g.setTransform(1,0,0,1,1000,900)
   g.fillStyle='#000031';g.fillRect(-1000,-900,2000,2304)
-  if(year===2026){
+  if(year===2026&&landcover){
    const src=Uint8Array.from(atob(assets['landcover.bin'].split(',')[1]),s=>s.charCodeAt(0))
    let raster=document.createElement('canvas');raster.width=1000;raster.height=1152
    const r=raster.getContext('2d'),v=r.createImageData(1000,1152)
    for(let i=0;i<src.length;i++){v.data[4*i+2]=src[i];v.data[4*i+3]=255}
    r.putImageData(v,0,0);g.drawImage(raster,-1000,-900,2000,2304)
-  }else{
+  }else if(year!==2026){
    // One metre per texel. Sample at pixel centres using the same
    // field margins and access clearances as the near vegetation.
    const plan=g.getImageData(0,0,el.width,el.height)
