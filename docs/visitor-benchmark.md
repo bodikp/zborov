@@ -1,0 +1,31 @@
+# Phone and iPad comparison
+
+Open [Košice](https://zborov.bodikp.chatgpt.site/?world=kosice&era=2026&profile=balanced&day=0&bench=1#singing-fountain) on each device in Safari, in landscape, at default zoom. Keep Low Power Mode consistent. Wait for the scene to load. Enter a device label if useful. Run Fixed view and Camera sweep. Copy each result before starting the next run, or save each JSON file. For repeatability run each three times and retain the individual runs. No results are uploaded.
+
+Other start views use the same renderer and Balanced preset.
+
+- [Prešov](https://zborov.bodikp.chatgpt.site/?world=presov&era=2026&profile=balanced&day=0&bench=1#neptune)
+- [Dlhá Lúka](https://zborov.bodikp.chatgpt.site/?world=dlha-luka&era=2026&profile=balanced&day=0&bench=1#panska)
+- [Bardejov](https://zborov.bodikp.chatgpt.site/?world=bardejov&era=2026&profile=balanced&day=0&bench=1#egidia)
+- [Zborov](https://zborov.bodikp.chatgpt.site/?world=zborov&era=2026&profile=balanced&day=0&bench=1#sophia)
+
+## Measurement
+
+Both tests reset to the selected station and continuously submit the moving-quality pipeline. After at least three seconds of warmup, measure ten seconds of frame intervals. Fixed view holds the pose. Camera sweep rotates about world up by 20 degrees times sin(2πt/10) with t in seconds. It stays at the station. Resize, visibility change, context loss, a changed buffer, navigation or cancellation stops the test. Results cover rendering after load. They do not measure loading, walking physics, or a tour.
+
+FPS is interval count divided by elapsed seconds. Percentiles use nearest rank. Frame times include scheduling and fence waits. cpuMs covers the JS update and submission, including possible stalls. GPU elapsed time is unavailable. Counts come from Three.js after the view reset and include auxiliary draws inside that submission. Earlier environment probe draws are excluded. MiB estimates cover scene geometry and material maps, excluding render targets, driver allocations and shader caches. Check the actual buffer dimensions before comparing FPS. Reports include the optional device label and browser user agent. Copy and download are manual.
+
+## Source audit
+
+The visitor uses streetView and the shared worldView pipeline. The Lab uses the same underlying assets but can select other lighting, studies and views. The survey provider uses simplified planting and survey materials. Avoid extrapolating its timing to a fully textured village. A stationary on-demand viewer cannot provide a meaningful continuous FPS measurement without scheduling fresh draws.
+
+JS dependency totals for the benchmark build, including the common entry, in MiB. Gzip is calculated per file locally. These figures exclude terrain, images and other non-JS requests and do not predict GPU cost.
+
+| Entry | Raw | Gzip |
+|---|---:|---:|
+| Home | 0.85 | 0.24 |
+| Prešov | 1.18 | 0.38 |
+| Košice | 1.45 | 0.49 |
+| Dlhá Lúka | 2.09 | 0.63 |
+| Zborov | 3.96 | 1.33 |
+| Bardejov | 5.56 | 1.85 |
