@@ -6,7 +6,7 @@
   "kind": "landmark",
   "entry": {
     "path": "../../../../../../../packages/world/heritage.js",
-    "export": "landmarks",
+    "export": "buildZborovLandmarks",
     "key": "sophia",
     "year": 2026
   },

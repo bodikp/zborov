@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshStandardMaterial,Raycaster,Vector3} from 'three';
 import {mineralGeometry} from '../assets/materials/mineral.js';
 import {finishLibrary,applyLandmarkFinish} from '../assets/materials/architecture.js';
-import {landmarks,landmarkIds} from '../packages/world/heritage.js';
+import {buildZborovLandmarks,landmarkIds} from '../packages/world/heritage.js';
 import {finishPanels} from '../packages/world/studio/light.js';
 import {painter} from '../packages/world/villageCraft.js';
 import {pigment} from '../packages/world/landmarkFinish.js';
@@ -92,8 +92,7 @@ test('different surface response reuses maps, distinct tile settings never overw
 });
 
 test('all four coats have exposed and dry faces, matching sills and stable receiver order',()=>{
-  const groups=landmarkIds.map(()=>new Group());
-  landmarks({},groups,[],true,true);
+  const groups=buildZborovLandmarks({year:2026});
   for(const [i,group] of groups.entries()){
     const wall=group.children.find(m=>m.name.endsWith(' · wall')),g=wall.geometry;
     const index=g.index.array.slice(),positions=g.attributes.position.array.slice();
@@ -127,7 +126,7 @@ test('all four coats have exposed and dry faces, matching sills and stable recei
 
 test('the 1955 manor casements admit reflections and close against an opaque backing',()=>{
   const groups=[new Group(),new Group(),new Group()];
-  landmarks({},groups,[],false);
+  buildZborovLandmarks({year:1955,village:{groups}});
   const manor=groups[0];
   manor.updateMatrixWorld();
   const panes=manor.children.find(m=>m.material.userData.windowPane);
@@ -157,7 +156,7 @@ test('the 1955 manor casements admit reflections and close against an opaque bac
 
 test('the 1955 parish batch preserves two datums and omits modern marks and light charts',()=>{
   const groups=[new Group(),new Group(),new Group()],library=finishLibrary(true);
-  landmarks({},groups,[],false);
+  buildZborovLandmarks({year:1955,village:{groups}});
   for(const [i,group] of groups.entries())for(const mesh of group.children){
     if(!mesh.geometry.userData.plaster)continue;
     pigment(mesh);

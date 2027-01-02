@@ -2,8 +2,8 @@
   "id": "landmark.sk.presov.palac",
   "kind": "landmark",
   "entry": {
-    "path": "../../../../../../../assets/architecture/presov.js",
-    "export": "buildPalac",
+    "path": "../../../../../../../assets/architecture/po-palac.js",
+    "export": "buildRakocziPalace",
     "key": "po-palac"
   },
   "parameters": {},

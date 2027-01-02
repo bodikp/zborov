@@ -1360,7 +1360,7 @@ function steepRoof(f,length){
   }
 }
 
-export function buildElisabeth(batch){
+export function buildStElisabethCathedral(batch){
   const d=elevation(batch);
   identify(batch,'exterior.aisles');
   for(const chain of aisles)aisle(batch,chain);

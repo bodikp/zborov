@@ -6,6 +6,20 @@ The [landmark guidance](../../.agents/skills/world-building/landmark.md) covers 
 
 [Modern exterior targets and collected photography](exterior-2026/README.md) · 13 further landmarks, including Urbanova veža
 
+## Where to change a model
+
+Start with the landmark’s `asset.json`. Its ID stays the same across code changes. The Lab resolves the file and named export in `entry`, while each town imports its builders directly. Changes to shared parts appear in both on the next build. An already published visit needs a new release.
+
+| Church | Shared construction | What the detailed view adds |
+| --- | --- | --- |
+| Košice · St Elisabeth | [`buildStElisabethCathedral`](../../assets/architecture/ke-elisabeth.js) includes the nave. The visit controls interior visibility. | [Church finishes](../../assets/materials/church.js) supply carved details and surface treatments. |
+| Prešov · St Nicholas | [`buildStNicholasCoCathedral`](../../assets/architecture/po-mikulas.js) places the church in [one site frame](../../assets/architecture/mikulas-frame.js). The street uses closed walls. | [`stNicholasDetail`](../../assets/architecture/mikulas-detail.js) opens the walls and adjusts the roofs for the porches, stair and furnished interior. |
+| Zborov · St Margaret | [`buildZborovLandmarks`](../../packages/world/heritage.js) builds the parish. The village draws the church and St Anne’s Chapel together in the order used for baked lighting. | The [calibrated parish](../../packages/world/parishReconstruction.js) uses measured camera fits, a different entrance and wall geometry, annexes and movable doors. |
+
+The [R2 comparison](church-finishes/README.md) covers the detailed daylight renders. The [exporter](../../tools/church-study.mjs) selects their geometry, materials and lights. Check a change in the relevant visit as well as in the comparison, especially when it affects a doorway, collision or baked lighting.
+
+After renaming a builder, update its asset and scene references. Run `npm run check:records` to resolve the landmark exports and `npm run build` followed by `npm run check:catalogue` to check the Lab copies.
+
 ## Košice · Staré Mesto
 
 | Landmark | Inventory | Present study | Historical comparison |

@@ -7,14 +7,16 @@ import {build} from 'esbuild';
 import {createCanvas,ImageData,loadImage} from '@napi-rs/canvas';
 import * as T from 'three';
 import {construction} from '../assets/architecture/batch.js';
-import {buildElisabeth} from '../assets/architecture/ke-elisabeth.js';
+import {buildStElisabethCathedral} from '../assets/architecture/ke-elisabeth.js';
 import {squarePaving} from '../assets/architecture/ke-elisabeth-steps.js';
-import {buildMikulasStudy} from '../assets/architecture/mikulas-study.js';
+import {buildStNicholasCoCathedral} from '../assets/architecture/po-mikulas.js';
+import {stNicholasFrame} from '../assets/architecture/mikulas-frame.js';
+import {stNicholasDetail} from '../assets/architecture/mikulas-detail.js';
 import {parishGeometry} from '../packages/world/parishReconstruction.js';
 import {at,angle} from '../packages/world/atlas.js';
 import {frames} from '../packages/world/heritage.js';
 import {parishGrade} from './parish-grade.mjs';
-import {churchFinishes,mikulasSurfaces,elisabethSurfaces} from '../assets/materials/church.js';
+import {churchFinishes,stNicholasSurfaces,stElisabethSurfaces} from '../assets/materials/church.js';
 import {naveLights} from '../assets/lighting/church.js';
 import {artwork} from './church-artwork.mjs';
 import {span} from '../assets/materials/catalog.js';
@@ -71,10 +73,10 @@ if(parish){
 }else{
   const batch=construction({exteriorFinishes:(key,id)=>cathedral&&
     (key==='dressedCourse'||key==='carvedStone'||(key==='glass'&&id.endsWith('.exterior.apse')))});
-  if(cathedral)buildElisabeth(elisabethSurfaces(batch));
-  else buildMikulasStudy(mikulasSurfaces(batch),{finishes:true});
+  if(cathedral)buildStElisabethCathedral(stElisabethSurfaces(batch));
+  else buildStNicholasCoCathedral(stNicholasSurfaces(batch),stNicholasDetail({finishes:true}));
   batch.finish(group,null,{label:group.name});
-  if(!cathedral)for(const {geometry:g} of group.children)g.translate(0,0,2.95).rotateY(-.096);
+  if(!cathedral)for(const {geometry:g} of group.children)stNicholasFrame.toLocalGeometry(g);
   const ground=construction();
   if(cathedral)squarePaving(ground);
   else ground.quad('graniteSetts',0xaca597,[-105,0,105],[105,0,105],[105,0,-105],[-105,0,-105]);

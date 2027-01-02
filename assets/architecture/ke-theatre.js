@@ -47,7 +47,7 @@ function pediment(f,y,d,r,rise){
   f.ring('skim',light,0,y+rise*.41,d+.22,.51,.09,20);
 }
 
-export function buildTheatre(b){
+export function buildKosiceNationalTheatre(b){
   const f=elevation(b,pt),part=name=>b.part(theatreId+'.exterior.'+name);
   function lathe(x,z,profile,n=16){
     const [u,v,w]=pt(x,0,z);

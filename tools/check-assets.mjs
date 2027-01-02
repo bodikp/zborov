@@ -1,7 +1,7 @@
 // Cross-record checks supplement the portable schema. They do not grade appearance.
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {records, worldParts, entryFile} from './reconstruction.mjs';
 import {frontmatter} from './check-reviews.mjs';
@@ -96,4 +96,19 @@ export function checkAssets({drafts=false}={}) {
   return assets;
 }
 
-if(import.meta.main)console.log(checkAssets().size+' assets, scene instances and world references checked');
+// A path can survive a builder rename. Resolve the actual named export for
+// each landmark, including the grouped village and historical builders.
+export async function checkLandmarkBuilders(assets){
+  for(const [id,state] of assets){
+    if(state.record.kind!=='landmark')continue;
+    const name=state.record.entry.export;
+    const module=await import(pathToFileURL(entryFile(state)).href);
+    assert.equal(typeof module[name],'function',id+' has no builder named '+name);
+  }
+}
+
+if(import.meta.main){
+  const assets=checkAssets();
+  await checkLandmarkBuilders(assets);
+  console.log(assets.size+' assets, landmark builders, scene instances and world references checked');
+}

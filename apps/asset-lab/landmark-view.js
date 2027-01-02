@@ -4,7 +4,7 @@ import {softwareRenderer} from './software.js';
 import {finishes} from './landmark-materials.js';
 import {grounds} from './landmark-grounds.js';
 import {closedDoors} from '../../packages/world/landmarkFinish.js';
-import {landmarks,frames} from '../../packages/world/heritage.js';
+import {buildZborovLandmarks,frames} from '../../packages/world/heritage.js';
 import {at,angle,k} from '../../packages/world/atlas.js';
 import {bearing,gridPoint,siteIndex,cathedral} from './landmark-camera.js';
 import {applyView,shot} from '../../packages/renderer/shot.js';
@@ -74,8 +74,7 @@ function parishPlane(index){
 export function study(canvas,redraw){
   const context=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.055,450);
-  const groups=frames.map(()=>new T.Group());
-  landmarks({},groups,[],true,true);
+  const groups=buildZborovLandmarks({year:2026});
   const materials=finishes(!context,redraw);
   groups.forEach(materials.apply);
   const setting=grounds();

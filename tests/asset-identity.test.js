@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {checkAsset, checkAssets, checkBuildings} from '../tools/check-assets.mjs';
+import {checkAsset, checkAssets, checkBuildings, checkLandmarkBuilders} from '../tools/check-assets.mjs';
 import {records} from '../tools/reconstruction.mjs';
 import {families} from '../assets/architecture/catalog.js';
 import {houses} from '../places/sk/localities/kosice/fronts.js';
@@ -15,6 +15,15 @@ const assets = checkAssets();
 const scenes = records('scene');
 const instances = key => new Map(scenes.get(key).record.instances.map(i=>[i.id,i]));
 const model = i => assets.get(i.asset).record;
+
+test('landmark entries resolve callable builders and a stale export fails validation',async()=>{
+  await checkLandmarkBuilders(assets);
+  const id='landmark.sk.presov.mikulas';
+  const {folder,record}=assets.get(id);
+  const entry={...record.entry,export:'missingBuilder'};
+  const stale=new Map([[id,{folder,record:{...record,entry}}]]);
+  await assert.rejects(checkLandmarkBuilders(stale),/mikulas has no builder named missingBuilder/);
+});
 
 test('building identity distinguishes a model, a preset and a placed instance',()=>{
   const {record:h,folder} = assets.get('building.traditional.farmhouse.fricka-timber-furnished');

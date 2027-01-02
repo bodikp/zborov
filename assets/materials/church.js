@@ -1,6 +1,7 @@
 // Surface recipes for the three detailed studies. Positions stay in metres.
 // Reuse the town tiles, including their physical repeats and tangent direction.
 import * as T from 'three';
+import {stNicholasFrame} from '../architecture/mikulas-frame.js';
 import {calvaryBody,drapery,medallionGroup,stoneFigure} from '../architecture/church-carving.js';
 import {makeTile} from './tile.js';
 import {surfaceMaps} from './mesh.js';
@@ -387,9 +388,9 @@ function aisleStone(x,z){
 
 // H07 and H09. Assign finishes while semantic part names and the dimensions
 // of each course are still available. Preserve all vertices and winding.
-export function mikulasSurfaces(batch){
+export function stNicholasSurfaces(batch){
   let part;
-  const c=Math.cos(.096),s=Math.sin(.096);
+  const {toLocal}=stNicholasFrame;
   return {...batch,drapery,calvaryBody,part(id){part=id;batch.part(id)},quad(key,colour,A,B,C,D,...rest){
     const y=(A[1]+B[1]+C[1]+D[1])/4;
     const rise=Math.max(A[1],B[1],C[1],D[1])-Math.min(A[1],B[1],C[1],D[1]);
@@ -398,12 +399,12 @@ export function mikulasSurfaces(batch){
     const south=part.endsWith('.transfiguration');
     if(key==='boards'&&(south||part.endsWith('.joseph'))){
       const z=south?4.32:-4.32;
-      const points=[A,B,C,D].map(([x,h,d])=>[c*x-s*(d+2.95),h,s*x+c*(d+2.95)-z]);
+      const points=[A,B,C,D].map(p=>toLocal(...p));
       if(points.every(([x])=>Math.abs(x-3.351)<.0001)){
         picture=true;key=south?'southPainting':'josephPainting';
         colour=0xffffff;
         rest[2]=points.map(([,h,u])=>{
-          const t=u/1.02+.5,v=(h-1.98)/1.87;
+          const t=(u-z)/1.02+.5,v=(h-1.98)/1.87;
           return south?[(115+52*t)/300,(160+79*v)/400]:[(119+77*t)/323,(119+121*v)/430];
         }).map(([u,v])=>[u*span/1000,v*span/1000]);
       }
@@ -422,8 +423,7 @@ export function mikulasSurfaces(batch){
       // The subdivided wall above the grille has many soffit heights.
       // Interpolate one shade field by world position across every joint.
       rest[0]=[A,B,C,D].map(([x,h,d])=>{
-        const localX=x*c-(d+2.95)*s;
-        const localZ=x*s+(d+2.95)*c;
+        const [localX,,localZ]=toLocal(x,h,d);
         const under=Math.max(0,Math.min(1,(17+localZ)/3.5))*
           Math.max(0,Math.min(1,(5.8-h)/1.2))*Math.max(0,Math.min(1,3.4-Math.abs(localX-8.5)));
         return .97-.32*under;
@@ -440,7 +440,10 @@ export function mikulasSurfaces(batch){
         if(round){
           // Arc length on the four tapered shafts, with a continuous UV
           // across the wrap. The frame is still in rotated site metres.
-          const local=([x,h,d])=>[c*x-s*(d+2.95)-8.5,h,s*x+c*(d+2.95)+16.32];
+          const local=p=>{
+            const [x,h,z]=toLocal(...p);
+            return [x-8.5,h,z+16.32];
+          };
           const [u]=local(A);
           const centre=Math.sign(u)*(Math.abs(u)>2.365?2.69:2.04);
           const angles=[A,B,C,D].map(p=>{
@@ -466,8 +469,7 @@ export function mikulasSurfaces(batch){
     }else if(key==='glass'&&colour===0x61727a){
       key='leadedLight';colour=0x90bddd;
     }else if(part.endsWith('.pavement')){
-      const u=(A[0]+C[0])/2,v=(A[2]+C[2])/2+2.95;
-      const x=c*u-s*v,z=s*u+c*v;
+      const [x,,z]=toLocal((A[0]+C[0])/2,y,(A[2]+C[2])/2);
       key=Math.abs(z)<.77?'honed':'limestoneFlags';
       colour=aisleStone(x,z);
     }else if(part.endsWith('.sanctuary')){
@@ -512,7 +514,7 @@ export function mikulasSurfaces(batch){
 // twelve fields of Scotch Mist's Kosice 24 (KE-WM-53025457, CC BY-SA 4.0).
 // Coordinates measured on the 620 × 412 proof, from the top left. Physical
 // frames, figures, background, gilding and open space remain separate.
-export function elisabethSurfaces(batch){
+export function stElisabethSurfaces(batch){
   let altar=false,portal=false,doors=false,pews=false;
   const columns=[[98,148],[157,206],[474,522],[534,581]];
   const rows=[[278,328],[196,245],[111,162]];

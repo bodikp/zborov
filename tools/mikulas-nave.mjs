@@ -1,15 +1,16 @@
 // The study frame has east along X, up along Y and south along Z.
-// Undo the site transform in buildMikulas once for the entire church.
+import {stNicholasFrame} from '../assets/architecture/mikulas-frame.js';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {buildMikulasStudy} from '../assets/architecture/mikulas-study.js';
+import {buildStNicholasCoCathedral} from '../assets/architecture/po-mikulas.js';
+import {stNicholasDetail} from '../assets/architecture/mikulas-detail.js';
 import {writeNeutralJob} from './neutral-job.mjs';
 import {projectPoint} from '../apps/asset-lab/photo-fit.js';
 import {shot} from '../packages/renderer/shot.js';
 
-const groups=new Map(),c=Math.cos(.096),s=Math.sin(.096);
+const groups=new Map();
 let group;
-buildMikulasStudy({
+buildStNicholasCoCathedral({
   part(name){
     if(!groups.has(name))groups.set(name,{name,role:'church',vertices:[],faces:[]});
     group=groups.get(name);
@@ -18,12 +19,12 @@ buildMikulasStudy({
     const {vertices,faces}=group,i=vertices.length/3;
     const triangle=d.every((v,j)=>v===e[j]);
     for(const [x,y,z] of triangle?[a,b,d]:[a,b,d,e]){
-      vertices.push(c*x-s*(z+2.95),y,s*x+c*(z+2.95));
+      vertices.push(...stNicholasFrame.toLocal(x,y,z));
     }
     faces.push(i,i+1,i+2);
     if(!triangle)faces.push(i,i+2,i+3);
   }
-},{southDoorOpen:process.argv.includes('--south-door-open')});
+},stNicholasDetail({southDoorOpen:process.argv.includes('--south-door-open')}));
 const output=resolve(process.argv[2]??'exports/mikulas');
 const file=process.argv[3]??'places/sk/localities/presov/landmarks/mikulas/2026/accuracy/nave/walk/controls.json';
 const controls=JSON.parse(readFileSync(file,'utf8'));

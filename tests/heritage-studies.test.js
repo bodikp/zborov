@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Group, PerspectiveCamera, Raycaster, Triangle, Vector3} from 'three';
-import {studies,buildStudy,setStudyCamera,projectMarks} from '../assets/scenes/heritage.js';
+import {studies,buildZborovHeritageStudy,setStudyCamera,projectMarks} from '../assets/scenes/heritage.js';
 import {wayside} from '../assets/architecture/wayside.js';
 import {construction} from '../assets/architecture/batch.js';
 import {parts,identity} from '../assets/architecture/landmarkParts.js';
@@ -13,7 +13,7 @@ test('study cameras point at their study and have traceable sources',()=>{
   const sources=new Map(readPairs().map(({en})=>[en.id,en.links.map(l=>l.url)]));
   const ids=new Set();
   for(const study of studies){
-    const model=buildStudy(study);
+    const model=buildZborovHeritageStudy(study);
     const [eye,target,fov]=study.overview;
     for(const ref of [{eye,target,fov,aspect:1.48},...study.views]){
       const c=new PerspectiveCamera(ref.fov,ref.aspect,.045,450);
@@ -41,7 +41,7 @@ test('study cameras point at their study and have traceable sources',()=>{
 });
 
 test('the 1910 entrance opens through the connecting range and has solid jambs',()=>{
-  const model=buildStudy(studies.find(s=>s.id==='rakoczi'));
+  const model=buildZborovHeritageStudy(studies.find(s=>s.id==='rakoczi'));
   const hit=(x,y)=>new Raycaster(new Vector3(x,y,0),new Vector3(0,0,-1),0,25)
     .intersectObject(model).length;
   assert.equal(hit(-4.1,1.8),0);
@@ -70,7 +70,7 @@ test('only the two modern monuments supply contacts, leaving the belfry centre c
 test('each study has complete metric geometry, exposed finishes and transparent case panes',()=>{
   const library=finishLibrary(true);
   for(const study of studies){
-    const model=buildStudy(study,library);
+    const model=buildZborovHeritageStudy(study,library);
     for(const {geometry:g,material:m,name} of model.children){
       const n=g.attributes.position.count;
       assert(g.index.count>0&&g.index.array.every(i=>i<n));
@@ -135,7 +135,7 @@ test('fitted views reproduce photo and check points after switching cameras',()=
 test('the registered features still lie on the built landmarks',()=>{
   const triangle=new Triangle(),nearest=new Vector3();
   for(const study of studies){
-    const model=buildStudy(study);
+    const model=buildZborovHeritageStudy(study);
     const meshes=model.children.filter(m=>!/(courtyard|turf)$/.test(m.name));
     for(const v of study.views)for(const [name,x,y,z] of v.points??[]){
       const mark=new Vector3(x,y,z);

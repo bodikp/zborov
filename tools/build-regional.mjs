@@ -15,8 +15,7 @@ import {families,planting} from '../assets/architecture/catalog.js';
 import {frontage} from '../packages/world/frontage.js';
 import {fronts} from '../packages/world/geo/fronts.js';
 
-import {Group} from 'three';
-import {landmarks,landmarkIds} from '../packages/world/heritage.js';
+import {buildZborovLandmarks,landmarkIds} from '../packages/world/heritage.js';
 import {applyLandmarkFinish} from '../assets/materials/architecture.js';
 import {at,grid} from '../packages/world/atlas.js';
 import {bridges} from '../packages/world/ford.js';
@@ -58,8 +57,7 @@ for(const year of [1955,2026]){
   town.select(year);
   // Use separate study groups so that the chapel's materials belong to the chapel.
   // The recorder receives the finish key with the very same per-mesh options.
-  const groups=landmarkIds.map(()=>new Group());
-  landmarks({},groups,[],year===2026,true);
+  const groups=buildZborovLandmarks({year});
   for(const [i,g] of groups.entries()){
     const id='landmark.sk.zborov.'+landmarkIds[i]+'.'+year,selection=new Map();
     const recorder={apply(mesh,name,parameters){

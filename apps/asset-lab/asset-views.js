@@ -33,10 +33,12 @@ export function viewsFor(model,asset,config){
 
 // Keep the routing policy independent of WebGL. This also drives the built
 // catalogue audit and the links inside the specialist studios.
+export const zborovBuilder='buildZborovLandmarks';
+export const heritageBuilder='buildZborovHeritageModel';
 export const nativeBuilders=[
   'vehicle','buildTree','buildPatch','buildHouse','createAsset','buildFront',
   'finishMaps','makeTile','civicTile','surface','gardenShrub','cast',
-  'landmarks','buildStudy','hen','person','gateway','buildEdge','frame'
+  zborovBuilder,heritageBuilder,'hen','person','gateway','buildEdge','frame'
 ];
 export const supports=({entry})=>!!entry.module||nativeBuilders.includes(entry.export);
 

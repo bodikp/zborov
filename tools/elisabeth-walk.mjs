@@ -3,7 +3,7 @@
 import {resolve} from 'node:path';
 import {shot} from '../packages/renderer/shot.js';
 import {squarePaving} from '../assets/architecture/ke-elisabeth-steps.js';
-import {buildElisabeth} from '../assets/architecture/ke-elisabeth.js';
+import {buildStElisabethCathedral} from '../assets/architecture/ke-elisabeth.js';
 import {registerCathedral} from '../places/sk/localities/kosice/register.mjs';
 import {cameraRecord} from '../apps/asset-lab/landmark-view.js';
 import {writeNeutralJob} from './neutral-job.mjs';
@@ -31,7 +31,7 @@ const batch={
     if(c!==d&&(c[0]-d[0])**2+(c[1]-d[1])**2+(c[2]-d[2])**2>1e-10)part.faces.push(A,C,index(d));
   }
 };
-buildElisabeth(batch);
+buildStElisabethCathedral(batch);
 const approach=process.argv.includes('--square');
 if(approach){
   batch.part('Square · paving');

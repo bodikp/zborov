@@ -8,7 +8,7 @@
   "kind": "landmark",
   "entry": {
     "path": "../../../../../../../assets/architecture/ke-theatre.js",
-    "export": "buildTheatre",
+    "export": "buildKosiceNationalTheatre",
     "key": "ke-theatre"
   },
   "parameters": {}

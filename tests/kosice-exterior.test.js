@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildElisabeth,elisabeth} from '../assets/architecture/ke-elisabeth.js';
+import {buildStElisabethCathedral,elisabeth} from '../assets/architecture/ke-elisabeth.js';
 import {Group,Ray,Raycaster,Vector3} from 'three';
 import {choirStairs} from '../assets/architecture/ke-elisabeth-stairs.js';
 import {sacristy} from '../assets/architecture/ke-elisabeth-sacristy.js';
@@ -353,7 +353,7 @@ test('the north portal has a stone pier and two closed doors with no masonry beh
   let part;
   // Intersect both sides of the raw triangles. A nearest-hit check would
   // miss plaster or stone hidden between the two visible door faces.
-  buildElisabeth({
+  buildStElisabethCathedral({
     part(id){part=id},
     quad(material,colour,a,b,c,d){
       if(part?.includes('.transept.north.')&&Math.min(a[1],b[1],c[1],d[1])<.21){

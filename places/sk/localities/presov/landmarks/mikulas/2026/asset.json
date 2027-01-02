@@ -2,8 +2,8 @@
   "id": "landmark.sk.presov.mikulas",
   "kind": "landmark",
   "entry": {
-    "path": "../../../../../../../assets/architecture/presov.js",
-    "export": "buildMikulas",
+    "path": "../../../../../../../assets/architecture/po-mikulas.js",
+    "export": "buildStNicholasCoCathedral",
     "key": "po-mikulas"
   },
   "parameters": {},

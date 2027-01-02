@@ -2,7 +2,7 @@
   "id": "sk.zborov.parish",
   "place": "zborov",
   "version": "1955",
-  "entry": "packages/world/heritage.js#landmarks",
+  "entry": "packages/world/heritage.js#buildZborovLandmarks",
   "frame": {
     "units": "m",
     "crs": "EPSG:8353",
@@ -25,7 +25,7 @@
   ],
   "environment": {
     "light": "Study defaults from the viewer",
-    "ground": "packages/world/heritage.js#landmarks"
+    "ground": "packages/world/heritage.js#buildZborovLandmarks"
   },
   "views": [
     {

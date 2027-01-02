@@ -1,15 +1,32 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {BufferGeometry,DoubleSide,Float32BufferAttribute,Mesh,MeshBasicMaterial,Raycaster,Vector3} from 'three';
-import {buildMikulasStudy} from '../assets/architecture/mikulas-study.js';
+import {buildStNicholasCoCathedral} from '../assets/architecture/po-mikulas.js';
+import {stNicholasDetail} from '../assets/architecture/mikulas-detail.js';
+import {stNicholasFrame} from '../assets/architecture/mikulas-frame.js';
 import {levels} from '../assets/architecture/mikulas-tower.js';
 import {wall} from '../assets/architecture/stonework.js';
 
 const project=wall(0,-2.95,-.096);
+
+test('the street, calibrated points and batched church export share one frame',()=>{
+  const local=[[-20.66,46.24,0],[-5.27,0,17.63],[4.6,17.7,-14]];
+  const site=local.map(p=>project(...p));
+  const geometry=new BufferGeometry();
+  geometry.setAttribute('position',new Float32BufferAttribute(site.flat(),3));
+  stNicholasFrame.toLocalGeometry(geometry);
+  for(const [i,point] of local.entries()){
+    assert.deepEqual(stNicholasFrame.toSite(...point),site[i]);
+    const target=new Vector3(...point);
+    assert.ok(new Vector3(...stNicholasFrame.toLocal(...site[i])).distanceTo(target)<1e-10);
+    assert.ok(new Vector3().fromBufferAttribute(geometry.attributes.position,i).distanceTo(target)<1e-5);
+  }
+});
+
 function study(southDoorOpen){
   const byPart=new Map();
   let current;
-  buildMikulasStudy({
+  buildStNicholasCoCathedral({
     part(id){
       current=id.replace('landmark.sk.presov.mikulas.','');
       if(!byPart.has(current))byPart.set(current,[]);
@@ -17,7 +34,7 @@ function study(southDoorOpen){
     quad(m,color,a,b,c,d){
       byPart.get(current).push(...a,...b,...c,...a,...c,...d);
     }
-  },{southDoorOpen});
+  },stNicholasDetail({southDoorOpen}));
   const mat=new MeshBasicMaterial({side:DoubleSide});
   const objects=Array.from(byPart,([name,data])=>{
     const geo=new BufferGeometry();

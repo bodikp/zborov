@@ -42,7 +42,7 @@ import {H,hash,noise,surveyGround,surveySurface,channelRadius,shoreline} from '.
 import joined from '../../places/sk/localities/zborov/geo/joined25.json' with {type:'json'}
 import ridges from '../../places/sk/localities/zborov/geo/ridges25.json' with {type:'json'}
 import {old,modern,surveyHeights} from './rooftops.js'
-import {landmarks} from './heritage.js'
+import {buildZborovLandmarks} from './heritage.js'
 import {pigment} from './landmarkFinish.js'
 import {painter,tint} from './villageCraft.js'
 import {span,bridges,registry} from './ford.js'
@@ -109,7 +109,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   let now=year===2026,layout=now?modern:old,parent=group(scene),local=group(parent),gardens=group(parent),layer=[group(parent),group(parent),group(parent)]
   const crossings=now?spans:layout.crossings
   const solids=[],fences=[],roofs=[],accepted=[],groves=[]
-  landmarks(maps,layer,solids,now)
+  buildZborovLandmarks({year,village:{maps,groups:layer,solids}})
   const work=painter(maps,local,fences,'Crossings'),deck=work.block
   const historicFinishes=!now&&typeof window!=='undefined'&&!maps.surveyOnly?finishLibrary():null
   const carpentry=now?null:construction()

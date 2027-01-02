@@ -3,14 +3,14 @@
 import {readFileSync} from 'node:fs';
 import {Group} from 'three';
 import {construction} from '../../../../assets/architecture/batch.js';
-import {buildElisabeth} from '../../../../assets/architecture/ke-elisabeth.js';
-import {buildMichael,michaelId} from '../../../../assets/architecture/ke-michael.js';
+import {buildStElisabethCathedral} from '../../../../assets/architecture/ke-elisabeth.js';
+import {buildStMichaelChapel,michaelId} from '../../../../assets/architecture/ke-michael.js';
 import {cathedralId} from '../../../../assets/architecture/ke-elisabeth-parts.js';
 
 // Unrotated, metre-wide buckets keep the work linear in surface area.
 // Centring each ray in the measured cell avoids inventing sub-cell returns.
 export function roofSurface(points,subject=cathedralId){
-  const build=new Map([[cathedralId,buildElisabeth],[michaelId,buildMichael]]).get(subject);
+  const build=new Map([[cathedralId,buildStElisabethCathedral],[michaelId,buildStMichaelChapel]]).get(subject);
   if(!build)throw Error('No roof sampler for '+subject);
   return sampleRoof(points,build,subject+'.exterior.');
 }

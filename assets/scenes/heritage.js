@@ -55,12 +55,21 @@ export const studies=[{
 }];
 
 
-export function buildStudy(current,materials,cpu=false){
+// Both catalogue entries for 1910 refer to one connected residence and
+// church. Only the comparison scene adds ground to the landmark.
+export function buildZborovHeritageModel(batch,key){
+  const id=key==='sophia'?'rakoczi':key;
+  const study=studies.find(s=>s.id===id);
+  if(!study)throw Error('Unknown Zborov heritage model '+key);
+  const historic=study.year===1910;
+  return {origin:[0,0,0],grain:historic?.94:1.05,roll:.008,splash:historic?.26:.36,...study.build(batch)};
+}
+
+export function buildZborovHeritageStudy(current,materials,cpu=false){
   const {id,year}=current;
   const batch=construction(),{quad,box}=toolsFor(batch,(...p)=>p);
-  const exposure=current.build(batch);
-  const big=year===1910;
-  if(big){
+  const coat=buildZborovHeritageModel(batch,id);
+  if(year===1910){
     // Ramp the terrace down to the grade beyond the garden. Keep the
     // gate passage level. The postcard supports the step, not a contour map.
     const xs=[-140,0,17,24.5,28,140],zs=[-140,-30,-24.75,-6,16,140];
@@ -70,7 +79,6 @@ export function buildStudy(current,materials,cpu=false){
       quad('courtyard',0xb9ab91,pt(a,z),pt(x,z),pt(x,b),pt(a,b));
     }
   }else box('turf',0x819452,0,-.09,0,280,.16,280);
-  const coat={origin:[0,0,0],grain:big?.94:1.05,roll:.008,splash:big?.26:.36,...exposure};
   const object=batch.finish(new T.Group(),materials,{label:id,coat});
   object.name=id;
   if(cpu)for(const mesh of object.children){

@@ -2,15 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
-import {landmarks,landmarkIds,frames} from '../packages/world/heritage.js';
+import {buildZborovLandmarks,landmarkIds,frames} from '../packages/world/heritage.js';
 import {at,angle,k} from '../packages/world/atlas.js';
 import {closedDoors} from '../packages/world/landmarkFinish.js';
 import {charts,resolution} from '../assets/lighting/panels.js';
 import register from '../assets/lighting/register.js';
 import {metricUV,finishLibrary} from '../assets/materials/architecture.js';
 
-const groups=landmarkIds.map(()=>new T.Group());
-landmarks({},groups,[],true,true);
+const groups=buildZborovLandmarks({year:2026});
 
 test('each isolated building matches its own Cycles receivers, colour, topology and atlas',async()=>{
   for(const [i,id] of landmarkIds.entries()){
@@ -104,4 +103,22 @@ test('physical surface maps keep survey paint, shader details and lighting coord
   roofs[0].material.normalMap.addEventListener('dispose',()=>releases++);
   kit.dispose();
   assert.equal(releases,1);
+});
+
+test('loading one Zborov landmark preserves its camera index and baked light charts',()=>{
+  for(const [i,id] of landmarkIds.entries()){
+    const selected=buildZborovLandmarks({year:2026,ids:[id]});
+    assert.equal(selected.length,landmarkIds.length);
+    assert.deepEqual(selected.map(Boolean),landmarkIds.map(key=>key===id));
+    const {signature,panels}=charts(selected[i]);
+    assert.deepEqual({signature,charts:panels.length,resolution},register[id],id);
+  }
+});
+
+test('village light charts cannot receive a partial or recalibrated parish',()=>{
+  const village={groups:[]};
+  assert.throws(()=>buildZborovLandmarks({year:2026,village,ids:['chapel']}),/complete landmark set/);
+  for(const setup of [{year:2026,village},{year:1955}])
+    assert.throws(()=>buildZborovLandmarks({...setup,parishDetail:{}}),/modern isolated/);
+  assert.throws(()=>buildZborovLandmarks({year:2026,ids:['other']}),/Unknown Zborov landmark/);
 });

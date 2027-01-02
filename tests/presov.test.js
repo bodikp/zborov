@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {Box3,Raycaster,Vector3} from 'three';
 import {applyView} from '../packages/renderer/shot.js';
 import {wall} from '../assets/architecture/stonework.js';
-import {edge} from '../assets/architecture/presov.js';
+import {edge} from '../assets/architecture/presov-masonry.js';
 import {compose,fronts,shots} from '../assets/scenes/presov.js';
 import {lines} from '../places/sk/localities/presov/lines.js';
 
@@ -86,6 +86,8 @@ test('Presov layers have finite surfaces, contact with street and separate ident
     for(const {mesh,eye} of reflections){
       assert.match(mesh.name,/ · glass$/);
       assert.ok(eye.every(Number.isFinite));
+      const palace=mesh.parent.userData.assetId==='landmark.sk.presov.palac';
+      assert.deepEqual([mesh.material.roughness,mesh.material.metalness],palace?[.102,.41]:[.154,.23]);
     }
     // The park camera should see the group above the basin, not a tree.
     group.updateMatrixWorld(true);

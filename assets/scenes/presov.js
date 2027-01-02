@@ -4,6 +4,7 @@ import {streetDetails,displayWindow} from './presov-street.js';
 import {eastFront,entranceSteps} from './presov-east.js';
 import {terrace} from './presov-terrace.js';
 import {lawn,evergreen} from './presov-lawn.js';
+import {applyPresovGlass} from '../materials/presov.js';
 import {mineralSurfaces} from '../materials/mineral-surfaces.js';
 import {neptune} from './neptune.js';
 import {avenueLeaves} from '../vegetation/avenue.js';
@@ -15,7 +16,11 @@ import {townAssembly} from './town.js';
 import {frontageRow,bed,plantTrees} from './urban.js';
 import {shrub} from '../vegetation/shrubs.js';
 import {weathered} from '../architecture/wall-weathering.js';
-import {buildMikulas,buildPalac,buildTrojica,edge,museumReturns} from '../architecture/presov.js';
+import {edge} from '../architecture/presov-masonry.js';
+import {buildStNicholasCoCathedral} from '../architecture/po-mikulas.js';
+import {stNicholasFrame} from '../architecture/mikulas-frame.js';
+import {buildRakocziPalace,museumReturns} from '../architecture/po-palac.js';
+import {buildHolyTrinityLutheranChurch} from '../architecture/po-trojica.js';
 import {elevation,turn,wall} from '../architecture/stonework.js';
 import {civicLibrary} from '../materials/civic.js';
 import {trees as mappedTrees,visitTrees,promenade} from '../../places/sk/localities/presov/plan.js';
@@ -261,7 +266,7 @@ export function compose({materials=true,placed,survey=false}={}){
   const reflections=[];
   // Capture just outside the south porch, museum bays and stepped choir.
   const glassEyes={
-    mikulas:wall(0,-2.95,-.096)(-5.27,10.2,19.8),
+    mikulas:stNicholasFrame.toSite(-5.27,10.2,19.8),
     palac:edge(...lines[86].line)(7.03,3.38,1.16),
     trojica:wall(-6.67,-68.49,-.361)(4.2,6.2,40.1)
   };
@@ -272,11 +277,9 @@ export function compose({materials=true,placed,survey=false}={}){
       draw(asset?weathered(tracked):streetLayer?weathered(tracked,{spacing:.85}):tracked);
     },{asset:asset&&'landmark.sk.presov.'+asset,after(g){
       finishes?.apply(g);
-      for(const mesh of g.children)if(mesh.name.endsWith(' · glass')){
-        mesh.material.roughness=asset==='palac'?.102:.154;
-        mesh.material.metalness=asset==='palac'?.41:.23;
-        if(asset)reflections.push({mesh,eye:glassEyes[asset],size:asset==='palac'?256:128,intensity:1.18});
-      }
+      const panes=applyPresovGlass(g,g.userData.assetId);
+      if(asset)for(const mesh of panes)
+        reflections.push({mesh,eye:glassEyes[asset],size:asset==='palac'?256:128,intensity:1.18});
     }});
   }
   layer('Street fronts',b=>{
@@ -381,9 +384,9 @@ export function compose({materials=true,placed,survey=false}={}){
     layer('80A steps',entranceSteps);
     parts['80A steps'].userData.stairFlight=true;
   }
-  layer('Sv. Mikuláš',buildMikulas,'mikulas');
-  layer('Rákociho palác',buildPalac,'palac');
-  layer('Svätá Trojica',buildTrojica,'trojica');
+  layer('Sv. Mikuláš',buildStNicholasCoCathedral,'mikulas');
+  layer('Rákociho palác',buildRakocziPalace,'palac');
+  layer('Svätá Trojica',buildHolyTrinityLutheranChurch,'trojica');
   layer('Hlavná',b=>{
     street(b,survey,row,trees);
     if(survey)schoolCourt(b);

@@ -3,7 +3,7 @@
 // preserve its camera frame and are not surveyed dimensions.
 import {Group} from 'three'
 import {at,angle,k} from './atlas.js'
-import {landmarks,frames} from './heritage.js'
+import {buildZborovLandmarks,frames} from './heritage.js'
 import {parishDoorLeaf} from './parishFinish.js'
 import {glazedDoor,innerDoor,cupPosition,lampPoint,westVault,vaultSegments} from './parishInterior.js'
 import {painter} from './villageCraft.js'
@@ -144,8 +144,8 @@ function fold(vertices,side,inside){
 }
 
 export function parishGeometry({pigments=false}={}){
- const groups=frames.map(()=>new Group())
- landmarks({},groups,[],true,true,pigments?{...dimensions,pigments}:dimensions)
+ const groups=buildZborovLandmarks({year:2026,ids:['margaret','chapel'],
+  parishDetail:pigments?{...dimensions,pigments}:dimensions})
  const returns=westReturns(frames[2])
  const parts=[['annex',returns],['church',groups[2]],['chapel',groups[3]],['annex',sideAnnex(frames[2],dimensions,{pigments})]]
  for(const side of [-1,1]){

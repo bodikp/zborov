@@ -16,7 +16,7 @@ import {construction} from '../assets/architecture/batch.js';
 import {buildHouse} from '../assets/architecture/house.js';
 import {resolveHouse} from '../assets/architecture/resolve.js';
 import {buildFront} from '../assets/architecture/townhouse.js';
-import {studies,buildStudy} from '../assets/scenes/heritage.js';
+import {studies,buildZborovHeritageStudy} from '../assets/scenes/heritage.js';
 import {compose} from '../assets/scenes/kosice.js';
 import {extensionScene} from '../assets/scenes/kosice-hlavna.js';
 import {compose as dlhaLukaScene} from '../assets/scenes/dlha-luka.js';
@@ -148,8 +148,8 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     }
   }
   for(const s of studies){
-    const g=buildStudy(s,null);
-    const parent=s.id==='rakoczi'?parentScene('sk.zborov.rakoczi@1910'):select('buildStudy',s.id);
+    const g=buildZborovHeritageStudy(s,null);
+    const parent=s.id==='rakoczi'?parentScene('sk.zborov.rakoczi@1910'):select('buildZborovHeritageModel',s.id);
     surfaces(parent,g);disposeAsset(g);
   }
   function streetPlacements(parent,make){

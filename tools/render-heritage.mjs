@@ -4,7 +4,7 @@ import {createCanvas} from '@napi-rs/canvas';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {softwareRenderer} from '../apps/asset-lab/software.js';
 import {finishLibrary} from '../assets/materials/architecture.js';
-import {setStudyCamera,studies,buildStudy} from '../assets/scenes/heritage.js';
+import {setStudyCamera,studies,buildZborovHeritageStudy} from '../assets/scenes/heritage.js';
 
 const out=process.argv[2]??'exports/heritage';
 await mkdir(out,{recursive:true});
@@ -14,7 +14,7 @@ for(const model of studies){
   sun.position.set(-1,1.55,1.245);
   const scene=new T.Scene(),large=model.year===1910;
   scene.fog=new T.Fog(0xe4e7df,large?112:43,large?183:88);
-  const root=buildStudy(model,library,true);
+  const root=buildZborovHeritageStudy(model,library,true);
   scene.add(root);
   console.log(model.id,root.children.length,'batches',root.children.reduce((a,m)=>a+m.geometry.index.count/3,0),'triangles');
   const [eye,target,fov]=model.overview;

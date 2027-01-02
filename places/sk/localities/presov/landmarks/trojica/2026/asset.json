@@ -2,8 +2,8 @@
   "id": "landmark.sk.presov.trojica",
   "kind": "landmark",
   "entry": {
-    "path": "../../../../../../../assets/architecture/presov.js",
-    "export": "buildTrojica",
+    "path": "../../../../../../../assets/architecture/po-trojica.js",
+    "export": "buildHolyTrinityLutheranChurch",
     "key": "po-trojica"
   },
   "parameters": {},

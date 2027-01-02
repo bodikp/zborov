@@ -1,7 +1,7 @@
 import {present} from './rendering.js';
 // The specimen and Photo Lab use the same surveyed meshes, down to the doors.
 import * as T from 'three';
-import {landmarks,frames,landmarkIds} from '../../packages/world/heritage.js';
+import {buildZborovLandmarks,frames,landmarkIds} from '../../packages/world/heritage.js';
 import {closedDoors} from '../../packages/world/landmarkFinish.js';
 import {fitDistance} from '../../assets/household/display.js';
 import {finishes} from './landmark-materials.js';
@@ -9,10 +9,8 @@ import {finishes} from './landmark-materials.js';
 export function landmarkAsset({entry,scene,camera,nav,renderer,notify}) {
   const index=landmarkIds.indexOf(entry.id);
   if(index<0)throw Error('Unknown building '+entry.id);
-  const groups=Array.from({length:index<2?2:4},()=>new T.Group());
-  const modern=Number(entry.year)!==1955;
-  landmarks({},groups,[],modern,true);
-  const root=groups[index];
+  const year=Number(entry.year),modern=year===2026;
+  const root=buildZborovLandmarks({year,ids:[entry.id]})[index];
   const materials=modern&&renderer&&typeof window!=='undefined'?finishes(renderer.cpu,notify):null;
   materials?.apply(root,index);
   if(modern)root.add(closedDoors(frames[index],index));

@@ -2,7 +2,7 @@ import {el,link,button} from './element.js';
 import {catalogue} from './packages/catalogue/usage.js';
 import {explorer} from './explorer.js';
 import {slovak} from './asset-labels.js';
-import {comparisonLink,libraryKind,modes,viewsFor,supports,studyRoute,viewerKind} from './asset-views.js';
+import {heritageBuilder,zborovBuilder,comparisonLink,libraryKind,modes,viewsFor,supports,studyRoute,viewerKind} from './asset-views.js';
 
 const $=id=>document.getElementById(id);
 const repo='https://github.com/bodikp/zborov/blob/main/';
@@ -219,7 +219,7 @@ async function library(){
         };
       }
     }
-    if(model.entry.export==='landmarks'&&model.entry.year===2026)
+    if(model.entry.export===zborovBuilder&&model.entry.year===2026)
       link(actions,tr('Lighting ↗','Osvetlenie ↗'),'./#landmarks/'+model.entry.key+'/orbit');
     if(study)link(actions,tr('Open study ↗','Otvoriť štúdiu ↗'),'./'+study);
     for(const [id,name] of Object.entries(tabs))button($('tabs'),name,()=>tab(id)).dataset.tab=id;
@@ -373,7 +373,7 @@ async function library(){
     node.scrollTop=0;
     if(id==='model'){
       const {entry}=api.get(a.id);
-      if(entry.export==='buildStudy'&&String(a.era)==='1910')
+      if(entry.export===heritageBuilder&&String(a.era)==='1910')
         el(node,'p',tr('Shared reconstruction of the manor and St Sophia.','Spoločná rekonštrukcia kaštieľa a Kostola sv. Žofie.'));
       if(['frame','gateway','buildEdge'].includes(entry.export))
         el(node,'p',tr('Example assembly with illustrative dimensions.','Ukážková zostava s ilustračnými rozmermi.'));

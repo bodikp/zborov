@@ -2,7 +2,7 @@
   "id": "sk.zborov.rakoczi",
   "place": "zborov",
   "version": "1910",
-  "entry": "assets/scenes/heritage.js#buildStudy",
+  "entry": "assets/scenes/heritage.js#buildZborovHeritageStudy",
   "frame": {
     "units": "m",
     "axes": "Y up",
@@ -26,7 +26,7 @@
   ],
   "environment": {
     "light": "Study defaults from the viewer",
-    "ground": "assets/scenes/heritage.js#buildStudy"
+    "ground": "assets/scenes/heritage.js#buildZborovHeritageStudy"
   },
   "views": [
     {

@@ -1,13 +1,11 @@
 // Export the same isolated walls, reveals, furniture and lamps as the Photo Lab.
 // Bake with doors open. Movable comparison panels keep dynamic lighting.
 import {mkdir,writeFile} from 'node:fs/promises';
-import {Group} from 'three';
-import {landmarks,frames,landmarkIds} from '../packages/world/heritage.js';
+import {buildZborovLandmarks,frames,landmarkIds} from '../packages/world/heritage.js';
 import {angle,at,k} from '../packages/world/atlas.js';
 import {charts,resolution} from '../assets/lighting/panels.js';
 
-const groups=landmarkIds.map(()=>new Group());
-landmarks({},groups,[],true,true);
+const groups=buildZborovLandmarks({year:2026});
 await mkdir('exports/landmarks',{recursive:true});
 for(const [i,group] of groups.entries()){
   const id=landmarkIds[i], [u,v,h,a]=frames[i],[x,z]=at(u,v);

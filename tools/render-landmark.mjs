@@ -4,8 +4,7 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createCanvas,ImageData,loadImage} from '@napi-rs/canvas';
-import {Group} from 'three';
-import {landmarks,frames} from '../packages/world/heritage.js';
+import {buildZborovLandmarks,frames} from '../packages/world/heritage.js';
 import {closedDoors} from '../packages/world/landmarkFinish.js';
 import {angle} from '../packages/world/atlas.js';
 import {finishLibrary,applyLandmarkFinish} from '../assets/materials/architecture.js';
@@ -45,8 +44,7 @@ ctx.fillStyle='#777768';ctx.fillRect(0,0,2048,1024);
 ctx.drawImage(await loadImage('assets/scenes/kloofendal-sky.webp'),0,0,2048,512);
 writeFileSync(resolve(out,'sky.png'),sky.toBuffer('image/png'));
 
-const groups=frames.map(()=>new Group()),library=finishLibrary(),meshes=[];
-landmarks({},groups,[],true,true);
+const groups=buildZborovLandmarks({year:2026}),library=finishLibrary(),meshes=[];
 function record(group,index,role){
   group.traverse(mesh=>{
     if(!mesh.isMesh)return;

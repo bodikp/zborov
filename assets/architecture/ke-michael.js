@@ -148,7 +148,7 @@ function turret(batch,f){
   }
 }
 
-export function buildMichael(batch){
+export function buildStMichaelChapel(batch){
   const f=elevation(batch,chapelFrame);
   id(batch,'nave.flanks');
   const bays=[1.942,7.319,11.783,15.652];

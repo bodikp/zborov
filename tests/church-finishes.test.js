@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {runnerTile,scagliola,firedClay,pewTile,pierTile,mikulasSurfaces,elisabethSurfaces} from '../assets/materials/church.js';
+import {runnerTile,scagliola,firedClay,pewTile,pierTile,stNicholasSurfaces,stElisabethSurfaces} from '../assets/materials/church.js';
 import {naveLights} from '../assets/lighting/church.js';
-import {buildMikulasStudy} from '../assets/architecture/mikulas-study.js';
+import {buildStNicholasCoCathedral} from '../assets/architecture/po-mikulas.js';
+import {stNicholasDetail} from '../assets/architecture/mikulas-detail.js';
 import {wall} from '../assets/architecture/stonework.js';
 import {span} from '../assets/materials/catalog.js';
 import {parishCameras} from '../tools/parish-cameras.mjs';
@@ -92,13 +93,13 @@ test('Prešov preserves every quad and shades the five inlays and both pier pain
       assert.ok(metric.flat().every(t=>t>0&&t<span/1000));
     }
   }};
-  const painted=mikulasSurfaces(collect);
+  const painted=stNicholasSurfaces(collect);
   let original=0;
-  buildMikulasStudy({part(id){name=id;painted.part(id)},quad(key,col,...args){
+  buildStNicholasCoCathedral({part(id){name=id;painted.part(id)},quad(key,col,...args){
     original++;
     incoming=args;
     painted.quad(key,col,...args);
-  }});
+  }},stNicholasDetail());
   assert.equal(original,count);
   assert.equal(checks,50);
   assert.deepEqual(paintings,new Set(Object.keys(art.presov)));
@@ -106,7 +107,7 @@ test('Prešov preserves every quad and shades the five inlays and both pier pain
 
 test('Košice selects twelve separate painted fields only on the high altar',()=>{
   const frame=wall(65,-9.5,Math.PI/2),fields=new Set();
-  const b=elisabethSurfaces({part(){},quad(k,c,A,B,C,D,shade,along,metric){
+  const b=stElisabethSurfaces({part(){},quad(k,c,A,B,C,D,shade,along,metric){
     if(k!=='panelPainting')return;
     assert.ok(metric.flat().every(t=>t>0&&t<span/1000));
     fields.add(JSON.stringify(metric));
@@ -123,7 +124,7 @@ test('Košice selects twelve separate painted fields only on the high altar',()=
 
 test('painted carving has finite relief on both sides of the medallion',()=>{
   const materials=new Set(),bounds=[Infinity,-Infinity];
-  const b=elisabethSurfaces({part(){},quad(){}});
+  const b=stElisabethSurfaces({part(){},quad(){}});
   const f={ring(){},box(){},quad(k,col,...corners){
     materials.add(k);
     assert.ok(Number.isInteger(col));
@@ -143,11 +144,11 @@ test('the Prešov finish study covers the north return with pitched tiles',()=>{
   const corner=wall(0,-2.95,-.096)(4.6,17.7,-14);
   const sample=finishes=>{
     let part,count=0;
-    buildMikulasStudy(mikulasSurfaces({part(id){part=id},quad(key,c,a,b,d,e){
+    buildStNicholasCoCathedral(stNicholasSurfaces({part(id){part=id},quad(key,c,a,b,d,e){
       if(!part.includes('.north.')||key!=='clay')return;
       assert.ok([a,b,d,e].flat().every(Number.isFinite));
       if([a,b,d,e].some(v=>v.every((x,i)=>Math.abs(x-corner[i])<1e-6)))count++;
-    }}),{finishes});
+    }}),stNicholasDetail({finishes}));
     return count;
   };
   assert.equal(sample(false),0);
@@ -180,7 +181,7 @@ test('Prešov Calvary regions cover the complete Blender mesh without changing i
 });
 
 test('the Košice portal relief and jambs have finite, distinct carved poses',()=>{
-  const {stoneFigure}=elisabethSurfaces({part(){},quad(){}});
+  const {stoneFigure}=stElisabethSurfaces({part(){},quad(){}});
   const poses=new Set();
   for(const [pose,index] of [['lift',null],['reach',null],['seat',null],['saint',null],
       ['stand',-2],['stand',-1],['stand',0],['stand',1],['stand',2]]){
@@ -223,7 +224,7 @@ test('Prešov separates the wrought grille, carved Calvary and dressed step face
   let part;
   const timber=new Set();
   let shafts=0;
-  buildMikulasStudy(mikulasSurfaces({part(id){part=id},quad(key,colour,...corners){
+  buildStNicholasCoCathedral(stNicholasSurfaces({part(id){part=id},quad(key,colour,...corners){
     if(part.endsWith('.pews'))timber.add(key);
     if(!/\.(north\.gate|north\.arcade|calvary|sanctuary)$/.test(part))return;
     const heights=corners.slice(0,4).map(p=>{
@@ -244,7 +245,7 @@ test('Prešov separates the wrought grille, carved Calvary and dressed step face
     if(part.endsWith('.sanctuary')&&key==='limestoneFlags')
       assert.ok(Math.max(...heights)-Math.min(...heights)<.061);
     surfaces.add(key);
-  }}),{finishes:true});
+  }}),stNicholasDetail({finishes:true}));
   assert.deepEqual(timber,new Set(['pewWood']));
   assert.equal(shafts,4*64*10);
   for(const name of ['wroughtIron','riser','polychrome','limestoneFlags'])assert.ok(surfaces.has(name),name);

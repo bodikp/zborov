@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import {build} from 'esbuild';
 import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {landmarkRows,viewsFor,viewerKind,studyRoute} from '../apps/asset-lab/asset-views.js';
 import {catalogue} from '../packages/catalogue/usage.js';
 import {records} from './reconstruction.mjs';
@@ -12,7 +14,8 @@ import {visitFronts} from '../assets/scenes/presov-fronts.js';
 import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {cathedralId} from '../assets/architecture/ke-elisabeth-parts.js';
 
-const read=file=>JSON.parse(readFileSync((process.argv[2]??'dist')+'/'+file+'.json'));
+const root=process.argv[2]??'dist';
+const read=file=>JSON.parse(readFileSync(root+'/'+file+'.json'));
 const data=read('catalogue'),regional=read('regional'),api=catalogue(data,regional);
 const ids=items=>items.map(a=>a.id).sort();
 assert.deepEqual(ids(data.models),[...records('asset').keys()].sort());
@@ -20,6 +23,11 @@ assert.deepEqual(ids(data.models),ids(read('reviews').assets));
 assert.equal(api.contexts.length,records('scene').size+records('world').size);
 assert.deepEqual(api.list('vegetation.tree').flatMap(a=>Object.keys(api.presets(a.id))).sort(),ids(trees));
 for(const m of data.models){
+  if(m.entry.module){
+    const url=pathToFileURL(resolve(root,m.entry.module));
+    const mod=await import(url.href);
+    assert.equal(typeof mod[m.entry.export],'function',m.id+' missing from the built Lab');
+  }
   for(const row of api.dependencies(m.id))assert(api.usedBy(row.asset).includes(row));
   for(const alias of m.aliases??[])assert.equal(api.get(alias).id,m.id);
   api.containing(m.id);

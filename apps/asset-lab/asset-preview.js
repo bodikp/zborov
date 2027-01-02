@@ -1,4 +1,5 @@
 import {sunSky,displaySize,createRenderer,displayProfile,present} from './rendering.js';
+import {heritageBuilder,zborovBuilder} from './asset-views.js';
 import {applyView} from './renderer/shot.js';
 import {cameraShot} from './photo-fit.js';
 import {vehicle} from './assets/vehicles/transport.js';
@@ -29,15 +30,15 @@ import {surface,enableTextures} from './assets/household/surfaces.js';
 async function subject(api,selection,context){
   const {view}=context;
   const {asset,parameters:p}=api.resolve(selection);
-  const {entry:{export:builder,key},era}=api.get(asset);
+  const {entry,era}=api.get(asset);
+  const {export:builder,key}=entry;
   const root=new T.Group();
-  const entry=api.get(asset).entry;
-  if(builder==='landmarks'){
+  if(builder===zborovBuilder){
     // This module is bundled by build-world along with the survey's painter.
     const {landmarkAsset}=await import('./landmark-asset.js');
     return landmarkAsset({...context,entry:{id:key,year:entry.year??era}});
   }
-  if(['buildStudy','person','hen','frame','gateway','buildEdge'].includes(builder)){
+  if([heritageBuilder,'person','hen','frame','gateway','buildEdge'].includes(builder)){
     const {specimen}=await import('./specimen.js');
     return specimen(builder,key,p,root,context);
   }
@@ -46,16 +47,18 @@ async function subject(api,selection,context){
     const b=construction(),lib=civicLibrary();
     const draw=mod[builder];
     if(typeof draw!=='function')throw Error('Missing model builder '+builder);
-    const {weathered}=await import('./assets/architecture/wall-weathering.js');
-    const aged=entry.module.endsWith('/presov.js');
-    draw(aged?weathered(b):b);
+    const presov=asset.startsWith('landmark.sk.presov.');
+    const batch=presov?(await import('./assets/architecture/wall-weathering.js')).weathered(b):b;
+    draw(batch);
     b.finish(root,lib.regular,{label:key});
     lib.apply(root);
-    const finishes=aged?(await import('./assets/materials/mineral-surfaces.js')).mineralSurfaces():null;
-    finishes?.apply(root);
-    if(aged)for(const mesh of root.children)if(mesh.name.endsWith(' · glass')){
-      mesh.material.roughness=builder==='buildPalac'?.102:.154;
-      mesh.material.metalness=builder==='buildPalac'?.41:.23;
+    let finishes;
+    if(presov){
+      const {mineralSurfaces}=await import('./assets/materials/mineral-surfaces.js');
+      const {applyPresovGlass}=await import('./assets/materials/presov.js');
+      finishes=mineralSurfaces();
+      finishes.apply(root);
+      applyPresovGlass(root,asset);
     }
     return {root,dispose(){finishes?.dispose();lib.dispose()}};
   }

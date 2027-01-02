@@ -3,7 +3,7 @@ import * as T from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {softwareRenderer} from './software.js';
 import {finishLibrary} from './assets/materials/architecture.js';
-import {studies,buildStudy,setStudyCamera,projectMarks} from './assets/scenes/heritage.js';
+import {studies,buildZborovHeritageStudy,setStudyCamera,projectMarks} from './assets/scenes/heritage.js';
 
 const $=id=>document.getElementById(id);
 // The asset page owns the photograph, controls and marks. Only the
@@ -191,7 +191,7 @@ function select(){
       object.removeFromParent();
       for(const m of object.children){m.geometry.dispose();m.material.dispose()}
     }
-    object=buildStudy(current,materials,renderer.cpu);
+    object=buildZborovHeritageStudy(current,materials,renderer.cpu);
     const keys=object.children.map(m=>m.name.split(' · ')[1]).map(key=>
       ({ashlar:'dressed stone',oldShake:'aged shingles',weatherboard:'weathered wood',standing:'folded metal',
         skim:'smooth plaster',masonryBase:'cast base',courtyard:'crushed fines',glazing:'clear glass',casement:'painted wood',flags:'flagstone'})[key]??key);

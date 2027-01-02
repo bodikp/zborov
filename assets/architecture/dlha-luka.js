@@ -2,7 +2,7 @@ import {toolsFor} from './batch.js';
 
 // The entrance and nave face +Z in the local frame. The widened west end
 // follows the 2025 roof plan. All vertical dimensions are estimates.
-export function buildAnna(batch,point=(...p)=>p){
+export function buildStAnneChurch(batch,point=(...p)=>p){
   const {box,quad}=toolsFor(batch,point);
   const ochre=0xe5bc70,cream=0xffebc0,base=0x907e68,slate=0x555860,bronze=0x434b48;
   const wall=(c,...args)=>box('limewash',c,...args);

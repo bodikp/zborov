@@ -20,7 +20,7 @@ import {weathered} from '../architecture/wall-weathering.js';
 import {urbanLayers} from './kosice.js';
 import * as T from 'three';
 import plan from '../../places/sk/localities/kosice/worlds/2026/placements.json' with {type:'json'};
-import {buildTheatre,theatreId} from '../architecture/ke-theatre.js';
+import {buildKosiceNationalTheatre,theatreId} from '../architecture/ke-theatre.js';
 import {bed,frontageRow,plantTrees} from './urban.js';
 import {streetUrn} from '../architecture/street-urn.js';
 import {streetLamp} from '../architecture/street-lamp.js';
@@ -329,7 +329,7 @@ export function extendHlavna({layer,park,placed}){
   poolRipples(garden,levels);
   const watercourse=layer('Čermeľský potôčik',b=>stream(b,streetLevel,plan));
   flowingWater(watercourse,garden);
-  layer('Divadlo',buildTheatre).userData.assetId=theatreId;
+  layer('Divadlo',buildKosiceNationalTheatre).userData.assetId=theatreId;
   layer('Námestia',b=>squareEdges(b,plan.context,streetLevel));
   for(const [start,end,label] of [[-800,-560,'Maratón'],[-560,-350,'Sever'],[-350,-105,'Divadlo'],[80,280,'Dolná brána']]){
     const rows=plan.fronts.filter(({line})=>{

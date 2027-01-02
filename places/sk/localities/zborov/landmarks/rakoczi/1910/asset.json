@@ -6,7 +6,7 @@
   "kind": "landmark",
   "entry": {
     "path": "../../../../../../../assets/scenes/heritage.js",
-    "export": "buildStudy",
+    "export": "buildZborovHeritageModel",
     "key": "rakoczi",
     "year": 1910
   },

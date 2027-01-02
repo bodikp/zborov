@@ -1,5 +1,6 @@
 // Small specimen setups for builders that normally take a parent, a street
 // section or a batch. No duplicate meshes and no dependence on town menus.
+import {heritageBuilder} from './asset-views.js';
 import {construction} from './assets/architecture/batch.js';
 import {frame,facade,downpipe} from './assets/architecture/components.js';
 import {finishLibrary} from './assets/materials/architecture.js';
@@ -22,12 +23,9 @@ export async function specimen(builder,key,parameters,root,{notify}){
   }
   const batch=construction(),lib=finishLibrary();
   let coat;
-  if(builder==='buildStudy'){
-    const {studies}=await import('./assets/scenes/heritage.js');
-    // The historic residence and its attached church are one reconstruction.
-    const study=studies.find(s=>s.id===(key==='sophia'?'rakoczi':key));
-    const big=study.year===1910;
-    coat={origin:[0,0,0],roll:.008,grain:big?.94:1.05,splash:big?.26:.36,...study.build(batch)};
+  if(builder===heritageBuilder){
+    const {buildZborovHeritageModel}=await import('./assets/scenes/heritage.js');
+    coat=buildZborovHeritageModel(batch,key);
   }else if(builder==='frame'){
     const t=frame(batch);
     facade(t,4.4,0,3.2,[{kind:'door',x:-1.15,y:1.09,w:1,h:2.18},

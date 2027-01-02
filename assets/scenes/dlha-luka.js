@@ -23,7 +23,7 @@ import {finishLibrary} from '../materials/architecture.js';
 import {townAssembly,residentialFronts} from './town.js';
 import {segment,streetEdges,perp,sub,unit} from '../architecture/site-plan.js';
 import {lotFrame as frame,buildProperties} from '../architecture/property.js';
-import {buildAnna} from '../architecture/dlha-luka.js';
+import {buildStAnneChurch} from '../architecture/dlha-luka.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
 import {route,grade,clearance,bridge,deckHeight,approachHeight} from '../../packages/world/dlha-luka.js';
@@ -289,7 +289,7 @@ export function compose({textured=true,placed}={}){
   const finish=(b,g)=>b.finish(g,library,{label:'Dlhá Lúka'});
   const detail=architecturalDetail(group,construction,finish,placed);
   const {x,z,yaw}=scene.instances[0].transform;
-  batch.part('anna');buildAnna(batch,frame(x,z,yaw,height(x,z)));
+  batch.part('anna');buildStAnneChurch(batch,frame(x,z,yaw,height(x,z)));
   const fronts=residentialFronts({batch,pavedHeight:height,lots:survey.lots});
   const assembly=generator();
   assembly.built(church,'landmark');
