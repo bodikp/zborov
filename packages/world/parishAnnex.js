@@ -3,18 +3,21 @@ import {painter} from './villageCraft.js';
 
 // Standalone study batch in final church coordinates. The west-tower warp
 // otherwise bends the long side wall across a change of scale.
-export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h,door],lights,hips,axis},{pigments=false}={}){
-  const group=new Group(),P=painter({},group,[],'St Margaret side entrance');
+export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h,door],lights,hips,axis},bodies=[]){
+  const group=new Group(),P=painter({},group,bodies,'St Margaret side entrance');
   P.trace('51103422');
   P.frame(u,v,a,y);
   const ivory=0xeee8d9,lead=0x494747,wood=0x63361e;
   const nave=axis.nave;
   // The porch in LM-MARG-06 has a rusty red standing seam roof.
-  const sheet=pigments?0x994931:lead,base=pigments?0xaca9a1:ivory;
+  const sheet=0x994931,base=0xaca9a1;
   const plan=[[left,front],[right,front],[outer,corner],[outer,back],[left,back]];
+  // This porch has closed exterior doors. Include the complete footprint
+  // in the walking surface before applying the long-wall skew.
+  P.prism(plan,0,h);
   const peak=[left+.49,h+1.86,front-1.08];
   const secondary=[left+.45,h+1.54,back+.4];
-  if(pigments){
+  {
     // Each pan terminates under a folded cover along its true intersection
     // with the next facet. The folded sides return below the sheet.
     const cover=(a,b)=>{
@@ -44,14 +47,7 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
       const tip=i===3?secondary:peak;
       return [tip[0]+(X-x)*t*.001,tip[1],tip[2]+(Z-z)*t*.001];
     };
-    P.face(pigments?'panRoof':'metal',sheet,f(-w/2,h,0),f(w/2,h,0),ridge(.5),ridge(-.5));
-    const n=Math.ceil(w/.6);
-    // In the finished view the mapped 600 mm joints replace the narrow
-    // overlay triangles. Drawing both creates two sets of crossing seams.
-    for(let k=1;!pigments&&k<n;k++){
-      const t=k/n-.5;
-      P.face('metal',sheet,f(t*w-.01,h+.01,0),f(t*w+.01,h+.01,0),ridge(t+.01),ridge(t-.01));
-    }
+    P.face('panRoof',sheet,f(-w/2,h,0),f(w/2,h,0),ridge(.5),ridge(-.5));
     if(i>=4)continue;
     B('metal',lead,0,h-.047,-.038,w+.024,.094,.09);
     const wall=(l,r,b,t)=>{
@@ -62,8 +58,8 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
     let start=-w/2-.04;
     if(i===0){
       // Paved landing along the west wall, meeting both stair courses.
-      B(pigments?'stone':'wall',pigments?0xafa494:ivory,0,-.104,.43,w-.06,.186,1.39);
-      if(pigments){
+      B('stone',0xafa494,0,-.104,.43,w-.06,.186,1.39);
+      {
         // Stone nose and supporting riser above the gravel, in front of
         // the recessed pair of oak leaves.
         const u=door-(x+X)/2-.124;
@@ -79,7 +75,7 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
       const c=door-(x+X)/2-.124;
       wall(start,c-.73,-.63,h-.08);
       wall(c+.73,w/2+.04,-.63,h-.08);
-      porchDoor({B,Q},c,h-.08,axis.head,pigments);
+      porchDoor({B,Q},c,h-.08,axis.head);
       continue;
     }
     const openings=i===2?[0,1,2].map(j=>(z+Z)/2-lights[0]+lights[1]*j):[];
@@ -95,9 +91,9 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
         Q('wall',ivory,p,q,[q[0],t+r,-.12],[p[0],t+r,-.12]);
         Q('wall',ivory,p,q,arc(j+1,r,-.37),arc(j,r,-.37));
         Q('oak',wood,arc(j,r,-.36),arc(j+1,r,-.36),arc(j+1,r*.84,-.36),arc(j,r*.84,-.36));
-        Q(pigments?'glass':'plain',lead,arc(j,r*.84,-.38),arc(j+1,r*.84,-.38),arc(j+1,.001,-.38),arc(j,.001,-.38));
+        Q('glass',lead,arc(j,r*.84,-.38),arc(j+1,r*.84,-.38),arc(j+1,.001,-.38),arc(j,.001,-.38));
       }
-      B(pigments?'glass':'plain',lead,c,(t+b)/2,-.39,2*r,t-b,.025);
+      B('glass',lead,c,(t+b)/2,-.39,2*r,t-b,.025);
       B('metal',lead,c,b,-.235,2*r+.04,.045,.33);
       B('wall',ivory,c,b-.056,-.16,.363,.082,.245);
       B('metal',lead,c,b-.008,-.102,.369,.023,.241);
@@ -117,15 +113,15 @@ export function sideAnnex([u,v,y,a],{annex:[left,right,outer,front,corner,back,h
     for(const v of [.4,1.55])B('metal',lead,-.54,v,-.017,.14,.053,.23);
     B('metal',lead,-.54,.08,.112,.14,.15,.28);
   }
-  southLights(P,hips,nave,pigments);
+  southLights(P,hips,nave);
   P.finish();
   return group;
 }
 
 // Section through the door in LM-MARG-06 and -31. The buried ends
 // of the returns and the concealed back of the frame are estimates.
-function porchDoor({B,Q},c,top,head,pigments){
-  const pane=pigments?'glass':'plain',tint=pigments?0x57646a:0x494747;
+function porchDoor({B,Q},c,top,head){
+  const pane='glass',tint=0x57646a;
   const plaster=0xeee8d9,oak=0x63361e,lead=0x494747;
   const t=head-.6,r=.608,b=.08;
   const point=(i,w,h,d)=>[c+w*Math.sin(i*Math.PI/24),t+h*Math.cos(i*Math.PI/24),d];
@@ -137,7 +133,7 @@ function porchDoor({B,Q},c,top,head,pigments){
     Q('wall',plaster,p,q,[q[0],top,-.12],[p[0],top,-.12]);
     Q('wall',plaster,p,back(i),back(i+1),q);
     Q('oak',oak,back(i),light(i),light(i+1),back(i+1));
-    const d=pigments?-.722:-.753;
+    const d=-.722;
     Q(pane,tint,light(i),[c,t,d],[c,t,d],light(i+1));
   }
   for(const side of [-1,1]){
@@ -157,8 +153,8 @@ function porchDoor({B,Q},c,top,head,pigments){
 }
 
 // Recesses in the outer masonry. Inner embrasures still need a reverse view.
-function southLights(P,hips,nave,pigments){
-  const light=pigments?'glass':'plain';
+function southLights(P,hips,nave){
+  const light='glass';
   const {B,Q}=P.turned(6.18,0,Math.PI/2);
   const stone=0xe5dfd5,lead=0x555655;
   let from=3.18;
@@ -220,7 +216,7 @@ function southLights(P,hips,nave,pigments){
       Q('wall',stone,[c+s*r,b,0],[c+s*.4,b,-.205],[c+s*.4,t,-.205],[c+s*r,t,0]);
     }
     B(light,lead,c,(b+t)/2,-.225,.8,t-b,.04);
-    if(pigments){
+    {
       for(const k of [-1,0,1])B('metal',0x82776c,c+k*.382,(b+t)/2,-.189,.024,t-b,.034);
       for(let y=b+.253;y<t;y+=.267)B('metal',0x655e55,c,y,-.193,.796,.013,.029);
     }

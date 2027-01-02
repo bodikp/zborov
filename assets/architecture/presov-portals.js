@@ -95,17 +95,15 @@ function entrancePlanting(f){
   garland(f,spine,4+1.586*Math.PI,153985168);
 }
 
-export function southPortal(f,through=false){
+export function southPortal(f,swing){
   entrancePlanting(f);
   stoop(f);
   // Continuous limestone reveals around the pointed outer arch. A curved
   // section follows the jamb through the spring instead of a flat trim strip.
   const mould=[[2.612,.081],[2.571,.154],[2.537,.18],[2.496,.18],[2.467,.146],
     [2.422,.145],[2.394,.168],[2.351,.181],[2.318,.17],[2.291,.16]];
-  if(through){
-    for(const s of [-1,1])f.pane(stone,0xcfb294,s*1.765,1.597,.159,1.06,2.826);
-    f.pane(stone,0xcfb294,0,3.245,.159,4.59,.47);
-  }else f.pane(stone,0xcfb294,0,1.832,.159,4.59,3.296);
+  for(const s of [-1,1])f.pane(stone,0xcfb294,s*1.765,1.597,.159,1.06,2.826);
+  f.pane(stone,0xcfb294,0,3.245,.159,4.59,.47);
   for(const s of [-1,1]){
     const pt=(k,[r,z])=>{
       const a=k*Math.PI/96;
@@ -124,7 +122,9 @@ export function southPortal(f,through=false){
     }
   }
 
-  f.pane(wood,0x301c20,0,1.635,.211,2.47,2.75);
+  if(swing){
+    for(const s of [-1,1])(s<0?swing:f).pane(wood,0x301c20,s*.6175,1.635,.211,1.235,2.75);
+  }else f.pane(wood,0x301c20,0,1.635,.211,2.47,2.75);
   // A single front-facing fan avoids a change in grain and normal at the crown.
   const arch=(i,r,z)=>[r*Math.cos(i*Math.PI/48),3.01+r*.98*Math.sin(i*Math.PI/48),z];
   for(let k=0;k<48;k++){
@@ -135,23 +135,23 @@ export function southPortal(f,through=false){
   }
   f.ring(wood,0x613638,0,3.48,.228,.138,.047,32);
   for(const s of [-1,1]){
-    const x=s*.587;
-    f.box(wood,dark,x,1.648,.244,1.163,2.72,.054);
+    const x=s*.587,panel=s<0&&swing?swing:f;
+    panel.box(wood,dark,x,1.648,.244,1.163,2.72,.054);
     for(let i=-2;i<=2;i++){
       const a=x+i*.204-.101,b=a+.202;
-      f.quad(wood,[0x47282a,0x48282b,0x422428][Math.abs(i)],
+      panel.quad(wood,[0x47282a,0x48282b,0x422428][Math.abs(i)],
         [a,.32,.274],[b,.32,.274],[b,2.947,.274],[a,2.947,.274],.78,[[0,a],[0,b],[2.627,b],[2.627,a]]);
     }
     for(const t of [-1,1]){
       for(const [offset,h,y] of [[.475,2.35,1.73],[.228,1.17,1.644]]){
-        f.box(wood,0x512e2d,x+t*offset,y,.293,.063,h,.061);
-        for(let i=-1;i<2;i++)f.ring('metal',0x756055,x+t*offset,y+i*h*.46,.327,.012,.021,8);
+        panel.box(wood,0x512e2d,x+t*offset,y,.293,.063,h,.061);
+        for(let i=-1;i<2;i++)panel.ring('metal',0x756055,x+t*offset,y+i*h*.46,.327,.012,.021,8);
       }
     }
     for(const y of [.576,1.052,1.55,2.23,2.77,2.94])
-      f.box(wood,0x502d2e,x,y,.297,y>2.75||y<1?.94:.51,.062,.056);
-    bead(f,wood,0x593234,t=>[x+.25*Math.cos(Math.PI*t),2.732-.182*Math.sin(Math.PI*t)],14,.33,.064);
-    leaf(f,x,s);
+      panel.box(wood,0x502d2e,x,y,.297,y>2.75||y<1?.94:.51,.062,.056);
+    bead(panel,wood,0x593234,t=>[x+.25*Math.cos(Math.PI*t),2.732-.182*Math.sin(Math.PI*t)],14,.33,.064);
+    leaf(panel,x,s);
     // Scalloped archivolt, returned into the straight jamb.
     for(const [i,r] of [1.218,1.33,1.47].entries()){
       const c=[0xcfab87,0xb58d69,0xd8b790][i];

@@ -1,6 +1,6 @@
 import {resolve} from 'node:path';
 import {writeNeutralJob} from './neutral-job.mjs';
-import {parishGeometry} from '../packages/world/parishReconstruction.js';
+import {parishGeometry} from '../packages/world/heritage.js';
 import {parishCameras,portalChecks,vaultChecks,sculptureAudit} from './parish-cameras.mjs';
 
 const output=resolve(process.argv[2]??'exports/parish');

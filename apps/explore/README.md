@@ -43,7 +43,7 @@ An optional haze overrides the scene fog. The shared player uses smoothstep
 for eye movement and a five-degree lens push within each shot. Shot boundaries
 are deliberate cuts, including entry to reconstructed interiors. Do not use
 a camera cut as evidence for collision-free walking. Increase the tour version
-when changing the path. The Prešov detail provider is imported on demand.
+when changing the path. Prešov uses the same calibrated church for street and interior views.
 
 Bardejov and Dlhá Lúka have exterior models only. Keep their tour names
 explicit about this until a supported interior can be selected.

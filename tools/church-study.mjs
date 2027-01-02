@@ -7,19 +7,16 @@ import {build} from 'esbuild';
 import {createCanvas,ImageData,loadImage} from '@napi-rs/canvas';
 import * as T from 'three';
 import {construction} from '../assets/architecture/batch.js';
-import {buildStElisabethCathedral} from '../assets/architecture/ke-elisabeth.js';
+import {assembleLandmark as stElisabeth} from '../assets/architecture/ke-elisabeth.js';
 import {squarePaving} from '../assets/architecture/ke-elisabeth-steps.js';
-import {buildStNicholasCoCathedral} from '../assets/architecture/po-mikulas.js';
+import {assembleLandmark as stNicholas} from '../assets/architecture/po-mikulas.js';
 import {stNicholasFrame} from '../assets/architecture/mikulas-frame.js';
-import {stNicholasDetail} from '../assets/architecture/mikulas-detail.js';
-import {parishGeometry} from '../packages/world/parishReconstruction.js';
-import {at,angle} from '../packages/world/atlas.js';
-import {frames} from '../packages/world/heritage.js';
+import {parishGeometry} from '../packages/world/heritage.js';
+import {parishFrame as frame} from '../packages/world/parishReconstruction.js';
 import {parishGrade} from './parish-grade.mjs';
-import {churchFinishes,stNicholasSurfaces,stElisabethSurfaces} from '../assets/materials/church.js';
+import {churchFinishes} from '../assets/materials/church.js';
 import {naveLights} from '../assets/lighting/church.js';
 import {artwork} from './church-artwork.mjs';
-import {span} from '../assets/materials/catalog.js';
 
 const [site,dir,edge='960']=process.argv.slice(2);
 const names={kosice:'St Elisabeth',presov:'St Nicholas',zborov:'St Margaret'};
@@ -31,35 +28,15 @@ const {neutral,views}=JSON.parse(readFileSync('places/sk/church-finishes/'+site+
 const group=new T.Group();
 group.name=names[site];
 const parish=site==='zborov',cathedral=site==='kosice';
-const [u,v,h,a]=frames[2],[X,Z]=at(u,v);
-const frame=new T.Matrix4().makeRotationY(-a-angle).multiply(new T.Matrix4().makeTranslation(-X,-h,-Z));
 const transform=p=>new T.Vector3(...p).applyMatrix4(frame).toArray();
 function parishMesh(part){
-  const grade=part.role==='grade',key=grade?'grade':part.name.split(' · ').at(-1);
+  const grade=part.role==='grade';
   const g=new T.BufferGeometry();
   const p=new T.Float32BufferAttribute(part.vertices,3);
   p.applyMatrix4(frame);
   g.setAttribute('position',p);
   g.setIndex(part.faces);
   g.computeVertexNormals();
-  const uv=new T.BufferAttribute(new Float32Array(2*p.count),2);
-  const normal=g.attributes.normal,scale=1000/span;
-  // World distances after the parish alignment, with coherent roof seams.
-  const axis=new T.Vector3(),up=new T.Vector3(),n=new T.Vector3(),point=new T.Vector3();
-  for(let i=0;i<p.count;i++){
-    n.fromBufferAttribute(normal,i);
-    point.fromBufferAttribute(p,i);
-    if(grade||Math.abs(n.y)>.995)uv.setXY(i,point.x*scale,-point.z*scale);
-    else{
-      axis.set(n.z,0,-n.x).normalize();up.crossVectors(n,axis);
-      uv.setXY(i,axis.dot(point)*scale,up.dot(point)*scale);
-    }
-  }
-  if(key==='runner'){
-    const reps=p.getZ(0)-p.getZ(2);
-    [[0,0],[1,0],[1,reps],[0,reps]].forEach(([s,t],i)=>uv.setXY(i,s,t));
-  }
-  g.setAttribute('uv',uv);g.userData.metric=true;
   if(part.colours)g.setAttribute('color',new T.BufferAttribute(part.colours,3));
   const m=new T.MeshStandardMaterial({side:T.DoubleSide,color:grade?0x98917f:0xffffff});
   const mesh=new T.Mesh(g,m);
@@ -68,14 +45,10 @@ function parishMesh(part){
   group.add(mesh);
 }
 if(parish){
-  for(const part of parishGeometry({pigments:true}))parishMesh(part);
+  for(const part of parishGeometry())parishMesh(part);
   parishMesh(parishGrade({finishes:true}));
 }else{
-  const batch=construction({exteriorFinishes:(key,id)=>cathedral&&
-    (key==='dressedCourse'||key==='carvedStone'||(key==='glass'&&id.endsWith('.exterior.apse')))});
-  if(cathedral)buildStElisabethCathedral(stElisabethSurfaces(batch));
-  else buildStNicholasCoCathedral(stNicholasSurfaces(batch),stNicholasDetail({finishes:true}));
-  batch.finish(group,null,{label:group.name});
+  (cathedral?stElisabeth:stNicholas)(group,{materials:false});
   if(!cathedral)for(const {geometry:g} of group.children)stNicholasFrame.toLocalGeometry(g);
   const ground=construction();
   if(cathedral)squarePaving(ground);

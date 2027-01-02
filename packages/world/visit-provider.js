@@ -6,7 +6,6 @@ export async function provider(api,world){
   if(factory)return factory(world)
   const options=study?.({extend,detail,axis,interior:world.interior})??view??{}
   const params={...world.parameters}
-  if(world.interior&&api.interiorDetail)params.churchDetail=await api.interiorDetail()
   let surface
   return {...options,shadows:grade?{...options.shadows,grade}:options.shadows,
     compose(){

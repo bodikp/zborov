@@ -2,7 +2,7 @@
 // heights, flight bearings and division of the reported 200 treads are
 // hypotheses. Do not use these generated locations as survey controls.
 import {elevation,turn,wall} from './stonework.js';
-import {figure} from './mikulas-retables.js';
+import {stoneFigure} from './mikulas-retables.js';
 import {piercedWall} from './mikulas-interior.js';
 
 const pi=Math.PI,iron=0x373439,stone=0xb09777,wood=0x795039;
@@ -105,7 +105,7 @@ function bells(b){
   for(let i=0;i<=12;i++)f.box('metal',iron,axis,y+.06+i*.1,2.43,3.71,.021,.021);
 }
 
-export function tower(b,finishes=false){
+export function tower(b){
   const f=elevation(b);
   b.part(prefix+'passage');
   f.box('bandStone',stone,axis-1.67,.12,0,6.66,.24,9);
@@ -157,7 +157,7 @@ export function tower(b,finishes=false){
       const d=elevation(b,wall(axis,0,j*pi/2));
       // Finish returns against the inside of the perpendicular wall. The
       // ends of two overlapping boxes otherwise occupy the same outer face.
-      const half=finishes&&j%2?4.1:5;
+      const half=j%2?4.1:5;
       const opening=i===0&&j===0;
       const gallery=i===5&&j<2;
       // The upper stages cut across the exterior recesses. T04, T06 and
@@ -184,7 +184,7 @@ export function tower(b,finishes=false){
     if(i===1||i===2){
       // Displayed carving by the wall. Leave the stair and landing clear.
       f.box('boards',wood,axis+1.56,y+.37,3.77,.86,.74,.63);
-      figure(b,axis+1.56,3.76,y+.74,1.69,'prayer');
+      stoneFigure(b,axis+1.56,3.76,y+.74,1.69,'prayer');
     }
     if(i===3)bells(b);
   }

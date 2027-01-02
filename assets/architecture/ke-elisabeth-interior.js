@@ -1,3 +1,4 @@
+import {drapery} from './church-carving.js';
 // St Elisabeth, rebuilt state. All levels here are model parameters above
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
 import {fluePipe} from './organ-pipe.js';
@@ -345,7 +346,7 @@ function sanctuary(batch){
 
 // Approximate silhouettes within the retable, never painted reproductions.
 function figure(batch,f,u,y,z,h,c){
-  if(batch.drapery&&h>=.65)return batch.drapery(f,u,y,z,h,c);
+  if(h>=.65)return drapery(f,u,y,z,h,c);
   const [x,base,v]=f.point(u,y,z);
   const size=f.point(0,h,0)[1]-f.point(0,0,0)[1];
   const lean=Math.sin(u*8.7+y)*.045;
@@ -1228,7 +1229,7 @@ export function interior(batch,southWall,northWall){
     }
   }
   // Small flower arrangement at the free altar.
-  if(batch.drapery){
+  {
     const f=face(batch,56.91,axis,pi/2);
     turn(batch,56.75,axis,[[.35,.086],[.414,.133,0x706343,'polychrome'],
       [.568,.107,0x918365,'polychrome'],[.61,.119,0x827253,'polychrome']],16);
@@ -1250,10 +1251,6 @@ export function interior(batch,southWall,northWall){
       }
       f.box('polychrome',0x99622c,u,v,d+.01,.047,.041,.046);
     }
-  }else for(let j=0;j<17;j++){
-    const u=Math.cos(j*2.4),v=Math.sin(j*2.4),f=face(batch,56.91,axis,pi/2);
-    f.strip('joinery',0x48682c,[0,.388],[u*.48,.829+.32*v],.121+.08*j/17,.103);
-    if(j%3===0)f.ring('skim',j%2?0xf4efcc:0xccdd74,u*.33,.909+.21*v,.217,.088,.118,8);
   }
   identify(batch,'interior.nave.pulpit');
   pulpit(batch,figure);

@@ -1,8 +1,11 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {createCanvas} from '@napi-rs/canvas';
 import {landmarkIds} from '../packages/world/heritage.js';
-const index={};
-for(const id of landmarkIds){
+import register from '../assets/lighting/register.js';
+const selected=process.argv.slice(2);
+const index={...register};
+for(const id of selected.length?selected:landmarkIds){
+  if(!landmarkIds.includes(id))throw Error('Unknown landmark '+id);
   const base='exports/landmarks/'+id;
   const {signature,resolution:n,boxes}=JSON.parse(await readFile(base+'.json'));
   const data=await readFile(base+'-'+signature+'.rgb');

@@ -373,7 +373,7 @@ test('the north portal has a stone pier and two closed doors with no masonry beh
     }
   });
   const north=side=>elisabeth.assetId+'.'+side+'.transept.north.portal';
-  const doors=new Set(['interior','exterior'].map(side=>north(side)+'.doors joinery'));
+  const doors=new Set([north('interior')+'.doors joinery',north('exterior')+'.doors varnishedWood']);
   for(const i of [0,2])assert.deepEqual(hits[i],doors);
   assert(hits[1].has(north('exterior')+' dressedCourse'));
   for(const {actual,height,kind,ray} of samples)

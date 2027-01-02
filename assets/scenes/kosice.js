@@ -17,9 +17,8 @@ import {tramTrack} from '../architecture/tram-track.js';
 import {chainFence} from '../architecture/chain-fence.js';
 import {streetLamp} from '../architecture/street-lamp.js';
 import {squarePaving} from '../architecture/ke-elisabeth-steps.js';
-import {buildStElisabethCathedral,elisabeth} from '../architecture/ke-elisabeth.js';
+import {assembleLandmark as stElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
 import {michaelId,buildStMichaelChapel} from '../architecture/ke-michael.js';
-import {cathedralStone} from '../materials/kosice.js';
 import {civicLibrary} from '../materials/civic.js';
 import {trees,lawns,alzbetina,portalLamps,choirLamps,tramLamps,tramLine,churchChains} from '../../places/sk/localities/kosice/plan.js';
 import {houses,westShops} from '../../places/sk/localities/kosice/fronts.js';
@@ -469,17 +468,9 @@ export function compose({materials=true,placed,extend}={}){
   layer('Alžbetina · context',westernApproach);
   layer('St Michael',buildStMichaelChapel).userData.assetId=michaelId;
   layer('Urban Tower',urbanTower);
-  layer('St Elisabeth',buildStElisabethCathedral,(name,id)=>
-    name==='dressedCourse'||name==='carvedStone'||(name==='glass'&&id.endsWith('.exterior.apse'))).userData.assetId=elisabeth.assetId;
-  // Keep the reviewed interior screen independent of street-shop glazing.
-  const screen=parts['St Elisabeth'].children.find(mesh=>mesh.name.endsWith(' · glazing'));
-  if(screen){
-    const streetGlass=screen.material;
-    screen.material=new T.MeshStandardMaterial().copy(streetGlass);
-    Object.assign(screen.material,{opacity:.17,roughness:.15});
-    streetGlass.dispose();
-  }
-  cathedralStone(parts['St Elisabeth']);
+  const cathedral=scene.section('St Elisabeth');
+  cathedral.userData.assetId=elisabeth.assetId;
+  scene.retain(stElisabeth(cathedral,{materials}));
   const park=scene.section('Trees');
   plantTrees(park,trees,.1,i=>6.4+sample(i,'street')*3.3,placed);
   extend?.({layer,park,placed});

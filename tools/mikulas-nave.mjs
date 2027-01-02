@@ -3,7 +3,6 @@ import {stNicholasFrame} from '../assets/architecture/mikulas-frame.js';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {buildStNicholasCoCathedral} from '../assets/architecture/po-mikulas.js';
-import {stNicholasDetail} from '../assets/architecture/mikulas-detail.js';
 import {writeNeutralJob} from './neutral-job.mjs';
 import {projectPoint} from '../apps/asset-lab/photo-fit.js';
 import {shot} from '../packages/renderer/shot.js';
@@ -24,7 +23,7 @@ buildStNicholasCoCathedral({
     faces.push(i,i+1,i+2);
     if(!triangle)faces.push(i,i+2,i+3);
   }
-},stNicholasDetail({southDoorOpen:process.argv.includes('--south-door-open')}));
+},{southDoorOpen:process.argv.includes('--south-door-open')});
 const output=resolve(process.argv[2]??'exports/mikulas');
 const file=process.argv[3]??'places/sk/localities/presov/landmarks/mikulas/2026/accuracy/nave/walk/controls.json';
 const controls=JSON.parse(readFileSync(file,'utf8'));

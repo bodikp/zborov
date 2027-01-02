@@ -1,9 +1,10 @@
-// One neutral parish assembly in the surveyed frame of the chapel.
+// The 2026 parish assembly in the surveyed frame of the chapel.
 // The coefficients below are reconstruction estimates from base14. They
 // preserve its camera frame and are not surveyed dimensions.
-import {Group} from 'three'
+import {Group,Matrix4,MeshStandardMaterial,DoubleSide} from 'three'
+import {churchFinishes} from '../../assets/materials/church.js'
 import {at,angle,k} from './atlas.js'
-import {buildZborovLandmarks,frames} from './heritage.js'
+import {places as frames,towerOffset} from './insideVillage.js'
 import {parishDoorLeaf} from './parishFinish.js'
 import {glazedDoor,innerDoor,cupPosition,lampPoint,westVault,vaultSegments} from './parishInterior.js'
 import {painter} from './villageCraft.js'
@@ -11,11 +12,11 @@ import {sculpture,sculptureMarks} from './parishSculpture.js'
 import {sideAnnex,westReturns} from './parishAnnex.js'
 
 export const entrance={halfWidth:1.30,spring:2.12,crown:3.47,front:1.08,floor:.116}
-const dimensions={
+export const dimensions={
  entrance,vaultX,sculpture,
  local:[0.7152556524279747,0.9235694881335965,0.6328914298911898],
  factor:0.8639186717046872,
- shift:-0.9577815571590649,
+ shift:towerOffset,
  // Tower level in the original asset, fitted level in the shared scene.
  knots:[
   [-1, -0.7152556524279747],
@@ -42,9 +43,6 @@ const dimensions={
  // Two arched lights in the sanctuary. LM-153 constrains their projection
  // from the nave. The depth of the splays and the outer faces are inferred.
  lancets:{z:-26.793,throat:-28.655,head:7.10,r:.186,centres:[-1.55,1.89]},
- clearance:true,
- gallery:true,
- fittings:true,
  spring:4.45,
  radius:2.97,
  rise:3.04,
@@ -143,28 +141,126 @@ function fold(vertices,side,inside){
  return out
 }
 
-export function parishGeometry({pigments=false}={}){
- const groups=buildZborovLandmarks({year:2026,ids:['margaret','chapel'],
-  parishDetail:pigments?{...dimensions,pigments}:dimensions})
- const returns=westReturns(frames[2])
- const parts=[['annex',returns],['church',groups[2]],['chapel',groups[3]],['annex',sideAnnex(frames[2],dimensions,{pigments})]]
- for(const side of [-1,1]){
-  parts.push([side>0?'right':'left',parishDoorLeaf(frames[2],side),side])
-  parts.push(['inner',innerLeaf(side),side])
- }
- const meshes=[]
- for(const [role,group,side] of parts)group.traverse(m=>{
-  if(!m.isMesh||m.name==='St Margaret · glass')return
-  const geo=m.geometry,vertices=Array.from(geo.attributes.position.array)
-  if(role!=='chapel'&&group!==returns)align(vertices,role==='annex')
-  const part={name:m.name,faces:Array.from(geo.index.array)}
-  // Keep the neutral export byte-identical. A finish pass needs the original
-  // linear pigments in the same vertex order after alignment and folding.
-  if(pigments)part.colours=geo.attributes.color.array
-  meshes.push({role:side?role+'Shut':role,...part,vertices})
-  if(side)meshes.push({role:role+'Folded',...part,vertices:fold(vertices,side,role==='inner')})
+export const parishFrame=new Matrix4().makeRotationY(-a-angle)
+ .multiply(new Matrix4().makeTranslation(-X,-h,-Z))
+
+// Preserve world-space placement and the receiver order of the bake.
+// The metric material coordinates use the same local frame as Cycles.
+export function parishMaterials(group,redraw){
+ const children=[]
+ group.traverse(mesh=>{
+  if(!mesh.isMesh)return
+  children.push(mesh)
+  const previous=mesh.material
+  mesh.material=new MeshStandardMaterial({side:DoubleSide,vertexColors:true})
+  if(previous.userData.clearPane){
+   mesh.material.userData.clearPane=true
+   mesh.material.depthWrite=false
+  }
+  previous.dispose()
  })
- return meshes
+ return churchFinishes('zborov',{children},g=>{
+  g.applyMatrix4(parishFrame)
+  g.computeVertexNormals()
+ },redraw)
+}
+
+// Build each batch once. The renderer uses the fitted float buffers, while
+// registration tools can observe the same vertices before float rounding.
+function fit(root,role,record,{returns=false,side,open}={}){
+ const meshes=[]
+ root.traverse(m=>{if(m.isMesh)meshes.push(m)})
+ for(const mesh of meshes){
+  // The new hinged leaves replace the old fixed pane across the opening.
+  if(mesh.name==='St Margaret · glass'){
+   mesh.removeFromParent()
+   mesh.geometry.dispose()
+   mesh.material.dispose()
+   continue
+  }
+  const g=mesh.geometry,{position,color}=g.attributes
+  let vertices=Array.from(position.array)
+  if(role!=='chapel'&&!returns)align(vertices,role==='annex')
+  const emit=(key,points)=>record?.({role:key,name:mesh.name,vertices:points,
+   faces:Array.from(g.index.array),colours:color.array})
+  if(side){
+   const folded=fold(vertices,side,role==='inner')
+   emit(role+'Shut',vertices)
+   emit(role+'Folded',folded)
+   if(open)vertices=folded
+   roleForDoor(mesh,role+(open?'Folded':'Shut'))
+  }else{
+   mesh.userData.role=role
+   emit(role,vertices)
+  }
+  if(role!=='chapel'){
+   position.array.set(vertices)
+   g.computeVertexNormals()
+   g.computeBoundingBox()
+   g.computeBoundingSphere()
+  }
+ }
+}
+function roleForDoor(mesh,role){
+ mesh.userData.role=role
+ if(mesh.name.endsWith(' · glass')){
+  Object.assign(mesh.material,{transparent:true,opacity:.19,depthWrite:false,roughness:.061})
+  mesh.material.userData.clearPane=true
+  mesh.material.onBeforeCompile=()=>{}
+ }
+}
+
+export function parishDoors(open,record){
+ const group=new Group()
+ for(const side of [-1,1]){
+  const outer=parishDoorLeaf(frames[2],side),inner=innerLeaf(side)
+  fit(outer,side>0?'right':'left',record,{side,open})
+  fit(inner,'inner',record,{side,open})
+  group.add(...outer.children,...inner.children)
+ }
+ return group
+}
+
+// Fit collision footprints with the same nonlinear site correction as the
+// walls. Keep the corners as a polygon as the mapping can shear a rectangle.
+function fitBody(body,annex){
+ const {x,z,y,y2,w,d,a}=body
+ const points=body.ring??[[1,1],[-1,1],[-1,-1],[1,-1]].map(([u,v])=>[
+  x+(u*w*Math.cos(a)+v*d*Math.sin(a))/2,z+(v*d*Math.cos(a)-u*w*Math.sin(a))/2])
+ const base=points.flatMap(([u,v])=>[u,y,v]),top=points.flatMap(([u,v])=>[u,y2,v])
+ align(base,annex)
+ align(top,annex)
+ const heights=arr=>points.map((_,i)=>arr[3*i+1])
+ return {landmark:'margaret',ring:points.map((_,i)=>[base[i*3],base[i*3+2]]),y:Math.min(...heights(base)),y2:Math.max(...heights(top))}
+}
+
+// Supply the actual fitted surfaces to the town footprint audit. The painter
+// emits the base geometry before alignment, including the old fixed pane.
+export function recordParish(root,recordFace){
+ root.traverse(m=>{
+  if(!m.isMesh)return
+  const p=m.geometry.attributes.position,key=m.name.split(' · ').at(-1)
+  const point=i=>[p.getX(i),p.getY(i),p.getZ(i)]
+  for(let i=0;i<p.count;i+=4)recordFace('51103422',key,point(i),point(i+1),point(i+2),point(i+3))
+ })
+}
+
+export function fitParish(church,chapel,bodies,solids,record){
+ const returns=church&&westReturns(frames[2])
+ if(church){
+  fit(returns,'annex',record,{returns:true})
+  fit(church,'church',record)
+  church.add(returns)
+  for(const body of bodies)solids.push(fitBody(body,false))
+ }
+ if(chapel)fit(chapel,'chapel',record)
+ if(church){
+  const annexBodies=[]
+  const annex=sideAnnex(frames[2],dimensions,annexBodies)
+  fit(annex,'annex',record)
+  church.add(annex)
+  for(const body of annexBodies)solids.push(fitBody(body,true))
+ }
 }
 
 // Points at the passage end of the vestibule. Use the same local mapping

@@ -1,3 +1,8 @@
+import {stoneFigure} from './church-carving.js';
+import {construction} from './batch.js';
+import {stElisabethSurfaces} from '../materials/st-elisabeth.js';
+import {churchFinishes} from '../materials/church.js';
+import {cathedralStone} from '../materials/kosice.js';
 // Košice Old Town frame. See places/sk/localities/kosice/landmarks/ke-elisabeth/2026/brief.md.
 // First-cycle height grids and roof parts constrain the silhouette. Profiles,
 // openings and the nave section are a provisional photo-based interpretation.
@@ -8,7 +13,7 @@ import {sacristy,sacristyReturn,northProjection} from './ke-elisabeth-sacristy.j
 import {choirStairs} from './ke-elisabeth-stairs.js';
 import {upperBay,southReturn,choirFacet,blindClerestory} from './ke-elisabeth-choir.js';
 import {westWindow,westGable,northGable,westPortal} from './ke-elisabeth-west.js';
-import {jambFigure,doorStraps,doorHead} from './ke-elisabeth-jambs.js';
+import {doorStraps,doorHead} from './ke-elisabeth-jambs.js';
 import {judgment,panel,canopy} from './ke-elisabeth-relief.js';
 import {southSteps} from './ke-elisabeth-steps.js';
 import {belfry,arcade} from './ke-elisabeth-belfry.js';
@@ -80,7 +85,7 @@ function relief(batch,f){
   // Close the recess behind the groups right down to the lintel.
   f.box(stone,base,0,6.25,.354,3.04,2.31,.37);
   f.arch(stone,0xb4a38e,0,5.16,.57,2.77,2.28,1.26,.11,trim);
-  const reliefFrame=batch.stoneFigure?{...f,stoneFigure:batch.stoneFigure}:f;
+  const reliefFrame={...f,stoneFigure};
   judgment(reliefFrame);
   for(const y of [5.12,6.121])f.box(stone,pale,0,y,.595,2.87,.09,.264);
   for(const s of [-1,1])for(let k=0;k<14;k++){
@@ -139,17 +144,15 @@ function relief(batch,f){
       f.box(stone,trim,a,.649,d+w*.939,.049,.139,.089);
       f.box(stone,base,a,y+h+.411,d+w*.773,.032,.726,.099);
     }
-    if(batch.stoneFigure){
-      batch.stoneFigure(f,u,y,d+.026,h,i>0?-1:1,'fold',i);
-      // Narrow shafts run through the full height of each support.
-      for(const side of [-1,1]){
-        const a=u+side*w*.81;
-        moulding(f,stone,base,t=>[a,.601+t*(y-.648)],d+w*.74,.033,2,8);
-        for(const b of [.617,.726,y-.36,y-.101])f.box(stone,trim,a,b,d+w*.754,.077,.039,.077);
-        for(let j=0;j<5;j++)
-          floralBoss(f,stone,pale,a,y+h+.116+j*.082,d+.228,.038,5);
-      }
-    }else jambFigure(f,u,y,d+.018,h,i);
+    stoneFigure(f,u,y,d+.026,h,i>0?-1:1,'fold',i);
+    // Narrow shafts run through the full height of each support.
+    for(const side of [-1,1]){
+      const a=u+side*w*.81;
+      moulding(f,stone,base,t=>[a,.601+t*(y-.648)],d+w*.74,.033,2,8);
+      for(const b of [.617,.726,y-.36,y-.101])f.box(stone,trim,a,b,d+w*.754,.077,.039,.077);
+      for(let j=0;j<5;j++)
+        floralBoss(f,stone,pale,a,y+h+.116+j*.082,d+.228,.038,5);
+    }
     for(let j=-1;j<=1;j++){
       const a=u+j*.124,b=y+h+.072;
       f.arch(stone,base,a,b,d+.171,.12,.421,.141,.031,trim);
@@ -1360,7 +1363,8 @@ function steepRoof(f,length){
   }
 }
 
-export function buildStElisabethCathedral(batch){
+export function buildStElisabethCathedral(input){
+  const batch=stElisabethSurfaces(input);
   const d=elevation(batch);
   identify(batch,'exterior.aisles');
   for(const chain of aisles)aisle(batch,chain);
@@ -1554,4 +1558,17 @@ function crossingSpire(batch){
       }
     }
   }
+}
+
+export function assembleLandmark(root,{materials=true,redraw}={}){
+  root.name||='St Elisabeth';
+  const batch=construction({exteriorFinishes:(key,id)=>key==='dressedCourse'||key==='carvedStone'||
+    (key==='glass'&&id.endsWith('.exterior.apse'))});
+  buildStElisabethCathedral(batch);
+  batch.finish(root,null,{label:root.name});
+  cathedralStone(root);
+  // Preserve the transparent vestibule screen even in a clay review.
+  const screen=root.children.find(mesh=>mesh.name.endsWith(' · glazing'));
+  screen.material.opacity=.17;
+  return {root,dispose:materials?churchFinishes('kosice',root,undefined,redraw):undefined};
 }

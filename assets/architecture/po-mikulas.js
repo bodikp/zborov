@@ -1,3 +1,10 @@
+import {applyPresovGlass} from '../materials/presov.js';
+import {construction} from './batch.js';
+import {churchFinishes} from '../materials/church.js';
+import {north as northWing} from './mikulas-north.js';
+import {tower} from './mikulas-tower.js';
+import {hall,piercedWall,furnishings} from './mikulas-interior.js';
+import {stNicholasSurfaces} from '../materials/st-nicholas.js';
 import {elevation,hip,turn,wall} from './stonework.js';
 import {chalk,course,door,face,gold,iron,light,local,stone} from './presov-masonry.js';
 import {southPortal} from './presov-portals.js';
@@ -40,7 +47,7 @@ function clock(f,x,y,z){
 
 // Large sheets change colour across the south face of the main spire in
 // 131418389. The exact course count and distribution of repairs are inferred.
-function steeple(b,x,z,y,r,h,finishes=false){
+function steeple(b,x,z,y,r,h){
   const main=r>2;
   turn(b,x,z,[[y,r*1.04],[y+.22,r*1.04,iron,'metal'],[y+.43,r,copper,'patinatedSheet']],8,pi/8);
   const courses=main?34:13;
@@ -61,11 +68,7 @@ function steeple(b,x,z,y,r,h,finishes=false){
         const c=band?0x4e5152:oxide<-.54?0x79807a:oxide>.68?0xa9afa3:0x939e94;
         const shade=.94+.059*Math.cos(seed*7)+.046*Math.sin(i+5*j);
         f.quad('patinatedSheet',c,p(t,l),p(t,q),p(v,q),p(v,l),[shade*.81,shade*.82,shade,shade]);
-        // At street distance the folded seams are much smaller than a
-        // pixel. Carry their shade on the panels in the finish pass.
-        if(!finishes)f.quad('metal',0x35453e,p(t,l),p(t,l,.027),p(v,l,.027),p(v,l));
       }
-      if(!finishes)f.quad('patinatedSheet',0x475753,p(t,-1,.012),p(t,1,.012),p(t+.023/courses,1,.013),p(t+.023/courses,-1,.013));
     }
   }
   turn(b,x,z,[[y+h,.056],[y+h+.18,.16,gold],[y+h+.46,.05,gold],[y+h+1,.035,iron]],8,pi/8);
@@ -74,17 +77,16 @@ function steeple(b,x,z,y,r,h,finishes=false){
   f.box('metal',iron,x,y+h+1.08,z,.58,.066,.082);
 }
 
-// The street uses closed walls. The optional detailed parts open the
-// same shell for the nave, porches and tower stair, including their roofs.
-export function buildStNicholasCoCathedral(batch,detail=null){
+export function buildStNicholasCoCathedral(input,{southDoorOpen=false}={}){
+  const batch=stNicholasSurfaces(input);
   const name='landmark.sk.presov.mikulas';
   const b=local(batch,stNicholasFrame.toSite),f=elevation(b);
   b.part(name+'.hall');
   const h=17.7;
-  if(detail){
+  {
     const westWall=elevation(b,wall(-19,0,pi/2));
-    detail.piercedWall(westWall,-13.5,-5,h,[[-9.41,3.46,2.62,11.43]]);
-    detail.piercedWall(westWall,5,13.5,h,[[9.41,3.46,2.62,11.43]]);
+    piercedWall(westWall,-13.5,-5,h,[[-9.41,3.46,2.62,11.43]]);
+    piercedWall(westWall,5,13.5,h,[[9.41,3.46,2.62,11.43]]);
     // Terminate the west roof inside the tower masonry. An uninterrupted
     // slope here would cross the bell stair on the inside.
     const top=29-5*11.3/14;
@@ -100,9 +102,6 @@ export function buildStNicholasCoCathedral(batch,detail=null){
     }
     f.quad('clay',clay,[13.5,h,14],[13.5,h,0],[12,29,0],[12,29,0]);
     f.quad('clay',clay,[-19.5,h,-14],[-19.5,h,14],[join,top,5],[join,top,-5]);
-  }else{
-    f.box('render',chalk,-3,h/2,0,32,h,27);
-    hip(f,'clay',clay,-3,0,33,28,h,11.3,30);
   }
   // Let the mipmapped clay texture carry the fine tile courses. Reserve
   // geometry for the heavier ridge tiles and the zinc gutter at each eave.
@@ -112,7 +111,7 @@ export function buildStNicholasCoCathedral(batch,detail=null){
       f.quad('clay',j%3?0x91402a:0xa4492e,p(0,k),p(.398,k),p(.398,k+1),p(0,k+1));
     }
   }
-  if(!detail)f.box('metal',0x624436,-3,h-.04,-14,33,.137,.158);
+
   f.box('metal',0x624436,-3,h-.04,14,33,.137,.158);
   // Small roof lights, chimney cap and the cross above the south porch.
   for(const [x,d] of [[-12.9,11.64],[-3.31,10.87],[-1.9,.84]]){
@@ -125,48 +124,40 @@ export function buildStNicholasCoCathedral(batch,detail=null){
     f.box('metal',iron,-5.27,21.184,15.46,.643,.048,.06);
     f.ring('metal',gold,-5.27,21.184,15.49,.081,.033,16);
   }
-  for(const s of detail?[1]:[-1,1]){
-    const d=elevation(b,wall(0,s*13.5,s>0?0:pi));
+  {
+    const d=elevation(b,wall(0,13.5,0));
     for(const [y,w,t] of [[.76,1.52,.27],[1.61,.18,.42],[h-.36,.26,.38],[h-.12,.18,.57]])
-      course(d,stone,-s*3,y,32,w,t,y<2?(s<0?[9.7,1.22]:detail?[-5.27,2.37]:null):null);
+      course(d,stone,-3,y,32,w,t,y<2?[-5.27,2.37]:null);
     // The southern recess continues above the paired doors into the oratory.
-    const holes=s<0?[[9.7,0,2.32,3.95,1.12,0]]:[[-5.27,0,4.74,15.41,2.79,0]];
-    for(const x of [-15.8,-9.7,-3.6,2.5,8.6]){
-      if(s<0&&x===-9.7){
-        light(d,-x,6.64,2.78,8.38,0,0xb5916d,true);
-        continue;
-      }
-      if(s<0||(x!==-3.6&&x!==-15.8)){
-        holes.push([s*x,3.4,2.78,11.62]);
-        light(d,s*x,3.4,2.78,11.62,0,0xb5916d,true);
-      }
+    const holes=[[-5.27,0,4.74,15.41,2.79,0]];
+    for(const x of [-9.7,2.5,8.6]){
+      holes.push([x,3.4,2.78,11.62]);
+      light(d,x,3.4,2.78,11.62,0,0xb5916d,true);
     }
-    detail?.piercedWall(d,s<0?-13:-19,s<0?19:13,h,holes);
-    for(const x of [-18.9,-12.8,-6.7,-.6,5.5,11.6]){
-      if(detail&&s>0&&x===-6.7)continue; // This bay opens into the porch.
-      d.box('bandStone',0xb19873,s*x,7.76,.57,1.04,15.52,1.31);
-      for(let k=0;k<4;k++)d.box('bandStone',stone,s*x,1.54+k*4.55,.62,1.18,.22,1.57);
-      d.quad('bandStone',stone,[s*x-.52,15.5,1.23],[s*x+.52,15.5,1.23],[s*x+.52,16.8,0],[s*x-.52,16.8,0]);
+    piercedWall(d,-19,13,h,holes);
+    // Leave the bay into the porch free.
+    for(const x of [-18.9,-12.8,-.6,5.5,11.6]){
+      d.box('bandStone',0xb19873,x,7.76,.57,1.04,15.52,1.31);
+      for(let k=0;k<4;k++)d.box('bandStone',stone,x,1.54+k*4.55,.62,1.18,.22,1.57);
+      d.quad('bandStone',stone,[x-.52,15.5,1.23],[x+.52,15.5,1.23],[x+.52,16.8,0],[x-.52,16.8,0]);
     }
   }
-  for(const s of detail?[1]:[-1,1]){
-    f.box('metal',0x6d6657,-3,h-.09,s*13.87,32.28,.19,.18);
-    for(const x of [-18.16,10.86]){
-      f.box('metal',0x82715f,x,8.89,s*13.68,.144,17.44,.142);
-      f.box('metal',iron,x,1.06,s*13.68,.198,2.12,.196);
-      for(let j=0;j<8;j++)f.box('metal',iron,x,j*2.03+1.87,s*13.68,.223,.065,.197);
-    }
+  f.box('metal',0x6d6657,-3,h-.09,13.87,32.28,.19,.18);
+  for(const x of [-18.16,10.86]){
+    f.box('metal',0x82715f,x,8.89,13.68,.144,17.44,.142);
+    f.box('metal',iron,x,1.06,13.68,.198,2.12,.196);
+    for(let j=0;j<8;j++)f.box('metal',iron,x,j*2.03+1.87,13.68,.223,.065,.197);
   }
   b.part(name+'.chancel');
   // Walk one continuous eave, clockwise from the south side. Separate
   // eastern hips spring from the same valley, above a closed wall return.
   const polygon=[[13,13.5],[20.14,13.5],[23.18,9.35],[23.18,4.84],[25.55,2.42],
     [25.55,-1.85],[22.81,-6.51],[17.82,-9.59],[15.78,-12.81],[13,-13.5]];
-  const south=[17.81,24.04,8.78],north=[13.6,24.52,-8.33],central=[18.83,25.82,-1.05];
-  const valley=[13,25.25,4.59],back=[13,25.25,-5.51];
+  const south=[17.81,24.04,8.78],central=[18.83,25.82,-1.05];
+  const valley=[13,25.25,4.59];
   const eave=i=>[polygon[i][0],h,polygon[i][1]];
-  for(let i=0;i<(detail?3:polygon.length-1);i++){
-    const a=polygon[i],q=polygon[i+1],{f:d,w}=face(b,a,q,h,chalk,stone,null,false,detail?.piercedWall);
+  for(let i=0;i<3;i++){
+    const a=polygon[i],q=polygon[i+1],{f:d,w}=face(b,a,q,h,chalk,stone,null,false,piercedWall);
     if(w>3.7)light(d,w/2,3.08,Math.min(2.84,w*.56),11.64,0,0x986c4c,true);
     if(i>0){
       d.box('dressedCourse',stone,.08,7.78,.51,.98,15.56,1.38);
@@ -174,17 +165,14 @@ export function buildStNicholasCoCathedral(batch,detail=null){
       d.quad('patinatedSheet',0x688577,[-.47,15.55,1.34],[.63,15.55,1.34],[.63,16.65,0],[-.47,16.65,0]);
       d.box('metal',0x706553,.72,7.5,.16,.097,15,.095);
     }
-    const peak=i<3?south:i<7?central:north;
+    const peak=south;
     f.quad('clay',clay,eave(i),eave(i+1),peak,peak);
     d.box('metal',0x615347,w/2,h-.04,.24,w,.152,.126);
   }
   const ridge=[11.88,29.02,0];
   // The detailed roof closes against the stepped choir instead of a third high hip.
-  const links=detail?[]:[[eave(7),north,back],[back,central,eave(7)],[eave(9),back,north]];
-  const ties=detail?[]:[[ridge,central,back]];
-  const ends=detail?[]:[[ridge,back,eave(9)]];
   for(const [a,b,c] of [[eave(3),central,valley],[valley,south,eave(3)],[eave(0),south,valley],
-    ...links,[ridge,valley,central],...ties,[ridge,eave(0),valley],...ends]){
+    [ridge,valley,central],[ridge,eave(0),valley]]){
     f.quad('clay',clay,a,b,c,c);
   }
   // Dark ridge turret, distinct from Trojica's open lantern.
@@ -200,52 +188,30 @@ export function buildStNicholasCoCathedral(batch,detail=null){
     [18.94,.03,clay,'clay']],12);
   turn(b,.08,13.82,[[8.13,1.6],[8.29,1.6,stone],[8.41,1.5,stone]],12);
   for(const y of [2.11,4.37,6.79,9.61,12.22,14.96])f.pane('glass',iron,.08,y,15.29,.244,.72);
-  if(detail)detail.north(b,polygon,light);
-  else{
-    f.box('render',chalk,8.56,3.53,-14.3,7.46,7.06,1.83);
-    hip(f,'clay',clay,8.56,-14.44,7.91,2.35,7.06,1.31,6);
-    const annex=elevation(b,wall(8.56,-15.215,pi));
-    annex.box('bandStone',stone,0,.61,0,7.51,1.22,.38);
-    for(const y of [1.27,6.69,6.94])annex.box('carvedStone',stone,0,y,0,7.72,.15,.49);
-    for(const x of [-3.44,3.44])annex.box('bandStone',stone,x,3.48,.04,.41,6.96,.24);
-    const porch=elevation(b,wall(-9.7,-15.7,pi));
-    for(const x of [-1.7,1.7]){
-      porch.box('bandStone',stone,x,2.42,-1.18,.47,4.84,.46);
-      porch.box('bandStone',stone,x,.38,-1.18,.68,.76,.61);
-      porch.box('bandStone',stone,x,4.52,-1.18,.68,.38,.61);
-    }
-    porch.box('render',chalk,0,4.94,-1.35,4.13,.66,2.43);
-    porch.box('bandStone',stone,0,5.18,-1.39,4.34,.19,2.71);
-    porch.box('boards',0x693921,0,5.27,-1.39,4.47,.09,2.9);
-    for(const x of [-1.7,1.7])porch.box('bandStone',stone,x,4.59,-1.42,.49,.18,2.21);
-    hip(porch,'clay',clay,0,-1.39,4.46,2.9,5.27,1.16,2.1);
-    door(porch,0,2.12,3.79,stone,-2.17);
-  }
+  northWing(b,polygon,light);
   b.part(name+'.porch');
   // One high, five-light south entrance bay. The sill, masonry spandrel,
   // round oculus and single door are visible together in PO-WM-153985168.
   const bay=elevation(b,wall(-5.27,17.63));
-  if(detail){
-    for(const sign of [-1,1])bay.box('render',chalk,sign*3.33,8.86,-2.15,detail.finishes?.726:.78,17.72,4.3);
+  {
+    for(const sign of [-1,1])bay.box('render',chalk,sign*3.33,8.86,-2.15,.726,17.72,4.3);
     // Meet the inlaid nave pavement at z=13.45. A 120 mm overlap
     // between coplanar top faces made a black line across the sill.
     bay.box('bandStone',stone,0,.12,-2.09,6,.24,4.18);
-    detail.piercedWall(bay,-3,3,6.14,[[0,0,4.58,5.31,1.83,0]],.64);
-    detail.piercedWall(bay,-3,3,17.72,[[0,7.76,3.19,8.22,3.19*.59,5]],.64,6.14);
-  }else{
-    bay.box('render',chalk,0,8.86,-2.15,7.44,17.72,4.3);
+    piercedWall(bay,-3,3,6.14,[[0,0,4.58,5.31,1.83,0]],.64);
+    piercedWall(bay,-3,3,17.72,[[0,7.76,3.19,8.22,3.19*.59,5]],.64,6.14);
   }
   hip(bay,'clay',0x843122,0,-2.17,7.78,5.06,17.72,2.79,2.08);
   bay.box('metal',0x59443b,0,17.77,.338,7.88,.155,.18);
   bay.box('bandStone',stone,0,17.61,0,7.81,.19,.58);
-  if(detail){
+  {
     // Recess the same pair of leaves between the two porch faces. The
     // photographed outer step is 20 mm above the inner pavement.
     const course=(x,y,w,h)=>bay.box('dressedCourse',0xd4b697,x,y,-.15,w,h,.46);
     for(const s of [-1,1])course(s*2.145,1.505,1.82,3.01);
     course(0,5.175,6.11,4.33);
     course(0,.13,2.47,.26);
-  }else bay.box('dressedCourse',0xd4b697,0,3.67,0,6.11,7.34,.16);
+  }
   bay.box('bandStone',stone,0,7.41,.075,6.4,.17,.42);
   light(bay,0,7.76,3.19,8.22,0,0xbe9d80,true,5);
   for(const s of [-1,1]){
@@ -257,8 +223,12 @@ export function buildStNicholasCoCathedral(batch,detail=null){
     bay.quad('bandStone',stone,[s*3.26-.46,16.71,1.23],[s*3.26+.46,16.71,1.23],
       [s*3.26+.46,17.43,-.1],[s*3.26-.46,17.43,-.1]);
   }
-  southPortal(bay,!!detail);
-  if(detail){
+  // Swing the west leaf into the porch. The carved face, reverse and
+  // hardware share a hinge and clear the same route as the inner doors.
+  const front=(x,y,d)=>bay.point(-1.174+(d-.212),y,.212-(x+1.174));
+  const swing=southDoorOpen?elevation(b,front):null;
+  southPortal(bay,swing);
+  {
     // Plain reverse inferred from the external joinery. No evidence
     // for the detail on the concealed faces.
     b.part(name+'.porch.leaves');
@@ -267,8 +237,9 @@ export function buildStNicholasCoCathedral(batch,detail=null){
     inner.box('varnishedWood',0x382124,0,3.01,.392,2.55,.128,.138);
     for(const s of [-1,1]){
       inner.box('varnishedWood',0x382124,s*1.21,1.635,.19,.134,2.75,.543);
-      inner.box('varnishedWood',0x382124,s*.618,1.635,-.075,1.234,2.75,.268);
-      inner.box('varnishedWood',0x382124,s*.599,1.635,.069,1.117,2.617,.022);
+      const face=swing&&s>0?elevation(b,(x,y,d)=>front(-x,y,-d)):inner;
+      face.box('varnishedWood',0x382124,s*.618,1.635,-.075,1.234,2.75,.268);
+      face.box('varnishedWood',0x382124,s*.599,1.635,.069,1.117,2.617,.022);
     }
     inner.box('varnishedWood',0x382124,0,1.635,.079,.065,2.75,.084);
     b.part(name+'.porch');
@@ -286,14 +257,14 @@ export function buildStNicholasCoCathedral(batch,detail=null){
   }
   b.part(name+'.tower');
   const x=-20.66,r=5;
-  if(detail){
-    detail.tower(b);
+  {
+    tower(b);
     b.part(name+'.tower');
-  }else f.box('render',chalk,x,22.5,0,10,45,10);
+  }
   for(let j=0;j<4;j++){
     const d=elevation(b,wall(x,0,pi*j/2));
     for(const [y,th,depth] of [[.6,1.2,.18],[17.4,.23,.29],[26,.24,.25],[32.2,.37,.45],[37.6,.31,.32],[42.2,.3,.43],[42.6,.36,.73],[45.5,.37,.89]])
-      if(detail&&y<2&&(j===1||j===3)){
+      if(y<2&&(j===1||j===3)){
         for(const s of [-1,1])d.box('bandStone',stone,s*3.395,y,r,3.59,th,depth);
       }else d.box('bandStone',y>42?0x695949:stone,0,y,r,10.38,th,depth);
     for(const sign of [-1,1]){
@@ -392,7 +363,7 @@ export function buildStNicholasCoCathedral(batch,detail=null){
     light(west,s*9.41,3.46,2.62,11.43,0,0xba997a,true);
   }
   // Small stair and stone corner strips on the tower's southern return.
-  if(detail){
+  {
     // The stair cap abuts the south wall. Trim its hidden return to keep
     // the top tread and the doorway into the tower clear.
     const stairCap={quad(m,c,...args){
@@ -410,15 +381,11 @@ export function buildStNicholasCoCathedral(batch,detail=null){
     turn(stairCap,-20.15,5.11,[[11.75,1.3],[11.98,1.42,stone],
       [13.7,.12,iron,'patinatedSheet'],[14,.06,iron]],8);
     for(const y of [5.06,8.17,10.84])f.pane('glass',iron,-20.15,y,6.33,.31,.84);
-    detail.hall(b,polygon);
-    detail.furnishings(b,batch);
-  }else{
-    turn(b,-20.15,5.11,[[0,1.3],[11.75,1.3,0xe3d7be,'render'],[11.98,1.42,stone],
-      [13.7,.12,iron,'patinatedSheet'],[14,.06,iron]],8);
-    for(const y of [2,5.06,8.17,10.84])f.pane('glass',iron,-20.15,y,6.33,.31,.84);
+    hall(b,polygon);
+    furnishings(b,southDoorOpen);
   }
   b.part(name+'.spire');
-  steeple(b,x,0,46.24,5.14,23.66,detail?.finishes);
+  steeple(b,x,0,46.24,5.14,23.66);
   for(const u of [-4.31,4.31])for(const v of [-4.31,4.31]){
     turn(b,x+u,v,[[41.63,.61],[42,.81,stone],[42.22,1.193,0x796656],
       [42.41,1.25,0x514335],[42.66,1.16,0x897664],[43.01,1.14,0x9a8576],
@@ -430,6 +397,17 @@ export function buildStNicholasCoCathedral(batch,detail=null){
       for(let j=0;j<5;j++)g.box('metal',0x63584d,0,43.63+j*.151,1.083,.57,.082,.071);
       g.box('carvedStone',0xa79681,0,43.401,1.086,.79,.122,.172);
     }
-    steeple(b,x+u,v,46,1.22,7.78,detail?.finishes);
+    steeple(b,x+u,v,46,1.22,7.78);
   }
+}
+
+// Paving records the edges around the church in the town. The site frame,
+// sculpture, altar fields and furniture are identical in the Lab.
+export function assembleLandmark(root,{materials=true,collect,redraw,southDoorOpen=false}={}){
+  root.name||='St Nicholas';
+  const batch=construction();
+  buildStNicholasCoCathedral(collect?collect(batch):batch,{southDoorOpen});
+  batch.finish(root,null,{label:root.name});
+  applyPresovGlass(root);
+  return {root,dispose:materials?churchFinishes('presov',root,stNicholasFrame.toLocalGeometry,redraw):undefined};
 }

@@ -1,3 +1,4 @@
+import {stNicholasFrame} from '../assets/architecture/mikulas-frame.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resolveFront} from '../assets/architecture/townhouse.js';
@@ -50,6 +51,17 @@ test('Neptune, both doors of Holy Trinity, the crossing and museum connect in bo
   }
   body.move(10,-5);
   assert(Math.hypot(body.eye[0]-49.7,body.eye[2]-86.61)>4);
+  // Walk through the outer and inner leaves, cross the pews to the
+  // central aisle and return. The side doors of the north porch stay shut.
+  const aisle=[[-5.74,20],[-5.74,16.5],[-5.99,14.7],[-5.99,11],[-5.6,4.5],[-5.6,0]]
+    .map(([x,z])=>{const [a,,b]=stNicholasFrame.toSite(x,0,z);return [a,b]});
+  const visitor=pedestrian(support,aisle[0]);
+  for(const [x,z] of [...aisle,...aisle.slice().reverse()]){
+    const [a,,b]=visitor.eye;
+    visitor.move(x-a,z-b);
+    const [u,,v]=visitor.eye;
+    assert(Math.hypot(u-x,v-z)<.001,'south entrance blocked at '+stNicholasFrame.toLocal(u,0,v));
+  }
   model.dispose();
 });
 

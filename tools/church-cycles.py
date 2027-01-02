@@ -10,7 +10,7 @@ import _cycles
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'packages/renderer'))
-from cycles_common import denoise, orient, output_guides, setup, use_view, world
+from cycles_common import window_lights, denoise, orient, output_guides, setup, use_view, world
 
 directory, *ids = sys.argv[sys.argv.index('--') + 1:]
 out = Path(directory)
@@ -170,16 +170,7 @@ sun = add('Daylight', bpy.data.lights.new('Sun', 'SUN'))
 sun.data.energy = 4.15
 sun.data.angle = .035
 sun.data.color = (1, .893, .739)
-for i, light in enumerate(job['lights']):
-    pane = add(f'Daylight {i}', bpy.data.lights.new('Window', 'AREA'))
-    pane.location = world(light['at'])
-    pane.rotation_euler = (world(light['target']) - pane.location).to_track_quat('-Z', 'Y').to_euler()
-    pane.data.energy = light['power']
-    pane.data.color = light['rgb']
-    pane.data.size = light['size']
-    if job['site'] == 'zborov':
-        # Keep the proxy window lights out of the reflection in the vestibule.
-        pane.visible_glossy = False
+window_lights(add, job['lights'], hide_reflections=job['site'] == 'zborov')
 camera = add('Visitor', bpy.data.cameras.new('Visitor'))
 scene.camera = camera
 camera.data.clip_start = .025

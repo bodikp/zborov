@@ -24,7 +24,7 @@
     {"id":"presov","tourFile":"presov.json","route":"presov-route.json","era":2026,"name":"Prešov","start":"neptune","cover":"west",
      "description":{"sk":"Objavte Neptúnovu fontánu, park a Konkatedrálu sv. Mikuláša.","en":"Explore Neptune’s Fountain, the park and St Nicholas Co-Cathedral."},
      "parameters":{"survey":true},"landmarks":["neptune","park","west","museum"],
-     "bindings":{"interiorDetail":"assets/architecture/mikulas-detail#stNicholasDetail","view":"packages/world/presov-view#presovView","decorate":"packages/world/presov-view#presovScene","compose":"assets/scenes/presov#compose","ground":"packages/world/presov#streetGround","grade":"packages/world/presov-terrain#grade","drape":"packages/world/presov-terrain#drape"}},
+     "bindings":{"view":"packages/world/presov-view#presovView","decorate":"packages/world/presov-view#presovScene","compose":"assets/scenes/presov#compose","ground":"packages/world/presov#streetGround","grade":"packages/world/presov-terrain#grade","drape":"packages/world/presov-terrain#drape"}},
     {"id":"dlha-luka","tourFile":"dlha-luka.json","era":2026,"name":"Dlhá Lúka","start":"panska","cover":"anna",
      "description":{"sk":"Od lávky na Pánskej po Kostolnej až ku kostolu sv. Anny.","en":"Follow Kostolná from the Pánska footbridge to St Anne’s Church."},
      "properties":"properties.json","landmarks":["panska","anna"],

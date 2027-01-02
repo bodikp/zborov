@@ -1,3 +1,4 @@
+import {medallionGroup} from './church-carving.js';
 // Furnishings wrap the nave axis. Detached studies below the north aisle and
 // in the tall tower use provisional levels. They do not imply a surveyed route.
 import {identify} from './ke-elisabeth-parts.js';
@@ -112,22 +113,17 @@ function medallion(batch){
   const pt=(t,r)=>[Math.sin(t)*r,y+1.37*Math.cos(t)*r];
   for(let j=0;j<48;j++){
     const a=tau*j/48,b=tau*(j+1)/48;
-    if(batch.medallionGroup){
-      // Enamel field beneath two rolled edges. Keep the studs clear of
-      // the base on both sides of the hanging frame.
-      for(const side of [-1,1]){
-        const g=(t,r,w)=>[...pt(t,r),w*side];
-        const profile=[[.888,0],[.899,.037,0x704323],[.914,.05,0xc88a38],
-          [.94,.037,0x855023],[.95,.007,0x432818],[1.099,.007,0x17293e],
-          [1.107,.035,0x412319],[1.124,.048,0xbb7c2c],[1.144,.039,0x8a5627],[1.162,0,0x5b311e]];
-        for(let i=1;i<profile.length;i++){
-          const [r,d]=profile[i-1],[q,w,c]=profile[i];
-          f.quad(i===5?'polychrome':'burnishedSheet',c,g(a,r,d),g(b,r,d),g(b,q,w),g(a,q,w));
-        }
+    // Enamel field beneath two rolled edges. Keep the studs clear of
+    // the base on both sides of the hanging frame.
+    for(const side of [-1,1]){
+      const g=(t,r,w)=>[...pt(t,r),w*side];
+      const profile=[[.888,0],[.899,.037,0x704323],[.914,.05,0xc88a38],
+        [.94,.037,0x855023],[.95,.007,0x432818],[1.099,.007,0x17293e],
+        [1.107,.035,0x412319],[1.124,.048,0xbb7c2c],[1.144,.039,0x8a5627],[1.162,0,0x5b311e]];
+      for(let i=1;i<profile.length;i++){
+        const [r,d]=profile[i-1],[q,w,c]=profile[i];
+        f.quad(i===5?'polychrome':'burnishedSheet',c,g(a,r,d),g(b,r,d),g(b,q,w),g(a,q,w));
       }
-    }else{
-      for(const [r,w,c] of [[1.13,.08,gold],[1.02,.153,0x1b365a],[.918,.063,gold]])
-        f.strip(metal,c,pt(a,r),pt(b,r),0,w);
     }
     const ray=(t,side)=>{
       const curl=j%2?.039*Math.sin(t*2*pi):0;
@@ -148,27 +144,7 @@ function medallion(batch){
       }
     }
   }
-  if(batch.medallionGroup)return batch.medallionGroup(f,y);
-  turn(batch,x,axis,[[y-1.24,0],[y-1.16,.201,0x263548,metal],[y-.98,.274,0x36475b,metal],[y-.78,.23,gold,metal],
-    [y-.73,.33,0x902618,'joinery'],[y+.05,.17,0xbf3820,'joinery'],[y+.47,.32,gold,metal],
-    [y+.57,.11,bronze,'joinery'],[y+.74,.173,0xefbd89,'joinery'],[y+.91,.1,bronze,'joinery'],
-    [y+1.03,.15,gold,metal]],10);
-  for(const s of [-1,1]){
-    // Face both ways along the aisle. The Child is to the viewer's right.
-    for(let i=0;i<8;i++){
-      const edge=(j,t)=>[s*((j-4)*(.095-.053*t)+.076*Math.sin(t*pi)),y-.762+t*1.119,
-        s*(.253-.006*(j-4)**2+.039*(j%2))];
-      f.quad('joinery',i===2?gold:i%2?0x913322:0x71241b,edge(i,0),edge(i+1,0),edge(i+1,1),edge(i,1));
-    }
-    f.strip(metal,gold,[s*.18,y+.39],[s*.42,y+.19],s*.191,.116);
-    f.strip(metal,gold,[s*.42,y+.2],[s*.28,y+.52],s*.191,.092);
-    f.strip(metal,gold,[s*.13,y+.12],[-s*.24,y-.72],.31*s,.064);
-    f.ring(metal,gold,0,y+.737,s*.097,.244,.023,21);
-    f.box(metal,gold,-s*.427,y+.174,s*.118,.032,.972,.039);
-    turn(batch,x-s*.291,axis+.264*s,[[y+.051,.042],[y+.26,.1,gold,metal],[y+.34,.048,bronze,metal],
-      [y+.43,.091,0xf7c49b,'joinery'],[y+.54,.042,gold,metal]]);
-    f.ring(metal,gold,s*.264,y+.47,.29*s,.143,.022,16);
-  }
+  medallionGroup(f,y);
 }
 
 // Separate folds over the crown and the drop down the end of the lid.

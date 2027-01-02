@@ -44,6 +44,7 @@ async function subject(api,selection,context){
   }
   if(entry.module){
     const mod=await import('./'+entry.module);
+    if(mod.assembleLandmark)return mod.assembleLandmark(root,{redraw:context.notify});
     const b=construction(),lib=civicLibrary();
     const draw=mod[builder];
     if(typeof draw!=='function')throw Error('Missing model builder '+builder);
