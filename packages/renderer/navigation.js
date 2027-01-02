@@ -237,14 +237,14 @@ export function motionPad(pad,rise,sink,{stick,lift,start=()=>{}}){
   for(const b of [rise,sink])if(b)b.onpointerdown=b.onpointerup=b.onpointercancel=b.onlostpointercapture=b.onblur=b.onkeydown=b.onkeyup=null
  }
 }
-export function lookGestures(el,{signal,enabled,dragScene,interrupt,turn,pan,pinch,dolly,move,request,tap,approach}){
+export function lookGestures(el,{signal,enabled,dragScene,interrupt,turn,pan,pinch,dolly,move,request,tap,approach,pair}){
  const fingers=new Map()
  let drag=null,lastTap=null,candidate=null
  const gesture=()=>{
   const [a,b]=fingers.values()
   if(!a)return null
   if(!b)return {x:a.x,y:a.y,span:0,pan:a.pan}
-  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:Math.hypot(a.x-b.x,a.y-b.y),pan:true}
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:Math.hypot(a.x-b.x,a.y-b.y),angle:Math.atan2(b.y-a.y,b.x-a.x),pan:true}
  }
  const cancelTap=()=>{candidate=lastTap=null}
  el.addEventListener('contextmenu',e=>{if(enabled())e.preventDefault()},{signal})
@@ -258,7 +258,8 @@ export function lookGestures(el,{signal,enabled,dragScene,interrupt,turn,pan,pin
   }
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.button===2||e.button===1})
   drag=gesture()
-  if(drag.span>0)pinch(drag.x,drag.y)
+  if(pair&&fingers.size===2)pair.start(drag)
+  else if(drag.span>0)pinch(drag.x,drag.y)
  },{signal})
  el.addEventListener('pointermove',e=>{
   if(!drag||!fingers.has(e.pointerId)||!enabled())return
@@ -269,6 +270,7 @@ export function lookGestures(el,{signal,enabled,dragScene,interrupt,turn,pan,pin
     if(Math.hypot(a.x-candidate.x,a.y-candidate.y)<(e.pointerType==='touch'?6:3))return
     cancelTap()
   }
+  if(pair&&fingers.size===2){pair.update(now);drag=now;return}
   if(dx||dy)move()
   const sign=dragScene()?-1:1
   if(now.span>3&&drag.span>3)dolly(now.x,now.y,now.span/drag.span)
@@ -278,6 +280,7 @@ export function lookGestures(el,{signal,enabled,dragScene,interrupt,turn,pan,pin
  },{signal})
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,e=>{
   if(!fingers.delete(e.pointerId))return
+  if(fingers.size===1)pair?.end(ev==='pointerup')
   if(candidate?.id===e.pointerId&&ev==='pointerup'&&e.timeStamp-candidate.t<325&&Math.hypot(candidate.x-e.clientX,candidate.y-e.clientY)<14){
     if(approach&&lastTap&&lastTap.type===e.pointerType&&e.timeStamp-lastTap.t<450&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){
       move();approach(e.clientX,e.clientY);lastTap=null
@@ -298,7 +301,7 @@ export function lookGestures(el,{signal,enabled,dragScene,interrupt,turn,pan,pin
   dolly(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.deltaMode?.038:.002)))
   request()
  },{passive:false,signal})
- return {cancelTap,reset(){cancelTap();drag=null;fingers.clear()},get dragging(){return !!drag}}
+ return {cancelTap,reset(){pair?.end(false);cancelTap();drag=null;fingers.clear()},get dragging(){return !!drag}}
 }
 
 // Adapt a ground-constrained body to the same lens, keyboard, pointer and
@@ -337,6 +340,42 @@ export function approachPath(body,target){
   const out=[]
   for(let n=best;n.prev;n=n.prev)out.push([n.x,n.z])
   return out.reverse()
+}
+
+// Project the finger pair onto a plane at the picked depth. Scaling the
+// camera-to-midpoint vector by the inverse span ratio preserves both touches
+// for a parallel dolly. Twist about world vertical to keep the horizon level.
+export function surfaceGesture({eye,target,fov},rect,start,hit,limit){
+  const origin=new V(...eye),axis=new V(...target).sub(origin)
+  const lens=new T.Euler().setFromQuaternion(
+    new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(origin,new V(...target),new V(0,1,0))),'YXZ')
+  const scale=2*Math.tan(T.MathUtils.degToRad(fov)/2)/rect.height
+  const ray=p=>new V((p.x-rect.left-rect.width/2)*scale,(rect.top+rect.height/2-p.y)*scale,-1)
+  const first=ray(start),direction=first.clone().applyEuler(lens)
+  const depth=hit?new V(...hit).sub(origin).dot(direction)/direction.lengthSq():Math.max(axis.length(),12)
+  const distance=clamp(depth,.4,limit)
+  const anchor=direction.multiplyScalar(distance).add(origin)
+  const min=Math.min(distance,1.1)
+  let last=start.angle,twist=0
+  return p=>{
+    const diff=p.angle-last
+    twist+=Math.atan2(Math.sin(diff),Math.cos(diff));last=p.angle
+    const yaw=lens.y+twist
+    const d=clamp(distance*start.span/p.span,min,Math.max(distance*4,40))
+    const local=ray(p)
+    const offset=local.clone().applyEuler(new T.Euler(lens.x,yaw,0,'YXZ')).multiplyScalar(d)
+    const position=anchor.clone().sub(offset)
+    // At street level the walker supplies the real height. Re-aim after
+    // the collision sweep so the picked point stays at the moving midpoint.
+    function bearing(actual){
+      const to=anchor.clone().sub(actual)
+      const pitch=clamp(Math.asin(clamp(to.y*local.length()/Math.max(.001,to.length()*Math.hypot(1,local.y)),-1,1))-Math.atan(local.y),-1.55,1.55)
+      const v=local.clone().applyAxisAngle(new V(1,0,0),pitch)
+      return new T.Euler(pitch,Math.atan2(v.x,-v.z)-Math.atan2(to.x,-to.z),0,'YXZ')
+    }
+    const forward=axis.clone().normalize().applyAxisAngle(new V(0,1,0),twist)
+    return {position,bearing,target:forward.multiplyScalar(d).add(position)}
+  }
 }
 
 export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sink,surface,touch}){
@@ -439,10 +478,59 @@ export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sin
   let gestures
   if(touch){
     const noop=()=>{}
-    gestures=lookGestures(canvas,{signal:events.signal,
-      enabled:()=>!!body&&enabled(),dragScene:touch.dragScene,interrupt,
-      turn:(x,y)=>turnLens(camera,look,x,y),request:show,move:noop,pan:noop,pinch:noop,
+    let gesture,pending,scheduled
+    const orbit=()=>touch.orbit?.()
+    function applyPair(){
+      scheduled=0
+      if(!pending||!gesture)return
+      const {position,bearing,target}=gesture(pending)
+      pending=null
+      if(orbit()){
+        touch.pose(position.toArray(),target.toArray())
+        return
+      }
+      if(!body||!enabled())return
+      if(air){
+        const step=position.sub(air)
+        const n=Math.max(1,Math.ceil(step.length()/.3))
+        step.divideScalar(n)
+        for(let i=0;i<n;i++){
+          const next=air.clone().add(step)
+          if(next.y>base+250||next.y<Math.min(air.y,floor(next.x,next.z)))break
+          air.copy(next)
+        }
+      }else{
+        const [x,,z]=body.eye
+        body.move(position.x-x,position.z-z)
+      }
+      look.copy(bearing(air??new V(...body.eye)))
+      camera.quaternion.setFromEuler(look)
+      show()
+    }
+    const pair={
+      start(p){
+        if(p.span<8)return
+        const pose=orbit()||{eye:camera.position.toArray(),target:camera.getWorldDirection(new V()).add(camera.position).toArray(),fov}
+        const limit=air||orbit()?2800:120
+        gesture=surfaceGesture(pose,canvas.getBoundingClientRect(),p,touch.pick(p.x,p.y,limit),limit)
+      },
+      update(p){
+        if(p.span<8)return
+        if(!gesture)return pair.start(p)
+        pending=p
+        if(!scheduled)scheduled=requestAnimationFrame(applyPair)
+      },
+      end(flush){
+        cancelAnimationFrame(scheduled);scheduled=0
+        if(flush)applyPair()
+        pending=gesture=null
+      }
+    }
+    gestures=lookGestures(canvas,{signal:events.signal,pair,
+      enabled:()=>!!body&&enabled()||!!orbit(),dragScene:touch.dragScene,interrupt,
+      turn:(x,y)=>{if(body)turnLens(camera,look,x,y)},request:()=>{if(body)show()},move:noop,pan:noop,pinch:noop,
       dolly(x,y,ratio){
+        if(!body)return
         const amount=clamp(6*Math.log(ratio),-1.5,1.5)
         if(air){
           const v=camera.getWorldDirection(new V()).multiplyScalar(amount)
@@ -451,7 +539,7 @@ export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sin
         }else body.move(-Math.sin(look.y)*amount,-Math.cos(look.y)*amount)
       },
       approach(x,y){
-        if(air)return
+        if(!body||air)return
         const hit=touch.pick(x,y)
         if(!hit){touch.blocked();return}
         const [a,h,b]=body.eye

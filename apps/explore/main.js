@@ -161,6 +161,7 @@ function stats(w,n){
 async function controls({w,api,canvas,live,group,stop,body,pose}){
   let roof,current,orbit=false,timer,playing,stick=false,reverse=false
   const map=chart(w,w.path??api.route)
+  live.customPair()
   const walk=streetWalk({canvas,pad:$('pad'),rise:$('rise'),sink:$('sink'),fov:w.view?.fov??68,
     view:{stand(shot){
       current={...shot,far:w.view?.far}
@@ -171,7 +172,10 @@ async function controls({w,api,canvas,live,group,stop,body,pose}){
       $('enter').hidden=!entry||walk.flying
       if(entry)$('enter').onclick=()=>go(entry.id)
     }},
-    touch:{dragScene:()=>!reverse,pick:live.pick,blocked,mark(x,y){
+    touch:{
+      orbit:()=>orbit&&!playing&&$('scrim').hidden&&live.cameraPose(),
+      pose:(eye,target)=>live.pose({...current,eye,target}),
+      dragScene:()=>!reverse,pick:live.pick,blocked,mark(x,y){
       const el=$('ring')
       el.style.left=x+'px';el.style.top=y+'px';el.hidden=false
       setTimeout(()=>el.hidden=true,650)

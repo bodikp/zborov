@@ -192,8 +192,8 @@
     "en": "High"
   },
   "help": {
-    "sk": "Ťahaním sa rozhliadnete. Dvakrát ťuknite na cestu alebo budovu a vykročíte k nej. Ťuknutím zastavíte. Roztiahnutím prstov pôjdete dopredu, spojením dozadu. Tlačidlá podržte pre súvislý pohyb. Fungujú aj klávesy WASD.",
-    "en": "Drag to look around. Double-tap a street or building to walk closer. Tap to stop. Spread two fingers to go forward, pinch to back up. Hold a step button to keep moving or use WASD."
+    "sk": "Ťahaním sa rozhliadnete. Dvakrát ťuknite na cestu alebo budovu a vykročíte k nej. Ťuknutím zastavíte. Roztiahnutím prstov sa priblížite, spojením sa vzdialite. Otáčaním dvoch prstov otočíte pohľad okolo bodu medzi nimi. Tlačidlá podržte pre súvislý pohyb. Fungujú aj klávesy WASD.",
+    "en": "Drag to look around. Double-tap a street or building to walk closer. Tap to stop. Spread or pinch to move closer or farther away. Twist two fingers to turn around the point between them. Hold a step button to keep moving or use WASD."
   },
   "blocked": {
     "sk": "Miesto je neprístupné. Vyberte iný bod alebo sa vráťte na chodník.",

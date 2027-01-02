@@ -205,12 +205,13 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
     painted,
     quality(profile){view.quality('profile',profile);resize()},
     cinematic(on){cinematic=on;draw()},
-    pick(x,y){
+    customPair(){controls.touches.TWO=null},
+    pick(x,y,far=180){
       const rect=canvas.getBoundingClientRect()
       camera.updateMatrixWorld()
       const ray=new T.Raycaster()
       ray.setFromCamera(new T.Vector2((x-rect.left)/rect.width*2-1,1-(y-rect.top)/rect.height*2),camera)
-      ray.far=180
+      ray.far=far
       const candidates=[]
       model.group.traverseVisible(obj=>{
         if(obj.isMesh&&!obj.isInstancedMesh&&!/tree|grass|foliage/i.test(obj.name))candidates.push(obj)
