@@ -1,3 +1,4 @@
+import {benchmark} from './benchmark.js'
 import {provider} from '../../packages/world/visit-provider.js'
 import {streetView} from '../../packages/renderer/street-view.js'
 import {streetPlanting} from '../../packages/world/landscape.js'
@@ -83,7 +84,7 @@ function render(){
       select('places',w.stops.map((s,i)=>[s.id,(i+1)+' · '+s[lang]]))+btn('map')+btn('settings')+'</header>'+
       '<aside id="panel" hidden>'+btn('close')+'<h2>'+w.name+'</h2><p>'+w.description[lang]+'</p>'+language+
       '<label>'+t('quality')+' '+select('quality',site.profiles.map(k=>[k,t(k)]))+'</label>'+
-      ['day','fast','performance','full','share'].map(btn).join('')+'<p>'+t('help')+'</p>'+stats(w,6)+'<p>'+t('limits')+'</p><small>© '+(w.credits??site.credits)+'</small></aside>'+
+      ['benchmark','day','fast','performance','full','share'].map(btn).join('')+'<p>'+t('help')+'</p>'+stats(w,6)+'<p>'+t('limits')+'</p><small>© '+(w.credits??site.credits)+'</small></aside>'+
       '<aside id="atlas" hidden><canvas width="720" height="720" id="chart"></canvas><p>'+t('legend')+'</p></aside>'+
       '<output id="perf" hidden></output><div id="pad" aria-label="'+t('move')+'"><i></i></div><div id="alt" hidden><button id="rise" aria-label="'+t('rise')+'">↑</button><button id="sink" aria-label="'+t('sink')+'">↓</button></div>'+
       '<nav id="motion">'+['walk','fly','orbit','reset'].map(btn).join('')+'</nav><output id="notice">'+t('loading')+'</output>'
@@ -97,6 +98,7 @@ function render(){
     for(const key of Object.keys(site.locale)){
       if(site.features.includes(key)&&w.disabled?.includes(key)&&$(key))$(key).hidden=true
     }
+    $('benchmark').disabled=true
     open(w).catch(fail)
   }
   $('language').onclick=()=>{
@@ -112,7 +114,7 @@ async function controls({w,api,canvas,live,group,stop,body,pose}){
   const map=chart(w,w.path??api.route)
   const walk=streetWalk({canvas,pad:$('pad'),rise:$('rise'),sink:$('sink'),fov:w.view?.fov??68,
     view:{stand(shot){current={...shot,far:w.view?.far};live.stand(current);map.draw(shot.eye)}},
-    surface:(x,z)=>roof(x,z),enabled:()=>!orbit&&$('panel').hidden})
+    surface:(x,z)=>roof(x,z),enabled:()=>!orbit&&$('panel').hidden&&!document.querySelector('dialog[open]')})
   function blocked(){
     $('notice').textContent=t('blocked');$('notice').hidden=false
     clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,3000)
@@ -188,7 +190,7 @@ async function controls({w,api,canvas,live,group,stop,body,pose}){
   for(const [key,apply] of [['day',live.daylight],['fast',walk.boost],['performance',on=>$('perf').hidden=!on]]){
     const btn=$(key)
     function set(on){btn.setAttribute('aria-pressed',String(on));apply(on)}
-    try{if(localStorage.getItem('visit.'+key)==='1')set(true)}catch{}
+    try{if(key==='day'&&params.has('day'))set(params.get('day')==='1');else if(localStorage.getItem('visit.'+key)==='1')set(true)}catch{}
     btn.onclick=()=>{
       const on=btn.getAttribute('aria-pressed')!=='true'
       set(on)
@@ -202,14 +204,18 @@ async function controls({w,api,canvas,live,group,stop,body,pose}){
     link.hash+='~'+[...eye,...target,fov].map(x=>x.toFixed(4)).join(',')
     prompt(t('share'),link.href)
   }
+  let memory,updated=-Infinity
   setInterval(()=>{
     if(orbit&&!$('atlas')?.hidden&&$('atlas'))map.draw(live.cameraPose().eye)
     if($('perf')?.hidden!==false)return
-    const {buffer,median,tail}=live.stats()
-    $('perf').textContent=buffer.join(' × ')+' · '+(canvas.width/canvas.clientWidth).toFixed(2)+'× · '+(median?(1000/median).toFixed(1)+' FPS · p95 '+tail.toFixed(1)+' ms':'— FPS')
+    const {buffer,fps,median,tail,calls,triangles}=live.stats()
+    if(performance.now()-updated>10000){memory=live.estimate();updated=performance.now()}
+    $('perf').textContent=buffer.join(' × ')+' · '+(canvas.width/canvas.clientWidth).toFixed(2)+'× · '+(fps?fps.toFixed(1)+' FPS · p50/95 '+median.toFixed(1)+'/'+tail.toFixed(1)+' ms':'— FPS')+
+      '\n'+triangles+' '+t('triangles')+' · '+calls+' '+t('calls')+' · ~'+memory+' MiB'
   },500)
   jump()
   await live.ready
+  benchmark({live,w,t,site,stop,jump,params})
   canvas.dataset.ready='true'
 }
 function chart(w,route){

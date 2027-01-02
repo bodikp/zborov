@@ -65,3 +65,15 @@ nav{gap:10px;font-size:12px}button,select,.viewer header a{font-size:13px;paddin
 #perf{top:132px;bottom:auto}
 }
 @media(max-height:500px){#pad,#alt{bottom:10px}aside{top:8px;max-height:95dvh}}
+#tests{width:min(440px,94vw);max-height:90dvh;border:0;color:#153533;background:#fffefa;border-radius:18px;padding:20px}
+#tests::backdrop{background:#10292760}
+#tests.active{width:max-content;top:auto;bottom:12px;padding:5px 10px}
+#tests.active::backdrop{background:transparent}
+#tests button{margin:3px}
+#tests h2{font-size:24px}
+#dismiss{float:right}
+#tests input,#tests textarea{font:16px DM,system-ui;width:100%;padding:10px;margin:8px 0;border-radius:10px;border:1px solid var(--line)}
+#tests textarea{font:13px/1.45 monospace}
+#fixed,#sweep,#benchmark{background:var(--green);color:white}
+#perf{max-width:94vw;white-space:pre-line;bottom:85px}
+@media(max-width:720px){#perf{bottom:auto;top:132px}}

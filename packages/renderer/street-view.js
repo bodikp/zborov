@@ -1,5 +1,5 @@
 import {worldView} from './view.js';
-import {cameraMotion} from './diagnostics.js';
+import {cameraMotion,estimate} from './diagnostics.js';
 import {streetDaylight} from './lighting.js';
 import {urbanSky} from './sky.js';
 import {streetShadows} from './entrance-shadows.js';
@@ -104,7 +104,52 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
     currentFocus=focus;
   }
   const reduced=model.animate&&matchMedia('(prefers-reduced-motion: reduce)');
-  let dirty=false;
+  let dirty=false,trial=null,lastSubmission=0;
+  function measure(sweep,progress){
+    if(trial)throw Error('Busy')
+    const original=camera.quaternion.clone()
+    const enabled=controls.enabled
+    controls.enabled=false
+    const samples=[]
+    let start,base,last,finish
+    const result=new Promise(resolve=>{finish=resolve})
+    const events=new AbortController()
+    const viewport=[canvas.width,canvas.height,devicePixelRatio]
+    const axis=new T.Vector3(0,1,0)
+    function stop(reason){
+      if(!trial)return
+      trial=null
+      events.abort()
+      clearTimeout(timeout)
+      camera.quaternion.copy(original)
+      controls.enabled=enabled
+      view.metrics.motion=false
+      draw()
+      finish({samples,reason})
+    }
+    const timeout=setTimeout(()=>stop('timeout'),90000)
+    for(const [target,type] of [[window,'resize'],[window,'hashchange'],[document,'visibilitychange'],[canvas,'webglcontextlost']])
+      target.addEventListener(type,()=>stop(type),{signal:events.signal})
+    trial={stop,prepare(now){
+      start??=now
+      const elapsed=now-start
+      if(base===undefined&&elapsed>=3000)base=now
+      const at=base===undefined?0:now-base
+      camera.quaternion.copy(original)
+      if(sweep)camera.rotateOnWorldAxis(axis,Math.PI/9*Math.sin(2*Math.PI*at/10000))
+      progress(base===undefined,Math.max(0,Math.ceil((base===undefined?3000-elapsed:10000-at)/1000)))
+    },record(now,cpuMs){
+      if(viewport.some((x,i)=>x!==[canvas.width,canvas.height,devicePixelRatio][i]))return stop('resolution')
+      if(view.metrics.shaderIssue)return stop('shader')
+      if(base===undefined)return
+      const {calls,triangles}=renderer.info.render
+      if(last!==undefined&&now>last)samples.push({at:now-base,ms:now-last,calls,triangles,cpuMs})
+      last=now
+      if(now-base>=10000)stop(null)
+    }}
+    draw()
+    return result
+  }
   function draw(){dirty=true;schedule()}
   function schedule(){
     if(canvas.hidden||frame)return;
@@ -116,6 +161,10 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
         gl.deleteSync(fence);
         fence=null;
       }
+      const before=performance.now()
+      trial?.prepare(now)
+      if(before-lastSubmission>500)view.metrics.motion=false
+      lastSubmission=before
       camera.updateMatrixWorld();
       const moved=motion(camera);
       const focal=canvas.height*camera.projectionMatrix.elements[5]/2;
@@ -125,10 +174,11 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
       focusShadow();
       model.foliage?.select(camera);
       const animated=!settings.software&&model.animate&&!reduced.matches&&model.animate(camera,now*.001);
-      const moving=moved||!!animated;
+      const moving=!!trial||moved||!!animated;
       const {refining}=view.draw({moving,resume:!dirty&&!moving,before:effect?.capture});
       dirty=false;
-      if(refining||animated||(moved&&settings.still))schedule();
+      trial?.record(now,performance.now()-before)
+      if(trial||refining||animated||(moved&&settings.still))schedule();
       if(sky)fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
     });
   }
@@ -148,6 +198,7 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
   observer.observe(canvas);
   canvas.addEventListener('webglcontextlost',onLoss,{once:true});
   return {
+    measure,cancel:()=>trial?.stop('cancel'),estimate:()=>estimate(scene),
     cameraPose:()=>({eye:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov}),
     parts:model.parts,ready,updateLayers,stats:view.stats,settings,
     daylight(afternoon){
