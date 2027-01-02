@@ -9,7 +9,7 @@ import {finishes} from './landmark-materials.js';
 export function landmarkAsset({entry,scene,camera,nav,renderer,notify}) {
   const index=landmarkIds.indexOf(entry.id);
   if(index<0)throw Error('Unknown building '+entry.id);
-  const year=Number(entry.year),modern=year===2026;
+  const year=Number(entry.year??2026),modern=year===2026;
   const root=buildZborovLandmarks({year,ids:[entry.id]})[index];
   const materials=modern&&renderer&&typeof window!=='undefined'?finishes(renderer.cpu,notify):null;
   materials?.apply(root,index);
@@ -38,7 +38,7 @@ export function landmarkAsset({entry,scene,camera,nav,renderer,notify}) {
     materials?.dispose();
     root.removeFromParent();
     const resources=new Set();
-    for(const group of groups)group.traverse(o=>{
+    root.traverse(o=>{
       if(!o.isMesh)return;
       resources.add(o.geometry);
       for(const m of [o.material].flat())resources.add(m);

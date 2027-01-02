@@ -62,7 +62,14 @@ test('isolated landmarks use centred survey geometry and release it on selection
     assert.ok(asset.radius>15);
     assert.ok(nav.orbit.target.y>1);
     assert.ok(camera.position.distanceTo(nav.orbit.target)>asset.radius/2);
+    const resources=new Set(),disposed=new Set();
+    asset.root.traverse(o=>{
+      if(o.isMesh)for(const item of [o.geometry,...[o.material].flat()])resources.add(item);
+    });
+    assert.ok(resources.size>0);
+    for(const item of resources)item.addEventListener('dispose',()=>disposed.add(item));
     asset.dispose();
+    assert.equal(disposed.size,resources.size);
     assert.equal(scene.children.length,0);
   }
 });
