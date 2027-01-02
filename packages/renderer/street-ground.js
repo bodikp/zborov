@@ -79,7 +79,7 @@ export function pedestrian(support,start){
     const h=support(a,b);
     return h!==null&&Math.abs(h-y)<=.18&&place(a,b);
   }
-  return {place,get eye(){return [x,y+eyeHeight,z]},move(dx,dz){
+  return {place,support,get eye(){return [x,y+eyeHeight,z]},move(dx,dz){
     const n=Math.ceil(Math.hypot(dx,dz)/.045);
     for(let i=0;i<n;i++){
       const a=x+dx/n,b=z+dz/n;
@@ -102,7 +102,7 @@ export function flightSurface(group,stops){
   const w=Math.ceil(width/step),h=Math.ceil(length/step);
   const roof=new Float32Array(w*h).fill(-Infinity);
   group.updateMatrixWorld(true);
-  group.traverse(mesh=>{
+  group.traverseVisible(mesh=>{
     if(!mesh.isMesh||mesh.isInstancedMesh)return;
     const {attributes:{position:p},index}=mesh.geometry;
     if(!p)return;

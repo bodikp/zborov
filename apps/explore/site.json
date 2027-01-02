@@ -1,33 +1,382 @@
 {
-  "brand":{"sk":"Slovensko v 3D","en":"Slovakia in 3D"},
-  "lab":"https://zborov-lab.bodikp.chatgpt.site/",
-  "defaultLanguage":"sk",
-  "features":["tours","walk","fly","orbit","map","settings","performance","full","share","fast","day"],
-  "credits":"ÚGKK SR · GKÚ · NLC · Copernicus · OpenStreetMap contributors",
-  "profiles":["light","balanced","crisp"],
-  "capture":{"width":1080,"height":720,"profile":"balanced","light":"day"},
-  "worlds":[
-    {"id":"kosice","tourFile":"kosice.json","route":"kosice-route.json","era":2026,"name":"Košice","start":"singing-fountain","cover":"singing-fountain",
-     "description":{"sk":"Od Spievajúcej fontány k Dómu svätej Alžbety na Hlavnej ulici.","en":"Walk from the Singing Fountain to St Elisabeth’s Cathedral on Hlavná."},
-     "stations":"kosice.json","landmarks":["singing-fountain","urbanova-veza","narodne-divadlo","immaculata","dolna-brana"],
-     "view":{"fov":65},"bindings":{"study":"packages/world/kosice-view#kosiceStudy","extend":"assets/scenes/kosice-hlavna#extendHlavna","detail":"assets/scenes/hlavna-walk#streetDetail","axis":"assets/scenes/hlavna-walk#streetAxis","ground":"assets/scenes/kosice-ground#kosiceGround"}},
-    {"id":"zborov","tourFile":"zborov.json","route":"zborov-route.json","era":2026,"name":"Zborov","start":"sophia","cover":"castle",
-     "description":{"sk":"Navštívte kostoly a kaštieľ v údolí Kamenca a pozrite si zrúcaninu Makovice.","en":"Visit the churches and manor in the Kamenec valley and see the ruins of Makovica Castle."},
-     "aliases":{"village-0":"manor","village-1":"sophia","village-2":"footbridge","village-3":"sophia","village-4":"crossing","village-5":"margaret","village-6":"chapel","0":"castle"},
-     "stations":"zborov.json","landmarks":["manor","sophia","margaret","chapel","footbridge","castle"],
-     "properties":"properties.json","grids":["ground.bin","valley.bin","relief.bin"],
-     "view":{"centre":[700,-180,-1550],"haze":0.00034,"far":3400},"bindings":{"factory":"packages/world/survey-provider#survey"}},
-    {"id":"bardejov","tourFile":"bardejov.json","era":2026,"name":"Bardejov","start":"egidia","cover":"radnica",
-     "description":{"sk":"Prejdite sa po Radničnom námestí od Baziliky sv. Egídia k starej radnici.","en":"Cross the market square from the Basilica of St Giles to the old town hall."},
-     "properties":"properties.json","landmarks":["egidia","radnica","gate","bridge"],
-     "view":{"centre":[-38,5,180],"haze":0.00135},"bindings":{"compose":"assets/scenes/bardejov#compose","ground":"packages/world/bardejov#streetGround","grade":"packages/world/bardejov#grade","route":"packages/world/bardejov#route"}},
-    {"id":"presov","tourFile":"presov.json","route":"presov-route.json","era":2026,"name":"Prešov","start":"neptune","cover":"west",
-     "description":{"sk":"Objavte Neptúnovu fontánu, park a Konkatedrálu sv. Mikuláša.","en":"Explore Neptune’s Fountain, the park and St Nicholas Co-Cathedral."},
-     "parameters":{"survey":true},"landmarks":["neptune","park","west","museum"],
-     "bindings":{"view":"packages/world/presov-view#presovView","decorate":"packages/world/presov-view#presovScene","compose":"assets/scenes/presov#compose","ground":"packages/world/presov#streetGround","grade":"packages/world/presov-terrain#grade","drape":"packages/world/presov-terrain#drape"}},
-    {"id":"dlha-luka","tourFile":"dlha-luka.json","era":2026,"name":"Dlhá Lúka","start":"panska","cover":"anna",
-     "description":{"sk":"Od lávky na Pánskej po Kostolnej až ku kostolu sv. Anny.","en":"Follow Kostolná from the Pánska footbridge to St Anne’s Church."},
-     "properties":"properties.json","landmarks":["panska","anna"],
-     "view":{"centre":[58,5,-26],"haze":0.00165},"bindings":{"compose":"assets/scenes/dlha-luka#compose","walker":"packages/world/dlha-luka#walker","grade":"packages/world/dlha-luka#grade","route":"packages/world/dlha-luka#route"}}
+  "brand": {
+    "sk": "Slovensko v 3D",
+    "en": "Slovakia in 3D"
+  },
+  "lab": "https://zborov-lab.bodikp.chatgpt.site/",
+  "defaultLanguage": "sk",
+  "features": [
+    "tours",
+    "walk",
+    "fly",
+    "orbit",
+    "map",
+    "settings",
+    "performance",
+    "full",
+    "share",
+    "fast",
+    "day"
+  ],
+  "credits": "ÚGKK SR · GKÚ · NLC · Copernicus · OpenStreetMap contributors",
+  "profiles": [
+    "light",
+    "balanced",
+    "crisp"
+  ],
+  "capture": {
+    "width": 1080,
+    "height": 720,
+    "profile": "balanced",
+    "light": "day"
+  },
+  "worlds": [
+    {
+      "id": "kosice",
+      "tourFile": "kosice.json",
+      "route": "kosice-route.json",
+      "era": 2026,
+      "name": "Košice",
+      "start": "singing-fountain",
+      "cover": "postcard",
+      "description": {
+        "sk": "Od Spievajúcej fontány k Dómu svätej Alžbety na Hlavnej ulici.",
+        "en": "Walk from the Singing Fountain to St Elisabeth’s Cathedral on Hlavná."
+      },
+      "stations": "kosice.json",
+      "landmarks": [
+        "postcard",
+        "singing-fountain",
+        "urbanova-veza",
+        "narodne-divadlo",
+        "immaculata",
+        "dolna-brana"
+      ],
+      "view": {
+        "fov": 65
+      },
+      "bindings": {
+        "study": "packages/world/kosice-view#kosiceStudy",
+        "extend": "assets/scenes/kosice-hlavna#extendHlavna",
+        "detail": "assets/scenes/hlavna-walk#streetDetail",
+        "axis": "assets/scenes/hlavna-walk#streetAxis",
+        "ground": "assets/scenes/kosice-ground#kosiceGround"
+      },
+      "views": [
+        {
+          "id": "postcard",
+          "sk": "Dóm sv. Alžbety",
+          "en": "St Elisabeth’s Cathedral",
+          "at": [
+            40,
+            -10
+          ],
+          "shot": {
+            "eye": [
+              -45,
+              52,
+              80
+            ],
+            "target": [
+              40,
+              20,
+              -10
+            ],
+            "fov": 49
+          }
+        },
+        {
+          "id": "inside",
+          "entryRadius": 18,
+          "at": [
+            26,
+            -9.5
+          ],
+          "sk": "Dóm sv. Alžbety · interiér",
+          "en": "St Elisabeth’s Cathedral · interior",
+          "shot": {
+            "eye": [
+              26,
+              1.68,
+              -9.5
+            ],
+            "target": [
+              59,
+              9,
+              -9.5
+            ],
+            "fov": 70,
+            "near": 0.08,
+            "far": 220
+          }
+        }
+      ]
+    },
+    {
+      "id": "zborov",
+      "tourFile": "zborov.json",
+      "route": "zborov-route.json",
+      "era": 2026,
+      "name": "Zborov",
+      "start": "sophia",
+      "cover": "postcard",
+      "description": {
+        "sk": "Navštívte kostoly a kaštieľ v údolí Kamenca a pozrite si zrúcaninu Makovice.",
+        "en": "Visit the churches and manor in the Kamenec valley and see the ruins of Makovica Castle."
+      },
+      "aliases": {
+        "village-0": "manor",
+        "village-1": "sophia",
+        "village-2": "footbridge",
+        "village-3": "sophia",
+        "village-4": "crossing",
+        "village-5": "margaret",
+        "village-6": "chapel",
+        "0": "castle"
+      },
+      "stations": "zborov.json",
+      "landmarks": [
+        "manor",
+        "sophia",
+        "margaret",
+        "chapel",
+        "footbridge",
+        "castle"
+      ],
+      "properties": "properties.json",
+      "grids": [
+        "ground.bin",
+        "valley.bin",
+        "relief.bin"
+      ],
+      "view": {
+        "centre": [
+          700,
+          -180,
+          -1550
+        ],
+        "haze": 0.00034,
+        "far": 3400
+      },
+      "bindings": {
+        "factory": "packages/world/survey-provider#survey"
+      },
+      "views": [
+        {
+          "id": "postcard",
+          "sk": "Kostol sv. Margity",
+          "en": "St Margaret’s Church",
+          "at": [
+            761,
+            -1922
+          ],
+          "shot": {
+            "eye": [
+              678,
+              -89,
+              -1845
+            ],
+            "target": [
+              761,
+              -132,
+              -1922
+            ],
+            "fov": 42
+          }
+        },
+        {
+          "id": "inside",
+          "entryRadius": 18,
+          "at": [
+            764.63,
+            -1921.19
+          ],
+          "sk": "Kostol sv. Margity · interiér",
+          "en": "St Margaret’s Church · interior",
+          "shot": {
+            "eye": [
+              764.63,
+              -144.31,
+              -1921.19
+            ],
+            "target": [
+              780.87,
+              -142.81,
+              -1925.02
+            ],
+            "fov": 70,
+            "near": 0.08,
+            "far": 220
+          }
+        }
+      ]
+    },
+    {
+      "id": "bardejov",
+      "tourFile": "bardejov.json",
+      "era": 2026,
+      "name": "Bardejov",
+      "start": "egidia",
+      "cover": "postcard",
+      "description": {
+        "sk": "Prejdite sa po Radničnom námestí od Baziliky sv. Egídia k starej radnici.",
+        "en": "Cross the market square from the Basilica of St Giles to the old town hall."
+      },
+      "properties": "properties.json",
+      "landmarks": [
+        "egidia",
+        "radnica",
+        "gate",
+        "bridge"
+      ],
+      "view": {
+        "centre": [
+          -38,
+          5,
+          180
+        ],
+        "haze": 0.00135
+      },
+      "bindings": {
+        "compose": "assets/scenes/bardejov#compose",
+        "ground": "packages/world/bardejov#streetGround",
+        "grade": "packages/world/bardejov#grade",
+        "route": "packages/world/bardejov#route"
+      },
+      "views": [
+        {
+          "id": "postcard",
+          "sk": "Radničné námestie",
+          "en": "Town Hall Square",
+          "at": [
+            41,
+            -49
+          ],
+          "shot": {
+            "eye": [
+              105,
+              77,
+              53
+            ],
+            "target": [
+              41,
+              4,
+              -49
+            ],
+            "fov": 53
+          }
+        }
+      ]
+    },
+    {
+      "id": "presov",
+      "tourFile": "presov.json",
+      "route": "presov-route.json",
+      "era": 2026,
+      "name": "Prešov",
+      "start": "neptune",
+      "cover": "postcard",
+      "description": {
+        "sk": "Objavte Neptúnovu fontánu, park a Konkatedrálu sv. Mikuláša.",
+        "en": "Explore Neptune’s Fountain, the park and St Nicholas Co-Cathedral."
+      },
+      "parameters": {
+        "survey": true
+      },
+      "landmarks": [
+        "neptune",
+        "park",
+        "west",
+        "museum"
+      ],
+      "bindings": {
+        "view": "packages/world/presov-view#presovView",
+        "decorate": "packages/world/presov-view#presovScene",
+        "compose": "assets/scenes/presov#compose",
+        "ground": "packages/world/presov#streetGround",
+        "grade": "packages/world/presov-terrain#grade",
+        "drape": "packages/world/presov-terrain#drape"
+      },
+      "views": [
+        {
+          "id": "postcard",
+          "sk": "Konkatedrála sv. Mikuláša",
+          "en": "St Nicholas Co-Cathedral",
+          "at": [
+            -6,
+            0
+          ],
+          "shot": {
+            "eye": [
+              56,
+              61,
+              98
+            ],
+            "target": [
+              -6,
+              21,
+              0
+            ],
+            "fov": 52
+          }
+        },
+        {
+          "id": "inside",
+          "entryRadius": 18,
+          "at": [
+            -10,
+            -1.94
+          ],
+          "sk": "Konkatedrála sv. Mikuláša · interiér",
+          "en": "St Nicholas Co-Cathedral · interior",
+          "shot": {
+            "eye": [
+              -10,
+              2,
+              -1.94
+            ],
+            "target": [
+              14,
+              5.5,
+              -4.3
+            ],
+            "fov": 70,
+            "near": 0.08,
+            "far": 220
+          }
+        }
+      ]
+    },
+    {
+      "id": "dlha-luka",
+      "tourFile": "dlha-luka.json",
+      "era": 2026,
+      "name": "Dlhá Lúka",
+      "start": "panska",
+      "cover": "anna",
+      "description": {
+        "sk": "Od lávky na Pánskej po Kostolnej až ku kostolu sv. Anny.",
+        "en": "Follow Kostolná from the Pánska footbridge to St Anne’s Church."
+      },
+      "properties": "properties.json",
+      "landmarks": [
+        "panska",
+        "anna"
+      ],
+      "view": {
+        "centre": [
+          58,
+          5,
+          -26
+        ],
+        "haze": 0.00165
+      },
+      "bindings": {
+        "compose": "assets/scenes/dlha-luka#compose",
+        "walker": "packages/world/dlha-luka#walker",
+        "grade": "packages/world/dlha-luka#grade",
+        "route": "packages/world/dlha-luka#route"
+      }
+    }
   ]
 }

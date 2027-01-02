@@ -36,14 +36,21 @@ the audience and previous deployment for rollback.
 
 A world's tourFile selects a JSON array under tours/. A deep link takes
 ?world=ID&era=YEAR&tour=town or &tour=landmark. Each tour has a stable id,
-version, bilingual title, interior flag and ordered shots. Coordinates are
-metres in the assembled world frame (Y up). Each shot has a bilingual
-highlight name, seconds, fromEye, toEye, target and vertical fov in degrees.
-An optional haze overrides the scene fog. The shared player uses smoothstep
-for eye movement and a five-degree lens push within each shot. Shot boundaries
-are deliberate cuts, including entry to reconstructed interiors. Do not use
-a camera cut as evidence for collision-free walking. Increase the tour version
-when changing the path. Prešov uses the same calibrated church for street and interior views.
+version, bilingual title, interior flag, fixed vertical fov in degrees and
+ordered keys. Coordinates are metres in the assembled world frame (Y up).
+Each key supplies absolute time in seconds, eye and target. Include sk and
+en on the first key and each named highlight. A key without a title guides
+motion without adding a stop to the player. An optional haze overrides fog.
+The player interpolates position, heading, pitch and focus distance separately.
+Space points closer together in metres or further apart in time to slow down.
+Set inside on interior points and fade on the first key across a discontinuity.
+The transition switches views under black. It does not imply a walkable door.
+Increase the tour version when changing a published path.
+
+Additional fixed stations can be supplied in views. The cover references a
+station and is also used for loading. Progress counts five completed stages
+(provider import, setup, composition, renderer setup and initial view). These
+percentages measure stages, not download bytes or elapsed time.
 
 Bardejov and Dlhá Lúka have exterior models only. Keep their tour names
 explicit about this until a supported interior can be selected.

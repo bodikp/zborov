@@ -1,306 +1,328 @@
 [
- {
-  "id": "town",
-  "version": 1,
-  "sk": "Prelet nad mestom a okolím",
-  "en": "Town and surroundings",
-  "interior": false,
-  "shots": [
-   {
-    "sk": "Hlavná",
-    "en": "Hlavná",
-    "fromEye": [
-     130,
-     184,
-     233
-    ],
-    "toEye": [
-     103,
-     159,
-     175
-    ],
-    "target": [
-     0,
-     0,
-     -12
-    ],
-    "fov": 57,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Neptúnova fontána",
-    "en": "Neptune’s Fountain",
-    "fromEye": [
-     63,
-     66,
-     124
-    ],
-    "toEye": [
-     81,
-     58,
-     96
-    ],
-    "target": [
-     50,
-     2,
-     87
-    ],
-    "fov": 48,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Južný park",
-    "en": "South park",
-    "fromEye": [
-     77,
-     100,
-     111
-    ],
-    "toEye": [
-     34,
-     92,
-     78
-    ],
-    "target": [
-     -4,
-     17,
-     1
-    ],
+  {
+    "id": "town",
+    "version": 2,
+    "sk": "Prelet nad mestom a okolím",
+    "en": "Town and surroundings",
+    "interior": false,
     "fov": 56,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Konkatedrála",
-    "en": "Co-Cathedral",
-    "fromEye": [
-     -114,
-     98,
-     58
-    ],
-    "toEye": [
-     -103,
-     110,
-     -33
-    ],
-    "target": [
-     0,
-     15,
-     -3
-    ],
-    "fov": 49,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Svätá Trojica",
-    "en": "Holy Trinity",
-    "fromEye": [
-     -96,
-     90,
-     -99
-    ],
-    "toEye": [
-     -35,
-     79,
-     -133
-    ],
-    "target": [
-     -11,
-     11,
-     -54
-    ],
-    "fov": 48,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Rákociho palác",
-    "en": "Rákóczi Palace",
-    "fromEye": [
-     20,
-     72,
-     -73
-    ],
-    "toEye": [
-     11,
-     84,
-     -54
-    ],
-    "target": [
-     49,
-     7,
-     -13
-    ],
-    "fov": 54,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Nad strechami",
-    "en": "Above the rooftops",
-    "fromEye": [
-     -127,
-     146,
-     -201
-    ],
-    "toEye": [
-     -93,
-     186,
-     -193
-    ],
-    "target": [
-     14,
-     0,
-     36
-    ],
-    "fov": 59,
-    "seconds": 12,
-    "transition": "cut"
-   }
-  ]
- },
- {
-  "id": "landmark",
-  "version": 1,
-  "sk": "Konkatedrála sv. Mikuláša · aj interiér",
-  "en": "St Nicholas Co-Cathedral · inside and out",
-  "interior": true,
-  "shots": [
-   {
-    "sk": "Pohľad z parku",
-    "en": "View from the park",
-    "fromEye": [
-     25.2,
-     1.68,
-     68.8
-    ],
-    "toEye": [
-     25.2,
-     1.68,
-     68.8
-    ],
-    "target": [
-     -5,
-     26,
-     2
-    ],
-    "fov": 54,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Veža",
-    "en": "Tower",
-    "fromEye": [
-     -89,
-     92,
-     62
-    ],
-    "toEye": [
-     -91,
-     79,
-     12
-    ],
-    "target": [
-     -19,
-     30,
-     0
-    ],
-    "fov": 56,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Západný portál",
-    "en": "West portal",
-    "fromEye": [
-     -33,
-     1.6,
-     -0.7
-    ],
-    "toEye": [
-     -33,
-     1.6,
-     -0.7
-    ],
-    "target": [
-     -25.8,
-     4.3,
-     -0.6
-    ],
-    "fov": 68,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Vnútri · stredná loď",
-    "en": "Inside · central nave",
-    "fromEye": [
-     -10,
-     2,
-     -1.94
-    ],
-    "toEye": [
-     -3,
-     2,
-     -2.61
-    ],
-    "target": [
-     14,
-     5.5,
-     -4.3
-    ],
-    "fov": 73,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Svätyňa",
-    "en": "Sanctuary",
-    "fromEye": [
-     2,
-     1.98,
-     -3.09
-    ],
-    "toEye": [
-     2,
-     1.98,
-     -3.09
-    ],
-    "target": [
-     16.62,
-     6,
-     -4.55
-    ],
-    "fov": 79,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Pohľad na organ",
-    "en": "Looking back to the organ",
-    "fromEye": [
-     -3.38,
-     1.99,
-     -2.27
-    ],
-    "toEye": [
-     -3.38,
-     1.99,
-     -2.27
-    ],
-    "target": [
-     -13.48,
-     7.31,
-     -1.65
-    ],
-    "fov": 76,
-    "seconds": 12,
-    "transition": "cut"
-   }
-  ]
- }
+    "keys": [
+      {
+        "time": 0,
+        "eye": [
+          128,
+          174,
+          229
+        ],
+        "target": [
+          12,
+          0,
+          35
+        ],
+        "sk": "Hlavná",
+        "en": "Hlavná"
+      },
+      {
+        "time": 16,
+        "eye": [
+          89,
+          63,
+          156
+        ],
+        "target": [
+          49,
+          2,
+          87
+        ],
+        "sk": "Neptúnova fontána",
+        "en": "Neptune’s Fountain"
+      },
+      {
+        "time": 26,
+        "eye": [
+          40,
+          46,
+          148
+        ],
+        "target": [
+          37,
+          3,
+          77
+        ]
+      },
+      {
+        "time": 40,
+        "eye": [
+          -22,
+          46,
+          101
+        ],
+        "target": [
+          8,
+          8,
+          28
+        ],
+        "sk": "Južný park",
+        "en": "South park"
+      },
+      {
+        "time": 55,
+        "eye": [
+          -85,
+          57,
+          49
+        ],
+        "target": [
+          -4,
+          17,
+          0
+        ],
+        "sk": "Konkatedrála",
+        "en": "Co-Cathedral"
+      },
+      {
+        "time": 70,
+        "eye": [
+          -101,
+          61,
+          -32
+        ],
+        "target": [
+          -4,
+          17,
+          0
+        ]
+      },
+      {
+        "time": 82,
+        "eye": [
+          -61,
+          66,
+          -105
+        ],
+        "target": [
+          -10,
+          11,
+          -48
+        ],
+        "sk": "Svätá Trojica",
+        "en": "Holy Trinity"
+      },
+      {
+        "time": 98,
+        "eye": [
+          34,
+          66,
+          -98
+        ],
+        "target": [
+          22,
+          7,
+          -20
+        ],
+        "sk": "Rákociho palác",
+        "en": "Rákóczi Palace"
+      },
+      {
+        "time": 108,
+        "eye": [
+          98,
+          57,
+          -49
+        ],
+        "target": [
+          48,
+          8,
+          -12
+        ]
+      },
+      {
+        "time": 124,
+        "eye": [
+          141,
+          128,
+          82
+        ],
+        "target": [
+          4,
+          1,
+          -4
+        ],
+        "sk": "Nad strechami",
+        "en": "Above the rooftops"
+      }
+    ]
+  },
+  {
+    "id": "landmark",
+    "version": 2,
+    "sk": "Konkatedrála sv. Mikuláša · aj interiér",
+    "en": "St Nicholas Co-Cathedral · inside and out",
+    "interior": true,
+    "fov": 62,
+    "keys": [
+      {
+        "time": 0,
+        "eye": [
+          61,
+          97,
+          120
+        ],
+        "target": [
+          -4,
+          17,
+          0
+        ],
+        "sk": "Pohľad z parku",
+        "en": "View from the park"
+      },
+      {
+        "time": 16,
+        "eye": [
+          11,
+          34,
+          99
+        ],
+        "target": [
+          -4,
+          17,
+          0
+        ]
+      },
+      {
+        "time": 31,
+        "eye": [
+          -56,
+          38,
+          73
+        ],
+        "target": [
+          -19,
+          28,
+          0
+        ],
+        "sk": "Veža",
+        "en": "Tower"
+      },
+      {
+        "time": 45,
+        "eye": [
+          -97,
+          45,
+          1
+        ],
+        "target": [
+          -19,
+          26,
+          0
+        ]
+      },
+      {
+        "time": 59,
+        "eye": [
+          -90,
+          31,
+          -27
+        ],
+        "target": [
+          -24,
+          12,
+          0
+        ],
+        "sk": "Západný portál",
+        "en": "West portal"
+      },
+      {
+        "time": 61,
+        "eye": [
+          -10,
+          2,
+          -1.94
+        ],
+        "target": [
+          14,
+          5.5,
+          -4.3
+        ],
+        "sk": "Vnútri · stredná loď",
+        "en": "Inside · central nave",
+        "inside": true,
+        "fade": true
+      },
+      {
+        "time": 78,
+        "eye": [
+          -3,
+          2,
+          -2.61
+        ],
+        "target": [
+          16,
+          6,
+          -4.5
+        ],
+        "inside": true
+      },
+      {
+        "time": 89,
+        "eye": [
+          2,
+          1.98,
+          -3.09
+        ],
+        "target": [
+          16.62,
+          6,
+          -4.55
+        ],
+        "sk": "Svätyňa",
+        "en": "Sanctuary",
+        "inside": true
+      },
+      {
+        "time": 101,
+        "eye": [
+          3,
+          2,
+          -3.2
+        ],
+        "target": [
+          2,
+          13,
+          -9
+        ],
+        "inside": true
+      },
+      {
+        "time": 114,
+        "eye": [
+          1,
+          2,
+          -3
+        ],
+        "target": [
+          -13.48,
+          7.31,
+          -1.65
+        ],
+        "sk": "Pohľad na organ",
+        "en": "Looking back to the organ",
+        "inside": true
+      },
+      {
+        "time": 120,
+        "eye": [
+          -3,
+          2,
+          -2.3
+        ],
+        "target": [
+          -13.48,
+          7.31,
+          -1.65
+        ],
+        "inside": true
+      }
+    ]
+  }
 ]

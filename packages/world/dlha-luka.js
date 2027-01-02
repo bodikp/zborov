@@ -69,5 +69,5 @@ export function walker(walkingHeight){
       place(x+(along[0]-x)*.1,z+(along[1]-z)*.1);
     }
   }
-  return {place,move,get eye(){return eye}};
+  return {place,move,support,get eye(){return eye}};
 }

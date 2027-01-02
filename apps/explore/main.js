@@ -30,15 +30,15 @@ document.title=(world?world.name+' · ':'')+brand
 
 async function open(w){
   const moduleURL='./'+w.id+'.js'
+  await progress(0,'loading')
   const api=await import(moduleURL)
-  const config=await provider(api,{...w,interior:tour?.interior??(params.get("detail")==="1")})
+  await progress(20,'loading')
+  const config=await provider(api,{...w,interior:w.tours.some(t=>t.interior)})
   const canvas=$('view')
-  let group
-  const live=streetView(canvas,fail,{...config,...w.view,compose(){
-    const model=config.compose()
-    group=model.group
-    return model
-  }},streetPlanting)
+  await progress(40,'building')
+  const model=config.compose(),group=model.group
+  await progress(60,'lighting')
+  const live=streetView(canvas,fail,{...config,...w.view,compose:()=>model},streetPlanting)
   const stop=()=>{
     const key=location.hash.slice(1).split('~')[0]
     return w.stops.find(s=>s.id===(w.aliases?.[key]??key))??w.stops.find(s=>s.id===w.start)
@@ -55,7 +55,20 @@ async function open(w){
     if(!shot)throw Error(stop().id)
     live.stand(shot)
     await live.ready
-    window.capture={stats:live.stats,shot,check:()=>w.stops.filter(s=>!pose(s)).map(s=>s.id)}
+    function clearance(){
+      const paths=w.tours.map(tour=>Array.from({length:duration(tour)*8+1},(_,i)=>sample(tour,i/8).shot))
+      const surface=flightSurface(group,paths.flat().map(p=>({at:[p.eye[0],p.eye[2]]})))
+      return paths.map(path=>{
+        let min=Infinity,at=null
+        for(const [i,{eye:[x,y,z],near}] of path.entries()){
+          if(near<.5)continue
+          const delta=y-surface(x,z)
+          if(delta<min){min=delta;at=i/8}
+        }
+        return {min,at}
+      })
+    }
+    window.capture={clearance,stats:live.stats,shot,check:()=>w.stops.filter(s=>!pose(s)).map(s=>s.id)}
     return
   }
   await controls({w,api,canvas,live,group,stop,body,pose})
@@ -64,92 +77,122 @@ function fail(error){
   console.error(error)
   main.innerHTML='<a href="./">'+brand+'</a><p role="alert">'+t('error')+'</p>'
 }
+function init(){
 if(world&&params.has('capture')){
   document.body.className='viewer'
   main.innerHTML='<canvas id="view"></canvas>'
   open(world).catch(fail)
 }else render()
+}
 
+const language='<button id="language"></button>'
+const label=k=>'<span data-label="'+k+'"></span>'
+const btn=k=>'<button id="'+k+'">'+label(k)+'</button>'
+function translate(){
+  document.documentElement.lang=lang
+  document.title=(world?world.name+' · ':'')+site.brand[lang]
+  for(const el of document.querySelectorAll('[data-label]'))el.textContent=t(el.dataset.label)
+  for(const el of document.querySelectorAll('[data-title]'))el.ariaLabel=t(el.dataset.title)
+  $('language').lang=lang==='sk'?'en':'sk'
+  $('language').textContent=lang==='sk'?'English':'Slovenčina'
+}
 function render(){
-  const header='<a class="brand" href="./"><svg viewBox="0 0 36 32" aria-hidden="true"><path fill="currentColor" d="M0 27 12 7l5 8L24 3l12 24H0Z"/><path fill="none" stroke="white" stroke-width="2" d="m9 18 4-2 4 3 7-8 4 6"/></svg>'+brand+'</a>'
-  const language='<button id="language" lang="'+(lang==='sk'?'en':'sk')+'">'+(lang==='sk'?'English':'Slovenčina')+'</button>'
   if(!world){
     for(const w of site.worlds){
       const [era,id]=location.hash.slice(1).split('/')
       if(era===String(w.era)&&w.aliases?.[id])return location.replace(url(w,w.aliases[id]))
     }
-    main.innerHTML='<header>'+header+'<nav><a href="'+site.lab+'">Asset Lab ↗</a>'+language+'</nav></header>'+
-      '<section><h1>'+brand+'</h1><p>'+t('intro')+'</p></section><article>'+
-      site.worlds.map(w=>'<div class="card"><a class="photo" href="'+url(w)+'" aria-label="'+w.name+'"><img src="'+w.id+'.jpg" alt=""><span>'+w.era+'</span></a><div class="copy"><h2>'+w.name+'</h2><p>'+w.description[lang]+'</p>'+stats(w,3)+'<a class="explore" href="'+url(w)+'">'+t('explore')+' ↗</a><div class="routes">'+w.tours.map(item=>'<a href="'+tourURL(w,item)+'">▶ '+item[lang]+'</a>').join('')+'</div></div></div>').join('')+'</article><footer>'+t('limits')+'</footer>'
+    main.innerHTML='<header><svg width="42" viewBox="0 0 36 32" aria-hidden="true"><path fill="currentColor" d="M0 27 12 7l5 8L24 3l12 24H0Z"/><path fill="none" stroke="white" stroke-width="2" d="m9 18 4-2 4 3 7-8 4 6"/></svg>'+language+'</header>'+
+      '<h1>'+site.brand[lang]+'</h1><p>'+t('intro')+'</p><article>'+
+      site.worlds.map(w=>'<section class="card"><a href="'+url(w)+'"><img src="'+w.id+'.jpg" alt=""><small>'+w.era+'</small><h2>'+w.name+'</h2></a>'+
+        '<button data-town="'+w.id+'">▶︎ '+t('tours')+'</button></section>').join('')+'</article>'+
+      '<footer>'+t('limits')+' <a href="'+site.lab+'">Asset Lab ↗</a></footer><dialog id="choices"></dialog>'
+    for(const b of document.querySelectorAll('[data-town]'))b.onclick=()=>{
+      const w=site.worlds.find(x=>x.id===b.dataset.town)
+      $('choices').innerHTML=btn('close')+'<h2>'+w.name+'</h2>'+w.tours.map(item=>'<a href="'+tourURL(w,item)+'">▶︎ '+item[lang]+' · '+duration(item)+' s</a>').join('')
+      translate()
+      $('close').onclick=()=>$('choices').close()
+      $('choices').showModal()
+    }
   }else{
     const w=world
     document.body.className='viewer'
-    const btn=k=>'<button id="'+k+'">'+t(k)+'</button>'
-    const select=(key,items)=>'<select aria-label="'+t(key)+'" id="'+key+'">'+items.map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')+'</select>'
-    main.innerHTML='<canvas id="view" tabindex="0" aria-label="'+w.name+'"></canvas>'+
-      '<header><a href="./" title="'+brand+'">← '+t('home')+'</a>'+
-      select('world',site.worlds.map(x=>[x.id,x.name+' · '+x.era]))+
-      select('places',w.stops.map((s,i)=>[s.id,(i+1)+' · '+s[lang]]))+btn('tours')+btn('map')+btn('settings')+'</header>'+
-      '<aside id="panel" hidden>'+btn('close')+'<h2>'+w.name+'</h2><p>'+w.description[lang]+'</p>'+language+
-      '<label>'+t('quality')+' '+select('quality',site.profiles.map(k=>[k,t(k)]))+'</label>'+
-      ['benchmark','day','fast','performance','full','share'].map(btn).join('')+'<p>'+t('help')+'</p>'+stats(w,6)+'<p>'+t('limits')+'</p><small>© '+(w.credits??site.credits)+'</small></aside>'+
-      '<aside id="atlas" hidden><canvas width="720" height="720" id="chart"></canvas><p>'+t('legend')+'</p></aside>'+
-      '<output id="perf" hidden></output><div id="pad" aria-label="'+t('move')+'"><i></i></div><div id="alt" hidden><button id="rise" aria-label="'+t('rise')+'">↑</button><button id="sink" aria-label="'+t('sink')+'">↓</button></div>'+
-      '<nav id="motion">'+['walk','fly','orbit','reset'].map(btn).join('')+'</nav><output id="notice">'+t('loading')+'</output>'
-    const list=document.createElement('aside')
-    list.id='list'
-    list.hidden=true
-    list.innerHTML='<h2>'+t('tours')+'</h2><small>'+t('cuts')+'</small>'
-    for(const item of w.tours){
-      const link=document.createElement('a')
-      link.href=tourURL(w,item)
-      link.textContent=item[lang]+' · '+duration(item)+' s ▶'
-      list.append(link)
-    }
-    main.append(list)
-    $('tours').onclick=()=>{$('atlas').hidden=$('panel').hidden=true;list.hidden=!list.hidden}
-    for(const id of ['map','settings','places'])$(id).addEventListener('click',()=>list.hidden=true)
-    $('world').value=w.id
-    $('world').onchange=e=>location.assign(url(site.worlds.find(v=>v.id===e.target.value)))
-    $('panel').hidden=true
-    $('settings').onclick=()=>{$('atlas').hidden=true;$('panel').hidden=!$('panel').hidden}
-    $('close').onclick=()=>$('panel').hidden=true
+    const icon=(k,s)=>'<button id="'+k+'" data-title="'+k+'">'+s+'</button>'
+    const sheet=(id,key,html)=>'<aside id="'+id+'" hidden><button class="close" data-title="close">×</button><h2>'+label(key)+'</h2>'+html+'</aside>'
+    main.innerHTML='<canvas id="view" tabindex="0" aria-label="'+w.name+'"></canvas><div id="shade"></div>'+
+      '<header><a href="./">← '+label('home')+'</a><strong>'+w.name+'</strong>'+icon('settings','•••')+'</header>'+
+      '<nav>'+['places','tours','map'].map(btn).join('')+'</nav>'+btn('resume')+btn('enter')+
+      '<div id="steps"><button id="ahead">↑ '+label('ahead')+'</button><button id="back">↓ '+label('back')+'</button></div>'+
+      '<div id="pad" hidden><i></i></div><div id="alt" hidden>'+icon('rise','↑')+icon('sink','↓')+'</div>'+
+      '<div id="scrim" hidden></div>'+
+      sheet('panel','settings','<p id="description"></p>'+language+btn('reset')+'<div>'+['walk','fly','orbit'].map(btn).join('')+'</div>'+
+        '<p>'+label('help')+'</p>'+btn('reverse')+btn('stick')+
+        '<label>'+label('quality')+' <select id="quality">'+site.profiles.map(k=>'<option data-label="'+k+'" value="'+k+'"></option>').join('')+'</select></label>'+
+        ['day','fast','full','share'].map(btn).join('')+
+        '<details><summary>'+label('more')+'</summary>'+btn('performance')+btn('benchmark')+'<div id="stats"></div><p>'+label('limits')+'</p><small>© '+(w.credits??site.credits)+'</small></details>')+
+      sheet('stations','places','<div id="stops"></div>')+sheet('list','tours','<div id="routes"></div>')+
+      sheet('atlas','map','<canvas width="720" height="720" id="chart"></canvas><p>'+label('legend')+'</p><div id="index"></div>')+
+      '<output id="perf" hidden></output><output id="notice" hidden></output><i id="ring" hidden></i>'+
+      '<section id="loader"><img src="'+w.id+'.jpg" alt=""><div><h2>'+w.name+'</h2><output role="status"></output><progress max="100"></progress></div><a href="./">← '+label('home')+'</a></section>'
+    $('enter').hidden=$('resume').hidden=true
     $('full').hidden=!document.fullscreenEnabled
     $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-    for(const key of Object.keys(site.locale)){
-      if(site.features.includes(key)&&w.disabled?.includes(key)&&$(key))$(key).hidden=true
-    }
-    $('benchmark').disabled=true
+    for(const k of w.disabled??[])if(site.features.includes(k)&&$(k))$(k).hidden=true
+    for(const el of main.children)el.inert=el.id!=='loader'
     open(w).catch(fail)
   }
+  translate()
   $('language').onclick=()=>{
-    try{localStorage.setItem('zborov.locale',lang==='sk'?'en':'sk')}catch{}
-    location.reload()
+    lang=lang==='sk'?'en':'sk'
+    try{localStorage.setItem('zborov.locale',lang)}catch{}
+    if(!world)render()
+    else translate()
   }
+}
+async function progress(percent,key){
+  if(!$('loader'))return
+  $('loader').querySelector('output').textContent=t(key)+' · '+percent+'%'
+  $('loader').querySelector('progress').value=percent
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
 }
 function stats(w,n){
   return '<dl>'+Object.entries(w.stats).slice(0,n).map(([k,v])=>'<div><dt>'+t(k)+'</dt><dd>'+(v??'—')+'</dd></div>').join('')+'</dl>'
 }
 async function controls({w,api,canvas,live,group,stop,body,pose}){
-  let roof,current,orbit=false,timer
+  let roof,current,orbit=false,timer,playing,stick=false,reverse=false
   const map=chart(w,w.path??api.route)
   const walk=streetWalk({canvas,pad:$('pad'),rise:$('rise'),sink:$('sink'),fov:w.view?.fov??68,
-    view:{stand(shot){current={...shot,far:w.view?.far};live.stand(current);map.draw(shot.eye)}},
-    surface:(x,z)=>roof(x,z),enabled:()=>!orbit&&$('panel').hidden&&!document.querySelector('dialog[open]')})
+    view:{stand(shot){
+      current={...shot,far:w.view?.far}
+      live.stand(current)
+      map.draw(shot.eye)
+      const [x,y,z]=shot.eye
+      const entry=w.stops.find(s=>s.entryRadius&&Math.hypot(s.at[0]-x,s.at[1]-z,s.shot.eye[1]-y)<s.entryRadius)
+      $('enter').hidden=!entry||walk.flying
+      if(entry)$('enter').onclick=()=>go(entry.id)
+    }},
+    touch:{dragScene:()=>!reverse,pick:live.pick,blocked,mark(x,y){
+      const el=$('ring')
+      el.style.left=x+'px';el.style.top=y+'px';el.hidden=false
+      setTimeout(()=>el.hidden=true,650)
+    },end:()=>$('ring').hidden=true},
+    surface:(x,z)=>roof(x,z),enabled:()=>!playing&&!orbit&&$('scrim').hidden&&!document.querySelector('dialog[open]')})
   function blocked(){
     $('notice').textContent=t('blocked');$('notice').hidden=false
     clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,3000)
   }
   function modes(){
     for(const key of ['walk','fly','orbit'])$(key).setAttribute('aria-pressed',String(key===(orbit?'orbit':walk.flying?'fly':'walk')))
+    if(orbit)$('enter').hidden=true
     $('alt').hidden=!walk.flying
-    $('pad').hidden=orbit
+    $('pad').hidden=orbit||!stick
+    $('steps').hidden=orbit||stick
   }
   function jump(allowLink=true){
     const s=stop()
     const shot=pose(s)
     if(!shot)return blocked()
-    $('places').value=s.id
+    for(const [i,b] of Array.from($('stops').children).entries())b.setAttribute('aria-pressed',w.stops[i]===s)
     walk.leave()
     orbit=!!s.shot
     current=shot
@@ -166,14 +209,77 @@ async function controls({w,api,canvas,live,group,stop,body,pose}){
     modes()
   }
   function go(id){
-    $('atlas').hidden=true
+    close()
     if(location.hash==='#'+id)jump(false)
     else location.hash=id
   }
-  $('places').onchange=e=>go(e.target.value)
-  $('reset').onclick=()=>go(stop().id)
-  window.addEventListener('hashchange',()=>jump())
-  $('map').onclick=()=>{$('panel').hidden=true;$('atlas').hidden=!$('atlas').hidden;map.draw(current.eye)}
+  function close(){
+    for(const el of document.querySelectorAll('aside'))el.hidden=true
+    $('scrim').hidden=true
+    walk.halt()
+  }
+  for(const b of document.querySelectorAll('.close,#scrim'))b.onclick=close
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
+  for(const [key,id] of Object.entries({map:'atlas',settings:'panel',places:'stations',tours:'list'})){
+    $(key).onclick=()=>{
+      close()
+      $(id).hidden=$('scrim').hidden=false
+      $(id).scrollTop=0
+      $(id).querySelector('.close').focus()
+      if(key==='map')map.draw(orbit?live.cameraPose().eye:current.eye)
+    }
+  }
+  function localize(){
+    $('description').textContent=w.description[lang]
+    $('stats').innerHTML=stats(w,6)
+    $('stops').innerHTML=w.stops.map((s,i)=>'<button aria-pressed="'+(stop()===s)+'"><b>'+(i+1)+'</b>'+s[lang]+'</button>').join('')
+    const featured=[w.cover,...w.stops.filter(s=>s.entryRadius).map(s=>s.id),...w.landmarks]
+    for(const [i,s] of w.stops.entries()){
+      const priority=featured.indexOf(s.id)
+      const b=$('stops').children[i]
+      if(priority>=0)b.style.order=priority-featured.length
+      if(s.id===w.cover)b.insertAdjacentHTML('afterbegin','<img alt="" src="'+w.id+'.jpg">')
+    }
+    $('index').innerHTML=w.stops.map((s,i)=>'<button><b>'+(i+1)+'</b>'+s[lang]+'</button>').join('')
+    for(const id of ['stops','index'])Array.from($(id).children).forEach((el,i)=>el.onclick=()=>go(w.stops[i].id))
+    $('routes').innerHTML=w.tours.map(item=>'<button>▶︎ '+item[lang]+'<small>'+duration(item)+' s</small></button>').join('')+
+      (w.tours.some(item=>item.interior)?'<p>'+t('cuts')+'</p>':'')
+    w.tours.forEach((item,i)=>$('routes').children[i].onclick=()=>play(item))
+  }
+  localize()
+  $('language').addEventListener('click',()=>{
+    localize()
+    $('tests').remove()
+    benchmark({live,w,t,site,stop,jump,params:new URLSearchParams()})
+  })
+  $('benchmark').addEventListener('click',close)
+  $('reset').onclick=()=>go(w.start)
+  window.addEventListener('hashchange',()=>{playing?.exit();close();jump()})
+  for(const [key,dir] of [['ahead',-1],['back',1]]){
+    const el=$(key)
+    el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);walk.step(dir)}
+    el.onpointerup=()=>walk.step(0)
+    el.onpointercancel=el.onlostpointercapture=walk.halt
+    el.onclick=e=>{if(!e.detail){walk.step(dir);walk.step(0)}}
+  }
+  function update(key,value){
+    const dest=new URL(location.href)
+    if(value)dest.searchParams.set(key,value)
+    else dest.searchParams.delete(key)
+    history.replaceState(null,'',dest)
+  }
+  function play(item,start=0){
+    close()
+    walk.leave()
+    update('tour',item.id)
+    playing=player({tour:item,live,lang,t,start,leave(shot,time){
+      playing=null
+      update('tour',null)
+      current=shot;orbit=true;live.pose(shot);modes();map.draw(shot.eye)
+      $('resume').hidden=time>=duration(item)
+      $('resume').onclick=()=>play(item,time)
+    }})
+  }
   map.select(go)
   $('orbit').onclick=()=>{
     if(orbit)return
@@ -181,7 +287,7 @@ async function controls({w,api,canvas,live,group,stop,body,pose}){
     const target=stop().look&&Math.hypot(current.eye[0]-stop().at[0],current.eye[2]-stop().at[1])<1
       ?[stop().look[0],current.eye[1]+stop().look[1]-1.62,stop().look[2]]
       :current.target.map((x,i)=>current.eye[i]+12*(x-current.eye[i]))
-    live.pose({...current,target});modes()
+    live.pose({...current,target});modes();close()
   }
   for(const key of ['walk','fly'])$(key).onclick=()=>{
     if(orbit){
@@ -199,16 +305,16 @@ async function controls({w,api,canvas,live,group,stop,body,pose}){
     }
     if(key==='fly')roof??=flightSurface(group,w.stops)
     if(!walk.mode(key==='fly'))blocked()
+    else close()
     modes()
   }
   $('quality').value=live.settings.profile
   $('quality').onchange=e=>{
     try{localStorage.setItem('makovica.display',e.target.value)}catch{}
-    const dest=new URL(location.href)
-    dest.searchParams.set('profile',e.target.value)
-    location.assign(dest)
+    live.quality(e.target.value)
+    update('profile',e.target.value)
   }
-  for(const [key,apply] of [['day',live.daylight],['fast',walk.boost],['performance',on=>$('perf').hidden=!on]]){
+  for(const [key,apply] of [['stick',on=>{stick=on;modes()}],['reverse',on=>reverse=on],['day',live.daylight],['fast',walk.boost],['performance',on=>$('perf').hidden=!on]]){
     const btn=$(key)
     function set(on){btn.setAttribute('aria-pressed',String(on));apply(on)}
     try{if(key==='day'&&params.has('day'))set(params.get('day')==='1');else if(localStorage.getItem('visit.'+key)==='1')set(true)}catch{}
@@ -222,7 +328,6 @@ async function controls({w,api,canvas,live,group,stop,body,pose}){
     const {eye,target,fov}=orbit?live.cameraPose():current
     const link=new URL(url(w,stop().id),location.href)
     link.searchParams.set('profile',live.settings.profile)
-    if(tour?.interior)link.searchParams.set('detail','1')
     link.hash+='~'+[...eye,...target,fov].map(x=>x.toFixed(4)).join(',')
     prompt(t('share'),link.href)
   }
@@ -236,16 +341,17 @@ async function controls({w,api,canvas,live,group,stop,body,pose}){
       '\n'+triangles+' '+t('triangles')+' · '+calls+' '+t('calls')+' · ~'+memory+' MiB'
   },500)
   if(!tour)jump()
-  else{
-    $('places').value=stop().id
-    live.stand(sample(tour,0).shot)
-  }
-  await live.ready
-  if(tour){
-    walk.leave();$('notice').hidden=true
-    player({tour,live,lang,t,leave(shot){
-      current=shot;orbit=true;live.pose(shot);modes();map.draw(shot.eye)
-    }})
+  else live.stand(sample(tour,0).shot)
+  await progress(80,'first')
+  await Promise.all([live.ready,live.painted])
+  await progress(100,'ready')
+  $('loader').remove()
+  for(const el of main.children)el.inert=false
+  if(tour)play(tour)
+  else if(!orbit){
+    $('notice').textContent=t('tip')
+    $('notice').hidden=false
+    timer=setTimeout(()=>$('notice').hidden=true,4500)
   }
   benchmark({live,w,t,site,stop,jump,params:tour?new URLSearchParams():params})
   canvas.dataset.ready='true'
@@ -280,3 +386,5 @@ function chart(w,route){
     if(i>=0&&d(pins[i])<40)fn(w.stops[i].id)
   }}}
 }
+
+init()

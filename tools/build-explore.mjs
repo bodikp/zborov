@@ -36,6 +36,7 @@ for(const w of site.worlds){
   for(const file of [w.properties,w.stations,w.route].filter(Boolean))assert(/^[a-z0-9-]+\.json$/.test(file))
   bilingual(w.description)
   w.stops=w.stations?read(src+w.stations):source.routes[0].stops
+  w.stops.push(...(w.views??[]))
   if(w.route){
     w.path=read(src+w.route)
     for(const p of w.path)vector(p,2)
@@ -53,11 +54,16 @@ for(const w of site.worlds){
   unique(w.tours.map(t=>t.id))
   for(const tour of w.tours){
     bilingual(tour)
-    assert(tour.shots.length&&tour.version>0&&/^[a-z0-9-]+$/.test(tour.id))
-    for(const shot of tour.shots){
-      bilingual(shot)
-      for(const p of [shot.fromEye,shot.toEye,shot.target])vector(p,3)
-      assert(shot.transition==='cut'&&shot.seconds>0&&shot.fov>10&&shot.fov<150)
+    assert(tour.keys.length>1&&tour.version>0&&/^[a-z0-9-]+$/.test(tour.id))
+    assert(tour.keys[0].time===0&&tour.fov>20&&tour.fov<105)
+    let previous
+    for(const k of tour.keys){
+      if(!previous||k.sk||k.en)bilingual(k)
+      vector(k.eye,3);vector(k.target,3)
+      assert(Number.isFinite(k.time)&&(!previous||k.time>previous.time))
+      assert(Math.hypot(...k.eye.map((x,j)=>x-k.target[j]))>.5)
+      assert(!previous||Boolean(k.inside)===Boolean(previous.inside)||k.fade)
+      previous=k
     }
   }
   w.stats={area:null,buildings:w.properties?Object.keys(read(root+w.properties)).length:null,landmarks:w.landmarks.length,interiors:null,streets:null,tours:w.tours.length}

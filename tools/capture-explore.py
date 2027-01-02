@@ -27,8 +27,9 @@ with sync_playwright() as p:
         page.wait_for_function('window.capture || document.querySelector("[role=alert]")',timeout=360000)
         if page.evaluate('!!window.capture'):
             page.wait_for_timeout(1800)
-            data = page.evaluate('({shot:capture.shot,stats:capture.stats(),blocked:capture.check()})')
+            data = page.evaluate('({clearance:capture.clearance(),shot:capture.shot,stats:capture.stats(),blocked:capture.check()})')
             print(data,flush=True)
+            assert all(r['min'] is not None and r['min']>2 for r in data['clearance']), data
             assert data['stats']['buffer']==[spec['width'],spec['height']]
             assert not data['blocked'] and not data['stats']['issue']
             img = page.screenshot(type='jpeg',quality=90,timeout=360000)

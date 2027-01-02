@@ -99,13 +99,15 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
   const region=streetShadows(shadows);
   let currentFocus;
   function focusShadow(wide=false){
-    const focus=region(camera.position,wide||model.exteriorOnly===false);
+    const focus=region(camera.position,cinematic||wide||model.exteriorOnly===false);
     if(focus===currentFocus)return;
     daylight.focus(focus?.centre??centre,focus?.radius);
     currentFocus=focus;
   }
   const reduced=model.animate&&matchMedia('(prefers-reduced-motion: reduce)');
-  let dirty=false,trial=null,lastSubmission=0;
+  let dirty=false,trial=null,lastSubmission=0,cinematic=false
+  let first
+  const painted=new Promise(resolve=>{first=resolve})
   function measure(sweep,progress){
     if(trial)throw Error('Busy')
     const original=camera.quaternion.clone()
@@ -175,8 +177,9 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
       focusShadow();
       model.foliage?.select(camera);
       const animated=!settings.software&&model.animate&&!reduced.matches&&model.animate(camera,now*.001);
-      const moving=!!trial||moved||!!animated;
+      const moving=cinematic||!!trial||moved||!!animated;
       const {refining}=view.draw({moving,resume:!dirty&&!moving,before:effect?.capture});
+      first?.();first=null
       dirty=false;
       trial?.record(now,performance.now()-before)
       if(trial||refining||animated||(moved&&settings.still))schedule();
@@ -199,6 +202,22 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
   observer.observe(canvas);
   canvas.addEventListener('webglcontextlost',onLoss,{once:true});
   return {
+    painted,
+    quality(profile){view.quality('profile',profile);resize()},
+    cinematic(on){cinematic=on;draw()},
+    pick(x,y){
+      const rect=canvas.getBoundingClientRect()
+      camera.updateMatrixWorld()
+      const ray=new T.Raycaster()
+      ray.setFromCamera(new T.Vector2((x-rect.left)/rect.width*2-1,1-(y-rect.top)/rect.height*2),camera)
+      ray.far=180
+      const candidates=[]
+      model.group.traverseVisible(obj=>{
+        if(obj.isMesh&&!obj.isInstancedMesh&&!/tree|grass|foliage/i.test(obj.name))candidates.push(obj)
+      })
+      const hit=ray.intersectObjects(candidates,false)[0]
+      return hit?.point.toArray()
+    },
     measure,cancel:()=>trial?.stop('cancel'),estimate:()=>estimate(scene),
     cameraPose:()=>({eye:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov}),
     parts:model.parts,ready,updateLayers,stats:view.stats,settings,

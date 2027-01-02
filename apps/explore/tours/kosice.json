@@ -1,306 +1,355 @@
 [
- {
-  "id": "town",
-  "version": 1,
-  "sk": "Prelet nad mestom a okolím",
-  "en": "Town and surroundings",
-  "interior": false,
-  "shots": [
-   {
-    "sk": "Hlavná z juhu",
-    "en": "Hlavná from the south",
-    "fromEye": [
-     250,
-     370,
-     530
+  {
+    "id": "town",
+    "version": 2,
+    "sk": "Prelet nad mestom a okolím",
+    "en": "Town and surroundings",
+    "interior": false,
+    "fov": 56,
+    "keys": [
+      {
+        "time": 0,
+        "eye": [
+          228,
+          275,
+          472
+        ],
+        "target": [
+          34,
+          0,
+          16
+        ],
+        "sk": "Hlavná z juhu",
+        "en": "Hlavná from the south"
+      },
+      {
+        "time": 16,
+        "eye": [
+          154,
+          127,
+          290
+        ],
+        "target": [
+          76,
+          1,
+          107
+        ],
+        "sk": "Dolná brána",
+        "en": "Lower Gate"
+      },
+      {
+        "time": 30,
+        "eye": [
+          86,
+          61,
+          164
+        ],
+        "target": [
+          42,
+          13,
+          5
+        ],
+        "sk": "Dóm a kaplnka sv. Michala",
+        "en": "Cathedral and St Michael’s Chapel"
+      },
+      {
+        "time": 44,
+        "eye": [
+          -34,
+          67,
+          73
+        ],
+        "target": [
+          40,
+          20,
+          -10
+        ]
+      },
+      {
+        "time": 54,
+        "eye": [
+          -55,
+          78,
+          -14
+        ],
+        "target": [
+          40,
+          20,
+          -10
+        ]
+      },
+      {
+        "time": 63,
+        "eye": [
+          -33,
+          67,
+          -87
+        ],
+        "target": [
+          40,
+          20,
+          -51
+        ],
+        "sk": "Urbanova veža",
+        "en": "Urban Tower"
+      },
+      {
+        "time": 72,
+        "eye": [
+          23,
+          67,
+          -119
+        ],
+        "target": [
+          -9,
+          11,
+          -140
+        ],
+        "sk": "Spievajúca fontána a divadlo",
+        "en": "Singing Fountain and theatre"
+      },
+      {
+        "time": 86,
+        "eye": [
+          30,
+          68,
+          -208
+        ],
+        "target": [
+          -49,
+          6,
+          -264
+        ],
+        "sk": "Immaculata a severná Hlavná",
+        "en": "Immaculata and northern Hlavná"
+      },
+      {
+        "time": 100,
+        "eye": [
+          -46,
+          100,
+          -362
+        ],
+        "target": [
+          -158,
+          0,
+          -547
+        ]
+      },
+      {
+        "time": 116,
+        "eye": [
+          -144,
+          138,
+          -587
+        ],
+        "target": [
+          -219,
+          0,
+          -744
+        ],
+        "sk": "Pohľad od maratónca",
+        "en": "From Marathon Square"
+      },
+      {
+        "time": 128,
+        "eye": [
+          -208,
+          209,
+          -682
+        ],
+        "target": [
+          -295,
+          0,
+          -897
+        ]
+      }
     ],
-    "toEye": [
-     150,
-     330,
-     405
-    ],
-    "target": [
-     -30,
-     0,
-     -176
-    ],
-    "fov": 61,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Dolná brána",
-    "en": "Lower Gate",
-    "fromEye": [
-     134,
-     98,
-     242
-    ],
-    "toEye": [
-     95,
-     84,
-     177
-    ],
-    "target": [
-     75,
-     0,
-     110
-    ],
-    "fov": 55,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Dóm a kaplnka sv. Michala",
-    "en": "Cathedral and St Michael’s Chapel",
-    "fromEye": [
-     102,
-     113,
-     118
-    ],
-    "toEye": [
-     7,
-     96,
-     93
-    ],
-    "target": [
-     38,
-     19,
-     -7
-    ],
-    "fov": 54,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Urbanova veža",
-    "en": "Urban Tower",
-    "fromEye": [
-     124,
-     103,
-     -76
-    ],
-    "toEye": [
-     98,
-     85,
-     -109
-    ],
-    "target": [
-     40,
-     20,
-     -51
-    ],
-    "fov": 49,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Spievajúca fontána a divadlo",
-    "en": "Singing Fountain and theatre",
-    "fromEye": [
-     26,
-     91,
-     -76
-    ],
-    "toEye": [
-     -2,
-     76,
-     -89
-    ],
-    "target": [
-     -26,
-     12,
-     -153
-    ],
-    "fov": 54,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Immaculata a severná Hlavná",
-    "en": "Immaculata and northern Hlavná",
-    "fromEye": [
-     -23,
-     110,
-     -220
-    ],
-    "toEye": [
-     -112,
-     135,
-     -473
-    ],
-    "target": [
-     -203,
-     0,
-     -712
-    ],
-    "fov": 65,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Pohľad od maratónca",
-    "en": "From Marathon Square",
-    "fromEye": [
-     -344,
-     345,
-     -930
-    ],
-    "toEye": [
-     -267,
-     312,
-     -817
-    ],
-    "target": [
-     -43,
-     0,
-     -210
-    ],
+    "haze": 0.0012
+  },
+  {
+    "id": "landmark",
+    "version": 2,
+    "sk": "Dóm sv. Alžbety · aj interiér",
+    "en": "St Elisabeth’s Cathedral · inside and out",
+    "interior": true,
     "fov": 62,
-    "seconds": 12,
-    "transition": "cut"
-   }
-  ]
- },
- {
-  "id": "landmark",
-  "version": 1,
-  "sk": "Dóm sv. Alžbety · aj interiér",
-  "en": "St Elisabeth’s Cathedral · inside and out",
-  "interior": true,
-  "shots": [
-   {
-    "sk": "Katedrálne námestie",
-    "en": "Cathedral square",
-    "fromEye": [
-     7,
-     98,
-     96
-    ],
-    "toEye": [
-     -15,
-     92,
-     51
-    ],
-    "target": [
-     40,
-     18,
-     -9
-    ],
-    "fov": 53,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Južná priečna loď",
-    "en": "South transept",
-    "fromEye": [
-     31,
-     2.3,
-     43
-    ],
-    "toEye": [
-     31,
-     2.3,
-     43
-    ],
-    "target": [
-     38,
-     15,
-     -6
-    ],
-    "fov": 63,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Západné priečelie",
-    "en": "West façade",
-    "fromEye": [
-     -28,
-     2.6,
-     5.2
-    ],
-    "toEye": [
-     -28,
-     2.6,
-     5.2
-    ],
-    "target": [
-     24,
-     17,
-     -10
-    ],
-    "fov": 66,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Vnútri · hlavná loď",
-    "en": "Inside · central nave",
-    "fromEye": [
-     26,
-     1.68,
-     -9.5
-    ],
-    "toEye": [
-     34,
-     1.68,
-     -9.5
-    ],
-    "target": [
-     59,
-     9,
-     -9.5
-    ],
-    "fov": 61,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Klenba nad krížením",
-    "en": "Crossing vault",
-    "fromEye": [
-     38,
-     2,
-     -9.5
-    ],
-    "toEye": [
-     40,
-     2,
-     -9.5
-    ],
-    "target": [
-     42,
-     22,
-     -9.5
-    ],
-    "fov": 78,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Organová empora",
-    "en": "Organ gallery",
-    "fromEye": [
-     51,
-     1.68,
-     -9.5
-    ],
-    "toEye": [
-     47,
-     1.68,
-     -9.5
-    ],
-    "target": [
-     24,
-     8,
-     -9.5
-    ],
-    "fov": 62,
-    "seconds": 12,
-    "transition": "cut"
-   }
-  ]
- }
+    "keys": [
+      {
+        "time": 0,
+        "eye": [
+          112,
+          135,
+          147
+        ],
+        "target": [
+          40,
+          20,
+          -10
+        ],
+        "sk": "Katedrálne námestie",
+        "en": "Cathedral square"
+      },
+      {
+        "time": 14,
+        "eye": [
+          61,
+          62,
+          118
+        ],
+        "target": [
+          40,
+          20,
+          -10
+        ]
+      },
+      {
+        "time": 26,
+        "eye": [
+          28,
+          46,
+          86
+        ],
+        "target": [
+          38,
+          18,
+          -6
+        ],
+        "sk": "Južná priečna loď",
+        "en": "South transept"
+      },
+      {
+        "time": 39,
+        "eye": [
+          -30,
+          49,
+          68
+        ],
+        "target": [
+          40,
+          20,
+          -10
+        ]
+      },
+      {
+        "time": 54,
+        "eye": [
+          -68,
+          34,
+          0
+        ],
+        "target": [
+          40,
+          20,
+          -10
+        ],
+        "sk": "Západné priečelie",
+        "en": "West façade"
+      },
+      {
+        "time": 65,
+        "eye": [
+          -56,
+          34,
+          -36
+        ],
+        "target": [
+          40,
+          20,
+          -10
+        ]
+      },
+      {
+        "time": 67,
+        "eye": [
+          26,
+          1.68,
+          -9.5
+        ],
+        "target": [
+          59,
+          9,
+          -9.5
+        ],
+        "sk": "Vnútri · hlavná loď",
+        "en": "Inside · central nave",
+        "inside": true,
+        "fade": true
+      },
+      {
+        "time": 79,
+        "eye": [
+          34,
+          1.78,
+          -9.5
+        ],
+        "target": [
+          59,
+          12,
+          -9.5
+        ],
+        "inside": true
+      },
+      {
+        "time": 89,
+        "eye": [
+          38,
+          2,
+          -9.5
+        ],
+        "target": [
+          45,
+          22,
+          -11
+        ],
+        "sk": "Klenba nad krížením",
+        "en": "Crossing vault",
+        "inside": true
+      },
+      {
+        "time": 99,
+        "eye": [
+          42,
+          2,
+          -9.5
+        ],
+        "target": [
+          37,
+          19,
+          -14
+        ],
+        "inside": true
+      },
+      {
+        "time": 110,
+        "eye": [
+          46,
+          2,
+          -9.5
+        ],
+        "target": [
+          24,
+          8,
+          -9.5
+        ],
+        "sk": "Organová empora",
+        "en": "Organ gallery",
+        "inside": true
+      },
+      {
+        "time": 120,
+        "eye": [
+          49,
+          1.8,
+          -9.5
+        ],
+        "target": [
+          24,
+          8,
+          -9.5
+        ],
+        "inside": true
+      }
+    ]
+  }
 ]

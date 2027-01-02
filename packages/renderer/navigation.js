@@ -237,7 +237,7 @@ export function motionPad(pad,rise,sink,{stick,lift,start=()=>{}}){
   for(const b of [rise,sink])if(b)b.onpointerdown=b.onpointerup=b.onpointercancel=b.onlostpointercapture=b.onblur=b.onkeydown=b.onkeyup=null
  }
 }
-export function lookGestures(el,{enabled,dragScene,interrupt,turn,pan,pinch,dolly,move,request,tap,approach}){
+export function lookGestures(el,{signal,enabled,dragScene,interrupt,turn,pan,pinch,dolly,move,request,tap,approach}){
  const fingers=new Map()
  let drag=null,lastTap=null,candidate=null
  const gesture=()=>{
@@ -247,7 +247,7 @@ export function lookGestures(el,{enabled,dragScene,interrupt,turn,pan,pinch,doll
   return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:Math.hypot(a.x-b.x,a.y-b.y),pan:true}
  }
  const cancelTap=()=>{candidate=lastTap=null}
- el.addEventListener('contextmenu',e=>{if(enabled())e.preventDefault()})
+ el.addEventListener('contextmenu',e=>{if(enabled())e.preventDefault()},{signal})
  el.addEventListener('pointerdown',e=>{
   if(!enabled()||fingers.size>=2)return
   const prev=lastTap,travelling=interrupt()
@@ -259,7 +259,7 @@ export function lookGestures(el,{enabled,dragScene,interrupt,turn,pan,pinch,doll
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.button===2||e.button===1})
   drag=gesture()
   if(drag.span>0)pinch(drag.x,drag.y)
- })
+ },{signal})
  el.addEventListener('pointermove',e=>{
   if(!drag||!fingers.has(e.pointerId)||!enabled())return
   const a=fingers.get(e.pointerId)
@@ -275,37 +275,113 @@ export function lookGestures(el,{enabled,dragScene,interrupt,turn,pan,pinch,doll
   if(!now.pan)turn(dx*sign,dy*sign)
   else pan(dx,dy,el.clientHeight)
   drag=now;request()
- })
+ },{signal})
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,e=>{
   if(!fingers.delete(e.pointerId))return
   if(candidate?.id===e.pointerId&&ev==='pointerup'&&e.timeStamp-candidate.t<325&&Math.hypot(candidate.x-e.clientX,candidate.y-e.clientY)<14){
-    if(approach&&lastTap&&lastTap.type===e.pointerType&&e.timeStamp-lastTap.t<355&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){
+    if(approach&&lastTap&&lastTap.type===e.pointerType&&e.timeStamp-lastTap.t<450&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){
       move();approach(e.clientX,e.clientY);lastTap=null
     }else{
       lastTap={x:e.clientX,y:e.clientY,t:e.timeStamp,type:e.pointerType}
       tap?.(e)
     }
   }else lastTap=null
-  candidate=null;drag=gesture();request()
- })
+  // Repainting a stationary view can delay delivery of the second tap.
+  const stationary=!!candidate
+  candidate=null;drag=gesture()
+  if(!stationary)request()
+ },{signal})
  el.addEventListener('wheel',e=>{
   if(!enabled()||e.metaKey)return
   e.preventDefault();interrupt();move()
   pinch(e.clientX,e.clientY)
   dolly(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.deltaMode?.038:.002)))
   request()
- },{passive:false})
+ },{passive:false,signal})
  return {cancelTap,reset(){cancelTap();drag=null;fingers.clear()},get dragging(){return !!drag}}
 }
 
 // Adapt a ground-constrained body to the same lens, keyboard, pointer and
 // touch controls in a guided study or a standalone visitor. The caller
 // supplies collision, placement and any map or tour controls.
-export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sink,surface}){
+// Plan a short local approach on the same walk surface used for movement.
+// A bounded best-first search stops at the closest reachable approach to a wall.
+export function approachPath(body,target){
+  const [x,,z]=body.eye,[tx,,tz]=target
+  const step=.5
+  const gap=(a,b)=>Math.hypot(tx-a,tz-b)
+  if(!body.support)return [[tx,tz]]
+  const root={x,z,d:gap(x,z),cost:0,h:body.support(x,z)}
+  const open=[root],seen=new Set(['0,0'])
+  let best=root
+  for(let i=0;i<1800&&open.length;i++){
+    let index=0
+    for(let j=1;j<open.length;j++)if(open[j].score<open[index].score)index=j
+    const node=open[index]
+    open[index]=open.at(-1);open.pop()
+    if(node.d<best.d)best=node
+    if(best.d<.42)break
+    for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
+      const a=node.x+dx*step,b=node.z+dz*step
+      const key=Math.round((a-x)/step)+','+Math.round((b-z)/step)
+      if(seen.has(key)||(!dx&&!dz))continue
+      const h=body.support(a,b)
+      if(h==null){seen.add(key);continue}
+      const mid=body.support((node.x+a)/2,(node.z+b)/2)
+      if(mid==null||Math.abs(mid-node.h)>.18||Math.abs(mid-h)>.18)continue
+      seen.add(key)
+      const cost=node.cost+Math.hypot(dx,dz)*step,d=gap(a,b)
+      open.push({x:a,z:b,h,d,cost,score:cost+1.2*d,prev:node})
+    }
+  }
+  const out=[]
+  for(let n=best;n.prev;n=n.prev)out.push([n.x,n.z])
+  return out.reverse()
+}
+
+export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sink,surface,touch}){
   const camera=new T.PerspectiveCamera(fov),look=new T.Euler(0,0,0,'YXZ'),forward=new V()
   const events=new AbortController(),options={signal:events.signal}
   let air=null,lift=0,fast=false,base=0
   let body,keys={},stick={x:0,y:0},frame=0,last=0,drag
+  let travel=null,hold=0,held=0
+  function interrupt(){
+    const active=!!travel
+    if(active)touch?.end?.()
+    travel=null;hold=0;held=0
+    return active
+  }
+  function travelTo(target){
+    if(!target||!body||air)return
+    const path=approachPath(body,target)
+    if(!path.length){touch?.blocked();return}
+    travel={target,path,speed:0,stuck:0}
+    start()
+  }
+  function advance(dt){
+    const job=travel,[x,,z]=body.eye
+    const [tx,ty,tz]=job.target
+    while(job.path.length>1&&Math.hypot(job.path[0][0]-x,job.path[0][1]-z)<.12)job.path.shift()
+    const [a,b]=job.path[0]
+    const d=Math.hypot(a-x,b-z)
+    const yaw=Math.atan2(x-tx,z-tz)
+    const delta=yaw-look.y
+    const rate=1-Math.exp(-5*dt)
+    if(Math.hypot(x-tx,z-tz)>1)look.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*rate
+    look.x+=(clamp(Math.atan2(ty-body.eye[1],Math.max(4,Math.hypot(x-tx,z-tz))),-.12,.4)-look.x)*rate
+    camera.quaternion.setFromEuler(look)
+    if(d<.12){
+      interrupt()
+      show();return
+    }
+    const remaining=d+.5*(job.path.length-1)
+    job.speed=Math.min(4,job.speed+4*dt,Math.sqrt(6*remaining))
+    const k=Math.min(1,job.speed*dt/d)
+    body.move((a-x)*k,(b-z)*k)
+    job.stuck=Math.hypot(body.eye[0]-x,body.eye[2]-z)<.001?job.stuck+dt:0
+    if(job.stuck>.42){interrupt();touch?.blocked()}
+    show()
+  }
   function show(){
     const eye=air?air.toArray():body.eye
     map?.(eye,look.y)
@@ -314,7 +390,7 @@ export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sin
     view.stand({eye,target:forward.add(camera.position).toArray(),fov})
   }
   function clear(){
-    keys={};lift=0;stick={x:0,y:0};drag=null
+    interrupt();gestures?.reset();keys={};lift=0;stick={x:0,y:0};drag=null
     pad.firstElementChild.style.transform=''
     cancelAnimationFrame(frame);frame=0
   }
@@ -325,8 +401,10 @@ export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sin
   function tick(time){
     frame=0
     const dt=Math.min(.12,Math.max(0,time-last)/1000);last=time
-    const {x,z,y}=axes(keys,stick,lift)
-    if(!body||!enabled())return
+    if(!body||!enabled()){interrupt();return}
+    if(travel){advance(dt);if(travel)frame=requestAnimationFrame(tick);return}
+    const {x,z,y}=axes(keys,{x:stick.x,y:stick.y+hold},lift)
+    if(hold)held+=dt
     const turned=keyboardLook(camera,look,keys,dt,!air)
     if(!x&&!z&&!(air&&y)){
       if(turned){show();frame=requestAnimationFrame(tick)}
@@ -353,11 +431,38 @@ export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sin
   function start(){if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
   window.addEventListener('keydown',e=>{
     if(!body||!enabled()||(!air&&e.code==='Space')||document.querySelector?.('dialog[open]'))return
-    if(pressNavigationKey(keys,e))start()
+    if(pressNavigationKey(keys,e)){interrupt();start()}
   },options)
   window.addEventListener('keyup',e=>releaseNavigationKey(keys,e.code),options)
   window.addEventListener('blur',clear,options)
   document.addEventListener('visibilitychange',clear,options)
+  let gestures
+  if(touch){
+    const noop=()=>{}
+    gestures=lookGestures(canvas,{signal:events.signal,
+      enabled:()=>!!body&&enabled(),dragScene:touch.dragScene,interrupt,
+      turn:(x,y)=>turnLens(camera,look,x,y),request:show,move:noop,pan:noop,pinch:noop,
+      dolly(x,y,ratio){
+        const amount=clamp(6*Math.log(ratio),-1.5,1.5)
+        if(air){
+          const v=camera.getWorldDirection(new V()).multiplyScalar(amount)
+          const next=air.clone().add(v)
+          if(next.y>=floor(next.x,next.z))air.copy(next)
+        }else body.move(-Math.sin(look.y)*amount,-Math.cos(look.y)*amount)
+      },
+      approach(x,y){
+        if(air)return
+        const hit=touch.pick(x,y)
+        if(!hit){touch.blocked();return}
+        const [a,h,b]=body.eye
+        const dist=Math.hypot(hit[0]-a,hit[2]-b)
+        const gap=hit[1]>h-.8?Math.min(3,dist*.45):.15
+        const k=clamp((dist-gap)/Math.max(dist,.001),0,1)
+        touch.mark(x,y)
+        travelTo([a+(hit[0]-a)*k,hit[1],b+(hit[2]-b)*k])
+      }
+    })
+  }else{
   canvas.addEventListener('pointerdown',e=>{
     if(!body||!enabled())return
     canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);drag=e
@@ -367,11 +472,24 @@ export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sin
     turnLens(camera,look,e.clientX-drag.clientX,e.clientY-drag.clientY);drag=e;show()
   },options)
   canvas.addEventListener('lostpointercapture',()=>{drag=null},options)
+  }
   const unbind=motionPad(pad,rise,sink,{
-    stick(x,y){stick={x,y};start()},
+    stick(x,y){if(x||y)interrupt();stick={x,y};start()},
     lift(value){lift=value;start()}
   })
   return {
+    halt:clear,
+    step(sign){
+      if(!body||!enabled())return
+      if(sign){interrupt();hold=sign;start();return}
+      const dir=hold
+      hold=0
+      if(dir&&held<.18&&!air){
+        const [x,y,z]=body.eye
+        const d=dir*(1-held*1.7)
+        body.move(Math.sin(look.y)*d,Math.cos(look.y)*d);show()
+      }
+    },
     get flying(){return !!air},
     boost(value){fast=value},
     mode(fly){

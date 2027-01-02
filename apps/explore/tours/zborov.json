@@ -1,306 +1,354 @@
 [
- {
-  "id": "town",
-  "version": 1,
-  "sk": "Od obce k hradu",
-  "en": "From the village to the castle",
-  "interior": false,
-  "shots": [
-   {
-    "sk": "Údolie Kamenca",
-    "en": "Kamenec valley",
-    "fromEye": [
-     1180,
-     440,
-     -950
-    ],
-    "toEye": [
-     1110,
-     365,
-     -1170
-    ],
-    "target": [
-     700,
-     -145,
-     -1600
-    ],
-    "fov": 64,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Sv. Margita a kaplnka",
-    "en": "St Margaret and the chapel",
-    "fromEye": [
-     875,
-     -34,
-     -1980
-    ],
-    "toEye": [
-     825,
-     -42,
-     -1837
-    ],
-    "target": [
-     759,
-     -134,
-     -1918
-    ],
-    "fov": 54,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Kostol sv. Žofie",
-    "en": "St Sophia’s Church",
-    "fromEye": [
-     564,
-     -27,
-     -1690
-    ],
-    "toEye": [
-     573,
-     -46,
-     -1532
-    ],
-    "target": [
-     682,
-     -138,
-     -1590
-    ],
-    "fov": 51,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Lávka cez Kamenec",
-    "en": "Kamenec footbridge",
-    "fromEye": [
-     875,
-     -37,
-     -1630
-    ],
-    "toEye": [
-     858,
-     -52,
-     -1511
-    ],
-    "target": [
-     755,
-     -147,
-     -1542
-    ],
-    "fov": 52,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Kaštieľ Šerédiovcov",
-    "en": "Šerédy manor",
-    "fromEye": [
-     819,
-     -62,
-     -1381
-    ],
-    "toEye": [
-     755,
-     -49,
-     -1342
-    ],
-    "target": [
-     708,
-     -142,
-     -1441
-    ],
-    "fov": 48,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Hradný vrch",
-    "en": "Castle hill",
-    "fromEye": [
-     259,
-     202,
-     -323
-    ],
-    "toEye": [
-     158,
-     131,
-     -195
-    ],
-    "target": [
-     0,
-     0,
-     0
-    ],
-    "fov": 53,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Nádvoria Makovice",
-    "en": "Makovica courtyards",
-    "fromEye": [
-     67,
-     135,
-     85
-    ],
-    "toEye": [
-     -24,
-     114,
-     90
-    ],
-    "target": [
-     -4,
-     0,
-     12
-    ],
-    "fov": 51,
-    "seconds": 12,
-    "transition": "cut"
-   }
-  ]
- },
- {
-  "id": "landmark",
-  "version": 1,
-  "sk": "Kostol sv. Margity · aj interiér",
-  "en": "St Margaret’s Church · inside and out",
-  "interior": true,
-  "shots": [
-   {
-    "sk": "Farský areál",
-    "en": "Parish grounds",
-    "fromEye": [
-     643,
-     -7,
-     -1820
-    ],
-    "toEye": [
-     685,
-     -36,
-     -1814
-    ],
-    "target": [
-     761,
-     -137,
-     -1922
-    ],
-    "fov": 46,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Veža a strecha",
-    "en": "Tower and roof",
-    "fromEye": [
-     672,
-     -68,
-     -1970
-    ],
-    "toEye": [
-     668,
-     -70,
-     -1890
-    ],
-    "target": [
-     760,
-     -128,
-     -1920
-    ],
-    "fov": 48,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Od kaplnky",
-    "en": "From the chapel",
-    "fromEye": [
-     730,
-     -144,
-     -1884
-    ],
-    "toEye": [
-     730,
-     -144,
-     -1884
-    ],
-    "target": [
-     761,
-     -132,
-     -1922
-    ],
-    "fov": 58,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Vnútri · loď",
-    "en": "Inside · nave",
-    "fromEye": [
-     764.63,
-     -144.31,
-     -1921.19
-    ],
-    "toEye": [
-     773,
-     -144.31,
-     -1923.16
-    ],
-    "target": [
-     780.87,
-     -142.81,
-     -1925.02
-    ],
-    "fov": 58,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Oltár · interpretácia",
-    "en": "Altar · interpretation",
-    "fromEye": [
-     777.03,
-     -144.31,
-     -1924.12
-    ],
-    "toEye": [
-     777.03,
-     -144.31,
-     -1924.12
-    ],
-    "target": [
-     785.13,
-     -142.73,
-     -1926.03
-    ],
+  {
+    "id": "town",
+    "version": 2,
+    "sk": "Od obce k hradu",
+    "en": "From the village to the castle",
+    "interior": false,
+    "fov": 56,
+    "keys": [
+      {
+        "time": 0,
+        "eye": [
+          1160,
+          279,
+          -2220
+        ],
+        "target": [
+          731,
+          -141,
+          -1660
+        ],
+        "sk": "Údolie Kamenca",
+        "en": "Kamenec valley"
+      },
+      {
+        "time": 18,
+        "eye": [
+          920,
+          48,
+          -2042
+        ],
+        "target": [
+          761,
+          -132,
+          -1922
+        ],
+        "sk": "Sv. Margita a kaplnka",
+        "en": "St Margaret and the chapel"
+      },
+      {
+        "time": 29,
+        "eye": [
+          868,
+          -42,
+          -1902
+        ],
+        "target": [
+          761,
+          -132,
+          -1922
+        ]
+      },
+      {
+        "time": 46,
+        "eye": [
+          834,
+          -2,
+          -1710
+        ],
+        "target": [
+          683,
+          -131,
+          -1590
+        ],
+        "sk": "Kostol sv. Žofie",
+        "en": "St Sophia’s Church"
+      },
+      {
+        "time": 59,
+        "eye": [
+          866,
+          -25,
+          -1580
+        ],
+        "target": [
+          755,
+          -147,
+          -1542
+        ],
+        "sk": "Lávka cez Kamenec",
+        "en": "Kamenec footbridge"
+      },
+      {
+        "time": 71,
+        "eye": [
+          850,
+          -13,
+          -1433
+        ],
+        "target": [
+          708,
+          -141,
+          -1441
+        ],
+        "sk": "Kaštieľ Šerédiovcov",
+        "en": "Šerédy manor"
+      },
+      {
+        "time": 81,
+        "eye": [
+          775,
+          22,
+          -1337
+        ],
+        "target": [
+          626,
+          -123,
+          -1247
+        ]
+      },
+      {
+        "time": 96,
+        "eye": [
+          556,
+          194,
+          -910
+        ],
+        "target": [
+          202,
+          12,
+          -225
+        ],
+        "sk": "Hradný vrch",
+        "en": "Castle hill"
+      },
+      {
+        "time": 110,
+        "eye": [
+          275,
+          157,
+          -426
+        ],
+        "target": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "time": 122,
+        "eye": [
+          99,
+          76,
+          -164
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "sk": "Nádvoria Makovice",
+        "en": "Makovica courtyards"
+      },
+      {
+        "time": 136,
+        "eye": [
+          -86,
+          84,
+          -89
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "landmark",
+    "version": 2,
+    "sk": "Kostol sv. Margity · aj interiér",
+    "en": "St Margaret’s Church · inside and out",
+    "interior": true,
     "fov": 62,
-    "seconds": 12,
-    "transition": "cut"
-   },
-   {
-    "sk": "Pohľad späť",
-    "en": "Looking back",
-    "fromEye": [
-     775,
-     -144.31,
-     -1923.64
-    ],
-    "toEye": [
-     771,
-     -144.31,
-     -1922.69
-    ],
-    "target": [
-     760,
-     -141,
-     -1920
-    ],
-    "fov": 66,
-    "seconds": 12,
-    "transition": "cut"
-   }
-  ]
- }
+    "keys": [
+      {
+        "time": 0,
+        "eye": [
+          623,
+          16,
+          -1750
+        ],
+        "target": [
+          761,
+          -132,
+          -1922
+        ],
+        "sk": "Farský areál",
+        "en": "Parish grounds"
+      },
+      {
+        "time": 16,
+        "eye": [
+          650,
+          -92,
+          -1866
+        ],
+        "target": [
+          761,
+          -132,
+          -1922
+        ]
+      },
+      {
+        "time": 31,
+        "eye": [
+          689,
+          -104,
+          -2016
+        ],
+        "target": [
+          761,
+          -132,
+          -1922
+        ],
+        "sk": "Veža a strecha",
+        "en": "Tower and roof"
+      },
+      {
+        "time": 47,
+        "eye": [
+          842,
+          -105,
+          -1980
+        ],
+        "target": [
+          761,
+          -132,
+          -1922
+        ]
+      },
+      {
+        "time": 61,
+        "eye": [
+          842,
+          -110,
+          -1850
+        ],
+        "target": [
+          761,
+          -132,
+          -1922
+        ]
+      },
+      {
+        "time": 74,
+        "eye": [
+          730,
+          -119,
+          -1832
+        ],
+        "target": [
+          761,
+          -132,
+          -1922
+        ],
+        "sk": "Od kaplnky",
+        "en": "From the chapel"
+      },
+      {
+        "time": 76,
+        "eye": [
+          764.63,
+          -144.31,
+          -1921.19
+        ],
+        "target": [
+          780.87,
+          -142.81,
+          -1925.02
+        ],
+        "sk": "Vnútri · loď",
+        "en": "Inside · nave",
+        "inside": true,
+        "fade": true
+      },
+      {
+        "time": 90,
+        "eye": [
+          773,
+          -144.31,
+          -1923.16
+        ],
+        "target": [
+          785,
+          -142.8,
+          -1926
+        ],
+        "inside": true
+      },
+      {
+        "time": 101,
+        "eye": [
+          777,
+          -144.31,
+          -1924.1
+        ],
+        "target": [
+          785,
+          -142.73,
+          -1926
+        ],
+        "sk": "Oltár · interpretácia",
+        "en": "Altar · interpretation",
+        "inside": true
+      },
+      {
+        "time": 112,
+        "eye": [
+          777,
+          -144.31,
+          -1924.1
+        ],
+        "target": [
+          776,
+          -139,
+          -1929
+        ],
+        "inside": true
+      },
+      {
+        "time": 124,
+        "eye": [
+          775,
+          -144.31,
+          -1923.64
+        ],
+        "target": [
+          760,
+          -141,
+          -1920
+        ],
+        "sk": "Pohľad späť",
+        "en": "Looking back",
+        "inside": true
+      },
+      {
+        "time": 130,
+        "eye": [
+          773,
+          -144.31,
+          -1923.16
+        ],
+        "target": [
+          760,
+          -141,
+          -1920
+        ],
+        "inside": true
+      }
+    ]
+  }
 ]

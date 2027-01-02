@@ -1,64 +1,299 @@
 {
-"previous":{"sk":"Predošlá zastávka","en":"Previous stop"},
-"next":{"sk":"Ďalšia zastávka","en":"Next stop"},
-"speed":{"sk":"Rýchlosť","en":"Speed"},
-"pause":{"sk":"Pozastaviť","en":"Pause"},
-"play":{"sk":"Prehrať","en":"Play"},
-"expand":{"sk":"Celá obrazovka","en":"Fullscreen"},
-"seek":{"sk":"Čas prehliadky","en":"Tour time"},
-"exitTour":{"sk":"Preskúmať","en":"Explore"},
-"cuts":{"sk":"Medzi zábermi sa pohľad presunie strihom. Interiéry sú rekonštrukcie.","en":"The camera cuts between views. Interiors are reconstructions."},
-"benchmark":{"sk":"Test výkonu","en":"Benchmark"},
-"dismiss":{"sk":"Zavrieť","en":"Close"},
-"instructions":{"sk":"Test sa začne na vybranom bode. Po 3 s zahriatia nasleduje 10 s merania. Neotáčajte zariadenie ani neprepínajte karty. Výsledky zostanú v zariadení.","en":"Starts at the selected station. Allow 3 seconds to warm up and 10 seconds to measure. Keep the same orientation and stay on this tab. Results stay on this device."},
-"device":{"sk":"Model zariadenia (voliteľné)","en":"Device model (optional)"},
-"fixed":{"sk":"Pevný pohľad","en":"Fixed view"},
-"sweep":{"sk":"Otáčanie","en":"Camera sweep"},
-"copy":{"sk":"Kopírovať","en":"Copy report"},
-"download":{"sk":"Stiahnuť JSON","en":"Download JSON"},
-"cancel":{"sk":"Zrušiť","en":"Cancel"},
-"warm":{"sk":"Zahrievanie","en":"Warming up"},
-"invalid":{"sk":"Test bol prerušený. Skúste znova.","en":"Test interrupted. Run again."},
-"copied":{"sk":"Skopírované","en":"Copied"},
-"software":{"sk":"Softvérové vykresľovanie","en":"Software rendering"},
-"frames":{"sk":"snímok","en":"frames"},
-"peak":{"sk":"Maximum","en":"Peak"},
-"triangles":{"sk":"trojuholníkov","en":"triangles"},
-"calls":{"sk":"volaní","en":"draws"},
-"home":{"sk":"Domov","en":"Home"},
-"explore":{"sk":"Preskúmať","en":"Explore"},
-"intro":{"sk":"Päť miest na východe Slovenska. Prejdite sa ulicami alebo vzlietnite nad strechy.","en":"Five places in eastern Slovakia. Walk the streets or fly above the rooftops."},
-"places":{"sk":"Miesta","en":"Places"},
-"world":{"sk":"Lokalita","en":"World"},
-"walk":{"sk":"Chôdza","en":"Walk"},
-"fly":{"sk":"Let","en":"Fly"},
-"fast":{"sk":"Rýchlo","en":"Fast"},
-"reset":{"sk":"Späť na bod","en":"Reset"},
-"map":{"sk":"Mapa","en":"Map"},
-"settings":{"sk":"Nastavenia","en":"Settings"},
-"full":{"sk":"Celá obrazovka","en":"Fullscreen"},
-"performance":{"sk":"Výkon","en":"Performance"},
-"day":{"sk":"Popoludnie","en":"Afternoon"},
-"quality":{"sk":"Kvalita","en":"Quality"},
-"light":{"sk":"Nízka","en":"Low"},
-"balanced":{"sk":"Stredná","en":"Medium"},
-"crisp":{"sk":"Vysoká","en":"High"},
-"help":{"sk":"Pohyb pomocou WASD alebo páčky. Rozhliadnite sa potiahnutím. Pri lete stúpajte a klesajte šípkami na obrazovke.","en":"Move with WASD or the joystick. Drag to look around. Use the on-screen arrows to climb and descend in flight."},
-"blocked":{"sk":"Miesto je neprístupné. Vyberte iný bod alebo sa vráťte na chodník.","en":"Blocked. Choose another stop or move over a walkable surface."},
-"error":{"sk":"Scéna sa nedá načítať. Skontrolujte WebGL 2 a pripojenie a obnovte stránku.","en":"Scene unavailable. Check WebGL 2 and your connection, then reload."},
-"loading":{"sk":"Načítavam scénu…","en":"Loading scene…"},
-"area":{"sk":"Plocha","en":"Area"},
-"buildings":{"sk":"Budovy","en":"Buildings"},
-"landmarks":{"sk":"Pamiatky","en":"Landmarks"},
-"streets":{"sk":"Dĺžka ulíc","en":"Street length"},
-"interiors":{"sk":"Interiéry","en":"Interiors"},
-"tours":{"sk":"Prehliadky","en":"Tours"},
-"limits":{"sk":"Pracovný model s odhadovanými detailmi. Počet budov vychádza z ID v pláne zástavby. Pomlčka označuje nedostupné údaje.","en":"Preview with inferred details. Building counts use property plan IDs. A dash indicates unavailable data."},
-"rise":{"sk":"Stúpať","en":"Ascend"},
-"sink":{"sk":"Klesať","en":"Descend"},
-"move":{"sk":"Pohyb","en":"Move"},
-"close":{"sk":"Zavrieť","en":"Close"},
-"share":{"sk":"Odkaz na pohľad","en":"Link to view"},
-"orbit":{"sk":"Obiehať","en":"Orbit"},
-"legend":{"sk":"Vyberte bod na mape. Čiara znázorňuje trasu, bodka vašu polohu.","en":"Select a map stop. The line shows the route and the dot marks your position."}
+  "previous": {
+    "sk": "Predošlá zastávka",
+    "en": "Previous stop"
+  },
+  "next": {
+    "sk": "Ďalšia zastávka",
+    "en": "Next stop"
+  },
+  "speed": {
+    "sk": "Rýchlosť",
+    "en": "Speed"
+  },
+  "pause": {
+    "sk": "Pozastaviť",
+    "en": "Pause"
+  },
+  "play": {
+    "sk": "Prehrať",
+    "en": "Play"
+  },
+  "expand": {
+    "sk": "Celá obrazovka",
+    "en": "Fullscreen"
+  },
+  "seek": {
+    "sk": "Čas prehliadky",
+    "en": "Tour time"
+  },
+  "exitTour": {
+    "sk": "Preskúmať",
+    "en": "Explore"
+  },
+  "cuts": {
+    "sk": "Pri vstupe do interiéru sa obraz krátko stmaví. Interiéry sú rekonštrukcie.",
+    "en": "The view briefly fades when entering a reconstructed interior."
+  },
+  "benchmark": {
+    "sk": "Test výkonu",
+    "en": "Benchmark"
+  },
+  "dismiss": {
+    "sk": "Zavrieť",
+    "en": "Close"
+  },
+  "instructions": {
+    "sk": "Test sa začne na vybranom bode. Po 3 s zahriatia nasleduje 10 s merania. Neotáčajte zariadenie ani neprepínajte karty. Výsledky zostanú v zariadení.",
+    "en": "Starts at the selected station. Allow 3 seconds to warm up and 10 seconds to measure. Keep the same orientation and stay on this tab. Results stay on this device."
+  },
+  "device": {
+    "sk": "Model zariadenia (voliteľné)",
+    "en": "Device model (optional)"
+  },
+  "fixed": {
+    "sk": "Pevný pohľad",
+    "en": "Fixed view"
+  },
+  "sweep": {
+    "sk": "Otáčanie",
+    "en": "Camera sweep"
+  },
+  "copy": {
+    "sk": "Kopírovať",
+    "en": "Copy report"
+  },
+  "download": {
+    "sk": "Stiahnuť JSON",
+    "en": "Download JSON"
+  },
+  "cancel": {
+    "sk": "Zrušiť",
+    "en": "Cancel"
+  },
+  "warm": {
+    "sk": "Zahrievanie",
+    "en": "Warming up"
+  },
+  "invalid": {
+    "sk": "Test bol prerušený. Skúste znova.",
+    "en": "Test interrupted. Run again."
+  },
+  "copied": {
+    "sk": "Skopírované",
+    "en": "Copied"
+  },
+  "software": {
+    "sk": "Softvérové vykresľovanie",
+    "en": "Software rendering"
+  },
+  "frames": {
+    "sk": "snímok",
+    "en": "frames"
+  },
+  "peak": {
+    "sk": "Maximum",
+    "en": "Peak"
+  },
+  "triangles": {
+    "sk": "trojuholníkov",
+    "en": "triangles"
+  },
+  "calls": {
+    "sk": "volaní",
+    "en": "draws"
+  },
+  "home": {
+    "sk": "Domov",
+    "en": "Home"
+  },
+  "explore": {
+    "sk": "Preskúmať",
+    "en": "Explore"
+  },
+  "intro": {
+    "sk": "Päť miest na východe Slovenska. Prejdite sa ulicami alebo vzlietnite nad strechy.",
+    "en": "Five places in eastern Slovakia. Walk the streets or fly above the rooftops."
+  },
+  "places": {
+    "sk": "Miesta",
+    "en": "Places"
+  },
+  "world": {
+    "sk": "Lokalita",
+    "en": "World"
+  },
+  "walk": {
+    "sk": "Chôdza",
+    "en": "Walk"
+  },
+  "fly": {
+    "sk": "Let",
+    "en": "Fly"
+  },
+  "fast": {
+    "sk": "Rýchlo",
+    "en": "Fast"
+  },
+  "reset": {
+    "sk": "Späť na bod",
+    "en": "Reset"
+  },
+  "map": {
+    "sk": "Mapa",
+    "en": "Map"
+  },
+  "settings": {
+    "sk": "Nastavenia",
+    "en": "Settings"
+  },
+  "full": {
+    "sk": "Celá obrazovka",
+    "en": "Fullscreen"
+  },
+  "performance": {
+    "sk": "Výkon",
+    "en": "Performance"
+  },
+  "day": {
+    "sk": "Popoludnie",
+    "en": "Afternoon"
+  },
+  "quality": {
+    "sk": "Kvalita",
+    "en": "Quality"
+  },
+  "light": {
+    "sk": "Nízka",
+    "en": "Low"
+  },
+  "balanced": {
+    "sk": "Stredná",
+    "en": "Medium"
+  },
+  "crisp": {
+    "sk": "Vysoká",
+    "en": "High"
+  },
+  "help": {
+    "sk": "Ťahaním sa rozhliadnete. Dvakrát ťuknite na cestu alebo budovu a vykročíte k nej. Ťuknutím zastavíte. Roztiahnutím prstov pôjdete dopredu, spojením dozadu. Tlačidlá podržte pre súvislý pohyb. Fungujú aj klávesy WASD.",
+    "en": "Drag to look around. Double-tap a street or building to walk closer. Tap to stop. Spread two fingers to go forward, pinch to back up. Hold a step button to keep moving or use WASD."
+  },
+  "blocked": {
+    "sk": "Miesto je neprístupné. Vyberte iný bod alebo sa vráťte na chodník.",
+    "en": "Blocked. Choose another stop or move over a walkable surface."
+  },
+  "error": {
+    "sk": "Scéna sa nedá načítať. Skontrolujte WebGL 2 a pripojenie a obnovte stránku.",
+    "en": "Scene unavailable. Check WebGL 2 and your connection, then reload."
+  },
+  "loading": {
+    "sk": "Načítavam scénu…",
+    "en": "Loading scene…"
+  },
+  "area": {
+    "sk": "Plocha",
+    "en": "Area"
+  },
+  "buildings": {
+    "sk": "Budovy",
+    "en": "Buildings"
+  },
+  "landmarks": {
+    "sk": "Pamiatky",
+    "en": "Landmarks"
+  },
+  "streets": {
+    "sk": "Dĺžka ulíc",
+    "en": "Street length"
+  },
+  "interiors": {
+    "sk": "Interiéry",
+    "en": "Interiors"
+  },
+  "tours": {
+    "sk": "Prehliadky",
+    "en": "Tours"
+  },
+  "limits": {
+    "sk": "Pracovný model s odhadovanými detailmi. Počet budov vychádza z ID v pláne zástavby. Pomlčka označuje nedostupné údaje.",
+    "en": "Preview with inferred details. Building counts use property plan IDs. A dash indicates unavailable data."
+  },
+  "rise": {
+    "sk": "Stúpať",
+    "en": "Ascend"
+  },
+  "sink": {
+    "sk": "Klesať",
+    "en": "Descend"
+  },
+  "move": {
+    "sk": "Pohyb",
+    "en": "Move"
+  },
+  "close": {
+    "sk": "Zavrieť",
+    "en": "Close"
+  },
+  "share": {
+    "sk": "Odkaz na pohľad",
+    "en": "Link to view"
+  },
+  "orbit": {
+    "sk": "Obiehať",
+    "en": "Orbit"
+  },
+  "legend": {
+    "sk": "Vyberte bod na mape. Čiara znázorňuje trasu, bodka vašu polohu.",
+    "en": "Select a map stop. The line shows the route and the dot marks your position."
+  },
+  "enter": {"sk": "Vstúpiť", "en": "Enter"},
+  "ahead": {
+    "sk": "Dopredu",
+    "en": "Forward"
+  },
+  "back": {
+    "sk": "Dozadu",
+    "en": "Back"
+  },
+  "reverse": {
+    "sk": "Obrátiť ťahanie",
+    "en": "Reverse drag"
+  },
+  "stick": {
+    "sk": "Joystick",
+    "en": "Joystick"
+  },
+  "resume": {
+    "sk": "Pokračovať",
+    "en": "Resume"
+  },
+  "tip": {
+    "sk": "Dvojitým ťuknutím prejdete bližšie",
+    "en": "Double-tap to walk closer"
+  },
+  "building": {
+    "sk": "Vytváram mesto",
+    "en": "Building the town"
+  },
+  "lighting": {
+    "sk": "Pripravujem osvetlenie",
+    "en": "Preparing the lighting"
+  },
+  "first": {
+    "sk": "Vykresľujem výhľad",
+    "en": "Drawing the first view"
+  },
+  "ready": {
+    "sk": "Hotovo",
+    "en": "Ready"
+  },
+  "more": {
+    "sk": "Ďalšie možnosti",
+    "en": "More options"
+  },
+  "start": {
+    "sk": "Začiatočný pohľad",
+    "en": "Starting view"
+  }
 }
