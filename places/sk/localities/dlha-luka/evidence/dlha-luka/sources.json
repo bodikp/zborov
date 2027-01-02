@@ -199,6 +199,60 @@
         "Dlhá Lúka"
       ],
       "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+    },
+    {
+      "id": "DL-WM-58355027",
+      "type": "image",
+      "title": "St Anne’s Church from the side",
+      "source": "https://commons.wikimedia.org/wiki/File:Dlh%C3%A1L%C3%BAka-KostolSv%C3%A4tejAnny.jpg",
+      "date": "2012-03-17",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostol sv. Anny",
+        "Dlhá Lúka"
+      ],
+      "credit": "Pistal",
+      "license": "CC BY-SA 4.0",
+      "notes": "Stepped metal roof, low rectangular glazed projection, hipped return and tower. Check continuity against the 2024 road view and 2025 survey.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Dlh%C3%A1L%C3%BAka-KostolSv%C3%A4tejAnny.jpg"
+    },
+    {
+      "id": "DL-WM-58355103",
+      "type": "image",
+      "title": "St Anne’s Church from the entrance",
+      "source": "https://commons.wikimedia.org/wiki/File:Dlh%C3%A1L%C3%BAka-KostolSv%C3%A4tejAnnyPrie%C4%8Delie.jpg",
+      "date": "2012-03-17",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostol sv. Anny",
+        "Dlhá Lúka"
+      ],
+      "credit": "Pistal",
+      "license": "CC BY-SA 4.0",
+      "notes": "Portal, hood, upper arch, framed gable, belfry openings and finial. Same day and photographer as DL-WM-58355027. Check later repair and repainting separately.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Dlh%C3%A1L%C3%BAka-KostolSv%C3%A4tejAnnyPrie%C4%8Delie.jpg"
+    },
+    {
+      "id": "DL-PX-89fcb954",
+      "type": "image",
+      "title": "St Anne’s tower and extension from the road",
+      "source": "https://api.panoramax.xyz/api/collections/7022477e-695f-4906-b777-70f28975e6cb/items/89fcb954-8b36-4bb1-9eb6-cd5b348f17a9",
+      "date": "2024-08-24",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostol sv. Anny",
+        "Hlavná"
+      ],
+      "credit": "czecko",
+      "license": "CC-BY-SA-4.0",
+      "notes": "Panoramax at 04:11:01 UTC. Tower, roof steps and glazing in silhouette. Backlit. Adjacent frames are one sequence.",
+      "imageUrl": "https://panoramax.openstreetmap.fr/images/89/fc/b9/54/8b36-4bb1-9eb6-cd5b348f17a9.jpg"
     }
   ]
 }

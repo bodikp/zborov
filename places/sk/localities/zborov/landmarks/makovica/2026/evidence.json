@@ -34,6 +34,36 @@
       "id": "MK-V018",
       "use": "context",
       "limits": "Earlier ruin profile."
+    },
+    {
+      "id": "FM-409463",
+      "use": "support",
+      "notes": "July 2022 distant ridge. Identify the breaks of surviving masonry above the tree line.",
+      "limits": "Small skyline only. Check later repairs in 2025 and 2026."
+    },
+    {
+      "id": "FM-726919",
+      "use": "support",
+      "notes": "June 2025 axial gate. Deck, bracing, parapet, arch and relative height of the keep.",
+      "limits": "Temporary works to the right. Compare the following June before adopting the wall top."
+    },
+    {
+      "id": "FM-747398",
+      "use": "support",
+      "notes": "18 June 2026. Principal approach shows current wall survival, gate, bridge and flanking round tower.",
+      "limits": "Foreground tree covers part of the left curtain. Separate visitors and temporary protection."
+    },
+    {
+      "id": "FM-409446",
+      "use": "support",
+      "notes": "July 2022 side of the approach. Deck above the slope, head of the bridge and curtain.",
+      "limits": "Earlier restoration phase. No current parapet or surface claim."
+    },
+    {
+      "id": "FM-409447",
+      "use": "context",
+      "notes": "July 2022 gate approach along the deck. Lower wall and path junction.",
+      "limits": "Same session as 409446 and 409463. Use as change evidence only."
     }
   ]
 }

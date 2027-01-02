@@ -878,6 +878,132 @@
       "credit": "Krajské múzeum v Prešove",
       "license": "Reuse terms not checked",
       "notes": "Pages 1–2 list the portal, stone surrounds, bay supports, sgraffito and parapet as restoration research subjects. A call for bids provides no measured section or confirmation of completed work."
+    },
+    {
+      "id": "PO-TR-540",
+      "type": "image",
+      "title": "Rákóczi Palace attic ornament",
+      "source": "https://tripolitana.sk/palac-detail-face-1/",
+      "date": null,
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Krajské múzeum v Prešove / Tripolitana, photographer unverified",
+      "license": "Rights unspecified. Research reference only.",
+      "notes": "Light foliate sgraffito, vents and red corbel band. May 2017 is an upload path. Capture date unknown.",
+      "imageUrl": "https://tripolitana.sk/wp-content/uploads/2017/05/palac-detail-face-1-1.jpg"
+    },
+    {
+      "id": "PO-TR-2450",
+      "type": "image",
+      "title": "Rákóczi Palace crest and surround",
+      "source": "https://tripolitana.sk/rakoci-palac-slider-1-web-jpg-3/",
+      "date": null,
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Krajské múzeum v Prešove / Tripolitana, photographer unverified",
+      "license": "Rights unspecified. Research reference only.",
+      "notes": "Oblique detail framed by the arch. Treat carousel copies as one image. Capture date unknown.",
+      "imageUrl": "https://tripolitana.sk/wp-content/uploads/revslider/carousel-rakoci-sk/rakoci-palac-slider-1-web.jpg"
+    },
+    {
+      "id": "PO-FM-730941",
+      "type": "image",
+      "title": "Holy Trinity gable and corner",
+      "source": "https://www.freemap.sk/#map=18/48.998647/21.239428&layers=X~I&show=gallery-viewer/730941",
+      "date": "2026-04-25",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Svätá Trojica"
+      ],
+      "credit": "Alderamín",
+      "license": "CC-BY-SA-4.0",
+      "notes": "Daylight view of the portal, gable terminals and window heads. Oblique edge of the school.",
+      "imageUrl": "https://backend.freemap.sk/gallery/pictures/730941/image"
+    },
+    {
+      "id": "PO-FM-685303",
+      "type": "image",
+      "title": "Holy Trinity doorway",
+      "source": "https://www.freemap.sk/#map=18/48.998695/21.239788&layers=X~I&show=gallery-viewer/685303",
+      "date": "2025-09-20",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Svätá Trojica"
+      ],
+      "credit": "Alderamín",
+      "license": "CC-BY-SA-4.0",
+      "notes": "Dark double leaves, stone surround, lintel and split pediment. Local reference only.",
+      "imageUrl": "https://backend.freemap.sk/gallery/pictures/685303/image"
+    },
+    {
+      "id": "PO-FM-677981",
+      "type": "image",
+      "title": "Holy Trinity choir and vestry at night",
+      "source": "https://www.freemap.sk/#map=18/48.998219/21.240156&layers=X~I&show=gallery-viewer/677981",
+      "date": "2025-08-14",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Svätá Trojica"
+      ],
+      "credit": "Alderamín",
+      "license": "CC-BY-SA-4.0",
+      "notes": "Lantern alignment, angled walls and opening shapes. Exclude colour under artificial light.",
+      "imageUrl": "https://backend.freemap.sk/gallery/pictures/677981/image"
+    },
+    {
+      "id": "PO-FM-685163",
+      "type": "image",
+      "title": "Rákóczi Palace seen past St Nicholas",
+      "source": "https://www.freemap.sk/#map=18/48.998253/21.239799&layers=X~I&show=gallery-viewer/685163",
+      "date": "2025-09-18",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Alderamín",
+      "license": "CC-BY-SA-4.0",
+      "notes": "Daylight sightline across the garden with part of the frontage visible to the right of the adjoining pale house. Trees and the cathedral obscure bays.",
+      "imageUrl": "https://backend.freemap.sk/gallery/pictures/685163/image"
+    },
+    {
+      "id": "PO-FM-677982",
+      "type": "image",
+      "title": "Rákóczi Palace at night",
+      "source": "https://www.freemap.sk/#map=18/48.998241/21.240152&layers=X~I&show=gallery-viewer/677982",
+      "date": "2025-08-14",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Alderamín",
+      "license": "CC-BY-SA-4.0",
+      "notes": "Oblique check on the whole parapet, portals, plinth and oriels. Exclude floodlighting, signs, trees and street furniture.",
+      "imageUrl": "https://backend.freemap.sk/gallery/pictures/677982/image"
     }
   ]
 }

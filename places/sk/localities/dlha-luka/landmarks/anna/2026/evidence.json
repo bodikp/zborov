@@ -29,6 +29,24 @@
       "id": "MP-183",
       "use": "support",
       "notes": "Co-located DMP, roof and canopy estimates. Thin spire and occlusion limit upper envelope."
+    },
+    {
+      "id": "DL-WM-58355027",
+      "use": "support",
+      "notes": "March 2012 flank. Three large gridded sections in the low glazed projection, nave roof step and hipped western end.",
+      "limits": "Repeat evidence for the broad form in 2024. Check recent repairs and exact glazing separately."
+    },
+    {
+      "id": "DL-WM-58355103",
+      "use": "support",
+      "notes": "March 2012 entrance gable and portal, tower inset, louvres, spire and cross.",
+      "limits": "Same photographer and day as 58355027. Later surface condition is uncertain."
+    },
+    {
+      "id": "DL-PX-89fcb954",
+      "use": "support",
+      "notes": "24 August 2024 at 04:11:01 UTC. Moving approach past the tower, roof step and projecting glazed band.",
+      "limits": "Backlight limits colour and glazing. Count adjacent frames once."
     }
   ]
 }

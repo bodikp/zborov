@@ -108,6 +108,10 @@
     {"id": "ML-SEAM", "use": "exclude", "notes": "Analogy textures", "limits": "Other buildings and grounds cannot date finishes here."},
     {"id": "ML-SANDSTONE", "use": "exclude", "notes": "Analogy textures", "limits": "Other buildings and grounds cannot date finishes here."},
     {"id": "ML-PLANED", "use": "exclude", "notes": "Analogy textures", "limits": "Other buildings and grounds cannot date finishes here."},
-    {"id": "ML-LAWN", "use": "exclude", "notes": "Analogy textures", "limits": "Other buildings and grounds cannot date finishes here."}
+    {"id": "ML-LAWN", "use": "exclude", "notes": "Analogy textures", "limits": "Other buildings and grounds cannot date finishes here."},
+    {"id": "WM-176059669", "use": "exclude", "notes": "August 2025 frontal. Paired towers, stepped central gable, doorway, niche and exposed masonry on the right.", "limits": "Modern exterior only. No evidence of continuity to 1910."},
+    {"id": "WM-176059671", "use": "exclude", "notes": "August 2025 oblique. Tower offsets, two metal caps, nave windows, red slope, cornices and ground line.", "limits": "Modern exterior only. No evidence of continuity to 1910."},
+    {"id": "WM-176059674", "use": "exclude", "notes": "August 2025 rear corner, hipped end and two rows of paired openings, projecting surrounds and side bays.", "limits": "Modern exterior only. No evidence of continuity to 1910."},
+    {"id": "WM-176059670", "use": "exclude", "notes": "August 2025 wider approach across the grounds. Check height against the slope and surrounding trees.", "limits": "Modern exterior only. No evidence of continuity to 1910."}
   ]
 }

@@ -51,6 +51,8 @@
     {"id": "ML-PLANED", "use": "exclude", "notes": "Other finishes, woodwork and ground", "limits": "No dated match for this state."},
     {"id": "ML-PAINTED", "use": "exclude", "notes": "Other finishes, woodwork and ground", "limits": "No dated match for this state."},
     {"id": "ML-PAVERS", "use": "exclude", "notes": "Other finishes, woodwork and ground", "limits": "No dated match for this state."},
-    {"id": "ML-LAWN", "use": "exclude", "notes": "Other finishes, woodwork and ground", "limits": "No dated match for this state."}
+    {"id": "ML-LAWN", "use": "exclude", "notes": "Other finishes, woodwork and ground", "limits": "No dated match for this state."},
+    {"id": "WM-16009920", "use": "exclude", "notes": "West door and upper lunette between angled faces, lantern and adjoining church.", "limits": "Modern exterior only. No evidence of continuity to 1955."},
+    {"id": "WM-16009930", "use": "exclude", "notes": "Reverse octagon, projecting pilasters, memorial and broken pediment beneath the lantern.", "limits": "Modern exterior only. No evidence of continuity to 1955."}
   ]
 }

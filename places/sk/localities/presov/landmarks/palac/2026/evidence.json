@@ -102,6 +102,30 @@
       "id": "PO-KM-RESEARCH",
       "use": "context",
       "notes": "2021 restoration research tender. The state of later work is unverified."
+    },
+    {
+      "id": "PO-FM-685163",
+      "use": "support",
+      "notes": "September 2025 garden sightline past St Nicholas. Pale stone, exposed bays and attic silhouette.",
+      "limits": "Trees and the church hide the rest of the ground floor."
+    },
+    {
+      "id": "PO-FM-677982",
+      "use": "support",
+      "notes": "August 2025 oblique. Check bay count, crest line, entrance spacing and lower openings.",
+      "limits": "Night lighting. Exclude colour and apparent relief from the projected shadows."
+    },
+    {
+      "id": "PO-TR-540",
+      "use": "support",
+      "notes": "Museum detail of the foliate sgraffito, narrow vents, arched fields and band below.",
+      "limits": "Camera date unknown. No control for the total width or 2026 colour."
+    },
+    {
+      "id": "PO-TR-2450",
+      "use": "support",
+      "notes": "View through an arch of the parapet crest, side moulding and patterned fields.",
+      "limits": "Undated. Treat repeated carousel images as one source."
     }
   ]
 }

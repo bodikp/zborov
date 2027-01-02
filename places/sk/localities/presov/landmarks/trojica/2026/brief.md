@@ -11,6 +11,8 @@ target:
 
 # Holy Trinity Lutheran Church · Evanjelický chrám Svätej Trojice · Hlavná 143
 
+[Visitor exterior target](target.md) · A2/R2/C1 in WebGL daylight, with A1 for the listed small details.
+
 ## Parity brief
 
 Judge the 2026 public exterior in Prešov from roughly 5–100 m. Check the east pavement, school-side door, northern flank and view between the churches. Inspect the angled end, vestry, eaves, open lantern, window heads and clear space beside the school.

@@ -4,7 +4,52 @@
       "id": "OSM-277881848",
       "use": "support",
       "locator": "places/sk/localities/zborov/geo/release/audit.json#bridges",
-      "limits": "Partial survey of the deck. No matching photograph."
+      "limits": "Partial centreline. Nodes can move independently. Deck length, clear width, rail profile and abutments need ground evidence.",
+      "notes": "Way 277881848 v3. Survey changesets 124277960 and 124277895 of 30 July 2022 record surface=metal and lit=no. Endpoint separation about 25.91 m on WGS84. See the site check in target.md."
+    },
+    {
+      "id": "MP-167",
+      "use": "support",
+      "notes": "2025 orthophoto BARDEJOV_2-3. Narrow span north of the Hlavná road bridge beside the manor, with roads on both banks.",
+      "limits": "0.15 m ground sampling. Trees mask both landings. Do not read rail height or deck width off shadows.",
+      "locator": "BARDEJOV_2-3.tif, pixel window [11750,11975,525,335] from upper left"
+    },
+    {
+      "id": "MUN-3391",
+      "use": "pending",
+      "notes": "Possible upstream view from the east bank. The opposite hip roof, road, tree row, bend and thin span at upper right fit the site.",
+      "limits": "Undated flood. Verify both ends before identifying this span. Too small for the deck or supports."
+    },
+    {
+      "id": "MUN-3385",
+      "use": "exclude",
+      "notes": "Metal walkway beside a large drop in the flood series.",
+      "limits": "The weir and wooded landing do not establish the manor crossing. Do not copy rails or deck."
+    },
+    {
+      "id": "FM-399828",
+      "use": "exclude",
+      "notes": "Blue rails and the white shop at the larger Hlavná road bridge.",
+      "limits": "Different crossing to the south. Use solely to disambiguate locations."
+    },
+    {
+      "id": "MP-182",
+      "use": "support",
+      "locator": "places/sk/localities/zborov/terrain/dmr-*.csv",
+      "notes": "Ground profile across the two banks, sampled at the OSM endpoints and midpoint.",
+      "limits": "4 m resampled terrain. No deck, railing or water height."
+    },
+    {
+      "id": "SV-036",
+      "use": "pending",
+      "notes": "Nearby August 2024 viewer link on Námestie Čsl. Arm. Check the direction and occlusion at the east bank.",
+      "limits": "Uninspected. Viewer and requested location can change. Do not extract the panorama or use it as a match."
+    },
+    {
+      "id": "SV-037",
+      "use": "pending",
+      "notes": "Nearby August 2024 viewer link on Námestie Čsl. Arm. Check the direction and occlusion at the east bank.",
+      "limits": "Uninspected. Viewer and requested location can change. Do not extract the panorama or use it as a match."
     }
   ]
 }

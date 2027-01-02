@@ -68,6 +68,9 @@
     {"id": "ML-BEAVER", "use": "exclude", "notes": "Analogy textures", "limits": "Other buildings and grounds cannot date finishes here."},
     {"id": "ML-SANDSTONE", "use": "exclude", "notes": "Analogy textures", "limits": "Other buildings and grounds cannot date finishes here."},
     {"id": "ML-PLANED", "use": "exclude", "notes": "Analogy textures", "limits": "Other buildings and grounds cannot date finishes here."},
-    {"id": "ML-LAWN", "use": "exclude", "notes": "Analogy textures", "limits": "Other buildings and grounds cannot date finishes here."}
+    {"id": "ML-LAWN", "use": "exclude", "notes": "Analogy textures", "limits": "Other buildings and grounds cannot date finishes here."},
+    {"id": "WM-176059357", "use": "exclude", "notes": "August 2025 reverse corner. Tower and arcade, roof hierarchy, dormer, eaves and flank depth.", "limits": "Modern exterior only. No evidence of continuity to 1955."},
+    {"id": "WM-176059358", "use": "exclude", "notes": "August 2025 entrance side. Door canopy, openings, dormer, chimney and capped tower.", "limits": "Modern exterior only. No evidence of continuity to 1955."},
+    {"id": "WM-176059359", "use": "exclude", "notes": "August 2025 end view. Tall arched recess beside paired upper arches, lower doorway and offsets.", "limits": "Modern exterior only. No evidence of continuity to 1955."}
   ]
 }

@@ -27,3 +27,9 @@ Entrance to the German military cemetery. The current layout was consecrated in 
 | [ML-CONCRETE](https://commons.wikimedia.org/wiki/File:DIEGO_GARCIA_%28June_25,_2019%29_%285565519%29.jpg) | 2019-06-25 | — | Base analogue for the foot pads. Composition uncertain. |
 | [ML-FLAGSTONE](https://commons.wikimedia.org/wiki/File:Flagstone_path_-_geograph.org.uk_-_7496118.jpg) | 2023-05-24 | — | Paving analogue. Check joint layout on site. |
 | [ML-LAWN](https://commons.wikimedia.org/wiki/File:2021-04-20_11_22_52_Freshly_mowed_lawn_along_Glendundee_Drive_in_the_Chantilly_Highlands_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg) | 2021-04-20 | — | Short grass in the isolated study. |
+
+## Modern exterior checks
+
+| Source | Date | Camera | Observation and limits |
+| --- | --- | --- | --- |
+| [FM-179099](https://www.freemap.sk/#map=17/49.368965/21.314266&layers=X~I&show=gallery-viewer/179099) | 2012-05-10 | — | View from the road past the fence. Two skirts, open frame and tree line at the cemetery. May 2012. Foliage and fence screen individual pads. No current finish claim. |

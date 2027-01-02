@@ -1,0 +1,1411 @@
+{
+  "KE-WM-198024665": {
+    "landmark": "ke-urban",
+    "camera": "U01",
+    "role": "proposed",
+    "sourceDate": "2026-08-22",
+    "source": "https://commons.wikimedia.org/wiki/File:Urbanova_ve%C5%BEa,_Ko%C5%A1ice,_2026.jpg",
+    "credit": "Antimuonium",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Urbanova_ve%C5%BEa%2C_Ko%C5%A1ice%2C_2026.jpg",
+    "dimensions": [
+      4032,
+      3024
+    ],
+    "orientation": 6,
+    "bytes": 2082054,
+    "sha256": "ec47f3982759e6a83985b6b129994bc29a55d42d451430a0d8bfd3febb527d8f"
+  },
+  "KE-WM-131202490": {
+    "landmark": "ke-urban",
+    "camera": "U02",
+    "role": "proposed",
+    "sourceDate": "2023-04-26",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_Urbanova_ve%C5%BEa_-1a.jpg",
+    "credit": "Ladislav Luppa",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Ko%C5%A1ice_-_Urbanova_ve%C5%BEa_-1a.jpg",
+    "dimensions": [
+      2954,
+      4397
+    ],
+    "orientation": 1,
+    "bytes": 3307364,
+    "sha256": "01875c036d8415f3d7365927bfab0042e55704d03ff6fb73de9a2720347c6f79"
+  },
+  "KE-WM-131202774": {
+    "landmark": "ke-urban",
+    "camera": "U03",
+    "role": "proposed",
+    "sourceDate": "2023-04-26",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_Urbanova_ve%C5%BEa_-1b.jpg",
+    "credit": "Ladislav Luppa",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Ko%C5%A1ice_-_Urbanova_ve%C5%BEa_-1b.jpg",
+    "dimensions": [
+      4375,
+      2892
+    ],
+    "orientation": 1,
+    "bytes": 3074200,
+    "sha256": "e15d26fe4cd7cba6a66b4011dc4a10eb9b9483ffe3215b9a0c5b09b4afb15e21"
+  },
+  "KE-WM-131203001": {
+    "landmark": "ke-urban",
+    "role": "support",
+    "sourceDate": "2023-04-26",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_Urbanova_ve%C5%BEa_-1c.jpg",
+    "credit": "Ladislav Luppa",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Ko%C5%A1ice_-_Urbanova_ve%C5%BEa_-1c.jpg",
+    "dimensions": [
+      4432,
+      2969
+    ],
+    "orientation": 1,
+    "bytes": 3510400,
+    "sha256": "21f79690fe83dfd8aba2ee18b809f7bf9b4da885aed5fcbd4d2de761a29ed301"
+  },
+  "KE-FM-462934": {
+    "landmark": "ke-urban",
+    "role": "context",
+    "sourceDate": "2023-02-06",
+    "source": "https://www.freemap.sk/#map=17/48.720585/21.257618&layers=X~I&show=gallery-viewer/462934",
+    "credit": "Blazej Polacko",
+    "license": "CC BY-SA 4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/462934/image",
+    "dimensions": [
+      3024,
+      4032
+    ],
+    "orientation": 1,
+    "bytes": 1949295,
+    "sha256": "9c7763cf47e90a684d68e206feb0cfa4d6e86dc2e3970fca395a31b5debe890f"
+  },
+  "KE-WM-180760599": {
+    "landmark": "ke-urban",
+    "role": "context",
+    "sourceDate": "2025-12-18",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_Hlavn%C3%A1_(Main_Street)_-_Hlavn%C3%A9_n%C3%A1mestie_(Main_Square)_-_Urbanova_ve%C5%BEa_(Saint_Urban_Tower)_after_recent_outside_restoration,_with_the_ground_floor_fenced_off_due_to_ongoing_restoration_works_(December_2025).jpg",
+    "credit": "ZemplinTemplar",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Ko%C5%A1ice_-_Hlavn%C3%A1_%28Main_Street%29_-_Hlavn%C3%A9_n%C3%A1mestie_%28Main_Square%29_-_Urbanova_ve%C5%BEa_%28Saint_Urban_Tower%29_after_recent_outside_restoration%2C_with_the_ground_floor_fenced_off_due_to_ongoing_restoration_works_%28December_2025%29.jpg",
+    "dimensions": [
+      1200,
+      1600
+    ],
+    "orientation": 1,
+    "bytes": 677871,
+    "sha256": "9177f3f8b5fee10534bb95cb2faf7300719675f078e4613fc41bffc210c61588"
+  },
+  "KE-WM-198025179": {
+    "landmark": "ke-michael",
+    "camera": "KMC01",
+    "role": "proposed",
+    "sourceDate": "2026-08-22",
+    "source": "https://commons.wikimedia.org/wiki/File:Kostol_sv%C3%A4t%C3%A9ho_Michala,_from_the_west,_Ko%C5%A1ice,_2026.jpg",
+    "credit": "Antimuonium",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Kostol_sv%C3%A4t%C3%A9ho_Michala%2C_from_the_west%2C_Ko%C5%A1ice%2C_2026.jpg",
+    "dimensions": [
+      4032,
+      3024
+    ],
+    "orientation": 6,
+    "bytes": 2404872,
+    "sha256": "736b7f3cf7676c2f5dc3192e7ae6235fe651a08d7d44deb16669c349155f195f"
+  },
+  "KE-WM-198025178": {
+    "landmark": "ke-michael",
+    "camera": "KMC02",
+    "role": "proposed",
+    "sourceDate": "2026-08-22",
+    "source": "https://commons.wikimedia.org/wiki/File:Kostol_sv%C3%A4t%C3%A9ho_Michala,_from_the_south,_Ko%C5%A1ice,_2026.jpg",
+    "credit": "Antimuonium",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Kostol_sv%C3%A4t%C3%A9ho_Michala%2C_from_the_south%2C_Ko%C5%A1ice%2C_2026.jpg",
+    "dimensions": [
+      4032,
+      3024
+    ],
+    "orientation": 1,
+    "bytes": 3272655,
+    "sha256": "6fee80012eeb5135e87a3f777fe9b3ed601cb4977bccbfc093eab1fc95ba6031"
+  },
+  "KE-WM-130153898": {
+    "landmark": "ke-michael",
+    "role": "support",
+    "sourceDate": "2016-06-07",
+    "source": "https://commons.wikimedia.org/wiki/File:Letn%C3%AD_fotografie_D%C3%B3mu_Sv._Al%C5%BEb%C4%9Bty.jpg",
+    "credit": "Latifundista",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Letn%C3%AD_fotografie_D%C3%B3mu_Sv._Al%C5%BEb%C4%9Bty.jpg",
+    "dimensions": [
+      5311,
+      3694
+    ],
+    "orientation": 1,
+    "bytes": 12242038,
+    "sha256": "93089a9312cce3ba4397c12e5473cc107a8fc33278e0afdb954bef36f57bf46f"
+  },
+  "KE-WM-11372359": {
+    "landmark": "ke-michael",
+    "role": "support",
+    "sourceDate": "2010-05-23",
+    "source": "https://commons.wikimedia.org/wiki/File:D%C3%B3m_a_Kostol_sv%C3%A4t%C3%A9ho_Michala.JPG",
+    "credit": "Rl91",
+    "license": "GFDL",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/D%C3%B3m_a_Kostol_sv%C3%A4t%C3%A9ho_Michala.JPG",
+    "dimensions": [
+      3456,
+      2304
+    ],
+    "orientation": 1,
+    "bytes": 2211119,
+    "sha256": "113a92effc0dd35d99f70d9b64f666bd125ae2ecc396488a08d87d8b2b83b3f9"
+  },
+  "KE-WM-198024775": {
+    "landmark": "ke-theatre",
+    "camera": "KT01",
+    "role": "proposed",
+    "sourceDate": "2026-08-22",
+    "source": "https://commons.wikimedia.org/wiki/File:N%C3%A1rodn%C3%A9_divadlo_Ko%C5%A1ice,_Ko%C5%A1ice,_2026.jpg",
+    "credit": "Antimuonium",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/N%C3%A1rodn%C3%A9_divadlo_Ko%C5%A1ice%2C_Ko%C5%A1ice%2C_2026.jpg",
+    "dimensions": [
+      4032,
+      3024
+    ],
+    "orientation": 1,
+    "bytes": 2529824,
+    "sha256": "e2653b6eb94c2ae84adc9c019e463f9eb74ec6e2d55bc6aec44d26f15b1be59e"
+  },
+  "KE-WM-198254298": {
+    "landmark": "ke-theatre",
+    "camera": "KT02",
+    "role": "proposed",
+    "sourceDate": "2026-08-18",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Theatre_Kosice_-_rear_view.jpg",
+    "credit": "Ladislav Luppa",
+    "license": "CC0 1.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/National_Theatre_Kosice_-_rear_view.jpg",
+    "dimensions": [
+      8256,
+      5504
+    ],
+    "orientation": 1,
+    "bytes": 18721203,
+    "sha256": "a0bad93366cb423588ba775bb1b4cdce689fe6d0559c4340529859f7ec7aee47"
+  },
+  "KE-WM-198255029": {
+    "landmark": "ke-theatre",
+    "role": "support",
+    "sourceDate": "2026-08-18",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Theatre_Kosice.jpg",
+    "credit": "Ladislav Luppa",
+    "license": "CC0 1.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/National_Theatre_Kosice.jpg",
+    "dimensions": [
+      7837,
+      5225
+    ],
+    "orientation": 1,
+    "bytes": 9505221,
+    "sha256": "a77de618642d5dfcbf4d39be95c82db551dfd1ffa3ee1f3a04bfffc0f80e6242"
+  },
+  "KE-WM-167883304": {
+    "landmark": "ke-theatre",
+    "role": "support",
+    "sourceDate": "2025-04-27",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Theatre_Ko%C5%A1ice_seen_from_Hl%C3%A1vne_n%C3%A1mesti_with_the_street_Hlavna_on_both_sides.jpg",
+    "credit": "Helge Høifødt",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/National_Theatre_Ko%C5%A1ice_seen_from_Hl%C3%A1vne_n%C3%A1mesti_with_the_street_Hlavna_on_both_sides.jpg",
+    "dimensions": [
+      4080,
+      3060
+    ],
+    "orientation": 1,
+    "bytes": 5713073,
+    "sha256": "6d9a4fbc08a4598d615e4a9284714c6992a2bcdb726d1513ac087f88f71c567b"
+  },
+  "KE-WM-198255416": {
+    "landmark": "ke-theatre",
+    "role": "support",
+    "sourceDate": "2026-08-18",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Theatre_and_Singing_Fountain,_Kosice.jpg",
+    "credit": "Ladislav Luppa",
+    "license": "CC0 1.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/National_Theatre_and_Singing_Fountain%2C_Kosice.jpg",
+    "dimensions": [
+      8150,
+      5434
+    ],
+    "orientation": 1,
+    "bytes": 8718190,
+    "sha256": "047e4407532fb04816d669c0e3ccb99fba21fbfe275ca8bf2094a8742523713d"
+  },
+  "PO-WM-86568983": {
+    "landmark": "palac",
+    "camera": "PO-B",
+    "role": "fit",
+    "sourceDate": "2020-02-02",
+    "source": "https://commons.wikimedia.org/?curid=86568983",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Pre%C5%A1ov%2C_2.2._Hlavn%C3%A1_ulica%2C_Krajsk%C3%A9_m%C3%BAzeum_20_Slovakia.jpg",
+    "dimensions": [
+      4288,
+      3216
+    ],
+    "orientation": 1,
+    "bytes": 4353236,
+    "sha256": "2acf56259cde0ab8a7d4da443e88bdda6d5bfcdc031d77873fc00baf3f516f69"
+  },
+  "PO-WM-21622803": {
+    "landmark": "palac",
+    "camera": "PO-F",
+    "role": "fit",
+    "sourceDate": "2012-09-23",
+    "source": "https://commons.wikimedia.org/?curid=21622803",
+    "credit": "Ing.Mgr. Jozef Kotulič",
+    "license": "CC BY-SA 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Presov12Slovakia209.JPG",
+    "dimensions": [
+      4288,
+      3216
+    ],
+    "orientation": 1,
+    "bytes": 3135987,
+    "sha256": "05754f99797a77d1f6a19b0d0366a2d40e3544316248b102da4a8c7755940ede"
+  },
+  "PO-WM-53347076": {
+    "landmark": "palac",
+    "camera": "PO-A",
+    "role": "fit",
+    "sourceDate": "2007-12-30",
+    "source": "https://commons.wikimedia.org/?curid=53347076",
+    "credit": "Draco QQQ",
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Muzeum_-_panoramio_%282%29.jpg",
+    "dimensions": [
+      3072,
+      2304
+    ],
+    "orientation": 1,
+    "bytes": 1714390,
+    "sha256": "e1cf0be2dcc164c73eae4cbd669a582dae4f04270521290709101af79e5e91fc"
+  },
+  "PO-FM-685163": {
+    "landmark": "palac",
+    "role": "support",
+    "sourceDate": "2025-09-18",
+    "source": "https://www.freemap.sk/#map=18/48.998253/21.239799&layers=X~I&show=gallery-viewer/685163",
+    "credit": "Alderamín",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/685163/image",
+    "dimensions": [
+      4032,
+      2268
+    ],
+    "orientation": 1,
+    "bytes": 3111981,
+    "sha256": "fd3b303efb623918d87663e3af3ee66f14633bbc592ce92d4254d1aadb3cde94"
+  },
+  "PO-FM-677982": {
+    "landmark": "palac",
+    "role": "support",
+    "sourceDate": "2025-08-14",
+    "source": "https://www.freemap.sk/#map=18/48.998241/21.240152&layers=X~I&show=gallery-viewer/677982",
+    "credit": "Alderamín",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/677982/image",
+    "dimensions": [
+      4032,
+      2268
+    ],
+    "orientation": 1,
+    "bytes": 3654234,
+    "sha256": "35e787a690232c59fc980c52fdde262e7182190b7bbed9c5216a6ce403807751"
+  },
+  "PO-TR-540": {
+    "landmark": "palac",
+    "role": "support",
+    "sourceDate": null,
+    "source": "https://tripolitana.sk/palac-detail-face-1/",
+    "credit": "Krajské múzeum v Prešove / Tripolitana, photographer unverified",
+    "license": "Rights unspecified. Research reference only.",
+    "url": "https://tripolitana.sk/wp-content/uploads/2017/05/palac-detail-face-1-1.jpg",
+    "dimensions": [
+      1900,
+      1105
+    ],
+    "orientation": 1,
+    "bytes": 836340,
+    "sha256": "27dc0e4e99db1d268b751f6474ada3cdda7c29cbf775db93a15841536588d02a"
+  },
+  "PO-TR-2450": {
+    "landmark": "palac",
+    "role": "support",
+    "sourceDate": null,
+    "source": "https://tripolitana.sk/rakoci-palac-slider-1-web-jpg-3/",
+    "credit": "Krajské múzeum v Prešove / Tripolitana, photographer unverified",
+    "license": "Rights unspecified. Research reference only.",
+    "url": "https://tripolitana.sk/wp-content/uploads/revslider/carousel-rakoci-sk/rakoci-palac-slider-1-web.jpg",
+    "dimensions": [
+      1920,
+      1272
+    ],
+    "orientation": 1,
+    "bytes": 369302,
+    "sha256": "304d4604510d804bf9d472599afccff5b28016e25dde9fd84953edafa99c6efe"
+  },
+  "PO-WM-64025527": {
+    "landmark": "palac",
+    "role": "supplementary fit",
+    "sourceDate": "2017-11-12",
+    "source": "https://commons.wikimedia.org/?curid=64025527",
+    "credit": "Ing.Mgr. Jozef Kotulič",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Pre%C5%A1ov_770_Slovakia2.jpg",
+    "dimensions": [
+      3216,
+      4288
+    ],
+    "orientation": 1,
+    "bytes": 5325266,
+    "sha256": "0a7bd3da9325f8b483ba8b457b45881c8e5c2e84947e7d8c8e06e07db7af0abd"
+  },
+  "PO-WM-186273092": {
+    "landmark": "trojica",
+    "camera": "PO-L",
+    "role": "fit",
+    "sourceDate": "2026-03-14",
+    "source": "https://commons.wikimedia.org/?curid=186273092",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Hlavn%C3%A1%2C_Pre%C5%A1ov_26_Slovakia_21.jpg",
+    "dimensions": [
+      1483,
+      2315
+    ],
+    "orientation": 1,
+    "bytes": 747578,
+    "sha256": "e07d276a75b306e5f8badc9ae338f6c3b8361f2ea4070d6c335f07de306bfb19"
+  },
+  "PO-WM-109479227": {
+    "landmark": "trojica",
+    "camera": "PO-T",
+    "role": "fit",
+    "sourceDate": "2021-05-01",
+    "source": "https://commons.wikimedia.org/?curid=109479227",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Evanjelick%C3%BD_chr%C3%A1m%2C_Pre%C5%A1ov_21_Slovakia.jpg",
+    "dimensions": [
+      4249,
+      3187
+    ],
+    "orientation": 1,
+    "bytes": 4899300,
+    "sha256": "e3cc32ac4095894f890ec8bb3c41cd1e302269b1466549bedf1b5567d81fac18"
+  },
+  "PO-FM-730941": {
+    "landmark": "trojica",
+    "camera": "PO-G",
+    "role": "proposed",
+    "sourceDate": "2026-04-25",
+    "source": "https://www.freemap.sk/#map=18/48.998647/21.239428&layers=X~I&show=gallery-viewer/730941",
+    "credit": "Alderamín",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/730941/image",
+    "dimensions": [
+      2268,
+      4032
+    ],
+    "orientation": 1,
+    "bytes": 2789767,
+    "sha256": "a92be81e851d0fe991bdcd4631aadcfee6fe4d1a41f429f414bd244009020e72"
+  },
+  "PO-FM-685303": {
+    "landmark": "trojica",
+    "role": "support",
+    "sourceDate": "2025-09-20",
+    "source": "https://www.freemap.sk/#map=18/48.998695/21.239788&layers=X~I&show=gallery-viewer/685303",
+    "credit": "Alderamín",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/685303/image",
+    "dimensions": [
+      2268,
+      4032
+    ],
+    "orientation": 1,
+    "bytes": 2881538,
+    "sha256": "efaf2af535acfb012d0eb351a3149fb9e4bec970d6cbdea91d18a3b39d5b7193"
+  },
+  "PO-FM-677981": {
+    "landmark": "trojica",
+    "role": "support",
+    "sourceDate": "2025-08-14",
+    "source": "https://www.freemap.sk/#map=18/48.998219/21.240156&layers=X~I&show=gallery-viewer/677981",
+    "credit": "Alderamín",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/677981/image",
+    "dimensions": [
+      2268,
+      4032
+    ],
+    "orientation": 1,
+    "bytes": 3632393,
+    "sha256": "3b3450e9d09310ab4abfb481d4a02c2182933397a465d62cddef0cb41917726f"
+  },
+  "PO-WM-165736058": {
+    "landmark": "trojica",
+    "role": "support",
+    "sourceDate": "2025-05-21",
+    "source": "https://commons.wikimedia.org/?curid=165736058",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Historick%C3%A9_centrum%2C_Pre%C5%A1ov_25_Slovakia_1.jpg",
+    "dimensions": [
+      1836,
+      2372
+    ],
+    "orientation": 1,
+    "bytes": 826822,
+    "sha256": "6b45f7c941fd2781ab451bc79beda3e7042db44a51a8b02e4ae82e11b611d180"
+  },
+  "PO-WM-54553123": {
+    "landmark": "trojica",
+    "role": "support",
+    "sourceDate": "2011-09-18",
+    "source": "https://commons.wikimedia.org/?curid=54553123",
+    "credit": "Mister No",
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Evangelisti%C4%8Dka_crkva_Sv._Trojice_-_panoramio.jpg",
+    "dimensions": [
+      3216,
+      4288
+    ],
+    "orientation": 1,
+    "bytes": 3120320,
+    "sha256": "8ebf27747d21d96aec1aac8cbe8841425a608003d3518e9a342b908afd85c81d"
+  },
+  "G05": {
+    "landmark": "belfry",
+    "camera": "G05",
+    "role": "fit",
+    "sourceDate": null,
+    "source": "https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/nemecky-vojensky-cintorin-z-ii-sv-vojny/historia-nemeckeho-vojenskeho-cintorina-z-ii-sv-vojny-811sk.html",
+    "credit": "Obec Zborov",
+    "license": null,
+    "url": "https://www.zborov.sk/evt_image.php?img=8972&v=1779429741",
+    "dimensions": [
+      1280,
+      960
+    ],
+    "orientation": 1,
+    "bytes": 336474,
+    "sha256": "cf2c2afe2b87df2eded07e5acc425cac69361bd9f9e52882e636c01252b9658f"
+  },
+  "BEL-01": {
+    "landmark": "belfry",
+    "camera": "BEL-01",
+    "role": "fit",
+    "sourceDate": "2012-07-14",
+    "source": "https://commons.wikimedia.org/wiki/File:Military_cemetery_1939-45,_Zborov,_Slovakia-5560.jpg",
+    "credit": "Raimond Spekking",
+    "license": "CC BY-SA 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Military_cemetery_1939-45%2C_Zborov%2C_Slovakia-5560.jpg",
+    "dimensions": [
+      4791,
+      2530
+    ],
+    "orientation": 1,
+    "bytes": 12199509,
+    "sha256": "ffc7c71e52d7947e0230bc9570bf5eb9647d425fb8feb08eed80c34a06276da3"
+  },
+  "BEL-02": {
+    "landmark": "belfry",
+    "camera": "BEL-02",
+    "role": "fit",
+    "sourceDate": "2011-08-05",
+    "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia4.JPG",
+    "credit": "Ing. Mgr. Jozef Kotulič",
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Zborov11Slovakia4.JPG",
+    "dimensions": [
+      3072,
+      2304
+    ],
+    "orientation": 1,
+    "bytes": 1422760,
+    "sha256": "240d63f57685693a359a6c3ad8e48d11de7936fe69d0b2441bea1640fd79f778"
+  },
+  "FM-179099": {
+    "landmark": "belfry",
+    "role": "support",
+    "sourceDate": "2012-05-10",
+    "source": "https://www.freemap.sk/#map=17/49.368965/21.314266&layers=X~I&show=gallery-viewer/179099",
+    "credit": "Blazej Polacko",
+    "license": "CC BY-SA 4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/179099/image",
+    "dimensions": [
+      2288,
+      1712
+    ],
+    "orientation": 1,
+    "bytes": 873386,
+    "sha256": "a73275795ca1fe0707460e2524c76b6bd3cfaf1baab6bd14ab8ea65cb5a3b1cf"
+  },
+  "LM-158": {
+    "landmark": "chapel",
+    "camera": "LM-158",
+    "role": "fit",
+    "sourceDate": "2012-08",
+    "source": "https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-3-foto-viliam-mazanec-8-2012",
+    "credit": "Viliam Mazanec / Pamiatky na Slovensku",
+    "license": null,
+    "url": "https://www.pamiatkynaslovensku.sk/img.php?file=kostoly/1375004438.jpg&tit=",
+    "dimensions": [
+      577,
+      800
+    ],
+    "orientation": 1,
+    "bytes": 508193,
+    "sha256": "5a244ea98070fdb1b42d8f4c1020abdde0b6a95745ac29fb882ecdc7a3d0246e"
+  },
+  "LM-ANNE-08": {
+    "landmark": "chapel",
+    "camera": "LM-ANNE-08",
+    "role": "fit",
+    "sourceDate": "2012-08",
+    "source": "https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-8-foto-viliam-mazanec-8-2012",
+    "credit": "Viliam Mazanec / Pamiatky na Slovensku",
+    "license": null,
+    "url": "https://www.pamiatkynaslovensku.sk/img.php?file=kostoly/1375004443.jpg&tit=",
+    "dimensions": [
+      577,
+      800
+    ],
+    "orientation": 1,
+    "bytes": 388740,
+    "sha256": "0be06c1bd5b2cf0ea7d8aa486cff3f9b40397d675f60227ad97922e3d31e677e"
+  },
+  "LM-159": {
+    "landmark": "chapel",
+    "camera": "LM-159",
+    "role": "fit",
+    "sourceDate": "2012-08",
+    "source": "https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-9-foto-viliam-mazanec-8-2012",
+    "credit": "Viliam Mazanec / Pamiatky na Slovensku",
+    "license": null,
+    "url": "https://www.pamiatkynaslovensku.sk/img.php?file=kostoly/1375004445.jpg&tit=",
+    "dimensions": [
+      600,
+      800
+    ],
+    "orientation": 1,
+    "bytes": 356461,
+    "sha256": "07f09898269fcc3196e4a1d9aed1a01b25063e448c4e7c914fe3f163f124f914"
+  },
+  "WM-16009920": {
+    "landmark": "chapel",
+    "role": "support",
+    "sourceDate": "2011-08-05",
+    "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia37.JPG",
+    "credit": "Ing. Mgr. Jozef Kotulič",
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Zborov11Slovakia37.JPG",
+    "dimensions": [
+      3072,
+      2304
+    ],
+    "orientation": 1,
+    "bytes": 1362362,
+    "sha256": "550a4e99c76f563792425c7c2f4a91294c015c84c1a5035027e4cb163bb5dab8"
+  },
+  "WM-16009930": {
+    "landmark": "chapel",
+    "role": "support",
+    "sourceDate": "2011-08-05",
+    "source": "https://commons.wikimedia.org/wiki/File:Zborov11Slovakia38.JPG",
+    "credit": "Ing. Mgr. Jozef Kotulič",
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Zborov11Slovakia38.JPG",
+    "dimensions": [
+      3072,
+      2304
+    ],
+    "orientation": 1,
+    "bytes": 1750186,
+    "sha256": "968d1c2882f52b141e2473f7e28660edde40b21d87670400c2fbc1b447279874"
+  },
+  "M01": {
+    "landmark": "chapel",
+    "role": "support",
+    "sourceDate": null,
+    "source": "https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/kostol-sv-margity-antiochijskej/historia-kostola-sv-margity-antiochijskej-810sk.html",
+    "credit": "Obec Zborov",
+    "license": null,
+    "url": "https://www.zborov.sk/evt_image.php?img=8964&v=1779428863",
+    "dimensions": [
+      768,
+      1024
+    ],
+    "orientation": 1,
+    "bytes": 129154,
+    "sha256": "ef52dd06a1353751f11ddb2b302d21beaf248bcb109c58f9c29f8f0828b943ae"
+  },
+  "R38": {
+    "landmark": "sophia",
+    "camera": "R38",
+    "role": "fit",
+    "sourceDate": "2021 · printed caption",
+    "source": "https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/rakociho-kastiel-a-kostol-sv-zofie/historia-rakociho-kastiela-a-kostola-sv-zofie-807sk.html",
+    "credit": "Obec Zborov",
+    "license": null,
+    "url": "https://www.zborov.sk/evt_image.php?img=8935&v=1779294200",
+    "dimensions": [
+      1280,
+      904
+    ],
+    "orientation": 1,
+    "bytes": 130309,
+    "sha256": "a5e3ede283280b84764ff5f87b72ad9efe1c36db67a70beb16f2cb11c5f5e67b"
+  },
+  "WM-176059669": {
+    "landmark": "sophia",
+    "camera": "SF02",
+    "role": "proposed",
+    "sourceDate": "2025-08-26",
+    "source": "https://commons.wikimedia.org/wiki/File:Zborov,_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_(HB1).jpg",
+    "credit": "Henryk Bielamowicz",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Zborov%2C_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_%28HB1%29.jpg",
+    "dimensions": [
+      2579,
+      2580
+    ],
+    "orientation": 1,
+    "bytes": 5112730,
+    "sha256": "05cc8771826ee8be77c993116d85bde8e14e81fdb563a1a774148cfa0edcee2d"
+  },
+  "WM-176059674": {
+    "landmark": "sophia",
+    "camera": "SF03",
+    "role": "proposed",
+    "sourceDate": "2025-08-26",
+    "source": "https://commons.wikimedia.org/wiki/File:Zborov,_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_(HB4).jpg",
+    "credit": "Henryk Bielamowicz",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Zborov%2C_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_%28HB4%29.jpg",
+    "dimensions": [
+      2470,
+      2470
+    ],
+    "orientation": 1,
+    "bytes": 4483651,
+    "sha256": "6b520f2b0006bab5f2d5054bb0dd1ba2983952d33700335487317bf14fa4dd0d"
+  },
+  "WM-176059671": {
+    "landmark": "sophia",
+    "role": "support",
+    "sourceDate": "2025-08-26",
+    "source": "https://commons.wikimedia.org/wiki/File:Zborov,_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_(HB2).jpg",
+    "credit": "Henryk Bielamowicz",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Zborov%2C_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_%28HB2%29.jpg",
+    "dimensions": [
+      2645,
+      1985
+    ],
+    "orientation": 1,
+    "bytes": 4023633,
+    "sha256": "ae26e5a6bf2ab2409f4a18206ba4f8d8f405a5f82645aa5e0a40cbd2e7037ea9"
+  },
+  "WM-176059670": {
+    "landmark": "sophia",
+    "role": "context",
+    "sourceDate": "2025-08-26",
+    "source": "https://commons.wikimedia.org/wiki/File:Zborov,_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_(HB3).jpg",
+    "credit": "Henryk Bielamowicz",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Zborov%2C_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_%28HB3%29.jpg",
+    "dimensions": [
+      4061,
+      2284
+    ],
+    "orientation": 1,
+    "bytes": 7400319,
+    "sha256": "903e4a1d151df0330196377d991944ffd5b4807dccfaff7c5fb3bc39da923365"
+  },
+  "S21": {
+    "landmark": "manor",
+    "camera": "S21",
+    "role": "fit",
+    "sourceDate": "After the 1969 fire",
+    "source": "https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/seredyho-kastiel/historia-seredyho-kastiela-806sk.html",
+    "credit": "Obec Zborov",
+    "license": null,
+    "url": "https://www.zborov.sk/evt_image.php?img=8880&v=1779293792",
+    "dimensions": [
+      1280,
+      850
+    ],
+    "orientation": 1,
+    "bytes": 171929,
+    "sha256": "931d25dad20841e9edfa21ca918c7134df256d35cd1317f93b2abdf7ac0f3c0c"
+  },
+  "S22": {
+    "landmark": "manor",
+    "camera": "S22",
+    "role": "fit",
+    "sourceDate": "After the 1969 fire",
+    "source": "https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/seredyho-kastiel/historia-seredyho-kastiela-806sk.html",
+    "credit": "Obec Zborov",
+    "license": null,
+    "url": "https://www.zborov.sk/evt_image.php?img=8881&v=1779293792",
+    "dimensions": [
+      1067,
+      800
+    ],
+    "orientation": 1,
+    "bytes": 178943,
+    "sha256": "3f98b3e103dbab9a034c80541310f5248b22fd45b3c9f7055b0e2332e952f64b"
+  },
+  "WM-176059357": {
+    "landmark": "manor",
+    "camera": "SM03",
+    "role": "proposed",
+    "sourceDate": "2025-08-26",
+    "source": "https://commons.wikimedia.org/wiki/File:Zborov,_dw%C3%B3r_(HB2).jpg",
+    "credit": "Henryk Bielamowicz",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Zborov%2C_dw%C3%B3r_%28HB2%29.jpg",
+    "dimensions": [
+      2565,
+      1710
+    ],
+    "orientation": 1,
+    "bytes": 3269617,
+    "sha256": "2f6be0749ee5011a0717264b13145a8d8ba150bccf1ba12d91ca7a3007131197"
+  },
+  "WM-176059358": {
+    "landmark": "manor",
+    "role": "support",
+    "sourceDate": "2025-08-26",
+    "source": "https://commons.wikimedia.org/wiki/File:Zborov,_dw%C3%B3r_(HB1).jpg",
+    "credit": "Henryk Bielamowicz",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Zborov%2C_dw%C3%B3r_%28HB1%29.jpg",
+    "dimensions": [
+      2268,
+      1701
+    ],
+    "orientation": 1,
+    "bytes": 2782115,
+    "sha256": "b1ad1833064cba491d9433a0c0ec36dfd7bdb386cc17d18b7bedbe10a28dcb75"
+  },
+  "WM-176059359": {
+    "landmark": "manor",
+    "role": "support",
+    "sourceDate": "2025-08-26",
+    "source": "https://commons.wikimedia.org/wiki/File:Zborov,_dw%C3%B3r_(HB3).jpg",
+    "credit": "Henryk Bielamowicz",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Zborov%2C_dw%C3%B3r_%28HB3%29.jpg",
+    "dimensions": [
+      3164,
+      2110
+    ],
+    "orientation": 1,
+    "bytes": 5172958,
+    "sha256": "1c35aaa50109a774dfe394dddf9ca1138ac9289feba684992e14b2029791d033"
+  },
+  "LM-117-7859": {
+    "landmark": "manor",
+    "role": "support",
+    "sourceDate": "2024-08-29 · event",
+    "source": "https://www.zborov.sk/zivot-v-obci/aktuality-2/v-seredyho-kastieli-bola-otvorena-expozicia-dejiny-makovickeho-panstva-660sk.html",
+    "credit": "Obec Zborov · Rastislav Juraši",
+    "license": null,
+    "url": "https://www.zborov.sk/evt_image.php?img=7859&v=1748031617",
+    "dimensions": [
+      1067,
+      800
+    ],
+    "orientation": 1,
+    "bytes": 251688,
+    "sha256": "cdaa70da409b2d90ff2535e90efee1ea4579cbad2abce81713dc81ec578e3bc3"
+  },
+  "SJ-01": {
+    "landmark": "nepomuk",
+    "camera": "SJ-01",
+    "role": "estimated",
+    "sourceDate": "2017-05-12",
+    "source": "https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/ostatne-fotogalerie/prietrz-mracien-a-vyliaty-potok-v-zborove-518sk.html",
+    "credit": "Obec Zborov",
+    "license": null,
+    "url": "https://www.zborov.sk/evt_image.php?img=6352&v=1746132134",
+    "dimensions": [
+      920,
+      690
+    ],
+    "orientation": 1,
+    "bytes": 101974,
+    "sha256": "8394a9e6da1b8570340d6b79ff27616295ec4429f60daec380515aba9418309c"
+  },
+  "PX-9d6d5275": {
+    "landmark": "nepomuk",
+    "camera": "NP02",
+    "role": "proposed",
+    "sourceDate": "2024-08-24",
+    "source": "https://api.panoramax.xyz/api/collections/7022477e-695f-4906-b777-70f28975e6cb/items/9d6d5275-2e6a-4d0d-a957-ec3497d04805",
+    "credit": "czecko",
+    "license": "CC BY-SA 4.0",
+    "url": "https://panoramax.openstreetmap.fr/images/9d/6d/52/75/2e6a-4d0d-a957-ec3497d04805.jpg",
+    "dimensions": [
+      3698,
+      2080
+    ],
+    "orientation": 1,
+    "bytes": 396101,
+    "sha256": "5d32fbf082ee8e0d5da2484e8ae6a960b0c6980aab32c6d39bffe5f7934a6df0"
+  },
+  "SJ-05": {
+    "landmark": "nepomuk",
+    "role": "support",
+    "sourceDate": "2017-05-12",
+    "source": "https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/ostatne-fotogalerie/prietrz-mracien-a-vyliaty-potok-v-zborove-518sk.html",
+    "credit": "Obec Zborov",
+    "license": null,
+    "url": "https://www.zborov.sk/evt_image.php?img=6353&v=1746132134",
+    "dimensions": [
+      920,
+      690
+    ],
+    "orientation": 1,
+    "bytes": 138680,
+    "sha256": "f316a749449921ea733c425204439f53322a2934724e3959a9a3499163af4b0c"
+  },
+  "PX-2d801f85": {
+    "landmark": "nepomuk",
+    "role": "support",
+    "sourceDate": "2024-08-24",
+    "source": "https://api.panoramax.xyz/api/collections/7022477e-695f-4906-b777-70f28975e6cb/items/2d801f85-4a28-4726-9c74-e9d78827d956",
+    "credit": "czecko",
+    "license": "CC BY-SA 4.0",
+    "url": "https://panoramax.openstreetmap.fr/images/2d/80/1f/85/4a28-4726-9c74-e9d78827d956.jpg",
+    "dimensions": [
+      3698,
+      2080
+    ],
+    "orientation": 1,
+    "bytes": 366438,
+    "sha256": "ed00cadb4923c650f03ef7600be1e62c6c35f4dc1741e19c6e00629233c0fe7c"
+  },
+  "SJ-06": {
+    "landmark": "nepomuk",
+    "role": "context",
+    "sourceDate": "2017-05-12",
+    "source": "https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/ostatne-fotogalerie/prietrz-mracien-a-vyliaty-potok-v-zborove-518sk.html",
+    "credit": "Obec Zborov",
+    "license": null,
+    "url": "https://www.zborov.sk/evt_image.php?img=6356&v=1746132134",
+    "dimensions": [
+      920,
+      690
+    ],
+    "orientation": 1,
+    "bytes": 115090,
+    "sha256": "997cff98e8129971aa31b90ca0d1f9e49b0b52088f55760f96c662362d93dc66"
+  },
+  "MUN-3391": {
+    "landmark": "footbridge",
+    "role": "pending",
+    "sourceDate": null,
+    "source": "https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/rozne/situacia-pocas-povodni-v-nasej-obci-262sk.html",
+    "credit": "Obec Zborov",
+    "license": null,
+    "url": "https://www.zborov.sk/evt_image.php?img=3391&v=1746132125",
+    "dimensions": [
+      920,
+      690
+    ],
+    "orientation": 1,
+    "bytes": 122820,
+    "sha256": "8116877cb883165f8a39dc7b8d26b212a6475ad5a46d6ee240e8240c48101de5"
+  },
+  "MUN-3385": {
+    "landmark": "footbridge",
+    "role": "exclude",
+    "sourceDate": null,
+    "source": "https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/rozne/situacia-pocas-povodni-v-nasej-obci-262sk.html",
+    "credit": "Obec Zborov",
+    "license": null,
+    "url": "https://www.zborov.sk/evt_image.php?img=3385&v=1746132125",
+    "dimensions": [
+      920,
+      690
+    ],
+    "orientation": 1,
+    "bytes": 135027,
+    "sha256": "d5c0c21ca4cfb93ebab1881ed08f26d224bfeb451678d5fda3df28ac3aba2391"
+  },
+  "FM-399828": {
+    "landmark": "footbridge",
+    "role": "exclude",
+    "sourceDate": "2022-05-21",
+    "source": "https://www.freemap.sk/#map=17/49.367081/21.309868&layers=X~I&show=gallery-viewer/399828",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/399828/image",
+    "dimensions": [
+      3024,
+      4032
+    ],
+    "orientation": 1,
+    "bytes": 3366894,
+    "sha256": "b5e62171d0e2d6a8ba335332bc4edf32c569b4a232cd2c13f1b2cf57f97d8d50"
+  },
+  "FM-409463": {
+    "landmark": "makovica",
+    "camera": "MK01",
+    "role": "proposed",
+    "sourceDate": "2022-07-09",
+    "source": "https://www.freemap.sk/#map=17/49.354485/21.303162&layers=X~I&show=gallery-viewer/409463",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/409463/image",
+    "dimensions": [
+      1500,
+      1000
+    ],
+    "orientation": 1,
+    "bytes": 515437,
+    "sha256": "4fdade6895a84e00b62bce96e858b9a5945d0b81729bf01d8751ab01a94ec927"
+  },
+  "FM-747398": {
+    "landmark": "makovica",
+    "camera": "MK02",
+    "role": "proposed",
+    "sourceDate": "2026-06-18",
+    "source": "https://www.freemap.sk/#map=17/49.352331944444444/21.29927388888889&layers=X~I&show=gallery-viewer/747398",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/747398/image",
+    "dimensions": [
+      4080,
+      3060
+    ],
+    "orientation": 1,
+    "bytes": 4920799,
+    "sha256": "87d8f08097799ec6c1962339a8d443b814588ab5bb6ba23f2a87b26d0810a7e0"
+  },
+  "FM-726919": {
+    "landmark": "makovica",
+    "camera": "MK03",
+    "role": "proposed",
+    "sourceDate": "2025-06-05",
+    "source": "https://www.freemap.sk/#map=17/49.35230861111111/21.29919166666667&layers=X~I&show=gallery-viewer/726919",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/726919/image",
+    "dimensions": [
+      4000,
+      3000
+    ],
+    "orientation": 1,
+    "bytes": 4632223,
+    "sha256": "41a7eff6efbff22101935bd41b70404dc7c6d5cb5b6a197dbe94c5187dfffb3e"
+  },
+  "MK-A001": {
+    "landmark": "makovica",
+    "role": "support",
+    "sourceDate": "2023",
+    "source": "https://varak.hu/latnivalo/index/2184-Zboro-Makovica/",
+    "credit": "Magyar Várarchívum Alapítvány",
+    "license": null,
+    "url": "https://varak.hu//media/content/sights/2184/76ab38f6b6250ce766f1.jpg",
+    "dimensions": [
+      1333,
+      1000
+    ],
+    "orientation": 1,
+    "bytes": 194554,
+    "sha256": "52d65ba4aa5b574bd8ca85f43d85e267edcd6a7276812dce49c7ef94a0b5245c"
+  },
+  "FM-409446": {
+    "landmark": "makovica",
+    "role": "support",
+    "sourceDate": "2022-07-09",
+    "source": "https://www.freemap.sk/#map=17/49.352264/21.299271&layers=X~I&show=gallery-viewer/409446",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/409446/image",
+    "dimensions": [
+      1500,
+      1000
+    ],
+    "orientation": 1,
+    "bytes": 654842,
+    "sha256": "8d35c2001114055e480f1b45195544d9dbe5dadf6b15f9e0a6103096bf28e132"
+  },
+  "FM-409447": {
+    "landmark": "makovica",
+    "role": "context",
+    "sourceDate": "2022-07-09",
+    "source": "https://www.freemap.sk/#map=17/49.352478/21.299164&layers=X~I&show=gallery-viewer/409447",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/409447/image",
+    "dimensions": [
+      1500,
+      1000
+    ],
+    "orientation": 1,
+    "bytes": 732477,
+    "sha256": "6eef883c3d1dbcc963246367b53177fd77dcbab5c1e592cafc0c8d6642025b06"
+  },
+  "DL-WM-58355103": {
+    "landmark": "anna",
+    "camera": "DL01",
+    "role": "proposed",
+    "sourceDate": "2012-03-17",
+    "source": "https://commons.wikimedia.org/wiki/File:Dlh%C3%A1L%C3%BAka-KostolSv%C3%A4tejAnnyPrie%C4%8Delie.jpg",
+    "credit": "Pistal",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Dlh%C3%A1L%C3%BAka-KostolSv%C3%A4tejAnnyPrie%C4%8Delie.jpg",
+    "dimensions": [
+      3648,
+      2736
+    ],
+    "orientation": 6,
+    "bytes": 3427460,
+    "sha256": "9107f6a01aa702c86b16b72b49a99e415bbc34c5046b1c07df6336a6f68a46e9"
+  },
+  "DL-WM-58355027": {
+    "landmark": "anna",
+    "camera": "DL02",
+    "role": "proposed",
+    "sourceDate": "2012-03-17",
+    "source": "https://commons.wikimedia.org/wiki/File:Dlh%C3%A1L%C3%BAka-KostolSv%C3%A4tejAnny.jpg",
+    "credit": "Pistal",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Dlh%C3%A1L%C3%BAka-KostolSv%C3%A4tejAnny.jpg",
+    "dimensions": [
+      3648,
+      2736
+    ],
+    "orientation": 1,
+    "bytes": 3410951,
+    "sha256": "93611ec39e218ba30d95f0a49b9dcd6e7cfab15cf030ac787fc2e7d5122f97ea"
+  },
+  "DL-PX-89fcb954": {
+    "landmark": "anna",
+    "camera": "DL03",
+    "role": "proposed",
+    "sourceDate": "2024-08-24",
+    "source": "https://api.panoramax.xyz/api/collections/7022477e-695f-4906-b777-70f28975e6cb/items/89fcb954-8b36-4bb1-9eb6-cd5b348f17a9",
+    "credit": "czecko",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://panoramax.openstreetmap.fr/images/89/fc/b9/54/8b36-4bb1-9eb6-cd5b348f17a9.jpg",
+    "dimensions": [
+      3698,
+      2080
+    ],
+    "orientation": 1,
+    "bytes": 277393,
+    "sha256": "a0264ee2d228ddf5a907ec0d7941cb0bafaac6b4db8cedfdf77d680da00b3e3a"
+  },
+  "DL-FM-511738": {
+    "landmark": "anna",
+    "role": "support",
+    "sourceDate": "2023-07-23",
+    "source": "https://www.freemap.sk/#map=17/49.331394/21.292793&layers=X~I&show=gallery-viewer/511738",
+    "credit": "1ondrej chopper",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://backend.freemap.sk/gallery/pictures/511738/image",
+    "dimensions": [
+      4160,
+      3120
+    ],
+    "orientation": 1,
+    "bytes": 1980682,
+    "sha256": "981d91ffbe03a74066dd80753c558d0f1e48193231964b52d7be4aea4804f747"
+  },
+  "KE-KPU-UV02": {
+    "landmark": "ke-urban",
+    "role": "support",
+    "sourceDate": "2020-10-15",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/KE-Urbanova-veza_02.jpg",
+    "dimensions": [
+      525,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 57225,
+    "sha256": "41f05bceeedede980e1b5d854ac9e4155be806f2baaa36bf3666e08bac31365e"
+  },
+  "KE-KPU-UV03": {
+    "landmark": "ke-urban",
+    "role": "support",
+    "sourceDate": "2020-10-15",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/ke-urbanova-veza_03.jpg",
+    "dimensions": [
+      525,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 71771,
+    "sha256": "abc366a8bb9eb3c79f06de44f93d967bd9f619d69cadaa90884b2b7a5a385be1"
+  },
+  "KE-KPU-UV04": {
+    "landmark": "ke-urban",
+    "role": "support",
+    "sourceDate": "2020-10-15",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/ke-urbanova-veza_04.jpg",
+    "dimensions": [
+      525,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 70968,
+    "sha256": "839f944c986d31ba04be702368256621bdb0fdeb60b854e929c9beb8bee98cf8"
+  },
+  "KE-KPU-UV05": {
+    "landmark": "ke-urban",
+    "role": "support",
+    "sourceDate": "2020-10-15",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/ke-urbanova-veza_05.jpg",
+    "dimensions": [
+      933,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 87741,
+    "sha256": "a3445c4e6844a142300970fa2ca43d7f6743655c53fea354c943c1ba64c0a322"
+  },
+  "KE-KPU-UV06": {
+    "landmark": "ke-urban",
+    "role": "support",
+    "sourceDate": "2020-10-15",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/ke-urbanova-veza_06.jpg",
+    "dimensions": [
+      933,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 83806,
+    "sha256": "aa418c43407a4441cb47ea6314fbeb9df129771882f2249136be4cc6e7f317eb"
+  },
+  "KE-KPU-UV07": {
+    "landmark": "ke-urban",
+    "role": "support",
+    "sourceDate": "2020-10-15",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/ke-urbanova-veza_07.jpg",
+    "dimensions": [
+      933,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 85870,
+    "sha256": "cb9faf37ca5ea68ebed60bb03bb3a48b390cff6c845a2dd25713d97eba72fdce"
+  },
+  "KE-KPU-UV08": {
+    "landmark": "ke-urban",
+    "role": "support",
+    "sourceDate": "2020-10-15",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/ke-urbanova-veza_08.jpg",
+    "dimensions": [
+      525,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 52112,
+    "sha256": "c95c689a1e442ae5584c1adc5673ae276f054a120b80c3c81db5412830f526eb"
+  },
+  "KE-KPU-UV09": {
+    "landmark": "ke-urban",
+    "role": "support",
+    "sourceDate": "2020-10-15",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/ke-urbanova-veza_09.jpg",
+    "dimensions": [
+      525,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 57601,
+    "sha256": "fcfabddbf0f0baab058586fe4846a50a21226c297770bf34a0094d08fba0eca3"
+  },
+  "KE-KPU-UV10": {
+    "landmark": "ke-urban",
+    "role": "support",
+    "sourceDate": "2020-10-15",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/ke-urbanova-veza_10.jpg",
+    "dimensions": [
+      525,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 53198,
+    "sha256": "49fa4a5e0a1eba3eaf47d35ba1a8e76febff38a78fb54fb2db9b1c63508ad2ce"
+  },
+  "KE-KPU-UV11": {
+    "landmark": "ke-urban",
+    "role": "support",
+    "sourceDate": "2020-10-15",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/ke-urbanova-veza_11.jpg",
+    "dimensions": [
+      525,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 63514,
+    "sha256": "9784901dc5e549bad4b0c1477e45cc86c1e8423b76b0a0b789616d69808abd50"
+  },
+  "KE-KPU-UV12": {
+    "landmark": "ke-urban",
+    "role": "context",
+    "sourceDate": "2020-06-18",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Gembický",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/ke-urbanova-veza_12.jpg",
+    "dimensions": [
+      467,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 108458,
+    "sha256": "a9fb152f24e236789c45bbc301e446d95f05d4f99282a494957330cc4649d934"
+  },
+  "KE-KPU-UV13": {
+    "landmark": "ke-urban",
+    "role": "context",
+    "sourceDate": "2020-06-18",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Gembický",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/_processed_/d/7/csm_ke-urbanova-veza_13_b684da4917.jpg",
+    "dimensions": [
+      1049,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 134097,
+    "sha256": "b7bd2058b27abf011d0d573489cd876038c0c7cd93623d93583b859e0d4abe26"
+  },
+  "KE-KPU-UV14": {
+    "landmark": "ke-urban",
+    "role": "context",
+    "sourceDate": "2020-06-18",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Gembický",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/_processed_/6/5/csm_ke-urbanova-veza_14_4b71da5778.jpg",
+    "dimensions": [
+      1049,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 111239,
+    "sha256": "7e45cf149548fb0a4ab931c6c91bb8277968478182eac07202a41a5e4d3dddb8"
+  },
+  "KE-KPU-UV15": {
+    "landmark": "ke-urban",
+    "role": "context",
+    "sourceDate": "2020-06-18",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Gembický",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/_processed_/c/3/csm_ke-urbanova-veza_15_83d370678a.jpg",
+    "dimensions": [
+      1049,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 117568,
+    "sha256": "aec24c2163f9e050f6e200f502336cf213c34cd03e357f1298f206163bcdd6ad"
+  },
+  "KE-KPU-UV16": {
+    "landmark": "ke-urban",
+    "role": "context",
+    "sourceDate": "2020-06-18",
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Gembický",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/images/news/ke-urbanova-veza_16.jpg",
+    "dimensions": [
+      467,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 107552,
+    "sha256": "02df205b50d8d6328fd0bd0a941a8be2a46cad97a5401da36f73555fc90fd01e"
+  },
+  "KE-KPU-UV17": {
+    "landmark": "ke-urban",
+    "role": "exclude",
+    "sourceDate": null,
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ and Alezár credited in the mixed pair. Individual attribution unverified.",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/_processed_/f/5/csm_ke-urbanova-veza_17_23d395fdf5.jpg",
+    "dimensions": [
+      1285,
+      700
+    ],
+    "orientation": 1,
+    "bytes": 141696,
+    "sha256": "7a451a5353fc4b4bd4b3f37ebb4bec1ee503a8abd8604ea782daef9e318306e3"
+  },
+  "KE-KPU-UV18": {
+    "landmark": "ke-urban",
+    "role": "exclude",
+    "sourceDate": null,
+    "source": "https://www.pamiatky.sk/aktuality/detail/urbanova-veza-v-kosiciach-restaurovanie-fasad",
+    "credit": "KPÚ Košice · Kiráľ and Alezár credited in the mixed pair. Individual attribution unverified.",
+    "license": "No reuse grant verified. Research reference only.",
+    "url": "https://www.pamiatky.sk/fileadmin/_processed_/c/8/csm_ke-urbanova-veza_18_a8bbaa892e.jpg",
+    "dimensions": [
+      2480,
+      3507
+    ],
+    "orientation": 1,
+    "bytes": 184998,
+    "sha256": "1514b3d2eba6d4a9177717f09db71850d945af08d77910567da382869540f25c"
+  }
+}

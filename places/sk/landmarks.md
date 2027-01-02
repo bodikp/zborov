@@ -4,12 +4,16 @@ The [landmark guidance](../../.agents/skills/world-building/landmark.md) covers 
 
 [Visitor walk-through before texture work](landmark-walkthrough.md) · Košice, Prešov and Zborov
 
+[Modern exterior targets and collected photography](exterior-2026/README.md) · 13 further landmarks, including Urbanova veža
+
 ## Košice · Staré Mesto
 
 | Landmark | Inventory | Present study | Historical comparison |
 | --- | --- | --- | --- |
 | St Elisabeth Cathedral · Dóm svätej Alžbety | [Structure and interior](localities/kosice/landmarks/ke-elisabeth/evidence.md) | [2026](localities/kosice/landmarks/ke-elisabeth/2026/brief.md) | [Around 1910](localities/kosice/landmarks/ke-elisabeth/1910/brief.md) |
 | St Michael’s Chapel · Kaplnka sv. Michala | [Roof, portal and setting](localities/kosice/landmarks/ke-michael/evidence.md) | [2026](localities/kosice/landmarks/ke-michael/2026/brief.md) | — |
+| St Urban Tower · Urbanova veža | [Arcade and tower](localities/kosice/landmarks/ke-urban/2026/evidence.json) | [2026 brief](localities/kosice/landmarks/ke-urban/2026/brief.md) · [Target](localities/kosice/landmarks/ke-urban/2026/target.md) | — |
+| National Theatre · Národné divadlo Košice | [Both gardens](localities/kosice/landmarks/ke-theatre/2026/evidence.json) | [2026 brief](localities/kosice/landmarks/ke-theatre/2026/brief.md) · [Target](localities/kosice/landmarks/ke-theatre/2026/target.md) | — |
 
 The [first Lab scene](localities/kosice/worlds/2026/parts/cathedral-square/README.md) includes a provisional 2026 cathedral shell and nave. The [Košice survey](localities/kosice/research/cathedral-survey.md) now supports the roof section. [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice) has 41 fitted and four estimated cameras. See [registration quality](localities/kosice/landmarks/ke-elisabeth/2026/registration.md) and the [current review](localities/kosice/landmarks/ke-elisabeth/2026/review.md). There is no visitor model. The earlier period remains a research study.
 
@@ -22,6 +26,10 @@ The [first Lab scene](localities/kosice/worlds/2026/parts/cathedral-square/READM
 | Konkatedrála sv. Mikuláša | [2026](localities/presov/landmarks/mikulas/2026/brief.md) | [PO-S](localities/presov/landmarks/mikulas/2026/cameras.json) | [Review](localities/presov/landmarks/mikulas/2026/review.md) |
 | Rákociho palác | [2026](localities/presov/landmarks/palac/2026/brief.md) | [PO-B](localities/presov/landmarks/palac/2026/cameras.json) | [Review](localities/presov/landmarks/palac/2026/review.md) |
 | Evanjelický chrám Svätej Trojice | [2026](localities/presov/landmarks/trojica/2026/brief.md) | [PO-T](localities/presov/landmarks/trojica/2026/cameras.json) | [Review](localities/presov/landmarks/trojica/2026/review.md) |
+
+## Dlhá Lúka
+
+St Anne’s Church · [2026 brief](localities/dlha-luka/landmarks/anna/2026/brief.md) · [Target and photos](localities/dlha-luka/landmarks/anna/2026/target.md)
 
 ## Zborov
 

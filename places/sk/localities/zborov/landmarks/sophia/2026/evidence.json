@@ -114,6 +114,10 @@
     {"id": "MP-079", "use": "pending", "notes": "Boundary and aerial change", "limits": "Confirm sheet and flight dates for this parcel before reuse."},
     {"id": "MP-164", "use": "pending", "notes": "Roof shape and spot heights", "limits": "Acquire actual coverage, acquisition date and datum first."},
     {"id": "MP-094", "use": "pending", "notes": "Roof shape and spot heights", "limits": "Acquire actual coverage, acquisition date and datum first."},
-    {"id": "MP-095", "use": "pending", "notes": "Roof shape and spot heights", "limits": "Acquire actual coverage, acquisition date and datum first."}
+    {"id": "MP-095", "use": "pending", "notes": "Roof shape and spot heights", "limits": "Acquire actual coverage, acquisition date and datum first."},
+    {"id": "WM-176059669", "use": "support", "notes": "August 2025 frontal. Paired towers, stepped central gable, doorway, niche and exposed masonry on the right.", "limits": "Low foreground markers and trees obscure parts of the base. Same session as 176059670, 176059671 and 176059674."},
+    {"id": "WM-176059671", "use": "support", "notes": "August 2025 oblique. Tower offsets, two metal caps, nave windows, red slope, cornices and ground line.", "limits": "Trees obscure part of the flank. Check the pre-opening shell separately in R38."},
+    {"id": "WM-176059674", "use": "support", "notes": "August 2025 rear corner, hipped end and two rows of paired openings, projecting surrounds and side bays.", "limits": "Backlight changes the appearance of the roof and wall. No measured section."},
+    {"id": "WM-176059670", "use": "context", "notes": "August 2025 wider approach across the grounds. Check height against the slope and surrounding trees.", "limits": "Garden context and distant silhouette only."}
   ]
 }

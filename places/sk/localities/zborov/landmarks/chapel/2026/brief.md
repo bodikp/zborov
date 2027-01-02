@@ -11,6 +11,8 @@ target:
 
 # St Anne’s Chapel · Kaplnka sv. Anny · 2000+
 
+[Visitor exterior target](target.md) · A2/R2/C1 in WebGL daylight, with A1 for the listed small details.
+
 [Inventory](../evidence.md) · [Evidence workflow](../../../../../landmarks.md) · [Construction](../../../../../../../packages/world/heritage.js) · [modern relief](../../../../../../../packages/world/parishFinish.js)
 
 The modern study uses the octagon seen in Mazanec’s August 2012 walk with the warm trim documented separately in the municipal photographs and Gyulai’s street view. The repaint date is unknown. The filename retains the village model key `2026` for links and camera registration.

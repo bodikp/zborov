@@ -59,6 +59,24 @@
       "use": "support",
       "notes": "Open lantern above the choir, crown and pole. Historic condition only.",
       "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-FM-730941",
+      "use": "support",
+      "notes": "April 2026 gable, terminal details, central door, window heads, plinth and return facing the school gap.",
+      "limits": "Perspective and the school hide part of the return. Check angles against PO-L and PO-T."
+    },
+    {
+      "id": "PO-FM-685303",
+      "use": "support",
+      "notes": "September 2025 doorway, split pediment, inset plaque and timber leaves.",
+      "limits": "Close detail only. Verify portal identity against the wider gable before using any profile."
+    },
+    {
+      "id": "PO-FM-677981",
+      "use": "support",
+      "notes": "August 2025 lantern over the angled end and lower vestry roof.",
+      "limits": "Night exposure. Use outlines and opening placement only."
     }
   ]
 }

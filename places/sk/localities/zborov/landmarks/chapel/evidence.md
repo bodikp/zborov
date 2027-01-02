@@ -84,3 +84,10 @@ The [English](../../../../../../research/README.md) and [Slovak](../../../../../
 | [ML-PAINTED](https://commons.wikimedia.org/wiki/File:Blue_door_and_portal_in_Walled_Garden_at_Goodnestone_Park_Kent_England.jpg) | 2016-08-10 | — | Painted board joints. The reference colour belongs to another door. |
 | [ML-PAVERS](https://commons.wikimedia.org/wiki/File:Block_paving_path_-_geograph.org.uk_-_3241157.jpg) | 2012-11-25 | — | Unit paving joint scale. The entrance photograph takes precedence for the pattern. |
 | [ML-LAWN](https://commons.wikimedia.org/wiki/File:2021-04-20_11_22_52_Freshly_mowed_lawn_along_Glendundee_Drive_in_the_Chantilly_Highlands_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg) | 2021-04-20 | — | Lawn texture at the edge of a hard surface. Seasonal appearance varies. |
+
+## Modern exterior checks
+
+| Source | Date | Camera | Observation and limits |
+| --- | --- | --- | --- |
+| [WM-16009920](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia37.JPG) | 2011-08-05 | — | West door and upper lunette between angled faces, lantern and adjoining church. August 2011. Fence hides the sill. Compare shape across dates and use the separate finish references. |
+| [WM-16009930](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia38.JPG) | 2011-08-05 | — | Reverse octagon, projecting pilasters, memorial and broken pediment beneath the lantern. Same walk as 16009920. Strong directional light changes the apparent trim colour. |

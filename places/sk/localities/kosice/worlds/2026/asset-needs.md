@@ -4,7 +4,7 @@
 
 ### Landmark silhouettes and arcades
 
-The [theatre](../../landmarks/ke-theatre/2026/review.md) needs measured heights, the crowning figure, sculpted reliefs and verified side entrances. Compare KE-WM-198024775 and KE-WM-198254298 from both gardens and check the roofline from the cathedral. The [Urban Tower study](../../../../../../assets/scenes/kosice.js) still needs its own local model. Check the passage, panels and roof in KE-WM-130153898 and KE-WM-131202490 from the north door and Hlavná.
+The [theatre](../../landmarks/ke-theatre/2026/review.md) needs measured heights, the crowning figure, sculpted reliefs and verified side entrances. Compare KE-WM-198024775 and KE-WM-198254298 from both gardens and check the roofline from the cathedral. The [Urban Tower study](../../../../../../assets/scenes/kosice.js) still needs its own local model. Use the [tower target](../../landmarks/ke-urban/2026/target.md) for the August 2026 entrance, adjoining face and both directions through the arcade. Keep KE-WM-130153898 and KE-WM-131202490 as checks from the north door and Hlavná.
 
 ### Shared street details and exceptions
 

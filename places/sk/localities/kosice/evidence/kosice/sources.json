@@ -14,7 +14,8 @@
     "interiors.json",
     "panoramas.json",
     "parish.json",
-    "tasr.json"
+    "tasr.json",
+    "urbanova.json"
   ],
   "sources": [
     {

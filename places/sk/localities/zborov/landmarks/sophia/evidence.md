@@ -144,3 +144,12 @@ The [municipal series and postcards](../../../../../../research/village/images.m
 | [ML-SANDSTONE](https://commons.wikimedia.org/wiki/File:Sandstone_wall_with_a_bench_mark_in_Meols_Parade_-_geograph.org.uk_-_6424314.jpg) | 2017-04-24 | — | Dressed stone edges. Do not infer local stone type. |
 | [ML-PLANED](https://commons.wikimedia.org/wiki/File:Wood_planks_background.jpg) | Undated | — | Grain direction on planed wood. Verify local surface and species separately. |
 | [ML-LAWN](https://commons.wikimedia.org/wiki/File:2021-04-20_11_22_52_Freshly_mowed_lawn_along_Glendundee_Drive_in_the_Chantilly_Highlands_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg) | 2021-04-20 | — | Mown surface reference. Does not establish planting, boundaries or weather. |
+
+## Modern exterior checks
+
+| Source | Date | Camera | Observation and limits |
+| --- | --- | --- | --- |
+| [WM-176059669](https://commons.wikimedia.org/wiki/File:Zborov,_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_%28HB1%29.jpg) | 2025-08-26 | — | August 2025 frontal. Paired towers, stepped central gable, doorway, niche and exposed masonry on the right. Low foreground markers and trees obscure parts of the base. Same session as 176059670, 176059671 and 176059674. |
+| [WM-176059671](https://commons.wikimedia.org/wiki/File:Zborov,_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_%28HB2%29.jpg) | 2025-08-26 | — | August 2025 oblique. Tower offsets, two metal caps, nave windows, red slope, cornices and ground line. Trees obscure part of the flank. Check the pre-opening shell separately in R38. |
+| [WM-176059674](https://commons.wikimedia.org/wiki/File:Zborov,_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_%28HB4%29.jpg) | 2025-08-26 | — | August 2025 rear corner, hipped end and two rows of paired openings, projecting surrounds and side bays. Backlight changes the appearance of the roof and wall. No measured section. |
+| [WM-176059670](https://commons.wikimedia.org/wiki/File:Zborov,_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Zofii_%28HB3%29.jpg) | 2025-08-26 | — | August 2025 wider approach across the grounds. Check height against the slope and surrounding trees. Garden context and distant silhouette only. |

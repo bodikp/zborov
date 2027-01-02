@@ -1,0 +1,149 @@
+{
+  "sources": [
+    {
+      "id": "MP-180",
+      "use": "support",
+      "notes": "Way 25720529 encloses the arcade and tower. Part 875626865 gives the shaft footprint. Parts 875626860–864 cover the arcade. Node 4575064082 is the separate bell.",
+      "limits": "The 1 m parent height conflicts with the view. Treat the 44 m tower, 14 m roof and 5 m arcade tags as estimates from one mapping source.",
+      "locator": "https://www.openstreetmap.org/way/875626865"
+    },
+    {
+      "id": "KE-WM-198024665",
+      "use": "support",
+      "notes": "August 2026. Portal between arcade runs, wall bands, slots, upper opening, frieze, tiled cap and finial.",
+      "limits": "Front only. Respect portrait EXIF. Trees and people obscure paving and some bays."
+    },
+    {
+      "id": "KE-WM-131202490",
+      "use": "support",
+      "notes": "April 2023. Two visible walls and the arcade turning the corner, offsets, eaves and plinth.",
+      "limits": "Cross-check the 2026 appearance. Perspective prevents direct height measurement."
+    },
+    {
+      "id": "KE-WM-131202774",
+      "use": "support",
+      "notes": "Along the exterior arcade. Paving, turned columns, parapet, soffit, wall tablets and bay depth.",
+      "limits": "Covered public edge only. Exposure and maintenance have changed."
+    },
+    {
+      "id": "KE-WM-131203001",
+      "use": "support",
+      "notes": "Reverse along the arcade. Open side on the right, plaques and vault springing to the left.",
+      "limits": "Same walk as 131202774. No independent date or evidence about the tower interior."
+    },
+    {
+      "id": "KE-FM-462934",
+      "use": "context",
+      "notes": "Winter 2023 approach, detached bell and the spacing from the entrance.",
+      "limits": "Keep the bell distinct from the tower. Exclude seasonal installations."
+    },
+    {
+      "id": "KE-WM-180760599",
+      "use": "context",
+      "notes": "December 2025 corner with temporary works at ground level.",
+      "limits": "Do not copy construction barriers into the summer 2026 state."
+    },
+    {
+      "id": "KE-KPU-UV02",
+      "use": "support",
+      "notes": "Southeast corner. Band returns and pointed belfry openings above the work fence.",
+      "limits": "Both the scaffolding and temporary ground screen hide the arcade."
+    },
+    {
+      "id": "KE-KPU-UV03",
+      "use": "support",
+      "notes": "Northeast corner. Lower slot and arched light on one face, tower behind.",
+      "limits": "Ignore construction and trees at the base."
+    },
+    {
+      "id": "KE-KPU-UV04",
+      "use": "support",
+      "notes": "North wall. Two smaller openings below the belfry and sculpture above the lowest opening.",
+      "limits": "Use for vertical sequence. The eaves converge in perspective."
+    },
+    {
+      "id": "KE-KPU-UV05",
+      "use": "support",
+      "notes": "South. Four arched sgraffito fields over the pointed opening, with heads visible in the middle pair.",
+      "limits": "The upper grille and wall texture are visible. Check against the current facade."
+    },
+    {
+      "id": "KE-KPU-UV06",
+      "use": "support",
+      "notes": "West. Four dark roundels beneath the cornice and a central pointed arch.",
+      "limits": "The dark fields differ from the more legible south portraits."
+    },
+    {
+      "id": "KE-KPU-UV07",
+      "use": "support",
+      "notes": "East. Relief around the pointed opening and a row of four patterned fields.",
+      "limits": "Preserve the difference in shading between faces. No absolute colour calibration."
+    },
+    {
+      "id": "KE-KPU-UV08",
+      "use": "support",
+      "notes": "South wall. Small reused Gothic elements immediately above a lower arched opening.",
+      "limits": "A vertical construction pole crosses the middle."
+    },
+    {
+      "id": "KE-KPU-UV09",
+      "use": "support",
+      "notes": "East wall. Carved round boss, narrow projecting lintel, gridded opening and sill.",
+      "limits": "Sculptural detail reference only."
+    },
+    {
+      "id": "KE-KPU-UV10",
+      "use": "support",
+      "notes": "Apex. Openwork double cross on a gilded globe above the tile courses.",
+      "limits": "Use silhouette and relative widths only."
+    },
+    {
+      "id": "KE-KPU-UV11",
+      "use": "support",
+      "notes": "Figure group in a hooded niche above a grilled opening.",
+      "limits": "The caption assigns it to the south. Check against the north in 04 and the distinct ornament in 08 before assigning a side."
+    },
+    {
+      "id": "KE-KPU-UV12",
+      "use": "context",
+      "notes": "Northwest corner. Exposed large reused blocks at the junction with rough masonry.",
+      "limits": "During restoration. Do not transfer stripped stone to the finished wall."
+    },
+    {
+      "id": "KE-KPU-UV13",
+      "use": "context",
+      "notes": "Southwest corner. Profiled stone beneath layers of render.",
+      "limits": "During restoration. Check the edge profile only."
+    },
+    {
+      "id": "KE-KPU-UV14",
+      "use": "context",
+      "notes": "Southwest corner. Traces of pigment around exposed brick and stone.",
+      "limits": "During restoration. No evidence for the colour of the completed wall."
+    },
+    {
+      "id": "KE-KPU-UV15",
+      "use": "context",
+      "notes": "South cornice. Fragmentary sgraffito head inside an arched field.",
+      "limits": "In progress. Check completed fields in 05."
+    },
+    {
+      "id": "KE-KPU-UV16",
+      "use": "context",
+      "notes": "West cornice. Dark circular medallion with a faint head.",
+      "limits": "In progress. Compare to 06."
+    },
+    {
+      "id": "KE-KPU-UV17",
+      "use": "exclude",
+      "notes": "Panorama of rooftops viewed across the city. The attachment caption describes historical colours instead.",
+      "limits": "Captions 17 and 18 conflict with the files. No ground control or independent dating."
+    },
+    {
+      "id": "KE-KPU-UV18",
+      "use": "exclude",
+      "notes": "Paired elevations labelled 1628 and 1775. The attachment caption describes a panorama instead.",
+      "limits": "Historical alternatives. Exclude the domed caps and red schemes from the modern tower."
+    }
+  ]
+}

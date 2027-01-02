@@ -51,6 +51,8 @@
     {"id": "ML-PLANED", "use": "support", "notes": "Door grain and joint relief.", "limits": "No transfer of paint colour or wood species."},
     {"id": "ML-PAINTED", "use": "support", "notes": "Door grain and joint relief.", "limits": "No transfer of paint colour or wood species."},
     {"id": "ML-PAVERS", "use": "support", "notes": "Ground texture scale near the entrance.", "limits": "Analogy for site work. No exact pattern or seasonal match."},
-    {"id": "ML-LAWN", "use": "support", "notes": "Ground texture scale near the entrance.", "limits": "Analogy for site work. No exact pattern or seasonal match."}
+    {"id": "ML-LAWN", "use": "support", "notes": "Ground texture scale near the entrance.", "limits": "Analogy for site work. No exact pattern or seasonal match."},
+    {"id": "WM-16009920", "use": "support", "notes": "West door and upper lunette between angled faces, lantern and adjoining church.", "limits": "August 2011. Fence hides the sill. Compare shape across dates and use the separate finish references."},
+    {"id": "WM-16009930", "use": "support", "notes": "Reverse octagon, projecting pilasters, memorial and broken pediment beneath the lantern.", "limits": "Same walk as 16009920. Strong directional light changes the apparent trim colour."}
   ]
 }

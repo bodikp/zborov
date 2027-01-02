@@ -23,7 +23,7 @@ Show an ordinary leaf-on day in 2026. Use [dated evidence](../../periods/2026.md
 
 ## Properties
 
-- **L3** · Reuse [St Elisabeth](../../landmarks/ke-elisabeth/2026/brief.md) and [St Michael’s Chapel](../../landmarks/ke-michael/2026/brief.md). Develop Urban Tower from the square model and the historic theatre from its dated views as dedicated landmarks. Their arcades, entrances and silhouettes frame the two principal open spaces.
+- **L3** · Reuse [St Elisabeth](../../landmarks/ke-elisabeth/2026/brief.md) and [St Michael’s Chapel](../../landmarks/ke-michael/2026/brief.md). Develop [Urbanova veža](../../landmarks/ke-urban/2026/target.md) from the square model and the [historic theatre](../../landmarks/ke-theatre/2026/target.md) from its dated views as dedicated landmarks. Their arcades, entrances and silhouettes frame the two principal open spaces.
 - **L2** · Individually shape Hlavná 28’s folded palace front, the unequal Alžbetina corners at 30 and 32, balconies and shop arches at 34, 36 and 38, and the Mlynská turn at 41. Model the Lower Gate entrance, Singing Fountain basin and Immaculata group in their specific settings.
 - **L1** · Cover every remaining property along both rows and within the block with shared templates. Fit widths, bays, cornices, roof changes, door recesses and returns to local evidence. Identify inferred elevations in the working records.
 

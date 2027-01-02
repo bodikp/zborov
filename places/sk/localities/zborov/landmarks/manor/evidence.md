@@ -104,3 +104,11 @@ Use the [municipal series](../../../../../../research/village/images.md#seredy-m
 | [ML-SANDSTONE](https://commons.wikimedia.org/wiki/File:Sandstone_wall_with_a_bench_mark_in_Meols_Parade_-_geograph.org.uk_-_6424314.jpg) | 2017-04-24 | — | Dressed stone edges. Do not infer local stone type. |
 | [ML-PLANED](https://commons.wikimedia.org/wiki/File:Wood_planks_background.jpg) | Undated | — | Grain direction on planed wood. Verify local surface and species separately. |
 | [ML-LAWN](https://commons.wikimedia.org/wiki/File:2021-04-20_11_22_52_Freshly_mowed_lawn_along_Glendundee_Drive_in_the_Chantilly_Highlands_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg) | 2021-04-20 | — | Mown surface reference. Does not establish planting, boundaries or weather. |
+
+## Modern exterior checks
+
+| Source | Date | Camera | Observation and limits |
+| --- | --- | --- | --- |
+| [WM-176059357](https://commons.wikimedia.org/wiki/File:Zborov,_dw%C3%B3r_%28HB2%29.jpg) | 2025-08-26 | — | August 2025 reverse corner. Tower and arcade, roof hierarchy, dormer, eaves and flank depth. Same walk as 176059358 and 176059359. No interior claim. |
+| [WM-176059358](https://commons.wikimedia.org/wiki/File:Zborov,_dw%C3%B3r_%28HB1%29.jpg) | 2025-08-26 | — | August 2025 entrance side. Door canopy, openings, dormer, chimney and capped tower. Compare to S22 for change. Ignore summer furniture and planting. |
+| [WM-176059359](https://commons.wikimedia.org/wiki/File:Zborov,_dw%C3%B3r_%28HB3%29.jpg) | 2025-08-26 | — | August 2025 end view. Tall arched recess beside paired upper arches, lower doorway and offsets. Do not infer opening depth from the frontal view alone. |

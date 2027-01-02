@@ -3,6 +3,8 @@
     {"id":"OSM-KOSICE-HLAVNA","use":"support","notes":"Way 22895888 gives the approximate 31 × 48 m shell, oblique axis and south projection in the square frame.","limits":"Simplified plan. The grade datum and all heights are estimates."},
     {"id":"KE-WM-198024775","use":"support","notes":"Three recessed loggia arches, paired shafts, corner turrets, dark lantern and east return.","limits":"Oblique image. No scale for the setbacks or inaccessible roof."},
     {"id":"KE-WM-198254298","use":"support","notes":"Rear fanlight above a pediment and three roundels. Low wings flanking a glazed central entrance.","limits":"The depth of the stage house is inferred."},
-    {"id":"KE-WM-198255029","use":"support","notes":"South pediment, dark silhouette and garden approach between white slatted benches.","limits":"Tree cover obscures the side bays."}
+    {"id":"KE-WM-198255029","use":"support","notes":"South pediment, dark silhouette and garden approach between white slatted benches.","limits":"Tree cover obscures the side bays."},
+    {"id": "KE-WM-167883304","use": "support","notes": "April 2025 approach across the fountain and trees. Check central roof and figure from the garden axis.","limits": "Lower bays are partly hidden. Check 2026 sources for present fabric."},
+    {"id": "KE-WM-198255416","use": "support","notes": "South front in August 2026 from across the fountain. Check corner silhouettes and loggia spacing.","limits": "Foreground jets screen the threshold. Same visit as the rear photograph."}
   ]
 }

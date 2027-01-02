@@ -11,6 +11,8 @@ target:
 
 # St Michael’s Chapel · Kaplnka sv. Michala · 2026
 
+[Visitor exterior target](target.md) · A2/R2/C1 in WebGL daylight, with A1 for the listed small details.
+
 Judge the chapel in its setting, including its overlap with St Elisabeth. Check both roof slopes, west porch, belfry, windows, east end and ground contact. Record the missing interior and unverified 2026 details.
 
 [Inventory](../evidence.md) · [Selection](evidence.json) · [Model](asset.json) · [Square](https://zborov-lab.bodikp.chatgpt.site/square.html#south)

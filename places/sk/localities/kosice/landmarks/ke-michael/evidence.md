@@ -17,3 +17,9 @@ The southern views use the existing cathedral cameras. These are support photogr
 | [KE-WM-11372359](https://commons.wikimedia.org/wiki/File:D%C3%B3m_a_Kostol_sv%C3%A4t%C3%A9ho_Michala.JPG) | 2010-05-23 | — | Check the southward end of the transverse ridge against the west tower. The lamp obscures the east roof. |
 | [KE-WM-192132](https://commons.wikimedia.org/wiki/File:Kosice_-_St._Elisabeth_Cathedral_1.JPG) | 2004-08 | — | Edge of the west arch and the central roundel. Cropping and vegetation limit the flank. |
 | [KE-WM-10959273](https://commons.wikimedia.org/wiki/File:Pohlad_od_juhu_Dom_-_Kosice.jpg) | 2010-07-12 | — | Elevated view of the east hip against the lower aisle. The small image is a check on mass and overlap only. |
+
+## Modern exterior checks
+
+| Source | Date | Camera | Observation and limits |
+| --- | --- | --- | --- |
+| [KE-WM-198025178](https://commons.wikimedia.org/wiki/File:Kostol_sv%C3%A4t%C3%A9ho_Michala,_from_the_south,_Ko%C5%A1ice,_2026.jpg) | 2026-08-22 | — | August 2026 broadside. Three south openings, projecting buttresses, diamond tiling, western belfry and east end. West and south views share a session. Ignore garden furniture and separate the cathedral behind. |

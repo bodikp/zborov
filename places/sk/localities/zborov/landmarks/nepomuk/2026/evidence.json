@@ -16,6 +16,9 @@
     {"id": "ML-LIMEWASH", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."},
     {"id": "ML-SMOOTH", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."},
     {"id": "ML-PLANED", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."},
-    {"id": "ML-LAWN", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."}
+    {"id": "ML-LAWN", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."},
+    {"id": "PX-9d6d5275", "use": "support", "notes": "24 August 2024 at 04:06:50 UTC. Right of the pole, pale figure in a blue-backed upper case, raised plinth and gabled canopy.", "limits": "Small, partly screened. No reliable facial, attribute or inscription detail.", "locator": "Original 3698 × 2080, inspect [2875,1030,167,211] in pixels."},
+    {"id": "PX-2d801f85", "use": "support", "notes": "At 04:06:51 UTC the east approach separates the case from the pole. Check its lower step, supports, gable and location relative to the bridge.", "limits": "Same 2024 drive as PX-9d6d5275. Moving camera. Compare the independent 2017 flood series.", "locator": "Original 3698 × 2080, inspect [2732,1040,167,211] in pixels."},
+    {"id": "MP-167", "use": "support", "notes": "2025 orthophoto BARDEJOV_2-3. Small roof by the river on the western approach of the Hlavná road bridge.", "limits": "Check position against SJ-02. The overhead view cannot identify the figure.", "locator": "BARDEJOV_2-3.tif, pixel window [11880,12650,165,180] from upper left"}
   ]
 }

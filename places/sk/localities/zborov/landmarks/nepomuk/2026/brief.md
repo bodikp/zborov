@@ -11,6 +11,8 @@ target:
 
 # St John of Nepomuk · Sv. Ján Nepomucký · 2026
 
+[Visitor exterior target](target.md) · A2/R2/C1 in WebGL daylight, with A1 for the listed small details.
+
 [Inventory](../evidence.md) · [Study](https://zborov-lab.bodikp.chatgpt.site/heritage.html#nepomuk)
 
 ## Source selection

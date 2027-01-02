@@ -71,6 +71,9 @@
     {"id": "MP-079", "use": "pending", "notes": "Boundary and aerial change", "limits": "Confirm sheet and flight dates for this parcel before reuse."},
     {"id": "MP-164", "use": "pending", "notes": "Roof shape and spot heights", "limits": "Acquire actual coverage, acquisition date and datum first."},
     {"id": "MP-094", "use": "pending", "notes": "Roof shape and spot heights", "limits": "Acquire actual coverage, acquisition date and datum first."},
-    {"id": "MP-095", "use": "pending", "notes": "Roof shape and spot heights", "limits": "Acquire actual coverage, acquisition date and datum first."}
+    {"id": "MP-095", "use": "pending", "notes": "Roof shape and spot heights", "limits": "Acquire actual coverage, acquisition date and datum first."},
+    {"id": "WM-176059357", "use": "support", "notes": "August 2025 reverse corner. Tower and arcade, roof hierarchy, dormer, eaves and flank depth.", "limits": "Same walk as 176059358 and 176059359. No interior claim."},
+    {"id": "WM-176059358", "use": "support", "notes": "August 2025 entrance side. Door canopy, openings, dormer, chimney and capped tower.", "limits": "Compare to S22 for change. Ignore summer furniture and planting."},
+    {"id": "WM-176059359", "use": "support", "notes": "August 2025 end view. Tall arched recess beside paired upper arches, lower doorway and offsets.", "limits": "Do not infer opening depth from the frontal view alone."}
   ]
 }
