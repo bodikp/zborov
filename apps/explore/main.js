@@ -1,3 +1,5 @@
+import {player} from './player.js'
+import {duration,sample} from './path.js'
 import {benchmark} from './benchmark.js'
 import {provider} from '../../packages/world/visit-provider.js'
 import {streetView} from '../../packages/renderer/street-view.js'
@@ -16,6 +18,12 @@ function url(w,id=w.start){
   const profile=params.get('profile')
   return './?world='+w.id+'&era='+w.era+(site.profiles.includes(profile)?'&profile='+profile:'')+'#'+id
 }
+function tourURL(w,item){
+  const dest=new URL(url(w),location.href)
+  dest.searchParams.set('tour',item.id)
+  return dest.href
+}
+const tour=world?.tours.find(item=>item.id===params.get('tour'))
 const brand=site.brand[lang]
 document.documentElement.lang=lang
 document.title=(world?world.name+' · ':'')+brand
@@ -23,7 +31,7 @@ document.title=(world?world.name+' · ':'')+brand
 async function open(w){
   const moduleURL='./'+w.id+'.js'
   const api=await import(moduleURL)
-  const config=await provider(api,w)
+  const config=await provider(api,{...w,interior:tour?.interior??(params.get("detail")==="1")})
   const canvas=$('view')
   let group
   const live=streetView(canvas,fail,{...config,...w.view,compose(){
@@ -72,7 +80,7 @@ function render(){
     }
     main.innerHTML='<header>'+header+'<nav><a href="'+site.lab+'">Asset Lab ↗</a>'+language+'</nav></header>'+
       '<section><h1>'+brand+'</h1><p>'+t('intro')+'</p></section><article>'+
-      site.worlds.map(w=>'<a class="card" href="'+url(w)+'"><div class="photo"><img src="'+w.id+'.jpg" alt=""><span>'+w.era+'</span></div><div class="copy"><h2>'+w.name+'</h2><p>'+w.description[lang]+'</p>'+stats(w,3)+'<b>'+t('explore')+' ↗</b></div></a>').join('')+'</article><footer>'+t('limits')+'</footer>'
+      site.worlds.map(w=>'<div class="card"><a class="photo" href="'+url(w)+'" aria-label="'+w.name+'"><img src="'+w.id+'.jpg" alt=""><span>'+w.era+'</span></a><div class="copy"><h2>'+w.name+'</h2><p>'+w.description[lang]+'</p>'+stats(w,3)+'<a class="explore" href="'+url(w)+'">'+t('explore')+' ↗</a><div class="routes">'+w.tours.map(item=>'<a href="'+tourURL(w,item)+'">▶ '+item[lang]+'</a>').join('')+'</div></div></div>').join('')+'</article><footer>'+t('limits')+'</footer>'
   }else{
     const w=world
     document.body.className='viewer'
@@ -81,13 +89,26 @@ function render(){
     main.innerHTML='<canvas id="view" tabindex="0" aria-label="'+w.name+'"></canvas>'+
       '<header><a href="./" title="'+brand+'">← '+t('home')+'</a>'+
       select('world',site.worlds.map(x=>[x.id,x.name+' · '+x.era]))+
-      select('places',w.stops.map((s,i)=>[s.id,(i+1)+' · '+s[lang]]))+btn('map')+btn('settings')+'</header>'+
+      select('places',w.stops.map((s,i)=>[s.id,(i+1)+' · '+s[lang]]))+btn('tours')+btn('map')+btn('settings')+'</header>'+
       '<aside id="panel" hidden>'+btn('close')+'<h2>'+w.name+'</h2><p>'+w.description[lang]+'</p>'+language+
       '<label>'+t('quality')+' '+select('quality',site.profiles.map(k=>[k,t(k)]))+'</label>'+
       ['benchmark','day','fast','performance','full','share'].map(btn).join('')+'<p>'+t('help')+'</p>'+stats(w,6)+'<p>'+t('limits')+'</p><small>© '+(w.credits??site.credits)+'</small></aside>'+
       '<aside id="atlas" hidden><canvas width="720" height="720" id="chart"></canvas><p>'+t('legend')+'</p></aside>'+
       '<output id="perf" hidden></output><div id="pad" aria-label="'+t('move')+'"><i></i></div><div id="alt" hidden><button id="rise" aria-label="'+t('rise')+'">↑</button><button id="sink" aria-label="'+t('sink')+'">↓</button></div>'+
       '<nav id="motion">'+['walk','fly','orbit','reset'].map(btn).join('')+'</nav><output id="notice">'+t('loading')+'</output>'
+    const list=document.createElement('aside')
+    list.id='list'
+    list.hidden=true
+    list.innerHTML='<h2>'+t('tours')+'</h2><small>'+t('cuts')+'</small>'
+    for(const item of w.tours){
+      const link=document.createElement('a')
+      link.href=tourURL(w,item)
+      link.textContent=item[lang]+' · '+duration(item)+' s ▶'
+      list.append(link)
+    }
+    main.append(list)
+    $('tours').onclick=()=>{$('atlas').hidden=$('panel').hidden=true;list.hidden=!list.hidden}
+    for(const id of ['map','settings','places'])$(id).addEventListener('click',()=>list.hidden=true)
     $('world').value=w.id
     $('world').onchange=e=>location.assign(url(site.worlds.find(v=>v.id===e.target.value)))
     $('panel').hidden=true
@@ -201,21 +222,32 @@ async function controls({w,api,canvas,live,group,stop,body,pose}){
     const {eye,target,fov}=orbit?live.cameraPose():current
     const link=new URL(url(w,stop().id),location.href)
     link.searchParams.set('profile',live.settings.profile)
+    if(tour?.interior)link.searchParams.set('detail','1')
     link.hash+='~'+[...eye,...target,fov].map(x=>x.toFixed(4)).join(',')
     prompt(t('share'),link.href)
   }
   let memory,updated=-Infinity
   setInterval(()=>{
     if(orbit&&!$('atlas')?.hidden&&$('atlas'))map.draw(live.cameraPose().eye)
-    if($('perf')?.hidden!==false)return
+    if(document.body.classList.contains('playing')||$('perf')?.hidden!==false)return
     const {buffer,fps,median,tail,calls,triangles}=live.stats()
     if(performance.now()-updated>10000){memory=live.estimate();updated=performance.now()}
     $('perf').textContent=buffer.join(' × ')+' · '+(canvas.width/canvas.clientWidth).toFixed(2)+'× · '+(fps?fps.toFixed(1)+' FPS · p50/95 '+median.toFixed(1)+'/'+tail.toFixed(1)+' ms':'— FPS')+
       '\n'+triangles+' '+t('triangles')+' · '+calls+' '+t('calls')+' · ~'+memory+' MiB'
   },500)
-  jump()
+  if(!tour)jump()
+  else{
+    $('places').value=stop().id
+    live.stand(sample(tour,0).shot)
+  }
   await live.ready
-  benchmark({live,w,t,site,stop,jump,params})
+  if(tour){
+    walk.leave();$('notice').hidden=true
+    player({tour,live,lang,t,leave(shot){
+      current=shot;orbit=true;live.pose(shot);modes();map.draw(shot.eye)
+    }})
+  }
+  benchmark({live,w,t,site,stop,jump,params:tour?new URLSearchParams():params})
   canvas.dataset.ready='true'
 }
 function chart(w,route){

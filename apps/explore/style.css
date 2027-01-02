@@ -30,7 +30,7 @@ img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .
 .copy p{margin-bottom:24px}
 dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
 dt{font-size:13px;color:#506662}dd{font-size:21px;font-weight:600}
-b{margin-top:24px;color:#fff;background:var(--green);border-radius:12px;padding:12px 20px;align-self:flex-start}
+.explore{font-weight:700;margin-top:24px;color:#fff;background:var(--green);border-radius:12px;padding:12px 20px;align-self:flex-start}
 footer{padding:36px 0;color:#506662;font-size:14px}
 .viewer{overflow:hidden;background:#dfeae6}
 .viewer main{padding:0;max-width:none}
@@ -77,3 +77,26 @@ nav{gap:10px;font-size:12px}button,select,.viewer header a{font-size:13px;paddin
 #fixed,#sweep,#benchmark{background:var(--green);color:white}
 #perf{max-width:94vw;white-space:pre-line;bottom:85px}
 @media(max-width:720px){#perf{bottom:auto;top:132px}}
+#list{display:flex;flex-direction:column;gap:10px}
+#list a{background:var(--green);color:white;padding:14px;border-radius:12px}
+#list small{display:block;margin-top:6px}
+.playing main>:not(#view):not(#player){display:none!important}
+#player{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#102b29ee;color:white;border-radius:18px;width:min(500px,96vw);padding:10px 14px}
+#player div,#player nav{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#player small{white-space:nowrap;color:#bef3df}
+#player input{width:100%;height:26px;accent-color:#99efd3;margin:0}
+#player button,#player select{color:#123c32;padding:5px 9px;min-width:40px}
+#player #exitTour{background:#a7f2d4}
+@media(max-width:720px){.viewer header{gap:3px}.viewer header>*{padding:8px!important}#player{font-size:14px;padding:8px}}
+
+.routes{margin-top:18px;border-top:1px solid var(--line)}
+.routes a{display:block;padding:12px 2px;font-size:14px;font-weight:600;color:var(--green)}
+.routes a:hover{text-decoration:underline}
+@media(max-height:500px){#list{left:auto;right:8px;width:min(380px,69vw);top:65px;max-height:calc(100dvh - 75px)}}
+@media(min-width:550px) and (max-height:500px){
+  #player{width:min(96vw,850px);display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:6px 10px;bottom:max(6px,env(safe-area-inset-bottom))}
+  #player nav{grid-area:1/2/3/3;align-self:center}
+  #player div{font-size:13px}
+  #player strong{max-width:150px}
+  #player input{height:23px}
+}

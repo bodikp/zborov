@@ -46,14 +46,27 @@ for(const w of site.worlds){
     if(s.shot){vector(s.shot.eye,3);vector(s.shot.target,3);assert(s.shot.fov>0&&s.shot.fov<150)}
     else vector(s.look,3)
   }
-  w.stats={area:null,buildings:w.properties?Object.keys(read(root+w.properties)).length:null,landmarks:w.landmarks.length,interiors:null,streets:null,tours:0}
+  assert(/^[a-z0-9-]+\.json$/.test(w.tourFile))
+  w.tours=read(src+'tours/'+w.tourFile)
+  unique(w.tours.map(t=>t.id))
+  for(const tour of w.tours){
+    bilingual(tour)
+    assert(tour.shots.length&&tour.version>0&&/^[a-z0-9-]+$/.test(tour.id))
+    for(const shot of tour.shots){
+      bilingual(shot)
+      for(const p of [shot.fromEye,shot.toEye,shot.target])vector(p,3)
+      assert(shot.transition==='cut'&&shot.seconds>0&&shot.fov>10&&shot.fov<150)
+    }
+  }
+  w.stats={area:null,buildings:w.properties?Object.keys(read(root+w.properties)).length:null,landmarks:w.landmarks.length,interiors:null,streets:null,tours:w.tours.length}
   for(const file of w.grids??[]){
     assert(/^[a-z]+\.bin$/.test(file))
     writeFileSync(out+file,elevation(file.split('.')[0]))
   }
   const imports=Object.entries(w.bindings).map(([key,value])=>{
-    assert(/^(packages\/world|assets\/scenes)\/[\w-]+#\w+$/.test(value)&&/^\w+$/.test(key))
+    assert(/^(packages\/world|assets\/(scenes|architecture))\/[\w-]+#\w+$/.test(value)&&/^\w+$/.test(key))
     const [path,name]=value.split('#')
+    if(key==="interiorDetail")return "export const interiorDetail=async()=> (await import('../../"+path+".js'))."+name+"()"
     return 'export {'+name+' as '+key+'} from "../../'+path+'.js"'
   })
   delete w.bindings

@@ -31,3 +31,19 @@ Station links use ?world=ID&era=YEAR#STATION. A view link appends ~ followed
 by eye, target and vertical field of view. Saved poses open in orbit mode.
 Legal and access restrictions for the previous archive still apply. Preserve
 the audience and previous deployment for rollback.
+
+## Live tours
+
+A world's tourFile selects a JSON array under tours/. A deep link takes
+?world=ID&era=YEAR&tour=town or &tour=landmark. Each tour has a stable id,
+version, bilingual title, interior flag and ordered shots. Coordinates are
+metres in the assembled world frame (Y up). Each shot has a bilingual
+highlight name, seconds, fromEye, toEye, target and vertical fov in degrees.
+An optional haze overrides the scene fog. The shared player uses smoothstep
+for eye movement and a five-degree lens push within each shot. Shot boundaries
+are deliberate cuts, including entry to reconstructed interiors. Do not use
+a camera cut as evidence for collision-free walking. Increase the tour version
+when changing the path. The Prešov detail provider is imported on demand.
+
+Bardejov and Dlhá Lúka have exterior models only. Keep their tour names
+explicit about this until a supported interior can be selected.

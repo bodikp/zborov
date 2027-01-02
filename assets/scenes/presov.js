@@ -256,7 +256,7 @@ function street(b,survey,row,trees){
 // Broad wall panels share a vertical wash. Split the planes so uneven drying
 // and splashback at the foot survive either renderer's interpolation.
 
-export function compose({materials=true,placed,survey=false}={}){
+export function compose({materials=true,placed,survey=false,churchDetail=null}={}){
   const town=townAssembly({placed,library:materials?civicLibrary():null});
   const {group,parts}=town;
   const finishes=town.retain(materials?mineralSurfaces():null);
@@ -384,7 +384,7 @@ export function compose({materials=true,placed,survey=false}={}){
     layer('80A steps',entranceSteps);
     parts['80A steps'].userData.stairFlight=true;
   }
-  layer('Sv. Mikuláš',buildStNicholasCoCathedral,'mikulas');
+  layer('Sv. Mikuláš',b=>buildStNicholasCoCathedral(b,churchDetail),'mikulas');
   layer('Rákociho palác',buildRakocziPalace,'palac');
   layer('Svätá Trojica',buildHolyTrinityLutheranChurch,'trojica');
   layer('Hlavná',b=>{

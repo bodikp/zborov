@@ -46,6 +46,7 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
       // Preserve a registered horizon when OrbitControls calls lookAt.
       if(shot.roll)camera.up.applyQuaternion(camera.quaternion);
       controls.target.fromArray(shot.target);
+      controls.maxDistance=Math.max(310,camera.position.distanceTo(controls.target));
       controls.update();
     }
     draw();

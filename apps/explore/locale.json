@@ -1,4 +1,13 @@
 {
+"previous":{"sk":"Predošlá zastávka","en":"Previous stop"},
+"next":{"sk":"Ďalšia zastávka","en":"Next stop"},
+"speed":{"sk":"Rýchlosť","en":"Speed"},
+"pause":{"sk":"Pozastaviť","en":"Pause"},
+"play":{"sk":"Prehrať","en":"Play"},
+"expand":{"sk":"Celá obrazovka","en":"Fullscreen"},
+"seek":{"sk":"Čas prehliadky","en":"Tour time"},
+"exitTour":{"sk":"Preskúmať","en":"Explore"},
+"cuts":{"sk":"Medzi zábermi sa pohľad presunie strihom. Interiéry sú rekonštrukcie.","en":"The camera cuts between views. Interiors are reconstructions."},
 "benchmark":{"sk":"Test výkonu","en":"Benchmark"},
 "dismiss":{"sk":"Zavrieť","en":"Close"},
 "instructions":{"sk":"Test sa začne na vybranom bode. Po 3 s zahriatia nasleduje 10 s merania. Neotáčajte zariadenie ani neprepínajte karty. Výsledky zostanú v zariadení.","en":"Starts at the selected station. Allow 3 seconds to warm up and 10 seconds to measure. Keep the same orientation and stay on this tab. Results stay on this device."},

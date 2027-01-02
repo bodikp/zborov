@@ -1,0 +1,306 @@
+[
+ {
+  "id": "town",
+  "version": 1,
+  "sk": "Prelet nad mestom a okolím",
+  "en": "Town and surroundings",
+  "interior": false,
+  "shots": [
+   {
+    "sk": "Historické jadro",
+    "en": "Historic centre",
+    "fromEye": [
+     260,
+     377,
+     662
+    ],
+    "toEye": [
+     221,
+     352,
+     512
+    ],
+    "target": [
+     0,
+     0,
+     123
+    ],
+    "fov": 65,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Záhrady a Puškinova",
+    "en": "Gardens and Puškinova",
+    "fromEye": [
+     -220,
+     126,
+     619
+    ],
+    "toEye": [
+     -195,
+     137,
+     451
+    ],
+    "target": [
+     -68,
+     4,
+     425
+    ],
+    "fov": 57,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Domy pri ceste",
+    "en": "Street houses",
+    "fromEye": [
+     110,
+     93,
+     471
+    ],
+    "toEye": [
+     95,
+     90,
+     339
+    ],
+    "target": [
+     3,
+     2,
+     362
+    ],
+    "fov": 52,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Most a brána",
+    "en": "Bridge and gate",
+    "fromEye": [
+     -76,
+     82,
+     303
+    ],
+    "toEye": [
+     -57,
+     89,
+     215
+    ],
+    "target": [
+     20,
+     0,
+     240
+    ],
+    "fov": 49,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Radničné námestie",
+    "en": "Town Hall Square",
+    "fromEye": [
+     88,
+     137,
+     146
+    ],
+    "toEye": [
+     58,
+     113,
+     89
+    ],
+    "target": [
+     41,
+     4,
+     -48
+    ],
+    "fov": 59,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Radnica",
+    "en": "Town hall",
+    "fromEye": [
+     130,
+     88,
+     17
+    ],
+    "toEye": [
+     93,
+     82,
+     -68
+    ],
+    "target": [
+     51,
+     3,
+     -24
+    ],
+    "fov": 52,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Bazilika sv. Egídia",
+    "en": "Basilica of St Giles",
+    "fromEye": [
+     -68,
+     122,
+     -179
+    ],
+    "toEye": [
+     83,
+     142,
+     -210
+    ],
+    "target": [
+     24,
+     6,
+     -119
+    ],
+    "fov": 53,
+    "seconds": 12,
+    "transition": "cut"
+   }
+  ]
+ },
+ {
+  "id": "landmark",
+  "version": 1,
+  "sk": "Bazilika sv. Egídia · exteriér",
+  "en": "Basilica of St Giles · exterior",
+  "interior": false,
+  "shots": [
+   {
+    "sk": "Nad námestím",
+    "en": "Over the square",
+    "fromEye": [
+     87,
+     127,
+     41
+    ],
+    "toEye": [
+     61,
+     110,
+     -37
+    ],
+    "target": [
+     24,
+     10,
+     -119
+    ],
+    "fov": 53,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Južné priečelie",
+    "en": "South façade",
+    "fromEye": [
+     37,
+     -7,
+     -96
+    ],
+    "toEye": [
+     37,
+     -7,
+     -96
+    ],
+    "target": [
+     24,
+     6,
+     -119
+    ],
+    "fov": 77,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Veža",
+    "en": "Tower",
+    "fromEye": [
+     -66,
+     90,
+     -70
+    ],
+    "toEye": [
+     -74,
+     86,
+     -127
+    ],
+    "target": [
+     5,
+     21,
+     -112
+    ],
+    "fov": 46,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Strechy lodí",
+    "en": "Nave roofs",
+    "fromEye": [
+     -16,
+     111,
+     -185
+    ],
+    "toEye": [
+     71,
+     105,
+     -171
+    ],
+    "target": [
+     24,
+     14,
+     -119
+    ],
+    "fov": 41,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Svätyňa zvonka",
+    "en": "Sanctuary exterior",
+    "fromEye": [
+     113,
+     79,
+     -138
+    ],
+    "toEye": [
+     117,
+     76,
+     -81
+    ],
+    "target": [
+     46,
+     4,
+     -119
+    ],
+    "fov": 44,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Späť k radnici",
+    "en": "Back to the town hall",
+    "fromEye": [
+     12,
+     110,
+     -190
+    ],
+    "toEye": [
+     49,
+     119,
+     -169
+    ],
+    "target": [
+     50,
+     0,
+     -26
+    ],
+    "fov": 55,
+    "seconds": 12,
+    "transition": "cut"
+   }
+  ]
+ }
+]

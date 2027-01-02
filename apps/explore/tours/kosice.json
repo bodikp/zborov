@@ -1,0 +1,306 @@
+[
+ {
+  "id": "town",
+  "version": 1,
+  "sk": "Prelet nad mestom a okolím",
+  "en": "Town and surroundings",
+  "interior": false,
+  "shots": [
+   {
+    "sk": "Hlavná z juhu",
+    "en": "Hlavná from the south",
+    "fromEye": [
+     250,
+     370,
+     530
+    ],
+    "toEye": [
+     150,
+     330,
+     405
+    ],
+    "target": [
+     -30,
+     0,
+     -176
+    ],
+    "fov": 61,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Dolná brána",
+    "en": "Lower Gate",
+    "fromEye": [
+     134,
+     98,
+     242
+    ],
+    "toEye": [
+     95,
+     84,
+     177
+    ],
+    "target": [
+     75,
+     0,
+     110
+    ],
+    "fov": 55,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Dóm a kaplnka sv. Michala",
+    "en": "Cathedral and St Michael’s Chapel",
+    "fromEye": [
+     102,
+     113,
+     118
+    ],
+    "toEye": [
+     7,
+     96,
+     93
+    ],
+    "target": [
+     38,
+     19,
+     -7
+    ],
+    "fov": 54,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Urbanova veža",
+    "en": "Urban Tower",
+    "fromEye": [
+     124,
+     103,
+     -76
+    ],
+    "toEye": [
+     98,
+     85,
+     -109
+    ],
+    "target": [
+     40,
+     20,
+     -51
+    ],
+    "fov": 49,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Spievajúca fontána a divadlo",
+    "en": "Singing Fountain and theatre",
+    "fromEye": [
+     26,
+     91,
+     -76
+    ],
+    "toEye": [
+     -2,
+     76,
+     -89
+    ],
+    "target": [
+     -26,
+     12,
+     -153
+    ],
+    "fov": 54,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Immaculata a severná Hlavná",
+    "en": "Immaculata and northern Hlavná",
+    "fromEye": [
+     -23,
+     110,
+     -220
+    ],
+    "toEye": [
+     -112,
+     135,
+     -473
+    ],
+    "target": [
+     -203,
+     0,
+     -712
+    ],
+    "fov": 65,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Pohľad od maratónca",
+    "en": "From Marathon Square",
+    "fromEye": [
+     -344,
+     345,
+     -930
+    ],
+    "toEye": [
+     -267,
+     312,
+     -817
+    ],
+    "target": [
+     -43,
+     0,
+     -210
+    ],
+    "fov": 62,
+    "seconds": 12,
+    "transition": "cut"
+   }
+  ]
+ },
+ {
+  "id": "landmark",
+  "version": 1,
+  "sk": "Dóm sv. Alžbety · aj interiér",
+  "en": "St Elisabeth’s Cathedral · inside and out",
+  "interior": true,
+  "shots": [
+   {
+    "sk": "Katedrálne námestie",
+    "en": "Cathedral square",
+    "fromEye": [
+     7,
+     98,
+     96
+    ],
+    "toEye": [
+     -15,
+     92,
+     51
+    ],
+    "target": [
+     40,
+     18,
+     -9
+    ],
+    "fov": 53,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Južná priečna loď",
+    "en": "South transept",
+    "fromEye": [
+     31,
+     2.3,
+     43
+    ],
+    "toEye": [
+     31,
+     2.3,
+     43
+    ],
+    "target": [
+     38,
+     15,
+     -6
+    ],
+    "fov": 63,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Západné priečelie",
+    "en": "West façade",
+    "fromEye": [
+     -28,
+     2.6,
+     5.2
+    ],
+    "toEye": [
+     -28,
+     2.6,
+     5.2
+    ],
+    "target": [
+     24,
+     17,
+     -10
+    ],
+    "fov": 66,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Vnútri · hlavná loď",
+    "en": "Inside · central nave",
+    "fromEye": [
+     26,
+     1.68,
+     -9.5
+    ],
+    "toEye": [
+     34,
+     1.68,
+     -9.5
+    ],
+    "target": [
+     59,
+     9,
+     -9.5
+    ],
+    "fov": 61,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Klenba nad krížením",
+    "en": "Crossing vault",
+    "fromEye": [
+     38,
+     2,
+     -9.5
+    ],
+    "toEye": [
+     40,
+     2,
+     -9.5
+    ],
+    "target": [
+     42,
+     22,
+     -9.5
+    ],
+    "fov": 78,
+    "seconds": 12,
+    "transition": "cut"
+   },
+   {
+    "sk": "Organová empora",
+    "en": "Organ gallery",
+    "fromEye": [
+     51,
+     1.68,
+     -9.5
+    ],
+    "toEye": [
+     47,
+     1.68,
+     -9.5
+    ],
+    "target": [
+     24,
+     8,
+     -9.5
+    ],
+    "fov": 62,
+    "seconds": 12,
+    "transition": "cut"
+   }
+  ]
+ }
+]
