@@ -56,6 +56,7 @@ function fail(error){
   main.innerHTML='<a href="./">'+brand+'</a><p role="alert">'+t('error')+'</p>'
 }
 if(world&&params.has('capture')){
+  document.body.className='viewer'
   main.innerHTML='<canvas id="view"></canvas>'
   open(world).catch(fail)
 }else render()

@@ -29,6 +29,8 @@ with sync_playwright() as p:
             page.wait_for_timeout(1800)
             data = page.evaluate('({shot:capture.shot,stats:capture.stats(),blocked:capture.check()})')
             print(data,flush=True)
+            assert data['stats']['buffer']==[spec['width'],spec['height']]
+            assert not data['blocked'] and not data['stats']['issue']
             img = page.screenshot(type='jpeg',quality=90,timeout=360000)
             (root/(key+'.jpg')).write_bytes(img)
             (root/(key+'.json')).write_text(json.dumps(dict(data,revision=site['revision'],camera=w['cover'],settings=spec,sha256=hashlib.sha256(img).hexdigest())))
