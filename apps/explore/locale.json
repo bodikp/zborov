@@ -44,8 +44,24 @@
     "en": "Close"
   },
   "instructions": {
-    "sk": "Test sa začne na vybranom bode. Po 3 s zahriatia nasleduje 10 s merania. Neotáčajte zariadenie ani neprepínajte karty. Výsledky zostanú v zariadení.",
-    "en": "Starts at the selected station. Allow 3 seconds to warm up and 10 seconds to measure. Keep the same orientation and stay on this tab. Results stay on this device."
+    "sk": "Test sa začne na vybranom bode. Po 3 s zahriatia nasleduje 10 s merania. Neotáčajte zariadenie ani neprepínajte karty. Na server sa automaticky uloží posledných päť platných meraní z tohto prehliadača vrátane nastavení a názvu zariadenia.",
+    "en": "Starts at the selected station. Allow 3 seconds to warm up and 10 seconds to measure. Keep the same orientation and stay on this tab. The site automatically saves the last five valid runs from this browser, including settings and the device label."
+  },
+  "recent": {
+    "sk": "Posledné merania",
+    "en": "Recent runs"
+  },
+  "saving": {
+    "sk": "Ukladám výsledok…",
+    "en": "Saving result…"
+  },
+  "saved": {
+    "sk": "Výsledok je uložený.",
+    "en": "Result saved."
+  },
+  "unsaved": {
+    "sk": "Uloženie sa nepodarilo. Stiahnite si výsledok vo formáte JSON.",
+    "en": "Couldn’t confirm the save. Download the JSON to keep this result."
   },
   "device": {
     "sk": "Model zariadenia (voliteľné)",

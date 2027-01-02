@@ -104,3 +104,10 @@ progress{display:block;width:100%;accent-color:#ffbf61;margin-top:12px}
 #stops img{width:26%;border-radius:9px}
 #enter{bottom:calc(var(--bottom) + 82px);left:14px;box-shadow:var(--lift)}
 @media(max-height:500px){#alt{bottom:calc(var(--bottom) + 126px);left:14px}#alt button{min-height:44px}}
+
+#tests #sync{margin:5px 3px;color:var(--green);font-weight:600}
+#tests #recent{margin-top:16px}
+#recent h3{margin:0;font-size:1rem}
+#recent ol{margin:4px 0 0;padding:0;list-style:none}
+#recent li{padding:9px 0;border-top:1px solid var(--line);font-size:.94rem;overflow-wrap:anywhere}
+#recent li span{display:block;font-size:.875rem;margin-top:3px;color:#46605e}

@@ -1,3 +1,4 @@
+import {historyRequest} from './history.js'
 import {summarizeFrames} from '../../packages/renderer/diagnostics.js'
 
 export function benchmark({live,w,t,site,stop,jump,params}){
@@ -8,20 +9,44 @@ export function benchmark({live,w,t,site,stop,jump,params}){
   const button=k=>'<button id="'+k+'">'+t(k)+'</button>'
   dialog.innerHTML='<div id="setup">'+button('dismiss')+'<h2>'+t('benchmark')+'</h2><p id="where"></p><p>'+t('instructions')+'</p>'+
     '<input id="device" maxlength="48" aria-label="'+t('device')+'" placeholder="'+t('device')+'">'+button('fixed')+button('sweep')+
-    '<div id="results" hidden><textarea readonly rows="7" aria-label="'+t('benchmark')+'"></textarea>'+button('copy')+button('download')+'</div></div>'+
+    '<div id="results" hidden><textarea readonly rows="7" aria-label="'+t('benchmark')+'"></textarea>'+button('copy')+button('download')+'<p role="status" id="sync"></p></div>'+
+    '<section id="recent" hidden><h3>'+t('recent')+'</h3><ol></ol></section></div>'+
     '<div id="running" hidden><span id="clock"></span> '+button('cancel')+'</div>'
   const box=dialog.querySelector('textarea')
-  let report
+  let report,refresh=0
+  async function history(){
+    const serial=++refresh
+    try{
+      const rows=await historyRequest()
+      if(serial!==refresh||!dialog.isConnected)return
+      const list=dialog.querySelector('ol')
+      list.replaceChildren()
+      for(const row of rows){
+        const item=document.createElement('li')
+        const name=site.worlds.find(v=>v.id===row.world)?.name??row.world
+        const when=new Date(row.submitted_at.replace(' ','T')+'Z').toLocaleString(document.documentElement.lang,{dateStyle:'short',timeStyle:'short'})
+        const title=document.createElement('strong')
+        title.textContent=name+' · '+row.fps.toFixed(1)+' FPS · p95 '+row.p95_ms.toFixed(1)+' ms'
+        const info=document.createElement('span')
+        info.textContent=[when,row.device,row.station,t(row.mode),t(row.profile),row.buffer,row.revision.slice(0,8)].filter(Boolean).join(' · ')
+        item.append(title,info)
+        list.append(item)
+      }
+      $('recent').hidden=!rows.length
+    }catch{/* Offline benchmarks and local exports remain available. */}
+  }
   function show(){
     $('panel').hidden=$('atlas').hidden=true
     $('where').textContent=[w.name,stop()[document.documentElement.lang],t(live.settings.profile)].join(' · ')
     dialog.showModal()
+    history()
   }
   $('benchmark').onclick=show
   $('dismiss').onclick=()=>dialog.close()
   $('cancel').onclick=live.cancel
   dialog.oncancel=e=>{if(!$('running').hidden){e.preventDefault();live.cancel()}}
   for(const mode of ['fixed','sweep'])$(mode).onclick=async()=>{
+    ++refresh
     jump(false)
     $('setup').hidden=true
     $('running').hidden=false
@@ -47,8 +72,9 @@ export function benchmark({live,w,t,site,stop,jump,params}){
     $('copy').textContent=t('copy')
     $('results').hidden=false
     const s=summarizeFrames(samples)
-    report={...meta,valid:!reason&&!!s,reason,summary:s,estimatedMiB:live.estimate(),samples}
+    report={...meta,day:link.searchParams.get('day')==='1',valid:!reason&&!!s,reason,summary:s,estimatedMiB:live.estimate(),samples}
     $('download').disabled=$('copy').disabled=!report.valid
+    $('sync').textContent=''
     if(!report.valid){box.value=t('invalid');return}
     box.value=[
       [meta.device,w.name,station,t(mode),t(profile)].filter(Boolean).join(' · '),
@@ -59,6 +85,17 @@ export function benchmark({live,w,t,site,stop,jump,params}){
       t('peak')+' '+s.peakTriangles+' '+t('triangles')+' · '+s.peakCalls+' '+t('calls')+' · ~'+report.estimatedMiB+' MiB',
       site.revision.slice(0,8),meta.link
     ].join('\n')
+    const current=report
+    $('sync').textContent=t('saving')
+    try{
+      current.runId=crypto.randomUUID()
+      await historyRequest(current)
+      if(!dialog.isConnected||current!==report)return
+      $('sync').textContent=t('saved')
+      history()
+    }catch{
+      if(dialog.isConnected&&current===report)$('sync').textContent=t('unsaved')
+    }
   }
   $('copy').onclick=async()=>{
     try{await navigator.clipboard.writeText(box.value);$('copy').textContent=t('copied')}
