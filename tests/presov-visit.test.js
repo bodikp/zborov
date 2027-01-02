@@ -25,6 +25,14 @@ test('Neptune, both doors of Holy Trinity, the crossing and museum connect in bo
   drape(model);
   model.group.updateMatrixWorld();
   const pavement=model.parts['Hlavná'];
+  // Cast between the slabs and the street, checking both the plaza and outskirts.
+  for(const [x,z] of [[9,12],[133,5],[-124,-21],[42,164]]){
+    const ray=new Raycaster(new Vector3(x,-5,z),new Vector3(0,-1,0),0,2);
+    const hits=ray.intersectObject(pavement);
+    assert.equal(hits.length,1,'single horizon at '+[x,z]);
+    assert.equal(hits[0].point.y,-6);
+    assert(hits[0].face.normal.y>0);
+  }
   // A horizontal sightline through Sedria must clear the entire vault
   // and meet street scenery beyond it, never sky at eye level.
   const mouth=new Vector3(68.32,grade(68.32,30.06)+eyeHeight,30.06);

@@ -44,12 +44,16 @@ function subdivide(g){
     const a=indices[i],b=indices[i+1],d=indices[i+2];
     const size=Math.max(Math.abs(p[3*a]-p[3*b]),Math.abs(p[3*a]-p[3*d]),Math.abs(p[3*a+2]-p[3*b+2]),Math.abs(p[3*a+2]-p[3*d+2]));
     if(size>100){
-      // Two unsegmented backing slabs lie beneath the tiled plaza.
-      faces.push(a,b,d);
+      // The walk index already used the inner slab. Only the upward face
+      // of the outer 315 × 395 m slab should back the draped pavement.
+      // Flattening both boxes (including their undersides) causes z-fighting.
+      const area2=(p[3*b+2]-p[3*a+2])*(p[3*d]-p[3*a])-
+        (p[3*b]-p[3*a])*(p[3*d+2]-p[3*a+2]);
+      if(area2>120*200+1)faces.push(a,b,d);
     }else if(size>1&&Math.min(p[3*a+1],p[3*b+1],p[3*d+1])<.25)triangle(a,b,d);
     else faces.push(a,b,d);
   }
-  if(!extra.length)return;
+  if(!extra.length){g.setIndex(faces);return}
   for(const [name,attr] of Object.entries(g.attributes)){
     const n=attr.itemSize,arr=new attr.array.constructor(attr.array.length+n*extra.length);
     arr.set(attr.array);
@@ -112,7 +116,7 @@ export function drape(model){
         p[i+1]+=t*(level??0)+(1-t)*grade(x,z);
       }
       if(name==='Hlavná'){
-        // Drop only the two backing slabs clear of the new surface.
+        // Keep the horizon plane below the lowest surveyed pavement.
         const a=g.index.array;
         for(let j=0;j<a.length;j+=3){
           const i=a[j]*3,k=a[j+1]*3,l=a[j+2]*3;
