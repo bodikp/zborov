@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:explore": "node tools/build-explore.mjs",
+    "capture:explore": "python3 tools/capture-explore.py",
+    "check:explore": "node tools/check-explore.mjs",
     "build": "node tools/build-lab.mjs",
     "build:images": "node tools/build-images.mjs",
     "render:presov": "node tools/render-presov.mjs",

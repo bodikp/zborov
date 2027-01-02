@@ -1,6 +1,6 @@
-# Zborov
+# Slovakia in 3D
 
-[Explore Zborov](https://zborov.bodikp.chatgpt.site/) · [1955 village](https://zborov.bodikp.chatgpt.site/#1955/village-3) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/)
+[Explore Slovakia in 3D](https://zborov.bodikp.chatgpt.site/) · [Visitor configuration](apps/explore/README.md) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/)
 
 **[World building](.agents/skills/world-building/SKILL.md)** · [Discovery](.agents/skills/world-building/discovery.md) · [Target](.agents/skills/world-building/layout.md#world-target) · [Assembly](.agents/skills/world-building/assembly.md) · [Review](.agents/skills/world-building/review.md)
 

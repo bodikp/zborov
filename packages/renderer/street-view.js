@@ -148,6 +148,7 @@ export function streetView(canvas,onLoss,options,planting,{full=false}={}){
   observer.observe(canvas);
   canvas.addEventListener('webglcontextlost',onLoss,{once:true});
   return {
+    cameraPose:()=>({eye:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov}),
     parts:model.parts,ready,updateLayers,stats:view.stats,settings,
     daylight(afternoon){
       daylight.set(afternoon);

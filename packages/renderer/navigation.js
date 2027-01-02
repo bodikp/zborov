@@ -388,6 +388,13 @@ export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sin
       show()
       return true
     },
+    takeoff(origin,target){
+      clear()
+      air=new V().fromArray(origin)
+      base=air.y-eyeHeight
+      camera.position.copy(air);camera.lookAt(...target)
+      look.setFromQuaternion(camera.quaternion,'YXZ');show()
+    },
     enter(actor,target,origin=actor.eye){
       clear();air=null;body=actor
       camera.position.fromArray(origin);camera.lookAt(...target)
