@@ -1,72 +1,29 @@
 """blender -b -t 2 --factory-startup -P tools/mikulas-calvary.py -- /tmp/mikulas-calvary.js
-Build a small shared sculptural study from D02 and H09.
+Build the cross and flared terminals from D02 and H09.
+The figures use the shared church carvings in mikulas-interior.js.
 In Blender +X faces south across beam, -Y faces nave and Z is up.
 """
-import bpy, math, json, sys
+import bpy, json, sys
 from mathutils import Vector
 from pathlib import Path
 bpy.ops.wm.read_factory_settings(use_empty=True)
-def oval(p,r,part='flesh'):
+def oval(p,r,part):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=10,ring_count=6,location=p)
     ob=bpy.context.object
     ob.scale=r
     ob["finish"]=part
     return ob
-def limb(a,b,r,t,part='flesh'):
+def limb(a,b,r,t,part):
     v=Vector(b)-Vector(a)
     bpy.ops.mesh.primitive_cone_add(vertices=9,radius1=r,radius2=t,depth=v.length,location=(Vector(a)+Vector(b))*.5)
     bpy.context.object['finish']=part
     bpy.context.object.rotation_euler=v.to_track_quat('Z','Y').to_euler()
-def robe(x,z,rows,part):
-    points=[];faces=[]
-    for j,(u,w,d,h) in enumerate(rows):
-        for i in range(24):
-            a=i*math.pi/12
-            fold=1+.08*(-1)**i
-            points.append((x+u+w*math.cos(a)*fold,-.12+d*math.sin(a)*fold,z+h))
-            if j:
-                b=j*24+i;c=j*24+(i+1)%24
-                faces.append((b-24,c-24,c,b))
-    mesh=bpy.data.meshes.new('folds')
-    mesh.from_pydata(points,[],faces)
-    ob=bpy.data.objects.new('mantle',mesh)
-    ob['finish']=part
-    bpy.context.collection.objects.link(ob)
-# Two draped attendants. Poses and garment depth are hypotheses.
-for side in [-1,1]:
-    x=side*1.78
-    dress='madder' if side>0 else 'blue'
-    robe(x,0,[(0,.236,.187,0),(.027,.222,.18,.12),(-.015,.165,.126,.66),
-      (.012,.191,.145,1.01),(0,.206,.13,1.14),(-side*.052,.081,.09,1.22)],dress)
-    oval((x-.07*side,-.153,1.306),(.105,.106,.141))
-    oval((x-.062*side,-.087,1.31),(.124,.124,.164),'hair')
-    for s in [-1,1]:
-        elbow=(x+s*.19,-.164,.846)
-        limb((x+s*.16,-.117,1.12),elbow,.081,.083,dress)
-        hand=(x+s*.04-.04*side,-.30,.978-.091*side)
-        limb(elbow,hand,.075,.046,dress)
-        oval(hand,(.041,.046,.069))
-    if side<0:robe(x,.93,[(0,.16,.14,0),(-.037,.16,.156,.36),(-.06,.078,.098,.535)],'veil')
 # Cross and three flared terminals. Span inferred from the beam proportions.
 limb((0,0,.23),(0,0,2.97),.085,.083,'cross')
 limb((-1.13,0,2.34),(1.13,0,2.34),.08,.08,'cross')
 for u,v in [(-1.125,2.34),(1.125,2.34),(0,2.94)]:
     oval((u,0,v),(.154,.09,.154),'terminal')
 oval((0,-.02,.137),(.39,.14,.16),'cross')
-oval((0,-.166,2.138),(.214,.138,.259))
-limb((0,-.156,1.684),(0,-.166,2.094),.144,.181)
-oval((-.038,-.22,2.485),(.127,.124,.16))
-oval((-.037,-.15,2.501),(.141,.125,.176),'hair')
-robe(0,1.391,[(0,.183,.183,0),(.025,.201,.168,.14),(0,.15,.148,.326)],'linen')
-for s in [-1,1]:
-    joint=(s*.571,-.17,2.302)
-    limb((s*.136,-.156,2.238),joint,.074,.052)
-    limb(joint,(s*.934,-.137,2.355),.061,.037)
-    oval((s*.945,-.134,2.348),(.081,.036,.049))
-    knee=(.061+s*.061,-.32,1.116)
-    limb((s*.086,-.171,1.523),knee,.093,.067)
-    limb(knee,(s*.028,-.169,.616),.072,.034)
-    oval((s*.025,-.201,.592),(.049,.08,.059))
 bpy.context.view_layer.update()
 vertices=[];indices=[];finishes=[]
 for o in bpy.context.scene.objects:

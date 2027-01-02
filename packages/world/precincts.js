@@ -3,13 +3,13 @@
 // The gate posts and obscured boundaries are estimates, not cadastral lines.
 import {at} from './atlas.js'
 import {H} from './land.js'
-import {places} from './insideVillage.js'
+import {places,roomPoint} from './insideVillage.js'
 const {sin,cos,atan2,hypot}=Math
 const portal=(i,d)=>{let [x,z,,t]=places[i];return [x+sin(t)*d,z+cos(t)*d]}
 export const parish={
  centre:[65.04,-327.06],yaw:-Math.atan2(1,.123),half:1.66,
  street:[[49.45,-369],[51.28,-358],[52.97,-349],[54.58,-340],[57.17,-325.7],[59.73,-312],[61.42,-302],[63.2,-291]],
- approach:[[60.03,-326.46],[65.04,-327.06],[69.9,-327.65],portal(2,4.17)],
+ approach:[[60.03,-326.46],[65.04,-327.06],[69.9,-327.65],roomPoint(2,0,4.48)],
  width:6.04
 }
 export const sophia={

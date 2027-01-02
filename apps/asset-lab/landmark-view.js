@@ -1,10 +1,10 @@
+import {parishDoors} from '../../packages/world/parishReconstruction.js';
 import {sunSky,createRenderer,present} from './rendering.js';
 import * as T from 'three';
 import {softwareRenderer} from './software.js';
 import {finishes} from './landmark-materials.js';
 import {grounds} from './landmark-grounds.js';
-import {closedDoors} from '../../packages/world/landmarkFinish.js';
-import {buildZborovLandmarks,frames} from '../../packages/world/heritage.js';
+import {buildZborovLandmarks,closedDoors,frames} from '../../packages/world/heritage.js';
 import {at,angle,k} from '../../packages/world/atlas.js';
 import {bearing,gridPoint,siteIndex,cathedral} from './landmark-camera.js';
 import {applyView,shot} from '../../packages/renderer/shot.js';
@@ -80,9 +80,11 @@ export function study(canvas,redraw){
   const setting=grounds();
   scene.add(setting.root);
   const panels=groups.map((g,i)=>closedDoors(frames[i],i));
-  materials.door(panels[2]);
-  materials.door(panels[3]);
-  scene.add(...panels);
+  const folded=parishDoors(true);
+  materials.door(panels[2],2);
+  materials.door(folded,2);
+  materials.door(panels[3],3);
+  scene.add(...panels,folded);
     const {sun,hemi}=sunSky(scene,{color:0xfffbf0,strength:1.55,sky:0xf5faff,ground:0xd3d1c5,fill:2.4});
 
   sun.shadow.mapSize.set(1536,1536);
@@ -123,7 +125,7 @@ export function study(canvas,redraw){
   // back into the nave below the chandelier. Clip the nearest hardware
   // and recapture on a door change, never on an orbit or drag.
   const polished=[],panes=new Set();
-  for(const root of [groups[2],panels[2]])root.traverse(o=>{
+  for(const root of [groups[2],panels[2],folded])root.traverse(o=>{
     if(o.isMesh&&/ · (gilt|glass)$/.test(o.name))polished.push(o.material);
   });
   for(const o of panels[2].children)if(o.name.endsWith(' · glass'))panes.add(o.material);
@@ -208,6 +210,7 @@ export function study(canvas,redraw){
     // surveyed separation, even if the shared sight line exposes a mismatch.
     const parish=index>=2&&withGrounds&&!inside&&!!context;
     groups.forEach((g,i)=>g.visible=i===index||(parish&&i>=2));
+    folded.visible=groups[2].visible&&!panels[2].visible;
     if(parish)materials.lighting(index===2?3:2,useBake);
     grassSeed.value.set(Math.cos(a+angle),Math.sin(a+angle),index);
     ground.geometry=parish?grades[index-2]:flat;
@@ -241,6 +244,7 @@ export function study(canvas,redraw){
     const ray=new T.Raycaster();
     ray.setFromCamera({x:2*x-1,y:1-2*y},camera);
     const objects=panels[index].visible?[groups[index],panels[index]]:[groups[index]];
+    if(index===2&&folded.visible)objects.push(folded);
     const [hit]=ray.intersectObjects(objects,true);
     if(!hit)return null;
     const [u,v,h,a]=frames[index], [X,Z]=at(u,v);

@@ -6,6 +6,19 @@ from mathutils import Vector
 def world(p):
     return Vector((p[0],-p[2],p[1]))
 
+def window_lights(add, lights, hide_reflections=False):
+    import bpy
+    for i, light in enumerate(lights):
+        pane = add(f'Daylight {i}', bpy.data.lights.new('Window', 'AREA'))
+        pane.location = world(light['at'])
+        pane.rotation_euler = (world(light['target']) - pane.location).to_track_quat('-Z', 'Y').to_euler()
+        pane.data.energy = light['power']
+        pane.data.color = light['rgb']
+        pane.data.size = light['size']
+        if hide_reflections:
+            # Keep the proxy window lights out of the reflection in the vestibule.
+            pane.visible_glossy = False
+
 def orient(a):
     return np.ascontiguousarray(a[..., [0,2,1]] * np.array([1,-1,1], dtype='f'), dtype='f')
 

@@ -22,13 +22,19 @@ export const art={
     'f293594a36b345f525dcdd49694ef9ee309b42d87d435931fdb7e2e711ffe9b4']}
 };
 
+export function sourcePainting([id,,,url,hash],root){
+  const data=readFileSync(resolve(root,id+'.jpg'));
+  if(createHash('sha256').update(data).digest('hex')!==hash)
+    throw Error('Expected original '+id+' from '+url);
+  return data;
+}
+
 export function artwork(site,out,root){
   const files={},credits=['Local study. Photographs unchanged. UVs select painted panels.',
     'Adapted artwork retains the source licences.',''];
-  for(const [key,[id,author,license,url,hash]] of Object.entries(art[site])){
-    const data=readFileSync(resolve(root,id+'.jpg'));
-    if(createHash('sha256').update(data).digest('hex')!==hash)
-      throw Error('Expected original '+id+' from '+url);
+  for(const [key,source] of Object.entries(art[site])){
+    const [,author,license,url]=source;
+    const data=sourcePainting(source,root);
     files[key]=key+'.jpg';
     writeFileSync(resolve(out,files[key]),data);
     credits.push(files[key]+' · '+author,url,'https://creativecommons.org/licenses/'+license+'/','');

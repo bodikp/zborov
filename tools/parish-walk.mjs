@@ -3,7 +3,7 @@
 import {resolve} from 'node:path';
 import {shot} from '../packages/renderer/shot.js';
 import {parishGrade,parishPosition as position} from './parish-grade.mjs';
-import {parishGeometry} from '../packages/world/parishReconstruction.js';
+import {parishGeometry} from '../packages/world/heritage.js';
 import {parishCameras} from './parish-cameras.mjs';
 import {writeNeutralJob} from './neutral-job.mjs';
 

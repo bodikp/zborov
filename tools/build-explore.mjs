@@ -1,3 +1,4 @@
+import {copyChurchPanels} from './lab-files.mjs';
 import {build} from 'esbuild'
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync,existsSync} from 'node:fs'
 import {execSync} from 'node:child_process'
@@ -19,6 +20,7 @@ for(const key of [...site.profiles,...site.features])bilingual(site.locale[key])
 for(const [,key] of readFileSync(src+'main.js','utf8').matchAll(/\bt\('([a-z]+)'\)/g))bilingual(site.locale[key])
 assert(['sk','en'].includes(site.defaultLanguage))
 assert(site.profiles.includes(site.capture.profile))
+copyChurchPanels(out)
 mkdirSync(out+'assets/scenes',{recursive:true})
 copyFileSync('assets/scenes/kloofendal-sky.webp',out+'assets/scenes/kloofendal-sky.webp')
 if(!existsSync(out+'street/apple-large-crown.webp'))await treeMaps(out+'street')

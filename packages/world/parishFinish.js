@@ -71,10 +71,10 @@ function dial(P,a){
 
 // The upper stages are hollowed into the tower. Each face runs up to the
 // actual arched opening, including its soffit, splayed jambs and stone sill.
-function towerFace(P,a,study){
+function towerFace(P,a){
  const f=P.turned(0,0,a),{Q,B}=f
  const panel=(l,b,r,t)=>Q('facade',0xfdf7e9,[l,b,4.25],[r,b,4.25],[r,t,4.25],[l,t,4.25])
- let cursor=a?10.82:study?3.59:3.58
+ let cursor=a?10.82:3.59
  if(!a)B('wall',ivory,0,7.2,3.65,8.5,7.24,.04)
  function lancet(y,large){
   const r=large?.535:.248,base=y-(large?1.23:.84),spring=y+(large?.56:.46)
@@ -118,7 +118,7 @@ function towerFace(P,a,study){
   }
  }
  if(!a)for(const y of [9.23,13.93])lancet(y,false)
- if(!study||a!==PI)lancet(18.5,true)
+ if(a!==PI)lancet(18.5,true)
  lancet(23.45,true)
  panel(-4.25,cursor,4.25,26.003)
 }
@@ -425,9 +425,9 @@ function parishBays(P,hips){
    }
   }
  }
- if(!hips)bay([[6.177,-6.784],[10.801,-6.784],[12.292,-8.532],[12.292,-15.88],[6.191,-15.88]],[7.31,-10.873],3.672,1.708,clay,[])
+
  // Exploratory south oratory, inferred from M01 and LM-MARG-07.
- if(hips){
+ {
   const [x,z]=hips[0]
   // First corner has a separate projecting pier facing the annex.
   const {B,Q}=P.turned(x-.11,z,.27)
@@ -436,55 +436,30 @@ function parishBays(P,hips){
   Q('metal',lead,[-.35,7.78,.645],[.35,7.78,.645],[.35,8.41,-.2],[-.35,8.41,-.2])
   for(const u of [-.305,.305])Q('wall',ivory,[u,7.73,.59],[u,7.73,-.2],[u,8.39,-.2],[u,7.79,.59])
  }
- if(hips)bay([[6.423,hips[0][1]],...hips,[11.38,-21.53],[10.26,-23.29],[6.421,-23.7]],[8.34,-19.94],9.44,3.39,copper,[1,2,3,4],true)
- else bay([[6.423,-14.821],[9.884,-14.821],[11.946,-16.394],[11.946,-19.517],[10.46,-21.419],[6.421,-21.7]],[8.77,-18.124],9.22,2.139,copper,[1,2,3])
+ bay([[6.423,hips[0][1]],...hips,[11.38,-21.53],[10.26,-23.29],[6.421,-23.7]],[8.34,-19.94],9.44,3.39,copper,[1,2,3,4],true)
  bay([[4.766,-21.556],[7.12,-21.709],[8.96,-23.244],[8.96,-26.131],[6.171,-28.134],[4.784,-28.134]],[5.955,-24.837],8.944,2.365,copper,[2,3])
  bay([[-6.421,-22.44],[-8.616,-22.224],[-10.192,-20.993],[-10.192,-18.124],[-8.698,-16.58],[-6.412,-16.58]],[-7.813,-19.471],9.016,1.873,copper,[1,2,3])
- if(!hips)bay([[-6.411,-16.782],[-9.318,-16.782],[-9.318,-7.86],[-6.408,-7.86]],[-6.387,-11.961],7.312,2.283,copper,[])
+
 }
 
-
-// Façades beside the tower, visible in M02, M03 and LM-ANNE-38.
-// Infer the obscured rear pitches, retaining the surveyed nave footprint.
-function shoulders(P){
- for(const side of [-1,1]){
-  const {B,Q}=P.turned(0,0,side*half)
-  const edge=(z,h,x)=>[z*side,h,x]
-  Q('facade',ivory,edge(4.253,0,7.19),edge(8.29,0,7.19),edge(8.29,8.671,7.19),edge(4.253,10.536,7.19))
-  Q('wall',ivory,edge(4.253,0,4.25),edge(4.253,0,7.19),edge(4.253,10.536,7.19),edge(4.253,10.536,4.25))
-  Q('metal',copper,edge(4.232,10.55,4.19),edge(4.232,10.55,7.39),edge(8.54,8.652,7.39),edge(8.54,8.652,4.19))
-  Q('metal',lead,edge(4.232,10.55,7.39),edge(8.54,8.652,7.39),edge(8.54,8.516,7.39),edge(4.232,10.429,7.39))
-  const z=7.32*side
-  B('wall',ivory,z,3.636,7.469,.966,7.295,.884)
-  for(const [y,width] of [[4.6,8.026],[7.23,7.92]]){
-   B('wall',stone,z,y,width-.498,1.027,.144,1.016)
-   Q('metal',0xb6c2c8,[z-.557,y,width],[z+.557,y,width],[z+.557,y+.511,7.126],[z-.557,y+.511,7.126])
-  }
-  P.rect(7.12*side,3.9,-6.228,.346,8.66,4.01)
-  if(side>0){
-   P.block('plain',0x232527,5.794,7.798,-4.217,.464,.646,.087)
-   P.block('metal',lead,5.794,7.461,-4.183,.555,.034,.172)
-  }
- }
-}
-function tower(P,study){
+function tower(P,dimensions){
  const B=P.block,D=P.round
- const [lower,upper]=study?.supports??[6.38,12.59]
- parishBays(P,study?.hips)
- if(!study)shoulders(P)
+ const [lower,upper]=dimensions.supports
+ parishBays(P,dimensions.hips)
+
  // M01 and M03 constrain the pitch. Keep the plan fixed to the
  // surveyed perimeter, including the short hip at the tower.
- const raise=study?.roof?.eave??0
- const rise=6.01+(study?.roof?.ridge??0)-raise
- const end=study?.roof?.end
- if(end!=null){
+ const raise=dimensions.roof.eave
+ const rise=6.01+dimensions.roof.ridge-raise
+ const end=dimensions.roof.end
+ {
   // Keep the perimeter and tower hip fixed. The eastern ridge breaks
   // beside the turret in the long view, well before the chancel end.
   const corners=(w,h,near,far)=>[[-w,h,near],[w,h,near],[w,h,far],[-w,h,far]]
   const eave=corners(7.07,9.72+raise,-3.455,-24.005)
   const fascia=corners(7.07,9.56+raise,-3.455,-24.005)
   const peak=corners(.015,9.72+raise+rise,-5.39,end)
-  for(const p of peak.slice(2))p[0]+=study.roof.axis??0
+  for(const p of peak.slice(2))p[0]+=dimensions.roof.axis
   for(let i=0;i<4;i++){
    const j=(i+1)%4
    P.face('metal',0x647274,eave[i],eave[j],peak[j],peak[i],.86)
@@ -492,7 +467,7 @@ function tower(P,study){
   }
   P.face('metal',0x647274,...peak)
   P.face('plain',0x403528,...fascia.reverse())
- }else P.roof('metal',0x647274,0,9.72+raise,-13.73,14.14,20.55,rise,.03,16.68)
+ }
  // M03 shows plaster rising right up to the flashing on this side.
  // Continue the side pitch across the corner of the hip, within the
  // original eave. On the opposite side M02 still shows the short hip.
@@ -507,7 +482,7 @@ function tower(P,study){
  P.face('metal',0x647274,edge(outer),edge(inner),back,back)
  P.face('metal',lead,lip(outer,-.132),lip(inner,-.132),lip(inner),lip(outer))
  P.face('facade',ivory,wall(-6.926,0),wall(inner,0),wall(inner,1),wall(-6.926,1))
- P.face('wall',ivory,[-6.926,-.29,-4.275],wall(-6.926,0),wall(-6.926,1),[-6.926,9.74+(end==null?0:raise),-4.275])
+ P.face('wall',ivory,[-6.926,-.29,-4.275],wall(-6.926,0),wall(-6.926,1),[-6.926,9.74+raise,-4.275])
  for(const s of [-1,1]){
   B('wall',ivory,s*6.541,9.494+raise,-13.861,.249,.217,19.27)
   B('wall',stone,s*6.657,9.56+raise,-13.861,.18,.108,19.27)
@@ -517,7 +492,7 @@ function tower(P,study){
  B('plain',shade,0,18.42,0,7.29,15.18,7.29)
  for(let j=0;j<4;j++){
   const a=j*half,{B,Q}=P.turned(0,0,a)
-  towerFace(P,a,study)
+  towerFace(P,a)
   // The pale quoins alternate at each return, above the lower plain stage.
   for(const s of [-1,1])for(let n=0;n<31;n++){
    const w=(n+j)%2?.45:.75
@@ -572,12 +547,11 @@ function tower(P,study){
   }
   B('wall',0xd9c9ab,0,.417,.52,1.443,.908,1.52)
  }
- if(study)westPortal(P)
- else portal(P)
+ westPortal(P)
  P.roof('metal',0xadb9bc,0,28.227,0,8.741,8.741,1.233,4.001,4.001)
  D('metal',0xd3d8dc,0,0,28.72,3.028,.092,10.78,8,PI/8)
  // In M02 and M03 both crossbars clear the ball by a visible gap.
- if(study){
+ {
   D('plain',iron,0,0,39.5,.071,.046,2.9,10)
   for(let k=0;k<10;k++){
    const r=i=>.391*Math.max(.04,sin(i*PI/10))
@@ -587,16 +561,16 @@ function tower(P,study){
    B('plain',iron,0,y,0,width,.108,.094)
    for(const s of [-1,1])B('plain',iron,s*width*.46,y,0,.071,.214,.096)
   }
- }else finial(P,39.5,1.47,true)
+ }
  // LM-MARG-31 and M01. The belfry on the nave ridge has a dark open
  // drum under a flared, weathered roof and a separate finial.
- const [tx,tz]=study?[-.76,-16.69]:[0,-17.5]
- const lift=1.56+(study?.roof?.turret??0)
+ const [tx,tz]=[-.76,-16.69]
+ const lift=1.56
  B('metal',0x333b39,tx,14.805+lift/2,tz,1.866,3.31+lift,1.866)
- B('metal',0x566259,tx,(study?14.286:14.643)+lift,tz,2.013,.094,2.013)
+ B('metal',0x566259,tx,(14.286)+lift,tz,2.013,.094,2.013)
  for(let i=0;i<4;i++){
   const {B,Q}=P.turned(tx,tz,i*half)
-  if(study){
+  {
    const base=14.49+lift,t=15.52+lift
    arch({Q},t,[[.001,.94],[.273,.94,iron,'plain'],[.32,.99,copper],[.354,.95,lead]],.27)
    for(const side of [-1,1])B('metal',copper,side*.31,(t+base)/2,.966,.07,t-base,.068)
@@ -612,28 +586,10 @@ function tower(P,study){
   for(const s of [-1,1])B('metal',copper,.271*s,15.411+lift,.967,.067,1.52,.083)
   B('metal',lead,0,15.492+lift,.972,.531,.055,.067)
  }
- if(study)ridgeCap(P,tx,tz,lift)
- else{
-  const roof=[[16.28,1.107,1.61,.194],[16.474,1.61,1.109,1.023],[17.497,1.109,.076,4.036]]
-  for(const [y,r,R,h] of roof){
-   D('metal',0x59776a,tx,tz,y+lift,r,R,h,8,PI/8)
-   for(let j=0;j<8;j++){
-    const {Q}=P.turned(tx,tz,j*quarter)
-    for(const u of [0,sin(PI/8)]){
-     const edge=(r,y,s)=>[u*r+s*.016,y+lift,r*cos(PI/8)+.018]
-     Q('metal',0x405653,edge(r,y,-1),edge(r,y,1),edge(R,y+h,1),edge(R,y+h,-1))
-    }
-   }
-  }
-  D('plain',iron,tx,tz,21.533+lift,.039,.032,1.21,8)
-  D('metal',0x827867,tx,tz,21.686+lift,.067,.209,.178)
-  D('metal',0x827867,tx,tz,21.864+lift,.209,.069,.178)
-  B('plain',iron,tx,22.472+lift,tz,.482,.05,.04)
-  B('plain',iron,tx,22.653+lift,tz,.332,.035,.039)
- }
+ ridgeCap(P,tx,tz,lift)
  // Weatherings along the nave supports return into the body of the wall.
  for(const s of [-1,1])for(const z of [-8.43,-13.59,-18.75,-23.91]){
-  if(study&&z>-15)continue
+  if(z>-15)continue
   const {Q,B}=P.turned(6.55*s,z,s*half)
   B('wall',stone,0,4.6,.434,1.121,.117,.904)
   Q('metal',0x858987,[-.59,6.909,.936],[.59,6.909,.936],[.59,7.614,-.06],[-.59,7.614,-.06])

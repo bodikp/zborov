@@ -1,3 +1,4 @@
+import {drapery} from './church-carving.js';
 // Local study axes in metres. Figures use visitor-distance silhouettes.
 // D12 and D17 show different orders, crowns and arrangements on the two
 // nave piers. D21 resolves the three separate canopies across the shrine.
@@ -12,31 +13,38 @@ function shaft(b,x,z,lo,hi,r){
     ([y,t])=>[y,t,wood,'boards']),12);
 }
 
-// The robe section widens at the hem. The hands, headgear and attributes
-// distinguish the poses even with no texture. Carving and folds remain open.
-export function figure(b,x,z,base,h,pose){
+function carving(b,x,z,base,h){
   const d=face(b,x,z);
   const body=(u,v,profile)=>turn(b,x-v*h,z+u*h,
     profile.map(([y,r])=>[base+y*h,r*h,stone,'carvedStone']),10);
   const head=(u,v,y,r)=>body(u,v,[[y-r,0],[y-.6*r,.67*r],[y,.8*r],[y+.7*r,.68*r],[y+r,0]]);
-  if(b.drapery&&h>.69){
-    const color=pose==='bishop'?0xad7836:pose==='mother'?0x284356:pose==='prayer'?0x805131:0x81633c;
-    // The paired attendants have different turns, sleeves and mantles.
-    const sash=pose==='bishop'?0x693529:pose==='mother'?0x664238:
-      pose==='open'?(z<0?0x55646a:0x844838):z<0?0x5d4933:0x453a35;
-    b.drapery(d,0,base,0,h,color,1,false,z*2.74+x*1.1,sash);
-  }else{
-    body(0,0,[[0,0],[0,.143],[.035,.148],[.32,.105],[.55,.122],[.61,.087],
-      [.74,.133],[.79,.106],[.82,.045],[.91,.047]]);
-    head(.004,.012,.884,.089);
-    for(const s of [-1,1]){
-      const open=pose==='open'||(s<0&&pose==='mother');
-      const u=open?.292:.06,v=pose==='prayer'?.745:open?.56:.611;
-      d.strip('carvedStone',stone,[s*.107*h,base+.757*h],[s*.154*h,base+.598*h],.072*h,.098*h);
-      d.strip('carvedStone',stone,[s*.154*h,base+.598*h],[s*u*h,base+v*h],.098*h,.071*h);
-      head(s*u,.101,v,.042);
-    }
+  return {d,body,head};
+}
+
+// The tower and porch carvings are stone. Only the large retable
+// figures wear separately modelled polychrome robes.
+export function stoneFigure(b,x,z,base,h,pose){
+  const {d,body,head}=carving(b,x,z,base,h);
+  body(0,0,[[0,0],[0,.143],[.035,.148],[.32,.105],[.55,.122],[.61,.087],
+    [.74,.133],[.79,.106],[.82,.045],[.91,.047]]);
+  head(.004,.012,.884,.089);
+  for(const s of [-1,1]){
+    const open=pose==='open'||(s<0&&pose==='mother');
+    const u=open?.292:.06,v=pose==='prayer'?.745:open?.56:.611;
+    d.strip('carvedStone',stone,[s*.107*h,base+.757*h],[s*.154*h,base+.598*h],.072*h,.098*h);
+    d.strip('carvedStone',stone,[s*.154*h,base+.598*h],[s*u*h,base+v*h],.098*h,.071*h);
+    head(s*u,.101,v,.042);
   }
+}
+
+export function figure(b,x,z,base,h,pose){
+  if(h<=.69)return stoneFigure(b,x,z,base,h,pose);
+  const {d,body,head}=carving(b,x,z,base,h);
+  const color=pose==='bishop'?0xad7836:pose==='mother'?0x284356:pose==='prayer'?0x805131:0x81633c;
+  // The paired attendants have different turns, sleeves and mantles.
+  const sash=pose==='bishop'?0x693529:pose==='mother'?0x664238:
+    pose==='open'?(z<0?0x55646a:0x844838):z<0?0x5d4933:0x453a35;
+  drapery(d,0,base,0,h,color,1,false,z*2.74+x*1.1,sash);
   if(pose==='bishop'){
     body(0,0,[[.918,.077],[.961,.089],[1.04,.009]]);
     d.box('carvedStone',wood,-.18*h,base+.415*h,.1*h,.015*h,.83*h,.015*h);

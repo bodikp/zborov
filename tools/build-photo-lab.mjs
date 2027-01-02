@@ -9,7 +9,8 @@ import {cameraRecord} from '../apps/asset-lab/landmark-view.js';
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));
 const records=registerLandmarks(),cathedral=cathedralViews();
 const media={};
-for(const file of ['lighting/manor.png','lighting/sophia.png','lighting/margaret.png','lighting/chapel.png','scenes/kloofendal-sky.webp']){
+for(const file of ['lighting/manor.png','lighting/sophia.png','lighting/margaret.png','lighting/chapel.png','scenes/kloofendal-sky.webp',
+  'materials/panels/votivePainting.webp','materials/panels/panelPainting.webp']){
   const data=await readFile('assets/'+file);
   media[file]='data:image/'+file.split('.').pop()+';base64,'+data.toString('base64');
 }
@@ -25,12 +26,13 @@ const css=(await read('apps/asset-lab/landmarks.css')).replace(/^@font-face.*$/g
 const js=app.outputFiles[0].text.replaceAll('./world/index.html#',lab+'world/index.html#')
   .replaceAll('</script>', '<\\/script>');
 const license=await read('node_modules/three/LICENSE');
+const panelCredits=await read('assets/materials/panels/credits.txt');
 const html=(await read('apps/asset-lab/landmarks.html'))
   .replace(/<!-- workspace navigation -->[\s\S]*?<!-- end workspace navigation -->/,'')
   .replace(/<script type="importmap">.*<\/script>/,'')
   .replace(/<link rel="stylesheet".*>/,()=>'<style>'+css+'</style>')
   .replace('href="./index.html"','href="'+lab+'"')
-  .replace(/<script type="module".*<\/script>/,()=>'<script>/*\n'+license+'*/\n'+js+'</script>');
+  .replace(/<script type="module".*<\/script>/,()=>'<script>/*\n'+license+'\n'+panelCredits+'*/\n'+js+'</script>');
 function exportCameras(records){
   return records.filter(r=>r.pose).map(r=>{
     const {id,pose,aspect,width=1000,points=[]}=r;

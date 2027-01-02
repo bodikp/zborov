@@ -1,8 +1,9 @@
 import {Group} from 'three'
 import {construction,toolsFor} from '../../assets/architecture/batch.js'
 import {at} from './atlas.js'
+import {dimensions,fitParish,parishDoors,recordParish} from './parishReconstruction.js'
 import {parishFinish} from './parishFinish.js'
-import {landmarkFinish,pigment} from './landmarkFinish.js'
+import {landmarkFinish,pigment,fixedDoors} from './landmarkFinish.js'
 import {parish,edgePoint} from './precincts.js'
 import {shell,places} from './insideVillage.js'
 import {painter,tint} from './villageCraft.js'
@@ -12,17 +13,31 @@ export const landmarkIds=['manor','sophia','margaret','chapel']
 export const frames=places.map(p=>p.slice())
 frames[3][3]-=half
 
-// Return groups in landmarkIds order so camera and light-map indices remain
-// stable even when a specimen requests only one building. The village owns
-// its three groups and collision list. St Margaret and St Anne share its last
-// light atlas and must be painted consecutively in that order.
-export function buildZborovLandmarks({year,ids,village,parishDetail}){
+// Door pose belongs to the scene. Both poses use the same fitted leaves.
+export function closedDoors(frame,index){
+ return index===2?parishDoors(false):fixedDoors(frame,index)
+}
+
+export function parishGeometry(){
+ const parts=[]
+ assemble({year:2026,ids:['margaret','chapel']},part=>parts.push(part))
+ return parts
+}
+
+export function buildZborovLandmarks(options){
+ return assemble(options)
+}
+
+// Keep the historical village batches intact. In 2026 the parish buildings
+// have independent frames, and the village owns the fence and the door pose.
+function assemble({year,ids,village},record){
  if(year!==1955&&year!==2026)throw Error('Expected a Zborov landmark year of 1955 or 2026')
  const modern=year===2026,isolated=!village
  if(village&&ids)throw Error('The village requires the complete landmark set')
  if(ids)for(const id of ids)if(!landmarkIds.includes(id))throw Error('Unknown Zborov landmark '+id)
- if(parishDetail&&!(modern&&isolated))throw Error('Parish reconstruction requires a modern isolated scene')
- const groups=isolated?landmarkIds.map(id=>!ids||ids.includes(id)?new Group():null):village.groups
+ const groups=isolated?landmarkIds.map(id=>!ids||ids.includes(id)?new Group():null):
+  modern?[...village.groups.slice(0,2),new Group(),new Group()]:village.groups
+ const bodies=[]
  const {maps={},solids=[]}=village??{}
  // One material history per building. Strengths are visual estimates,
  // separate from pigment and independent of temporary wetness.
@@ -44,7 +59,8 @@ export function buildZborovLandmarks({year,ids,village,parishDetail}){
  let brush,B,R,Q,D,rot,finish,study,panes
  function start(i){
   panes=!modern&&i===0?construction():null
-  brush=painter(maps,groups[i],solids,['Šerédy manor','St Sophia','St Margaret'][i])
+  const parish=modern&&i===2
+  brush=painter(parish?{}:maps,groups[i],parish?bodies:solids,['Šerédy manor','St Sophia','St Margaret'][i])
   brush.trace(["50952056","50952090","51103422"][i])
   brush.coat(coats[i])
   finish=modern&&i<2?landmarkFinish(maps,groups[i],i,frames[i],solids,isolated,coats[i]):null
@@ -60,7 +76,7 @@ export function buildZborovLandmarks({year,ids,village,parishDetail}){
     {source:'M03',point:brush.xyz(-4.25,1.86,-.59),radius:2.67,height:3.9,amount:.94},
    ]
   }
-  if(modern)shell(brush,i,study,isolated,parishDetail)
+  if(modern)shell(brush,i,study,i===2?dimensions:undefined)
  }
  const lime=modern?0xf8f0de:0xe1d4b6, band=modern?0xd7c59c:0xcfbc95, dark=0x352c24,iron=0x232e32,lead=0x4e6667,window=0x243237
  function bay(x,y,z,w,h,a=0,arch=false,ped=false,door=false,grille=false,light=''){
@@ -185,12 +201,24 @@ export function buildZborovLandmarks({year,ids,village,parishDetail}){
  if(groups[0])buildSeredyManor()
  if(groups[1])buildStSophiaChurch()
  if(groups[2])buildStMargaretChurch()
- const chapel=isolated?groups[3]:groups[2]
+ const chapel=isolated||modern?groups[3]:groups[2]
  if(chapel)buildStAnneChapel()
  if(modern){
   for(const g of new Set([groups[2],chapel]))g?.children.forEach(pigment)
-  if(groups[2])parishFinish(maps,groups[2],2,frames[2],solids,coats[2],parishDetail)
+  if(groups[2])parishFinish({},groups[2],2,frames[2],bodies,coats[2],dimensions)
   if(chapel)parishFinish(maps,chapel,3,frames[3],solids,coats[3])
+  fitParish(groups[2],chapel,bodies,solids,record)
+  if(record)parishDoors(false,record)
+  if(village){
+   buildParishFence()
+   const doors=parishDoors(true)
+   village.groups[2].add(groups[2],chapel,doors)
+   village.parish={church:groups[2],chapel,doors}
+   if(maps.recordFace){
+    recordParish(groups[2],maps.recordFace)
+    recordParish(doors,maps.recordFace)
+   }
+  }
  }
  return groups
 
@@ -357,18 +385,16 @@ export function buildZborovLandmarks({year,ids,village,parishDetail}){
   finish?.apply()
  }
 
- // The visitor bake indexes the original parish batches by quad. Preserve
- // their chart slots only there. The isolated meshes receive new Cycles UVs.
  function previous(draw){
   if(!modern)draw()
-  else if(!isolated)brush.reserve(draw)
  }
 
- function buildStMargaretChurch(){
-  start(2)
+ function buildParishFence(){
+  const brush=painter(maps,village.groups[2],solids,'St Margaret fence')
+  const {block:B}=brush
+  brush.trace('51103422')
   // The ironwork and brick piers define the road boundary. Leave a clear
   // opening on the mapped footpath, with each run stepped into the grade.
-  if(modern&&!isolated){
    const {yaw,half}=parish
    const atEdge=t=>brush.frame(...edgePoint(parish,t),yaw)
    for(let sign of [-1,1]){
@@ -401,12 +427,11 @@ export function buildZborovLandmarks({year,ids,village,parishDetail}){
     for(let y of [.19,1.35,1.58])B("metal",iron,0,y,-.667,.064,.062,1.38)
     brush.rect(0,.88,-.667,.13,1.75,1.38)
    }
-   brush.frame(frames[2][0],frames[2][1],frames[2][3],frames[2][2])
-   previous(()=>{
-   B('metal',iron,0,5.16,4.36,.119,2.31,.138)
-   B('metal',iron,0,5.64,4.36,1.29,.12,.149)
-   })
-  }
+  brush.finish()
+ }
+
+ function buildStMargaretChurch(){
+  start(2)
   const cream=0xeee6d0
   if(!modern)B('wall',cream,0,12.4,0,8.5,27.2,8.5,0,true,.65,[0,1,2,3])
   if(modern)for(const sign of [-1,1])brush.rect(4.54*sign,6.29,4.54,1.34,13.48,2.71,sign*PI/4)
@@ -448,20 +473,18 @@ export function buildZborovLandmarks({year,ids,village,parishDetail}){
   if(!modern)B('wall',cream,.1,4.5,-25,10.14,10.05,8.53,0,true,.82,[0,1,2,3])
   R('metal',lead,0,9.4,-25,11,9.6,3,.15,4)
   for(let j of [-1,1])for(let z of [-6.21,-11.37,-16.53,-21.69]){
-    if(parishDetail&&z>=-16.53)continue
+    if(modern&&z>=-16.53)continue
     bay(j*6.55,5.5,z,1.33,5,j*half,true,false,false,true)
     B('wall',cream,j*6.82,3.22,z-2.22,1.12,7.26,1.01,0,true,.82,[0,2,j>0?1:3])
   }
   previous(()=>{
    D('metal',lead,0,-17.5,13.15,1,1,2.88,8);D('metal',lead,0,-17.5,16,1.46,.045,4.82,8);spire(0,-17.5,20.79)
   })
-  if(isolated)brush.finish()
+  if(isolated||modern)brush.finish()
  }
 
  function buildStAnneChapel(){
-  // The village keeps both parish buildings in one batch. Specimens
-  // separate the chapel without copying its geometry or the road boundary.
-  if(isolated){
+  if(isolated||modern){
    groups[3].userData.lightDensity=28
    brush=painter(maps,groups[3],solids,'St Anne')
    ;({block:B,roof:R,face:Q,round:D,turned:rot}=brush)

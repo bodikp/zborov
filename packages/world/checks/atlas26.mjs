@@ -1,6 +1,6 @@
 // Offline release test. Re-export the actual faces, including architectural
 // roofs, the walking prisms, deck levels and road widths. A fresh export must
-// match the one independently scanned against the full-resolution TIFFs.
+// match the TIFF audit outside the declared replacements.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -19,16 +19,33 @@ assert.equal(rescan.audit,sha(dir+'audit.json'))
 assert.equal(Object.keys(rescan.features).length,1975)
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'atlas26-'))
 try{
- // Reproduce the independently scanned release and check its complete hash.
- // The replacement street has no TIFF score. Compare both exports so changes
- // outside the declared lots cannot inherit an older audit by accident.
+ // The TIFF audit predates the fitted parish. These two fingerprints were
+ // measured on the same pre-change export, first whole, then omitting only
+ // ID 51103422. Reinsert the surveyed approach for that comparison.
+ const auditExport='d76727bc2dc47d1359c0cca6972652dbe72c867cad923ce27090d8b22d659e39'
+ const outsideParish='c59aa6289ae075f509503dedb88b35d5b7c0dd62c88dda1ad4feb812b311bf7e'
+ const digest=o=>createHash('sha256').update(JSON.stringify(o)).digest('hex')
  const project=(...args)=>execFileSync(process.execPath,['geo/project.mjs',temp,...args],{stdio:'inherit'})
  project('--atlas-reference')
- for(const [k,h] of Object.entries(a.files)){
-  const file=k==='emitted.json'?path.join(temp,k):source+k
-  assert.equal(sha(file),h,'Outdated or altered geometry. Re-run the image checks for '+k)
- }
  const reference=load(path.join(temp,'emitted.json'))
+ for(const [k,h] of Object.entries(a.files)){
+  if(k==='emitted.json')assert.equal(h,auditExport)
+  else assert.equal(sha(source+k),h,'Outdated or altered geometry. Re-run the image checks for '+k)
+ }
+ const audited=structuredClone(reference)
+ const originalsByRoad=load(source+'roads.json')
+ const pathIndex=originalsByRoad.findIndex(row=>row[3]==='1116218253')
+ const approach=audited.roads[pathIndex][1]
+ const {parish}=await import('../precincts.js')
+ assert.deepEqual(approach.at(-1),parish.approach.at(-1))
+ assert.deepEqual(approach.slice(0,5),originalsByRoad[pathIndex][1].slice(0,5))
+ audited.roads[pathIndex][1]=originalsByRoad[pathIndex][1]
+ delete audited.poses['51103422']
+ delete audited.parish
+ assert.equal(digest(audited),outsideParish,'Unexpected change outside St Margaret and its entrance path')
+ // Pin the new projection and collisions separately. They have no TIFF score.
+ assert.equal(digest([reference.poses['51103422'],reference.parish]),
+   '183a04ffbd6b2e419a8ad2f87034116b759d6d946294e6ec9e933873f24167b5','Check the fitted parish and walk its entrances')
  const changed=()=>new Set(load(path.join(temp,"frontages.json")))
  const retired=changed()
  project()
@@ -292,6 +309,7 @@ try{
  }
  assert.deepEqual(live.posts.filter((p,i)=>!renewed.has(i)&&outside(p)),reference.posts.filter((p,i)=>!retired.has(i)&&outside(p)))
  assert.deepEqual(live.decks,reference.decks)
+ assert.deepEqual(live.parish,reference.parish)
  // The hall adds one polygon. Each absorbed survey sliver must be
  // inside its host roof, with no separate collision or duplicate mesh.
  const originals=new Set()
@@ -313,7 +331,7 @@ try{
  const remaining=reference.walking.filter(r=>!originals.has(JSON.stringify(r)))
  assert.equal(remaining.length,reference.walking.length-coveredBy.size)
  assert.deepEqual(live.walking.slice(1),remaining)
- console.log('30 replacement builds checked separately. TIFF scores below apply to the atlas reference.')
+ console.log('30 replacement builds and the parish checked separately. TIFF scores below apply to the atlas reference.')
  assert.deepEqual(live.roads,modern.r)
  const addresses=new Set(modern.b.map(r=>r[0]))
  for(const [id,f]of Object.entries(a.buildings)){

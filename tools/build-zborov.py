@@ -67,6 +67,8 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     src=stage/'packages/world'
     shutil.copytree(root/'packages/world',src)
     shutil.copytree(root/'packages/renderer',stage/'packages/renderer')
+    (stage/'packages/catalogue').mkdir()
+    copy(root/'packages/catalogue/registry.js',stage/'packages/catalogue/registry.js')
     shutil.copytree(root/'assets',stage/'assets')
     geography=Path('places/sk/localities/zborov')
     for part in ['geo','terrain']:

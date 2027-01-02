@@ -8,15 +8,15 @@ The [landmark guidance](../../.agents/skills/world-building/landmark.md) covers 
 
 ## Where to change a model
 
-Start with the landmark’s `asset.json`. Its ID stays the same across code changes. The Lab resolves the file and named export in `entry`, while each town imports its builders directly. Changes to shared parts appear in both on the next build. An already published visit needs a new release.
+Each church has one model for its era. Start with its `asset.json`. The Lab and town use the same geometry and finishes. Rebuild to pick up edits. An already published visit needs a new release.
 
-| Church | Shared construction | What the detailed view adds |
+| Church in 2026 | Where to edit the model | Scene controls |
 | --- | --- | --- |
-| Košice · St Elisabeth | [`buildStElisabethCathedral`](../../assets/architecture/ke-elisabeth.js) includes the nave. The visit controls interior visibility. | [Church finishes](../../assets/materials/church.js) supply carved details and surface treatments. |
-| Prešov · St Nicholas | [`buildStNicholasCoCathedral`](../../assets/architecture/po-mikulas.js) places the church in [one site frame](../../assets/architecture/mikulas-frame.js). The street uses closed walls. | [`stNicholasDetail`](../../assets/architecture/mikulas-detail.js) opens the walls and adjusts the roofs for the porches, stair and furnished interior. |
-| Zborov · St Margaret | [`buildZborovLandmarks`](../../packages/world/heritage.js) builds the parish. The village draws the church and St Anne’s Chapel together in the order used for baked lighting. | The [calibrated parish](../../packages/world/parishReconstruction.js) uses measured camera fits, a different entrance and wall geometry, annexes and movable doors. |
+| Košice · St Elisabeth | [Cathedral](../../assets/architecture/ke-elisabeth.js) and [surface assignments](../../assets/materials/st-elisabeth.js), including the carved north portal and painted high altar | The visit controls when the interior is visible. |
+| Prešov · St Nicholas | [Co-cathedral](../../assets/architecture/po-mikulas.js), [site frame](../../assets/architecture/mikulas-frame.js) and [interior](../../assets/architecture/mikulas-interior.js) | The street opens both sets of south doors. The default photo pose closes them. |
+| Zborov · St Margaret | [Parish assembly](../../packages/world/heritage.js) and [fitted coordinates](../../packages/world/parishReconstruction.js), including the annex, vault, figures and hinged doors | The village adds the fence and opens the doors. St Anne’s Chapel keeps its own frame. The 1955 model is separate. |
 
-The [R2 comparison](church-finishes/README.md) covers the detailed daylight renders. The [exporter](../../tools/church-study.mjs) selects their geometry, materials and lights. Check a change in the relevant visit as well as in the comparison, especially when it affects a doorway, collision or baked lighting.
+The [shared materials](../../assets/materials/church.js) use the [licensed altar fields](../../assets/materials/panels/credits.txt). Rebuild the cropped maps with `ART_ROOT=/path/to/originals node tools/pack-church-art.mjs`. The [study exporter](../../tools/church-study.mjs) uses the same models with the original full-resolution sources. The [R2 reviews](church-finishes/README.md) cover the recorded camera renders. Check a change in the visit as well as the study, especially for entrances, collisions and baked lighting. Keep performance settings in the renderer.
 
 After renaming a builder, update its asset and scene references. Run `npm run check:records` to resolve the landmark exports and `npm run build` followed by `npm run check:catalogue` to check the Lab copies.
 
@@ -29,7 +29,7 @@ After renaming a builder, update its asset and scene references. Run `npm run ch
 | St Urban Tower · Urbanova veža | [Arcade and tower](localities/kosice/landmarks/ke-urban/2026/evidence.json) | [2026 brief](localities/kosice/landmarks/ke-urban/2026/brief.md) · [Target](localities/kosice/landmarks/ke-urban/2026/target.md) | — |
 | National Theatre · Národné divadlo Košice | [Both gardens](localities/kosice/landmarks/ke-theatre/2026/evidence.json) | [2026 brief](localities/kosice/landmarks/ke-theatre/2026/brief.md) · [Target](localities/kosice/landmarks/ke-theatre/2026/target.md) | — |
 
-The [first Lab scene](localities/kosice/worlds/2026/parts/cathedral-square/README.md) includes a provisional 2026 cathedral shell and nave. The [Košice survey](localities/kosice/research/cathedral-survey.md) now supports the roof section. [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice) has 41 fitted and four estimated cameras. See [registration quality](localities/kosice/landmarks/ke-elisabeth/2026/registration.md) and the [current review](localities/kosice/landmarks/ke-elisabeth/2026/review.md). There is no visitor model. The earlier period remains a research study.
+The [cathedral square](localities/kosice/worlds/2026/parts/cathedral-square/README.md) uses the same 2026 cathedral and interior as the standalone Lab. The [Košice survey](localities/kosice/research/cathedral-survey.md) now supports the roof section. [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice) has 41 fitted and four estimated cameras. See [registration quality](localities/kosice/landmarks/ke-elisabeth/2026/registration.md) and the [current review](localities/kosice/landmarks/ke-elisabeth/2026/review.md). The earlier period remains a research study.
 
 ## Prešov · Hlavná
 

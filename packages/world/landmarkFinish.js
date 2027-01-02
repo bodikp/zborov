@@ -1,4 +1,3 @@
-import {glazedDoor,finishFurnishings} from './parishInterior.js'
 // Surface work for the two restored buildings. Vertical relief is kept separate
 // from the original mesh buffers so the studio's baked chart indices stay valid.
 // Trace every face through the normal aerial check. The sanctuary returns
@@ -530,59 +529,44 @@ function surface(mesh,[u,v,h,a],church){
 
 // Optional reference state. Door panels span the portals only in the comparison
 // studio. Walk mode always retains its actual open doors and their collisions.
-export function closedDoors(frame,index){
+export function fixedDoors(frame,index){
  const church=index===1
  const group=new Group(),brush=painter({},group,[],'Door study')
  const [u,v,h,a]=frame
  brush.frame(u,v,a,h)
- if(index>=2){
+ if(index===3){
   // Close in front of the octagonal floor edge at 3.55 cos(π/8).
   // Otherwise the marble pokes through the first joint at 16 cm.
-  const small=index===3,r=small?.603:1.031,y=small?2.017:2.516,d=small?3.289:4.154
+  const r=.603,y=2.017,d=3.289
   const {Q,patch}=panel(brush,0,d)
-  const col=small?0x311e16:0x6b3f22
-  patch(small?0x140f0d:ink,0,y/2,2*r,y,.001)
+  const col=0x311e16
+  patch(0x140f0d,0,y/2,2*r,y,.001)
   for(let j=0;j<24;j++){
    const p=k=>[r*sin((k/24-.5)*PI),y+r*cos((k/24-.5)*PI),.002]
-   Q(small?'oak':'plain',col,p(j),p(j+1),[0,y,.002],[0,y,.002])
+   Q('oak',col,p(j),p(j+1),[0,y,.002],[0,y,.002])
   }
-  const rows=small?13:14
-  for(let i=0;i<rows;i++)patch(col,0,(i+.5)*y/rows,2*r-.036,y/rows-.009,.008,small?'oak':'plain')
-  patch(ink,0,y*.64,small?.817:r,1.061,.012)
+  const rows=13
+  for(let i=0;i<rows;i++)patch(col,0,(i+.5)*y/rows,2*r-.036,y/rows-.009,.008,'oak')
+  patch(ink,0,y*.64,.817,1.061,.012)
   // LM-ANNE-05 and -38 show a deeply shaded inset behind the rails.
-  if(small){
    patch(0x24211e,0,y*.64,.587,.812,.015,'glass')
    for(const sign of [-1,1]){
     patch(col,sign*.31,y*.64,.043,.843,.022)
     patch(col,0,y*.64+sign*.421,.659,.039,.026)
    }
-  }else patch(0x1b1a19,0,y*.64,r-.153,.927,.015)
-  if(small){
    patch(col,0,y+.116,.059,.683,.026)
    patch(col,0,y+.197,.986,.058,.026)
-  }
   for(const sign of [-1,1])for(let j=0;j<3;j++){
    const dx=sign*(r-.092-j*.067),h=r*(.77-j*.218)
-   const start=small?1.872:y-.221,top=y+h
+   const start=1.872,top=y+h
    Q('plain',0x221918,[dx,start,.016],[dx,start+.018,.016],[0,top+.018,.016],[0,top,.016])
   }
-  patch(0x916e43,small?-.467:.42,y*.46,.031,.213,.02)
-  if(small)patch(0x846846,-.411,y*.493,.135,.028,.039)
-  if(!small){
-   // The outer leaves have a second, darker face seen through the inner glass.
-   for(const s of [-1,1]){
-    for(const u of [.065,.922])patch(0x432820,s*u,1.344,.112,2.626,-.074,'oak')
-    for(const h of [.352,1.245,2.224])patch(0x57321c,s*.5,h,.869,.12,-.072,'oak')
-   }
-   glazedDoor(brush)
-  }
+  patch(0x916e43,-.467,y*.46,.031,.213,.02)
+  patch(0x846846,-.411,y*.493,.135,.028,.039)
   brush.finish()
-  if(!small){group.children.forEach(pigment);finishFurnishings(group)}
-  // Thin panes over a recessed opening. Keep a clear path to the outer
-  // leaves and let the studio supply the local specular environment.
   for(const o of group.children)if(o.name.endsWith(' · glass')){
-   o.material.userData.clearPane=!small
-   Object.assign(o.material,{transparent:true,opacity:small?.27:.19,depthWrite:false,roughness:small?.103:.061})
+   o.material.userData.clearPane=false
+   Object.assign(o.material,{transparent:true,opacity:.27,depthWrite:false,roughness:.103})
    o.material.onBeforeCompile=()=>{}
   }
   return group

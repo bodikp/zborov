@@ -17,7 +17,7 @@ import {frontageRow,bed,plantTrees} from './urban.js';
 import {shrub} from '../vegetation/shrubs.js';
 import {weathered} from '../architecture/wall-weathering.js';
 import {edge} from '../architecture/presov-masonry.js';
-import {buildStNicholasCoCathedral} from '../architecture/po-mikulas.js';
+import {assembleLandmark as stNicholas} from '../architecture/po-mikulas.js';
 import {stNicholasFrame} from '../architecture/mikulas-frame.js';
 import {buildRakocziPalace,museumReturns} from '../architecture/po-palac.js';
 import {buildHolyTrinityLutheranChurch} from '../architecture/po-trojica.js';
@@ -384,7 +384,14 @@ export function compose({materials=true,placed,survey=false}={}){
     layer('80A steps',entranceSteps);
     parts['80A steps'].userData.stairFlight=true;
   }
-  layer('Sv. Mikuláš',buildStNicholasCoCathedral,'mikulas');
+  const church=town.section('Sv. Mikuláš');
+  church.userData.assetId='landmark.sk.presov.mikulas';
+  // Two 13 cm steps and a 5 cm threshold lead to the south porch.
+  church.userData.walkableHeight=.311;
+  town.retain(stNicholas(church,{materials,collect:paving.collect,southDoorOpen:true}));
+  for(const mesh of church.children)if(mesh.name.endsWith(' · glass')){
+    reflections.push({mesh,eye:glassEyes.mikulas,size:128,intensity:1.18});
+  }
   layer('Rákociho palác',buildRakocziPalace,'palac');
   layer('Svätá Trojica',buildHolyTrinityLutheranChurch,'trojica');
   layer('Hlavná',b=>{

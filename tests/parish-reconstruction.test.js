@@ -4,8 +4,8 @@ import {readFileSync} from 'node:fs';
 import {Box3,PerspectiveCamera,Ray,Triangle,Vector3} from 'three';
 import {applyView} from '../packages/renderer/shot.js';
 import {at,k,angle} from '../packages/world/atlas.js';
-import {frames} from '../packages/world/heritage.js';
-import {entranceMarks,figureMarks,parishGeometry,vaultProfiles} from '../packages/world/parishReconstruction.js';
+import {frames,parishGeometry} from '../packages/world/heritage.js';
+import {entranceMarks,figureMarks,vaultProfiles} from '../packages/world/parishReconstruction.js';
 import {parishCameras,portalChecks,site,sculptureAudit,sculptureChecks,vaultChecks} from '../tools/parish-cameras.mjs';
 
 const cameras=parishCameras();

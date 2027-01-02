@@ -205,7 +205,10 @@ test('public Lab copy keeps runtime files and excludes nested sources, research 
   put('apps/asset-lab/photos/materials/surface.jpg','authorized');
   put('apps/asset-lab/photos/CREDITS.md','credits');
   put('assets/scenes/landmark-views.json','[]');
-  const internal = ['needed.md','materials/brief.md','materials/evidence.json','materials/test/src/data.js',
+  put('assets/materials/panels/credits.txt','credits');
+  const panels=['votive','joseph','south','panel'].map(name=>'assets/materials/panels/'+name+'Painting.webp');
+  for (const panel of panels) put(panel,'mapped panel');
+  const internal = ['materials/panels/original.jpg','materials/panels/draft.webp','needed.md','materials/brief.md','materials/evidence.json','materials/test/src/data.js',
     'materials/test/versions/base/asset.json','scenes/review.md','life/reviews/1/portrait.png'];
   for (const path of internal) put('assets/'+path,'internal');
   for(const name of ['snp-ai.webp','snp-cycles.webp','snp-draft.webp'])
@@ -219,7 +222,8 @@ test('public Lab copy keeps runtime files and excludes nested sources, research 
   assert(!existsSync(join(dest,'scene-references/snp-draft.webp')));
   assert(existsSync(join(dest,'vehicles/c734.png')));
   assert(!existsSync(join(dest,'vehicles/draft.png')));
-  for (const path of ['assets/vehicles/runtime.js','assets/life/runtime.js','assets/scenes/landmark-views.json','photos/CREDITS.md','photos/materials/surface.jpg'])
+  for (const path of ['assets/materials/panels/credits.txt',...panels,
+    'assets/vehicles/runtime.js','assets/life/runtime.js','assets/scenes/landmark-views.json','photos/CREDITS.md','photos/materials/surface.jpg'])
     assert(existsSync(join(dest,path)),path);
   for (const path of internal) assert(!existsSync(join(dest,'assets',path)),path);
   assert(!existsSync(join(dest,'scratch.jpg')));

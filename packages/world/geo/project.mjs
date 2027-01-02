@@ -85,7 +85,11 @@ for(let q of e.fences)if(q.plot===undefined&&q.d<.5&&q.w>.52){
  if(q.propertyBoundary)frontages.push(posts.length)
  posts.push([-1,1].map(i=>round(grid(q.x+i*Math.cos(q.a)*q.w*.5,q.z-i*Math.sin(q.a)*q.w*.5))))
 }
-const walking=e.solids.filter(o=>o.ring).map(o=>o.ring.map(([x,z])=>round(grid(x,z))))
+// Parish walls used rectangular colliders at the time of the atlas review.
+// Keep their newly fitted polygons separate from the surveyed house prisms.
+const polygon=o=>o.ring.map(([x,z])=>round(grid(x,z)))
+const walking=e.solids.filter(o=>o.ring&&o.landmark!=='margaret').map(polygon)
+const parish=e.solids.filter(o=>o.landmark==='margaret').map(polygon)
 fs.writeFileSync(out+'/frontages.json',JSON.stringify(frontages))
-fs.writeFileSync(out+'/emitted.json',JSON.stringify({poses,decks,posts,walking,roads:e.layout.r}))
+fs.writeFileSync(out+'/emitted.json',JSON.stringify({poses,decks,posts,walking,roads:e.layout.r,parish}))
 console.log(Object.keys(poses).length,'emitted IDs',posts.length,'fence and rail runs',walking.length,'prisms')

@@ -11,9 +11,9 @@ export default {
     "charts": 7665
   },
   "margaret": {
-    "signature": "6e8c07c0",
+    "signature": "14c5ef26",
     "resolution": 1280,
-    "charts": 13206
+    "charts": 23367
   },
   "chapel": {
     "signature": "cc0fe79e",

@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {BufferGeometry,DoubleSide,Float32BufferAttribute,Mesh,MeshBasicMaterial,Raycaster,Vector3} from 'three';
 import {buildStNicholasCoCathedral} from '../assets/architecture/po-mikulas.js';
-import {stNicholasDetail} from '../assets/architecture/mikulas-detail.js';
 import {stNicholasFrame} from '../assets/architecture/mikulas-frame.js';
 import {levels} from '../assets/architecture/mikulas-tower.js';
 import {wall} from '../assets/architecture/stonework.js';
@@ -34,7 +33,7 @@ function study(southDoorOpen){
     quad(m,color,a,b,c,d){
       byPart.get(current).push(...a,...b,...c,...a,...c,...d);
     }
-  },stNicholasDetail({southDoorOpen}));
+  },{southDoorOpen});
   const mat=new MeshBasicMaterial({side:DoubleSide});
   const objects=Array.from(byPart,([name,data])=>{
     const geo=new BufferGeometry();
@@ -124,10 +123,17 @@ test('The south entrance opens from the nave into the porch beneath a pierced or
   const folded=study(true).objects;
   // Both openings share a screen. The near right leaf swings clear in H05.
   for(const x of [-6.45,-6.04,-5.63])for(const y of [.315,1.47,2.24]){
-    const start=[x,y,11.37],finish=[x,y,16.9];
+    const start=[x,y,11.37],finish=[x,y,16.45];
     assert.equal(first(start,finish),'south.threshold');
     assert.equal(first(start,finish,folded),undefined);
   }
+  // The outer leaf now folds back into the porch near the west jamb.
+  // The central part of the aisle clears both openings up to the street.
+  for(const x of [-6.04,-5.74,-5.63])for(const y of [.41,1.47,2.24]){
+    assert.equal(first([x,y,11.37],[x,y,18.27],folded),undefined);
+    assert.equal(first([x,y,16.45],[x,y,18.27]),'porch.leaves');
+  }
+  assert.equal(first([-6.45,1.47,11.37],[-6.45,1.47,16.9],folded),'porch.leaves');
   for(const mesh of [objects,folded]){
     for(const x of [-5.27,-4.5])assert.equal(first([x,1.65,11.4],[x,1.65,16.9],mesh),'south.threshold');
     // The open volume above the oratory floor continues to the glass.

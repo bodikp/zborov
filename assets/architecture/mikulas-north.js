@@ -41,8 +41,8 @@ function opening(f,w,h,rx,ry,depth){
 
 // The gate lies in front of the closed leaves. Two layers of square-section
 // wrought iron catch light on different edges. The bar depths are inferred.
-function grille(f,x,y,h,w,finishes){
-  if(finishes){
+function grille(f,x,y,h,w){
+  {
     f.box('varnishedWood',0x39261d,x,y+h/2,-.143,w+.004,h+.01,.069);
     const n=w>.8?8:4;
     for(let j=0;j<n;j++){
@@ -58,14 +58,14 @@ function grille(f,x,y,h,w,finishes){
       f.box('wroughtIron',0x53463a,x,y+h*.453,.054,w,.04,.052);
       f.box('burnishedSheet',0x926b42,x+.048,y+h*.453,.097,.089,.153,.023);
     }
-  }else f.box('metal',iron,x,y+h/2,-.105,w+.004,h+.01,.07);
+  }
   for(const s of [-1,1]){
     f.box('bandStone',stone,x+s*(w/2+.047),y+h/2,.01,.094,h+.16,.27);
-    for(let j=finishes?-6:-5;j<14;j++){
+    for(let j=-6;j<14;j++){
       const low=Math.max(y,y+j*.21),high=Math.min(y+h,y+j*.21+w);
       const u=t=>x+s*(t-y-j*.21-w/2);
       if(high<=low)continue;
-      if(!finishes){f.strip('metal',iron,[u(low),low],[u(high),high],.019,.022);continue;}
+
       const corner=(v,l,d)=>[u(v)+l*.009,v-l*s*.009,d+s*.012];
       const rim=[[-1,-.01],[1,-.01],[1,.013],[-1,.013]];
       for(let k=0;k<4;k++){
@@ -78,7 +78,7 @@ function grille(f,x,y,h,w,finishes){
   for(const v of [y,y+h])f.box('bandStone',stone,x,v,0,w+.21,.085,.28);
 }
 
-function portico(b,finishes){
+function portico(b){
   const x=8.5,z=-13.5,f=elevation(b,wall(x,z,pi));
   b.part(prefix+'landing');
   f.box('bandStone',stone,0,.12,1.69,6.14,.24,3.38);
@@ -86,10 +86,10 @@ function portico(b,finishes){
   f.box('bandStone',stone,0,.44,.12,1.98,.12,.56);
   b.part(prefix+'gate');
   // E16. The closed grille, not a wall across the landing, stops the visitor.
-  grille(f,0,.5,2.13,1.24,finishes);
+  grille(f,0,.5,2.13,1.24);
   f.arch('metal',iron,0,2.6,-.07,1.24,.68,.62,.09,stone,false);
   for(const side of [-1,1]){
-    grille(f,side*1.29,1.16,1.29,.56,finishes);
+    grille(f,side*1.29,1.16,1.29,.56);
     f.box('render',shell,side*1.97,2.15,.08,.32,3.82,.32);
     f.box('bandStone',stone,side*1.97,3.8,.12,.44,.18,.36);
   }
@@ -98,11 +98,11 @@ function portico(b,finishes){
   for(const s of [-1,1]){
     // Keep the taper continuous and sample closer to the foot, where
     // rising damp and spalled stone change more quickly.
-    const shaftStone=finishes?'shaftLime':'bandStone';
-    const shaft=finishes?[.58,.79,1.08,1.93,3.48].map(h=>[h,.292-(h-.44)*.039/3.28,stone,shaftStone]):[];
+    const shaftStone='shaftLime';
+    const shaft=[.58,.79,1.08,1.93,3.48].map(h=>[h,.292-(h-.44)*.039/3.28,stone,shaftStone]);
     for(const r of [2.04,2.69]){
       turn(b,x+s*r,z-2.82,[[.24,.313],[.38,.313,stone,shaftStone],[.44,.292,stone,shaftStone],
-        ...shaft,[3.72,.253,stone,shaftStone],[3.77,.297,stone,shaftStone],[3.84,.297,stone,shaftStone]],finishes?64:20);
+        ...shaft,[3.72,.253,stone,shaftStone],[3.77,.297,stone,shaftStone],[3.84,.297,stone,shaftStone]],64);
       f.box('bandStone',stone,s*r,3.89,2.82,.65,.1,.71);
     }
     f.box('render',shell,s*2.35,4.445,2.82,1.29,1.01,.78);
@@ -172,7 +172,7 @@ function buttress(f,x,height,width,projection){
 
 // The central choir retains its high north wall. The lower choir leans
 // against it, leaving a second, much lower lean-to in the eastern angle.
-function returns(b,polygon,light,finishes){
+function returns(b,polygon,light){
   const f=elevation(b),h=17.7;
   const facet=(p,q)=>{
     const dx=q[0]-p[0],dz=q[1]-p[1];
@@ -230,7 +230,7 @@ function returns(b,polygon,light,finishes){
     a=[4.6,29,0],c=[11.88,29.02,0],d=[18.83,25.82,-1.05];
   // E08 and E15. The central choir joins the high tiled roof above the
   // lower lean-to. The precise concealed valley line remains inferred.
-  const pitches=finishes?[[start,c,d]]:[[start,a,c],[start,c,d]];
+  const pitches=[[start,c,d]];
   for(const [i,j,k] of [[p,shoulder,peak],[p,peak,q],[q,peak,u],[u,peak,v],[v,peak,t],
       ...pitches,[start,d,finish]])f.quad('clay',clay,i,j,k,k);
   // Terminate the lower volume against the central choir. D04 and D18
@@ -238,19 +238,17 @@ function returns(b,polygon,light,finishes){
   f.box('render',shell,19.445,8.55,-4.31,5.21,17.1,.67);
   // Wall to the west of the lower choir and the end of the main slope.
   f.box('render',shell,4.84,14.7,-9.975,.48,6,6.95);
-  if(finishes){
+  {
     const end=[4.6,h,-14];
     f.quad('clay',clay,end,a,c,c);
     f.quad('clay',clay,end,c,start,start);
     for(const [y,w,t] of [[17.77,.21,.18],[17.52,.25,.29],[17.32,.19,.1]])
       f.box(y>17.7?'metal':'render',y>17.7?0x423938:0xd1b997,5.105,y,-10.24,w,t,7.62);
     f.box('metal',0x443936,8.79,11.78,-13.53,8.42,.16,.15);
-  }else{
-    f.quad('render',shell,[4.6,h,-14],a,start,start);
   }
 }
 
-export function north(b,polygon,light,finishes=false){
+export function north(b,polygon,light){
   b.part(prefix+'wall');
   const f=elevation(b,wall(0,-13.5,pi));
   // One light between the two projections. The low west vestibule
@@ -269,7 +267,7 @@ export function north(b,polygon,light,finishes=false){
   buttress(f,-11.89,7.86,.63,.64);
   // Carry the pavement through the reveals to both sills.
   for(const [x,w] of [[-8.5,1.24],[5.56,2.13]])f.box('bandStone',stone,x,.12,-.025,w,.24,.05);
-  portico(b,finishes);
+  portico(b);
   vestibule(b);
-  returns(b,polygon,light,finishes);
+  returns(b,polygon,light);
 }

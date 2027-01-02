@@ -7,7 +7,15 @@ export const places=[[27,162,-148.22,-1.365],[1.15,.85,-147.17,1.65],[84.8,-330,
 const frames=places.map(a=>a.slice())
 frames[0][0]+=5.23*sin(places[0][3]);frames[0][1]+=5.23*cos(places[0][3])
 frames[0][3]-=half;frames[3][3]-=half
+// Offset of the fitted tower axis. The nave returns to the original
+// sanctuary axis. Keep the walk-through stations on the centre aisle.
+export const towerOffset=-.9577815571590649
+function aisleOffset(z){
+ const t=max(0,min(1,(-z-4.32)/.64))
+ return towerOffset*(1+t*(max(0,(z+25.69)/25.69)-1))
+}
 export function roomPoint(i,x,z){
+ if(i===2)x+=aisleOffset(z)
  const [u,v,,a]=frames[i]
  return [u+x*cos(a)+z*sin(a),v-x*sin(a)+z*cos(a)]
 }
@@ -48,9 +56,9 @@ export function roomFloor(u,v,Y){
   if(abs(x)<7.93&&z>=-13.42&&z<=7.64||abs(x)<3.06&&z>7.6&&z<12.86)return frames[1][2]+(z< -9?.225:.105)
  }
  if(abs(u-94)<27&&abs(v+330)<19){
-  const [x,z]=local(2,u,v)
-  if(abs(x)<1.34&&z>=4.32&&z<=4.81)return frames[2][2]-.023
-  if(abs(x)<4.26&&abs(z)<4.32||abs(x)<6.57&&z<=-3.98&&z>=-23.51||abs(x)<5.1&&z<-23.48&&z>=-29.27)return frames[2][2]+(z<-21.5?.44:z<-20.9?.28:.12)
+  const [east,z]=local(2,u,v),x=east-aisleOffset(z)
+  if(abs(x)<1.34&&z>=4.47&&z<=5.1)return frames[2][2]-.016
+  if(abs(x)<3.68&&z>=-4.32&&z<4.47||abs(x)<6.57&&z<=-3.98&&z>=-23.51||abs(x)<5.1&&z<-23.48&&z>=-29.27)return frames[2][2]+(z<-21.5?.332:z<-20.9?.211:z< -4.32?.091:.083)
   const [p,q]=local(3,u,v)
   if(max(abs(p),abs(q),abs(p+q)*.707,abs(p-q)*.707)<3.53)return frames[3][2]+.16
  }
@@ -146,7 +154,7 @@ function eastEnd(P,{z,throat,head,r,centres},white){
  }
 }
 
-export function shell(P,i,study=false,isolated=false,sanctuary=null){
+export function shell(P,i,study=false,sanctuary){
  const [u,v,h,a]=frames[i]
  P.frame(u,v,a,h)
  const {block:B,face:F,round:D,turned:rot}=P
@@ -164,7 +172,7 @@ export function shell(P,i,study=false,isolated=false,sanctuary=null){
  function gate(z,w,H,d=.38,col=oak){
   for(let s of [-1,1]){
    solid(s*(w/2+.072),z,.144,d,-.04,H,col,'oak')
-   if(i===2&&sanctuary)continue
+   if(i===2)continue
    if(study&&i===0)continue // open leaves folded behind the vestibule
    B('oak',col,s*(w/2-.05),H*.48,z-.53,w*.47,H*.96,.069,s*half,true)
    for(let y of [.79,H*.64])B('metal',brass,s*(w/2-.098),y,z-.53,.065,.072,.87)
@@ -220,7 +228,7 @@ export function shell(P,i,study=false,isolated=false,sanctuary=null){
  }
  function vaulted(z,Z,w,lo,r,parts){
   const v=(j,k,off=0)=>[w*sin((j/24-.5)*PI),lo+(r+off)*cos((j/24-.5)*PI),k]
-  if(sanctuary&&i===2){
+  if(i===2){
    // The survey correction changes across each bay. Use one set of
    // transverse sections for the web, arch soffit and both returns so
    // that the arch cannot sink into a long chord of the vault.
@@ -334,82 +342,47 @@ export function shell(P,i,study=false,isolated=false,sanctuary=null){
    }
   }
  }else if(i===2){
-  // New fittings live in a separate batch. Preserve the exact receiver
-  // order of the visitor village without drawing the old furnishings.
-  const retired=draw=>{if(!isolated)P.reserve(draw)}
   // Tower passage, nave and the two oblique sides of the sanctuary.
   for(let s of [-1,1]){
    solid(3.74*s,0,1.02,8.5,-.96,10.82,white,'wall',[0,s>0?1:3])
-   exterior(s>0?1:3,6.22*s,-13.73,.66,19.5,-.6,9.72+(sanctuary?.roof?.eave??0))
+   exterior(s>0?1:3,6.22*s,-13.73,.66,19.5,-.6,9.72+sanctuary.roof.eave)
    exterior(s>0?1:3,4.84*s,-25,.65,8.55,-.5,9.41)
    solid(5.4*s,-23.13,2.12,.71,-.3,9.5)
    for(let z of [-6.21,-11.37,-16.53,-21.69]){
     lightWindow(s*5.86,z,5.45,1.46,4.83,-s*half)
     B('wall',white,s*5.79,3.12,z-1.83,.45,6.05,.58)
    }
-   if(sanctuary){
+   {
     const inner=sanctuary.radius-.015
     solid((6+inner)*.5*s,-20.5,6-inner,.78,0,9.5)
-   }else solid(4.5*s,-20.53,3.01,.74,0,9.5)
-   for(let k=0;k<11;k++){
-    const z=-6.33-k*1.14
-    retired(()=>{
-     solid(2.73*s,z,2.97,.093,.1,1.13,oak,'oak')
-     B('wood',0xb57538,2.73*s,.62,z-.34,3.06,.112,.64)
-     B('wood',0xc48542,2.73*s,1.14,z,3.16,.097,.21)
-     for(let j of [-1,1])solid(s*2.73+j*1.48,z-.23,.102,.69,.1,1.03,0x955223,'oak')
-    })
    }
    for(let j=0;j<6;j++)frame(5.88*s,2.4,-7.51-j*2.24,1.39,1.82,-s*half,brass,j%2?0x976645:0x675344)
-   retired(()=>{
-   B('marble',brass,.91*s,.143,-12.4,.069,.027,16.34)
-   for(let j=0;j<45;j++)B('plain',0xd69c54,.814*s,.144,-4.45-j*.36,.06,.027,.082)
-   })
-   retired(()=>lightWindow(2.86*s,-28.84,5,1.09,4.86,0))
-   if(!sanctuary?.lancets)B('wall',white,3.43*s,4.44,-27.26,4.11,9.3,.41,-s*.777,true)
   }
-  retired(()=>B('wall',white,0,(10.82+26.003)/2,0,8.5,26.003-10.82,8.5,0,true,1,[0,1,2,3]))
+
   P.rect(0,(10.82+26.003)/2,0,8.5,26.003-10.82,8.5)
-  if(sanctuary){
+  {
    // LM-MARG-08. A continuous stone step runs under both plinths.
    // The paving beyond the mat and hidden ends of the step are estimates.
    B('stone',0xb5a282,0,-.018,4.292,8.48,.096,.31)
    B('stone',0xb5a282,0,-.11,5.31,8.48,.088,1.85)
    // Behind the lowest recessed lancet retain the full passage clearance.
    for(const s of [-1,1])solid(s*(8.5+2.07)/4,3.94,(8.5-2.07)/2,.62,-.8,3.59,white,'wall',[0])
-   retired(()=>solid(0,3.94,8.5,.62,3.59,10.82,white,'wall',[0]))
+
    P.rect(0,7.205,3.94,8.5,7.23,.62)
    gate(3.91,2.06,3.52)
    arch(0,3.95,2.51,2.07,1.08,3.59,.60,white,0xceb997)
-  }else{
-   B('stone',0xb5a282,0,-.128,4.55,2.68,.21,.52)
-   // Behind the lowest recessed lancet retain the full passage clearance.
-   for(const s of [-1,1])solid(s*(8.5+2.07)/4,3.94,(8.5-2.07)/2,.62,-.8,3.58,white,'wall',[0])
-   retired(()=>solid(0,3.94,8.5,.62,3.58,10.82,white,'wall',[0]))
-   P.rect(0,7.2,3.94,8.5,7.24,.62)
-   gate(3.91,2.06,3.52)
-   arch(0,3.97,2.51,2.07,1.08,4.09,.66,white,0xceb997)
   }
   crosswall(0,-4.14,13.1,.58,5.77,9.74,6.33)
   arch(0,-4.1,3.82,6.29,1.97,6.03,.63)
-  if(sanctuary?.lancets)eastEnd(P,sanctuary.lancets,white)
-  else exterior(2,0,-28.96,9.98,.61,-.5,9.42)
+  eastEnd(P,sanctuary.lancets,white)
   B('marble',0xbc885f,0,.02,-12.3,12.07,.2,22.11)
-  if(sanctuary)B('marble',0xbb9475,0,.018,1.4525,7.63,.196,5.395)
-  else B('marble',0xbb9475,0,.02,.2,7.63,.2,8.21)
+  B('marble',0xbb9475,0,.018,1.4525,7.63,.196,5.395)
   B('marble',0xd9b07f,0,.2,-21.25,10.07,.16,.71)
   B('marble',0xc59b6b,0,.2,-25.22,9.89,.48,7.53)
-  retired(()=>B('marble',0x951925,0,.126,-12.4,1.82,.018,16.38))
-  arch(0,-20.5,sanctuary?.spring??4.26,sanctuary?2*sanctuary.radius:6.11,sanctuary?.rise??3.65,9.72,.78,white,0xe5dcca,0,true)
+
+  arch(0,-20.5,sanctuary.spring,2*sanctuary.radius,sanctuary.rise,9.72,.78,white,0xe5dcca,0,true)
   vaulted(-20.6,-4.34,5.99,6.18,3.39,4)
   vaulted(-28.92,-20.48,4.55,6.32,2.91,3)
-  retired(()=>{
-  for(let z of [-9.5,-15])lustre(0,z,5.82,9.69,1.4)
-  altar(-26.22,7.78,4.53,false)
-  B('wood',brown,4.25,3.31,-20.05,.19,3.62,.16)
-  B('wood',brown,4.25,4.06,-20.05,2.05,.182,.15)
-  frame(-4.41,3.09,-20.06,1.67,2.53,0,gold,0x7a553a)
-  })
  }else if(i===3){
   for(let j=0;j<8;j++){
    let t=j*PI/4,s=sin(t),c=cos(t)

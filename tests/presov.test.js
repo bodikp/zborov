@@ -201,16 +201,17 @@ test('Street entrances are clear of continuous plinths and misplaced cellar vent
       assert.ok(first.object.name.endsWith(' · '+material)||y>3&&first.object.name.endsWith(' · burnishedSheet'),first.object.name);
     }
     const entrances=[
-      ['mikulas',wall(0,-2.95,-.096),wall(-9.7,-13.5,Math.PI),.28,[.43,1.06,1.61]],
+      // Both lateral vestibule doors face buttresses just across the passage.
+      ...[-1,1].map(s=>['mikulas',wall(0,-2.95,-.096),wall(-5.56+s*1.65,-14.67,-s*Math.PI/2),.28,[.43,1.06,1.61],.9]),
       ['palac',edge(...lines[86].line),wall(7.03,0),.31,[.34,.51]],
       ['trojica',wall(-6.67,-68.49,-.361),wall(-10.6,18.125,Math.PI/2),.27,[.43,.99]]
     ];
-    for(const [id,project,local,x,heights] of entrances){
+    for(const [id,project,local,x,heights,reach=3] of entrances){
       const asset=group.children.find(o=>o.userData.assetId==='landmark.sk.presov.'+id);
       for(const y of heights)for(const side of [-1,1]){
         const point=d=>new Vector3(...project(...local(side*x,y,d)));
-        const start=point(3),direction=point(-1).sub(start).normalize();
-        const hit=new Raycaster(start,direction,0,4).intersectObject(asset,true)[0];
+        const start=point(reach),direction=point(-1).sub(start).normalize();
+        const hit=new Raycaster(start,direction,0,reach+1).intersectObject(asset,true)[0];
         const detail=id+' door at '+side*x+', '+y;
         assert.ok(hit,detail);
         assert.match(hit.object.name,id==='palac'?/ · varnishedWood$/:/ · boards$/,detail+' obstructed by '+hit.object.name);

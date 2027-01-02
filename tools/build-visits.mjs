@@ -1,5 +1,6 @@
 // The release list chooses what to publish. World records supply the actual
 // entry points. Only the selected script, labels and links reach the browser.
+import {copyChurchPanels} from './lab-files.mjs';
 import {build} from 'esbuild';
 import {access,readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -94,6 +95,7 @@ export async function buildVisits(out,rows){
   const ready=html.replace(picker(places,home),slot);
   const page=ready.includes(slot)?ready:ready.replace(legacy,'').replace(brand,brand+slot);
   if(!page.includes(slot)||page.includes('id="visitPlace"'))throw Error('Missing home navigation slot');
+  copyChurchPanels(out);
   await mkdir(join(out,'assets/scenes'),{recursive:true});
   await copyFile('assets/scenes/kloofendal-sky.webp',join(out,'assets/scenes/kloofendal-sky.webp'));
   for(const file of ['place.js','place.css'])await copyFile('apps/visitor/'+file,join(out,file));

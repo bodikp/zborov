@@ -7,7 +7,7 @@ import numpy as np
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'packages/renderer'))
-from cycles_common import setup, orient, world, use_view, denoise, output_guides
+from cycles_common import window_lights, setup, orient, world, use_view, denoise, output_guides
 
 out = Path(sys.argv[sys.argv.index('--') + 1])
 job = json.loads((out / 'study.json').read_text())
@@ -252,13 +252,15 @@ sun.rotation_euler = (-direction).to_track_quat('-Z', 'Y').to_euler()
 sun.data.energy = 0 if neutral else 5.32
 sun.data.angle = .021
 sun.data.color = (1, .961, .904)
+if not neutral:
+    window_lights(add, job['lights'], hide_reflections=True)
 for view in job['views']:
     name, camera = view['id'], view['camera']
     use_view(cam, camera, camera['aspect'])
     for obj, role in movable:
         obj.hide_render = not view[role]
     scene.render.resolution_y = round(scene.render.resolution_x / camera['aspect'])
-    scene.view_settings.exposure = 1.92 if view['interior'] else .37
+    scene.view_settings.exposure = 1.19 if view['interior'] else .37
     scene.render.filepath = str(out / (name + '.png'))
     if external:
         output_guides(scene, name, out)

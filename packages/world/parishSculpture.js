@@ -152,7 +152,7 @@ function drape(P,rows,relief=.009){
  P.sweep('plain',P.paint(relief>.01?0x427598:0xcaa052),rows.length-1,steps,(j,i)=>{
   const [left,right]=rows[j],u=i/steps
   const ripple=relief*sin(PI*u)*(sin(PI*(4*u+.041*j))+
-   (P.pigments?.52*sin(PI*(7*u-.062*j))+.24*sin(PI*(13*u+.013*j)):0))
+   (.52*sin(PI*(7*u-.062*j))+.24*sin(PI*(13*u+.013*j))))
   return left.map((v,k)=>v+u*(right[k]-v)+(k===2?ripple:0))
  },false)
 }
@@ -344,24 +344,22 @@ function carrierAndChild(P,{limb,cloth,bead}){
  }
 }
 
-export function sculpture(P,study,carrier,carving){
+export function sculpture(P,dimensions,carrier,carving){
  const f=carrier?group:mary
  const toLocal=([u,v,d])=>{
   const y=f.y+f.h+v
-  return [study.vaultX(f.x-u,y),y,study.entrance.front-d*study.local[0]/study.local[1]]
+  return [dimensions.vaultX(f.x-u,y),y,dimensions.entrance.front-d*dimensions.local[0]/dimensions.local[1]]
  }
  // LM-155 gives the broad vestment colours. The details remain estimates.
  const draw={
-  pigments:study.pigments,
-  paint:colour=>study.pigments?colour:stone,
+  paint:colour=>colour,
   sweep:(m,c,n,k,point,closed)=>P.sweep(m,c,n,k,(i,j)=>toLocal(point(i,j)),closed),
   strip:(m,c,n,edge)=>P.strip(m,c,n,(i,j)=>toLocal(edge(i,j))),
   face:(m,c,...points)=>P.face(m,c,...points.map(toLocal)),
  }
  shelf(draw,f)
- // Keep the original neutral comparison mesh. For the colour study the
- // painted layers catch softer highlights than bare timber and plaster.
- if(study.pigments){
+ // Painted layers catch softer highlights than bare timber and plaster.
+ {
   for(const method of ['face','sweep','strip']){
    const emit=draw[method]
    draw[method]=(m,c,...args)=>emit(m==='plain'?'polychrome':m,c,...args)

@@ -1,3 +1,4 @@
+import {parishMaterials} from './parishReconstruction.js'
 import {groundVisibility} from '../../assets/materials/ground-visibility.js'
 import {streamSurface} from '../../assets/materials/stream.js'
 import {entrySide} from '../../assets/architecture/yards.js'
@@ -109,7 +110,8 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   let now=year===2026,layout=now?modern:old,parent=group(scene),local=group(parent),gardens=group(parent),layer=[group(parent),group(parent),group(parent)]
   const crossings=now?spans:layout.crossings
   const solids=[],fences=[],roofs=[],accepted=[],groves=[]
-  buildZborovLandmarks({year,village:{maps,groups:layer,solids}})
+  const village={maps,groups:layer,solids}
+  buildZborovLandmarks({year,village})
   const work=painter(maps,local,fences,'Crossings'),deck=work.block
   const historicFinishes=!now&&typeof window!=='undefined'&&!maps.surveyOnly?finishLibrary():null
   const carpentry=now?null:construction()
@@ -493,8 +495,9 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   // Use the rendered roof surfaces for flight, including the unusual spires.
   for(let g of [local,...layer])for(let child of g.children)
     if(/ · (ceramic|tile|slate|metal)$/.test(child.name)||child.name.startsWith('Crossings'))roofs.push(child)
-  for(const detail of layer[2].children)if(detail.isGroup)for(const child of detail.children)
-    if(child.name.endsWith(' · metal'))roofs.push(child)
+  layer[2].traverse(mesh=>{
+    if(mesh.isMesh&&mesh.parent!==layer[2]&&/ · (metal|panRoof|hipCap|tile|slate)$/.test(mesh.name))roofs.push(mesh)
+  })
   let street,historicPlanting
   if(!now&&typeof window!=='undefined'&&!maps.surveyOnly){
    // The shared sampler receives only this period's placements and lanes.
@@ -529,11 +532,19 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   if(now&&typeof window!=='undefined'&&!maps.surveyOnly){
    const meshes=[local,...layer].flatMap(g=>g.children.filter(o=>o.isMesh))
    const finishes=buildingFinishes,details=[]
-   layer.forEach((group,i)=>group.traverse(mesh=>{
+   const {church,chapel,doors}=village.parish
+   parishMaterials(church,refresh)
+   parishMaterials(doors,refresh)
+   // The church and its doors already have their shared surface recipes.
+   // Only the precinct wall belongs to the village's top-level batches.
+   const finish=(mesh,i,detail)=>{
     if(!mesh.isMesh)return
     applyLandmarkFinish(finishes,mesh,i)
-    if(mesh.parent!==group)details.push(mesh)
-   }))
+    if(detail)details.push(mesh)
+   }
+   layer.slice(0,2).forEach((group,i)=>group.traverse(m=>finish(m,i,m.parent!==group)))
+   layer[2].children.forEach(m=>finish(m,2,false))
+   chapel.traverse(m=>finish(m,3,true))
    // Relief added after the village bake receives dynamic light. Keep its
    // panels out of the original chart stream, including on the archive build.
    const receivers=meshes.filter(m=>!m.userData.dynamicBoundary)

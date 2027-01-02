@@ -1,3 +1,4 @@
+import {parishMaterials} from '../../packages/world/parishReconstruction.js';
 // The asset turntable and photo viewer share surfaces and lighting, including
 // the offline comparison build. No reference photograph is baked into a map.
 import * as T from 'three';
@@ -53,7 +54,7 @@ function panorama(image){
 }
 
 export function finishes(cpu=false,redraw=()=>{}){
-  const library=finishLibrary(cpu),textures=new Set(),pages=new Map(),reflective=[];
+  const releases=[],library=finishLibrary(cpu),textures=new Set(),pages=new Map(),reflective=[];
   const loader=new T.TextureLoader();
   const room={value:0};
   let closed=false,sky;
@@ -69,9 +70,15 @@ export function finishes(cpu=false,redraw=()=>{}){
   function apply(root,i){
     const id=landmarkIds[i],entry=register[id];
     const {signature}=charts(root),meshes=[],receivers=[];
+    if(i===2)releases.push(parishMaterials(root,redraw));
     root.traverse(mesh=>{
       if(!mesh.isMesh)return;
       const key=type(mesh),m=mesh.material;
+      if(i===2){
+        receivers.push(mesh);
+        if(['glass','metal','gilt'].includes(key))reflective.push(m);
+        return;
+      }
       const recipe=applyLandmarkFinish(library,mesh,i);
       if(key==='glass'){
         // Physical reflections replace the flat survey gradient.
@@ -81,7 +88,7 @@ export function finishes(cpu=false,redraw=()=>{}){
         m.envMapIntensity=.75;
       }else if(key==='metal')m.envMapIntensity=.54;
       else if(key==='tile')m.envMapIntensity=.23;
-      else if(key==='gilt')m.envMapIntensity=i===2?.84:.55;
+      else if(key==='gilt')m.envMapIntensity=.55;
       if(['glass','metal','tile','gilt'].includes(key))reflective.push(m);
       if(key==='lumen'){
         m.emissive.setRGB(.84,.86,.95);
@@ -112,10 +119,11 @@ export function finishes(cpu=false,redraw=()=>{}){
     },undefined,()=>console.warn('Live lighting retained for '+id));
   }
   // The glazed passage doors can move independently of the receiver atlas.
-  function door(group){
+  function door(group,index){
+    if(index===2)releases.push(parishMaterials(group,redraw));
     for(const mesh of group.children){
       const key=type(mesh),m=mesh.material;
-      if(key==='oak')library.apply(mesh,'joinery');
+      if(index!==2&&key==='oak')library.apply(mesh,'joinery');
       if(key==='glass'||key==='gilt'){
         if(key==='glass')m.onBeforeCompile=()=>{};
         // Alpha blending scales the reflected light with the pane.
@@ -136,6 +144,7 @@ export function finishes(cpu=false,redraw=()=>{}){
   }
   function dispose(){
     closed=true;
+    for(const release of releases)release();
     library.dispose();
     textures.forEach(t=>t.dispose());
   }

@@ -112,9 +112,14 @@ const memorial=cathedralId+'.exterior.aisles.north.paired';
 const mikulasId='landmark.sk.presov.mikulas';
 for(const [parts,expected] of [[components,memorial],[api.parts(mikulasId).components,mikulasId+'.porch']])
   assert.deepEqual(ids(parts.filter(p=>p.basic.includes('leaf'))),[expected]);
+assert.deepEqual(ids(components.filter(p=>p.basic.includes('panelPainting'))),[cathedralId+'.interior.choir.high-altar']);
 for(const part of components){
   assert(part.id.startsWith(cathedralId+'.')&&(part.materials.length||part.basic.length),part.id);
-  for(const name of part.basic)assert(['metal','glass','glazing'].includes(name)||(name==='leaf'&&part.id===memorial),part.id+' · '+name);
+  for(const name of part.basic){
+    const painting=name==='panelPainting'&&part.id===cathedralId+'.interior.choir.high-altar';
+    const carving=name==='polychrome'&&part.id.startsWith(cathedralId+'.interior.');
+    assert(['metal','glass','glazing'].includes(name)||painting||carving||(name==='leaf'&&part.id===memorial),part.id+' · '+name);
+  }
   if(glazedScreens.includes(part.id))assert(part.materials.includes('material.timber.joinery.varnished'),part.id);
   for(const id of part.materials)assert(api.usedBy(id).some(u=>u.parent===cathedralId),id);
   for(const {id,fitted,href} of part.views){

@@ -2,9 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
-import {buildZborovLandmarks,landmarkIds,frames} from '../packages/world/heritage.js';
+import {buildZborovLandmarks,landmarkIds,frames,closedDoors} from '../packages/world/heritage.js';
 import {at,angle,k} from '../packages/world/atlas.js';
-import {closedDoors} from '../packages/world/landmarkFinish.js';
 import {charts,resolution} from '../assets/lighting/panels.js';
 import register from '../assets/lighting/register.js';
 import {metricUV,finishLibrary} from '../assets/materials/architecture.js';
@@ -115,10 +114,23 @@ test('loading one Zborov landmark preserves its camera index and baked light cha
   }
 });
 
-test('village light charts cannot receive a partial or recalibrated parish',()=>{
+test('the village uses the calibrated parish with folded doors and the same static receivers',async()=>{
   const village={groups:[]};
   assert.throws(()=>buildZborovLandmarks({year:2026,village,ids:['chapel']}),/complete landmark set/);
-  for(const setup of [{year:2026,village},{year:1955}])
-    assert.throws(()=>buildZborovLandmarks({...setup,parishDetail:{}}),/modern isolated/);
+  await import('../packages/world/setup.mjs');
+  village.groups=Array.from({length:3},()=>new T.Group());
+  buildZborovLandmarks({year:2026,village});
+  const {church,chapel,doors}=village.parish;
+  assert.deepEqual(new Set(doors.children.map(m=>m.userData.role)),new Set(['leftFolded','innerFolded','rightFolded']));
+  for(const [i,root] of [[2,church],[3,chapel]]){
+    assert.equal(root.parent,village.groups[2]);
+    assert.equal(charts(root).signature,charts(groups[i]).signature);
+    const batches=g=>{
+      const rows=[];
+      g.traverse(m=>{if(m.isMesh)rows.push([m.name,m.geometry.attributes.position.array,m.geometry.index.array,m.geometry.attributes.color.array])});
+      return rows;
+    };
+    assert.deepEqual(batches(root),batches(groups[i]));
+  }
   assert.throws(()=>buildZborovLandmarks({year:2026,ids:['other']}),/Unknown Zborov landmark/);
 });
